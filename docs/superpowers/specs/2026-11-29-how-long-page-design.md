@@ -10,7 +10,7 @@ Page: `/guide/how-long`
 - **A2. Staleness (new copy).** A review date alone doesn't say when to stop trusting the page. Under the summary box add: *We aim to review this page every month. If the review date above is more than six weeks old, treat the figures as out of date.*
 - **A3. Page shell.** Build it like `/guide/waiting` (stage page shell), not `/guide/i130/rfe`. A test treats every file directly in `public/guide/` as a stage page and fails if it uses the article-page classes. The tables still use `article-table`. Guard its ids in `test/stage-pages.test.js` and `test/fixtures/stage-ids.json`, not the article-page test.
 
-- **A4. Review fixes (proposed, need Erin's yes).** This moves the A1 sentences to the end of the I-130 paragraph. Wording changed where the review found the page contradicting itself: the 28-month end, the two meanings of "half", people already at NVC, and USCIS's 29.5-month figure. Open: the London upper bound (7.5 + 2 = 9.5, shown as 9).
+- **A4. Review fixes (proposed, need Erin's yes).** This moves the A1 sentences to the end of the I-130 paragraph. Wording changed where the review found the page contradicting itself: the 28-month end, the two meanings of "half", people already at NVC, and USCIS's 29.5-month figure. Erin approved raising the range to 28–38 on 29 November 2026: London's upper bound is 7.5 + 2 = 9.5, rounded up to 10.
 
 ## Why
 
@@ -85,7 +85,7 @@ Use as written. Links in brackets are instructions.
 
 **Summary box:**
 
-> **If you file now, plan for about 28 to 37 months from filing the I-130 to the London interview.** Before the stalls it was about 19 months. It could take longer, and nobody can give you a date.
+> **If you file now, plan for about 28 to 38 months from filing the I-130 to the London interview.** Before the stalls it was about 19 months. It could take longer, and nobody can give you a date.
 >
 > After an approval, the passport has usually come back in about a week. A 221(g) or 212(a)(4) adds time we can't estimate (we call it "a black hole" for a reason). That's why it's really important to make the highest-quality submission you can at each stage, so nothing on your end causes a delay. It's also why The Guide aims for a very high standard: to help you avoid the black hole.
 
@@ -97,8 +97,8 @@ Use as written. Links in brackets are instructions.
 |---|---|---|---|
 | I-130 (USCIS) | about 13 months | 20–24 months | 7–11 months |
 | NVC, to DQ | about 1.5 months | 3–4 months | 1.5–2.5 months |
-| London: DQ to interview | about 4.5 months | 5–9 months | 0.5–4.5 months |
-| **Filing to interview** | **about 19 months** | **28–37 months** | **9–18 months** |
+| London: DQ to interview | about 4.5 months | 5–10 months | 0.5–5.5 months |
+| **Filing to interview** | **about 19 months** | **28–38 months** | **9–19 months** |
 
 > "Before the stalls" is what members experienced. "Plan for now" is our planning estimate, not a measurement.
 
@@ -144,7 +144,7 @@ Use as written. Links in brackets are instructions.
 
 - **I-130, 20–24 months.** Two rough methods agree. The front of the line was about 20.8 months back on 28 November. And 786,723 immediate-relative petitions were waiting at the end of June, which is 23.8 months of work at the April–June decision rate. USCIS's count includes people adjusting status inside the US, so it is only a guide. USCIS's own field-office figure is higher, 29.5 months for 8 in 10 cases on 25 November 2026. We didn't use it because USCIS doesn't say which cases it counts, but it's a reason to plan for the longer end.
 - **NVC, 3–4 months.** About 70 days for review, plus time for NVC to create the case and for you to pay fees and upload documents.
-- **London, 5–9 months. This is our weakest estimate.** 5 assumes a thinner queue clears quickly. 9 assumes letters restart at about their old pace from DQ 14 April 2026, 7.5 months back, with the interview about two months after the letter.
+- **London, 5–10 months. This is our weakest estimate.** 5 assumes a thinner queue clears quickly. 10 assumes letters restart at about their old pace from DQ 14 April 2026, 7.5 months back, with the interview about two months after the letter, rounded up.
 - **Family preference (F) cases:** this range doesn't apply. You also wait for your priority date. [Link to `/news`, where the item `visa-bulletin-2026-12` explains it.]
 - **Sources:** USCIS quarterly I-130 reports [link `/data/i130-us`]; NVC timeframes, 23 November 2026; [Track My Visa](https://trackmyvisa.com/blog/i130-ir-consular-processing-shows-signs-of-recovery), 19 November 2026; member timelines read 28 November 2026.
 
@@ -172,7 +172,7 @@ Update four lines and the review date, then recheck the range:
 3. Latest DQ date with a London letter, and the last letter date
 4. USCIS pending and decided figures, when a new quarter publishes
 
-Each review also adds a row to `data/timeline-lines.csv` (not served publicly): `checked_on, i130_front_pd, nvc_review_days, london_last_dq, london_last_letter, range_low, range_high`. First row: `2026-11-29, 2025-03-06, 70, 2026-04-14, 2026-07-14, 28, 37`. After a few months this measures the pace, and shows whether our own ranges held up.
+Each review also adds a row to `data/timeline-lines.csv` (not served publicly): `checked_on, i130_front_pd, nvc_review_days, london_last_dq, london_last_letter, range_low, range_high`. First row: `2026-11-29, 2025-03-06, 70, 2026-04-14, 2026-07-14, 28, 38`. After a few months this measures the pace, and shows whether our own ranges held up.
 
 Not decided: who or what reminds Erin. Left out of this version.
 
@@ -185,7 +185,7 @@ Not decided: who or what reminds Erin. Left out of this version.
 
 ## Claude's calls, for Erin to check
 
-1. **"Before" is 19 months, not 20.** My earlier table used 2.5 months for NVC. The members' median from approval to DQ is 42 days, about 1.5 months, and the corrected total matches the measured 19.3. So NVC now adds 1.5–2.5 and the total adds 9–18. The 28–37 range is unchanged.
+1. **"Before" is 19 months, not 20.** My earlier table used 2.5 months for NVC. The members' median from approval to DQ is 42 days, about 1.5 months, and the corrected total matches the measured 19.3. So NVC now adds 1.5–2.5. (The range has since become 28–38; see A4.)
 2. **January, not February 2027.** February came from what may have been one 221(g) second interview that Erin can't confirm. January is already reported on `/news`. Change it if February is confirmed.
 3. **"Today's freeze may not be the one you meet"** replaces "is unlikely to be". The data can't support "unlikely".
 4. **"Late 2028 or later"** replaces "about 2028 or later": filing now plus 23–28 months to DQ.
