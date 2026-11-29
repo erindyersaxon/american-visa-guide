@@ -135,3 +135,13 @@ test('the wording does not contradict the numbers', () => {
   assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
   assert.ok(t.includes('29.5 months for 8 in 10 cases'));
 });
+
+test('the top Guide menu links to the page and marks it as current', () => {
+  const nav = read('public/js/nav.js');
+  const start = nav.indexOf('id="nav-guide-menu"');
+  const menu = nav.slice(start, nav.indexOf('</ul>', start));
+  assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+    ['/guide', '/guide/how-long', '/life', '/naturalization']);
+  assert.match(menu, /data-navsub="how-long"/);
+  assert.match(nav, /const page = [^;]*'how-long'/);
+});
