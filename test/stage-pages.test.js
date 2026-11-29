@@ -11,7 +11,7 @@ const PUBLIC = process.env.STAGE_PAGES_ROOT || path.join(__dirname, '..', 'publi
 const snapshot = require('./fixtures/stage-ids.json');
 const allowlist = require('./fixtures/stage-inline-allowlist.json');
 
-const PAGES = ['guide.html', ...['after-interview', 'before-you-leave', 'crba', 'delayed-i130', 'i130',
+const PAGES = ['guide.html', ...['after-interview', 'before-you-leave', 'crba', 'delayed-i130', 'how-long', 'i130',
   'interview-letter', 'interview', 'medical', 'nvc', 'us-entry', 'waiting'].map(p => `guide/${p}.html`)];
 const OLD = ['info-card', 'info-card-head', 'stage-h1', 'stage-meta', 'stage-bottomline', 'stage-actions',
   'warning', 'tip']; // old .info-card modifiers: callouts use callout-warn / callout-good
