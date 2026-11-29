@@ -51,15 +51,14 @@ test('the page labels its estimates and says when to distrust them', () => {
     'assumes that pace recovers', 'more than six weeks old']) assert.ok(t.includes(s), s);
 });
 
-test('every page that loads the sidebar loads the new build', () => {
+test('every page loads the same build of the sidebar', () => {
   const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
     const p = path.join(d, e.name);
     return e.isDirectory() ? (e.name === 'pagefind' ? [] : walk(p)) : p.endsWith('.html') ? [p] : [];
   });
-  for (const f of walk(path.join(ROOT, 'public'))) {
-    const m = fs.readFileSync(f, 'utf8').match(/section-nav\.js\?v=([0-9a-z]+)/);
-    if (m) assert.equal(m[1], '20261129hl', f);
-  }
+  const builds = new Set(walk(path.join(ROOT, 'public')).flatMap((f) =>
+    [...fs.readFileSync(f, 'utf8').matchAll(/section-nav\.js(?:\?v=([0-9a-z]+))?"/g)].map((m) => m[1] || `none: ${f}`)));
+  assert.equal(builds.size, 1, [...builds].join(', '));
 });
 
 test('newcomers can find the page', () => {
@@ -71,10 +70,11 @@ test('newcomers can find the page', () => {
     { source: '/guide/how-long.html', destination: '/guide/how-long', permanent: true });
 });
 
-test('the hub no longer promises a 14-day NVC review', () => {
+test("the hub's NVC wait matches the page and the log", () => {
   const hub = read('public/guide.html');
+  const asOf = text(html).match(/On (\d+ \w+ \d{4}), NVC's document review/)[1];
   assert.doesNotMatch(hub, /~14 days per review/);
-  assert.ok(hub.includes('Review about 70 days behind (23 November 2026)'));
+  assert.ok(hub.includes(`Review about ${last.nvc_review_days} days behind (${asOf})`));
 });
 
 // stage.css turns every row of a plain table into its own table at 600px and
@@ -85,4 +85,43 @@ test('tables keep their columns aligned on a phone', () => {
   for (const rule of [/table\.wrap-table \{[^}]*display: table;[^}]*white-space: normal/,
     /table\.wrap-table thead \{[^}]*table-header-group/, /table\.wrap-table tbody \{[^}]*table-row-group/,
     /table\.wrap-table tr \{[^}]*table-row/]) assert.match(css, rule);
+});
+
+// Monthly-review guards: each of these once let a half-finished update through.
+const cells = (() => {
+  const section = html.slice(html.indexOf('id="phases"'), html.indexOf('id="delays"'));
+  return section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
+    [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]).trim()));
+})();
+const nums = (s) => s.match(/\d+(\.\d+)?/g).map(Number);
+const longDate = (iso) => new Date(iso + 'T00:00:00Z')
+  .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+test('the total row matches the range in the log', () => {
+  assert.deepEqual(nums(cells[3][1]), [Number(last.range_low), Number(last.range_high)]);
+});
+
+test('in every row, added is plan minus before', () => {
+  for (const [before, plan, added] of cells) {
+    const [b] = nums(before);
+    assert.deepEqual(nums(added), nums(plan).map((n) => n - b), `${before} | ${plan} | ${added}`);
+  }
+});
+
+test('the dates in the log are the dates on the page', () => {
+  const t = text(html);
+  for (const k of ['i130_front_pd', 'london_last_dq', 'london_last_letter'])
+    assert.ok(t.includes(longDate(last[k])), `${k}: ${longDate(last[k])}`);
+});
+
+test('the review date readers see is the machine-readable one', () => {
+  const [, iso, shown] = html.match(/<time datetime="([^"]+)">([^<]+)<\/time>/);
+  assert.equal(shown, longDate(iso));
+});
+
+test('the method section uses the ranges in the table', () => {
+  const t = text(html);
+  ['I-130', 'NVC', 'London'].forEach((name, i) =>
+    assert.ok(t.includes(`${name}, ${cells[i][1]}`), `${name}, ${cells[i][1]}`));
+  assert.ok(t.includes(`Our ${cells[0][1]} assumes`));
 });
