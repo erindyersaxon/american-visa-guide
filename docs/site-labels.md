@@ -16,7 +16,7 @@ One name per section, used the same way in the top nav (`public/js/nav.js`), bre
 
 ## Where each section sits
 
-- **Top nav:** Guide ▾ (Visa guide · Life in the USA · Naturalization), Interview, Data, News, Tools, and the "Submit your timeline" button.
+- **Top nav:** Guide ▾ (Visa guide · How long will it take? · Life in the USA · Naturalization), Interview, Data, News, Tools, and the "Submit your timeline" button.
 - **Footer only:** About this site, Glossary, Privacy Policy, Cookie settings, Buy me a coffee.
 - **Home:** the brand mark. There is no "Home" menu item.
 
