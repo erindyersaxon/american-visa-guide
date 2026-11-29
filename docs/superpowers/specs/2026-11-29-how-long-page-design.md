@@ -10,6 +10,8 @@ Page: `/guide/how-long`
 - **A2. Staleness (new copy).** A review date alone doesn't say when to stop trusting the page. Under the summary box add: *We aim to review this page every month. If the review date above is more than six weeks old, treat the figures as out of date.*
 - **A3. Page shell.** Build it like `/guide/waiting` (stage page shell), not `/guide/i130/rfe`. A test treats every file directly in `public/guide/` as a stage page and fails if it uses the article-page classes. The tables still use `article-table`. Guard its ids in `test/stage-pages.test.js` and `test/fixtures/stage-ids.json`, not the article-page test.
 
+- **A4. Review fixes (proposed, need Erin's yes).** Wording changed where the review found the page contradicting itself: the 28-month end, the two meanings of "half", people already at NVC, and USCIS's 29.5-month figure. Open: the London upper bound (7.5 + 2 = 9.5, shown as 9).
+
 ## Why
 
 Newcomers always ask how long the whole process takes. The usual answer, an average, no longer works:
@@ -102,7 +104,7 @@ Use as written. Links in brackets are instructions.
 
 ### What each delay means for a new petition
 
-**I-130: most of your extra wait.** USCIS decided very few consular cases from mid-February to late October 2026. By 19 November it was approving petitions filed around 6 March 2025, according to Track My Visa. A petition filed today has almost 21 months of filings ahead of it. To get back to 13 months, USCIS would have to work through those about 1.6 times as fast as they were filed. At half speed, the I-130 alone would take over three years. [Link "Track My Visa" to trackmyvisa.com; link "very few consular cases" to `/guide/i130#i130-status`.]
+**I-130: most of your extra wait.** USCIS decided very few consular cases from mid-February to late October 2026. By 19 November it was approving petitions filed around 6 March 2025, according to Track My Visa. A petition filed today has almost 21 months of filings ahead of it. To get back to 13 months, USCIS would have to work through those about 1.6 times as fast as they were filed. If it worked through them at half the rate they were filed, the I-130 alone would take over three years. We can't yet say which way it will go: approvals in Track My Visa's sample in early November ran at about half the pace of late January 2026, which is a different measure. Our 20–24 months assumes that pace recovers. [Link "Track My Visa" to trackmyvisa.com; link "very few consular cases" to `/guide/i130#i130-status`.]
 
 **NVC: a smaller delay, and partly yours to control.** On 23 November 2026, NVC's document review was about 70 days behind. Among members who reached DQ in January to March 2026, the median review took 10 to 27 days, depending on the month. Having your documents and fee payments ready saves time. [Link to `/guide/nvc`.]
 
@@ -111,15 +113,15 @@ Use as written. Links in brackets are instructions.
 **The stalls affect each other.**
 
 - *For now, the I-130 stall means fewer new cases reach London.* Members reported about 19 DQs a month from September 2025 to March 2026, and only 14 in total from April to November. Some of that drop may be under-reporting.
-- *When USCIS catches up, those cases will move together.* A faster I-130 could mean a longer wait at NVC and London. That's why we don't combine the best case for every phase.
+- *When USCIS catches up, those cases will move together.* A faster I-130 could mean a longer wait at NVC and London. So treat 28 months as the hopeful end: it needs every phase to go at its faster figure.
 - *London has other work to clear and other visas to process.* It is still rebooking canceled interviews, and some have moved again to January 2027.
 
 ### Already part-way?
 
 | Where you are | Count only |
 |---|---|
-| I-130 pending | The I-130 line from your filing date, then NVC and London. If you filed around March 2025, you are near the front. |
-| At NVC | NVC and London |
+| I-130 pending | The I-130 line from your filing date, then NVC and London. If you filed around March 2025, you are near the front. Our London figure is for people filing now, so see the DQ row instead. |
+| At NVC | NVC, then London. No one can estimate London until letters restart. |
 | DQ, waiting for a letter | London. No one can estimate this until letters restart. See [interview letters](/data/interview-letters). |
 | Interviewed | See [after the interview](/guide/after-interview), or [221(g)](/interview/221g) |
 
@@ -140,7 +142,7 @@ Use as written. Links in brackets are instructions.
 
 ### How we worked this out
 
-- **I-130, 20–24 months.** Two rough methods agree. The front of the line was about 20.8 months back on 28 November. And 786,723 immediate-relative petitions were waiting at the end of June, which is 23.8 months of work at the April–June decision rate. USCIS's count includes people adjusting status inside the US, so it is only a guide.
+- **I-130, 20–24 months.** Two rough methods agree. The front of the line was about 20.8 months back on 28 November. And 786,723 immediate-relative petitions were waiting at the end of June, which is 23.8 months of work at the April–June decision rate. USCIS's count includes people adjusting status inside the US, so it is only a guide. USCIS's own field-office figure is higher, 29.5 months for 8 in 10 cases on 25 November 2026. We didn't use it because USCIS doesn't say which cases it counts, but it's a reason to plan for the longer end.
 - **NVC, 3–4 months.** About 70 days for review, plus time for NVC to create the case and for you to pay fees and upload documents.
 - **London, 5–9 months. This is our weakest estimate.** 5 assumes a thinner queue clears quickly. 9 assumes letters restart at about their old pace from DQ 14 April 2026, 7.5 months back, with the interview about two months after the letter.
 - **Family preference (F) cases:** this range doesn't apply. You also wait for your priority date. [Link to `/news`, where the item `visa-bulletin-2026-12` explains it.]

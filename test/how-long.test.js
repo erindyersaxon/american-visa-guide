@@ -125,3 +125,13 @@ test('the method section uses the ranges in the table', () => {
     assert.ok(t.includes(`${name}, ${cells[i][1]}`), `${name}, ${cells[i][1]}`));
   assert.ok(t.includes(`Our ${cells[0][1]} assumes`));
 });
+
+test('the wording does not contradict the numbers', () => {
+  const t = text(html);
+  assert.doesNotMatch(t, /don't combine the best case/); // the low total adds every low figure
+  assert.doesNotMatch(t, /At half speed/);               // half of what?
+  assert.ok(t.includes('it needs every phase to go at its faster figure'));
+  assert.ok(t.includes('half the rate they were filed'));
+  assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
+  assert.ok(t.includes('29.5 months for 8 in 10 cases'));
+});
