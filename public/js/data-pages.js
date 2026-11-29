@@ -58,13 +58,13 @@
   /* Editorial pipeline narrative: current processing conditions, not in the DB */
   const PIPELINE = {
     uscis:  { status:'slow', text:'Community tracking shows USCIS deciding consular I-130s again after a stall from February to October 2026 (USCIS has not acknowledged a pause). In November the front of the line reached priority dates of around 6 March 2025. Weekly approvals run at about half the January 2026 pace. <a href="/news">Latest updates on embassy and visa news →</a>' },
-    nvc:    { status:'delayed', text:'As of 26 October 2026, NVC is reviewing documents submitted on 18 August, a 69-day wait. Plan on DQ about 10 weeks after you submit complete documents. NVC is creating cases USCIS sent on 17 October and answering Public Inquiry Forms received on 16 October. Send a second inquiry only if NVC has not replied within that window. <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes →</a>' },
+    nvc:    { status:'delayed', text:'As of 23 November 2026, NVC is reviewing documents submitted on 14 September, a 70-day wait. Plan on DQ about 10 weeks after you submit complete documents. NVC is creating cases USCIS sent on 2 November, 21 days behind, and answering Public Inquiry Forms received on 17 November. Send a second inquiry only if NVC has not replied within that window. <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes →</a>' },
     london: { status:'paused', text:'London has sent no Interview Letters since 14 July 2026, and other posts report the same. The only applicants interviewing now have a rescheduled interview or a re-interview. London canceled immigrant visa interviews and same-day document checks booked for August to October 2026 for public charge training; medicals appear unaffected. So far, September interviews have moved to October and November, and October ones to December. After the court vacated the 75-country pause, London started emailing applicants refused under it or under 221(g) to book a re-interview. <a href="/interview">What to do if you have a new date →</a> <a href="/interview/reinterview">Re-interview after a 221(g) →</a>' },
   };
 
   /* Editorial caveats under phase cards whose member data conflicts with official figures */
   const PHASE_NOTES = {
-    docs_to_dq: 'Conflicts with NVC\u2019s current 69-day review wait (see the NVC row above). These member reports span 9 months, so plan on the NVC figure.',
+    docs_to_dq: 'Conflicts with NVC\u2019s current 70-day review wait (see the NVC row above). These member reports span 9 months, so plan on the NVC figure.',
   };
 
   /* Map the /api/data response into the shapes the render functions consume */
