@@ -1,7 +1,7 @@
 # "How long will it take?" page: design
 
 Date: 29 November 2026
-Status: approved by Erin, 29 November 2026. Amendments A1–A3 below were found while planning; A1 and A2 add copy and need Erin's yes with the plan.
+Status: approved by Erin, 29 November 2026. Amendments A1–A3 below were found while planning; A1 and A2 were approved with the plan.
 Page: `/guide/how-long`
 
 ## Amendments found while planning
@@ -10,7 +10,7 @@ Page: `/guide/how-long`
 - **A2. Staleness (new copy).** A review date alone doesn't say when to stop trusting the page. Under the summary box add: *We aim to review this page every month. If the review date above is more than six weeks old, treat the figures as out of date.*
 - **A3. Page shell.** Build it like `/guide/waiting` (stage page shell), not `/guide/i130/rfe`. A test treats every file directly in `public/guide/` as a stage page and fails if it uses the article-page classes. The tables still use `article-table`. Guard its ids in `test/stage-pages.test.js` and `test/fixtures/stage-ids.json`, not the article-page test.
 
-- **A4. Review fixes (proposed, need Erin's yes).** This moves the A1 sentences to the end of the I-130 paragraph. Wording changed where the review found the page contradicting itself: the 28-month end, the two meanings of "half", people already at NVC, and USCIS's 29.5-month figure. Erin approved raising the range to 28–38 on 29 November 2026: London's upper bound is 7.5 + 2 = 9.5, rounded up to 10.
+- **A4. Review fixes (approved by Erin, 29 November 2026).** This moves the A1 sentences to the end of the I-130 paragraph. Wording changed where the review found the page contradicting itself: the 28-month end, the two meanings of "half", people already at NVC, and USCIS's 29.5-month figure. Erin approved raising the range to 28–38 on 29 November 2026: London's upper bound is 7.5 + 2 = 9.5, rounded up to 10.
 
 ## Why
 
