@@ -236,5 +236,17 @@
     "before-you-move-on-title",
     "footer-placeholder",
     "back-top"
+  ],
+  "guide/how-long.html": [
+    "nav-placeholder",
+    "main-content",
+    "phases",
+    "delays",
+    "part-way",
+    "changes",
+    "signs",
+    "method",
+    "footer-placeholder",
+    "back-top"
   ]
 }

@@ -540,6 +540,12 @@
     table.fee-table tbody { display: table-row-group; max-height: none; overflow: visible; }
     table.fee-table tr { display: table-row; }
     table.fee-table td:last-child { white-space: nowrap; }
+    /* Tables marked wrap-table do the same, at any width of text. */
+    table.wrap-table { display: table; white-space: normal; }
+    table.wrap-table thead { display: table-header-group; }
+    table.wrap-table tbody { display: table-row-group; max-height: none; overflow: visible; }
+    table.wrap-table tr { display: table-row; }
+    .guide-article table.wrap-table th, .guide-article table.wrap-table td { padding: 8px 6px; }
   }
 
   /* Two col */
@@ -918,3 +924,7 @@
 
 /* /guide hub: a shorter hero than the stage pages */
 .page-hero--compact { padding: 36px 0 28px; margin-bottom: 28px; }
+
+  /* wrap-table: totals in bold, and room before a note under the card */
+  .wrap-table strong { font-weight: 700; }
+  .table-card:has(.wrap-table) + p { margin-top: 12px; }
