@@ -76,3 +76,13 @@ test('the hub no longer promises a 14-day NVC review', () => {
   assert.doesNotMatch(hub, /~14 days per review/);
   assert.ok(hub.includes('Review about 70 days behind (23 November 2026)'));
 });
+
+// stage.css turns every row of a plain table into its own table at 600px and
+// below, so columns stop lining up. These tables opt out.
+test('tables keep their columns aligned on a phone', () => {
+  for (const t of html.match(/<table\b[^>]*>/g)) assert.match(t, /\bwrap-table\b/, t);
+  const css = read('public/css/stage.css');
+  for (const rule of [/table\.wrap-table \{[^}]*display: table;[^}]*white-space: normal/,
+    /table\.wrap-table thead \{[^}]*table-header-group/, /table\.wrap-table tbody \{[^}]*table-row-group/,
+    /table\.wrap-table tr \{[^}]*table-row/]) assert.match(css, rule);
+});
