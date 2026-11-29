@@ -61,3 +61,18 @@ test('every page that loads the sidebar loads the new build', () => {
     if (m) assert.equal(m[1], '20261129hl', f);
   }
 });
+
+test('newcomers can find the page', () => {
+  for (const p of ['guide.html', 'index.html', 'data/wait-times.html', 'guide/i130.html'])
+    assert.match(read(`public/${p}`), /href="\/guide\/how-long"/, p);
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/guide\/how-long<\/loc>/);
+  const { redirects } = JSON.parse(read('vercel.json'));
+  assert.deepEqual(redirects.find((r) => r.source === '/guide/how-long.html'),
+    { source: '/guide/how-long.html', destination: '/guide/how-long', permanent: true });
+});
+
+test('the hub no longer promises a 14-day NVC review', () => {
+  const hub = read('public/guide.html');
+  assert.doesNotMatch(hub, /~14 days per review/);
+  assert.ok(hub.includes('Review about 70 days behind (23 November 2026)'));
+});
