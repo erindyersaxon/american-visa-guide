@@ -55,7 +55,7 @@
   "items": [
     {
       "id": "fae42f7d2f",
-      "status": "pending",
+      "status": "approved",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -67,7 +67,8 @@
         "order"
       ],
       "score": 3,
-      "foundAt": "2026-11-30T19:38:37.053Z"
+      "foundAt": "2026-11-30T19:38:37.053Z",
+      "decidedAt": "2026-11-30T23:42:04.170Z"
     },
     {
       "id": "c21373f918",
