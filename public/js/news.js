@@ -385,6 +385,15 @@
       "note": "Judge Vargas said remanded cases should not face new public charge requirements. Government counsel agreed, but said some cases need re-evaluation and many will need new interviews, medicals and police certificates. This account paraphrases notes of the public call, checked against the filings."
     },
     {
+      "id": "official-2026-08-27-house-members-press-uscis-over-inaccurat",
+      "date": "2026-08-27",
+      "type": "official",
+      "source": "Rep. Bill Foster and 71 House members",
+      "title": "House members press USCIS over inaccurate and generic replies to congressional inquiries",
+      "url": "https://foster.house.gov/sites/evo-subsites/foster-evo.house.gov/files/evo-media-document/letter-to-uscis-raising-concerns-about-its-congressional-inquiry-process-1.pdf",
+      "note": "72 members say USCIS replies often name the wrong person or repeat boilerplate. Replies now come signed only 'Congressional Liaison' from a no-reply address, so the office must file a new inquiry to ask a follow-up. Your office can still file for you, but the answer may only confirm your case is pending."
+    },
+    {
       "id": "clinic-enforce",
       "date": "2026-08-26",
       "type": "official",
@@ -410,6 +419,15 @@
       "title": "Public charge worksheet made mandatory; interviews cancelled for training",
       "url": "https://www.courtlistener.com/docket/73529774/medani-v-trump/",
       "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began cancelling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3)."
+    },
+    {
+      "id": "official-2026-05-06-representative-tran-raises-alarm-on-cong",
+      "date": "2026-05-06",
+      "type": "official",
+      "source": "Rep. Derek Tran (CA-45)",
+      "title": "Representative Tran raises alarm on congressional immigration casework delays",
+      "url": "https://tran.house.gov/media/press-releases/representative-tran-raises-alarm-congressional-immigration-casework-delays",
+      "note": "Rep. Tran's office says USCIS has not answered its congressional inquiries since January, despite USCIS guidance that they get a reply within 30 days. Expect a congressional inquiry to take longer than it used to."
     },
     {
       "id": "pause-announced",
