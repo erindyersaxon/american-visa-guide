@@ -38,6 +38,63 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "nvc-slowdown-2026-12",
+      "date": "2026-12-01",
+      "type": "official",
+      "source": "US Department of State",
+      "title": "Why NVC's document review is slowing down",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
+      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "points": [
+        {
+          "label": "How the F categories work",
+          "text": "US citizens and green card holders can sponsor some relatives through five family preference categories. F1: unmarried sons and daughters (21 or over) of citizens. F2A: spouses and children under 21 of green card holders. F2B: unmarried sons and daughters (21 or over) of green card holders. F3: married sons and daughters of citizens. F4: brothers and sisters of adult citizens. Congress limits family preference visas to 226,000 a year, and no single country can use more than 7% of the total. When more families apply than the limit allows, they wait in line. China (mainland born), India, Mexico and the Philippines have so many applicants that each gets its own column with longer waits. Everyone else shares the worldwide column. Spouses, parents and unmarried children under 21 of US citizens are immediate relatives (IR1/CR1, IR5, IR2/CR2). They have no annual limit and no wait in the visa bulletin."
+        },
+        {
+          "label": "Priority dates and \"current\"",
+          "text": "Your place in line is your priority date, the date USCIS received your I-130. Each month the visa bulletin gives a cut-off date for each category and country, in two charts. Once your priority date is earlier than the Dates for Filing cut-off, NVC invites you to pay fees and submit documents. Once it is earlier than the Final Action Date, a visa can be issued and the embassy can schedule your interview. \"Current\" (shown as \"C\") means that chart has no line this month: any priority date qualifies. The State Department moves dates forward when it expects spare visas and backwards (\"retrogression\") when demand outruns the limit."
+        },
+        {
+          "label": "What moved, July to December final action dates",
+          "text": "Worldwide column (China matches it): F1 1 Feb 2018 to 22 Jan 2021; F2A 1 Jan 2025 to 22 Nov 2026; F2B 22 Nov 2017 to 22 Aug 2020; F3 15 Apr 2012 to 22 Oct 2015; F4 1 Jan 2009 to 22 Oct 2012. India matched the worldwide column for F1 to F3; its F4 moved about three months, from 1 Nov 2006 to 15 Feb 2007. Mexico's F2A moved to 22 May 2026, its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 Apr 2001. The Philippines matched the worldwide F2A date; its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each. F2A Dates for Filing has been current for every country since April, so any approved F2A case can start at NVC straight away."
+        },
+        {
+          "label": "When it moved",
+          "text": "The August bulletin took worldwide F2A from 1 January 2025 to 22 July 2026. The September bulletin, published in mid-August, moved F1 to F4 forward by one to two and a half years. The November bulletin added another year to each."
+        },
+        {
+          "label": "Why the State Department moved them",
+          "text": "Every bulletin from July to December gives the same reason: \"Immigrant visa issuance rates… have decreased in light of various actions… including Presidential Proclamation 10949 and Presidential Proclamation 10998.\" Applicants from paused countries can't use their share of the annual limit, so the State Department moved dates forward to let families from other countries use it."
+        },
+        {
+          "label": "What NVC's numbers show",
+          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September. The case creation lag grew from 9 days to 28 days over the same period. NVC has just reached the first weeks of submissions from newly eligible applicants."
+        },
+        {
+          "label": "USCIS is still sending cases",
+          "text": "On 30 November, NVC was creating cases USCIS sent on 2 November."
+        },
+        {
+          "label": "What to watch",
+          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. NVC updates its timeframes page (linked below) every week."
+        },
+        {
+          "label": "What it means for you",
+          "text": "Plan on about 11 weeks from Submit Documents to DQ. Send complete documents the first time, because an RFE puts your case back in the queue. If your priority date just became current, submit promptly. The December bulletin warns that \"retrogression may be necessary in the upcoming months.\""
+        }
+      ],
+      "sources": [
+        {
+          "label": "NVC Timeframes (US Department of State)",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html"
+        },
+        {
+          "label": "Visa Bulletin (US Department of State)",
+          "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"
+        }
+      ]
+    },
+    {
       "id": "fae42f7d2f",
       "date": "2026-11-30",
       "type": "official",
