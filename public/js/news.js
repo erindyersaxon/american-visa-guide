@@ -80,7 +80,11 @@
         },
         {
           "label": "What it means for you",
-          "text": "Plan on about 11 weeks from Submit Documents to DQ. Send complete documents the first time, because an RFE puts your case back in the queue. If your priority date just became current, submit promptly. The December bulletin warns that \"retrogression may be necessary in the upcoming months.\""
+          "text": "Plan on about 11 weeks from Submit Documents to DQ. Send complete documents the first time, because an RFE puts your case back in the queue."
+        },
+        {
+          "label": "If your priority date just became current",
+          "text": "Submit your documents to NVC straight away. The December bulletin warns that \"retrogression may be necessary in the upcoming months,\" meaning the cut-off date could move back and put you behind it again. Getting to DQ quickly gives you the best chance of an interview while your date is still current, though it doesn't guarantee one. This doesn't apply to spouses of US citizens (CR1/IR1), who have no visa bulletin wait."
         }
       ],
       "sources": [
