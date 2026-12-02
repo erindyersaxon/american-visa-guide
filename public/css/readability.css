@@ -233,3 +233,20 @@ li > .src__kind:first-child { margin-right: 0.4em; }
 
 .page-dates time { color: var(--color-ink); font-variant-numeric: tabular-nums; }
 .page-dates span[aria-hidden] { padding: 0 0.25em; }
+
+/* Corrections log: one entry per fix, newest first */
+.corrections { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.correction { border-top: 1px solid var(--color-border-mid); padding: 1.25rem 0; }
+.correction:first-child { border-top: 0; padding-top: 0.5rem; }
+.correction:last-child { border-bottom: 1px solid var(--color-border-mid); }
+.correction__meta { font-size: 0.9375rem; color: var(--color-ink-muted); margin: 0 0 0.75rem; }
+.correction__meta time { color: var(--color-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.correction__meta span[aria-hidden] { padding: 0 0.25em; }
+.correction dl { margin: 0; display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 0.5rem 1.25rem; }
+.correction dt { font-weight: 600; color: var(--color-ink-soft); font-size: 0.9375rem; padding-top: 0.15em; }
+.correction dd { margin: 0; }
+.correction dd:first-of-type { color: var(--color-ink-soft); }
+@media (max-width: 600px) {
+  .correction dl { grid-template-columns: 1fr; gap: 0.25rem; }
+  .correction dd + dt { margin-top: 0.5rem; }
+}
