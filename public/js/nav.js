@@ -28,7 +28,7 @@
      official answer lives. Sits above the nav on every page. */
   const IDENTITY_HTML = `
 <div class="site-identity">
-  <p class="site-identity__inner"><a href="/about">Independent guide by Erin</a> (informed by applicants). Not affiliated with the US Embassy, State Department or USCIS. General information, not legal advice. Official source: <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a></p>
+  <p class="site-identity__inner"><a href="/about">Independent guide by Erin</a> (informed by applicants). Not affiliated with the US Embassy, State Department or USCIS. General information, not legal advice. <a href="/about/editorial-policy">How pages are checked</a>. Official source: <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a></p>
 </div>
 `;
 
@@ -157,6 +157,8 @@
       <div>
         <p class="avg-footer__hd">About</p>
         <a href="/about">About this site</a><br>
+        <a href="/about/editorial-policy">Editorial policy</a><br>
+        <a href="/about/corrections">Corrections</a><br>
         <a href="/glossary">Glossary</a>
       </div>
       <div>
