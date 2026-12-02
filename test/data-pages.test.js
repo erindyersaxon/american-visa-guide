@@ -225,7 +225,7 @@ test('critique: section headings use sentence case and the menu\'s words', () =>
 test('critique: topic page headings use the landing page\'s heading style', () => {
   const css = read('css/data-section.css');
   const rule = css.match(/\.dsx-h1\s*\{([^}]*)\}/)[1];
-  assert.match(rule, /Public Sans/);
+  assert.match(rule, /font-family: var\(--font-body\)/);
   assert.match(rule, /clamp\(32px,\s*7vw,\s*52px\)/);
   assert.doesNotMatch(rule, /Georgia/);
 });

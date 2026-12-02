@@ -1,0 +1,456 @@
+/*
+   American Visa Guide: homepage
+   Hero, the route list of nine stages, the phase-duration band and the
+   community week. Colors and type come from tokens.css.
+ */
+
+.home-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .home-wrap { padding-inline: 16px; }
+}
+
+.home-sec-hd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-bottom: 8px;
+}
+
+.home-sec-hd h2 {
+  margin: 0;
+  font-size: var(--text-h2);
+  max-width: none;
+}
+
+.home-sec-hd a {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+
+.home-sec-lead {
+  margin: 0 0 28px;
+  max-width: 64ch;
+}
+
+/* Mono label: data and time context ("COMING UP · WEEK OF ...") */
+.home-mono {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+/* Hero */
+.home-hero {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+  padding-block: 64px 48px;
+}
+
+.home-hero__title {
+  grid-column: span 8;
+  margin: 0;
+  font-size: var(--text-display);
+  line-height: 1;
+  max-width: 13ch;
+  color: var(--color-ink);
+}
+
+.home-hero__side {
+  grid-column: span 4;
+  border-top: 3px solid var(--color-ink);
+  padding-top: 14px;
+}
+
+.home-hero__side p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+
+.home-hero__side .home-mono {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .home-hero__title,
+  .home-hero__side { grid-column: 1 / -1; }
+  .home-hero__grid { padding-block: 40px 32px; }
+}
+
+/* Route list: the nine stages on one line, with situations beside each */
+.home-stages {
+  padding-block: 56px 64px;
+}
+
+.route {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--color-ink);
+}
+
+.route-stop {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding: 20px 0 20px 44px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* The line and the stop marker are drawing only */
+.route-stop::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-ink);
+}
+
+.route-stop::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 27px;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+
+.route-stop:first-child::before { top: 27px; }
+.route-stop:last-child::before { bottom: auto; height: 35px; }
+
+.route-stop__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  align-items: baseline;
+}
+
+.route-stop__n {
+  flex: 0 0 40px;
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  font-size: 1.625rem;
+  line-height: 1;
+  color: var(--color-mark);
+  font-variant-numeric: tabular-nums;
+}
+
+.route-stop__main {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.route-stop__meta {
+  flex: 1 1 300px;
+  min-width: 0;
+  font-size: 1rem;
+  color: var(--color-ink-muted);
+}
+
+.route-stop__meta p { margin: 0; max-width: none; }
+
+/* Doubled class: readability.css underlines plain links in main */
+.route .route-stop__title.route-stop__title {
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.route .route-stop__title:hover {
+  text-decoration: underline;
+  color: var(--color-mark);
+}
+
+.route-sit {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.route-sit li { margin: 0; max-width: none; }
+
+.route-sit a {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  text-decoration-color: var(--color-border-strong);
+}
+
+.route-sit a::before {
+  content: "\2192\00a0";
+  color: var(--color-mark);
+}
+
+.route-out {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.route-out li {
+  position: relative;
+  max-width: none;
+  margin: 0;
+  padding-left: 14px;
+}
+
+.route-out li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 6px;
+  height: 6px;
+  background: var(--color-ink-muted);
+}
+
+.route-out strong { color: var(--color-ink); }
+
+@media (max-width: 640px) {
+  .route-stop { padding-left: 36px; }
+  .route-stop__n { flex-basis: 32px; font-size: 1.375rem; }
+}
+
+/* Phase durations: a real table with drawn ranges beside the numbers */
+.home-data {
+  background: var(--color-tint);
+  border-block: 1px solid var(--color-border);
+}
+
+.home-data .home-wrap { padding-block: 56px; }
+
+.home-data .home-sec-lead { color: var(--color-ink-soft); }
+
+.phase-fig {
+  margin: 0;
+  padding: 24px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.phase-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.phase-table th,
+.phase-table td {
+  padding: 10px 12px 10px 0;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.phase-table thead th {
+  font-size: var(--text-meta);
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.phase-table tbody th { font-weight: 700; }
+
+.phase-table td {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.phase-table .phase-bar-cell { width: 45%; }
+
+.phase-bar {
+  position: relative;
+  display: block;
+  height: 24px;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+}
+
+.phase-bar__range {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: var(--lo);
+  width: calc(var(--hi) - var(--lo));
+  min-width: 4px;
+  background: var(--color-brand-blue);
+  border-radius: 3px;
+}
+
+.phase-bar__before {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--at);
+  width: 3px;
+  background: var(--color-ink);
+}
+
+.phase-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-meta);
+  color: var(--color-ink-soft);
+}
+
+.phase-key li { margin: 0; max-width: none; }
+
+.phase-key__swatch {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+  background: var(--color-brand-blue);
+  border-radius: 2px;
+}
+
+.phase-key__swatch--tick {
+  width: 3px;
+  height: 16px;
+  background: var(--color-ink);
+}
+
+.phase-fig figcaption {
+  margin-top: 16px;
+  font-size: 1rem;
+}
+
+@media (max-width: 720px) {
+  .phase-table .phase-bar-cell, .phase-key { display: none; }
+  .phase-table td { white-space: normal; }
+}
+
+/* This week in the community */
+.home-week { padding-block: 64px 72px; }
+
+.week-group { margin-top: 36px; }
+.week-group:first-of-type { margin-top: 0; }
+.week-group[hidden], .week-grid[hidden], .week-card[hidden] { display: none; }
+
+.week-group__label { margin: 0 0 10px; }
+
+.week-group__empty,
+.week-quiet {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-ink-soft);
+}
+
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--color-ink);
+}
+
+.week-card {
+  padding: 18px 24px 20px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.week-card + .week-card {
+  padding-left: 24px;
+  border-left: 1px solid var(--color-border);
+}
+
+.week-card__value {
+  font-weight: 800;
+  font-size: 3.5rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  min-height: 3.5rem;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.week-card__label {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  margin-top: 6px;
+}
+
+.week-card__list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.week-card__list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: none;
+  margin: 0;
+  padding: 3px 0;
+}
+
+.week-card__list .wm-name { color: var(--color-ink); }
+.week-card__list .wm-date { white-space: nowrap; flex-shrink: 0; }
+.week-card__list .wm-note { display: block; font-size: 0.875rem; color: var(--color-ink-muted); }
+
+.week-card__sublabel {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-muted);
+}
+
+.week-note {
+  margin: 28px 0 0;
+  font-size: var(--text-meta);
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 720px) {
+  .week-grid { grid-template-columns: minmax(0, 1fr); }
+  .week-card + .week-card { padding-left: 0; border-left: 0; }
+}
+
+.skel {
+  display: inline-block;
+  width: 4rem;
+  height: 3rem;
+  background: var(--color-tint);
+  border-radius: 4px;
+}

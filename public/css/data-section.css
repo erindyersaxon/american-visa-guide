@@ -12,7 +12,7 @@
 :root { --members: #0F5E66; --members-bg: #EAF2F3; --official: #7A4A12; --official-bg: #F5EEE6; }
 
 /* The one status line */
-.dsx-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 16px; border: 1px solid var(--border, color-mix(in srgb, var(--color-ink) 25%, transparent)); border-left: 4px solid var(--members); border-radius: 10px; background: var(--card-bg, var(--color-card)); font: 400 16px/1.5 var(--font-ui, 'Public Sans', system-ui, sans-serif); margin: 0 0 40px; }
+.dsx-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 16px; border: 1px solid var(--border, color-mix(in srgb, var(--color-ink) 25%, transparent)); border-left: 4px solid var(--members); border-radius: 10px; background: var(--card-bg, var(--color-card)); font: 400 16px/1.5 var(--font-ui); margin: 0 0 40px; }
 .dsx-status__dot { width: 10px; height: 10px; border-radius: 50%; background: #B45309; flex: none; }
 .dsx-status__text { flex: 1 1 240px; color: var(--text-primary, var(--color-ink)); }
 .dsx-status__text strong { font-weight: 700; }
@@ -22,7 +22,7 @@
 .dsx a.dsx-go--members { color: var(--members); }
 .dsx a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
 
-.dsx-tag { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--font-ui, 'Public Sans', system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 8px; }
+.dsx-tag { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--font-ui); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 8px; }
 .dsx-tag svg { width: 14px; height: 14px; }
 .dsx-tag--members { color: var(--members); background: var(--members-bg); }
 .dsx-tag--official { color: var(--official); background: var(--official-bg); }
@@ -37,7 +37,7 @@
 .dsx-pages li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--color-ink) 12%, transparent)); }
 .dsx-pages li:first-child { border-top: 0; }
 .dsx-pages li:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 2.5%, transparent); }
-.dsx-pages a { font: 700 17px/1.35 var(--font-ui, 'Public Sans', system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
+.dsx-pages a { font: 700 17px/1.35 var(--font-ui); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
 .dsx-pages--members a { color: var(--members); }
 .dsx-pages--official a { color: var(--official); }
 .dsx-pages .dsx-desc { grid-column: 1; margin: 0; font-size: 15px; color: var(--text-secondary, var(--color-ink-muted)); }
@@ -51,7 +51,7 @@
 .dsx-how a { color: var(--color-ink); }
 
 /* Source line under each topic page's heading */
-.dsx-source { font: 400 15px/1.5 var(--font-ui, 'Public Sans', sans-serif); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }
+.dsx-source { font: 400 15px/1.5 var(--font-ui); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }
 
 /* ---------- Part 2: data page styles (moved from data.html) ---------- */
     /* Accessibility: Skip link */
@@ -423,7 +423,7 @@
 
 /* ---------- Part 3: topic page header and previous/next ---------- */
 .dsx-hero .dsx-tag { margin-top: 8px; }
-.dsx-h1 { font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; color: var(--color-ink); margin: 4px 0 10px; }
+.dsx-h1 { font-family: var(--font-body); font-weight: 700; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; color: var(--color-ink); margin: 4px 0 10px; }
 .stage-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 48px 0 24px; }
 .stage-prevnext a { display: block; background: var(--color-card); border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent); border-radius: 10px; padding: 14px 16px; color: var(--color-ink); font-weight: 600; text-decoration: none; min-height: 44px; }
 .stage-prevnext a:hover { border-color: var(--color-ink); }
