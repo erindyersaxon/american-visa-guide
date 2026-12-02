@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-11-30T19:38:37.053Z",
+  "lastRun": "2026-12-02T03:21:37.630Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 1,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
-      "fetched": 44,
+      "lastOk": "2026-12-02T03:21:37.630Z",
+      "fetched": 50,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 30,
-      "queued": 1
+      "queued": 5
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-11-30T19:38:37.053Z",
+      "lastOk": "2026-12-02T03:21:37.630Z",
       "fetched": 30,
       "queued": 0
     },
@@ -215,6 +215,70 @@
       "decidedAt": "2026-11-26T15:36:32.720Z"
     },
     {
+      "id": "e5b6499484",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-11-23",
+      "title": "CLINIC v. Rubio: MEMO ENDORSEMENT on re: 138 Letter,,, filed by Wael Ali, Christina Mulligan, Andres Alfonso Medina Ramirez, Angela Duro, Patricia…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-145",
+      "summary": "MEMO ENDORSEMENT on re: 138 Letter,,, filed by Wael Ali, Christina Mulligan, Andres Alfonso Medina Ramirez, Angela Duro, Patricia Richardson, Munthaz Mahmud Hassen, Agnes Kyeremaa, Joshua Whitney, Maru Mahmud Hassen, Hanan Rami, African Communities Together, Yessica Linares, Alessandra Marques Lima, Sabah Kalsoom Javaid, Fernando Lizcano Losada, Catholic Legal Immigration Network, Inc., Timolyn Eb",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-02T03:21:37.630Z"
+    },
+    {
+      "id": "d8de79e4e7",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-11-23",
+      "title": "CLINIC v. Rubio: ***SEALED***NOTICE of filing under seal re: 139 FIRST LETTER MOTION for Leave to File Attachments and Exhibits to Declarations in…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-144",
+      "summary": "***SEALED***NOTICE of filing under seal re: 139 FIRST LETTER MOTION for Leave to File Attachments and Exhibits to Declarations in Support of Plaintiffs' Motion for a Stay Under 5 U.S.C. § 705 and Preliminary Injunctive Relief with Limited Redactions of Sensitive Personal Information i, 141 Memorandum of Law in Support of Motion,,,,,,,. Document filed by African Communities Together, Cesar Andred A",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-02T03:21:37.630Z"
+    },
+    {
+      "id": "dd3cf92413",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-11-23",
+      "title": "CLINIC v. Rubio: ORDER granting 139 Letter Motion for Leave to File Document. (HEREBY ORDERED by Judge Jeannette A. Vargas)(Text Only Order) (Yin-Olowu,…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-143",
+      "summary": "ORDER granting 139 Letter Motion for Leave to File Document. (HEREBY ORDERED by Judge Jeannette A. Vargas)(Text Only Order) (Yin-Olowu, Tammy) (Entered: 11/23/2026) Document: https://ecf.nysd.uscourts.gov/cgi-bin/show_case_doc?143,657161,,,",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-02T03:21:37.630Z"
+    },
+    {
+      "id": "9161af7c6c",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-11-23",
+      "title": "CLINIC v. Rubio: MOTION for Preliminary Injunction AND STAY UNDER 5 U.S.C. § 705. Document filed by African Communities Together, Cesar Andred Aguirre,…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-140",
+      "summary": "MOTION for Preliminary Injunction AND STAY UNDER 5 U.S.C. § 705. Document filed by African Communities Together, Cesar Andred Aguirre, Wael Ali, Lina Margarita Angulo Penaranda, Juan David Buitrago Cagua, Catholic Legal Immigration Network, Inc., Angela Duro, Maru Mahmud Hassen, Munthaz Mahmud Hassen, Timolyn Ebony Carneja Holt, Sabah Kalsoom Javaid, Salman Hossain Khan, Agnes Kyeremaa, Alessandra",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-02T03:21:37.630Z"
+    },
+    {
       "id": "c8de48c066",
       "status": "rejected",
       "source": "docket-clinic-sdny",
@@ -232,6 +296,22 @@
       "review": "suggest reject",
       "reviewNote": "Covered by the preliminary injunction item (8065982780).",
       "decidedAt": "2026-11-26T15:36:33.402Z"
+    },
+    {
+      "id": "558e42bad0",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-11-20",
+      "title": "CLINIC v. Rubio: FIRST LETTER MOTION for Leave to File Attachments and Exhibits to Declarations in Support of Plaintiffs' Motion for a Stay Under 5…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-139",
+      "summary": "FIRST LETTER MOTION for Leave to File Attachments and Exhibits to Declarations in Support of Plaintiffs' Motion for a Stay Under 5 U.S.C. § 705 and Preliminary Injunctive Relief with Limited Redactions of Sensitive Personal Information in accordance with Federal Rule of Civil Procedure 5.2(e) and Section 10(C)(iii) of the Court's Individual Rules and Practices (Individual Rules) addressed to Judge",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-02T03:21:37.630Z"
     },
     {
       "id": "5a03626057",
