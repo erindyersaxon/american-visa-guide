@@ -31,14 +31,15 @@
         },
         {
           heading: 'Stages',
+          route: true,
           links: [
             { href: '/guide/i130', text: '1: USCIS / I-130' },
             { href: '/guide/i130/rfe', text: 'If you get an RFE', sub: true },
             { href: '/guide/delayed-i130', text: 'If your I-130 is delayed', sub: true },
             { href: '/guide/crba', text: 'If your child is a US citizen (CRBA)', sub: true },
             { href: '/guide/nvc', text: '2: NVC' },
-            { href: '/guide/waiting', text: '3: Waiting for your interview letter' },
-            { href: '/guide/interview-letter', text: '4: Interview letter received' },
+            { href: '/guide/waiting', text: '3: Waiting for the interview letter' },
+            { href: '/guide/interview-letter', text: '4: Interview Letter (IL) received' },
             { href: '/guide/medical', text: '5: Medical' },
             { href: '/guide/interview', text: '6: Interview' },
             { href: '/guide/after-interview', text: '7: After the interview' },
@@ -69,6 +70,7 @@
         },
         {
           heading: 'Steps',
+          route: true,
           links: [
             { href: '/naturalization/paths', text: 'Start: Which path are you on?' },
             { href: '/naturalization/eligibility', text: '1: Check if you can apply' },
@@ -305,18 +307,46 @@
     return path.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   }
 
+  /* A `route: true` group draws its numbered links as stops on one line,
+     like the homepage list: "2: NVC" shows a stop marker, the number in the
+     wordmark serif and the title. Links indented under a stop sit on the
+     line without a marker. */
+  const NUMBERED = /^(\d+): (.+)$/;
+
   function listHTML(section, here) {
     return section.groups.map(function (group) {
-      const items = group.links.map(function (link) {
+      const stops = group.route
+        ? group.links.map(function (l, i) { return NUMBERED.test(l.text || '') ? i : -1; })
+          .filter(function (i) { return i > -1; })
+        : [];
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const items = group.links.map(function (link, i) {
         if (link.group) return '<li class="snav-group">' + link.group + '</li>';
-        const current = clean(link.href) === here ? ' aria-current="page"' : '';
-        const cls = link.sub ? ' class="snav-sub"' : '';
-        return '<li' + cls + '><a href="' + link.href + '"' + current + '>' + link.text + '</a></li>';
+        const isCurrent = clean(link.href) === here;
+        const current = isCurrent ? ' aria-current="page"' : '';
+        const classes = [];
+        if (link.sub) classes.push('snav-sub');
+        let text = link.text;
+        const m = group.route && NUMBERED.exec(link.text);
+        if (m) {
+          classes.push('snav-stop');
+          if (i === first) classes.push('snav-stop--first');
+          if (i === last) classes.push('snav-stop--last');
+          if (isCurrent) classes.push('snav-stop--current');
+          text = '<span class="snav-n"><span class="snav-sr">Stage </span>' + m[1] + '</span>' +
+            '<span class="snav-t">' + m[2] + '</span>';
+        } else if (group.route && i > first && i < last) {
+          classes.push('snav-online');
+        }
+        const cls = classes.length ? ' class="' + classes.join(' ') + '"' : '';
+        return '<li' + cls + '><a href="' + link.href + '"' + current + '>' + text + '</a></li>';
       }).join('');
       const heading = group.heading
         ? '<p class="snav-heading">' + group.heading + '</p>'
         : '';
-      return heading + '<ul class="snav-list" role="list">' + items + '</ul>';
+      const listCls = group.route ? 'snav-list snav-route' : 'snav-list';
+      return heading + '<ul class="' + listCls + '" role="list">' + items + '</ul>';
     }).join('');
   }
 
