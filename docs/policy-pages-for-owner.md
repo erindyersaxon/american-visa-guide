@@ -43,7 +43,7 @@ Eight pages already carry a page-history note (the "What changed" link in their 
 - Whether AI tools help write or check pages, and who reviews what they produce. Readers may ask this.
 - Who else, if anyone, reviews pages before they go live.
 
-## 3. Funding statement (`/funding`): drafted Dec. 2, 2026
+## 3. Funding statement (`/about/funding`): drafted Dec. 2, 2026
 
 Drafted from Erin's answers below and linked from the footer, the About page and the sitemap. Erin to check the wording, in particular "Giving buys no say in what the site says".
 
