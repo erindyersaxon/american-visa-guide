@@ -68,7 +68,7 @@ function citeBlock(urlPath, wrapInContainer) {
     : ` <a href="/data/methodology">How we collect and calculate the data</a>.`
   const note = `<div class="dsx-how">
   <p><strong>Cite and reuse this data.</strong> ${esc(cite)}</p>
-  <p>Licence: <a href="${esc(META.license.url)}" rel="license">${esc(META.license.name)}</a>. You can reuse it with credit. ${download}${method}</p>
+  <p>License: <a href="${esc(META.license.url)}" rel="license">${esc(META.license.name)}</a>. You can reuse it with credit. ${download}${method}</p>
 </div>`
   return wrapInContainer ? `<div class="container">\n${note}\n</div>` : note
 }
