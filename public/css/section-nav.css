@@ -247,3 +247,106 @@ body.has-snav .wrap {
     padding-left: 0;
   }
 }
+
+/* Route line: numbered stages as stops on one line, as on the homepage.
+   The line and markers are drawing only; the number is real text with a
+   hidden "Stage" before it. */
+.snav-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.snav-route {
+  margin-top: 6px;
+  border-top: 2px solid var(--color-ink);
+}
+
+.snav-route > li {
+  position: relative;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.snav-route > .snav-stop::before,
+.snav-route > .snav-online::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-ink);
+}
+
+.snav-route > .snav-stop--first::before { top: 14px; }
+.snav-route > .snav-stop--last::before { bottom: auto; height: 14px; }
+
+.snav-route > .snav-stop::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--color-paper);
+  border: 2px solid var(--color-ink);
+}
+
+.snav-route > .snav-stop--current { background: var(--color-tint); }
+
+.snav-route > .snav-stop--current::after {
+  background: var(--color-mark);
+  border-color: var(--color-mark);
+}
+
+.snav-route.snav-route a {
+  display: flex;
+  gap: 8px;
+  padding: 8px 8px 8px 28px;
+  border-left: 0;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--color-ink);
+  background: none;
+}
+
+.snav-route.snav-route a:hover {
+  background: none;
+}
+
+.snav-route.snav-route a:hover .snav-t,
+.snav-route.snav-route .snav-sub a:hover {
+  text-decoration: underline;
+}
+
+.snav-route.snav-route a[aria-current="page"] {
+  font-weight: 800;
+  background: none;
+}
+
+.snav-route .snav-n {
+  min-width: 16px;
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  color: var(--color-mark);
+  font-variant-numeric: tabular-nums;
+}
+
+.snav-route.snav-route .snav-sub a {
+  padding-left: 52px;
+  font-size: 14px;
+  color: var(--color-ink-muted);
+}
+
+.snav-route.snav-route .snav-sub a::before { content: none; }
+
+.snav-route.snav-route .snav-sub a[aria-current="page"] {
+  color: var(--color-ink);
+  background: var(--color-tint);
+}
