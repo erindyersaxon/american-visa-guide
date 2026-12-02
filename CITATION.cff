@@ -11,6 +11,7 @@ abstract: "Aggregate statistics from timelines that families processing US famil
 url: "https://www.americanvisaguide.com/data"
 repository-code: "https://github.com/erindyersaxon/american-visa-guide"
 license: CC-BY-4.0
+doi: "10.5281/zenodo.24757257"
 keywords:
   - "immigration"
   - "immigrant visa"
