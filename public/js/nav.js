@@ -167,7 +167,7 @@
         <a href="https://ko-fi.com/erinsaidwhat" class="avg-footer__kofi" target="_blank" rel="noopener noreferrer">&#9749; Buy me a coffee</a>
       </div>
     </div>
-    <p class="avg-footer__copyright">&copy; Erin Dyer, American Visa Guide &middot; Text and data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> &middot; <a href="/data/methodology#reuse-hd">How to cite</a></p>
+    <p class="avg-footer__copyright">&copy; Erin Dyer Saxon, American Visa Guide &middot; Text and data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> &middot; <a href="/data/methodology#reuse-hd">How to cite</a></p>
   </div>
 </footer>`;
 

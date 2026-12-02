@@ -4,8 +4,8 @@ message: "If you use this data or guide, please cite it as below."
 type: dataset
 title: "London family immigrant visa timelines: community statistics and official figures"
 authors:
-  - family-names: "Dyer"
-    given-names: "Erin"
+  - family-names: "Saxon"
+    given-names: "Erin Dyer"
     affiliation: "American Visa Guide"
 abstract: "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included."
 url: "https://www.americanvisaguide.com/data"
