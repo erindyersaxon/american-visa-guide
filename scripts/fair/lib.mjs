@@ -253,7 +253,7 @@ const doiUrl = (doi) => (doi ? `https://doi.org/${doi}` : null)
 
 export function citationText(meta, { year, version } = {}) {
   // APA 7 style: Family, G. (Year). Title (Version x) [Data set]. Publisher. URL
-  const authors = meta.creators.map(c => `${c.family}, ${c.given[0]}.`).join(', ')
+  const authors = meta.creators.map(c => `${c.family}, ${c.given.split(/\s+/).map(g => `${g[0]}.`).join(' ')}`).join(', ')
   const y = year ?? new Date().getUTCFullYear()
   const v = version ? ` (Version ${version})` : ''
   const where = meta.concept_doi || meta.doi
