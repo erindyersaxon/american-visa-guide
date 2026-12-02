@@ -7,17 +7,17 @@
  */
 
 :root {
-  --snav-surface: #ffffff;
-  --snav-border: rgba(15, 23, 42, 0.25);
-  --snav-border-soft: rgba(15, 23, 42, 0.12);
-  --snav-text: #475569;
-  --snav-strong: #0f172a;
-  --snav-hover: rgba(71, 85, 105, 0.08);
-  --snav-current: rgba(71, 85, 105, 0.12);
+  --snav-surface: var(--color-card);
+  --snav-border: color-mix(in srgb, var(--color-ink) 25%, transparent);
+  --snav-border-soft: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --snav-text: var(--color-ink-muted);
+  --snav-strong: var(--color-ink);
+  --snav-hover: color-mix(in srgb, var(--color-ink-muted) 8%, transparent);
+  --snav-current: color-mix(in srgb, var(--color-ink-muted) 12%, transparent);
   --snav-rail-width: 270px;
   /* Room the rail takes from the page: width + left gap + breathing room */
   --snav-rail-space: 320px;
-  --snav-font: var(--font-ui, 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --snav-font: var(--font-body);
 }
 
 /* Shared list styles (used in both the rail and the fold-out) */

@@ -810,7 +810,7 @@
 .form-textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #0F172A;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-ink);
 }
 
 .form-input--error,
@@ -823,7 +823,7 @@
 .form-select--error:focus,
 .form-textarea--error:focus {
   border-color: var(--color-destructive);
-  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px #7F1D1D;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-danger);
 }
 
 /* Select arrow */
@@ -972,7 +972,7 @@
 .page-header__eyebrow {
   font-size: var(--text-sm);
   font-weight: var(--font-semibold);
-  color: var(--color-mark, #991B1B);
+  color: var(--color-mark, var(--color-mark));
   margin-bottom: var(--space-3);
 }
 
@@ -980,7 +980,7 @@
 .page-header__title em {
   font-style: italic;
   font-weight: var(--font-medium);
-  color: var(--color-mark, #991B1B);
+  color: var(--color-mark, var(--color-mark));
 }
 
 .page-header__title {

@@ -29,11 +29,12 @@
   <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/main.css?v=20261202a">
-  <link rel="stylesheet" href="/css/components.css?v=20261024c">
-  <link rel="stylesheet" href="/css/nav.css?v=20261202a">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261202a">
+  <link rel="stylesheet" href="/css/main.css?v=20261202b">
+  <link rel="stylesheet" href="/css/components.css?v=20261202b">
+  <link rel="stylesheet" href="/css/nav.css?v=20261202b">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Gloock&family=Instrument+Serif:ital@1&family=Nothing+You+Could+Do&text=TheGuidTHEGUIDAmericanVisLONDUSAbyErin%2Cwithalotofhelpfrommembersinlondonusa%20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202a">
+  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202b">
   <script src="/js/nav.js?v=20261202a" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
@@ -70,7 +71,7 @@
     }
     .home-hero__title em {
       font-style: normal;
-      color: var(--color-mark, #991B1B);
+      color: var(--color-mark, var(--color-mark));
     }
     .home-hero__sub {
       font-size: var(--text-lg);
@@ -116,7 +117,7 @@
       transition: border-color 0.15s ease;
     }
     .nav-card:hover {
-      border-color: var(--color-border-strong, #64748B);
+      border-color: var(--color-border-strong, var(--color-border-strong));
       text-decoration: none;
     }
     .nav-card:focus-visible {
@@ -312,12 +313,12 @@
        wide screens, above it on phones. */
     .home-routes__group {
       display: grid; grid-template-columns: 1fr; gap: 0.4rem;
-      padding: 0.6rem 0; border-top: 1px solid #e2e8f0;
+      padding: 0.6rem 0; border-top: 1px solid var(--color-border);
     }
     .home-routes__group:first-of-type { border-top: 0; padding-top: 0; }
     .home-routes__group-label {
       margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-      text-transform: uppercase; color: #475569;
+      text-transform: uppercase; color: var(--color-ink-muted);
     }
     @media (min-width: 760px) {
       .home-routes__group { grid-template-columns: 11rem 1fr; align-items: center; gap: 1rem; }
@@ -326,12 +327,12 @@
     /* Doubled class: readability.css underlines plain links in main */
     .home-routes.home-routes a {
       display: inline-block; padding: 0.55rem 0.9rem; border-radius: var(--radius-md, 0.375rem);
-      background: #ffffff; border: 1px solid #e2e8f0; color: #1e293b;
+      background: var(--color-card); border: 1px solid var(--color-border); color: var(--color-ink-raised);
       font-weight: 600; font-size: 0.88rem; text-decoration: none;
     }
-    .home-routes.home-routes a:hover, .home-routes.home-routes a:focus-visible { background: #1e293b; border-color: #1e293b; color: #fff; }
+    .home-routes.home-routes a:hover, .home-routes.home-routes a:focus-visible { background: var(--color-ink-raised); border-color: var(--color-ink-raised); color: var(--color-on-ink); }
   </style>
-<link rel="stylesheet" href="/css/readability.css?v=20261024c">
+<link rel="stylesheet" href="/css/readability.css?v=20261202b">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -464,7 +465,7 @@
         <!-- Submit CTA -->
         <div style="background: var(--color-primary-subtle); border: 1px solid var(--color-primary-border); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin-top: var(--space-8); text-align: center;">
           <p id="week-cta-text" style="color: var(--color-text-secondary); font-size: var(--text-sm); margin: 0 0 var(--space-3) 0;">Reached a milestone? Add your dates to help the community.</p>
-          <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-primary); color: #fff; border-radius: var(--radius-md); text-decoration: none; font-size: var(--text-sm); font-weight: var(--font-semibold);">Submit your timeline →</a>
+          <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-primary); color: var(--color-on-ink); border-radius: var(--radius-md); text-decoration: none; font-size: var(--text-sm); font-weight: var(--font-semibold);">Submit your timeline →</a>
         </div>
       </div>
     </section>

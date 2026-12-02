@@ -6,11 +6,11 @@
    ========================================================================== */
 
 .tg-banner {
-  --tg-ink:   #0f172a;
-  --tg-slate: #64748b;
-  --tg-hair:  #cbd5e1;
-  --tg-red:   var(--color-mark, #991B1B);
-  --tg-blue:  #2e4a7d;
+  --tg-ink:   var(--color-ink);
+  --tg-slate: var(--color-border-strong);
+  --tg-hair:  var(--color-border-mid);
+  --tg-red:   var(--color-mark, var(--color-mark));
+  --tg-blue:  var(--color-brand-blue);
 
   container-type: inline-size;
   border: 1px solid var(--tg-hair);
@@ -18,7 +18,7 @@
   max-width: 920px;
   margin-bottom: var(--space-8, 32px);
   text-align: center;
-  background: #f8fafc;
+  background: var(--color-paper);
 }
 
 /* ---- Wordmark row: sparkles · THE ∧ GUIDE · sparkles ---- */

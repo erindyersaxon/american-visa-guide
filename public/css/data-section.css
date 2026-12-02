@@ -12,15 +12,15 @@
 :root { --members: #0F5E66; --members-bg: #EAF2F3; --official: #7A4A12; --official-bg: #F5EEE6; }
 
 /* The one status line */
-.dsx-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 16px; border: 1px solid var(--border, rgba(15,23,42,0.25)); border-left: 4px solid var(--members); border-radius: 10px; background: var(--card-bg, #ffffff); font: 400 16px/1.5 var(--font-ui, 'Public Sans', system-ui, sans-serif); margin: 0 0 40px; }
+.dsx-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; padding: 12px 16px; border: 1px solid var(--border, color-mix(in srgb, var(--color-ink) 25%, transparent)); border-left: 4px solid var(--members); border-radius: 10px; background: var(--card-bg, var(--color-card)); font: 400 16px/1.5 var(--font-ui, 'Public Sans', system-ui, sans-serif); margin: 0 0 40px; }
 .dsx-status__dot { width: 10px; height: 10px; border-radius: 50%; background: #B45309; flex: none; }
-.dsx-status__text { flex: 1 1 240px; color: var(--text-primary, #0f172a); }
+.dsx-status__text { flex: 1 1 240px; color: var(--text-primary, var(--color-ink)); }
 .dsx-status__text strong { font-weight: 700; }
 
 /* Links: underlined, a 44px-high hit area, and a clear focus ring */
 .dsx a.dsx-go { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .dsx a.dsx-go--members { color: var(--members); }
-.dsx a:focus-visible { outline: 3px solid #0F172A; outline-offset: 3px; border-radius: 4px; }
+.dsx a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; border-radius: 4px; }
 
 .dsx-tag { display: inline-flex; align-items: center; gap: 6px; font: 700 13px/1 var(--font-ui, 'Public Sans', system-ui, sans-serif); letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; margin-bottom: 8px; }
 .dsx-tag svg { width: 14px; height: 14px; }
@@ -29,29 +29,29 @@
 
 .dsx-group { margin-top: 0; }
 .dsx-group + .dsx-group { margin-top: 48px; }
-.dsx-group > p { color: var(--text-secondary, #475569); max-width: 80ch; margin: 0 0 16px; }
+.dsx-group > p { color: var(--text-secondary, var(--color-ink-muted)); max-width: 80ch; margin: 0 0 16px; }
 
 /* Page list: one row per page, like the guide's stage table, but a list,
    because it's a set of links rather than a grid of data. */
-.dsx-pages { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border, rgba(15,23,42,0.25)); border-radius: 10px; overflow: hidden; background: var(--card-bg, #ffffff); }
-.dsx-pages li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border-subtle, rgba(15,23,42,0.12)); }
+.dsx-pages { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border, color-mix(in srgb, var(--color-ink) 25%, transparent)); border-radius: 10px; overflow: hidden; background: var(--card-bg, var(--color-card)); }
+.dsx-pages li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border-subtle, color-mix(in srgb, var(--color-ink) 12%, transparent)); }
 .dsx-pages li:first-child { border-top: 0; }
-.dsx-pages li:nth-child(even) { background: rgba(15,23,42,0.025); }
+.dsx-pages li:nth-child(even) { background: color-mix(in srgb, var(--color-ink) 2.5%, transparent); }
 .dsx-pages a { font: 700 17px/1.35 var(--font-ui, 'Public Sans', system-ui, sans-serif); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; justify-self: start; }
 .dsx-pages--members a { color: var(--members); }
 .dsx-pages--official a { color: var(--official); }
-.dsx-pages .dsx-desc { grid-column: 1; margin: 0; font-size: 15px; color: var(--text-secondary, #475569); }
-.dsx-pages .dsx-when { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 14px; color: var(--text-secondary, #475569); text-align: right; max-width: 18ch; }
+.dsx-pages .dsx-desc { grid-column: 1; margin: 0; font-size: 15px; color: var(--text-secondary, var(--color-ink-muted)); }
+.dsx-pages .dsx-when { grid-column: 2; grid-row: 1 / span 2; margin: 0; font-size: 14px; color: var(--text-secondary, var(--color-ink-muted)); text-align: right; max-width: 18ch; }
 @media (max-width: 600px) {
   .dsx-pages li { grid-template-columns: 1fr; }
   .dsx-pages .dsx-when { grid-column: 1; grid-row: auto; text-align: left; max-width: none; }
 }
-.dsx-how { overflow-wrap: anywhere; margin-top: 48px; padding: 16px 18px; border-radius: 10px; background: #EEF1F5; font-size: 15px; color: #334155; }
-.dsx-how strong { color: var(--text-primary, #0f172a); }
-.dsx-how a { color: #0F172A; }
+.dsx-how { overflow-wrap: anywhere; margin-top: 48px; padding: 16px 18px; border-radius: 10px; background: #EEF1F5; font-size: 15px; color: var(--color-ink-soft); }
+.dsx-how strong { color: var(--text-primary, var(--color-ink)); }
+.dsx-how a { color: var(--color-ink); }
 
 /* Source line under each topic page's heading */
-.dsx-source { font: 400 15px/1.5 var(--font-ui, 'Public Sans', sans-serif); color: #475569; margin: 4px 0 24px; max-width: 80ch; }
+.dsx-source { font: 400 15px/1.5 var(--font-ui, 'Public Sans', sans-serif); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }
 
 /* ---------- Part 2: data page styles (moved from data.html) ---------- */
     /* Accessibility: Skip link */
@@ -386,7 +386,7 @@
     .od-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
     .od-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
     .od-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-    .od-tip { position: absolute; z-index: 50; display: none; pointer-events: none; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay, 0 1px 2px rgba(15,23,42,.08)); padding: 8px 10px; font-size: 14px; color: var(--color-text-secondary); max-width: 240px; }
+    .od-tip { position: absolute; z-index: 50; display: none; pointer-events: none; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay, 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent)); padding: 8px 10px; font-size: 14px; color: var(--color-text-secondary); max-width: 240px; }
     .od-tip__title { font-weight: 600; color: var(--color-text-muted); margin-bottom: 4px; }
     .od-tip__row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
     .od-tip__row strong { color: var(--color-text); font-variant-numeric: tabular-nums; }
@@ -415,20 +415,20 @@
     }
 
   /* "On this page" box; page-contents.js adds a Contents button once it scrolls away */
-  .toc.otp { background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:16px 20px; margin:0 0 40px; }
-  .otp__hd { margin:0 0 8px; font-size:14px; font-weight:700; color:#0f172a; }
+  .toc.otp { background:var(--color-card); border:1px solid var(--color-border); border-radius:8px; padding:16px 20px; margin:0 0 40px; }
+  .otp__hd { margin:0 0 8px; font-size:14px; font-weight:700; color:var(--color-ink); }
   .otp ol { margin:0; padding-left:1.2rem; columns:2 15rem; column-gap:2rem; }
   .otp li { margin:0 0 6px; font-size:15px; line-height:1.4; break-inside:avoid; }
-  .otp.otp a { color:#0f172a; text-decoration:underline; text-underline-offset:2px; }
+  .otp.otp a { color:var(--color-ink); text-decoration:underline; text-underline-offset:2px; }
 
 /* ---------- Part 3: topic page header and previous/next ---------- */
 .dsx-hero .dsx-tag { margin-top: 8px; }
-.dsx-h1 { font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; color: #0f172a; margin: 4px 0 10px; }
+.dsx-h1 { font-family: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; font-weight: 700; font-size: clamp(32px, 7vw, 52px); line-height: 1.05; color: var(--color-ink); margin: 4px 0 10px; }
 .stage-prevnext { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 48px 0 24px; }
-.stage-prevnext a { display: block; background: #fff; border: 1px solid rgba(15,23,42,0.25); border-radius: 10px; padding: 14px 16px; color: #0f172a; font-weight: 600; text-decoration: none; min-height: 44px; }
-.stage-prevnext a:hover { border-color: #0f172a; }
-.stage-prevnext a:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
-.stage-prevnext small { display: block; font-size: 13px; font-weight: 500; color: #475569; margin-bottom: 2px; }
+.stage-prevnext a { display: block; background: var(--color-card); border: 1px solid color-mix(in srgb, var(--color-ink) 25%, transparent); border-radius: 10px; padding: 14px 16px; color: var(--color-ink); font-weight: 600; text-decoration: none; min-height: 44px; }
+.stage-prevnext a:hover { border-color: var(--color-ink); }
+.stage-prevnext a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.stage-prevnext small { display: block; font-size: 13px; font-weight: 500; color: var(--color-ink-muted); margin-bottom: 2px; }
 .stage-prevnext .next { text-align: right; grid-column: 2; }
 @media (max-width: 600px) {
   .stage-prevnext { grid-template-columns: 1fr; }

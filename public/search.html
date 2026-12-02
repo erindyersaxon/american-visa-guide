@@ -11,46 +11,47 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css?v=20261202a">
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/article-base.css?v=20261025c">
-  <link rel="stylesheet" href="/css/nav.css?v=20261202a">
+  <link rel="stylesheet" href="/css/article-base.css?v=20261202b">
+  <link rel="stylesheet" href="/css/nav.css?v=20261202b">
   <script src="/js/nav.js?v=20261202a" defer></script>
-  <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
-  <link rel="stylesheet" href="/css/readability.css?v=20261024c">
+  <link rel="stylesheet" href="/css/guide-article.css?v=20261202b">
+  <link rel="stylesheet" href="/css/readability.css?v=20261202b">
   <!-- Built at deploy time by scripts/build-search.mjs -->
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
   <style>
     /* Pagefind's own UI, set to the site's slate palette */
     #search {
       --pagefind-ui-scale: 0.9;
-      --pagefind-ui-primary: #0f172a;
-      --pagefind-ui-text: #0f172a;
-      --pagefind-ui-background: #ffffff;
-      --pagefind-ui-border: #cbd5e1;
-      --pagefind-ui-tag: #f1f5f9;
+      --pagefind-ui-primary: var(--color-ink);
+      --pagefind-ui-text: var(--color-ink);
+      --pagefind-ui-background: var(--color-card);
+      --pagefind-ui-border: var(--color-border-mid);
+      --pagefind-ui-tag: var(--color-tint);
       --pagefind-ui-border-width: 1px;
       --pagefind-ui-border-radius: 6px;
       --pagefind-ui-font: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     }
     /* Doubled class: readability.css styles plain links in main */
-    #search .pagefind-ui__result-link.pagefind-ui__result-link { color: #0f172a; text-decoration: underline; text-underline-offset: 2px; }
-    #search .pagefind-ui__result-excerpt { color: #334155; max-width: 72ch; }
+    #search .pagefind-ui__result-link.pagefind-ui__result-link { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; }
+    #search .pagefind-ui__result-excerpt { color: var(--color-ink-soft); max-width: 72ch; }
     #search mark { background: #fef3c7; color: inherit; }
-    #search .pagefind-ui__search-input:focus { outline: 3px solid #0f172a; outline-offset: 2px; }
+    #search .pagefind-ui__search-input:focus { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 
     .search-common { margin: 0 0 1.75rem; }
     .search-common__label { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; }
     .search-common ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
     .search-common button {
       min-height: 36px; padding: 0 0.85rem;
-      border: 1px solid #cbd5e1; border-radius: 999px; background: #ffffff;
-      font: 500 0.875rem/1 'Public Sans', system-ui, sans-serif; color: #0f172a; cursor: pointer;
+      border: 1px solid var(--color-border-mid); border-radius: 999px; background: var(--color-card);
+      font: 500 0.875rem/1 'Public Sans', system-ui, sans-serif; color: var(--color-ink); cursor: pointer;
     }
-    .search-common button:hover { border-color: #64748b; }
-    .search-common button:focus-visible { outline: 3px solid #0f172a; outline-offset: 2px; }
+    .search-common button:hover { border-color: var(--color-border-strong); }
+    .search-common button:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 2px; }
     .search-common[hidden] { display: none; }
 
-    .search-fallback { margin-top: 1.5rem; font-size: 0.95rem; color: #334155; }
+    .search-fallback { margin-top: 1.5rem; font-size: 0.95rem; color: var(--color-ink-soft); }
   </style>
 </head>
 <body>
