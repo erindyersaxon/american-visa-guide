@@ -27,7 +27,9 @@
 <style>
   /* Readable measure and spacing for the methods text */
   .dmeth .content-section h2 { margin: 0 0 12px; }
-  .dmeth .content-section p, .dmeth .content-section li { max-width: 68ch; line-height: 1.6; overflow-wrap: anywhere; }
+  .dmeth .content-section p, .dmeth .content-section li { max-width: 80ch; line-height: 1.6; overflow-wrap: anywhere; }
+  /* 80 characters a line: the WCAG 1.4.8 upper limit, wide enough to use a desktop screen. */
+  .dmeth .dsx-source { max-width: 80ch; }
   .dmeth .content-section p { margin: 0 0 16px; }
   /* The site resets list-style to none. Put bullets and numbers back here:
      they show the reader where each point starts, and Safari/VoiceOver only
@@ -37,13 +39,13 @@
   .dmeth .content-section ol { list-style: decimal outside; }
   .dmeth .content-section li { display: list-item; margin-bottom: 10px; padding-left: 4px; }
   .dmeth .content-section li::marker { color: #0F5E66; font-weight: 700; }
-  .dmeth .in-short { background: #EEF1F5; border-radius: 10px; padding: 16px 18px 4px; margin-bottom: 8px; max-width: 72ch; }
+  .dmeth .in-short { background: #EEF1F5; border-radius: 10px; padding: 16px 20px 4px; margin-bottom: 8px; }
   .dmeth .in-short h2 { font-size: 20px; }
   /* The sources table scrolls inside its own box on small screens instead of
      widening the page (WCAG 1.4.10 Reflow). */
   .dmeth .table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; margin: 0 0 16px; }
   .dmeth .table-wrap:focus-visible { outline: 3px solid #0F5E66; outline-offset: 2px; }
-  .dmeth table { border-collapse: collapse; width: 100%; min-width: 520px; max-width: 720px; font-size: 15px; }
+  .dmeth table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 16px; }
   .dmeth caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
   .dmeth th, .dmeth td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #CBD5E1; }
 </style>
