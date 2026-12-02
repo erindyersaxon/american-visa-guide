@@ -42,7 +42,7 @@
   }
   function addYears(d, n) {
     const r = new Date(Date.UTC(d.getUTCFullYear() + n, d.getUTCMonth(), d.getUTCDate()));
-    // February 29 anniversaries fall on March 1 in non-leap years
+    // Feb. 29 anniversaries fall on March 1 in non-leap years
     return r;
   }
   function addMonths(d, n) {

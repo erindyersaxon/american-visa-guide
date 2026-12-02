@@ -23,6 +23,7 @@
     "security",
     "dualuse",
     "confusions",
+    "page-history",
     "footer-placeholder"
   ],
   "interview/221g/administrative-processing.html": [
@@ -32,6 +33,7 @@
     "dualuse",
     "prepare",
     "sources",
+    "page-history",
     "footer-placeholder"
   ],
   "interview/221g/domicile.html": [
@@ -42,6 +44,7 @@
     "when-to-do-what",
     "evidence",
     "sources",
+    "page-history",
     "footer-placeholder"
   ],
   "interview/221g/history-worksheet.html": [
@@ -121,6 +124,7 @@
     "reinterview",
     "handed",
     "waiting",
+    "page-history",
     "footer-placeholder"
   ],
   "guide/delayed-i130/mandamus.html": [
@@ -130,6 +134,7 @@
     "steps",
     "risks",
     "sources",
+    "page-history",
     "footer-placeholder"
   ],
   "public-charge/statement.html": [
@@ -286,6 +291,7 @@
     "before",
     "outcomes",
     "sources",
+    "page-history",
     "footer-placeholder"
   ],
   "interview/visa-pause.html": [
@@ -301,6 +307,7 @@
     "notmean",
     "do",
     "read",
+    "page-history",
     "footer-placeholder"
   ],
   "guide/i130/rfe.html": [
@@ -318,6 +325,7 @@
     "online-or-mail",
     "after",
     "sources",
+    "page-history",
     "footer-placeholder"
   ]
 }

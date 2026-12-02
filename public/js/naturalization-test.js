@@ -5,9 +5,9 @@
 
    2025 civics test: USCIS, "128 Civics Questions and Answers (2025
      version)", M-1778 (09/25). For Form N-400 filed on or after
-     October 20, 2025: up to 20 questions asked, 12 correct to pass.
+     Oct. 20, 2025: up to 20 questions asked, 12 correct to pass.
      Checked against "One Nation, One People: The USCIS 2025 Civics
-     Test Study Guide" (M-1175). Applicants who filed before October 20,
+     Test Study Guide" (M-1175). Applicants who filed before Oct. 20,
      2025 take the 2008 test; the page links to USCIS for that list
      rather than reproducing it.
 
