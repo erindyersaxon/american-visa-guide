@@ -64,7 +64,7 @@
   function readMonths(tableId) {
     var rows = document.querySelectorAll('#' + tableId + ' tbody tr');
     return Array.prototype.map.call(rows, function (tr) {
-      var label = tr.querySelector('th').textContent.trim(); // "Feb 2026"
+      var label = tr.querySelector('th').textContent.trim(); // "February 2026"
       var tds = tr.querySelectorAll('td');
       return { label: label, m: label.slice(0, 3), year: label.slice(-4), pause: num(tds[0]), other: num(tds[1]) };
     });
@@ -73,7 +73,7 @@
   function readLondon(tableId) {
     var rows = document.querySelectorAll('#' + tableId + ' tbody tr');
     return Array.prototype.map.call(rows, function (tr) {
-      var label = tr.querySelector('th').textContent.trim(); // "Feb 2026"
+      var label = tr.querySelector('th').textContent.trim(); // "February 2026"
       var tds = tr.querySelectorAll('td');
       return { label: label, m: label.slice(0, 3), year: label.slice(-4), spouse: num(tds[0]), ir1: num(tds[1]), cr1: num(tds[2]) };
     });
@@ -264,9 +264,9 @@
       ]);
     });
     if (pauseStart > 0) {
-      var px = f.pad.left + slot * pauseStart + slot * 0.6; // 21 January sits ~two-thirds into January
+      var px = f.pad.left + slot * pauseStart + slot * 0.6; // Jan. 21 sits ~two-thirds into January
       el('line', { x1: px, x2: px, y1: f.pad.top - 14, y2: f.pad.top + f.ih, class: 'od-annot' }, f.svg);
-      text(f.svg, px - 4, f.pad.top - 18, 'Pause from 21 Jan 2026', 'od-annot-label', 'end');
+      text(f.svg, px - 4, f.pad.top - 18, 'Pause from Jan. 21, 2026', 'od-annot-label', 'end');
     }
     var last = data[data.length - 1];
     var lx = f.pad.left + slot * (data.length - 1) + slot / 2;

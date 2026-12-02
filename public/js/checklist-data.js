@@ -55,7 +55,7 @@ var AVG_DOCS = {
   {
    "key": "financial",
    "title": "Financial documents (I-864 affidavit of support)",
-   "note": "For NVC and beyond. The petitioner and every joint sponsor each need their own set. The codes (P01, J01) are the file names in the public charge <a href=\"/public-charge/evidence#deliverables\">evidence pack</a>: one labelled PDF per row."
+   "note": "For NVC and beyond. The petitioner and every joint sponsor each need their own set. The codes (P01, J01) are the file names in the public charge <a href=\"/public-charge/evidence#deliverables\">evidence pack</a>: one labeled PDF per row."
   },
   {
    "key": "beneficiary",
@@ -181,7 +181,7 @@ var AVG_DOCS = {
     "medical": "yes",
     "interview": "yes"
    },
-   "note": "Certified copy from the civil registry, timely registered. A church or ceremony certificate, or a marriage licence, is not enough (6 USCIS-PM B.6(C)(1)). Required for all spouse petitions at all stages.",
+   "note": "Certified copy from the civil registry, timely registered. A church or ceremony certificate, or a marriage license, is not enough (6 USCIS-PM B.6(C)(1)). Required for all spouse petitions at all stages.",
    "items": [
     {
      "list": "binder",
@@ -349,7 +349,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Wet-signed (not digital). Each sponsor completes separately. 08/24/26 edition from 1 October 2026; signing authorizes a credit check, so lift any credit freeze or be ready to.",
+   "note": "Wet-signed (not digital). Each sponsor completes separately. 08/24/26 edition from Oct. 1, 2026; signing authorizes a credit check, so lift any credit freeze or be ready to.",
    "items": [
     {
      "list": "nvc",
@@ -359,7 +359,7 @@ var AVG_DOCS = {
     {
      "list": "binder",
      "id": "s3-1",
-     "label": "<strong>Form I-864, Petitioner</strong>, does not need to be the wet signed original; a printed copy is fine. Any I-864 signed from 1 October 2026 must be the <strong>08/24/26</strong> edition"
+     "label": "<strong>Form I-864, Petitioner</strong>, does not need to be the wet signed original; a printed copy is fine. Any I-864 signed from Oct. 1, 2026, must be the <strong>08/24/26</strong> edition"
     }
    ]
   },
@@ -631,7 +631,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "cond"
    },
-   "note": "If anyone is self-employed (petitioner, joint sponsor or you): the full tax return with every schedule, 12 months of bank statements (from the business account if there is one), the state business registration or licence, and proof the business trades, such as a website, recent invoices, client contracts, Forms 1099 or a Better Business Bureau profile. See <a href=\"/public-charge/evidence#self-employed\">if anyone is self-employed</a>.",
+   "note": "If anyone is self-employed (petitioner, joint sponsor or you): the full tax return with every schedule, 12 months of bank statements (from the business account if there is one), the state business registration or license, and proof the business trades, such as a website, recent invoices, client contracts, Forms 1099 or a Better Business Bureau profile. See <a href=\"/public-charge/evidence#self-employed\">if anyone is self-employed</a>.",
    "items": [
     {
      "list": "nvc",
@@ -723,7 +723,7 @@ var AVG_DOCS = {
     {
      "list": "binder",
      "id": "s3-11",
-     "label": "<strong>Intent to re-establish US domicile</strong>, if the petitioner lives abroad: dated statement of intent, US job offer or transfer, the US address arranged (accommodation with family or friends counts), moving or shipping quotation, US bank account opened or funds transferred, school or childcare enquiries, Social Security number application, job applications. The petitioner must be resident in the US, or arriving, no later than the date the beneficiary immigrates."
+     "label": "<strong>Intent to re-establish US domicile</strong>, if the petitioner lives abroad: dated statement of intent, US job offer or transfer, the US address arranged (accommodation with family or friends counts), moving or shipping quotation, US bank account opened or funds transferred, school or childcare inquiries, Social Security number application, job applications. The petitioner must be resident in the US, or arriving, no later than the date the beneficiary immigrates."
     }
    ]
   },
@@ -761,12 +761,12 @@ var AVG_DOCS = {
     "medical": "cond",
     "interview": "yes"
    },
-   "note": "Draft the statement at NVC from the I-864 figures, and finish it while you wait for the interview letter. If the panel physician records a condition, add how you manage it, its US cost and who pays. Written statement plus a labelled evidence pack. Treat both as mandatory, even though the embassy calls the statement voluntary. The pack is every row on this page with a file code: P for the petitioner, J for a joint sponsor, B for you. Upload it to CEAC and email it at least five working days before the interview, and print it for the binder. See the <a href=\"/public-charge/evidence#deliverables\">evidence pack</a> and the <a href=\"/public-charge/statement\">statement builder</a>.",
+   "note": "Draft the statement at NVC from the I-864 figures, and finish it while you wait for the interview letter. If the panel physician records a condition, add how you manage it, its US cost and who pays. Written statement plus a labeled evidence pack. Treat both as mandatory, even though the embassy calls the statement voluntary. The pack is every row on this page with a file code: P for the petitioner, J for a joint sponsor, B for you. Upload it to CEAC and email it at least five working days before the interview, and print it for the binder. See the <a href=\"/public-charge/evidence#deliverables\">evidence pack</a> and the <a href=\"/public-charge/statement\">statement builder</a>.",
    "items": [
     {
      "list": "binder",
      "id": "s3-10",
-     "label": "<strong>Public Charge Statement and evidence pack</strong>: treat both as mandatory, even though the embassy calls the statement voluntary. The pack holds one labelled PDF per document: 00 for the statement, P for the petitioner (tax returns, payslips, bank statements, health insurance, housing), J for any joint sponsor, B for you (CV, diplomas, bank statements in every country, savings, property, health insurance quote). Upload it to your case in CEAC <em>and</em> email the same files to <a href=\"mailto:LNDIVSubmissions@state.gov\">LNDIVSubmissions@state.gov</a> with your case number in the subject line, at least five working days before your interview. See <a href=\"/public-charge/evidence#deliverables\">the evidence pack</a> and the <a href=\"/public-charge-statement\">statement builder</a>."
+     "label": "<strong>Public Charge Statement and evidence pack</strong>: treat both as mandatory, even though the embassy calls the statement voluntary. The pack holds one labeled PDF per document: 00 for the statement, P for the petitioner (tax returns, payslips, bank statements, health insurance, housing), J for any joint sponsor, B for you (CV, diplomas, bank statements in every country, savings, property, health insurance quote). Upload it to your case in CEAC <em>and</em> email the same files to <a href=\"mailto:LNDIVSubmissions@state.gov\">LNDIVSubmissions@state.gov</a> with your case number in the subject line, at least five working days before your interview. See <a href=\"/public-charge/evidence#deliverables\">the evidence pack</a> and the <a href=\"/public-charge-statement\">statement builder</a>."
     },
     {
      "list": "binder",
@@ -1510,7 +1510,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Degree certificates, diplomas, transcripts and professional licences. Optional: a US credential evaluation stating the US equivalent of your degree.",
+   "note": "Degree certificates, diplomas, transcripts and professional licenses. Optional: a US credential evaluation stating the US equivalent of your degree.",
    "items": []
   },
   {
@@ -1580,7 +1580,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "A quote for your age and ZIP code from <a href=\"https://www.healthcare.gov/see-plans/\" target=\"_blank\" rel=\"noopener noreferrer\">healthcare.gov</a>. It needs no application or SSN, and a travel policy does not answer this. If the petitioner&rsquo;s health plan will cover you, send proof of that coverage instead. Say when the cover starts and what covers you until then. Losing NHS cover when you move is a qualifying life event, so you can join a plan outside the usual enrolment window: the petitioner&rsquo;s employer plan, a marketplace plan, or your own employer&rsquo;s plan once you start work. Employer plans differ in cost and rules, and some need you in the US, or a Social Security Number, before they add you.",
+   "note": "A quote for your age and ZIP code from <a href=\"https://www.healthcare.gov/see-plans/\" target=\"_blank\" rel=\"noopener noreferrer\">healthcare.gov</a>. It needs no application or SSN, and a travel policy does not answer this. If the petitioner&rsquo;s health plan will cover you, send proof of that coverage instead. Say when the cover starts and what covers you until then. Losing NHS cover when you move is a qualifying life event, so you can join a plan outside the usual enrollment window: the petitioner&rsquo;s employer plan, a marketplace plan, or your own employer&rsquo;s plan once you start work. Employer plans differ in cost and rules, and some need you in the US, or a Social Security Number, before they add you.",
    "items": []
   },
   {
@@ -1636,7 +1636,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "cond"
    },
-   "note": "Only if English is not your first language: a qualification taught in English, a test result, or enrolment in English classes.",
+   "note": "Only if English is not your first language: a qualification taught in English, a test result, or enrollment in English classes.",
    "items": []
   },
   {

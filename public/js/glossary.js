@@ -20,7 +20,7 @@
     { term: 'I-130', full: 'Petition for Alien Relative', def: 'The form the US citizen or permanent resident files with USCIS to prove the family relationship. Approval moves the case to NVC.', match: 'I-130' },
     { term: 'I-130A', full: 'Supplemental Information for Spouse Beneficiary', def: 'Filed with an I-130 for a spouse. Gives the beneficiary\'s address and employment history.', match: 'I-130A' },
     { term: 'I-864', full: 'Affidavit of Support', def: 'The sponsor\'s legally binding promise to support the immigrant, with proof of income. Filed at NVC.', match: 'I-864' },
-    { term: 'I-864A', full: 'Contract Between Sponsor and Household Member', def: 'Lets a household member\'s income count towards the sponsor\'s I-864.', match: 'I-864A' },
+    { term: 'I-864A', full: 'Contract Between Sponsor and Household Member', def: 'Lets a household member\'s income count toward the sponsor\'s I-864.', match: 'I-864A' },
     { term: 'DS-260', full: 'Immigrant Visa Electronic Application', def: 'The beneficiary\'s visa application, completed online in CEAC during the NVC stage.', match: 'DS-260' },
     { term: 'I-751', full: 'Petition to Remove Conditions on Residence', def: 'Filed by CR1 and CR2 holders before the 2-year conditional green card expires.', match: 'I-751' },
     { term: 'N-400', full: 'Application for Naturalization', def: 'The form a permanent resident files to become a US citizen.', match: 'N-400' },
@@ -54,8 +54,8 @@
     { term: 'IR', full: 'Immediate Relative', def: 'Spouses, unmarried children under 21 and parents of US citizens. No annual cap.', match: 'IR' },
     { term: 'CR1 / IR1', full: 'Conditional or 10-year resident spouse', def: 'CR1 if married under 2 years when you enter the US (2-year green card); IR1 if 2 years or more (10-year green card).', match: 'CR1' },
     { term: 'F categories', full: 'Family Preference (F1, F2A, F2B, F3, F4)', def: 'Capped categories. The priority date must be current on the Visa Bulletin before a visa can be issued.' },
-    { term: 'F2A', full: 'Spouses and children under 21 of permanent residents', def: 'A capped family category, so the case waits for its priority date on the Visa Bulletin. Becomes an immediate relative case if the petitioner naturalises.', match: 'F2A' },
-    { term: 'F2B', full: 'Unmarried sons and daughters, 21 or older, of permanent residents', def: 'A capped family category, usually with a wait of several years. Moves to F1 if the petitioner naturalises.', match: 'F2B' },
+    { term: 'F2A', full: 'Spouses and children under 21 of permanent residents', def: 'A capped family category, so the case waits for its priority date on the Visa Bulletin. Becomes an immediate relative case if the petitioner naturalizes.', match: 'F2A' },
+    { term: 'F2B', full: 'Unmarried sons and daughters, 21 or older, of permanent residents', def: 'A capped family category, usually with a wait of several years. Moves to F1 if the petitioner naturalizes.', match: 'F2B' },
 
     // Visa Bulletin
     { term: 'Visa Bulletin', full: '', def: 'The State Department\'s monthly list of cut-off dates for each capped category and country. A case moves forward when its priority date is earlier than the date shown.' },

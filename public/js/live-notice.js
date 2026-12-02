@@ -21,7 +21,7 @@
     if (location.pathname.replace(/\.html$/, '') === '/news') return '';
     const id = opts && opts.withId ? ' id="interview-cancellations"' : '';
     return `
-    <p class="live-note"${id}><a href="/news#c21373f918">Latest London update (16–26 November)</a>: rebooked interviews keep getting approved; no first interview letters yet.</p>`;
+    <p class="live-note"${id}><a href="/news#c21373f918">Latest London update (Nov. 16–26)</a>: rebooked interviews keep getting approved; no first interview letters yet.</p>`;
   }
 
   const PAGE_CSS = `

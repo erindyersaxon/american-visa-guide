@@ -14,7 +14,7 @@
     { key: 'dating', title: 'Getting to know each other', optional: false,
       layers: ['Flights and boarding passes', 'Hotel bookings', 'Photos from each visit'] },
     { key: 'engaged', title: 'Engagement', optional: false,
-      layers: ['Photos of the engagement', 'Marriage licence or notice of marriage'] },
+      layers: ['Photos of the engagement', 'Marriage license or notice of marriage'] },
     { key: 'wedding', title: 'Wedding', optional: false,
       layers: ['Payments to the venue and suppliers', 'Photos with your guests', 'Marriage certificate'] },
     { key: 'home', title: 'Living together', optional: true,

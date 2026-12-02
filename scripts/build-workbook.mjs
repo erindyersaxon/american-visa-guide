@@ -88,7 +88,7 @@ function addBoxes(book) {
   });
   sheet.getCell('C1').value = 'You must arrive in the US before your goods. List what is in each box, in English: never "Miscellaneous" or "Contents unknown".';
   headerRow(sheet, 5, ['Box no.', 'Room', 'Contents', 'Purchased', 'Country of purchase', 'Owned a year or more?',
-    'Declare separately?', 'Value or purchase price', 'Replacement value', 'Weight (lbs)', 'Box size (inches)', 'Colour code', 'Packed']);
+    'Declare separately?', 'Value or purchase price', 'Replacement value', 'Weight (lbs)', 'Box size (inches)', 'Color code', 'Packed']);
   for (let r = 6; r < 6 + BOX_ROWS; r++) {
     sheet.getCell(`D${r}`).numFmt = 'mmm yyyy';
     sheet.getCell(`F${r}`).value = { formula: `IF(OR(D${r}="",$B$1=""),"",IF(EDATE(D${r},12)<=$B$1,"Yes","No"))` };

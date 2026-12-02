@@ -419,7 +419,7 @@
       target.appendChild(el('p', { className: 'cdr-note', text: 'Not pasted: ' + missing.join(', ') + '. Paste those too to see everything.' }));
     }
     if (s.unreadable) {
-      target.appendChild(el('p', { className: 'cdr-note', text: 'Part of what you pasted was not case data we recognise, so we skipped it.' }));
+      target.appendChild(el('p', { className: 'cdr-note', text: 'Part of what you pasted was not case data we recognize, so we skipped it.' }));
     }
   }
 
