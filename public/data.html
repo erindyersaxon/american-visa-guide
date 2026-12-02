@@ -19,12 +19,86 @@
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/stage.css?v=20261129hl">
 <link rel="stylesheet" href="/css/nav.css?v=20261115b">
-<script src="/js/nav.js?v=20261129hl" defer></script>
+<script src="/js/nav.js?v=20261202fair2" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
-<script src="/js/section-nav.js?v=20261129hl" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261202fair2" data-section="data" defer></script>
 <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "@id": "https://www.americanvisaguide.com/data#catalog",
+  "name": "London family visa data",
+  "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
+  "url": "https://www.americanvisaguide.com/data",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer Saxon",
+      "givenName": "Erin Dyer",
+      "familyName": "Saxon",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "Interview letter batches from the US Embassy London",
+      "url": "https://www.americanvisaguide.com/data/interview-letters"
+    },
+    {
+      "@type": "Dataset",
+      "name": "London family visa wait times by step",
+      "url": "https://www.americanvisaguide.com/data/wait-times"
+    },
+    {
+      "@type": "Dataset",
+      "name": "London family visa interview outcomes and passport return",
+      "url": "https://www.americanvisaguide.com/data/interviews"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Form I-130 receipts, decisions and processing times across the US",
+      "url": "https://www.americanvisaguide.com/data/i130-us"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Family immigrant visas issued at US Embassy London and worldwide",
+      "url": "https://www.americanvisaguide.com/data/family-visas"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Member I-130 approval times compared with USCIS figures",
+      "url": "https://www.americanvisaguide.com/data/tracker-vs-uscis"
+    }
+  ]
+}
+</script>
+<!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -88,8 +162,14 @@
   </section>
 
   <div class="dsx-how">
-    <strong>Where the numbers come from.</strong> Pages marked "From members" use timelines London families share with us. Pages marked "From official reports" use figures from USCIS and the State Department. Every page says when it was last updated. Waiting yourself? <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Share your timeline</a> and help the next family.
+    <strong>Where the numbers come from.</strong> Pages marked "From members" use timelines London families share with us. Pages marked "From official reports" use figures from USCIS and the State Department. Every page says when it was last updated. <a href="/data/methodology">How the data works</a> explains the methods. Waiting yourself? <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Share your timeline</a> and help the next family.
   </div>
+<!-- fair:cite -->
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+<!-- /fair:cite -->
 </main>
 </div>
 <div id="footer-placeholder"></div>

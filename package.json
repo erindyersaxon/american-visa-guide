@@ -11,7 +11,9 @@
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",
     "build:search": "node scripts/build-search.mjs",
-    "build:workbook": "node scripts/build-workbook.mjs"
+    "build:workbook": "node scripts/build-workbook.mjs",
+    "build:fair": "node scripts/fair/build-fair.mjs",
+    "export:data": "node scripts/fair/export-dataset.mjs"
   },
   "dependencies": {
     "express": "^4.18.4"

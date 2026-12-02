@@ -19,11 +19,75 @@
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
   <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
   <link rel="stylesheet" href="/css/nav.css?v=20261115b">
-  <script src="/js/nav.js?v=20261129hl" defer></script>
+  <script src="/js/nav.js?v=20261202fair2" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
-<script src="/js/section-nav.js?v=20261129hl" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261202fair2" data-section="data" defer></script>
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "London family visa interview outcomes and passport return",
+  "description": "Interview outcomes members report (approved, 221(g) and later cleared, refused), milestone counts, passport return times, and where members settle and enter the US.",
+  "url": "https://www.americanvisaguide.com/data/interviews",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer Saxon",
+      "givenName": "Erin Dyer",
+      "familyName": "Saxon",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "London, United Kingdom (US Embassy London immigrant visa unit)"
+  },
+  "measurementTechnique": "Self-reported case milestones from a public web form, de-duplicated per member; see methodology.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://www.americanvisaguide.com/data#catalog",
+    "url": "https://www.americanvisaguide.com/data"
+  },
+  "citation": "https://www.americanvisaguide.com/data/methodology",
+  "dateModified": "2026-11-26",
+  "variableMeasured": [
+    "outcome",
+    "count",
+    "milestone",
+    "members_reporting",
+    "us_state",
+    "members",
+    "suppressed",
+    "port_of_entry"
+  ]
+}
+</script>
+<!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
   <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
@@ -127,7 +191,15 @@
       </nav>
     </div>
 
-  </main>
+  <!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
 
   <div id="footer-placeholder"></div>
 

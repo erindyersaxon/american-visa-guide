@@ -1,0 +1,144 @@
+{
+  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair",
+  "title": "London family immigrant visa timelines: community statistics and official figures",
+  "short_title": "American Visa Guide data",
+  "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
+  "creators": [
+    { "name": "Saxon, Erin Dyer", "given": "Erin Dyer", "family": "Saxon", "orcid": null, "affiliation": "American Visa Guide" }
+  ],
+  "publisher": "American Visa Guide",
+  "site": "https://www.americanvisaguide.com",
+  "methodology_url": "https://www.americanvisaguide.com/data/methodology",
+  "repository": "https://github.com/erindyersaxon/american-visa-guide",
+  "license": {
+    "id": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "doi": null,
+  "concept_doi": null,
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "spatial_coverage": "London, United Kingdom (US Embassy London immigrant visa unit)",
+  "official_sources": [
+    {
+      "file": "ir_quarterly.csv",
+      "publisher": "US Citizenship and Immigration Services",
+      "title": "Form I-130 performance data by case status and office, quarterly; Quarterly all-forms reports",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "description": "Immediate-relative I-130 petitions received, approved, denied and pending each quarter, split between service centers (SCOPS) and field offices (FOD), with the IR median processing time."
+    },
+    {
+      "file": "uscis_quarterly_forms_extract.csv",
+      "publisher": "US Citizenship and Immigration Services",
+      "title": "Number of Service-wide Forms by Quarter, Form Status, and Processing Time",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "description": "Receipts, approvals, denials, pending counts and median processing months for family-related forms, by fiscal quarter."
+    },
+    {
+      "file": "i130_monthly_all.csv",
+      "publisher": "US Citizenship and Immigration Services",
+      "title": "Monthly reports to Congress on I-130 processing",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "description": "All-category I-130 receipts, decisions and pending counts by month."
+    },
+    {
+      "file": "ir_historic_median.csv",
+      "publisher": "US Citizenship and Immigration Services",
+      "title": "Historic processing times",
+      "url": "https://egov.uscis.gov/processing-times/historic-pt",
+      "description": "Median months to decide immediate-relative I-130 petitions by fiscal year."
+    },
+    {
+      "file": "time_measures.csv",
+      "publisher": "US Citizenship and Immigration Services",
+      "title": "Quarterly all-forms report; Historic processing times",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "description": "The headline I-130 processing-time measures quoted on the site, each with its own source and period."
+    },
+    {
+      "file": "london_issuances.csv",
+      "publisher": "US Department of State",
+      "title": "Monthly Immigrant Visa Issuance Statistics (IV Issuances by Post and Visa Class)",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html",
+      "description": "Family immigrant visas issued at London each month by class, with the worldwide IR1 and CR1 total."
+    },
+    {
+      "file": "london_issuances_all_classes.csv",
+      "publisher": "US Department of State",
+      "title": "Monthly Immigrant Visa Issuance Statistics (IV Issuances by Post and Visa Class)",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html",
+      "description": "Every immigrant visa class issued at London each month, in long format."
+    },
+    {
+      "file": "rvo_fy2015_2024_london_and_uk_born.csv",
+      "publisher": "US Department of State",
+      "title": "Report of the Visa Office, FY2015 to FY2024",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/annual-reports.html",
+      "description": "Immigrant visas issued at London (all classes) and immediate-relative visas issued worldwide to UK-born applicants, by fiscal year."
+    },
+    {
+      "file": "nvc_timeframes.csv",
+      "publisher": "US Department of State, National Visa Center",
+      "title": "NVC Timeframes",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
+      "description": "The date NVC reports working on for case creation and document review, and how many days behind that is."
+    }
+  ],
+  "pages": {
+    "/data": {
+      "kind": "catalog",
+      "name": "London family visa data"
+    },
+    "/data/interview-letters": {
+      "kind": "members",
+      "name": "Interview letter batches from the US Embassy London",
+      "description": "Each batch of interview letters London has sent, as members report them: the date, the range of documentarily qualified (DQ) dates covered, letters and interview dates reported, and members still waiting by DQ month.",
+      "files": ["interview_letter_drops.csv", "awaiting_interview_letter.csv", "il_to_interview_lookup.csv"]
+    },
+    "/data/wait-times": {
+      "kind": "members",
+      "name": "London family visa wait times by step",
+      "description": "Median and interquartile days for each step of a London family immigrant visa case, from I-130 approval to passport return, from member timelines.",
+      "files": ["phases.csv", "intervals.csv", "trends.csv"]
+    },
+    "/data/interviews": {
+      "kind": "members",
+      "name": "London family visa interview outcomes and passport return",
+      "description": "Interview outcomes members report (approved, 221(g) and later cleared, refused), milestone counts, passport return times, and where members settle and enter the US.",
+      "files": ["outcomes.csv", "stage_counts.csv", "us_state_distribution.csv", "entry_airports.csv"]
+    },
+    "/data/i130-us": {
+      "kind": "official",
+      "name": "Form I-130 receipts, decisions and processing times across the US",
+      "description": "USCIS figures for immediate-relative I-130 petitions: receipts, approvals, denials, pending cases and median processing months.",
+      "files": ["official/ir_quarterly.csv", "official/uscis_quarterly_forms_extract.csv", "official/i130_monthly_all.csv", "official/ir_historic_median.csv", "official/time_measures.csv"]
+    },
+    "/data/family-visas": {
+      "kind": "official",
+      "name": "Family immigrant visas issued at US Embassy London and worldwide",
+      "description": "State Department monthly and annual counts of family immigrant visas issued at London and worldwide.",
+      "files": ["official/london_issuances.csv", "official/london_issuances_all_classes.csv", "official/rvo_fy2015_2024_london_and_uk_born.csv", "official/nvc_timeframes.csv"]
+    },
+    "/data/tracker-vs-uscis": {
+      "kind": "official",
+      "name": "Member I-130 approval times compared with USCIS figures",
+      "description": "How long members waited for I-130 approval, next to the national immediate-relative median USCIS publishes.",
+      "files": ["official/time_measures.csv", "official/ir_quarterly.csv", "phases.csv"]
+    },
+    "/data/methodology": {
+      "kind": "methodology",
+      "name": "How the data is collected and calculated"
+    }
+  }
+}

@@ -1,0 +1,370 @@
+// FAIR export helpers: turn the public /api/data response into documented CSV
+// tables, and build citation metadata (schema.org JSON-LD, CITATION text) from
+// scripts/fair/metadata.json. Pure functions only; the CLI scripts do the I/O.
+
+// Counts below this are blanked in tables that place members somewhere
+// (US state, port of entry). Small cells in a geographic breakdown can single
+// out one family when read alongside dates they posted elsewhere.
+export const SMALL_CELL = 5
+
+// ---------- CSV ----------
+
+const cell = (v) => {
+  if (v === null || v === undefined) return ''
+  const s = String(v)
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s
+}
+
+export const toCsv = (columns, rows) =>
+  [columns.map(c => c.name), ...rows.map(r => columns.map(c => r[c.name]))]
+    .map(line => line.map(cell).join(','))
+    .join('\r\n') + '\r\n'
+
+// ---------- Table schemas ----------
+// Each column: name, type (integer | number | boolean | date | string), unit, description.
+// The data dictionary is generated from these, so a column can't ship undocumented.
+
+const D = 'days'
+const col = (name, type, description, unit = '') => ({ name, type, unit, description })
+
+const STAT_COLS = [
+  col('n', 'integer', 'Completed cases counted (members who reported both dates).', 'cases'),
+  col('median_days', 'integer', 'Median days between the two milestones. Blank when n < 10.', D),
+  col('p25_days', 'integer', '25th percentile (linear interpolation). Blank when n < 10.', D),
+  col('p75_days', 'integer', '75th percentile (linear interpolation). Blank when n < 10.', D),
+  col('window_days', 'integer', 'Rolling window used, counted back from the export date by the start milestone. Blank means all time.', D),
+  col('suppressed', 'boolean', 'true when n < 10; statistics are withheld.'),
+  col('small_sample', 'boolean', 'true when n < 30; read with caution.'),
+]
+
+export const TABLES = {
+  'phases.csv': {
+    title: 'Wait time for each step of the process',
+    columns: [
+      col('phase', 'string', 'Machine key for the step.'),
+      col('group', 'string', 'Stage of the process: nvc, waiting, interview, after.'),
+      col('label', 'string', 'Plain-language name of the step (start milestone → end milestone).'),
+      ...STAT_COLS,
+      col('still_waiting', 'integer', 'Members who reached the start milestone inside the window but have not yet reported the end milestone. Excluded from the statistics (right-censored).', 'cases'),
+    ],
+  },
+  'intervals.csv': {
+    title: 'Headline intervals with 90th percentile',
+    columns: [
+      col('interval', 'string', 'dq_to_il: documentarily qualified to interview letter; il_to_interview: interview letter to interview; interview_to_passport: interview to passport back.'),
+      ...STAT_COLS.slice(0, 4),
+      col('p90_days', 'integer', '90th percentile. Blank when n < 10.', D),
+      ...STAT_COLS.slice(4),
+      col('censored', 'integer', 'Members inside the window still waiting for the end milestone, or who did not report it.', 'cases'),
+    ],
+  },
+  'trends.csv': {
+    title: 'Average and median intervals over successive look-back periods',
+    columns: [
+      col('interval', 'string', 'dq_to_il, il_to_interview or dq_to_interview.'),
+      col('period', 'string', 'all_time, last_12m, last_6m, last_3m or last_1m, by end milestone date.'),
+      col('mean_days', 'integer', 'Arithmetic mean. Blank when too few cases.', D),
+      col('median_days', 'integer', 'Median. Blank when too few cases.', D),
+    ],
+  },
+  'outcomes.csv': {
+    title: 'Interview outcomes members report',
+    columns: [
+      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied; total.'),
+      col('count', 'integer', 'Members reporting this outcome.', 'members'),
+    ],
+  },
+  'stage_counts.csv': {
+    title: 'Members who have reported each milestone',
+    columns: [
+      col('milestone', 'string', 'Milestone field name (see README for definitions).'),
+      col('members_reporting', 'integer', 'Members with a date for this milestone.', 'members'),
+    ],
+  },
+  'interview_letter_drops.csv': {
+    title: 'Interview letter batches sent by US Embassy London',
+    columns: [
+      col('drop_date', 'date', 'Date the batch of interview letters arrived (ISO 8601).'),
+      col('first_report_time_uk', 'string', 'UK time of the earliest member report that day (HH:MM, Europe/London).'),
+      col('gap_days', 'integer', 'Days since the previous batch.', D),
+      col('dq_from', 'date', 'Earliest DQ date among members who received a letter in this batch.'),
+      col('dq_to', 'date', 'Latest DQ date among members who received a letter in this batch.'),
+      col('dq_span_days', 'integer', 'Days between dq_from and dq_to, inclusive.', D),
+      col('letters_reported', 'integer', 'Members who reported a letter in this batch.', 'members'),
+      col('interviews_from', 'date', 'Earliest interview date scheduled in this batch.'),
+      col('interviews_to', 'date', 'Latest interview date scheduled in this batch.'),
+      col('interviews_reported', 'integer', 'Members who reported an interview date from this batch.', 'members'),
+    ],
+  },
+  'awaiting_interview_letter.csv': {
+    title: 'Members documentarily qualified and still waiting for an interview letter',
+    columns: [
+      col('dq_month', 'string', 'Month of DQ (YYYY-MM).'),
+      col('members_waiting', 'integer', 'Members with a DQ date in this month and no interview letter yet.', 'members'),
+      col('dq_from', 'date', 'Earliest DQ date in the month among those waiting.'),
+      col('dq_to', 'date', 'Latest DQ date in the month among those waiting.'),
+    ],
+  },
+  'il_to_interview_lookup.csv': {
+    title: 'Interview month that each interview letter month led to',
+    columns: [
+      col('il_month', 'string', 'Month the interview letter arrived (YYYY-MM, with -early/-late when a month held two batches).'),
+      col('interview_month', 'string', 'Month most of that batch were interviewed (YYYY-MM).'),
+    ],
+  },
+  'us_state_distribution.csv': {
+    title: 'US state or territory members are moving to',
+    columns: [
+      col('us_state', 'string', 'US state or territory.'),
+      col('members', 'integer', `Members moving there. Blank when fewer than ${SMALL_CELL}.`, 'members'),
+      col('suppressed', 'boolean', `true when the count is below ${SMALL_CELL} and withheld.`),
+    ],
+  },
+  'entry_airports.csv': {
+    title: 'Port of entry members used on arrival',
+    columns: [
+      col('port_of_entry', 'string', 'US airport or pre-clearance location, with IATA code.'),
+      col('members', 'integer', `Members entering there. Blank when fewer than ${SMALL_CELL}.`, 'members'),
+      col('suppressed', 'boolean', `true when the count is below ${SMALL_CELL} and withheld.`),
+    ],
+  },
+  'snapshot.csv': {
+    title: 'When this export was taken and how many members it covers',
+    columns: [
+      col('exported_at', 'string', 'UTC timestamp of the export (ISO 8601).'),
+      col('source_computed_at', 'string', 'UTC timestamp at which /api/data computed the figures.'),
+      col('members', 'integer', 'Distinct members after de-duplication.', 'members'),
+      col('submissions', 'integer', 'Timeline submissions before de-duplication.', 'submissions'),
+      col('expedited_members', 'integer', 'Members with an expedited interview, excluded from wait-time statistics.', 'members'),
+    ],
+  },
+}
+
+// ---------- API response → tables ----------
+
+const statRow = (s) => {
+  const hide = s.suppressed === true
+  return {
+    n: s.n,
+    median_days: hide ? null : s.median,
+    p25_days: hide ? null : s.p25,
+    p75_days: hide ? null : s.p75,
+    p90_days: hide ? null : s.p90,
+    window_days: s.window_days,
+    suppressed: Boolean(s.suppressed),
+    small_sample: Boolean(s.small_sample),
+  }
+}
+
+const countRows = (obj, keyName) =>
+  Object.entries(obj || {})
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([k, v]) => {
+      const small = v < SMALL_CELL
+      return { [keyName]: k, members: small ? null : v, suppressed: small }
+    })
+
+// The API's this_week block and latest_interview name or point to individual
+// members, and min/max describe one person each. None of them are exported.
+export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
+  const t = {}
+
+  t['phases.csv'] = (api.phases || []).map(p => {
+    const { p90_days, ...stats } = statRow(p) // phases carry no p90
+    return { phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting }
+  })
+
+  t['intervals.csv'] = Object.entries(api.intervals || {}).map(([k, s]) => ({
+    interval: k, ...statRow(s), censored: s.censored,
+  }))
+
+  t['trends.csv'] = Object.entries(api.trends || {}).flatMap(([k, periods]) =>
+    Object.entries(periods).map(([period, v]) => ({
+      interval: k, period, mean_days: v.avg, median_days: v.median,
+    })))
+
+  const o = api.outcomes || {}
+  t['outcomes.csv'] = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'total']
+    .filter(k => k in o).map(k => ({ outcome: k, count: o[k] }))
+
+  t['stage_counts.csv'] = Object.entries(api.stage_counts || {})
+    .map(([k, v]) => ({ milestone: k, members_reporting: v }))
+
+  t['interview_letter_drops.csv'] = (api.il_schedule?.recent_drops || []).map(d => ({
+    drop_date: d.date, first_report_time_uk: d.time, gap_days: d.gap,
+    dq_from: d.dq_from, dq_to: d.dq_to, dq_span_days: d.dq_days, letters_reported: d.il_count,
+    interviews_from: d.iv_from, interviews_to: d.iv_to, interviews_reported: d.iv_count,
+  }))
+
+  t['awaiting_interview_letter.csv'] = (api.awaiting_il?.months || []).map(m => ({
+    dq_month: m.month, members_waiting: m.count, dq_from: m.dq_from, dq_to: m.dq_to,
+  }))
+
+  t['il_to_interview_lookup.csv'] = (api.il_to_interview_lookup || []).map(r => ({
+    il_month: r.il_month, interview_month: r.interview_month,
+  }))
+
+  t['us_state_distribution.csv'] = countRows(api.state_distribution, 'us_state')
+  t['entry_airports.csv'] = countRows(api.entry_airports, 'port_of_entry')
+
+  t['snapshot.csv'] = [{
+    exported_at: exportedAt,
+    source_computed_at: api.meta?.last_updated ?? null,
+    members: api.meta?.total_members ?? null,
+    submissions: api.meta?.total_submissions ?? null,
+    expedited_members: api.expedited?.count ?? null,
+  }]
+
+  return t
+}
+
+// Earliest and latest ISO dates that appear in the member tables, for
+// temporalCoverage. Falls back to null when there are none.
+export function dateRange(tables) {
+  const dates = []
+  for (const rows of Object.values(tables))
+    for (const r of rows)
+      for (const v of Object.values(r))
+        if (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)) dates.push(v)
+  if (!dates.length) return null
+  dates.sort()
+  return { start: dates[0], end: dates[dates.length - 1] }
+}
+
+// ---------- Data dictionary ----------
+
+export function dictionaryRows(officialHeaders = {}) {
+  const rows = []
+  for (const [file, t] of Object.entries(TABLES))
+    for (const c of t.columns)
+      rows.push({ file, column: c.name, type: c.type, unit: c.unit, description: c.description })
+  for (const [file, { columns, source }] of Object.entries(officialHeaders))
+    for (const name of columns)
+      rows.push({ file: `official/${file}`, column: name, type: '', unit: '', description: `As published in: ${source}` })
+  return rows
+}
+
+export const DICTIONARY_COLUMNS = ['file', 'column', 'type', 'unit', 'description']
+  .map(name => ({ name }))
+
+// ---------- Citation ----------
+
+const doiUrl = (doi) => (doi ? `https://doi.org/${doi}` : null)
+
+export function citationText(meta, { year, version } = {}) {
+  // APA 7 style: Family, G. (Year). Title (Version x) [Data set]. Publisher. URL
+  const authors = meta.creators.map(c => `${c.family}, ${c.given.split(/\s+/).map(g => `${g[0]}.`).join(' ')}`).join(', ')
+  const y = year ?? new Date().getUTCFullYear()
+  const v = version ? ` (Version ${version})` : ''
+  const where = meta.concept_doi || meta.doi
+    ? doiUrl(meta.concept_doi || meta.doi)
+    : `${meta.site}/data`
+  return `${authors} (${y}). ${meta.title}${v} [Data set]. ${meta.publisher}. ${where}`
+}
+
+const person = (c) => ({
+  '@type': 'Person',
+  name: `${c.given} ${c.family}`,
+  givenName: c.given,
+  familyName: c.family,
+  ...(c.orcid ? { '@id': `https://orcid.org/${c.orcid}`, sameAs: `https://orcid.org/${c.orcid}` } : {}),
+  ...(c.affiliation ? { affiliation: { '@type': 'Organization', name: c.affiliation } } : {}),
+})
+
+const sourceRefs = (meta, files) =>
+  meta.official_sources
+    .filter(s => files.some(f => f === `official/${s.file}`))
+    .map(s => ({
+      '@type': 'Dataset',
+      name: s.title,
+      url: s.url,
+      publisher: { '@type': 'GovernmentOrganization', name: s.publisher },
+    }))
+    // one entry per source page, even when several files share it
+    .filter((s, i, all) => all.findIndex(x => x.url === s.url && x.name === s.name) === i)
+
+// schema.org JSON-LD for one page. `path` is a key of meta.pages.
+// `columnsOf(file)` returns the column names of a file outside TABLES
+// (the official CSVs), so their variables are listed too.
+export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {}) {
+  const page = meta.pages[path]
+  const url = `${meta.site}${path}`
+  const license = meta.license.url
+  const creator = meta.creators.map(person)
+  const publisher = { '@type': 'Organization', name: meta.publisher, url: meta.site }
+  const doi = meta.doi || meta.concept_doi
+  const identifier = doi ? doiUrl(doi) : undefined
+  const catalogUrl = `${meta.site}/data`
+
+  if (page.kind === 'catalog') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'DataCatalog',
+      '@id': `${url}#catalog`,
+      name: page.name,
+      description: meta.description,
+      url,
+      license,
+      creator,
+      publisher,
+      keywords: meta.keywords,
+      ...(identifier ? { identifier } : {}),
+      dataset: Object.entries(meta.pages)
+        .filter(([, p]) => p.kind === 'members' || p.kind === 'official')
+        .map(([p, d]) => ({ '@type': 'Dataset', name: d.name, url: `${meta.site}${p}` })),
+    }
+  }
+
+  if (page.kind === 'methodology') {
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'TechArticle',
+      headline: page.name,
+      url,
+      license,
+      author: creator,
+      publisher,
+      ...(dateModified ? { dateModified } : {}),
+      about: { '@type': 'DataCatalog', '@id': `${catalogUrl}#catalog`, url: catalogUrl },
+    }
+  }
+
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: page.name,
+    description: page.description,
+    url,
+    license,
+    isAccessibleForFree: true,
+    creator,
+    publisher,
+    keywords: meta.keywords,
+    spatialCoverage: { '@type': 'Place', name: meta.spatial_coverage },
+    measurementTechnique: page.kind === 'members'
+      ? 'Self-reported case milestones from a public web form, de-duplicated per member; see methodology.'
+      : 'Figures transcribed from official USCIS and State Department reports; see methodology.',
+    includedInDataCatalog: { '@type': 'DataCatalog', '@id': `${catalogUrl}#catalog`, url: catalogUrl },
+    citation: meta.methodology_url,
+    ...(identifier ? { identifier, sameAs: identifier } : {}),
+    ...(dateModified ? { dateModified } : {}),
+  }
+
+  const variables = (page.files || [])
+    .flatMap(f => (TABLES[f] ? TABLES[f].columns.map(c => c.name) : columnsOf(f)))
+    .filter((v, i, all) => all.indexOf(v) === i)
+  if (variables.length) ld.variableMeasured = variables
+
+  const sources = sourceRefs(meta, page.files || [])
+  if (sources.length) ld.isBasedOn = sources
+
+  if (identifier) {
+    ld.distribution = [{
+      '@type': 'DataDownload',
+      encodingFormat: 'application/zip',
+      contentUrl: identifier,
+      description: 'Versioned deposit on Zenodo: CSV files, data dictionary and README.',
+    }]
+  }
+  return ld
+}

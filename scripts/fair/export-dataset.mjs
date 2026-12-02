@@ -1,0 +1,244 @@
+#!/usr/bin/env node
+// Build a Zenodo-ready deposit of the site's data.
+//
+//   npm run export:data                          # fetch live /api/data
+//   npm run export:data -- --input saved.json    # use a saved API response
+//   npm run export:data -- --version 2026.12.02 --out dist/zenodo
+//
+// Writes dist/zenodo/avg-data-<version>/ (gitignored) and a .zip beside it:
+//   *.csv                 member statistics (aggregates only, no individual timelines)
+//   official/*.csv        official USCIS and State Department figures, with sources
+//   data-dictionary.csv   every column: type, unit, meaning
+//   README.md             scope, methods, privacy rules, citation, licence
+//   LICENSE.txt           CC BY 4.0 notice
+//   zenodo-metadata.json  the fields to enter on Zenodo (or send to its API)
+//
+// The script reads only the public /api/data endpoint, which already returns
+// aggregates, so it needs no database keys. It drops the parts of that
+// response that name or point to individual members.
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+import {
+  TABLES, SMALL_CELL, buildTables, toCsv, dictionaryRows, DICTIONARY_COLUMNS,
+  citationText, dateRange,
+} from './lib.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+const META = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/fair/metadata.json'), 'utf8'))
+const OFFICIAL_DIR = path.join(ROOT, 'data/official-stats')
+
+function args(argv) {
+  const out = {}
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (!a.startsWith('--')) continue
+    const key = a.slice(2)
+    const next = argv[i + 1]
+    if (next === undefined || next.startsWith('--')) out[key] = true
+    else { out[key] = next; i++ }
+  }
+  return out
+}
+
+async function loadApi(opts) {
+  if (opts.input) return JSON.parse(fs.readFileSync(path.resolve(opts.input), 'utf8'))
+  const url = opts.url || `${META.site}/api/data`
+  const res = await fetch(url, { headers: { accept: 'application/json' } })
+  if (!res.ok) throw new Error(`${url} answered ${res.status}`)
+  return res.json()
+}
+
+function officialHeaders() {
+  const bySource = Object.fromEntries(META.official_sources.map(s => [s.file, s]))
+  const out = {}
+  for (const file of fs.readdirSync(OFFICIAL_DIR).filter(f => f.endsWith('.csv')).sort()) {
+    const src = bySource[file]
+    if (!src) throw new Error(`data/official-stats/${file} has no entry in metadata.json official_sources`)
+    const header = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split(/\r?\n/)[0]
+    out[file] = { columns: header.split(','), source: `${src.publisher}, ${src.title} (${src.url})` }
+  }
+  return out
+}
+
+function readme({ version, exportedAt, range, official }) {
+  const cite = citationText(META, { year: exportedAt.slice(0, 4), version })
+  const memberFiles = Object.entries(TABLES)
+    .map(([f, t]) => `| \`${f}\` | ${t.title} |`).join('\n')
+  const officialFiles = META.official_sources
+    .filter(s => official[s.file])
+    .map(s => `| \`official/${s.file}\` | ${s.description} Source: ${s.publisher}, [${s.title}](${s.url}). |`)
+    .join('\n')
+
+  return `# ${META.title}
+
+Version ${version}. Exported ${exportedAt} (UTC).
+
+${META.description}
+
+- Website: ${META.site}/data
+- Methodology: ${META.methodology_url}
+- Source code: ${META.repository}
+- Licence: ${META.license.name} (${META.license.id}), ${META.license.url}
+${META.concept_doi ? `- DOI (all versions): https://doi.org/${META.concept_doi}\n` : ''}
+## How to cite
+
+${cite}
+
+## Scope
+
+- Place: ${META.spatial_coverage}.
+- Member data: families who chose to share their case dates with American Visa Guide. They are a self-selected group, not a sample of all London cases.
+${range ? `- Dates in the member tables run from ${range.start} to ${range.end}.\n` : ''}- Official data: figures published by USCIS and the US Department of State, transcribed into CSV.
+
+## Files
+
+Member statistics (computed from member timelines at export time):
+
+| File | Contents |
+|---|---|
+${memberFiles}
+
+Official figures:
+
+| File | Contents and source |
+|---|---|
+${officialFiles}
+
+\`data-dictionary.csv\` lists every column in every file with its type, unit and meaning.
+
+## Milestones
+
+| Field | Meaning |
+|---|---|
+| \`i130_approval\` | USCIS approved Form I-130. |
+| \`sent_to_dos\` | USCIS sent the approved petition to the State Department. |
+| \`nvc_welcome_letter\` | The National Visa Center (NVC) sent its welcome letter with the case number. |
+| \`nvc_fees_paid\` | Fees paid in the Consular Electronic Application Center. |
+| \`nvc_docs_submitted\` | Civil documents and DS-260 submitted to NVC. |
+| \`dq\` / \`dq_date\` | NVC marked the case documentarily qualified (DQ). |
+| \`interview_letter\` | The embassy's interview appointment letter arrived. |
+| \`medical\` | Panel physician medical exam. |
+| \`interview\` | Consular interview at US Embassy London. |
+| \`passport_in_hand\` | Passport with the immigrant visa returned. |
+
+## Methods
+
+1. Members submit case dates through a web form on americanvisaguide.com. Only submissions for US Embassy London are used.
+2. Submissions are de-duplicated by member: the most recent submission per member replaces earlier ones.
+3. Past-only milestone dates later than the day of calculation are treated as entry errors and dropped.
+4. Expedited interviews are excluded from wait-time statistics.
+5. Intervals are counted in calendar days. Each step drops gaps above a plausibility cap (for example 90 days for approval to NVC welcome letter).
+6. Statistics use a rolling window by start milestone date. The window starts at 180 days and widens (270, 365, 545, 730 days, then all time) until at least 30 completed cases fall inside it. \`window_days\` reports the width used.
+7. Percentiles use linear interpolation, matching PostgreSQL \`percentile_cont\`.
+8. Statistics are withheld when n < 10 and flagged \`small_sample\` when n < 30. The n < 30 flag follows the minimum sample size in the US National Center for Health Statistics data presentation standards for proportions (Parker et al., 2017, Vital Health Stat 2(175)). The n < 10 floor is this project's own.
+9. Members still waiting for a step's end milestone are counted in \`still_waiting\` or \`censored\` and excluded from the medians. Medians of completed cases understate waits while a backlog is growing.
+
+Full detail: ${META.methodology_url}
+
+## Privacy
+
+This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
+
+## Licence
+
+${META.license.name}. You may share and adapt this data for any purpose, including commercially, if you give credit using the citation above, link to the licence, and say if you made changes.
+
+The official figures in \`official/\` are works of the US Government and are not subject to copyright in the United States (17 U.S.C. § 105). The CC BY 4.0 licence covers this compilation and its documentation.
+
+Nothing in this deposit is legal advice.
+`
+}
+
+function licenseText(year) {
+  return `${META.title}
+Copyright (c) ${year} ${META.creators.map(c => `${c.given} ${c.family}`).join(', ')}
+
+This work is licensed under the Creative Commons Attribution 4.0 International License.
+To view a copy of this license, visit ${META.license.url}
+
+Figures in official/ are works of the US Government (17 U.S.C. § 105). The licence covers the compilation and documentation.
+`
+}
+
+function zenodoMetadata({ version, exportedAt, range }) {
+  const related = [
+    { identifier: `${META.site}/data`, relation: 'isSupplementTo', resource_type: 'other' },
+    { identifier: META.methodology_url, relation: 'isDocumentedBy', resource_type: 'publication-other' },
+    { identifier: META.repository, relation: 'isDerivedFrom', resource_type: 'software' },
+    ...META.official_sources
+      .map(s => s.url)
+      .filter((u, i, all) => all.indexOf(u) === i)
+      .map(u => ({ identifier: u, relation: 'isDerivedFrom', resource_type: 'dataset' })),
+  ]
+  return {
+    metadata: {
+      upload_type: 'dataset',
+      title: META.title,
+      version,
+      publication_date: exportedAt.slice(0, 10),
+      creators: META.creators.map(c => ({
+        name: c.name,
+        ...(c.affiliation ? { affiliation: c.affiliation } : {}),
+        ...(c.orcid ? { orcid: c.orcid } : {}),
+      })),
+      description: `<p>${META.description}</p><p>Methodology: <a href="${META.methodology_url}">${META.methodology_url}</a></p>`,
+      access_right: 'open',
+      license: META.license.id.toLowerCase(),
+      keywords: META.keywords,
+      related_identifiers: related,
+      ...(range ? { dates: [{ type: 'Collected', start: range.start, end: range.end }] } : {}),
+      language: 'eng',
+    },
+  }
+}
+
+async function main() {
+  const opts = args(process.argv.slice(2))
+  const exportedAt = new Date().toISOString()
+  const version = typeof opts.version === 'string' ? opts.version : exportedAt.slice(0, 10).replace(/-/g, '.')
+  const outRoot = path.resolve(ROOT, typeof opts.out === 'string' ? opts.out : 'dist/zenodo')
+  const name = `avg-data-${version}`
+  const dir = path.join(outRoot, name)
+
+  const api = await loadApi(opts)
+  const tables = buildTables(api, { exportedAt })
+  const official = officialHeaders()
+  const range = dateRange(tables)
+
+  fs.rmSync(dir, { recursive: true, force: true })
+  fs.mkdirSync(path.join(dir, 'official'), { recursive: true })
+
+  for (const [file, rows] of Object.entries(tables))
+    fs.writeFileSync(path.join(dir, file), toCsv(TABLES[file].columns, rows))
+  for (const file of Object.keys(official))
+    fs.copyFileSync(path.join(OFFICIAL_DIR, file), path.join(dir, 'official', file))
+
+  fs.writeFileSync(path.join(dir, 'data-dictionary.csv'),
+    toCsv(DICTIONARY_COLUMNS, dictionaryRows(official)))
+  fs.writeFileSync(path.join(dir, 'README.md'), readme({ version, exportedAt, range, official }))
+  fs.writeFileSync(path.join(dir, 'LICENSE.txt'), licenseText(exportedAt.slice(0, 4)))
+  fs.writeFileSync(path.join(dir, 'zenodo-metadata.json'),
+    JSON.stringify(zenodoMetadata({ version, exportedAt, range }), null, 2) + '\n')
+
+  const zipPath = path.join(outRoot, `${name}.zip`)
+  fs.rmSync(zipPath, { force: true })
+  let zipped = false
+  if (!opts['no-zip']) {
+    try {
+      execFileSync('zip', ['-qr', zipPath, name], { cwd: outRoot })
+      zipped = true
+    } catch {
+      console.warn('zip not available: upload the folder contents instead.')
+    }
+  }
+
+  const files = fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.csv'))
+  console.log(`Wrote ${files.length} CSV files to ${path.relative(ROOT, dir)}`)
+  if (zipped) console.log(`Zip: ${path.relative(ROOT, zipPath)}`)
+  console.log(`Members covered: ${tables['snapshot.csv'][0].members}`)
+}
+
+main().catch(err => { console.error(err.message); process.exit(1) })
