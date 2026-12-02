@@ -35,7 +35,7 @@ const ORDER = ['/data', ...MEMBER, ...OFFICIAL];
 
 function checkTopicPage(url, kind) {
   const html = read(fileFor(url));
-  assert.match(html, /<html lang="en-GB"/, `${url}: lang`);
+  assert.match(html, /<html lang="en-US"/, `${url}: lang`);
   assert.match(html, /section-nav\.js\?v=[^"]*" data-section="data"/, `${url}: sidebar`);
   assert.match(html, /<body[^>]*class="[^"]*\bhas-snav\b/, `${url}: has-snav`);
   assert.match(html, /class="avg-crumbs"[\s\S]*?href="\/data"/, `${url}: breadcrumb to /data`);
@@ -155,7 +155,7 @@ test('no link on the site points at a moved anchor on /data', () => {
 
 test('the landing page matches the approved copy', () => {
   const html = read('data.html');
-  assert.match(html, /<html lang="en-GB"/);
+  assert.match(html, /<html lang="en-US"/);
   assert.match(html, /<h1[^>]*>London family visa data<\/h1>/);
   assert.match(html, /From members' own timelines, and from official reports by USCIS and the State Department\./);
   assert.match(html, /This section is updated as members share dates\./);
