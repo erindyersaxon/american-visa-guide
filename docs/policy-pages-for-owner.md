@@ -43,7 +43,9 @@ Eight pages already carry a page-history note (the "What changed" link in their 
 - Whether AI tools help write or check pages, and who reviews what they produce. Readers may ask this.
 - Who else, if anyone, reviews pages before they go live.
 
-## 3. Funding statement (`/funding`)
+## 3. Funding statement (`/funding`): drafted Dec. 2, 2026
+
+Drafted from Erin's answers below and linked from the footer, the About page and the sitemap. Erin to check the wording, in particular "Giving buys no say in what the site says".
 
 **Purpose.** It says who pays for the site and what that money can and cannot influence. Full Fact states that funders have no say over its conclusions ([Full Fact](https://fullfact.org/about/international-networks/)).
 
@@ -51,9 +53,8 @@ Eight pages already carry a page-history note (the "What changed" link in their 
 - Ko-fi contributions pay to maintain the site and give Erin a little motivation to keep doing it.
 - The site has no ads, no affiliate links and no paid lawyer referrals.
 
-**Still to decide:**
-- Whether the site takes sponsored content or paid referrals of any other kind (services, not lawyers).
-- Whether anyone who gives money gets anything in return.
+- The site takes no sponsored content and no paid referrals to any service.
+- Givers get Erin's appreciation and "a little happy thought" when the money pays for something on the site or a cup of coffee. Nothing else.
 - Any costs or in-kind help you want to name (for example, tools donated or volunteer time).
 
 ## What I will do once you send the text

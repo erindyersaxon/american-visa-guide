@@ -166,7 +166,8 @@
       </div>
       <div>
         <p class="avg-footer__hd">Support</p>
-        <a href="https://ko-fi.com/erinsaidwhat" class="avg-footer__kofi" target="_blank" rel="noopener noreferrer">&#9749; Buy me a coffee</a>
+        <a href="https://ko-fi.com/erinsaidwhat" class="avg-footer__kofi" target="_blank" rel="noopener noreferrer">&#9749; Buy me a coffee</a><br>
+        <a href="/funding">How this site is funded</a>
       </div>
     </div>
     <p class="avg-footer__copyright">&copy; American Visa Guide &middot; Text and data under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a> &middot; <a href="/data/methodology#reuse-hd">How to cite</a></p>
