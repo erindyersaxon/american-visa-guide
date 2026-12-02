@@ -102,7 +102,17 @@
     },
     {
       "source": "/guide/how-long.html",
-      "destination": "/guide/how-long",
+      "destination": "/data/how-long",
+      "permanent": true
+    },
+    {
+      "source": "/guide/how-long",
+      "destination": "/data/how-long",
+      "permanent": true
+    },
+    {
+      "source": "/data/how-long.html",
+      "destination": "/data/how-long",
       "permanent": true
     },
     {

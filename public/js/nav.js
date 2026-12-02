@@ -67,12 +67,6 @@
             </a>
           </li>
           <li>
-            <a href="/guide/how-long" class="nav-sublink" data-navsub="how-long">
-              <span class="nav-sublink-title">How long will it take?</span>
-              <span class="nav-sublink-desc">What to plan for if you file now</span>
-            </a>
-          </li>
-          <li>
             <a href="/life" class="nav-sublink" data-navsub="life">
               <span class="nav-sublink-title">Life in the USA</span>
               <span class="nav-sublink-desc">Your first weeks and first year after landing</span>
@@ -246,9 +240,7 @@
     if (GUIDE_SECTIONS[active]) {
       const group = nav.querySelector('.nav-group-toggle[data-navpage="guide"]');
       if (group) group.classList.add('nav-link--active');
-      // This Guide page has its own menu item, so mark that instead of "Visa guide".
-      const page = /^\/guide\/how-long(\.html)?\/?$/.test(window.location.pathname) ? 'how-long' : active;
-      const sub = nav.querySelector('.nav-sublink[data-navsub="' + page + '"]');
+      const sub = nav.querySelector('.nav-sublink[data-navsub="' + active + '"]');
       if (sub) sub.setAttribute('aria-current', 'page');
       return;
     }
