@@ -19,11 +19,11 @@
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
   <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
   <link rel="stylesheet" href="/css/nav.css?v=20261115b">
-  <script src="/js/nav.js?v=20261129hl" defer></script>
+  <script src="/js/nav.js?v=20261202fair" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
-<script src="/js/section-nav.js?v=20261129hl" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261202fair" data-section="data" defer></script>
   <style>
   /* Tracker vs USCIS comparison, scoped to .tvu so it can't restyle the site.
      From the claude.ai comparison artifact, version 5 (26 Nov 2026), with the
@@ -77,6 +77,109 @@
   .tvu footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Member I-130 approval times compared with USCIS figures",
+  "description": "How long members waited for I-130 approval, next to the national immediate-relative median USCIS publishes.",
+  "url": "https://www.americanvisaguide.com/data/tracker-vs-uscis",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer",
+      "givenName": "Erin",
+      "familyName": "Dyer",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "London, United Kingdom (US Embassy London immigrant visa unit)"
+  },
+  "measurementTechnique": "Figures transcribed from official USCIS and State Department reports; see methodology.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://www.americanvisaguide.com/data#catalog",
+    "url": "https://www.americanvisaguide.com/data"
+  },
+  "citation": "https://www.americanvisaguide.com/data/methodology",
+  "dateModified": "2026-11-26",
+  "variableMeasured": [
+    "id",
+    "measure",
+    "months",
+    "period",
+    "source",
+    "quarter",
+    "label",
+    "quarter_end",
+    "ir_received",
+    "ir_approved",
+    "ir_denied",
+    "ir_pending",
+    "ir_median_months",
+    "scops_received",
+    "fod_received",
+    "scops_pending",
+    "fod_pending",
+    "phase",
+    "group",
+    "n",
+    "median_days",
+    "p25_days",
+    "p75_days",
+    "window_days",
+    "suppressed",
+    "small_sample",
+    "still_waiting"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Form I-130 performance data by case status and office, quarterly; Quarterly all-forms reports",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Quarterly all-forms report; Historic processing times",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    }
+  ]
+}
+</script>
+<!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
   <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
@@ -191,7 +294,15 @@
       </nav>
     </div>
 
-  </main>
+  <!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Dyer, E. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
 
   <div id="footer-placeholder"></div>
 
