@@ -927,3 +927,24 @@
   /* wrap-table: totals in bold, and room before a note under the card */
   .wrap-table strong { font-weight: 700; }
   .table-card:has(.wrap-table) + p { margin-top: 12px; }
+
+/* Numbered stage pages: "Stage 2 of 9" above the title. The h1 keeps
+   "Stage 2: " for screen readers and the workbook build, hidden on screen
+   because the eyebrow already shows it. */
+.stage-eyebrow {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-mark);
+}
+
+.stage-h1-prefix {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
