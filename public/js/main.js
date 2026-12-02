@@ -17,27 +17,6 @@ async function loadPartial(selector, url) {
   }
 }
 
-/* Dark mode toggle (optional, wires up a button with
-       data-theme-toggle if one exists on the page) */
-function initThemeToggle() {
-  const btn = document.querySelector('[data-theme-toggle]');
-  if (!btn) return;
-
-  const stored = localStorage.getItem('avg-theme');
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const initial = stored ?? (prefersDark ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme', initial);
-  btn.setAttribute('aria-pressed', String(initial === 'dark'));
-
-  btn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('avg-theme', next);
-    btn.setAttribute('aria-pressed', String(next === 'dark'));
-  });
-}
-
 /* Accordion */
 function initAccordions() {
   document.querySelectorAll('.accordion-trigger').forEach(trigger => {
@@ -90,7 +69,6 @@ function verifyWorksheetDataIsolation() {
 async function boot() {
   // Nav and footer are injected by /js/nav.js
 
-  initThemeToggle();
   initAccordions();
   initChecklists();
   verifyWorksheetDataIsolation();

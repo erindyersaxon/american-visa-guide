@@ -24,6 +24,14 @@
 </div>
 `;
 
+  /* Identity strip: who runs the site, what it is not, and where the
+     official answer lives. Sits above the nav on every page. */
+  const IDENTITY_HTML = `
+<div class="site-identity">
+  <p class="site-identity__inner"><a href="/about">Independent guide by Erin</a> (informed by applicants). Not affiliated with the US Embassy, State Department or USCIS. General information, not legal advice. Official source: <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a></p>
+</div>
+`;
+
   /* Top nav: five sections plus one call to action. Labels follow
      docs/site-labels.md. About, Glossary, Privacy and Support live in the
      footer; the brand mark is the home link. */
@@ -206,11 +214,19 @@
       }
     }
 
+    mountIdentity(nav);
     mountBanner(nav);
     markActive(nav);
     wireToggle(nav);
     wireGroup(nav);
     mountFooter();
+  }
+
+  function mountIdentity(nav) {
+    if (document.querySelector('.site-identity') || !nav.parentNode) return;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = IDENTITY_HTML.trim();
+    nav.parentNode.insertBefore(tpl.content.firstElementChild, nav);
   }
 
   function mountBanner(nav) {
