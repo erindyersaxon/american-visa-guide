@@ -54,8 +54,10 @@ h1, h2 {
 h1 { line-height: var(--leading-heading); }
 h2 { line-height: 1.15; }
 
-h1 em, h2 em, h1 i, h2 i {
+/* Older stylesheets set "h1 span" and "h1 em" in red italics */
+h1 em, h2 em, h1 i, h2 i, h1 span, h2 span {
   font-style: normal !important;
+  font-weight: inherit !important;
   color: inherit !important;
 }
 
@@ -148,3 +150,86 @@ a:focus-visible {
 @media print {
   .avg-crumbs, .avg-partof { display: none; }
 }
+
+/* Source badges: one style for every citation. The kind is a text label
+   (Official, Community, Press, Organization, Our analysis); the shape
+   before it repeats the kind and is decoration only. Community figures
+   are never styled louder than official sources. */
+.src {
+  display: inline;
+  padding: 0.05em 0.4em 0.1em;
+  border: 1px solid var(--color-border-mid);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  font-size: 0.875em;
+  line-height: 1.5;
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+main a.src { text-decoration: none; }
+
+a.src:hover { border-color: var(--color-ink); color: var(--color-ink); }
+a.src:hover .src__name { text-decoration: underline; }
+
+.src__kind {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.src__kind::before {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-right: 0.35em;
+  vertical-align: 0.05em;
+  background: var(--color-ink);
+}
+
+/* Official: filled square. Community: blue circle. Press: bar.
+   Organization: outlined square. Our analysis: oxblood triangle. */
+.src-community .src__kind::before, .src__kind.src-community::before { border-radius: 50%; background: var(--color-brand-blue); }
+.src-press .src__kind::before, .src__kind.src-press::before { height: 0.25em; vertical-align: 0.2em; }
+.src-org .src__kind::before, .src__kind.src-org::before { background: none; border: 2px solid var(--color-ink); box-sizing: border-box; }
+.src-analysis .src__kind::before, .src__kind.src-analysis::before { background: var(--color-mark); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* Read aloud as "Official: USCIS ..."; hidden on screen, where the badge
+   layout does the separating. */
+.src__sep {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.src__name { margin-left: 0.35em; }
+
+/* In a sources list the kind sits in front of the entry as a plain label */
+li > .src__kind:first-child { margin-right: 0.4em; }
+
+@media (forced-colors: active) {
+  .src { border-color: CanvasText; }
+  .src__kind::before { forced-color-adjust: none; background: CanvasText; }
+}
+
+/* Page dates under the h1. Reviewed: checked against sources. Updated:
+   the content changed. "What changed" jumps to the page history. */
+.page-dates {
+  margin: 0.5rem 0 1.5rem;
+  font-size: var(--text-meta);
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.page-dates time { color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.page-dates span[aria-hidden] { padding: 0 0.25em; }

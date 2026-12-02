@@ -1,0 +1,44 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+// Every guide, interview, public charge and naturalization page says when it
+// last changed, and when it was last checked against sources if it has been.
+const PUB = path.join(__dirname, '..', 'public');
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+  const p = path.join(d, e.name);
+  return e.isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
+});
+const SECTIONS = ['guide', 'interview', 'public-charge', 'naturalization'];
+const pages = SECTIONS.flatMap((s) => [path.join(PUB, `${s}.html`), ...walk(path.join(PUB, s))]);
+const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const ap = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${AP[m - 1]} ${d}, ${y}`; };
+
+for (const f of pages) {
+  const rel = path.relative(PUB, f);
+  test(`${rel} carries its dates under the h1`, () => {
+    const html = fs.readFileSync(f, 'utf8');
+    const line = html.match(/<\/h1>\s*<p class="page-dates">([\s\S]*?)<\/p>/);
+    assert.ok(line, 'a page-dates line straight after the h1');
+    const updated = line[1].match(/Last updated <time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/);
+    assert.ok(updated, 'Last updated with a machine-readable date');
+    assert.equal(updated[2], ap(updated[1]));
+    const reviewed = line[1].match(/Last reviewed <time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/);
+    if (reviewed) {
+      assert.equal(reviewed[2], ap(reviewed[1]));
+      assert.ok(reviewed[1] <= updated[1], 'reviewed on or before the last update');
+    }
+    if (/What changed/.test(line[1])) assert.match(html, /id="page-history"/, 'What changed points at the page history');
+  });
+}
+
+test('every source badge names its kind in words', () => {
+  const KINDS = ['Official', 'Community', 'Press', 'Organization', 'Our analysis'];
+  for (const f of walk(PUB)) {
+    const html = fs.readFileSync(f, 'utf8');
+    for (const m of html.matchAll(/<span class="src__kind[^"]*">([^<]*)<\/span>/g))
+      assert.ok(KINDS.includes(m[1]), `${path.relative(PUB, f)}: ${m[1]}`);
+    assert.doesNotMatch(html, /<a [^>]*>\[[^\]<]{2,120}\]<\/a>/, `${path.relative(PUB, f)}: bracketed citation left`);
+  }
+});

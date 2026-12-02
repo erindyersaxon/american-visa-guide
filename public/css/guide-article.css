@@ -245,13 +245,6 @@
 .guide-article .text-alert { color: var(--ga-alert); }
 .guide-article .heading-small { font-size: 1em; }
 
-/* Source links: "[USCIS: Immigrant Fee]" style citations */
-.guide-article .source-link {
-  font-size: 14px;
-  border-bottom: 1px dotted var(--ga-muted);
-  text-decoration: none;
-}
-
 /* Images and figures */
 .guide-article .article-img {
   max-width: 100%;
