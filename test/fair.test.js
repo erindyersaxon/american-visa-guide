@@ -87,7 +87,7 @@ test('every official CSV has a source in metadata.json', () => {
   for (const s of META.official_sources) assert.match(s.url, /^https:\/\/[a-z.]*(uscis|state)\.gov\//, s.file);
 });
 
-test('the citation follows APA and names the licence', async () => {
+test('the citation follows APA and names the license', async () => {
   const { citationText } = await lib();
   assert.equal(
     citationText(META, { year: 2026, version: '2026.12.02' }),

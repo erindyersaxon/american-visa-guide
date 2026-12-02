@@ -9,7 +9,7 @@
 //   *.csv                 member statistics (aggregates only, no individual timelines)
 //   official/*.csv        official USCIS and State Department figures, with sources
 //   data-dictionary.csv   every column: type, unit, meaning
-//   README.md             scope, methods, privacy rules, citation, licence
+//   README.md             scope, methods, privacy rules, citation, license
 //   LICENSE.txt           CC BY 4.0 notice
 //   zenodo-metadata.json  the fields to enter on Zenodo (or send to its API)
 //
@@ -81,7 +81,7 @@ ${META.description}
 - Website: ${META.site}/data
 - Methodology: ${META.methodology_url}
 - Source code: ${META.repository}
-- Licence: ${META.license.name} (${META.license.id}), ${META.license.url}
+- License: ${META.license.name} (${META.license.id}), ${META.license.url}
 ${META.concept_doi ? `- DOI (all versions): https://doi.org/${META.concept_doi}\n` : ''}
 ## How to cite
 
@@ -142,11 +142,11 @@ Full detail: ${META.methodology_url}
 
 This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
 
-## Licence
+## License
 
-${META.license.name}. You may share and adapt this data for any purpose, including commercially, if you give credit using the citation above, link to the licence, and say if you made changes.
+${META.license.name}. You may share and adapt this data for any purpose, including commercially, if you give credit using the citation above, link to the license, and say if you made changes.
 
-The official figures in \`official/\` are works of the US Government and are not subject to copyright in the United States (17 U.S.C. § 105). The CC BY 4.0 licence covers this compilation and its documentation.
+The official figures in \`official/\` are works of the US Government and are not subject to copyright in the United States (17 U.S.C. § 105). The CC BY 4.0 license covers this compilation and its documentation.
 
 Nothing in this deposit is legal advice.
 `
@@ -159,7 +159,7 @@ Copyright (c) ${year} ${META.creators.map(c => `${c.given} ${c.family}`).join(',
 This work is licensed under the Creative Commons Attribution 4.0 International License.
 To view a copy of this license, visit ${META.license.url}
 
-Figures in official/ are works of the US Government (17 U.S.C. § 105). The licence covers the compilation and documentation.
+Figures in official/ are works of the US Government (17 U.S.C. § 105). The license covers the compilation and documentation.
 `
 }
 

@@ -304,7 +304,7 @@
     xLabels(f, data, slot, function (d) { return d.m.charAt(0); }, function (d) { return d.year; });
   }
 
-  /* Immediate-relative I-130s waiting, by office: service centres at the base, field offices on top */
+  /* Immediate-relative I-130s waiting, by office: service centers at the base, field offices on top */
   function queueChart(host, data) {
     var f = frame(host, 260, 40);
     var max = niceMax(Math.max.apply(null, data.map(function (d) { return d.sc + d.fo; })), 200000);
@@ -324,7 +324,7 @@
       el('path', { d: columnPath(x, base - hSc, bw, hSc, false), class: 'od-mark', style: 'fill: var(--viz-s1)' }, g);
       el('path', { d: columnPath(x, base - hSc - hFo, bw, Math.max(0, hFo - GAP), true), class: 'od-mark', style: 'fill: var(--viz-s2)' }, g);
       bindHover(g, host, d.label, [
-        { key: '--viz-s1', value: fmt(d.sc), name: 'waiting at service centres' },
+        { key: '--viz-s1', value: fmt(d.sc), name: 'waiting at service centers' },
         { key: '--viz-s2', value: fmt(d.fo), name: 'waiting at field offices' },
         { value: Math.round(100 * d.foIn / (d.scIn + d.foIn)) + '%', name: 'of new petitions sent to field offices' }
       ]);
