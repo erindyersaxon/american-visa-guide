@@ -347,7 +347,10 @@ export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {
       : 'Figures transcribed from official USCIS and State Department reports; see methodology.',
     includedInDataCatalog: { '@type': 'DataCatalog', '@id': `${catalogUrl}#catalog`, url: catalogUrl },
     citation: meta.methodology_url,
-    ...(identifier ? { identifier, sameAs: identifier } : {}),
+    ...(identifier ? { identifier } : {}),
+    ...(identifier || meta.dataverse_doi
+      ? { sameAs: [identifier, doiUrl(meta.dataverse_doi)].filter(Boolean) }
+      : {}),
     ...(dateModified ? { dateModified } : {}),
   }
 

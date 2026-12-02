@@ -168,6 +168,7 @@ function zenodoMetadata({ version, exportedAt, range }) {
     { identifier: `${META.site}/data`, relation: 'isSupplementTo', resource_type: 'other' },
     { identifier: META.methodology_url, relation: 'isDocumentedBy', resource_type: 'publication-other' },
     { identifier: META.repository, relation: 'isDerivedFrom', resource_type: 'software' },
+    ...(META.dataverse_doi ? [{ identifier: META.dataverse_doi, relation: 'isIdenticalTo', resource_type: 'dataset' }] : []),
     ...META.official_sources
       .map(s => s.url)
       .filter((u, i, all) => all.indexOf(u) === i)

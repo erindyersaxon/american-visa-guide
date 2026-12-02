@@ -60,7 +60,8 @@ function citeBlock(urlPath, wrapInContainer) {
   const doi = META.concept_doi || META.doi
   const cite = citationText(META)
   const download = doi
-    ? `<a href="https://doi.org/${esc(doi)}">Download the CSV files and data dictionary on Zenodo</a>.`
+    ? `<a href="https://doi.org/${esc(doi)}">Download the CSV files and data dictionary on Zenodo</a>.` +
+      (META.dataverse_doi ? ` Also on <a href="https://doi.org/${esc(META.dataverse_doi)}">Harvard Dataverse</a>.` : '')
     : `Versioned CSV downloads with a DOI are on the way.`
   const method = urlPath === '/data/methodology'
     ? ''
