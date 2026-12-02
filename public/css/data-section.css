@@ -29,7 +29,7 @@
 
 .dsx-group { margin-top: 0; }
 .dsx-group + .dsx-group { margin-top: 48px; }
-.dsx-group > p { color: var(--text-secondary, #475569); max-width: 62ch; margin: 0 0 16px; }
+.dsx-group > p { color: var(--text-secondary, #475569); max-width: 80ch; margin: 0 0 16px; }
 
 /* Page list: one row per page, like the guide's stage table, but a list,
    because it's a set of links rather than a grid of data. */
@@ -51,7 +51,7 @@
 .dsx-how a { color: #0F172A; }
 
 /* Source line under each topic page's heading */
-.dsx-source { font: 400 15px/1.5 var(--font-ui, 'Public Sans', sans-serif); color: #475569; margin: 4px 0 24px; max-width: 62ch; }
+.dsx-source { font: 400 15px/1.5 var(--font-ui, 'Public Sans', sans-serif); color: #475569; margin: 4px 0 24px; max-width: 80ch; }
 
 /* ---------- Part 2: data page styles (moved from data.html) ---------- */
     /* Accessibility: Skip link */
@@ -262,7 +262,7 @@
       grid-area: body;
       font-size: var(--text-sm);
       color: var(--color-text-secondary);
-      max-width: 68ch;
+      max-width: 80ch;
     }
     /* Once there is room, indent the summary under the stage name */
     @media (min-width: 640px) {
@@ -437,4 +437,14 @@
 @media (max-width: 600px) {
   .stage-prevnext { grid-template-columns: 1fr; }
   .stage-prevnext .next { grid-column: 1; }
+}
+
+/* Data pages: let running text reach 80 characters a line, the WCAG 1.4.8
+   upper limit, so the column uses a desktop screen. readability.css caps
+   main text at 72ch site-wide; "body main" outranks that, while components
+   that set their own width with a class still win. */
+body main p,
+body main li,
+body main dd {
+  max-width: 80ch;
 }
