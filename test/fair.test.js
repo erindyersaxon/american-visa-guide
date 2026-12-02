@@ -133,3 +133,21 @@ test('the methodology page is in the sitemap, the data sidebar and the footer', 
   assert.match(read('public/js/nav.js'), /rel="license">CC BY 4\.0<\/a>[\s\S]*\/data\/methodology/);
   assert.match(read('public/data.html'), /href="\/data\/methodology"/);
 });
+
+test('a Dataverse DOI adds a second download link without changing the citation', async () => {
+  const { jsonLdFor, citationText } = await lib();
+  const meta = { ...META, dataverse_doi: '10.7910/DVN/TEST01' };
+  const ld = jsonLdFor(meta, '/data/wait-times');
+  assert.ok(ld.sameAs.includes('https://doi.org/10.7910/DVN/TEST01'));
+  assert.equal(ld.identifier, `https://doi.org/${META.concept_doi}`);
+  assert.equal(citationText(meta), citationText(META));
+});
+
+test('the creator carries a valid ORCID iD', () => {
+  const orcid = META.creators[0].orcid;
+  assert.match(orcid, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
+  const d = orcid.replace(/-/g, '');
+  let t = 0; for (const c of d.slice(0, 15)) t = (t + +c) * 2;
+  const r = (12 - (t % 11)) % 11;
+  assert.equal(d[15], r === 10 ? 'X' : String(r));
+});
