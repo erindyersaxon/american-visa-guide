@@ -15,27 +15,28 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261202a">
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/design-system.css?v=20261024c" />
+    <link rel="stylesheet" href="/css/design-system.css?v=20261202b" />
     <style>
       /* Page layout */
       .workbook-container { max-width: 900px; margin: 0 auto; }
 
       /* Header */
       .workbook-header { padding-bottom: var(--space-8); margin-bottom: var(--space-8); border-bottom: 1px solid var(--color-border); }
-      .workbook-eyebrow { font-size: var(--size-sm); font-weight: var(--weight-semibold);color: var(--color-mark, #991B1B); margin-bottom: var(--space-3); }
+      .workbook-eyebrow { font-size: var(--size-sm); font-weight: var(--weight-semibold);color: var(--color-mark, var(--color-mark)); margin-bottom: var(--space-3); }
       .workbook-header h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: var(--space-3); }
-      .workbook-header h1 span { color: var(--color-mark, #991B1B); }
+      .workbook-header h1 span { color: var(--color-mark, var(--color-mark)); }
       .workbook-sub { font-size: var(--size-sm); color: var(--color-text-muted); max-width: 580px; margin-bottom: var(--space-6); }
 
       /* Attribution */
-      .attribution { background: var(--color-gold-xlight); border: 1px solid rgba(71,85,105,0.25); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); font-size: var(--size-sm); color: var(--color-text); margin-bottom: var(--space-6); }
+      .attribution { background: var(--color-gold-xlight); border: 1px solid color-mix(in srgb, var(--color-ink-muted) 25%, transparent); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); font-size: var(--size-sm); color: var(--color-text); margin-bottom: var(--space-6); }
 
       /* Download bar */
       .download-bar { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-8); flex-wrap: wrap; }
       .download-btn-primary {
         display: inline-flex; align-items: center; gap: var(--space-2);
-        background: var(--color-gold); color: #FFFFFF;
+        background: var(--color-gold); color: var(--color-on-ink);
         font-size: var(--size-sm); font-weight: var(--weight-bold);
         padding: var(--space-3) var(--space-5); border-radius: var(--radius-md);
         text-decoration: none; transition: background var(--transition-fast);
@@ -61,12 +62,12 @@
       .tab-list p { margin: 0; font-size: var(--size-sm); color: var(--color-text); }
 
       /* Disclaimer */
-      .disclaimer { padding: var(--space-5); background: var(--color-gold-xlight); border: 1px solid rgba(71,85,105,0.25); border-radius: var(--radius-lg); font-size: var(--size-sm); color: var(--color-text); margin-bottom: var(--space-8); }
+      .disclaimer { padding: var(--space-5); background: var(--color-gold-xlight); border: 1px solid color-mix(in srgb, var(--color-ink-muted) 25%, transparent); border-radius: var(--radius-lg); font-size: var(--size-sm); color: var(--color-text); margin-bottom: var(--space-8); }
     </style>
-    <link rel="stylesheet" href="/css/nav.css?v=20261202a">
+    <link rel="stylesheet" href="/css/nav.css?v=20261202b">
   <script src="/js/nav.js?v=20261202a" defer></script>
-<link rel="stylesheet" href="/css/readability.css?v=20261024c">
-<link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
+<link rel="stylesheet" href="/css/readability.css?v=20261202b">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261202b">
 <script src="/js/section-nav.js?v=20261202a" data-section="tools" defer></script>
 </head>
   <body class="has-snav">

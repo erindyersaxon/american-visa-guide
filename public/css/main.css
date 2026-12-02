@@ -9,68 +9,63 @@
 /* Light Mode Tokens */
 :root {
   /* Brand: Navy */
-  --color-primary:          #0f172a;
-  --color-primary-hover:    #1e293b;
-  --color-primary-active:   #020617;
-  --color-primary-subtle:   #f1f5f9;
-  --color-primary-border:   #cbd5e1;
-  --color-primary-text:     #FFFFFF;
+  --color-primary:          var(--color-ink);
+  --color-primary-hover:    var(--color-ink-raised);
+  --color-primary-active:   var(--color-ink-deep);
+  --color-primary-subtle:   var(--color-tint);
+  --color-primary-border:   var(--color-border-mid);
+  --color-primary-text:     var(--color-on-ink);
 
   /* Accent: Steel blue (legacy "gold"/"accent" names kept) */
-  --color-accent:           #0f172a;
-  --color-accent-hover:     #1e293b;
-  --color-accent-subtle:    #f1f5f9;
-  --color-accent-border:    #cbd5e1;
+  --color-accent:           var(--color-ink);
+  --color-accent-hover:     var(--color-ink-raised);
+  --color-accent-subtle:    var(--color-tint);
+  --color-accent-border:    var(--color-border-mid);
 
   /* Neutrals */
-  --color-bg:               #f8fafc;
-  --color-bg-alt:           #f1f5f9;
-  --color-surface:          #ffffff;
-  --color-surface-raised:   #f1f5f9;
-  --color-border:           #e2e8f0;
-  --color-border-strong:    #64748b;
+  --color-bg:               var(--color-paper);
+  --color-bg-alt:           var(--color-tint);
+  --color-surface:          var(--color-card);
+  --color-surface-raised:   var(--color-tint);
 
   /* Text */
-  --color-text:             #0f172a;
-  --color-text-secondary:   #334155;
-  --color-text-muted:       #475569;
-  --color-text-inverse:     #FFFFFF;
+  --color-text:             var(--color-ink);
+  --color-text-secondary:   var(--color-ink-soft);
+  --color-text-muted:       var(--color-ink-muted);
+  --color-text-inverse:     var(--color-on-ink);
 
   /* Status: Success */
-  --color-success:          #4a6b50;
-  --color-success-subtle:   #eff5f0;
-  --color-success-border:   #a9c8ad;
+  --color-success:          var(--color-good);
+  --color-success-subtle:   var(--color-good-bg);
+  --color-success-border:   var(--color-good-line);
 
   /* Status: Warning */
-  --color-warning:          #875325;
-  --color-warning-subtle:   #fbf5ec;
-  --color-warning-border:   #e5cfa8;
+  --color-warning:          var(--color-warn);
+  --color-warning-subtle:   var(--color-warn-bg);
+  --color-warning-border:   var(--color-warn-line);
 
   /* Status: Info (Default card) */
-  --color-info:             #0f172a;
-  --color-info-subtle:      #f1f5f9;
-  --color-info-border:      #cbd5e1;
+  --color-info:             var(--color-ink);
+  --color-info-subtle:      var(--color-tint);
+  --color-info-border:      var(--color-border-mid);
 
   /* Status: Tip (green-teal) */
-  --color-tip:              #3f5f45;
-  --color-tip-subtle:       #eff5f0;
-  --color-tip-border:       #a9c8ad;
+  --color-tip:              var(--color-good-deep);
+  --color-tip-subtle:       var(--color-good-bg);
+  --color-tip-border:       var(--color-good-line);
 
   /* Destructive */
-  --color-destructive:      #7f1d1d;
-  --color-destructive-subtle: #fef2f2;
-  --color-destructive-border: #fecaca;
-  --color-destructive-hover:  #450a0a;
+  --color-destructive:      var(--color-danger);
+  --color-destructive-subtle: var(--color-danger-bg);
+  --color-destructive-border: var(--color-danger-line);
+  --color-destructive-hover:  var(--color-danger-deep);
 
   /* Red mark: eyebrows and italic heading words only */
-  --color-mark:               #991B1B;
-  --color-mark-on-dark:       #F87171;
+  --color-mark-on-dark:       var(--color-mark-on-ink);
 
   /* Typography */
-  --font-display:   Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
-  --font-ui:        'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body:      'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono:      'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-display:   var(--font-heading);
+  --font-ui:        var(--font-body);
 
   /* Font Sizes */
   --text-xs:    0.6875rem;  /* 11px */
@@ -136,7 +131,7 @@
   --shadow-lg:  none;
   --shadow-xl:  none;
   --shadow-inset: none;
-  --shadow-overlay: 0 1px 2px rgba(15,23,42,.08);
+  --shadow-overlay: 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent);
 
   /* Transitions */
   --ease-out:      cubic-bezier(0, 0, 0.2, 1);

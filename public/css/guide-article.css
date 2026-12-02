@@ -11,23 +11,23 @@
 
 .guide-article,
 .stat-box {
-  --ga-text:        var(--color-text, var(--text-primary, #0f172a));
-  --ga-muted:       var(--color-text-muted, var(--text-secondary, #475569));
-  --ga-surface:     var(--color-surface, var(--card-bg, #ffffff));
-  --ga-border:      var(--color-border, #e2e8f0);
-  --ga-mark:        var(--color-mark, #991B1B);
-  --ga-alert:       var(--color-error, var(--red, #7f1d1d));
-  --ga-alert-bg:    var(--color-destructive-subtle, #fef2f2);
-  --ga-alert-line:  var(--color-destructive-border, #fecaca);
-  --ga-warn:        var(--color-warning, #875325);
-  --ga-warn-bg:     var(--color-warning-subtle, #fbf5ec);
-  --ga-warn-line:   var(--color-warning-border, #e5cfa8);
-  --ga-info:        var(--color-info, #0f172a);
-  --ga-info-bg:     var(--color-info-subtle, #f1f5f9);
-  --ga-good:        var(--color-success, #4a6b50);
-  --ga-good-bg:     var(--color-success-subtle, #eff5f0);
+  --ga-text:        var(--color-text, var(--text-primary, var(--color-ink)));
+  --ga-muted:       var(--color-text-muted, var(--text-secondary, var(--color-ink-muted)));
+  --ga-surface:     var(--color-surface, var(--card-bg, var(--color-card)));
+  --ga-border:      var(--color-border, var(--color-border));
+  --ga-mark:        var(--color-mark, var(--color-mark));
+  --ga-alert:       var(--color-error, var(--red, var(--color-danger)));
+  --ga-alert-bg:    var(--color-destructive-subtle, var(--color-danger-bg));
+  --ga-alert-line:  var(--color-destructive-border, var(--color-danger-line));
+  --ga-warn:        var(--color-warning, var(--color-warn));
+  --ga-warn-bg:     var(--color-warning-subtle, var(--color-warn-bg));
+  --ga-warn-line:   var(--color-warning-border, var(--color-warn-line));
+  --ga-info:        var(--color-info, var(--color-ink));
+  --ga-info-bg:     var(--color-info-subtle, var(--color-tint));
+  --ga-good:        var(--color-success, var(--color-good));
+  --ga-good-bg:     var(--color-success-subtle, var(--color-good-bg));
   --ga-radius:      var(--radius-md, 0.375rem);
-  --ga-font-ui:     var(--font-ui, 'Public Sans', system-ui, sans-serif);
+  --ga-font-ui:     var(--font-body);
 }
 
 /* Header */
@@ -199,7 +199,7 @@
   gap: 6px;
   padding: 7px 14px;
   background: var(--ga-text);
-  color: #ffffff;
+  color: var(--color-on-ink);
   font-family: var(--ga-font-ui);
   font-size: 14px;
   font-weight: 700;
@@ -431,7 +431,7 @@
   padding: 0.18rem 0.55rem;
   background: var(--ga-text);
   border-radius: var(--ga-radius);
-  color: #ffffff;
+  color: var(--color-on-ink);
   font-family: var(--ga-font-ui);
   font-size: 14px;
   font-weight: 700;
@@ -484,12 +484,12 @@
   padding: 0.5rem 1rem;
   background: var(--ga-text);
   border-radius: var(--ga-radius);
-  color: #ffffff;
+  color: var(--color-on-ink);
   font-family: var(--ga-font-ui);
   font-size: 14px;
   font-weight: 600;
 }
-.guide-article .guide-return:hover { color: #ffffff; text-decoration: none; opacity: 0.9; }
+.guide-article .guide-return:hover { color: var(--color-on-ink); text-decoration: none; opacity: 0.9; }
 
 /* Sources */
 .guide-article .sources {
@@ -546,7 +546,7 @@
   height: 1.55rem;
   border-radius: 50%;
   background: var(--ga-text);
-  color: #ffffff;
+  color: var(--color-on-ink);
   font-family: var(--ga-font-ui);
   font-size: 14px;
   font-weight: 700;

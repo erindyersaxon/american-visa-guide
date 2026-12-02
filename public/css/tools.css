@@ -5,22 +5,22 @@
 
 /* Tokens these rules use, with article.css's values */
 :root {
-  --accent:      #0f172a;   /* steel blue, AA on cream */
-  --accent-dark: #1e293b;
-  --accent-deco: #475569;
-  --code-bg:     #0f172a;
-  --code-text:   #e2e8f0;
-  --danger:      #7f1d1d;
-  --danger-bg:   #fef2f2;
-  --font-ui: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --ink:         #0f172a;
-  --line:        #e2e8f0;
-  --muted:       #475569;
-  --sage:        #3f6b5c;
-  --surface:     #ffffff;
-  --surface-hov: #e2e8f0;
-  --warn-bg:     #fbf5ec;
-  --warn-edge:   #b07840;
+  --accent:      var(--color-ink);   /* steel blue, AA on cream */
+  --accent-dark: var(--color-ink-raised);
+  --accent-deco: var(--color-ink-muted);
+  --code-bg:     var(--color-ink);
+  --code-text:   var(--color-border);
+  --danger:      var(--color-danger);
+  --danger-bg:   var(--color-danger-bg);
+  --font-ui: var(--font-body);
+  --ink:         var(--color-ink);
+  --line:        var(--color-border);
+  --muted:       var(--color-ink-muted);
+  --sage:        var(--color-good-alt);
+  --surface:     var(--color-card);
+  --surface-hov: var(--color-tint-strong);
+  --warn-bg:     var(--color-warn-bg);
+  --warn-edge:   var(--color-warn-edge);
 }
 
 /* Tool forms */
@@ -35,7 +35,7 @@
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--line);
   border-radius: 6px;
-  background: #fff;
+  background: var(--color-card);
   color: var(--ink);
   width: 100%;
   min-width: 0;
@@ -48,7 +48,7 @@
   display: inline-flex; align-items: center; gap: 0.4rem;
   font-family: var(--font-ui); font-size: 0.875rem; font-weight: 600;
   padding: 0.55rem 1rem; border-radius: 7px; cursor: pointer;
-  background: var(--accent); color: #fff; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--color-on-ink); border: 1px solid var(--accent);
 }
 .btn:hover { background: var(--accent-dark); }
 .btn--ghost { background: transparent; color: var(--accent-dark); }

@@ -4,30 +4,29 @@
    Hub (/guide) and every stage page under /guide/.
  */
   :root {
-    --font-display: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
-    --font-ui: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --text-inverse: #ffffff;          /* text on gold buttons */
-    --navy-mid: #1e293b;
-    --blue: #334155;
-    --bg: #f8fafc;
-    --accent: #0f172a;
-    --accent-light: #1e293b;
-    --teal: #0f172a;
-    --teal-light: #0f172a;
-    --red: #7f1d1d;
-    --text-primary: #0f172a;         /* main text color */
-    --text-secondary: #475569;
-    --card-bg: #ffffff;
-    --border: rgba(15,23,42,0.25);
-    --border-subtle: rgba(15,23,42,0.12);
+    --font-display: var(--font-heading);
+    --font-ui: var(--font-body);
+    --text-inverse: var(--color-on-ink);          /* text on gold buttons */
+    --navy-mid: var(--color-ink-raised);
+    --blue: var(--color-ink-soft);
+    --bg: var(--color-paper);
+    --accent: var(--color-ink);
+    --accent-light: var(--color-ink-raised);
+    --teal: var(--color-ink);
+    --teal-light: var(--color-ink);
+    --red: var(--color-danger);
+    --text-primary: var(--color-ink);         /* main text color */
+    --text-secondary: var(--color-ink-muted);
+    --card-bg: var(--color-card);
+    --border: color-mix(in srgb, var(--color-ink) 25%, transparent);
+    --border-subtle: color-mix(in srgb, var(--color-ink) 12%, transparent);
     /* Role colours (owner-specified, WCAG 2.2 checked): white text on each
        is 6.29-7.64:1; each is >= 5.07:1 on cream down to #f1f5f9. Beneficiary
        is green, kept distinct from the alert red (--red). Too dark
        for a dark background: define alternatives if dark mode is added. */
-    --role-petitioner: #1A5FB4;
-    --role-beneficiary: #1E6B34;
-    --role-either: #6A3D9A;
+    --role-petitioner: var(--color-role-petitioner);
+    --role-beneficiary: var(--color-role-beneficiary);
+    --role-either: var(--color-role-either);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -58,8 +57,8 @@
   }
   .accom-grid--single { grid-template-columns: 1fr; }
   .accom-card {
-    background: #ffffff;
-    border: 1px solid rgba(15,23,42,0.1);
+    background: var(--color-card);
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
     border-radius: 8px;
     padding: 12px 14px;
   }
@@ -72,11 +71,11 @@
     grid-template-columns: 1fr;
     gap: 3px;
     padding: 12px 0;
-    border-bottom: 1px solid rgba(71,85,105,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink-muted) 6%, transparent);
   }
   .prep-item:last-child { border-bottom: none; }
   .prep-label { font-size: 14px; font-weight: 600; color: var(--text-primary); }
-  .prep-detail { font-size: 14px; color: rgba(15,23,42,0.85); line-height: 1.6; }
+  .prep-detail { font-size: 14px; color: color-mix(in srgb, var(--color-ink) 85%, transparent); line-height: 1.6; }
   .prep-link { font-size: 14px; color: var(--teal-light); margin-top: 3px; display: inline-block; }
   .skip-link { position:absolute;top:-40px;left:16px;background:var(--accent);color:var(--text-inverse);font-weight:700;font-size:14px;padding:8px 16px;border-radius:0 0 8px 8px;z-index:9999;transition:top 0.15s;text-decoration:none; }
   .skip-link:focus { top: 0; }
@@ -148,7 +147,7 @@
     margin-bottom: 12px;
   }
 
-  h1 span { color: var(--color-mark, #991B1B); font-style: italic; }
+  h1 span { color: var(--color-mark, var(--color-mark)); font-style: italic; }
 
   .page-subtitle {
     font-size: 15px;
@@ -159,12 +158,12 @@
   }
 
   .disclaimer {
-    background: rgba(71,85,105,0.08);
-    border: 1px solid rgba(71,85,105,0.2);
+    background: color-mix(in srgb, var(--color-ink-muted) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-ink-muted) 20%, transparent);
     border-radius: 8px;
     padding: 12px 16px;
     font-size: 14px;
-    color: rgba(15,23,42,0.6);
+    color: color-mix(in srgb, var(--color-ink) 60%, transparent);
     line-height: 1.5;
   }
 
@@ -196,7 +195,7 @@
     font-size: 14px;
     font-weight: 500;
     color: var(--text-secondary);
-    background: rgba(15,23,42,0.04);
+    background: color-mix(in srgb, var(--color-ink) 4%, transparent);
     border: 1px solid var(--border);
     border-radius: var(--radius-md, 0.375rem);
     padding: 5px 14px;
@@ -206,8 +205,8 @@
 
   .stage-pill:hover {
     color: var(--text-primary);
-    background: rgba(71,85,105,0.1);
-    border-color: rgba(71,85,105,0.3);
+    background: color-mix(in srgb, var(--color-ink-muted) 10%, transparent);
+    border-color: color-mix(in srgb, var(--color-ink-muted) 30%, transparent);
   }
 
   /* Sections */
@@ -341,7 +340,7 @@
     display: block;
     border-radius: var(--radius-md, 0.375rem);
     border: 1px solid var(--border);
-    background: #fff;
+    background: var(--color-card);
   }
 
   .alert-banner__figure figcaption {
@@ -380,7 +379,7 @@
   .stage-alert p {
     font-size: 14px;
     margin: 0 0 6px;
-    color: rgba(15,23,42,0.85);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
   }
 
   .stage-alert p:last-child { margin-bottom: 0; }
@@ -389,7 +388,7 @@
     font-size: 14px;
     margin: 0 0 6px;
     padding-left: 18px;
-    color: rgba(15,23,42,0.85);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
   }
 
   .stage-alert li { margin-bottom: 4px; }
@@ -415,14 +414,14 @@
     top: 32px;
     bottom: 0;
     width: 1px;
-    background: rgba(15,23,42,0.45);
+    background: color-mix(in srgb, var(--color-ink) 45%, transparent);
   }
 
   .step-num {
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: rgba(71,85,105,0.1);
+    background: color-mix(in srgb, var(--color-ink-muted) 10%, transparent);
     border: 1px solid var(--border);
     display: flex;
     align-items: center;
@@ -437,7 +436,7 @@
     transition: all 0.15s;
   }
 
-  .step-num:hover { background: rgba(71,85,105,0.15); }
+  .step-num:hover { background: color-mix(in srgb, var(--color-ink-muted) 15%, transparent); }
 
   .step-body {
     padding: 6px 0 20px;
@@ -454,7 +453,7 @@
 
   .step-desc {
     font-size: 14px;
-    color: rgba(15,23,42,0.85);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
     line-height: 1.6;
   }
 
@@ -474,25 +473,25 @@
     padding: 12px 12px;
     text-align: left;
     border-bottom: 2px solid var(--border);
-    background: rgba(15,23,42,0.08);
+    background: color-mix(in srgb, var(--color-ink) 8%, transparent);
   }
 
   .fee-table th:first-child { border-left: 3px solid var(--accent); }
   .fee-table th:last-child { text-align: right; }
 
   .fee-table tbody tr:nth-child(odd) td {
-    background: rgba(15,23,42,0.04);
+    background: color-mix(in srgb, var(--color-ink) 4%, transparent);
   }
 
   .fee-table td {
     padding: 10px 12px;
-    border-bottom: 1px solid rgba(71,85,105,0.06);
-    color: rgba(15,23,42,0.85);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink-muted) 6%, transparent);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
     transition: background 0.15s;
   }
 
   .fee-table tr:last-child td { border-bottom: none; }
-  .fee-table tr:hover td { background: rgba(15,23,42,0.06); }
+  .fee-table tr:hover td { background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
 
   .fee-table td:last-child {
     font-weight: 500;
@@ -606,28 +605,28 @@
   /* Sub-accordion (Option B) */
   .sub-acc-group { margin-bottom: 8px; }
   .sub-controls { display: flex; gap: 8px; margin: 0 0 12px; }
-  .sub-ctrl { font-size: 13px; font-weight: 600; color: var(--text-secondary); background: rgba(15,23,42,0.04); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 4px 12px; cursor: pointer; transition: all 0.15s; font-family:var(--font-ui); }
+  .sub-ctrl { font-size: 13px; font-weight: 600; color: var(--text-secondary); background: color-mix(in srgb, var(--color-ink) 4%, transparent); border: 1px solid var(--border-subtle); border-radius: 5px; padding: 4px 12px; cursor: pointer; transition: all 0.15s; font-family:var(--font-ui); }
   .sub-ctrl:hover { color: var(--text-primary); border-color: var(--accent); }
-  .sub-acc-item { border: 1px solid var(--border-subtle); border-left: 3px solid transparent; border-radius: 8px; margin-bottom: 5px; overflow: hidden; transition: all 0.2s; background: rgba(15,23,42,0.02); }
-  .sub-acc-item:hover { background: rgba(15,23,42,0.04); }
-  .sub-acc-item.open { border-color: rgba(71,85,105,0.2); border-left-color: var(--accent); background: #ffffff; }
+  .sub-acc-item { border: 1px solid var(--border-subtle); border-left: 3px solid transparent; border-radius: 8px; margin-bottom: 5px; overflow: hidden; transition: all 0.2s; background: color-mix(in srgb, var(--color-ink) 2%, transparent); }
+  .sub-acc-item:hover { background: color-mix(in srgb, var(--color-ink) 4%, transparent); }
+  .sub-acc-item.open { border-color: color-mix(in srgb, var(--color-ink-muted) 20%, transparent); border-left-color: var(--accent); background: var(--color-card); }
   .sub-acc-trigger { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: transparent; border: none; cursor: pointer; text-align: left; transition: all 0.15s; }
   .sub-acc-trigger:hover { color: var(--accent); }
   .sub-acc-item.open .sub-acc-trigger { border-bottom: 1px solid var(--border-subtle); }
   .sub-acc-label { font-family:var(--font-ui); font-size: 14px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
   .sub-acc-item:not(.open) .sub-acc-label::before { content: '+'; font-weight: 800; opacity: 0.5; }
-  .sub-acc-chevron { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: rgba(71,85,105,0.08); border-radius: 3px; color: var(--text-secondary); font-size: 13px; transition: all 0.25s; flex-shrink: 0; }
-  .sub-acc-item.open .sub-acc-chevron { transform: rotate(180deg); color: var(--accent); background: rgba(71,85,105,0.15); }
+  .sub-acc-chevron { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: color-mix(in srgb, var(--color-ink-muted) 8%, transparent); border-radius: 3px; color: var(--text-secondary); font-size: 13px; transition: all 0.25s; flex-shrink: 0; }
+  .sub-acc-item.open .sub-acc-chevron { transform: rotate(180deg); color: var(--accent); background: color-mix(in srgb, var(--color-ink-muted) 15%, transparent); }
   .sub-acc-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
   .sub-acc-item.open .sub-acc-body { max-height: 9999px; }
-  .sub-acc-content { padding: 16px 18px; background: rgba(15,23,42,0.025); }
+  .sub-acc-content { padding: 16px 18px; background: color-mix(in srgb, var(--color-ink) 2.5%, transparent); }
 
   /* Inline code: stage pages do not load design-system.css, so style it here.
      Long values (URLs, receipt numbers) must wrap rather than overflow on mobile. */
   .stage-content code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 0.9em;
-    background: rgba(15,23,42,0.09);
+    background: color-mix(in srgb, var(--color-ink) 9%, transparent);
     border: 1px solid var(--border-subtle);
     border-radius: 4px;
     padding: 1px 5px;
@@ -637,10 +636,10 @@
 
   /* Shared page hero */
   .page-hero { padding: 64px 0 48px; border-bottom: 1px solid var(--border); margin-bottom: 56px; }
-  .page-hero-eyebrow { font-family:var(--font-ui); font-size: 14px; font-weight: 700;color: var(--color-mark, #991B1B); margin-bottom: 12px; }
+  .page-hero-eyebrow { font-family:var(--font-ui); font-size: 14px; font-weight: 700;color: var(--color-mark, var(--color-mark)); margin-bottom: 12px; }
   .page-hero-h1 { font-family:var(--font-display); font-size: clamp(32px,7vw,52px); font-weight:700; line-height: 1.05; margin-bottom: 14px; }
-  .page-hero-h1 span { color: var(--color-mark, #991B1B); font-style: italic; font-weight: 500; }
-  .page-hero-sub { font-size: 15px; color: rgba(15,23,42,0.78); max-width: 560px; line-height: 1.7; }
+  .page-hero-h1 span { color: var(--color-mark, var(--color-mark)); font-style: italic; font-weight: 500; }
+  .page-hero-sub { font-size: 15px; color: color-mix(in srgb, var(--color-ink) 78%, transparent); max-width: 560px; line-height: 1.7; }
 
   /* Shared footer */
   .site-footer { border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 20px; }
@@ -693,7 +692,7 @@
     font-size: 16px;
     font-weight: 700;
     line-height: 1.4;
-    color: #ffffff;
+    color: var(--color-on-ink);
     border-radius: 4px;
     padding: 0 8px;
     margin-right: 6px;
@@ -707,8 +706,8 @@
   .role--either      { background: var(--role-either); }
 
   .stage-docs {
-    background: rgba(71,85,105,0.08);
-    border: 1px solid rgba(71,85,105,0.25);
+    background: color-mix(in srgb, var(--color-ink-muted) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-ink-muted) 25%, transparent);
     border-radius: var(--radius-md, 0.375rem);
     padding: 16px 20px;
     margin-bottom: 36px;
@@ -736,13 +735,13 @@
   }
   .guide-article .article-actions li:has(> .topic) {
     border-left: 3px solid var(--accent);
-    background: rgba(15,23,42,0.035);
+    background: color-mix(in srgb, var(--color-ink) 3.5%, transparent);
     border-radius: 0 6px 6px 0;
     padding: 6px 10px 8px 12px;
   }
   .guide-article .stage-verify .checklist li:has(> .topic) {
     border-left: 3px solid var(--accent);
-    background: rgba(15,23,42,0.035);
+    background: color-mix(in srgb, var(--color-ink) 3.5%, transparent);
     padding: 8px 10px 10px 34px;
   }
   .guide-article .stage-verify .checklist li:has(> .topic)::before { left: 10px; top: 8px; }
@@ -842,7 +841,7 @@
     padding: 10px 12px;
     text-align: left;
     border-bottom: 2px solid var(--border);
-    background: rgba(15,23,42,0.06);
+    background: color-mix(in srgb, var(--color-ink) 6%, transparent);
   }
   .hub-toc-table tbody th,
   .hub-toc-table td {
@@ -850,12 +849,12 @@
     text-align: left;
     vertical-align: top;
     border-bottom: 1px solid var(--border-subtle);
-    color: rgba(15,23,42,0.85);
+    color: color-mix(in srgb, var(--color-ink) 85%, transparent);
   }
   .hub-toc-table tbody th { font-weight: 700; white-space: nowrap; }
   .hub-toc-table tbody th a { color: var(--accent); text-decoration: none; }
   .hub-toc-table tbody th a:hover { text-decoration: underline; }
-  .hub-toc-table tbody tr:nth-child(odd) > * { background: rgba(15,23,42,0.025); }
+  .hub-toc-table tbody tr:nth-child(odd) > * { background: color-mix(in srgb, var(--color-ink) 2.5%, transparent); }
 
   /* Phones: each stage becomes a card, labels from data-label */
   @media (max-width: 700px) {
@@ -898,7 +897,7 @@
   }
   .hub-docs dt:first-child { margin-top: 0; }
   .hub-docs dt a { color: var(--text-primary); }
-  .hub-docs dd { margin: 4px 0 0; color: rgba(15,23,42,0.85); }
+  .hub-docs dd { margin: 4px 0 0; color: color-mix(in srgb, var(--color-ink) 85%, transparent); }
 
 /* Floating back-to-top button; js/stage.js fades it in past 400px */
 .back-top {

@@ -11,14 +11,14 @@
  */
 
 :root {
-  --nav-bg: #0F172A;
-  --nav-raised: #1E293B;
-  --nav-line: #334155;
-  --nav-text: #CBD5E1;
-  --nav-text-muted: #94A3B8;
-  --nav-text-strong: #F8FAFC;
-  --nav-mark: #F87171;
-  --nav-control: #475569;
+  --nav-bg: var(--color-ink);
+  --nav-raised: var(--color-ink-raised);
+  --nav-line: var(--color-ink-soft);
+  --nav-text: var(--color-on-ink-muted);
+  --nav-text-muted: var(--color-on-ink-faint);
+  --nav-text-strong: var(--color-on-ink);
+  --nav-mark: var(--color-mark-on-ink);
+  --nav-control: var(--color-ink-muted);
 }
 
 /* Sitewide rules that every page needs. nav.css is the one stylesheet that
@@ -46,9 +46,9 @@ html {
 
 /* Identity strip: injected above the nav by /js/nav.js. */
 .site-identity {
-  background-color: #F1F5F9;
-  color: #334155;
-  border-bottom: 1px solid #CBD5E1;
+  background-color: var(--color-tint);
+  color: var(--color-ink-soft);
+  border-bottom: 1px solid var(--color-border-mid);
   font-family: var(--font-body, 'Public Sans', system-ui, -apple-system, sans-serif);
   font-size: 0.8125rem;
   line-height: 1.45;
@@ -61,14 +61,14 @@ html {
 }
 
 .site-identity a {
-  color: #0F172A;
+  color: var(--color-ink);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
 
 .site-identity a:focus-visible {
-  outline: 3px solid #0F172A;
+  outline: 3px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -341,7 +341,7 @@ html {
 
 .site-nav .nav-link--cta:hover {
   color: var(--nav-bg);
-  background-color: #E2E8F0;
+  background-color: var(--color-tint-strong);
 }
 
 .visually-hidden-nav {
@@ -432,7 +432,7 @@ html {
     background-color: var(--nav-bg);
     border: 1px solid var(--nav-line);
     border-radius: 0.5rem;
-    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--color-ink) 35%, transparent);
     display: none;
   }
 
@@ -459,7 +459,7 @@ html {
     padding: 0.75rem;
     background-color: var(--nav-bg);
     border-top: 1px solid var(--nav-line);
-    box-shadow: var(--shadow-overlay, 0 1px 2px rgba(15,23,42,.08));
+    box-shadow: var(--shadow-overlay, 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent));
     transform: translateY(-8px);
     opacity: 0;
     pointer-events: none;
@@ -545,7 +545,7 @@ html {
 
 .skip-link:focus {
   transform: translateY(0);
-  outline: 2px solid #991B1B;
+  outline: 2px solid var(--color-mark);
   outline-offset: 2px;
 }
 

@@ -1,0 +1,69 @@
+/*
+   American Visa Guide: design tokens
+   The one place colors and type families are set. Every other stylesheet
+   reads these through var(); legacy names (--color-gold, --accent, --ink,
+   --text-primary and so on) are aliases defined in their own files and
+   point back here. Load this file first on every page.
+
+   Contrast pairs are checked by test/tokens.test.js.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Families */
+  --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-heading: var(--font-body);
+  --font-wordmark: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+
+  /* Neutrals */
+  --color-paper:         #f8fafc;  /* page background */
+  --color-card:          #ffffff;  /* cards, inputs, raised panels */
+  --color-tint:          #f1f5f9;  /* callouts, summary boxes, stripes */
+  --color-tint-strong:   #e2e8f0;  /* hover on tinted rows */
+  --color-ink:           #0f172a;  /* text, button fill, focus */
+  --color-ink-raised:    #1e293b;  /* button hover, dark panels */
+  --color-ink-deep:      #020617;  /* pressed */
+  --color-ink-soft:      #334155;  /* secondary text */
+  --color-ink-muted:     #475569;  /* meta text, captions */
+  --color-border:        #e2e8f0;  /* decorative hairlines only */
+  --color-border-mid:    #cbd5e1;  /* hairlines that need to show */
+  --color-border-strong: #64748b;  /* inputs and controls (3:1) */
+  --color-on-ink:        #f8fafc;  /* text on ink */
+  --color-on-ink-muted:  #cbd5e1;
+  --color-on-ink-faint:  #94a3b8;
+
+  /* Accents */
+  --color-mark:          #991b1b;  /* the one accent */
+  --color-mark-on-ink:   #f87171;
+  --color-brand-blue:    #2e4a7d;
+
+  /* Status: always paired with a text label */
+  --color-danger:        #7f1d1d;
+  --color-danger-deep:   #450a0a;
+  --color-danger-bg:     #fef2f2;
+  --color-danger-line:   #fecaca;
+  --color-warn:          #875325;
+  --color-warn-edge:     #b07840;
+  --color-warn-bg:       #fbf5ec;
+  --color-warn-line:     #e5cfa8;
+  --color-good:          #4a6b50;
+  --color-good-deep:     #3f5f45;
+  --color-good-alt:      #3f6b5c;
+  --color-good-bg:       #eff5f0;
+  --color-good-line:     #a9c8ad;
+  --color-good-line-soft:#d2e2d6;
+
+  /* Applicant roles on stage pages (white text on each passes 6:1) */
+  --color-role-petitioner:  #1a5fb4;
+  --color-role-beneficiary: #1e6b34;
+  --color-role-either:      #6a3d9a;
+
+  /* Focus */
+  --color-focus: var(--color-ink);
+
+  /* Legacy aliases shared by several files */
+  --color-surface: var(--color-card);
+  --color-mark-on-dark: var(--color-mark-on-ink);
+}

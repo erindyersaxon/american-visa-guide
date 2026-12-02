@@ -5,39 +5,38 @@
    Spec: docs/superpowers/specs/2026-10-25-article-pages-migration-design.md */
 
 :root {
-  --font-display: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
-  --font-ui: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: var(--font-heading);
+  --font-ui: var(--font-body);
 
-  --bg:          #f8fafc;
-  --surface:     #ffffff;
-  --surface-alt: #f1f5f9;
-  --surface-hov: #e2e8f0;
-  --ink:         #0f172a;
-  --muted:       #475569;
+  --bg:          var(--color-paper);
+  --surface:     var(--color-card);
+  --surface-alt: var(--color-tint);
+  --surface-hov: var(--color-tint-strong);
+  --ink:         var(--color-ink);
+  --muted:       var(--color-ink-muted);
 
-  --accent:      #0f172a;   /* steel blue, AA on cream */
-  --accent-dark: #1e293b;
-  --accent-deco: #475569;
+  --accent:      var(--color-ink);   /* steel blue, AA on cream */
+  --accent-dark: var(--color-ink-raised);
+  --accent-deco: var(--color-ink-muted);
 
-  --line:        #e2e8f0;
-  --line-soft:   #e2e8f0;
+  --line:        var(--color-border);
+  --line-soft:   var(--color-border);
 
-  --warn-bg:     #fbf5ec;
-  --warn-border: #e5cfa8;
-  --warn-edge:   #b07840;
-  --warn-ink:    #875325;
+  --warn-bg:     var(--color-warn-bg);
+  --warn-border: var(--color-warn-line);
+  --warn-edge:   var(--color-warn-edge);
+  --warn-ink:    var(--color-warn);
 
-  --danger:      #7f1d1d;
-  --danger-bg:   #fef2f2;
-  --danger-border:#fecaca;
+  --danger:      var(--color-danger);
+  --danger-bg:   var(--color-danger-bg);
+  --danger-border:var(--color-danger-line);
 
-  --sage:        #3f6b5c;
-  --sage-bg:     #eff5f0;
-  --sage-border: #d2e2d6;
+  --sage:        var(--color-good-alt);
+  --sage-bg:     var(--color-good-bg);
+  --sage-border: var(--color-good-line-soft);
 
-  --code-bg:     #0f172a;
-  --code-text:   #e2e8f0;
+  --code-bg:     var(--color-ink);
+  --code-text:   var(--color-border);
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -70,7 +69,7 @@ h1 {
   line-height: 1.15;
   margin-bottom: 0.9rem;
 }
-h1 span, h1 em { color: var(--color-mark, #991B1B); font-style: italic; font-weight: 500; }
+h1 span, h1 em { color: var(--color-mark, var(--color-mark)); font-style: italic; font-weight: 500; }
 
 /* SECTION HEADINGS */
 h2 {
@@ -128,7 +127,7 @@ th {
   padding: 0.6rem 0.9rem;
   font-family: var(--font-ui);
   font-weight: 600;
-  color: #fff;
+  color: var(--color-on-ink);
   font-size: 0.875rem;
   white-space: nowrap;
 }
@@ -140,7 +139,7 @@ td {
 }
 td:first-child { font-weight: 600; color: var(--accent-dark); }
 tr:last-child td { border-bottom: none; }
-tbody tr:nth-child(even) td { background: rgba(15,23,42,0.03); }
+tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--color-ink) 3%, transparent); }
 
 /* RESPONSIVE */
 @media (max-width: 600px) {
@@ -148,6 +147,6 @@ tbody tr:nth-child(even) td { background: rgba(15,23,42,0.03); }
 }
 
 @media print {
-  body { background: #fff; }
+  body { background: var(--color-card); }
   .page-wrap { padding: 0; max-width: none; }
 }

@@ -19,8 +19,9 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/css/tokens.css?v=20261202a">
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="/css/design-system.css?v=20261024c" />
+    <link rel="stylesheet" href="/css/design-system.css?v=20261202b" />
     <style>
       /* The hero band sits flush under the menu; main's usual top padding left a stray strip. */
       main.about-main { padding-top: 0; }
@@ -30,13 +31,13 @@
       .hero-content h1 { margin-bottom: var(--space-4); }
       .hero-subtitle { font-size: var(--size-lg); color: var(--color-text-muted); line-height: var(--line-lg); margin-bottom: 0; }
       .about-facts { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-3); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
-      .about-facts li { font-size: var(--size-sm); font-weight: var(--weight-medium); color: var(--color-navy); background: var(--color-surface, #fff); border: 1px solid var(--color-border); border-radius: 999px; padding: var(--space-1) var(--space-3); }
+      .about-facts li { font-size: var(--size-sm); font-weight: var(--weight-medium); color: var(--color-navy); background: var(--color-surface, var(--color-card)); border: 1px solid var(--color-border); border-radius: 999px; padding: var(--space-1) var(--space-3); }
       .about-facts strong { font-weight: var(--weight-bold); }
       .about-section { margin-bottom: var(--space-12); }
       .about-section h2 { margin-bottom: var(--space-6); }
       .about-section p { margin-bottom: var(--space-4); line-height: var(--line-lg); color: var(--color-text); }
       .about-section p:last-child { margin-bottom: 0; }
-      .about-section a.btn-primary { color: #FFFFFF; }
+      .about-section a.btn-primary { color: var(--color-on-ink); }
       .about-section a.btn-secondary { color: var(--color-navy); }
       .highlight { color: var(--color-navy); font-weight: var(--weight-medium); }
       .about-callout { border-left: 4px solid var(--color-navy); background: var(--color-surface-alt); padding: var(--space-4) var(--space-5); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
@@ -52,9 +53,9 @@
       .about-closing p { color: var(--color-text-muted); font-size: var(--size-sm); }
       .cta-buttons { display: flex; gap: var(--space-4); margin-top: var(--space-6); flex-wrap: wrap; justify-content: center; }
     </style>
-    <link rel="stylesheet" href="/css/nav.css?v=20261202a">
+    <link rel="stylesheet" href="/css/nav.css?v=20261202b">
   <script src="/js/nav.js?v=20261202a" defer></script>
-<link rel="stylesheet" href="/css/readability.css?v=20261024c">
+<link rel="stylesheet" href="/css/readability.css?v=20261202b">
 </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
