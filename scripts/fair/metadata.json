@@ -4,7 +4,7 @@
   "short_title": "American Visa Guide data",
   "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
   "creators": [
-    { "name": "Saxon, Erin Dyer", "given": "Erin Dyer", "family": "Saxon", "orcid": "0000-0001-6769-1246", "affiliation": "American Visa Guide" }
+    { "name": "Saxon, Erin Dyer", "given": "Erin Dyer", "family": "Saxon", "orcid": "0000-0001-6769-1246", "affiliation": "Harvard University" }
   ],
   "publisher": "American Visa Guide",
   "site": "https://www.americanvisaguide.com",
