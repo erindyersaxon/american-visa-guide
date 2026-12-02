@@ -27,7 +27,6 @@
         {
           links: [
             { href: '/guide', text: 'Guide overview' },
-            { href: '/guide/how-long', text: 'How long will it take?' },
           ],
         },
         {
@@ -223,6 +222,7 @@
         {
           links: [
             { href: '/data', text: 'Data overview' },
+            { href: '/data/how-long', text: 'How long will it take?' },
           ],
         },
         {

@@ -5,7 +5,7 @@ const path = require('node:path');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const html = read('public/guide/how-long.html');
+const html = read('public/data/how-long.html');
 const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&ndash;/g, '–').replace(/&rsquo;/g, '’')
   .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/’/g, "'");
 const [head, ...rows] = read('data/timeline-lines.csv').trim().split('\n').map((l) => l.split(','));
@@ -63,11 +63,12 @@ test('every page loads the same build of the sidebar', () => {
 
 test('newcomers can find the page', () => {
   for (const p of ['guide.html', 'index.html', 'data/wait-times.html', 'guide/i130.html'])
-    assert.match(read(`public/${p}`), /href="\/guide\/how-long"/, p);
-  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/guide\/how-long<\/loc>/);
+    assert.match(read(`public/${p}`), /href="\/data\/how-long"/, p);
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/data\/how-long<\/loc>/);
   const { redirects } = JSON.parse(read('vercel.json'));
-  assert.deepEqual(redirects.find((r) => r.source === '/guide/how-long.html'),
-    { source: '/guide/how-long.html', destination: '/guide/how-long', permanent: true });
+  for (const source of ['/guide/how-long.html', '/guide/how-long', '/data/how-long.html'])
+    assert.deepEqual(redirects.find((r) => r.source === source),
+      { source, destination: '/data/how-long', permanent: true }, source);
 });
 
 test("the hub's NVC wait matches the page and the log", () => {
@@ -136,12 +137,17 @@ test('the wording does not contradict the numbers', () => {
   assert.ok(t.includes('29.5 months for 8 in 10 cases'));
 });
 
-test('the top Guide menu links to the page and marks it as current', () => {
+// Moved from the Guide menu to the Data section on 2026-12-02.
+test('the page lives in the Data section, not the Guide menu', () => {
   const nav = read('public/js/nav.js');
   const start = nav.indexOf('id="nav-guide-menu"');
   const menu = nav.slice(start, nav.indexOf('</ul>', start));
   assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
-    ['/guide', '/guide/how-long', '/life', '/naturalization']);
-  assert.match(menu, /data-navsub="how-long"/);
-  assert.match(nav, /const page = [^;]*'how-long'/);
+    ['/guide', '/life', '/naturalization']);
+  assert.doesNotMatch(nav, /how-long/);
+  const snav = read('public/js/section-nav.js');
+  const data = snav.slice(snav.indexOf('data: {'), snav.indexOf('interview: {'));
+  assert.match(data, /href: '\/data\/how-long'/);
+  assert.match(html, /section-nav\.js\?v=[^"]*" data-section="data"/);
+  assert.match(html, /class="avg-crumbs"[\s\S]*?href="\/data">Data</);
 });
