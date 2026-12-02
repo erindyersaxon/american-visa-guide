@@ -46,7 +46,7 @@
   .dsx-pages li { grid-template-columns: 1fr; }
   .dsx-pages .dsx-when { grid-column: 1; grid-row: auto; text-align: left; max-width: none; }
 }
-.dsx-how { margin-top: 48px; padding: 16px 18px; border-radius: 10px; background: #EEF1F5; font-size: 15px; color: #334155; }
+.dsx-how { overflow-wrap: anywhere; margin-top: 48px; padding: 16px 18px; border-radius: 10px; background: #EEF1F5; font-size: 15px; color: #334155; }
 .dsx-how strong { color: var(--text-primary, #0f172a); }
 .dsx-how a { color: #0F172A; }
 
