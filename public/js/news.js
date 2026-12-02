@@ -104,6 +104,25 @@
       "note": "On 30 November Judge Vargas gave the government until 4 December to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between 14 January and 21 August, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's 23 October letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [the nationality visa pause, struck down](/interview/visa-pause)."
     },
     {
+      "id": "cis-ombudsman-settlement-2026-11",
+      "date": "2026-11-30",
+      "type": "official",
+      "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
+      "title": "CIS Ombudsman lawsuit: settlement talks continue",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.90.0_1.pdf",
+      "note": "The judge heard both sides' summary judgment motions on 1 July, sent them to settlement talks and paused the case on 31 July. On 30 November the parties reported the talks are \"productive\" and said they will report again by 30 December (ECF 90). The court has not ruled on the shutdown. No public notice says the Ombudsman has resumed full case assistance, so use a congressional inquiry instead.",
+      "sources": [
+        {
+          "label": "Joint status report (ECF 87, 31 July 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.87.0.pdf"
+        },
+        {
+          "label": "Docket",
+          "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/"
+        }
+      ]
+    },
+    {
       "id": "c21373f918",
       "date": "2026-11-26",
       "type": "community",
@@ -406,6 +425,25 @@
       "note": "Cable 26 STATE 89798 (14 September) expanded daily manager review, and a Visa Office message of 21 September set the order: named plaintiffs and Chief of Mission exception cases first, then everyone else by refusal date. Approved cases get a further review (IVAR) before the visa prints. Both were filed in CLINIC (ECF 114-2, 114-3). See [who goes first](/interview/visa-pause#later)."
     },
     {
+      "id": "uscis-processing-times-gap-2026-09",
+      "date": "2026-09-17",
+      "type": "press",
+      "source": "mandamus.live",
+      "title": "USCIS republishes processing times after about 60 days without updates",
+      "url": "https://mandamus.live/",
+      "note": "Independent trackers recorded USCIS resuming updates to its processing-times page on 17 September after a gap of about 60 days. We found no USCIS notice explaining the gap. USCIS posts no wait time for a standalone I-130 at a field office, where most consular cases now sit.",
+      "sources": [
+        {
+          "label": "Integra Strategic Advisors, November 2026",
+          "url": "https://integrastrategicadvisors.substack.com/p/uscis-processing-times-november-2026"
+        },
+        {
+          "label": "USCIS case processing times",
+          "url": "https://egov.uscis.gov/processing-times/"
+        }
+      ]
+    },
+    {
       "id": "pause-rescinded",
       "date": "2026-09-10",
       "type": "official",
@@ -478,6 +516,67 @@
       "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began cancelling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3)."
     },
     {
+      "id": "uscis-rfe-policy-2026-08",
+      "date": "2026-08-05",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS lets officers deny for missing evidence without asking first",
+      "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
+      "note": "Policy Alert PA-2026-05 ends the 2021 policy that told officers to send a Request for Evidence first. The power itself is old: the regulation has allowed it since 18 June 2007. Officers may also set RFE deadlines shorter than 12 weeks, and notices mailed abroad no longer get 14 extra days. File a complete I-130 package. See [how to answer an RFE](/guide/i130/rfe).",
+      "sources": [
+        {
+          "label": "8 CFR 103.2(b)(8)(ii)",
+          "url": "https://www.ecfr.gov/current/title-8/section-103.2"
+        },
+        {
+          "label": "The 2007 rule, 72 FR 19100",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2007-04-17/html/E7-7228.htm"
+        }
+      ]
+    },
+    {
+      "id": "i130-field-office-move-2026-06",
+      "date": "2026-06-30",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS moves most spouse petitions to field offices without notice",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "note": "USCIS's quarterly data show service centers held 63% of waiting immediate-relative I-130s at the end of March 2026 and 8% at the end of June. Field offices received 97% of new ones from April to June. USCIS has not announced or explained the move, and most families got no notice. See [which office has your petition](/guide/i130).",
+      "sources": [
+        {
+          "label": "Law and Border",
+          "url": "https://lawandborder.com/uscis-delays-standalone-i-130-petitions-for-immediate-relatives-by-transferring-them-to-local-field-offices/"
+        },
+        {
+          "label": "VisaVerge",
+          "url": "https://www.visaverge.com/uscis/uscis-delays-half-a-million-i-130-petitions-by-routing-them-to-local-field-offices/"
+        }
+      ]
+    },
+    {
+      "id": "cis-ombudsman-funding-2026-05",
+      "date": "2026-05-12",
+      "type": "official",
+      "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
+      "title": "DHS tells the court the CIS Ombudsman runs on a reduced budget",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.83.0.pdf",
+      "note": "DHS said the 2026 funding law, signed 30 April, gave the CIS Ombudsman \"significant cuts\" and that the office is \"staffed and functioning in line with the current budget\" (ECF 83). The office had stopped work during the DHS funding lapse from 14 February to 30 April 2026. The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84). The President's 2027 budget proposes eliminating the office (ECF 79). USCIS kept working through the lapse because application fees fund it.",
+      "sources": [
+        {
+          "label": "Plaintiffs' response (ECF 84)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.84.0.pdf"
+        },
+        {
+          "label": "Plaintiffs' notice on the 2027 budget (ECF 79)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.79.0.pdf"
+        },
+        {
+          "label": "CRS, Lapses in DHS Appropriations (R49105)",
+          "url": "https://www.congress.gov/crs-product/R49105"
+        }
+      ]
+    },
+    {
       "id": "official-2026-05-06-representative-tran-raises-alarm-on-cong",
       "date": "2026-05-06",
       "type": "official",
@@ -487,6 +586,30 @@
       "note": "Rep. Tran's office says USCIS has not answered its congressional inquiries since January, despite USCIS guidance that they get a reply within 30 days. Expect a congressional inquiry to take longer than it used to."
     },
     {
+      "id": "i130-stall-2026-02",
+      "date": "2026-02-15",
+      "type": "community",
+      "source": "Track My Visa; USCIS",
+      "title": "USCIS nearly stops deciding I-130s for couples abroad",
+      "url": "https://trackmyvisa.com/i130",
+      "note": "From mid-February to late October 2026, Track My Visa saw almost no decisions on IR consular I-130s, whatever the nationality. The front of the line stayed near priority dates of 25 February 2025. USCIS announced no pause. Its own figures confirm the drop: 82,636 immediate-relative approvals from April to June 2026, against 211,975 a year earlier. See [USCIS I-130 data](/data/i130-us) and [if your I-130 is delayed](/guide/delayed-i130).",
+      "sources": [
+        {
+          "label": "USCIS immigration and citizenship data (quarterly I-130 reports)",
+          "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"
+        }
+      ]
+    },
+    {
+      "id": "uscis-staff-to-ice-2026-01",
+      "date": "2026-01-23",
+      "type": "press",
+      "source": "Valley News",
+      "title": "USCIS moves staff to support ICE enforcement",
+      "url": "https://vnews.com/2026/01/23/uscis-employees-reassigned-minnesota/",
+      "note": "A USCIS spokesperson confirmed the agency was adding staff in some areas to support ICE. The paper reported Vermont USCIS employees sent to Minnesota. USCIS has not said how many staff it moved. This is a single report; we have not seen it confirmed elsewhere."
+    },
+    {
       "id": "pause-announced",
       "date": "2026-01-14",
       "type": "official",
@@ -494,6 +617,169 @@
       "title": "State Department announces a 75-country immigrant visa pause",
       "url": "/interview/visa-pause#what",
       "note": "From 21 January 2026, officers were told to refuse under 221(g) every immigrant visa applicant from 75 countries the Department rated high risk for public charge. Nationality triggered it, not the embassy, so a non-UK passport holder interviewing in London could be caught."
+    },
+    {
+      "id": "proclamation-10998-2026-01",
+      "date": "2026-01-01",
+      "type": "official",
+      "source": "The White House",
+      "title": "Travel ban grows to 39 countries and drops the spouse exception",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
+      "note": "Proclamation 10998, signed 16 December 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals travelling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/interview/visa-pause).",
+      "sources": [
+        {
+          "label": "State Department notice on Proclamation 10998",
+          "url": "https://travel.state.gov/en/newsroom/adoptions/2025/presidential-proclamation-10998-on-restricting-and-limiting-the-.html"
+        }
+      ]
+    },
+    {
+      "id": "uscis-hold-expanded-2026-01",
+      "date": "2026-01-01",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS extends its case hold to the added travel-ban countries",
+      "url": "https://uscis.gov/sites/default/files/document/policy-alerts/PM-602-0194-PendingApplicationsAdditionalHighRiskCountries-20260101.pdf",
+      "note": "Memo PM-602-0194 applied the December 2025 hold to nationals of the countries Proclamation 10998 added. A few forms, such as the I-90 green card renewal, are excepted.",
+      "sources": [
+        {
+          "label": "Greenberg Traurig analysis of PM-602-0194",
+          "url": "https://www.gtlaw-insidebusinessimmigration.com/uscis/uscis-high-risk-country-policy-explained/"
+        }
+      ]
+    },
+    {
+      "id": "uscis-hold-19-countries-2025-12",
+      "date": "2025-12-02",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS holds pending cases for nationals of 19 travel-ban countries",
+      "url": "https://uscis.gov/sites/default/files/document/policy-alerts/PM-602-0192-PendingApplicationsHighRiskCountries-20251202.pdf",
+      "note": "Memo PM-602-0192 put pending benefit requests from nationals of the Proclamation 10949 countries on hold for re-review. The hold lasts until the USCIS Director lifts or changes it. British nationals are not affected.",
+      "sources": [
+        {
+          "label": "Fredrikson alert",
+          "url": "https://www.fredlaw.com/alert-alert-uscis-announces-immediate-hold-on-asylum-applications-and-immigration-benefits-for-foreign-nationals-of-19-high-risk-countries"
+        }
+      ]
+    },
+    {
+      "id": "uscis-family-interviews-2025-08",
+      "date": "2025-08-01",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS sets when family petitions need an interview",
+      "url": "https://www.uscis.gov/policy-manual/volume-6-part-b-chapter-5",
+      "note": "Policy Alert PA-2025-12 added interview rules to the USCIS Policy Manual, effective at once for pending and new petitions. Some standalone spouse I-130s now require an interview at a USCIS office in the United States. A petitioner living in the UK has to fly back for it; USCIS offers no video or embassy interview. See [the I-130 stage](/guide/i130).",
+      "sources": [
+        {
+          "label": "USCIS bulletin: Updates Guidance for Family-Based Immigrant Visas",
+          "url": "https://content.govdelivery.com/accounts/USDHSCIS/bulletins/39e0edb"
+        },
+        {
+          "label": "AILA: Policy Alert PA-2025-12",
+          "url": "https://www.aila.org/library/uscis-policy-alert-2025-12-on-family-based-immigrants"
+        }
+      ]
+    },
+    {
+      "id": "state-rif-2025-07",
+      "date": "2025-07-11",
+      "type": "press",
+      "source": "Associated Press",
+      "title": "State Department lays off about 1,350 staff, including more than 100 in Consular Affairs",
+      "url": "https://www.wsls.com/news/politics/2025/07/17/state-department-layoffs-affect-key-trump-priorities-like-intelligence-energy-and-china/",
+      "note": "Notices went to 1,107 civil servants and 246 foreign service officers. AP reported that more than 100 of them worked in the Bureau of Consular Affairs, which runs visa processing. The Department had told Congress the reorganization would not affect passport or visa operations.",
+      "sources": [
+        {
+          "label": "Bloomberg, 10 July 2025",
+          "url": "https://www.bloomberg.com/news/articles/2025-07-10/state-department-begins-layoffs-following-supreme-court-ruling"
+        },
+        {
+          "label": "Defense One",
+          "url": "https://www.defenseone.com/policy/2025/07/state-department-lays-1350-employees/406681/"
+        }
+      ]
+    },
+    {
+      "id": "proclamation-10949-2025-06",
+      "date": "2025-06-04",
+      "type": "official",
+      "source": "The White House",
+      "title": "Travel ban on 19 countries (Proclamation 10949)",
+      "url": "https://www.federalregister.gov/documents/full_text/html/2025/06/10/2025-10669.html",
+      "note": "From 9 June 2025 the proclamation fully or partly suspended visas for nationals of 19 countries. It applies by passport, not by embassy, so a non-UK national interviewing in London could be covered. This first version kept an exception for spouses, children and parents of US citizens. Proclamation 10998 removed that exception from 1 January 2026.",
+      "sources": [
+        {
+          "label": "Proclamation 10949, 90 FR 24497 (10 June 2025)",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/html/2025-10669.htm"
+        },
+        {
+          "label": "AILA summary",
+          "url": "https://www.aila.org/library/presidential-proclamation-restricting-entry-of-foreign-nationals-from-certain-countries"
+        }
+      ]
+    },
+    {
+      "id": "cis-ombudsman-stoppage-2025-03",
+      "date": "2025-03-21",
+      "type": "official",
+      "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
+      "title": "DHS stops the work of the CIS Ombudsman",
+      "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/",
+      "note": "DHS ordered a work stoppage at three oversight offices, including the CIS Ombudsman, the office you could ask for help when a USCIS case stalled. It then cut their staff through a reduction in force. Three groups sued on 24 April 2025 in case No. 1:25-cv-01270, filed as Robert F. Kennedy Human Rights v. DHS. Use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130).",
+      "sources": [
+        {
+          "label": "Docket, including the complaint (ECF 1, 24 April 2025)",
+          "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/"
+        },
+        {
+          "label": "Order denying reconsideration (ECF 78, 27 March 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.78.0.pdf"
+        }
+      ]
+    },
+    {
+      "id": "uscis-probationary-firings-2025-02",
+      "date": "2025-02-14",
+      "type": "press",
+      "source": "Bailey Immigration",
+      "title": "DHS fires about 50 USCIS probationary employees",
+      "url": "https://baileyimmigration.com/dhs-fires-uscis-employees-how-does-it-affect-your-case/",
+      "note": "DHS called the dismissed staff \"non-mission critical personnel in probationary status.\" In April 2025 DHS offered other USCIS employees deferred resignation, early retirement or a separation payment.",
+      "sources": [
+        {
+          "label": "DHS and USCIS facing staffing cuts (ILBS, 15 April 2025)",
+          "url": "https://bizlegalservices.com/2025/04/15/dhs-and-uscis-facing-staffing-cuts/"
+        },
+        {
+          "label": "Federal firings and immigration processing (American Immigration Council)",
+          "url": "https://www.americanimmigrationcouncil.org/blog/federal-firings-immigration-processing-enforcement-expands/"
+        }
+      ]
+    },
+    {
+      "id": "hiring-freeze-2025-01",
+      "date": "2025-01-20",
+      "type": "official",
+      "source": "The White House",
+      "title": "President freezes federal civilian hiring",
+      "url": "https://www.whitehouse.gov/presidential-actions/2025/01/hiring-freeze/",
+      "note": "The memorandum barred executive agencies, USCIS and the State Department among them, from filling vacant civilian posts or creating new ones. The President extended it to 15 July 2025 and then to 15 October 2025. Agencies could not replace staff who left during that time.",
+      "sources": [
+        {
+          "label": "Memorandum, 90 FR 8247 (28 January 2025)",
+          "url": "https://www.federalregister.gov/documents/full_text/html/2025/01/28/2025-01905.html"
+        },
+        {
+          "label": "Fact sheet: extension to 15 July 2025 (The White House)",
+          "url": "https://www.whitehouse.gov/fact-sheets/2025/04/fact-sheet-president-donald-j-trump-extends-the-hiring-freeze"
+        },
+        {
+          "label": "Summary of all extensions (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/2025_United_States_federal_hiring_freeze"
+        }
+      ]
     }
   ];
   // END NEWS ITEMS
@@ -613,7 +899,7 @@
       li.append(ul);
     }
     if (Array.isArray(item.sources) && item.sources.length) {
-      const p = el('p', { class: 'news-sources' }, 'From these threads: ');
+      const p = el('p', { class: 'news-sources' }, item.type === 'community' ? 'From these threads: ' : 'Further reading: ');
       item.sources.filter((s) => /^https?:\/\//.test(s.url)).forEach((s, i) => {
         if (i) p.append(document.createTextNode(' · '));
         p.append(el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.label));
