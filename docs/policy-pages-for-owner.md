@@ -47,9 +47,12 @@ Eight pages already carry a page-history note (the "What changed" link in their 
 
 **Purpose.** It says who pays for the site and what that money can and cannot influence. Full Fact states that funders have no say over its conclusions ([Full Fact](https://fullfact.org/about/international-networks/)).
 
-**You decide:**
-- What Ko-fi contributions pay for (hosting, domain, your time).
-- Whether the site has any ads, affiliate links, sponsored content or paid referrals to lawyers or services. The plan's wording ("no ads, affiliate links or paid lawyer referrals") is only safe to publish if all three are true. I found no affiliate links in the pages, but I cannot see arrangements made outside the site.
+**Confirmed by Erin on Dec. 2, 2026:**
+- Ko-fi contributions pay to maintain the site and give Erin a little motivation to keep doing it.
+- The site has no ads, no affiliate links and no paid lawyer referrals.
+
+**Still to decide:**
+- Whether the site takes sponsored content or paid referrals of any other kind (services, not lawyers).
 - Whether anyone who gives money gets anything in return.
 - Any costs or in-kind help you want to name (for example, tools donated or volunteer time).
 
