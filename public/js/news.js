@@ -25,6 +25,8 @@
        source  who published it, e.g. "US Embassy London"
        title   headline, as published
        url     link to the original
+       tags    optional: other types that also cover the item, e.g. ["press"]
+       sources optional: [{ "label": "...", "url": "https://..." }] further reading
        note    optional: one or two plain-English sentences on what it
                means for a family visa applicant at London
 
@@ -513,7 +515,24 @@
       "source": "Cable 26 STATE 80666",
       "title": "Public charge worksheet made mandatory; interviews cancelled for training",
       "url": "https://www.courtlistener.com/docket/73529774/medani-v-trump/",
-      "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began cancelling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3)."
+      "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began cancelling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3).",
+      "sources": [
+        {
+          "label": "Fragomen: State Department temporarily pauses immigrant visa interviews worldwide",
+          "url": "https://www.fragomen.com/insights/united-states-state-department-temporarily-pauses-immigrant-visa-interviews-worldwide.html"
+        },
+        {
+          "label": "Greenberg Traurig: interviews paused for public charge training",
+          "url": "https://www.gtlaw-insidebusinessimmigration.com/public-charge-rule/state-department-pauses-immigrant-visa-interviews-worldwide-as-consular-officers-undergo-new-public-charge-training/"
+        },
+        {
+          "label": "Law and Border: interviews canceled worldwide",
+          "url": "https://lawandborder.com/immigrant-visa-interviews-canceled-worldwide-as-officers-trained-on-updated-public-charge-rules/"
+        }
+      ],
+      "tags": [
+        "press"
+      ]
     },
     {
       "id": "uscis-rfe-policy-2026-08",
@@ -551,6 +570,9 @@
           "label": "VisaVerge",
           "url": "https://www.visaverge.com/uscis/uscis-delays-half-a-million-i-130-petitions-by-routing-them-to-local-field-offices/"
         }
+      ],
+      "tags": [
+        "press"
       ]
     },
     {
@@ -646,6 +668,9 @@
           "label": "Greenberg Traurig analysis of PM-602-0194",
           "url": "https://www.gtlaw-insidebusinessimmigration.com/uscis/uscis-high-risk-country-policy-explained/"
         }
+      ],
+      "tags": [
+        "press"
       ]
     },
     {
@@ -661,6 +686,9 @@
           "label": "Fredrikson alert",
           "url": "https://www.fredlaw.com/alert-alert-uscis-announces-immediate-hold-on-asylum-applications-and-immigration-benefits-for-foreign-nationals-of-19-high-risk-countries"
         }
+      ],
+      "tags": [
+        "press"
       ]
     },
     {
@@ -680,6 +708,9 @@
           "label": "AILA: Policy Alert PA-2025-12",
           "url": "https://www.aila.org/library/uscis-policy-alert-2025-12-on-family-based-immigrants"
         }
+      ],
+      "tags": [
+        "press"
       ]
     },
     {
@@ -718,6 +749,9 @@
           "label": "AILA summary",
           "url": "https://www.aila.org/library/presidential-proclamation-restricting-entry-of-foreign-nationals-from-certain-countries"
         }
+      ],
+      "tags": [
+        "press"
       ]
     },
     {
@@ -786,7 +820,7 @@
 
   const TYPES = {
     official: { label: 'Official', hint: 'From a US government source' },
-    press: { label: 'Press', hint: 'From a news outlet' },
+    press: { label: 'Press', hint: 'From a news outlet or legal analysis' },
     community: { label: 'Community', hint: 'Reported by applicants; not confirmed by the embassy' },
   };
 
@@ -858,11 +892,15 @@
   function itemNode(item, compact) {
     const type = TYPES[item.type] || TYPES.press;
     // The id lets other pages link to one item: /news#<id>.
-    const li = el('li', { class: 'news-item', 'data-type': item.type, id: item.id });
+    // tags: other source types that also cover this item, e.g. ["press"]
+    // on an official item with news or law-firm coverage in its sources.
+    const extra = (item.tags || []).filter(t => TYPES[t] && t !== item.type);
+    const li = el('li', { class: 'news-item', 'data-type': item.type, 'data-tags': extra.join(' '), id: item.id });
 
     const meta = el('p', { class: 'news-meta' });
     meta.append(
       el('span', { class: `news-tag news-tag--${item.type}`, title: type.hint }, type.label),
+      ...extra.map(t => el('span', { class: `news-tag news-tag--${t}`, title: `Also covered: ${TYPES[t].hint.toLowerCase()}` }, TYPES[t].label)),
       el('time', { datetime: item.date }, item.period ? formatRange(item.period) : formatDate(item.date)),
       document.createTextNode('·'),
       el('span', null, item.source)
@@ -935,7 +973,7 @@
       return;
     }
 
-    const present = Object.keys(TYPES).filter(t => items.some(i => i.type === t));
+    const present = Object.keys(TYPES).filter(t => items.some(i => i.type === t || (i.tags || []).includes(t)));
     if (present.length > 1) {
       const bar = el('div', { class: 'news-filters', role: 'group', 'aria-label': 'Filter by source' });
       ['all', ...present].forEach(t => {
@@ -944,7 +982,7 @@
         btn.addEventListener('click', () => {
           bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
           list.querySelectorAll('.news-item').forEach(li => {
-            li.hidden = t !== 'all' && li.dataset.type !== t;
+            li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
           });
         });
         bar.append(btn);
