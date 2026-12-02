@@ -99,28 +99,30 @@
     return { drops, stats };
   }
 
-  /* Helpers */
+  /* Helpers. US dates, AP style: "Nov. 30, 2026", "July 14, 2026". */
+  const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  const LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
   function fmtDate(s) {
     if (!s) return 'n/a';
     const d = new Date(s.length === 10 ? s + 'T00:00:00Z' : s);
-    return d.toLocaleDateString('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
+    return `${AP[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   }
   function fmtRange(from, to) {
     if (!from && !to) return 'n/a';
     if (!from || !to || from === to) return fmtDate(from || to);
     const a = new Date(from + 'T00:00:00Z');
     const b = new Date(to + 'T00:00:00Z');
-    // Same year: "15 Jul – 2 Aug 2026"; otherwise full dates on both sides
+    // Same year: "July 15 – Aug. 2, 2026"; otherwise full dates on both sides
     if (a.getUTCFullYear() === b.getUTCFullYear()) {
-      const short = a.toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' });
-      return `${short} – ${fmtDate(to)}`;
+      return `${AP[a.getUTCMonth()]} ${a.getUTCDate()} – ${fmtDate(to)}`;
     }
     return `${fmtDate(from)} – ${fmtDate(to)}`;
   }
   function fmtMonth(s) {
     if (!s) return 'n/a';
     const d = new Date(s.length === 10 ? s + 'T00:00:00Z' : s);
-    return d.toLocaleDateString('en-GB', { month:'long', year:'numeric', timeZone:'UTC' });
+    return `${LONG[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
   }
   function daysAgo(s) {
     if (!s) return null;
@@ -218,8 +220,8 @@
     if (note) note.classList.add('freshness-badge');
     txt('m-members-note', w != null
       ? (snapshot
-        ? `From ${w.toLocaleString('en-GB')} London Embassy applicant submissions (snapshot).`
-        : `Updated continuously from ${w.toLocaleString('en-GB')} London Embassy applicant submissions.`)
+        ? `From ${w.toLocaleString('en-US')} London Embassy applicant submissions (snapshot).`
+        : `Updated continuously from ${w.toLocaleString('en-US')} London Embassy applicant submissions.`)
       : '');
     set('il-latest-dq', fmtDate(stats?.latest_dq_with_il));
     // Interview date range from the most recent drop with reported interviews
@@ -254,7 +256,7 @@
         <td>${d.dq_date_from ? fmtDate(d.dq_date_from) : 'n/a'} – ${d.dq_date_to ? fmtDate(d.dq_date_to) : 'n/a'}</td>
         <td>${fmtRange(d.iv_date_from, d.iv_date_to)}</td>
         <td>${d.gap_days != null ? d.gap_days + ' days' : 'n/a'}</td>
-        <td>${d.il_count != null ? Number(d.il_count).toLocaleString('en-GB') : 'n/a'}</td>
+        <td>${d.il_count != null ? Number(d.il_count).toLocaleString('en-US') : 'n/a'}</td>
       </tr>`;
     }).join('');
   }
@@ -270,7 +272,7 @@
       return;
     }
 
-    set('bk-total', a.total.toLocaleString('en-GB'));
+    set('bk-total', a.total.toLocaleString('en-US'));
     txt('bk-total-sub', a.frontier
       ? `DQ dates after ${fmtDate(a.frontier)}, the latest DQ with an IL`
       : 'Tracked members without an IL');
@@ -282,7 +284,7 @@
       } else {
         tbody.innerHTML = a.months.map(m => `<tr>
           <td>${fmtMonth(m.month + '-01')}</td>
-          <td class="num">${m.count.toLocaleString('en-GB')}</td>
+          <td class="num">${m.count.toLocaleString('en-US')}</td>
           <td>${fmtRange(m.dq_from, m.dq_to)}</td>
         </tr>`).join('');
       }
@@ -291,7 +293,7 @@
     const note = document.getElementById('bk-note');
     if (note) {
       const stale = a.stale_count
-        ? ` ${a.stale_count.toLocaleString('en-GB')} other member${a.stale_count === 1 ? ' has a DQ date' : 's have DQ dates'} already covered by past drops but no IL recorded: likely just not updated yet, so they're excluded from the counts above.`
+        ? ` ${a.stale_count.toLocaleString('en-US')} other member${a.stale_count === 1 ? ' has a DQ date' : 's have DQ dates'} already covered by past drops but no IL recorded: likely just not updated yet, so they're excluded from the counts above.`
         : '';
       note.textContent = `Counts cover tracked community members only. The embassy's real queue is larger.${stale}`;
     }

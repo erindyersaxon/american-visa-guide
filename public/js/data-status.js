@@ -14,13 +14,13 @@
 (function () {
   'use strict';
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-    'August', 'September', 'October', 'November', 'December'];
+  // US dates, AP style: "July 14, 2026", "Nov. 30, 2026".
+  const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
   const DAY = 86400000;
 
   function parse(iso) { return iso ? new Date(iso + 'T00:00:00Z') : null; }
   function long(date) {
-    return date.getUTCDate() + ' ' + MONTHS[date.getUTCMonth()] + ' ' + date.getUTCFullYear();
+    return MONTHS[date.getUTCMonth()] + ' ' + date.getUTCDate() + ', ' + date.getUTCFullYear();
   }
   function daysBetween(a, b) { return Math.round((b - a) / DAY); }
 

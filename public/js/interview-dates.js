@@ -34,7 +34,10 @@
   }
   function iso(d) { return d.toISOString().slice(0, 10); }
   function fmt(d) {
-    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    // US dates, AP style: "Tue., July 14, 2026"
+    const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+    const DAYS = ['Sun.', 'Mon.', 'Tue.', 'Wed.', 'Thu.', 'Fri.', 'Sat.'];
+    return `${DAYS[d.getUTCDay()]}, ${AP[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   }
   function addMonths(d, n) {
     const y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();

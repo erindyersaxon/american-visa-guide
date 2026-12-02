@@ -87,7 +87,7 @@ test('events get their published names, and unknown codes stay unknown', () => {
 test('a record change after the latest event is flagged, with dates', () => {
   const s = reader.summarise(reader.parseInput(cases), codes);
   assert.deepEqual(s.silentUpdate, { updated: '2026-11-17', latestEvent: '2026-11-07' });
-  assert.equal(reader.formatDay('2026-11-17'), '17 November 2026');
+  assert.equal(reader.formatDay('2026-11-17'), 'Nov. 17, 2026');
 });
 
 test('no silent update when the record last changed on the latest event day', () => {
@@ -131,7 +131,7 @@ test('an H008 added on 22 July 2026 is flagged as the system error, not an appro
   assert.equal(h.day, '2026-05-21');
   assert.equal(h.created, '2026-07-22');
   const words = reader.h008Paragraphs(s.h008).join(' ');
-  assert.match(words, /22 July 2026/);
+  assert.match(words, /July 22, 2026/);
   assert.match(words, /system error/);
   assert.match(words, /approval notice, a PDF, in the Documents tab/);
   assert.doesNotMatch(words, /Members who were approved/);
@@ -144,7 +144,7 @@ test('a later H008 is described as what approvals looked like, still needing the
   ])), codes);
   assert.deepEqual(s.h008, { glitch: ['2026-07-22'], other: ['2026-11-21'] });
   const words = reader.h008Paragraphs(s.h008).join(' ');
-  assert.match(words, /21 November 2026/);
+  assert.match(words, /Nov. 21, 2026/);
   assert.match(words, /In members’ real approvals, a new H008 appeared/);
   assert.match(words, /H008 events from before July 2026 that did not come with an approval/);
   assert.match(words, /If there is no approval notice/);
@@ -175,7 +175,7 @@ test('a real approval with KO gets the KO note, and still points to the Document
   assert.deepEqual(s.ko, ['2025-02-03']);
   assert.equal(s.events.find(e => e.code === 'KO').name, 'PETITION SHIPPED TO DOS AFTER APPROVAL OR REAFFIRMATION');
   const ko = reader.koParagraphs(s.ko).join(' ');
-  assert.match(ko, /3 February 2025/);
+  assert.match(ko, /Feb. 3, 2025/);
   assert.match(ko, /approval notice in the Documents tab is still the confirmation/);
 });
 
