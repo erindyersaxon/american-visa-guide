@@ -17,7 +17,7 @@
 
   <link rel="stylesheet" href="/css/main.css?v=20261024c">
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261202a11y">
   <link rel="stylesheet" href="/css/nav.css?v=20261115b">
   <script src="/js/nav.js?v=20261202fair2" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
@@ -25,12 +25,27 @@
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
 <script src="/js/section-nav.js?v=20261202fair2" data-section="data" defer></script>
 <style>
-  .dmeth p, .dmeth li { max-width: 68ch; line-height: 1.6; }
-  .dmeth ul, .dmeth ol { padding-left: 1.25rem; margin: 0 0 16px; }
-  .dmeth li { margin-bottom: 8px; }
-  .dmeth table { border-collapse: collapse; width: 100%; max-width: 720px; font-size: 15px; margin: 0 0 16px; }
-  .dmeth th, .dmeth td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
-  .dmeth .table-wrap { overflow-x: auto; }
+  /* Readable measure and spacing for the methods text */
+  .dmeth .content-section h2 { margin: 0 0 12px; }
+  .dmeth .content-section p, .dmeth .content-section li { max-width: 68ch; line-height: 1.6; overflow-wrap: anywhere; }
+  .dmeth .content-section p { margin: 0 0 16px; }
+  /* The site resets list-style to none. Put bullets and numbers back here:
+     they show the reader where each point starts, and Safari/VoiceOver only
+     announces "list, 5 items" when a list keeps its markers. */
+  .dmeth .content-section ul, .dmeth .content-section ol { padding-left: 1.5rem; margin: 0 0 20px; }
+  .dmeth .content-section ul { list-style: disc outside; }
+  .dmeth .content-section ol { list-style: decimal outside; }
+  .dmeth .content-section li { display: list-item; margin-bottom: 10px; padding-left: 4px; }
+  .dmeth .content-section li::marker { color: #0F5E66; font-weight: 700; }
+  .dmeth .in-short { background: #EEF1F5; border-radius: 10px; padding: 16px 18px 4px; margin-bottom: 8px; max-width: 72ch; }
+  .dmeth .in-short h2 { font-size: 20px; }
+  /* The sources table scrolls inside its own box on small screens instead of
+     widening the page (WCAG 1.4.10 Reflow). */
+  .dmeth .table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; margin: 0 0 16px; }
+  .dmeth .table-wrap:focus-visible { outline: 3px solid #0F5E66; outline-offset: 2px; }
+  .dmeth table { border-collapse: collapse; width: 100%; min-width: 520px; max-width: 720px; font-size: 15px; }
+  .dmeth caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+  .dmeth th, .dmeth td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #CBD5E1; }
 </style>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -84,10 +99,25 @@
       </div>
     </section>
 
+    <section class="content-section" aria-labelledby="short-hd">
+      <div class="container">
+        <div class="in-short">
+          <h2 class="section-hd__title" id="short-hd">In short</h2>
+          <ul>
+            <li>Families choose which case dates to share with us.</li>
+            <li>We clean the dates and report the typical wait for each step.</li>
+            <li>We publish totals and statistics only, never names or individual timelines.</li>
+            <li>Official figures come from USCIS and the State Department.</li>
+            <li>You can download, cite and reuse the data with credit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <section class="content-section" aria-labelledby="collect-hd">
       <div class="container">
         <h2 class="section-hd__title" id="collect-hd">Where member data comes from</h2>
-        <p>Families going through a US family immigrant visa case at the US Embassy London fill in a <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">timeline form</a>. They choose which dates to share, and they can update them as the case moves. We store submissions in a Supabase database. Our <a href="/privacy">privacy policy</a> covers what we keep and how to ask us to delete it.</p>
+        <p>Families going through a US family immigrant visa case at the US Embassy London fill in a <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">timeline form<span class="sr-only"> (opens in a new tab)</span></a>. They choose which dates to share, and they can update them as the case moves. We store submissions in a Supabase database. Our <a href="/privacy">privacy policy</a> covers what we keep and how to ask us to delete it.</p>
         <p>Members are a self-selected group. Families who join an online community and post their dates may differ from the families who don't, so treat member figures as a guide to what members saw, not as the embassy's figures.</p>
       </div>
     </section>
@@ -136,8 +166,9 @@
       <div class="container">
         <h2 class="section-hd__title" id="official-hd">Where official figures come from</h2>
         <p>We copy these figures from the reports below into CSV files. They count every case, not only members', and they arrive weeks or months after the period they cover.</p>
-        <div class="table-wrap">
+        <div class="table-wrap" role="region" aria-labelledby="sources-cap" tabindex="0">
           <table>
+            <caption id="sources-cap">Official sources used</caption>
             <thead><tr><th scope="col">Publisher</th><th scope="col">Report</th><th scope="col">What we use</th></tr></thead>
             <tbody>
               <tr><td>USCIS</td><td><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">I-130 performance data and quarterly all-forms reports</a></td><td>Immediate-relative I-130 receipts, decisions, pending cases and median processing time, by quarter and office type</td></tr>
@@ -156,7 +187,7 @@
     <section class="content-section" aria-labelledby="reuse-hd">
       <div class="container">
         <h2 class="section-hd__title" id="reuse-hd">Downloads, versions and reuse</h2>
-        <p>We publish snapshots of the data on <a href="https://zenodo.org/">Zenodo</a>, a research repository run by CERN. Each snapshot gets its own DOI, and <a href="https://doi.org/10.5281/zenodo.24757257">10.5281/zenodo.24757257</a> always points to the latest. Each snapshot holds:</p>
+        <p>We publish snapshots of the data on <a href="https://zenodo.org/">Zenodo</a>, a research repository run by CERN. Each snapshot gets its own DOI, and <a href="https://doi.org/10.5281/zenodo.24757257">the dataset DOI (10.5281/zenodo.24757257)</a> always points to the latest. Each snapshot holds:</p>
         <ul>
           <li>CSV files of the member statistics and official figures</li>
           <li>a data dictionary giving every column's type, unit and meaning</li>
