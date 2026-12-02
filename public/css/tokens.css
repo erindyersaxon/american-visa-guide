@@ -8,31 +8,114 @@
    Contrast pairs are checked by test/tokens.test.js.
  */
 
+/* Fonts: self-hosted WOFF2, SIL Open Font License (see /fonts/OFL-*.txt).
+   Only the Latin roman of Rethink Sans is preloaded; the rest load on use. */
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/rethink-sans-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/rethink-sans-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/rethink-sans-latin-wght-italic.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Rethink Sans';
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('/fonts/rethink-sans-latin-ext-wght-italic.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Arial resized to Rethink Sans's average width and vertical metrics, so
+   text barely moves when the web font arrives. Computed with fontTools
+   against Liberation Sans (Arial-compatible metrics). */
+@font-face {
+  font-family: 'Rethink Sans Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 105.95%;
+  ascent-override: 93.63%;
+  descent-override: 29.26%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-serif-4-latin-opsz-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/atkinson-hyperlegible-mono-latin-700-normal.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
 
   /* Families */
-  --font-body: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'Rethink Sans', 'Rethink Sans Fallback', 'Segoe UI', Roboto, Arial, sans-serif;
   --font-heading: var(--font-body);
-  --font-wordmark: 'Source Serif 4', Georgia, 'Times New Roman', serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --font-wordmark: 'Source Serif 4', Georgia, 'Times New Roman', serif; /* wordmark and stage numbers only */
+  --font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, Consolas, monospace;
 
-  /* Neutrals */
-  --color-paper:         #f8fafc;  /* page background */
+  /* Type. Rethink Sans has a 4% smaller x-height than Public Sans, so body
+     text steps up one pixel to keep its apparent size. */
+  --text-meta: 0.9375rem;                                      /* 15px floor */
+  --text-body: 1.125rem;                                       /* 18px phones */
+  --text-body-wide: 1.1875rem;                                 /* 19px from 641px */
+  --text-h3: clamp(1.3125rem, 1.25rem + 0.3vw, 1.5rem);
+  --text-h2: clamp(1.625rem, 1.45rem + 0.8vw, 2.125rem);
+  --text-h1: clamp(2rem, 1.75rem + 1.2vw, 2.75rem);
+  --text-display: clamp(2.625rem, 1.8rem + 3.2vw, 4.5rem);     /* homepage h1, 42 to 72px */
+  --weight-heading: 800;
+  --tracking-heading: -0.03em;
+  --leading-heading: 1.05;
+  --leading-body: 1.6;
+  --measure: 72ch;
+
+  /* Neutrals: warm paper, near-black ink */
+  --color-paper:         #faf8f4;  /* page background */
   --color-card:          #ffffff;  /* cards, inputs, raised panels */
-  --color-tint:          #f1f5f9;  /* callouts, summary boxes, stripes */
-  --color-tint-strong:   #e2e8f0;  /* hover on tinted rows */
-  --color-ink:           #0f172a;  /* text, button fill, focus */
-  --color-ink-raised:    #1e293b;  /* button hover, dark panels */
-  --color-ink-deep:      #020617;  /* pressed */
-  --color-ink-soft:      #334155;  /* secondary text */
-  --color-ink-muted:     #475569;  /* meta text, captions */
-  --color-border:        #e2e8f0;  /* decorative hairlines only */
-  --color-border-mid:    #cbd5e1;  /* hairlines that need to show */
-  --color-border-strong: #64748b;  /* inputs and controls (3:1) */
-  --color-on-ink:        #f8fafc;  /* text on ink */
-  --color-on-ink-muted:  #cbd5e1;
-  --color-on-ink-faint:  #94a3b8;
+  --color-tint:          #f0ece4;  /* callouts, summary boxes, stripes */
+  --color-tint-strong:   #e6e0d4;  /* hover on tinted rows */
+  --color-ink:           #1c1f23;  /* text, button fill, focus */
+  --color-ink-raised:    #2b2f35;  /* button hover, dark panels */
+  --color-ink-deep:      #111316;  /* pressed */
+  --color-ink-soft:      #3a4048;  /* secondary text */
+  --color-ink-muted:     #4d5560;  /* meta text, captions */
+  --color-border:        #e3ded3;  /* decorative hairlines only */
+  --color-border-mid:    #d2cbbd;  /* hairlines that need to show */
+  --color-border-strong: #5f6874;  /* inputs and controls (3:1) */
+  --color-on-ink:        #faf8f4;  /* text on ink */
+  --color-on-ink-muted:  #d8d3c9;
+  --color-on-ink-faint:  #aaa59b;
 
   /* Accents */
   --color-mark:          #991b1b;  /* the one accent */
@@ -63,7 +146,16 @@
   /* Focus */
   --color-focus: var(--color-ink);
 
+  /* Shape */
+  --radius: 0.375rem;
+  --nav-height: 4rem;
+
   /* Legacy aliases shared by several files */
   --color-surface: var(--color-card);
   --color-mark-on-dark: var(--color-mark-on-ink);
 }
+
+body { background-color: var(--color-paper); }
+
+code, kbd, samp, .ref-code { font-family: var(--font-mono); }
+.num, td.duration, td.date { font-variant-numeric: tabular-nums lining-nums; }

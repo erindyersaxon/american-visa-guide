@@ -3,20 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/js/consent.js?v=20261123a" defer></script>
+<script src="/js/consent.js?v=20261202d" defer></script>
 <title>I-864 Household Calculator | American Visa Guide</title>
 <meta name="description" content="Calculate your I-864 household size and minimum income threshold for US family immigrant visas.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="/css/tokens.css?v=20261202a">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/main.css?v=20261202b">
+<link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/tokens.css?v=20261202d">
+<link rel="stylesheet" href="/css/main.css?v=20261202d">
 <link rel="stylesheet" href="/css/components.css?v=20261202b">
-<link rel="stylesheet" href="/css/nav.css?v=20261202b">
+<link rel="stylesheet" href="/css/nav.css?v=20261202d">
 <style>
   /*
      I-864 Household Calculator: page styles
      Palette + type follow the site design system (cream + steel blue,
-     Georgia display / Public Sans UI and body).
+     fonts from tokens.css).
      Legacy local var names (--navy, --gold) are kept and repointed at
      house values, matching the convention in css/design-system.css?v=20261024c.
  */
@@ -45,8 +44,8 @@
     --border-soft: var(--color-border);
     --text:     var(--color-ink);
     --font-display-calc: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
-    --font-ui-calc:  'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-body-calc:'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-ui-calc:  var(--font-body);
+    --font-body-calc:var(--font-body);
   }
   .i864-calculator { font-family: var(--font-body-calc); background: var(--cream); color: var(--text); line-height: 1.72; }
 
@@ -218,7 +217,7 @@
   .i864-calculator .source-strip a { color: var(--gold-lt); }
   .i864-calculator .source-strip a:hover { color: var(--color-mark-on-dark, var(--color-mark-on-ink)); }
 </style>
-<link rel="stylesheet" href="/css/readability.css?v=20261202b">
+<link rel="stylesheet" href="/css/readability.css?v=20261202d">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261202b">
 <script src="/js/section-nav.js?v=20261202a" data-section="tools" defer></script>
 </head>

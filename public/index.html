@@ -16,7 +16,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/js/consent.js?v=20261123a" defer></script>
+<script src="/js/consent.js?v=20261202d" defer></script>
   <title>American Visa Guide | UK to US Family Visa</title>
   <meta name="description" content="A plain-language guide and community data tracker for people going through the US family immigrant visa process via the US Embassy London. Real wait times, step-by-step guidance, checklists, and more.">
   <link rel="canonical" href="https://www.americanvisaguide.com/">
@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/tokens.css?v=20261202a">
-  <link rel="stylesheet" href="/css/main.css?v=20261202b">
+  <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css?v=20261202d">
+  <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/nav.css?v=20261202b">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Gloock&family=Instrument+Serif:ital@1&family=Nothing+You+Could+Do&text=TheGuidTHEGUIDAmericanVisLONDUSAbyErin%2Cwithalotofhelpfrommembersinlondonusa%20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202b">
+  <link rel="stylesheet" href="/css/nav.css?v=20261202d">
+  <link rel="stylesheet" href="/css/home.css?v=20261202a">
   <script src="/js/nav.js?v=20261202a" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
@@ -46,41 +46,6 @@
   </script>
 
   <style>
-    *:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-    @media (prefers-reduced-motion: reduce) {
-      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-    }
-
-    /* Hero */
-    .home-hero {
-      padding-block: var(--space-12) var(--space-10);
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .home-hero__title {
-      font-family: var(--font-display);
-      font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
-      font-weight: var(--font-bold);
-      color: var(--color-text);
-      line-height: var(--leading-tight);
-      margin-bottom: var(--space-5);
-      max-width: 22ch;
-    }
-    .home-hero__title em {
-      font-style: normal;
-      color: var(--color-mark, var(--color-mark));
-    }
-    .home-hero__sub {
-      font-size: var(--text-lg);
-      color: var(--color-text-secondary);
-      line-height: var(--leading-relaxed);
-      max-width: 58ch;
-      margin-bottom: var(--space-8);
-    }
-
     /* Nav cards grid */
     .home-nav {
       padding-block: var(--space-10);
@@ -194,145 +159,8 @@
       gap: var(--space-3);
     }
 
-    /* Skeleton loaders */
-    @keyframes shimmer {
-      0%   { background-position: -400px 0; }
-      100% { background-position:  400px 0; }
-    }
-    .skel {
-      display: inline-block;
-      background: linear-gradient(90deg,
-        var(--color-bg-alt) 25%,
-        var(--color-border) 50%,
-        var(--color-bg-alt) 75%);
-      background-size: 400px 100%;
-      animation: shimmer 1.5s ease-in-out infinite;
-      border-radius: var(--radius-sm);
-    }
-    .skel--val { height: 2.25rem; width: 5.5rem; }
-
-    /* This Week in the Community */
-    .content-section {
-      padding-block: var(--space-8);
-    }
-    .section-hd { margin-bottom: var(--space-5); }
-    .section-hd__title {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      color: var(--color-text);
-      line-height: var(--leading-tight);
-    }
-    .section-hd__sub {
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-      margin-top: var(--space-1);
-      max-width: none;
-    }
-
-    /* Week cards */
-    .week-group { margin-top: var(--space-6); }
-    .week-group:first-of-type { margin-top: 0; }
-    .week-group__label {
-      font-size: var(--text-sm);
-      font-weight: var(--font-semibold);
-      letter-spacing: var(--tracking-wide);
-      color: var(--color-text-muted);
-      margin: 0 0 var(--space-3) 0;
-    }
-    .week-group__label em { font-style: normal; color: var(--color-primary); }
-    .week-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(9.5rem, 20rem));
-      gap: var(--space-3);
-      align-items: start; /* cards size to their own member list */
-    }
-    .week-grid[hidden], .week-card[hidden], .week-group[hidden] { display: none; }
-    .week-group__empty, .week-quiet {
-      margin: 0; font-size: var(--text-sm); color: var(--color-text-secondary);
-    }
-    .week-quiet { padding: var(--space-4) 0 0; }
-
-    .week-card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: var(--space-4);
-      text-align: center;
-    }
-    .week-card__value {
-      font-family: var(--font-body);
-      font-variant-numeric: tabular-nums;
-      font-weight: var(--weight-semibold);
-      font-size: var(--text-3xl);
-      color: var(--color-primary);
-      line-height: 1;
-      min-height: 2.25rem;
-    }
-    .week-card__label {
-      font-size: var(--text-sm);
-      font-weight: var(--font-semibold);
-      letter-spacing: var(--tracking-wide);
-      color: var(--color-text-muted);
-      margin-top: var(--space-2);
-    }
-    .week-card__list {
-      list-style: none;
-      margin: var(--space-3) 0 0;
-      padding: 0;
-      text-align: left;
-    }
-    .week-card__list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
-      padding: var(--space-1) 0;
-      border-top: 1px solid var(--color-border);
-    }
-    .week-card__list .wm-name { color: var(--color-text); }
-    .week-card__list .wm-date { color: var(--color-text-muted); white-space: nowrap; flex-shrink: 0; }
-    .week-card__list .wm-note { display: block; font-size: var(--text-xs); color: var(--color-text-muted); }
-    .week-card__sublabel {
-      margin: var(--space-3) 0 0;
-      font-size: var(--text-xs);
-      color: var(--color-text-muted);
-      text-align: left;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    .week-card__list .wm-empty {
-      justify-content: center;
-      color: var(--color-text-muted);
-      font-style: italic;
-    }
-    /* Situation shortcuts under the hero */
-    .home-routes { margin: 1.5rem 0 1.75rem; }
-    .home-routes__label { font-weight: 700; font-size: 0.875rem; margin-bottom: 0.75rem; }
-    /* Three rows: before / the interview / after. Label beside the row on
-       wide screens, above it on phones. */
-    .home-routes__group {
-      display: grid; grid-template-columns: 1fr; gap: 0.4rem;
-      padding: 0.6rem 0; border-top: 1px solid var(--color-border);
-    }
-    .home-routes__group:first-of-type { border-top: 0; padding-top: 0; }
-    .home-routes__group-label {
-      margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.04em;
-      text-transform: uppercase; color: var(--color-ink-muted);
-    }
-    @media (min-width: 760px) {
-      .home-routes__group { grid-template-columns: 11rem 1fr; align-items: center; gap: 1rem; }
-    }
-    .home-routes ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    /* Doubled class: readability.css underlines plain links in main */
-    .home-routes.home-routes a {
-      display: inline-block; padding: 0.55rem 0.9rem; border-radius: var(--radius-md, 0.375rem);
-      background: var(--color-card); border: 1px solid var(--color-border); color: var(--color-ink-raised);
-      font-weight: 600; font-size: 0.88rem; text-decoration: none;
-    }
-    .home-routes.home-routes a:hover, .home-routes.home-routes a:focus-visible { background: var(--color-ink-raised); border-color: var(--color-ink-raised); color: var(--color-on-ink); }
   </style>
-<link rel="stylesheet" href="/css/readability.css?v=20261202b">
+<link rel="stylesheet" href="/css/readability.css?v=20261202d">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -343,79 +171,221 @@
 
     <!-- HERO -->
     <section class="home-hero" aria-labelledby="home-title">
-      <div class="container">
-        <!-- THE GUIDE banner. The h1 text is the old headline, kept for search
-             engines and screen readers; the visual wordmark is decorative. -->
-        <div class="tg-banner">
-          <h1 id="home-title" class="tg-title">
-            <span class="sr-only">Your UK-to-US family visa, step by step</span>
-            <svg class="tg-sparkles" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
-            <span class="tg-word" aria-hidden="true">The</span><span class="tg-caret" aria-hidden="true"><svg viewBox="0 0 20 28" preserveAspectRatio="none"><polyline points="1,1 10,27 19,1"/></svg><span class="tg-note">American Visa</span></span><span class="tg-word" aria-hidden="true">Guide</span>
-            <svg class="tg-sparkles tg-sparkles--right" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
-          </h1>
-          <div class="tg-route" aria-hidden="true"><span>London</span><span class="tg-route-line"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i></i></span><span>USA</span></div>
-          <p class="tg-credit">by Erin, with a lot of help from members in London</p>
+      <div class="home-wrap home-hero__grid">
+        <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
+        <div class="home-hero__side">
+          <p>Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
+          <p class="home-mono">Data reviewed <time datetime="2026-11-30">Nov. 30, 2026</time> · <a href="/data/methodology">Method</a></p>
         </div>
-        <p class="home-hero__sub">
-          Real wait times, plain-language guidance and practical tools for family immigrant visas through the US Embassy London.
-        </p>
-        <nav class="home-routes" aria-labelledby="home-routes-label">
-          <p class="home-routes__label" id="home-routes-label">Where are you in the process?</p>
-          <div class="home-routes__group">
-            <p class="home-routes__group-label" id="routes-before">Before the interview</p>
-            <ul aria-labelledby="routes-before">
-              <li><a href="/guide">Just starting</a></li>
-              <li><a href="/guide/nvc">I-130 approved, NVC emailed me</a></li>
-              <li><a href="/guide/waiting">DQ'd, waiting for a letter</a></li>
-              <li><a href="/guide/interview-letter">My interview letter arrived</a></li>
-            </ul>
-          </div>
-          <div class="home-routes__group">
-            <p class="home-routes__group-label" id="routes-interview">The interview</p>
-            <ul aria-labelledby="routes-interview">
-              <li><a href="/interview#first">I have an interview date</a></li>
-              <li><a href="/interview#rescheduled">My interview was rescheduled</a></li>
-              <li><a href="/interview#handed">I was handed a 221(g)</a></li>
-              <li><a href="/interview/reinterview">Called back after a 221(g)</a></li>
-            </ul>
-          </div>
-          <div class="home-routes__group">
-            <p class="home-routes__group-label" id="routes-after">After</p>
-            <ul aria-labelledby="routes-after">
-              <li><a href="/guide/before-you-leave">Visa in my passport</a></li>
-              <li><a href="/life">Just landed</a></li>
-            </ul>
-          </div>
-        </nav>
       </div>
     </section>
 
-    <!-- THIS WEEK IN THE COMMUNITY -->
-    <section class="content-section" aria-labelledby="week-hd">
-      <div class="container">
-        <div class="section-hd">
-          <h2 class="section-hd__title" id="week-hd">This Week in the Community</h2>
-          <p class="section-hd__sub">Upcoming appointments and recent milestones across the community.</p>
+    <section class="home-stages" aria-labelledby="stages-title">
+      <div class="home-wrap">
+        <div class="home-sec-hd">
+          <h2 id="stages-title">Where are you in the process?</h2>
+          <a href="/guide">Open the full guide</a>
         </div>
-
-        <!-- Coming up: the upcoming Sunday→Saturday week -->
-        <div class="week-group">
-          <p class="week-group__label">Coming up · <em><span id="week-upcoming-label">…</span></em></p>
-          <p class="week-group__empty" hidden>No medicals, interviews or flights reported yet.</p>
-          <div class="week-grid week-grid--3" role="list" aria-label="Upcoming community milestones">
-
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-medicals">
-                <span class="skel skel--val" style="display:block;margin:auto;" aria-hidden="true"></span>
+        <p class="home-sec-lead">Nine stages from the I-130 petition to US entry. Pick the line that matches your situation, or open a stage for its action list, tools and checks.</p>
+        <ol class="route">
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">1</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/i130"><span class="sr-only">Stage 1: </span>USCIS / I-130</a>
+                <ul class="route-sit" aria-label="Stage 1 situations">
+                  <li><a href="/guide">Just starting</a></li>
+                </ul>
               </div>
+              <div class="route-stop__meta">
+                <p>Moving slowly after a nine-month stall. In November 2026 USCIS reached petitions with priority dates around March 6, 2025.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">2</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/nvc"><span class="sr-only">Stage 2: </span>National Visa Center (NVC)</a>
+                <ul class="route-sit" aria-label="Stage 2 situations">
+                  <li><a href="/guide/nvc">I-130 approved, NVC emailed me</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>NVC review queue (from submitting your documents in the CEAC system to becoming Documentarily Qualified (DQ)): 74 days (as of Nov. 30, 2026)</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">3</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/waiting"><span class="sr-only">Stage 3: </span>Waiting for the interview letter</a>
+                <ul class="route-sit" aria-label="Stage 3 situations">
+                  <li><a href="/guide/waiting">DQ’d, waiting for a letter</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>DQ to letter averaged 77 days. London has sent no interview letters since July 14, 2026.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">4</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/interview-letter"><span class="sr-only">Stage 4: </span>Interview Letter (IL) received</a>
+                <ul class="route-sit" aria-label="Stage 4 situations">
+                  <li><a href="/guide/interview-letter">My interview letter arrived</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>Case moves formally to the US Embassy London. Interviews are roughly 2 months after receiving the letter.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">5</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/medical"><span class="sr-only">Stage 5: </span>Medical exam</a>
+              </div>
+              <div class="route-stop__meta">
+                <p>One day in London, at least 10 working days before the interview.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">6</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/interview"><span class="sr-only">Stage 6: </span>Embassy interview</a>
+                <ul class="route-sit" aria-label="Stage 6 situations">
+                  <li><a href="/interview#first">I have an interview date</a></li>
+                  <li><a href="/interview#rescheduled">My interview was rescheduled</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>20 to 40 minutes with the officer; 1.5 to 4.5 hours in the embassy.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">7</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/after-interview"><span class="sr-only">Stage 7: </span>After the interview</a>
+                <ul class="route-sit" aria-label="Stage 7 situations">
+                  <li><a href="/interview#handed">I was handed a 221(g)</a></li>
+                  <li><a href="/interview/reinterview">Called back after a 221(g)</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>Possible outcomes:</p>
+                <ul class="route-out" aria-label="Possible interview outcomes">
+                  <li><strong>Approved.</strong> Passport back in about 4 days by pick-up, about 11 by delivery. <a href="/guide/after-interview">After the interview</a></li>
+                  <li><strong>221(g).</strong> Case paused until you send what the ticked boxes ask for. <a href="/interview/221g">221(g) guide</a></li>
+                  <li><strong>212(a)(4) refusal.</strong> A public charge finding; no waiver exists. <a href="/public-charge/refused">If the officer refuses under 212(a)(4)</a></li>
+                  <li><strong>Avoid it:</strong> prepare your sponsor evidence early. <a href="/public-charge">Public charge guide</a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">8</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/before-you-leave"><span class="sr-only">Stage 8: </span>Before you leave the UK</a>
+                <ul class="route-sit" aria-label="Stage 8 situations">
+                  <li><a href="/guide/before-you-leave">Visa in my passport</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>HMRC, student loans, National Insurance and ISAs.</p>
+              </div>
+            </div>
+          </li>
+          <li class="route-stop">
+            <div class="route-stop__row">
+              <span class="route-stop__n" aria-hidden="true">9</span>
+              <div class="route-stop__main">
+                <a class="route-stop__title" href="/guide/us-entry"><span class="sr-only">Stage 9: </span>US entry</a>
+                <ul class="route-sit" aria-label="Stage 9 situations">
+                  <li><a href="/life">Just landed</a></li>
+                </ul>
+              </div>
+              <div class="route-stop__meta">
+                <p>Port of entry; the green card arrives within about 90 days.</p>
+              </div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="home-data" aria-labelledby="data-title">
+      <div class="home-wrap">
+        <div class="home-sec-hd">
+          <h2 id="data-title">How long each phase takes</h2>
+          <a href="/data/how-long">How long will it take?</a>
+        </div>
+        <p class="home-sec-lead">Our planning estimate for a petition filed now, beside what members experienced before the 2026 stalls. Estimates, not measurements.</p>
+        <figure class="phase-fig">
+          <table class="phase-table">
+            <caption class="sr-only">Months per phase: plan for now and before the stalls</caption>
+            <thead>
+              <tr><th scope="col">Phase</th><th scope="col" class="phase-bar-cell"><span class="sr-only">Chart</span></th><th scope="col">Plan for now</th><th scope="col">Before the stalls</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                  <th scope="row">I-130 (USCIS)</th>
+                  <td class="phase-bar-cell" aria-hidden="true"><span class="phase-bar"><span class="phase-bar__range" style="--lo: 83.33%; --hi: 100%;"></span><span class="phase-bar__before" style="--at: 54.17%;"></span></span></td>
+                  <td>20–24 months</td>
+                  <td>about 13 months</td>
+                </tr>
+                <tr>
+                  <th scope="row">NVC, to DQ</th>
+                  <td class="phase-bar-cell" aria-hidden="true"><span class="phase-bar"><span class="phase-bar__range" style="--lo: 12.50%; --hi: 16.67%;"></span><span class="phase-bar__before" style="--at: 6.25%;"></span></span></td>
+                  <td>3–4 months</td>
+                  <td>about 1.5 months</td>
+                </tr>
+                <tr>
+                  <th scope="row">London: DQ to interview</th>
+                  <td class="phase-bar-cell" aria-hidden="true"><span class="phase-bar"><span class="phase-bar__range" style="--lo: 20.83%; --hi: 41.67%;"></span><span class="phase-bar__before" style="--at: 18.75%;"></span></span></td>
+                  <td>5–10 months</td>
+                  <td>about 4.5 months</td>
+                </tr>
+            </tbody>
+          </table>
+          <ul class="phase-key" aria-hidden="true">
+            <li><span class="phase-key__swatch"></span>Plan for now</li>
+            <li><span class="phase-key__swatch phase-key__swatch--tick"></span>Before the stalls</li>
+            <li>Scale: 0 to 24 months</li>
+          </ul>
+          <figcaption><strong>Filing to interview:</strong> plan for 28–38 months, against about 19 before the stalls. Reviewed <time datetime="2026-11-30">Nov. 30, 2026</time>. <a href="/data/how-long#phases">Sources and method</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="home-week" aria-labelledby="week-hd">
+      <div class="home-wrap">
+        <div class="home-sec-hd">
+          <h2 id="week-hd">This week in the community</h2>
+          <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Reached a milestone? Add your dates</a>
+        </div>
+        <p class="home-sec-lead" id="week-cta-text">Upcoming appointments and recent milestones that members reported to the community tracker.</p>
+
+        <div class="week-group">
+          <h3 class="week-group__label home-mono">Coming up · week of <span id="week-upcoming-label">…</span></h3>
+          <p class="week-group__empty" hidden>No medicals, interviews or flights reported yet.</p>
+          <div class="week-grid" role="list" aria-label="Upcoming community milestones">
+            <div class="week-card" role="listitem">
+              <div class="week-card__value" id="w-medicals"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Medicals</div>
               <ul class="week-card__list" id="wl-medicals" aria-label="Members with a medical this week"></ul>
             </div>
-
             <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-interviews">
-                <span class="skel skel--val" style="display:block;margin:auto;" aria-hidden="true"></span>
-              </div>
+              <div class="week-card__value" id="w-interviews"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Interviews</div>
               <ul class="week-card__list" id="wl-interviews" aria-label="Members with an interview this week"></ul>
               <div id="wl-interviews-next-wrap" hidden>
@@ -423,50 +393,33 @@
                 <ul class="week-card__list" id="wl-interviews-next" aria-label="Members with an interview next week"></ul>
               </div>
             </div>
-
             <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-flights">
-                <span class="skel skel--val" style="display:block;margin:auto;" aria-hidden="true"></span>
-              </div>
+              <div class="week-card__value" id="w-flights"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Flights</div>
               <ul class="week-card__list" id="wl-flights" aria-label="Members with a flight this week"></ul>
             </div>
-
           </div>
         </div>
 
-        <!-- Just happened: the previous Sunday→Saturday week -->
         <div class="week-group">
-          <p class="week-group__label">Just happened · <em><span id="week-previous-label">…</span></em></p>
+          <h3 class="week-group__label home-mono">Just happened · week of <span id="week-previous-label">…</span></h3>
           <p class="week-group__empty" hidden>No DQs or I-130 approvals reported.</p>
-          <div class="week-grid week-grid--2" role="list" aria-label="Recent community milestones">
-
+          <div class="week-grid" role="list" aria-label="Recent community milestones">
             <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-dq">
-                <span class="skel skel--val" style="display:block;margin:auto;" aria-hidden="true"></span>
-              </div>
-              <div class="week-card__label">DQ</div>
-              <ul class="week-card__list" id="wl-dq" aria-label="Members documentarily qualified this week"></ul>
+              <div class="week-card__value" id="w-dq"><span class="skel" aria-hidden="true"></span></div>
+              <div class="week-card__label">Documentarily qualified (DQ)</div>
+              <ul class="week-card__list" id="wl-dq" aria-label="Members documentarily qualified last week"></ul>
             </div>
-
             <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-i130">
-                <span class="skel skel--val" style="display:block;margin:auto;" aria-hidden="true"></span>
-              </div>
-              <div class="week-card__label">I-130 Approvals</div>
-              <ul class="week-card__list" id="wl-i130" aria-label="Members with an I-130 approval this week"></ul>
+              <div class="week-card__value" id="w-i130"><span class="skel" aria-hidden="true"></span></div>
+              <div class="week-card__label">I-130 approvals</div>
+              <ul class="week-card__list" id="wl-i130" aria-label="Members with an I-130 approval last week"></ul>
             </div>
-
           </div>
         </div>
 
         <p class="week-quiet" id="week-quiet" hidden>No milestones reported for last week or this week yet.</p>
-
-        <!-- Submit CTA -->
-        <div style="background: var(--color-primary-subtle); border: 1px solid var(--color-primary-border); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); margin-top: var(--space-8); text-align: center;">
-          <p id="week-cta-text" style="color: var(--color-text-secondary); font-size: var(--text-sm); margin: 0 0 var(--space-3) 0;">Reached a milestone? Add your dates to help the community.</p>
-          <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: var(--space-2) var(--space-4); background: var(--color-primary); color: var(--color-on-ink); border-radius: var(--radius-md); text-decoration: none; font-size: var(--text-sm); font-weight: var(--font-semibold);">Submit your timeline →</a>
-        </div>
+        <p class="week-note">Counts come from member submissions, not from USCIS, NVC or the embassy. <a href="/data/methodology">How the tracker works</a></p>
       </div>
     </section>
 
@@ -601,21 +554,21 @@
     function fmtShort(s) {
       if (!s) return '';
       const d = new Date(s.length === 10 ? s + 'T00:00:00Z' : s);
-      return d.toLocaleDateString('en-GB', { day:'numeric', month:'short', timeZone:'UTC' });
+      return d.toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' });
     }
     function set(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
     function txt(id, t)    { const el = document.getElementById(id); if (el) el.textContent = t; }
 
-    /* Sunday ISO -> "14–20 Jun" (or "28 Jun – 4 Jul" across a month boundary) */
+    /* Sunday ISO -> "Jun 14–20" (or "Jun 28 – Jul 4" across a month boundary) */
     function fmtWeekRange(sundayISO) {
       if (!sundayISO) return '…';
       const start = new Date(sundayISO + 'T00:00:00Z');
       const end = new Date(start); end.setUTCDate(start.getUTCDate() + 6);
       const day = d => d.getUTCDate();
-      const mon = d => d.toLocaleDateString('en-GB', { month:'short', timeZone:'UTC' });
+      const mon = d => d.toLocaleDateString('en-US', { month:'short', timeZone:'UTC' });
       return start.getUTCMonth() === end.getUTCMonth()
-        ? `${day(start)}–${day(end)} ${mon(end)}`
-        : `${day(start)} ${mon(start)} – ${day(end)} ${mon(end)}`;
+        ? `${mon(start)} ${day(start)}–${day(end)}`
+        : `${mon(start)} ${day(start)} – ${mon(end)} ${day(end)}`;
     }
     function setWeekLabels(upcomingISO, previousISO) {
       if (upcomingISO) txt('week-upcoming-label', fmtWeekRange(upcomingISO));
@@ -675,7 +628,7 @@
       document.getElementById('week-quiet').hidden = !quiet;
       txt('week-cta-text', quiet
         ? 'Had a medical, interview, DQ or approval? Add your dates so the next person can plan.'
-        : 'Reached a milestone? Add your dates to help the community.');
+        : 'Upcoming appointments and recent milestones that members reported to the community tracker.');
     }
 
     /* Boot */

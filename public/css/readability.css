@@ -6,18 +6,16 @@
    - GOV.UK Design System, Typography: one sans typeface, 19px body text,
      lines no longer than about 75 characters.
      https://design-system.service.gov.uk/styles/type-scale/
-   - GOV.UK Design System, Links and Focus states: underline every link in
-     body text; yellow focus with a black underline.
+   - GOV.UK Design System, Links: underline every link in body text.
      https://design-system.service.gov.uk/styles/links/
-     https://design-system.service.gov.uk/get-started/focus-states/
    - WCAG 2.2, 1.4.1 Use of Color and 1.4.12 Text Spacing.
-   - USWDS Typography: Public Sans, measure of 45 to 90 characters.
+   - USWDS Typography: measure of 45 to 90 characters.
      https://designsystem.digital.gov/components/typography/
  */
 
 :root {
-  /* One sans family for headings and body, as GOV.UK and USWDS do.
-     The Source Serif 4 wordmark in the site header keeps its own font (nav.css). */
+  /* One sans family (Rethink Sans) for headings and body. Source Serif 4
+     sets only the wordmark and stage numbers. */
   --font-display: var(--font-heading);
   --font-display-calc: var(--font-display);
 
@@ -26,25 +24,42 @@
   --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
 
-  --focus-yellow: #ffdd00;
-  --focus-ink: #0b0c0c;
 }
 
-/* Body text: 17px on phones, 18px from tablet up */
+/* Body text: 18px on phones, 19px from tablet up (tokens.css) */
 body {
-  font-size: 17px;
-  line-height: 1.6;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
 }
 
 @media (min-width: 641px) {
-  body { font-size: 18px; }
+  body { font-size: var(--text-body-wide); }
 }
 
-/* Headings: bold sans, normal tracking (the tight tracking suited Georgia) */
+/* Headings: one rule on every page. h1 and h2 take the heaviest weight,
+   tight tracking, upright, in ink; no italics or color accents. Weight,
+   tracking and style are !important because many page and component rules
+   set their own heading weights; this is the sitewide invariant. */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  letter-spacing: normal;
+  font-family: var(--font-heading);
 }
+
+h1, h2 {
+  font-weight: var(--weight-heading) !important;
+  letter-spacing: var(--tracking-heading) !important;
+  font-style: normal !important;
+}
+
+h1 { line-height: var(--leading-heading); }
+h2 { line-height: 1.15; }
+
+h1 em, h2 em, h1 i, h2 i {
+  font-style: normal !important;
+  color: inherit !important;
+}
+
+h3, h4, h5, h6 { letter-spacing: normal; }
 
 /* Keep running text to a readable line length.
    Low specificity, so any component that sets its own width still wins. */
@@ -69,34 +84,23 @@ main a.inline-link:hover {
   text-decoration-thickness: max(3px, 0.1875rem);
 }
 
-/* GOV.UK focus state: yellow fill, black underline, black text */
+/* Focus: a 3px ink outline with a 2px gap, on every control. Ink on
+   paper is 15:1, well past the 3:1 that WCAG 2.4.13 asks of a focus ring. */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 a:focus-visible {
-  outline: 3px solid transparent;
-  color: var(--focus-ink) !important;
-  background-color: var(--focus-yellow);
-  box-shadow: 0 -2px var(--focus-yellow), 0 4px var(--focus-ink);
   text-decoration: none;
-}
-
-a:focus-visible * {
-  color: var(--focus-ink) !important;
-}
-
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible,
-summary:focus-visible {
-  outline: 3px solid var(--focus-yellow);
-  outline-offset: 0;
-  box-shadow: inset 0 0 0 2px var(--focus-ink);
+  border-radius: 2px;
 }
 
 /* Breadcrumbs: one pattern on every page below the top level.
    Home › Section › Page, as on GOV.UK. */
 .avg-crumbs {
   margin: 0 0 12px;
-  font-family: var(--font-body, 'Public Sans', system-ui, sans-serif);
+  font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.4;
 }

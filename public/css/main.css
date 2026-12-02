@@ -1,10 +1,9 @@
 /*
    American Visa Guide, Design Tokens & Base Styles
-   Fonts: Public Sans throughout (readability.css sets --font-display)
+   Fonts: set in tokens.css
    Palette: Civic Editorial; slate primary and links, off-white bg, red mark
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap');
 
 /* Light Mode Tokens */
 :root {
