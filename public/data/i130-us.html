@@ -19,11 +19,142 @@
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
   <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
   <link rel="stylesheet" href="/css/nav.css?v=20261115b">
-  <script src="/js/nav.js?v=20261129hl" defer></script>
+  <script src="/js/nav.js?v=20261202fair2" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
-<script src="/js/section-nav.js?v=20261129hl" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261202fair2" data-section="data" defer></script>
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Form I-130 receipts, decisions and processing times across the US",
+  "description": "USCIS figures for immediate-relative I-130 petitions: receipts, approvals, denials, pending cases and median processing months.",
+  "url": "https://www.americanvisaguide.com/data/i130-us",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer Saxon",
+      "givenName": "Erin Dyer",
+      "familyName": "Saxon",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "London, United Kingdom (US Embassy London immigrant visa unit)"
+  },
+  "measurementTechnique": "Figures transcribed from official USCIS and State Department reports; see methodology.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://www.americanvisaguide.com/data#catalog",
+    "url": "https://www.americanvisaguide.com/data"
+  },
+  "citation": "https://www.americanvisaguide.com/data/methodology",
+  "dateModified": "2026-11-26",
+  "variableMeasured": [
+    "quarter",
+    "label",
+    "quarter_end",
+    "ir_received",
+    "ir_approved",
+    "ir_denied",
+    "ir_pending",
+    "ir_median_months",
+    "scops_received",
+    "fod_received",
+    "scops_pending",
+    "fod_pending",
+    "period",
+    "form",
+    "received",
+    "approved",
+    "denied",
+    "completions",
+    "pending",
+    "median_months",
+    "month",
+    "pending_over_6_months",
+    "avg_processing_months",
+    "fiscal_year",
+    "id",
+    "measure",
+    "months",
+    "source"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Form I-130 performance data by case status and office, quarterly; Quarterly all-forms reports",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Number of Service-wide Forms by Quarter, Form Status, and Processing Time",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Monthly reports to Congress on I-130 processing",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Historic processing times",
+      "url": "https://egov.uscis.gov/processing-times/historic-pt",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Quarterly all-forms report; Historic processing times",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Citizenship and Immigration Services"
+      }
+    }
+  ]
+}
+</script>
+<!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
   <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
@@ -214,7 +345,15 @@
       </nav>
     </div>
 
-  </main>
+  <!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
 
   <div id="footer-placeholder"></div>
 

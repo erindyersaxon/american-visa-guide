@@ -1,0 +1,135 @@
+// FAIR publishing: the Zenodo export (scripts/fair/export-dataset.mjs) and
+// the citation metadata written into the data pages (scripts/fair/build-fair.mjs).
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+
+const ROOT = path.join(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const lib = () => import(path.join(ROOT, 'scripts/fair/lib.mjs'));
+const META = JSON.parse(read('scripts/fair/metadata.json'));
+
+// A trimmed /api/data response with a member's name in the parts that must not ship.
+const API = {
+  phases: [
+    { key: 'approval_to_welcome', group: 'nvc', label: 'I-130 approval → NVC welcome letter', median: 5, p25: 4, p75: 6, n: 40, window_days: 365, suppressed: false, small_sample: false, still_waiting: 13 },
+    { key: 'il_to_medical', group: 'interview', label: 'Interview letter → medical', median: 44, p25: 30, p75: 50, n: 6, window_days: null, suppressed: true, small_sample: true, still_waiting: 1 },
+  ],
+  intervals: { dq_to_il: { n: 74, median: 85, p25: 69, p75: 96, p90: 101, min: 18, max: 105, suppressed: false, small_sample: false, window_days: 365, censored: 19 } },
+  trends: { dq_to_il: { all_time: { avg: 66, median: 68 }, last_1m: { avg: null, median: null } } },
+  outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, total: 194, approval_pct: 95 },
+  stage_counts: { dq: 205 },
+  il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
+  awaiting_il: { months: [{ month: '2026-08', count: 3, dq_from: '2026-08-06', dq_to: '2026-08-24' }] },
+  il_to_interview_lookup: [{ il_month: '2026-07', interview_month: '2026-09' }],
+  state_distribution: { California: 18, Wyoming: 1 },
+  entry_airports: { 'Boston (BOS)': 8, 'Orlando (MCO)': 1 },
+  meta: { total_members: 261, total_submissions: 261, last_updated: '2026-12-02T17:26:04.461Z' },
+  expedited: { count: 5 },
+  latest_interview: '2026-10-13',
+  this_week: { approved: [{ name: 'zz_member_handle', date: '2026-11-28' }], interviews: [] },
+};
+
+test('the export leaves out member names, single-member values and the weekly lists', async () => {
+  const { buildTables, toCsv, TABLES } = await lib();
+  const tables = buildTables(API, { exportedAt: '2026-12-02T00:00:00.000Z' });
+  const all = Object.entries(tables).map(([f, rows]) => toCsv(TABLES[f].columns, rows)).join('\n');
+  assert.doesNotMatch(all, /zz_member_handle/);
+  assert.doesNotMatch(all, /2026-10-13/, 'latest_interview points to one member');
+  assert.ok(!Object.keys(tables).some(f => /week/.test(f)));
+  const cols = Object.values(TABLES).flatMap(t => t.columns.map(c => c.name));
+  assert.ok(!cols.includes('min') && !cols.includes('max'), 'min and max each describe one member');
+});
+
+test('statistics the site hides (n < 10) are blank in the export', async () => {
+  const { buildTables } = await lib();
+  const row = buildTables(API)['phases.csv'].find(r => r.phase === 'il_to_medical');
+  assert.equal(row.n, 6);
+  assert.equal(row.suppressed, true);
+  assert.equal(row.median_days, null);
+  assert.equal(row.p25_days, null);
+});
+
+test('geographic counts below 5 are withheld and flagged', async () => {
+  const { buildTables, SMALL_CELL } = await lib();
+  assert.equal(SMALL_CELL, 5);
+  const t = buildTables(API);
+  assert.deepEqual(t['us_state_distribution.csv'], [
+    { us_state: 'California', members: 18, suppressed: false },
+    { us_state: 'Wyoming', members: null, suppressed: true },
+  ]);
+  assert.equal(t['entry_airports.csv'].find(r => r.port_of_entry === 'Orlando (MCO)').members, null);
+});
+
+test('every exported column is documented in the data dictionary', async () => {
+  const { buildTables, TABLES, dictionaryRows } = await lib();
+  const t = buildTables(API);
+  const documented = new Set(dictionaryRows().map(r => `${r.file}:${r.column}`));
+  for (const [file, rows] of Object.entries(t)) {
+    assert.ok(TABLES[file], `${file} has a schema`);
+    for (const key of Object.keys(rows[0] || {})) assert.ok(documented.has(`${file}:${key}`), `${file}:${key}`);
+    for (const c of TABLES[file].columns) assert.ok(c.description.length > 10, `${file}:${c.name} description`);
+  }
+});
+
+test('CSV output quotes commas, quotes and newlines', async () => {
+  const { toCsv } = await lib();
+  const csv = toCsv([{ name: 'a' }, { name: 'b' }], [{ a: 'x, y', b: 'say "hi"' }, { a: null, b: 'line\nbreak' }]);
+  assert.equal(csv, 'a,b\r\n"x, y","say ""hi"""\r\n,"line\nbreak"\r\n');
+});
+
+test('every official CSV has a source in metadata.json', () => {
+  const files = fs.readdirSync(path.join(ROOT, 'data/official-stats')).filter(f => f.endsWith('.csv'));
+  const listed = new Set(META.official_sources.map(s => s.file));
+  for (const f of files) assert.ok(listed.has(f), `${f} needs an official_sources entry`);
+  for (const s of META.official_sources) assert.match(s.url, /^https:\/\/[a-z.]*(uscis|state)\.gov\//, s.file);
+});
+
+test('the citation follows APA and names the licence', async () => {
+  const { citationText } = await lib();
+  assert.equal(
+    citationText(META, { year: 2026, version: '2026.12.02' }),
+    `Saxon, E. D. (2026). ${META.title} (Version 2026.12.02) [Data set]. American Visa Guide. ${META.concept_doi ? `https://doi.org/${META.concept_doi}` : 'https://www.americanvisaguide.com/data'}`,
+  );
+  assert.equal(META.license.id, 'CC-BY-4.0');
+});
+
+test('with a DOI, JSON-LD carries identifier and a download', async () => {
+  const { jsonLdFor } = await lib();
+  const ld = jsonLdFor({ ...META, concept_doi: '10.5281/zenodo.1' }, '/data/wait-times');
+  assert.equal(ld.identifier, 'https://doi.org/10.5281/zenodo.1');
+  assert.equal(ld.distribution[0].contentUrl, 'https://doi.org/10.5281/zenodo.1');
+});
+
+test('generated pages and CITATION.cff match metadata.json', () => {
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/fair/build-fair.mjs'), '--check'], { stdio: 'pipe' });
+});
+
+const pageFile = (url) => `public/${url.slice(1)}.html`;
+
+test('each data page has valid Dataset or catalog JSON-LD and a cite note', () => {
+  for (const [url, page] of Object.entries(META.pages)) {
+    const html = read(pageFile(url));
+    const m = html.match(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/);
+    assert.ok(m, `${url}: JSON-LD`);
+    const ld = JSON.parse(m[1]);
+    assert.equal(ld['@context'], 'https://schema.org');
+    const type = { catalog: 'DataCatalog', methodology: 'TechArticle' }[page.kind] || 'Dataset';
+    assert.equal(ld['@type'], type, url);
+    assert.equal(ld.license, 'https://creativecommons.org/licenses/by/4.0/');
+    if (type === 'Dataset') {
+      assert.ok(ld.description.length >= 50, `${url}: Google needs 50+ characters`);
+      assert.ok(ld.variableMeasured.length > 0, `${url}: variableMeasured`);
+    }
+    assert.match(html, /<!-- fair:cite -->[\s\S]*Cite and reuse this data[\s\S]*rel="license"[\s\S]*<!-- \/fair:cite -->\s*<\/main>/, `${url}: cite note`);
+  }
+});
+
+test('the methodology page is in the sitemap, the data sidebar and the footer', () => {
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/data\/methodology<\/loc>/);
+  assert.match(read('public/js/section-nav.js'), /href: '\/data\/methodology'/);
+  assert.match(read('public/js/nav.js'), /rel="license">CC BY 4\.0<\/a>[\s\S]*\/data\/methodology/);
+  assert.match(read('public/data.html'), /href="\/data\/methodology"/);
+});
