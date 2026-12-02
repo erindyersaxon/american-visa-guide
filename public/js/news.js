@@ -850,20 +850,20 @@
     .news-more { margin:1rem 0 0; }
     .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }`;
 
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
-    'August', 'September', 'October', 'November', 'December'];
+  // US dates, AP style: "Nov. 30, 2026".
+  const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
 
   function formatDate(iso) {
     const [y, m, d] = iso.split('-').map(Number);
-    return `${d} ${MONTHS[m - 1]} ${y}`;
+    return `${MONTHS[m - 1]} ${d}, ${y}`;
   }
 
-  // Weekly roundups cover a period: "8–15 November 2026".
+  // Weekly roundups cover a period: "Nov. 8–15, 2026".
   function formatRange({ from, to }) {
     const [fy, fm, fd] = from.split('-').map(Number);
     const [ty, tm, td] = to.split('-').map(Number);
-    if (fy === ty && fm === tm) return `${fd}–${td} ${MONTHS[tm - 1]} ${ty}`;
-    if (fy === ty) return `${fd} ${MONTHS[fm - 1]} – ${td} ${MONTHS[tm - 1]} ${ty}`;
+    if (fy === ty && fm === tm) return `${MONTHS[tm - 1]} ${fd}–${td}, ${ty}`;
+    if (fy === ty) return `${MONTHS[fm - 1]} ${fd} – ${MONTHS[tm - 1]} ${td}, ${ty}`;
     return `${formatDate(from)} – ${formatDate(to)}`;
   }
 
