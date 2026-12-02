@@ -21,6 +21,57 @@
   --nav-control: #475569;
 }
 
+/* Sitewide rules that every page needs. nav.css is the one stylesheet that
+   all pages load, so they live here. */
+html {
+  scroll-padding-top: 5rem; /* anchors land below the 64px sticky nav (WCAG 2.4.11) */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Windows High Contrast and other forced-colour modes drop backgrounds and
+   box shadows, so give focus and edges a system colour to stay visible. */
+@media (forced-colors: active) {
+  :focus-visible { outline: 3px solid CanvasText !important; outline-offset: 2px; }
+  .site-identity, .site-nav, .avg-footer { border-bottom: 1px solid CanvasText; }
+}
+
+/* Identity strip: injected above the nav by /js/nav.js. */
+.site-identity {
+  background-color: #F1F5F9;
+  color: #334155;
+  border-bottom: 1px solid #CBD5E1;
+  font-family: var(--font-body, 'Public Sans', system-ui, -apple-system, sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.site-identity__inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.4rem 1rem;
+}
+
+.site-identity a {
+  color: #0F172A;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.site-identity a:focus-visible {
+  outline: 3px solid #0F172A;
+  outline-offset: 2px;
+}
+
 /* Sitewide policy banner: sits above the nav, injected by /js/nav.js. */
 
 .site-banner {

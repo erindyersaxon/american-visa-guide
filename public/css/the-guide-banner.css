@@ -20,14 +20,6 @@
   text-align: center;
   background: #f8fafc;
 }
-[data-theme="dark"] .tg-banner {
-  --tg-ink:   #f1f5f9;
-  --tg-slate: #94a3b8;
-  --tg-hair:  #334155;
-  --tg-red:   #f87171;
-  --tg-blue:  #93b6e8;
-  background: #101820;
-}
 
 /* ---- Wordmark row: sparkles · THE ∧ GUIDE · sparkles ---- */
 .tg-title {

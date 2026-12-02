@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-US">
 <head>
   <meta charset="UTF-8">
   <script>
@@ -29,12 +29,12 @@
   <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="stylesheet" href="/css/main.css?v=20261024c">
+  <link rel="stylesheet" href="/css/main.css?v=20261202a">
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
-  <link rel="stylesheet" href="/css/nav.css?v=20261115b">
+  <link rel="stylesheet" href="/css/nav.css?v=20261202a">
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Gloock&family=Instrument+Serif:ital@1&family=Nothing+You+Could+Do&text=TheGuidTHEGUIDAmericanVisLONDUSAbyErin%2Cwithalotofhelpfrommembersinlondonusa%20&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261117c">
-  <script src="/js/nav.js?v=20261202fair2" defer></script>
+  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202a">
+  <script src="/js/nav.js?v=20261202a" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
   <script>
@@ -45,12 +45,6 @@
   </script>
 
   <style>
-    /* Skip link */
-    .skip-to-main:focus {
-      top: 0;
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
     *:focus-visible {
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
@@ -64,20 +58,6 @@
       padding-block: var(--space-12) var(--space-10);
       background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
-    }
-    .home-hero__eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
-      font-weight: var(--font-semibold);
-      color: var(--color-accent);
-      margin-bottom: var(--space-4);
-    }
-    .home-hero__eyebrow-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--color-accent);
     }
     .home-hero__title {
       font-family: var(--font-display);
@@ -98,22 +78,6 @@
       line-height: var(--leading-relaxed);
       max-width: 58ch;
       margin-bottom: var(--space-8);
-    }
-    .home-hero__meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-4) var(--space-6);
-    }
-    .home-hero__stat {
-      display: flex;
-      align-items: center;
-      gap: var(--space-2);
-      font-size: var(--text-sm);
-      color: var(--color-text-muted);
-    }
-    .home-hero__stat strong {
-      color: var(--color-text);
-      font-weight: var(--font-semibold);
     }
 
     /* Nav cards grid */
@@ -370,7 +334,7 @@
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 </head>
 <body>
-  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
 
@@ -422,24 +386,6 @@
             </ul>
           </div>
         </nav>
-        <div class="home-hero__meta" role="list" aria-label="Site highlights">
-          <div class="home-hero__stat" role="listitem">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
-            <span><strong>200+</strong> community members</span>
-          </div>
-          <div class="home-hero__stat" role="listitem">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            <span><strong>Real</strong> wait times &amp; outcomes</span>
-          </div>
-          <div class="home-hero__stat" role="listitem">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
-            <span><strong>London</strong> Embassy specific</span>
-          </div>
-          <div class="home-hero__stat" role="listitem">
-            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-            <span>Independent &amp; <strong>free</strong> (<a href="https://ko-fi.com/erinsaidwhat" target="_blank" rel="noopener noreferrer">coffee tips</a> welcome)</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -639,7 +585,7 @@
 
   <script src="/js/news.js?v=20261202b"></script>
   <script src="/js/env.js?v=20260626"></script>
-  <script src="/js/main.js?v=20260626"></script>
+  <script src="/js/main.js?v=20261202a"></script>
 
   <script type="module">
     /* "This Week in the Community" widget. Live data comes from the /api/data
