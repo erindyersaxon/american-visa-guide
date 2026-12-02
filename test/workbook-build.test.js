@@ -96,7 +96,7 @@ test('Boxes serves customs, the mover and insurance', () => {
   const sheet = book.getWorksheet('Boxes');
   assert.deepEqual(['A1', 'A2', 'A3'].map(c => sheet.getCell(c).value), ['Moving day', 'Ship items by', 'Arrival in the US']);
   assert.deepEqual(header(sheet, 5), ['Box no.', 'Room', 'Contents', 'Purchased', 'Country of purchase', 'Owned a year or more?',
-    'Declare separately?', 'Value or purchase price', 'Replacement value', 'Weight (lbs)', 'Box size (inches)', 'Colour code', 'Packed']);
+    'Declare separately?', 'Value or purchase price', 'Replacement value', 'Weight (lbs)', 'Box size (inches)', 'Color code', 'Packed']);
   const owned = sheet.getCell('F6').formula;
   const declare = sheet.getCell('G6').formula;
   assert.equal(owned, 'IF(OR(D6="",$B$1=""),"",IF(EDATE(D6,12)<=$B$1,"Yes","No"))');

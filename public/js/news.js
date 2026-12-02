@@ -46,7 +46,7 @@
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
-      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "note": "NVC's document review wait grew from 69 days on Oct. 26 to 74 days on Nov. 30 The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
       "points": [
         {
           "label": "How the F categories work",
@@ -58,11 +58,11 @@
         },
         {
           "label": "What moved, July to December final action dates",
-          "text": "Worldwide column (China matches it): F1 1 Feb 2018 to 22 Jan 2021; F2A 1 Jan 2025 to 22 Nov 2026; F2B 22 Nov 2017 to 22 Aug 2020; F3 15 Apr 2012 to 22 Oct 2015; F4 1 Jan 2009 to 22 Oct 2012. India matched the worldwide column for F1 to F3; its F4 moved about three months, from 1 Nov 2006 to 15 Feb 2007. Mexico's F2A moved to 22 May 2026, its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 Apr 2001. The Philippines matched the worldwide F2A date; its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each. F2A Dates for Filing has been current for every country since April, so any approved F2A case can start at NVC straight away."
+          "text": "Worldwide column (China matches it): F1 Feb. 1, 2018 to Jan. 22, 2021; F2A Jan. 1, 2025 to Nov. 22, 2026; F2B Nov. 22, 2017 to Aug. 22, 2020; F3 April 15, 2012 to Oct. 22, 2015; F4 Jan. 1, 2009 to Oct. 22, 2012. India matched the worldwide column for F1 to F3; its F4 moved about three months, from Nov. 1, 2006 to Feb. 15, 2007. Mexico's F2A moved to May 22, 2026, its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to April 22, 2001. The Philippines matched the worldwide F2A date; its F4 moved almost two years, to May 15, 2009, and its F1, F2B and F3 moved four to six months each. F2A Dates for Filing has been current for every country since April, so any approved F2A case can start at NVC straight away."
         },
         {
           "label": "When it moved",
-          "text": "The August bulletin took worldwide F2A from 1 January 2025 to 22 July 2026. The September bulletin, published in mid-August, moved F1 to F4 forward by one to two and a half years. The November bulletin added another year to each."
+          "text": "The August bulletin took worldwide F2A from Jan. 1, 2025 to July 22, 2026. The September bulletin, published in mid-August, moved F1 to F4 forward by one to two and a half years. The November bulletin added another year to each."
         },
         {
           "label": "Why the State Department moved them",
@@ -70,11 +70,11 @@
         },
         {
           "label": "What NVC's numbers show",
-          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September. The case creation lag grew from 9 days to 28 days over the same period. NVC has just reached the first weeks of submissions from newly eligible applicants."
+          "text": "On Oct. 26, NVC was reviewing documents submitted on Aug. 18, just after the September bulletin came out. By Nov. 30 it had reached Sept. 17 The case creation lag grew from 9 days to 28 days over the same period. NVC has just reached the first weeks of submissions from newly eligible applicants."
         },
         {
           "label": "USCIS is still sending cases",
-          "text": "On 30 November, NVC was creating cases USCIS sent on 2 November."
+          "text": "On Nov. 30, NVC was creating cases USCIS sent on Nov. 2"
         },
         {
           "label": "What to watch",
@@ -103,7 +103,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the government to report under oath on reconsidered pause refusals",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.146.0.pdf",
-      "note": "On 30 November Judge Vargas gave the government until 4 December to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between 14 January and 21 August, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's 23 October letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [the nationality visa pause, struck down](/interview/visa-pause)."
+      "note": "On Nov. 30 Judge Vargas gave the government until Dec. 4 to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between Jan. 14 and Aug. 21, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's Oct. 23 letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [the nationality visa pause, struck down](/interview/visa-pause)."
     },
     {
       "id": "cis-ombudsman-settlement-2026-11",
@@ -112,10 +112,10 @@
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "CIS Ombudsman lawsuit: settlement talks continue",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.90.0_1.pdf",
-      "note": "The judge heard both sides' summary judgment motions on 1 July, sent them to settlement talks and paused the case on 31 July. On 30 November the parties reported the talks are \"productive\" and said they will report again by 30 December (ECF 90). The court has not ruled on the shutdown. No public notice says the Ombudsman has resumed full case assistance, so use a congressional inquiry instead.",
+      "note": "The judge heard both sides' summary judgment motions on July 1, sent them to settlement talks and paused the case on July 31 On Nov. 30 the parties reported the talks are \"productive\" and said they will report again by Dec. 30 (ECF 90). The court has not ruled on the shutdown. No public notice says the Ombudsman has resumed full case assistance, so use a congressional inquiry instead.",
       "sources": [
         {
-          "label": "Joint status report (ECF 87, 31 July 2026)",
+          "label": "Joint status report (ECF 87, July 31, 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.87.0.pdf"
         },
         {
@@ -129,9 +129,9 @@
       "date": "2026-11-26",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter",
-      "title": "London: 16–26 November. Rebooked interviews keep getting approved; no first interview letters yet",
+      "title": "London: Nov. 16–26 Rebooked interviews keep getting approved; no first interview letters yet",
       "url": "",
-      "note": "London is still working through the interviews it cancelled in the autumn, and most that went ahead this fortnight ended in approval. No one has reported a first interview letter for a case waiting at NVC. These are member reports, not an embassy announcement.",
+      "note": "London is still working through the interviews it canceled in the autumn, and most that went ahead this fortnight ended in approval. No one has reported a first interview letter for a case waiting at NVC. These are member reports, not an embassy announcement.",
       "period": {
         "from": "2026-11-16",
         "to": "2026-11-26"
@@ -139,19 +139,19 @@
       "points": [
         {
           "label": "Interview letters and scheduling",
-          "text": "Still no reports of a first interview letter. Applicants DQ'd in June and July 2026 posted on 20 and 25 November that they are still waiting. K-1 cases newly sent to London (shown as Ready in CEAC from 13 November) have no dates, and one commenter passed on a report that there are no new appointment slots through February; that is unconfirmed. One applicant said NVC is taking about 70 days to DQ."
+          "text": "Still no reports of a first interview letter. Applicants DQ'd in June and July 2026 posted on Nov. 20 and 25 that they are still waiting. K-1 cases newly sent to London (shown as Ready in CEAC from Nov. 13) have no dates, and one commenter passed on a report that there are no new appointment slots through February; that is unconfirmed. One applicant said NVC is taking about 70 days to DQ."
         },
         {
           "label": "Reschedules",
-          "text": "Interviews first set for September and rebooked for 13 November mostly went ahead, though some were moved again to January, as reported last week. One applicant whose 13 October interview was rebooked for 10 December is still waiting to see if it holds."
+          "text": "Interviews first set for September and rebooked for Nov. 13 mostly went ahead, though some were moved again to January, as reported last week. One applicant whose Oct. 13 interview was rebooked for Dec. 10 is still waiting to see if it holds."
         },
         {
           "label": "Outcomes",
-          "text": "Approvals continue for rebooked interviews, including a spouse visa on 17 November (collected from the courier three days later) and K-1 visas issued around 24 and 25 November. After approval, CEAC often flips between Administrative Processing and Approved for several days before Issued: one 13 November interview showed Issued about a week later. One applicant who resent their passport on 10 November after a 221(g) was still in administrative processing nine days later."
+          "text": "Approvals continue for rebooked interviews, including a spouse visa on Nov. 17 (collected from the courier three days later) and K-1 visas issued around Nov. 24 and 25 After approval, CEAC often flips between Administrative Processing and Approved for several days before Issued: one Nov. 13 interview showed Issued about a week later. One applicant who resent their passport on Nov. 10 after a 221(g) was still in administrative processing nine days later."
         },
         {
           "label": "Public charge and 221(g)",
-          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer. A K-1 was refused under 221(g) around 24 November for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals. Cases held in 221(g) since June still have no decision, and some expect a second interview under the new rules."
+          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer. A K-1 was refused under 221(g) around Nov. 24 for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals. Cases held in 221(g) since June still have no decision, and some expect a second interview under the new rules."
         }
       ],
       "sources": [
@@ -188,7 +188,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC plaintiffs ask the court to pause the public charge cables while the case goes on",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.140.0.pdf",
-      "note": "On 23 November the plaintiffs asked the court for a preliminary injunction and a stay (ECF 140–142). They want the November 2025 public charge cable, the 2026 cables requiring the public charge worksheet and training (26 STATE 80666, 86164, 88862 and 89798) and the extra manager review of approvals paused until the case is decided. Their proposed order would also stop officers discounting an I-864 because a sponsor has received benefits, bar repeat interviews and delays based only on those cables, and require affected refusals to be reconsidered. The government's response is due 17 December and the plaintiffs' reply 30 December, so no decision is likely before January. Nothing changes for applicants until the court rules. See [public charge](/public-charge) and [why new interviews are waiting](/visa-pause#training)."
+      "note": "On Nov. 23 the plaintiffs asked the court for a preliminary injunction and a stay (ECF 140–142). They want the November 2025 public charge cable, the 2026 cables requiring the public charge worksheet and training (26 STATE 80666, 86164, 88862 and 89798) and the extra manager review of approvals paused until the case is decided. Their proposed order would also stop officers discounting an I-864 because a sponsor has received benefits, bar repeat interviews and delays based only on those cables, and require affected refusals to be reconsidered. The government's response is due Dec. 17 and the plaintiffs' reply Dec. 30, so no decision is likely before January. Nothing changes for applicants until the court rules. See [public charge](/public-charge) and [why new interviews are waiting](/visa-pause#training)."
     },
     {
       "id": "i130-signs-of-recovery",
@@ -197,16 +197,16 @@
       "source": "Track My Visa",
       "title": "I-130 Immediate Relative Consular Processing shows signs of recovery",
       "url": "https://trackmyvisa.com/blog/i130-ir-consular-processing-shows-signs-of-recovery",
-      "note": "After about nine months stuck at priority dates around 25 February 2025, [Track My Visa](https://trackmyvisa.com/) now sees steady USCIS activity on IR consular I-130s. Among cases filed 1 January to 15 March 2025, weekly moves out of Received went from 0–6 in September to 22 and 19 in the first two weeks of November. That is still well below normal. By 19 November Track My Visa reported the front of the line had moved, with USCIS approving priority dates around 6 March 2025. Unofficial reports say USCIS field offices have started deciding these petitions, and recent approvals came from members near 16 field offices; USCIS has not confirmed this. Estimates stay broad for now, so keep planning around a long wait. If you have an IR consular I-130 pending, add your field office (find it with the [USCIS field office locator](https://www.uscis.gov/about-us/find-a-uscis-office/field-offices)) to your [Track My Visa](https://trackmyvisa.com/) dashboard. See [the I-130 stage](/guide/i130#i130-status)."
+      "note": "After about nine months stuck at priority dates around Feb. 25, 2025, [Track My Visa](https://trackmyvisa.com/) now sees steady USCIS activity on IR consular I-130s. Among cases filed Jan. 1 to March 15, 2025, weekly moves out of Received went from 0–6 in September to 22 and 19 in the first two weeks of November. That is still well below normal. By Nov. 19 Track My Visa reported the front of the line had moved, with USCIS approving priority dates around March 6, 2025. Unofficial reports say USCIS field offices have started deciding these petitions, and recent approvals came from members near 16 field offices; USCIS has not confirmed this. Estimates stay broad for now, so keep planning around a long wait. If you have an IR consular I-130 pending, add your field office (find it with the [USCIS field office locator](https://www.uscis.gov/about-us/find-a-uscis-office/field-offices)) to your [Track My Visa](https://trackmyvisa.com/) dashboard. See [the I-130 stage](/guide/i130#i130-status)."
     },
     {
       "id": "8d5f5a83f1",
       "date": "2026-11-15",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
-      "title": "London this week: 8–15 November. Some rebooked interviews pushed again to January",
+      "title": "London this week: Nov. 8–15 Some rebooked interviews pushed again to January",
       "url": "",
-      "note": "London is still working through interviews it cancelled in September. This week some of those rebooked November dates were moved again, to early January. Interviews that went ahead mostly ended in approval, with public charge now a regular topic. These are member reports, not an embassy announcement.",
+      "note": "London is still working through interviews it canceled in September. This week some of those rebooked November dates were moved again, to early January. Interviews that went ahead mostly ended in approval, with public charge now a regular topic. These are member reports, not an embassy announcement.",
       "period": {
         "from": "2026-11-08",
         "to": "2026-11-15"
@@ -214,15 +214,15 @@
       "points": [
         {
           "label": "Interview letters and scheduling",
-          "text": "London has not sent new interview letters since 14 July 2026, and no one reported one this week for a case waiting at NVC. State's court filings say each post must finish in-person public charge training before it processes new cases. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June DQs for immediate relatives. Direct consular filing petitioners expect London to clear its rebooking backlog before it takes new filings."
+          "text": "London has not sent new interview letters since July 14, 2026, and no one reported one this week for a case waiting at NVC. State's court filings say each post must finish in-person public charge training before it processes new cases. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June DQs for immediate relatives. Direct consular filing petitioners expect London to clear its rebooking backlog before it takes new filings."
         },
         {
           "label": "Reschedules and cancellations",
-          "text": "Several K-1 and spousal applicants whose September interviews had been rebooked for 12 or 13 November were emailed, a day or two before, that the date had moved again to early January 2027. Others with 13 November dates still had their interviews and said only one window was open. Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
+          "text": "Several K-1 and spousal applicants whose September interviews had been rebooked for 12 or Nov. 13 were emailed, a day or two before, that the date had moved again to early January 2027. Others with Nov. 13 dates still had their interviews and said only one window was open. Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
         },
         {
           "label": "Outcomes",
-          "text": "Applicants with rebooked September interviews reported approvals this week, including an IR-1 on 9 November. Approved cases typically spend 2 to 5 working days in administrative processing before CEAC shows Issued. One applicant interviewed on 6 November had their passport posted on 12 November."
+          "text": "Applicants with rebooked September interviews reported approvals this week, including an IR-1 on Nov. 9 Approved cases typically spend 2 to 5 working days in administrative processing before CEAC shows Issued. One applicant interviewed on Nov. 6 had their passport posted on Nov. 12"
         },
         {
           "label": "Public charge and 221(g)",
@@ -263,7 +263,7 @@
       "source": "US Department of State",
       "title": "Visa Bulletin for December 2026",
       "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-      "note": "For F2A (spouses and children of green card holders), the final action date is 22 November 2026 for every country except Mexico (22 May 2026), and F2A filing dates are current. The State Department warns that dates may move backwards in the coming months to keep visa numbers within the annual limits. Below is what each part of the bulletin means if you hold a green card and are sponsoring family, using the words you will see on forums. See also the [glossary](/glossary) and [what changes when you become a citizen](/naturalization/after-citizenship#f2b).",
+      "note": "For F2A (spouses and children of green card holders), the final action date is Nov. 22, 2026, for every country except Mexico (May 22, 2026), and F2A filing dates are current. The State Department warns that dates may move backwards in the coming months to keep visa numbers within the annual limits. Below is what each part of the bulletin means if you hold a green card and are sponsoring family, using the words you will see on forums. See also the [glossary](/glossary) and [what changes when you become a citizen](/naturalization/after-citizenship#f2b).",
       "points": [
         {
           "label": "Priority date (PD)",
@@ -271,11 +271,11 @@
         },
         {
           "label": "Final Action Date (FAD)",
-          "text": "The chart that decides when a visa can actually be issued. Your case can only be scheduled for an interview once your priority date is earlier than this date. December: F2A 22 November 2026 (Mexico 22 May 2026); F2B 22 August 2020 (Mexico 15 May 2010, Philippines 1 October 2013)."
+          "text": "The chart that decides when a visa can actually be issued. Your case can only be scheduled for an interview once your priority date is earlier than this date. December: F2A Nov. 22, 2026 (Mexico May 22, 2026); F2B Aug. 22, 2020 (Mexico May 15, 2010, Philippines Oct. 1, 2013)."
         },
         {
           "label": "Dates for Filing (DFF)",
-          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you. December: F2A is \"C\" for every country; F2B 1 September 2020 (Mexico 22 March 2011, Philippines 1 October 2014). Relatives already in the US who are applying to adjust status check uscis.gov/visabulletininfo, where USCIS says each month which of the two charts it accepts."
+          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you. December: F2A is \"C\" for every country; F2B Sept. 1, 2020 (Mexico March 22, 2011, Philippines Oct. 1, 2014). Relatives already in the US who are applying to adjust status check uscis.gov/visabulletininfo, where USCIS says each month which of the two charts it accepts."
         },
         {
           "label": "Current (\"C\")",
@@ -287,7 +287,7 @@
         },
         {
           "label": "Exempt from and subject to the per-country limit",
-          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count towards it (subject). In December, applicants from every country can use the exempt numbers if their priority date is before 22 May 2026. Applicants from every country except Mexico can also use the remaining numbers up to 22 November 2026. That is why Mexico's F2A date is earlier."
+          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count toward it (subject). In December, applicants from every country can use the exempt numbers if their priority date is before May 22, 2026. Applicants from every country except Mexico can also use the remaining numbers up to Nov. 22, 2026. That is why Mexico's F2A date is earlier."
         },
         {
           "label": "Retrogression",
@@ -295,7 +295,7 @@
         },
         {
           "label": "If you become a US citizen",
-          "text": "When a green card holder naturalises, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait; children listed only as derivatives on a spouse's F2A petition need their own I-130. An F2B son or daughter moves to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December, F1 (22 January 2021) is ahead of F2B (22 August 2020) for ROW."
+          "text": "When a green card holder naturalizes, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait; children listed only as derivatives on a spouse's F2A petition need their own I-130. An F2B son or daughter moves to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December, F1 (Jan. 22, 2021) is ahead of F2B (Aug. 22, 2020) for ROW."
         }
       ],
       "sources": [
@@ -316,7 +316,7 @@
       "source": "Track My Visa",
       "title": "Early signs of renewed I-130 activity at the front of the line",
       "url": "https://trackmyvisa.com/i130",
-      "note": "[Track My Visa](https://trackmyvisa.com/) reports more case activity on IR consular I-130s at the old front of the line (priority dates around 25 February 2025), though many of those cases still have no decision. It has heard unofficially that some USCIS field offices have started processing them; USCIS has not confirmed this, and [Track My Visa](https://trackmyvisa.com/) has not moved its front-of-line estimate, so plan around the stall. If you have an IR consular I-130 pending, add your USCIS field office to your [Track My Visa](https://trackmyvisa.com/) dashboard to help. See [the I-130 stage](/guide/i130#i130-status)."
+      "note": "[Track My Visa](https://trackmyvisa.com/) reports more case activity on IR consular I-130s at the old front of the line (priority dates around Feb. 25, 2025), though many of those cases still have no decision. It has heard unofficially that some USCIS field offices have started processing them; USCIS has not confirmed this, and [Track My Visa](https://trackmyvisa.com/) has not moved its front-of-line estimate, so plan around the stall. If you have an IR consular I-130 pending, add your USCIS field office to your [Track My Visa](https://trackmyvisa.com/) dashboard to help. See [the I-130 stage](/guide/i130#i130-status)."
     },
     {
       "id": "34a0db3234",
@@ -325,7 +325,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC lawsuit now challenges the public charge cables behind interview delays",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.134.0.pdf",
-      "note": "On 6 November the plaintiffs filed an amended complaint (ECF 134), which the court allowed on 21 October. Beyond the 75-country pause, it now challenges the November 2025 cable that set the State Department's public charge standards, the August and September 2026 cables requiring the public charge worksheet and the in-person training (26 STATE 80666, 86164, 88862 and 89798), and the extra manager review of approvals. It asks the court to set these aside and order posts to resume case-by-case decisions. Eleven plaintiffs joined and three withdrew. Nothing changes for applicants yet: the court has not ruled on the new claims. See [public charge](/public-charge) and [why new interviews are waiting](/interview/visa-pause#training)."
+      "note": "On Nov. 6 the plaintiffs filed an amended complaint (ECF 134), which the court allowed on Oct. 21 Beyond the 75-country pause, it now challenges the November 2025 cable that set the State Department's public charge standards, the August and September 2026 cables requiring the public charge worksheet and the in-person training (26 STATE 80666, 86164, 88862 and 89798), and the extra manager review of approvals. It asks the court to set these aside and order posts to resume case-by-case decisions. Eleven plaintiffs joined and three withdrew. Nothing changes for applicants yet: the court has not ruled on the new claims. See [public charge](/public-charge) and [why new interviews are waiting](/interview/visa-pause#training)."
     },
     {
       "id": "reddit-2026-10-23-reschedules",
@@ -379,7 +379,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "All posts have resumed pause cases, which skip in-person training",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "The Department told the court that every immigrant visa post has resumed pause cases, and that pause cases are exempt from the in-person part of the public charge training. Between 21 August and 30 September officers decided about 706 pause cases again: roughly 318 approved, 388 refused (status report, ECF 96)."
+      "note": "The Department told the court that every immigrant visa post has resumed pause cases, and that pause cases are exempt from the in-person part of the public charge training. Between Aug. 21 and Sept. 30 officers decided about 706 pause cases again: roughly 318 approved, 388 refused (status report, ECF 96)."
     },
     {
       "id": "london-pause-approval",
@@ -388,7 +388,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "London approves a pause case refused in May",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "A London pause case refused on 15 May 2026 was approved after being called back, as reported in the CLINIC filings."
+      "note": "A London pause case refused on May 15, 2026, was approved after being called back, as reported in the CLINIC filings."
     },
     {
       "id": "ca2-stay-motion",
@@ -406,7 +406,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court refuses to pause its judgment and asks about deadlines",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "On 24 September the court ordered the government to explain why it should not set a deadline for deciding pause cases (ECF 108). On 25 September it refused to pause its judgment (ECF 109)."
+      "note": "On Sept. 24 the court ordered the government to explain why it should not set a deadline for deciding pause cases (ECF 108). On Sept. 25 it refused to pause its judgment (ECF 109)."
     },
     {
       "id": "london-first-pause-callback",
@@ -424,7 +424,7 @@
       "source": "Visa Office",
       "title": "Queue order set for pause cases",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "Cable 26 STATE 89798 (14 September) expanded daily manager review, and a Visa Office message of 21 September set the order: named plaintiffs and Chief of Mission exception cases first, then everyone else by refusal date. Approved cases get a further review (IVAR) before the visa prints. Both were filed in CLINIC (ECF 114-2, 114-3). See [who goes first](/interview/visa-pause#later)."
+      "note": "Cable 26 STATE 89798 (Sept. 14) expanded daily manager review, and a Visa Office message of Sept. 21 set the order: named plaintiffs and Chief of Mission exception cases first, then everyone else by refusal date. Approved cases get a further review (IVAR) before the visa prints. Both were filed in CLINIC (ECF 114-2, 114-3). See [who goes first](/interview/visa-pause#later)."
     },
     {
       "id": "uscis-processing-times-gap-2026-09",
@@ -433,7 +433,7 @@
       "source": "mandamus.live",
       "title": "USCIS republishes processing times after about 60 days without updates",
       "url": "https://mandamus.live/",
-      "note": "Independent trackers recorded USCIS resuming updates to its processing-times page on 17 September after a gap of about 60 days. We found no USCIS notice explaining the gap. USCIS posts no wait time for a standalone I-130 at a field office, where most consular cases now sit.",
+      "note": "Independent trackers recorded USCIS resuming updates to its processing-times page on Sept. 17 after a gap of about 60 days. We found no USCIS notice explaining the gap. USCIS posts no wait time for a standalone I-130 at a field office, where most consular cases now sit.",
       "sources": [
         {
           "label": "Integra Strategic Advisors, November 2026",
@@ -506,16 +506,16 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court strikes down the 75-country immigrant visa pause",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.83.0.pdf",
-      "note": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Vacatur removes the policy for everyone, not only the plaintiffs, and sets aside refusals made only because of it. Final judgment followed on 24 August. A separate pause on diversity visas was also struck down; it does not affect family immigrant visas. Full explanation: [the nationality visa pause, struck down](/interview/visa-pause)."
+      "note": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Vacatur removes the policy for everyone, not only the plaintiffs, and sets aside refusals made only because of it. Final judgment followed on Aug. 24 A separate pause on diversity visas was also struck down; it does not affect family immigrant visas. Full explanation: [the nationality visa pause, struck down](/interview/visa-pause)."
     },
     {
       "id": "pc-worksheet",
       "date": "2026-08-15",
       "type": "official",
       "source": "Cable 26 STATE 80666",
-      "title": "Public charge worksheet made mandatory; interviews cancelled for training",
+      "title": "Public charge worksheet made mandatory; interviews canceled for training",
       "url": "https://www.courtlistener.com/docket/73529774/medani-v-trump/",
-      "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began cancelling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3).",
+      "note": "Cable 26 STATE 80666 makes a public charge worksheet mandatory in every immigrant visa case. In early August the Department also launched global public charge training and began canceling and rescheduling interviews. The cable was filed in Medani v. Trump (ECF 115-3).",
       "sources": [
         {
           "label": "Fragomen: State Department temporarily pauses immigrant visa interviews worldwide",
@@ -541,7 +541,7 @@
       "source": "USCIS",
       "title": "USCIS lets officers deny for missing evidence without asking first",
       "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
-      "note": "Policy Alert PA-2026-05 ends the 2021 policy that told officers to send a Request for Evidence first. The power itself is old: the regulation has allowed it since 18 June 2007. Officers may also set RFE deadlines shorter than 12 weeks, and notices mailed abroad no longer get 14 extra days. File a complete I-130 package. See [how to answer an RFE](/guide/i130/rfe).",
+      "note": "Policy Alert PA-2026-05 ends the 2021 policy that told officers to send a Request for Evidence first. The power itself is old: the regulation has allowed it since June 18, 2007. Officers may also set RFE deadlines shorter than 12 weeks, and notices mailed abroad no longer get 14 extra days. File a complete I-130 package. See [how to answer an RFE](/guide/i130/rfe).",
       "sources": [
         {
           "label": "8 CFR 103.2(b)(8)(ii)",
@@ -582,7 +582,7 @@
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS tells the court the CIS Ombudsman runs on a reduced budget",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.83.0.pdf",
-      "note": "DHS said the 2026 funding law, signed 30 April, gave the CIS Ombudsman \"significant cuts\" and that the office is \"staffed and functioning in line with the current budget\" (ECF 83). The office had stopped work during the DHS funding lapse from 14 February to 30 April 2026. The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84). The President's 2027 budget proposes eliminating the office (ECF 79). USCIS kept working through the lapse because application fees fund it.",
+      "note": "DHS said the 2026 funding law, signed April 30, gave the CIS Ombudsman \"significant cuts\" and that the office is \"staffed and functioning in line with the current budget\" (ECF 83). The office had stopped work during the DHS funding lapse from Feb. 14 to April 30, 2026. The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84). The President's 2027 budget proposes eliminating the office (ECF 79). USCIS kept working through the lapse because application fees fund it.",
       "sources": [
         {
           "label": "Plaintiffs' response (ECF 84)",
@@ -614,7 +614,7 @@
       "source": "Track My Visa; USCIS",
       "title": "USCIS nearly stops deciding I-130s for couples abroad",
       "url": "https://trackmyvisa.com/i130",
-      "note": "From mid-February to late October 2026, Track My Visa saw almost no decisions on IR consular I-130s, whatever the nationality. The front of the line stayed near priority dates of 25 February 2025. USCIS announced no pause. Its own figures confirm the drop: 82,636 immediate-relative approvals from April to June 2026, against 211,975 a year earlier. See [USCIS I-130 data](/data/i130-us) and [if your I-130 is delayed](/guide/delayed-i130).",
+      "note": "From mid-February to late October 2026, Track My Visa saw almost no decisions on IR consular I-130s, whatever the nationality. The front of the line stayed near priority dates of Feb. 25, 2025. USCIS announced no pause. Its own figures confirm the drop: 82,636 immediate-relative approvals from April to June 2026, against 211,975 a year earlier. See [USCIS I-130 data](/data/i130-us) and [if your I-130 is delayed](/guide/delayed-i130).",
       "sources": [
         {
           "label": "USCIS immigration and citizenship data (quarterly I-130 reports)",
@@ -638,7 +638,7 @@
       "source": "Department of State",
       "title": "State Department announces a 75-country immigrant visa pause",
       "url": "/interview/visa-pause#what",
-      "note": "From 21 January 2026, officers were told to refuse under 221(g) every immigrant visa applicant from 75 countries the Department rated high risk for public charge. Nationality triggered it, not the embassy, so a non-UK passport holder interviewing in London could be caught."
+      "note": "From Jan. 21, 2026, officers were told to refuse under 221(g) every immigrant visa applicant from 75 countries the Department rated high risk for public charge. Nationality triggered it, not the embassy, so a non-UK passport holder interviewing in London could be caught."
     },
     {
       "id": "proclamation-10998-2026-01",
@@ -647,7 +647,7 @@
       "source": "The White House",
       "title": "Travel ban grows to 39 countries and drops the spouse exception",
       "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
-      "note": "Proclamation 10998, signed 16 December 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals travelling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/interview/visa-pause).",
+      "note": "Proclamation 10998, signed Dec. 16, 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals traveling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/interview/visa-pause).",
       "sources": [
         {
           "label": "State Department notice on Proclamation 10998",
@@ -723,7 +723,7 @@
       "note": "Notices went to 1,107 civil servants and 246 foreign service officers. AP reported that more than 100 of them worked in the Bureau of Consular Affairs, which runs visa processing. The Department had told Congress the reorganization would not affect passport or visa operations.",
       "sources": [
         {
-          "label": "Bloomberg, 10 July 2025",
+          "label": "Bloomberg, July 10, 2025",
           "url": "https://www.bloomberg.com/news/articles/2025-07-10/state-department-begins-layoffs-following-supreme-court-ruling"
         },
         {
@@ -739,10 +739,10 @@
       "source": "The White House",
       "title": "Travel ban on 19 countries (Proclamation 10949)",
       "url": "https://www.federalregister.gov/documents/full_text/html/2025/06/10/2025-10669.html",
-      "note": "From 9 June 2025 the proclamation fully or partly suspended visas for nationals of 19 countries. It applies by passport, not by embassy, so a non-UK national interviewing in London could be covered. This first version kept an exception for spouses, children and parents of US citizens. Proclamation 10998 removed that exception from 1 January 2026.",
+      "note": "From June 9, 2025, the proclamation fully or partly suspended visas for nationals of 19 countries. It applies by passport, not by embassy, so a non-UK national interviewing in London could be covered. This first version kept an exception for spouses, children and parents of US citizens. Proclamation 10998 removed that exception from Jan. 1, 2026.",
       "sources": [
         {
-          "label": "Proclamation 10949, 90 FR 24497 (10 June 2025)",
+          "label": "Proclamation 10949, 90 FR 24497 (June 10, 2025)",
           "url": "https://www.govinfo.gov/content/pkg/FR-2025-06-10/html/2025-10669.htm"
         },
         {
@@ -761,14 +761,14 @@
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS stops the work of the CIS Ombudsman",
       "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/",
-      "note": "DHS ordered a work stoppage at three oversight offices, including the CIS Ombudsman, the office you could ask for help when a USCIS case stalled. It then cut their staff through a reduction in force. Three groups sued on 24 April 2025 in case No. 1:25-cv-01270, filed as Robert F. Kennedy Human Rights v. DHS. Use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130).",
+      "note": "DHS ordered a work stoppage at three oversight offices, including the CIS Ombudsman, the office you could ask for help when a USCIS case stalled. It then cut their staff through a reduction in force. Three groups sued on April 24, 2025, in case No. 1:25-cv-01270, filed as Robert F. Kennedy Human Rights v. DHS. Use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130).",
       "sources": [
         {
-          "label": "Docket, including the complaint (ECF 1, 24 April 2025)",
+          "label": "Docket, including the complaint (ECF 1, April 24, 2025)",
           "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/"
         },
         {
-          "label": "Order denying reconsideration (ECF 78, 27 March 2026)",
+          "label": "Order denying reconsideration (ECF 78, March 27, 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.78.0.pdf"
         }
       ]
@@ -783,7 +783,7 @@
       "note": "DHS called the dismissed staff \"non-mission critical personnel in probationary status.\" In April 2025 DHS offered other USCIS employees deferred resignation, early retirement or a separation payment.",
       "sources": [
         {
-          "label": "DHS and USCIS facing staffing cuts (ILBS, 15 April 2025)",
+          "label": "DHS and USCIS facing staffing cuts (ILBS, April 15, 2025)",
           "url": "https://bizlegalservices.com/2025/04/15/dhs-and-uscis-facing-staffing-cuts/"
         },
         {
@@ -799,14 +799,14 @@
       "source": "The White House",
       "title": "President freezes federal civilian hiring",
       "url": "https://www.whitehouse.gov/presidential-actions/2025/01/hiring-freeze/",
-      "note": "The memorandum barred executive agencies, USCIS and the State Department among them, from filling vacant civilian posts or creating new ones. The President extended it to 15 July 2025 and then to 15 October 2025. Agencies could not replace staff who left during that time.",
+      "note": "The memorandum barred executive agencies, USCIS and the State Department among them, from filling vacant civilian posts or creating new ones. The President extended it to July 15, 2025 and then to Oct. 15, 2025. Agencies could not replace staff who left during that time.",
       "sources": [
         {
-          "label": "Memorandum, 90 FR 8247 (28 January 2025)",
+          "label": "Memorandum, 90 FR 8247 (Jan. 28, 2025)",
           "url": "https://www.federalregister.gov/documents/full_text/html/2025/01/28/2025-01905.html"
         },
         {
-          "label": "Fact sheet: extension to 15 July 2025 (The White House)",
+          "label": "Fact sheet: extension to July 15, 2025 (The White House)",
           "url": "https://www.whitehouse.gov/fact-sheets/2025/04/fact-sheet-president-donald-j-trump-extends-the-hiring-freeze"
         },
         {

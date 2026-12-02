@@ -4,7 +4,7 @@
    snapshot in the same shape, if the API can't be reached. Each render
    function skips quietly when its element isn't on the page, so one file
    serves the landing page and all three member pages.
-   Moved from an inline module in data.html (26 Nov 2026).
+   Moved from an inline module in data.html (Nov. 26, 2026).
    Needs js/data-status.js loaded first.
  */
 (function () {
@@ -25,7 +25,7 @@
       il_to_interview:       { median:50, p25:42, p75:59, p90:73,  n:84, window_days:180, censored:13, suppressed:false, small_sample:false },
       interview_to_passport: { median:5,  p25:3,  p75:7,  p90:9,   n:62, window_days:180, censored:96, censored_label:'passport not reported', suppressed:false, small_sample:false },
     },
-    // Phase timings copied from production /api/data on 25 Oct 2026 (255 members);
+    // Phase timings copied from production /api/data on Oct. 25, 2026 (255 members);
     // still-waiting counts left out because they go out of date fastest.
     phases: [
       { key:"approval_to_welcome", group:"nvc", label:"I-130 approval → NVC welcome letter", median:5, p25:4, p75:6, n:56, window_days:365, suppressed:false, small_sample:false, still_waiting:null },
@@ -57,9 +57,9 @@
 
   /* Editorial pipeline narrative: current processing conditions, not in the DB */
   const PIPELINE = {
-    uscis:  { status:'slow', text:'Community tracking shows USCIS deciding consular I-130s again after a stall from February to October 2026 (USCIS has not acknowledged a pause). In November the front of the line reached priority dates of around 6 March 2025. Weekly approvals run at about half the January 2026 pace. <a href="/news">Latest updates on embassy and visa news →</a>' },
-    nvc:    { status:'delayed', text:'As of 30 November 2026, NVC is reviewing documents submitted on 17 September, a 74-day wait. Plan on DQ about 11 weeks after you submit complete documents. NVC is creating cases USCIS sent on 2 November, 28 days behind, and answering Public Inquiry Forms received on 21 November. Send a second inquiry only if NVC has not replied within that window. <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes →</a> <a href="/news#nvc-slowdown-2026-12">Why NVC is slowing down →</a>' },
-    london: { status:'paused', text:'London has sent no Interview Letters since 14 July 2026, and other posts report the same. The only applicants interviewing now have a rescheduled interview or a re-interview. London canceled immigrant visa interviews and same-day document checks booked for August to October 2026 for public charge training; medicals appear unaffected. So far, September interviews have moved to October and November, and October ones to December. After the court vacated the 75-country pause, London started emailing applicants refused under it or under 221(g) to book a re-interview. <a href="/interview">What to do if you have a new date →</a> <a href="/interview/reinterview">Re-interview after a 221(g) →</a>' },
+    uscis:  { status:'slow', text:'Community tracking shows USCIS deciding consular I-130s again after a stall from February to October 2026 (USCIS has not acknowledged a pause). In November the front of the line reached priority dates of around March 6, 2025. Weekly approvals run at about half the January 2026 pace. <a href="/news">Latest updates on embassy and visa news →</a>' },
+    nvc:    { status:'delayed', text:'As of Nov. 30, 2026, NVC is reviewing documents submitted on Sept. 17, a 74-day wait. Plan on DQ about 11 weeks after you submit complete documents. NVC is creating cases USCIS sent on Nov. 2, 28 days behind, and answering Public Inquiry Forms received on Nov. 21 Send a second inquiry only if NVC has not replied within that window. <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes →</a> <a href="/news#nvc-slowdown-2026-12">Why NVC is slowing down →</a>' },
+    london: { status:'paused', text:'London has sent no Interview Letters since July 14, 2026, and other posts report the same. The only applicants interviewing now have a rescheduled interview or a re-interview. London canceled immigrant visa interviews and same-day document checks booked for August to October 2026 for public charge training; medicals appear unaffected. So far, September interviews have moved to October and November, and October ones to December. After the court vacated the 75-country pause, London started emailing applicants refused under it or under 221(g) to book a re-interview. <a href="/interview">What to do if you have a new date →</a> <a href="/interview/reinterview">Re-interview after a 221(g) →</a>' },
   };
 
   /* Editorial caveats under phase cards whose member data conflicts with official figures */
@@ -227,7 +227,7 @@
     // Interview date range from the most recent drop with reported interviews
     const ivDrop = drops?.find(d => d.iv_date_from);
     set('m-interview-range', ivDrop ? fmtRange(ivDrop.iv_date_from, ivDrop.iv_date_to) : 'n/a');
-    // London canceled Aug/Sept 2026 interviews for public charge training and moved them to October
+    // London canceled August and September 2026 interviews for public charge training and moved them to October
     const canceled = ivDrop && ivDrop.iv_date_from >= '2026-08-01' && ivDrop.iv_date_from <= '2026-09-30';
     txt('m-interview-range-sub', ivDrop
       ? `From the ${fmtDate(ivDrop.drop_date || ivDrop.recorded_at)} IL drop.${canceled ? ' London has since canceled and rescheduled these dates.' : ''}`
@@ -236,7 +236,7 @@
 
   function renderPipeline(stats) {
     [
-      { badge:'p-uscis-badge',   summary:'p-uscis-summary',   status: stats?.uscis_status   || 'normal', text: stats?.uscis_summary   || 'I-130 petition processing for immediate relatives of US citizens. Stalled from February to October 2026; in November the front of the line reached priority dates of around 6 March 2025.' },
+      { badge:'p-uscis-badge',   summary:'p-uscis-summary',   status: stats?.uscis_status   || 'normal', text: stats?.uscis_summary   || 'I-130 petition processing for immediate relatives of US citizens. Stalled from February to October 2026; in November the front of the line reached priority dates of around March 6, 2025.' },
       { badge:'p-nvc-badge',     summary:'p-nvc-summary',     status: stats?.nvc_status     || 'normal', text: stats?.nvc_summary     || 'Document review and fee payment. Most cases completing NVC in 2–3 months once received.' },
       { badge:'p-london-badge',  summary:'p-london-summary',  status: stats?.london_status  || 'active', text: stats?.london_summary  || 'IL drops are the bottleneck. Once you have an IL, interview scheduling is typically 6–10 weeks out.' },
     ].forEach(s => { set(s.badge, statusBadge(s.status)); set(s.summary, s.text); });

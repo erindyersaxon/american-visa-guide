@@ -110,10 +110,10 @@
           ? ' That is already past. Send it now anyway: upload to CEAC, then email LNDIVSubmissions@state.gov. A late statement is better than none, but it may not be read before the interview. <a href="/public-charge/statement">Build it</a>.'
           : ` Five working days before the interview, not counting weekends or UK and US holidays. ${left === 0 ? 'That is today.' : left + ' day' + (left === 1 ? '' : 's') + ' from now.'} <a href="/public-charge/statement">Build it</a>.`));
 
-      // Interview on/after 1 Oct 2026: I-864 edition
+      // Interview on/after Oct. 1, 2026: I-864 edition
       if (interview >= parse('2026-10-01')) {
         out.push(item('info', 'Any new I-864 must be on the 08/24/26 edition',
-          ' USCIS accepts only that edition from 1 October 2026. It applies to any affidavit signed now, for example from a new or replacement joint sponsor. Sponsors should lift any credit freeze. <a href="/public-charge/sponsors#i864">Details</a>.'));
+          ' USCIS accepts only that edition from Oct. 1, 2026. It applies to any affidavit signed now, for example from a new or replacement joint sponsor. Sponsors should lift any credit freeze. <a href="/public-charge/sponsors#i864">Details</a>.'));
       }
     }
 
@@ -178,7 +178,7 @@
       const have = Number(v.taxyear);
       if (have < latestFileable) {
         out.push(item('warn', `A ${latestFileable} tax return may now be available`,
-          ` Your CEAC documents go up to ${have}. The US filing deadline for ${latestFileable} returns was 15 April ${latestFileable + 1}. If any sponsor has filed, upload the new IRS Tax Return Transcript for every sponsor before the interview. <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">Get a transcript</a>.`));
+          ` Your CEAC documents go up to ${have}. The US filing deadline for ${latestFileable} returns was April 15, ${latestFileable + 1}. If any sponsor has filed, upload the new IRS Tax Return Transcript for every sponsor before the interview. <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">Get a transcript</a>.`));
       } else {
         out.push(item('ok', 'Tax year looks current', ` ${have} is the most recent year a sponsor would normally have filed.`));
       }

@@ -72,11 +72,11 @@ test('the London table matches the collected State Department file', () => {
   const csv = fs.readFileSync(path.join(__dirname, '..', 'data/official-stats/london_issuances.csv'), 'utf8').trim().split('\n').slice(1);
   const html = read('data/family-visas.html');
   const table = html.slice(html.indexOf('id="od-london-table"'));
-  const rows = [...table.matchAll(/<tr><th[^>]*>([A-Z][a-z]{2} \d{4})<\/th><td[^>]*>([\d,]+)<\/td>/g)].slice(0, csv.length);
+  const rows = [...table.matchAll(/<tr><th[^>]*>([A-Z][a-z]+ \d{4})<\/th><td[^>]*>([\d,]+)<\/td>/g)].slice(0, csv.length);
   assert.equal(rows.length, csv.length, 'one row per month');
   csv.forEach((line, i) => {
     const [month, , , spouse] = line.split(',');
-    const label = new Date(month + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('Sept', 'Sep');
+    const label = new Date(month + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
     assert.equal(rows[i][1], label, `row ${i} month`);
     assert.equal(Number(rows[i][2].replace(/,/g, '')), Number(spouse), `${label} spouse visas`);
   });
@@ -206,7 +206,7 @@ test('critique: the letters page badge uses the landing status line\'s words', (
 test('critique: interview letters are named the same way across the section', () => {
   const hub = read('data.html');
   assert.match(hub, />See every interview letter drop</);
-  assert.match(hub, /for cases ready \(DQ\) by 13 April 2026\./, 'no-JS status text has the cut-off');
+  assert.match(hub, /for cases ready \(DQ\) by April 13, 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
   assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
   const labels = [...letters.matchAll(/class="metric-card__label">([^<]+)</g)].map((m) => m[1].trim());

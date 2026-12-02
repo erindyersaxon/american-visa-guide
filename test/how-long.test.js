@@ -73,7 +73,7 @@ test('newcomers can find the page', () => {
 
 test("the hub's NVC wait matches the page and the log", () => {
   const hub = read('public/guide.html');
-  const asOf = text(html).match(/On (\d+ \w+ \d{4}), NVC's document review/)[1];
+  const asOf = text(html).match(/On (\w+\.? \d+, \d{4}), NVC's document review/)[1];
   assert.doesNotMatch(hub, /~14 days per review/);
   assert.ok(hub.includes(`Review about ${last.nvc_review_days} days behind (${asOf})`));
 });
@@ -95,8 +95,9 @@ const cells = (() => {
     [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]).trim()));
 })();
 const nums = (s) => s.match(/\d+(\.\d+)?/g).map(Number);
-const longDate = (iso) => new Date(iso + 'T00:00:00Z')
-  .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+// AP style: Jan., Feb., Aug., Sept., Oct., Nov. and Dec. are abbreviated beside a day.
+const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${AP[m - 1]} ${d}, ${y}`; };
 
 test('the total row matches the range in the log', () => {
   assert.deepEqual(nums(cells[3][1]), [Number(last.range_low), Number(last.range_high)]);

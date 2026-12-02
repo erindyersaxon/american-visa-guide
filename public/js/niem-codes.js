@@ -3,7 +3,7 @@
  The names of the event codes in myUSCIS case data, copied from the NIEM
  4.2 benefit document status code list:
  https://niem.github.io/model/4.2/scr/BenefitDocumentStatusCategoryCodeSimpleType/
- Copied 27 November 2026. USCIS does not publish its own list, does not use
+ Copied Nov. 27, 2026. USCIS does not publish its own list, does not use
  every code here, and uses some codes that are not here (FTA1, for example).
  Used by /tools/case-data-reader. Do not edit by hand.
  */
