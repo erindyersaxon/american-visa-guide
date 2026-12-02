@@ -42,3 +42,15 @@ test('every source badge names its kind in words', () => {
     assert.doesNotMatch(html, /<a [^>]*>\[[^\]<]{2,120}\]<\/a>/, `${path.relative(PUB, f)}: bracketed citation left`);
   }
 });
+
+// A label above the h1 belongs only on numbered stage pages ("Stage 2 of 9"),
+// the 404 page, and the relationship-evidence examples, which say they are examples.
+test('no label sits above an article heading', () => {
+  for (const f of walk(PUB)) {
+    const rel = path.relative(PUB, f);
+    if (/^pagefind\//.test(rel) || rel === '404.html' || /relationship-evidence\/.*example/.test(rel)) continue;
+    const html = fs.readFileSync(f, 'utf8');
+    const m = html.match(/<(p|div) class="([^"]*eyebrow[^"]*)"[^>]*>[^<]*<\/\1>\s*<h1/);
+    if (m) assert.match(m[2], /^stage-eyebrow$/, `${rel}: ${m[2]}`);
+  }
+});
