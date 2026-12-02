@@ -55,12 +55,16 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+/* THE GUIDE banner sits above the headline (styles: the-guide-banner.css) */
+.home-hero__banner { padding-top: 40px; }
+.home-hero__banner .tg-banner { margin: 0 auto; }
+
 .home-hero__grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 24px;
   align-items: end;
-  padding-block: 64px 48px;
+  padding-block: 40px 48px;
 }
 
 .home-hero__title {
@@ -90,7 +94,8 @@
 @media (max-width: 900px) {
   .home-hero__title,
   .home-hero__side { grid-column: 1 / -1; }
-  .home-hero__grid { padding-block: 40px 32px; }
+  .home-hero__banner { padding-top: 24px; }
+  .home-hero__grid { padding-block: 32px; }
 }
 
 /* Route list: the nine stages on one line, with situations beside each */

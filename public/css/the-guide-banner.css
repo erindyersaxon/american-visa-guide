@@ -2,8 +2,18 @@
    THE GUIDE banner (home page hero, replaces the visible headline)
    Built in HTML/CSS rather than an image so it scales and stays readable on
    phones. Source design: design-assets/the-guide/ (PNG + philosophy.md).
-   Fonts load from Google Fonts with a `text=` subset in index.html.
+   Type: Source Serif 4 (the wordmark face) for THE GUIDE, Atkinson
+   Hyperlegible Mono for the route, Rethink Sans for the credit. The
+   handwritten note is a self-hosted subset (/fonts/nothing-you-could-do-banner).
    ========================================================================== */
+
+@font-face {
+  font-family: 'Nothing You Could Do';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/nothing-you-could-do-banner.woff2') format('woff2');
+}
 
 .tg-banner {
   --tg-ink:   var(--color-ink);
@@ -25,8 +35,9 @@
 .tg-title {
   /* The whole row is ~10em wide, so 10cqi fills the frame. */
   font-size: clamp(26px, 9.8cqi, 84px);
-  font-family: 'Gloock', Georgia, 'Times New Roman', serif;
-  font-weight: 400;
+  font-family: var(--font-wordmark);
+  font-weight: 700;
+  font-variation-settings: 'opsz' 60;
   line-height: 1;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -40,7 +51,7 @@
 }
 
 /* guard against site-wide `h1 span` / `h1 em` styling */
-.tg-title .tg-word { flex: none; display: inline-block; color: var(--tg-ink); font-style: normal; font-weight: 400; }
+.tg-title .tg-word { flex: none; display: inline-block; color: var(--tg-ink); font-style: normal; font-weight: 700; }
 /* the last letter's tracking would push the row off-centre */
 .tg-word:last-of-type { margin-right: -0.08em; }
 
@@ -107,8 +118,8 @@
   gap: 12px;
   max-width: 840px;
   margin: clamp(26px, 6cqi, 54px) auto 0;
-  font-family: 'DM Mono', ui-monospace, Menlo, monospace;
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--tg-ink);
@@ -145,8 +156,7 @@
 /* ---- Maker's mark ---- */
 .tg-credit {
   margin: 14px 0 0;
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
+  font-family: var(--font-body);
   font-size: clamp(15px, 2cqi, 17px);
   color: var(--tg-slate);
   line-height: 1.3;
