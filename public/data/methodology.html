@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/consent.js?v=20261123a" defer></script>
+  <title>How the data works: Data | American Visa Guide</title>
+  <meta name="description" content="How American Visa Guide collects member timelines, cleans them, calculates wait times, protects privacy and sources official figures. Includes citation and licence details.">
+  <link rel="canonical" href="https://www.americanvisaguide.com/data/methodology">
+  <meta property="og:title" content="How the data works: Data | American Visa Guide">
+  <meta property="og:description" content="How we collect member timelines, calculate wait times, protect privacy and source official figures.">
+  <meta property="og:image" content="https://www.americanvisaguide.com/images/og-home.png">
+  <meta property="og:url" content="https://www.americanvisaguide.com/data/methodology">
+  <meta property="og:type" content="article">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
+
+  <link rel="stylesheet" href="/css/main.css?v=20261024c">
+  <link rel="stylesheet" href="/css/components.css?v=20261024c">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
+  <link rel="stylesheet" href="/css/nav.css?v=20261115b">
+  <script src="/js/nav.js?v=20261202fair" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
+<link rel="stylesheet" href="/css/readability.css?v=20261024c">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
+<script src="/js/section-nav.js?v=20261202fair" data-section="data" defer></script>
+<style>
+  .dmeth p, .dmeth li { max-width: 68ch; line-height: 1.6; }
+  .dmeth ul, .dmeth ol { padding-left: 1.25rem; margin: 0 0 16px; }
+  .dmeth li { margin-bottom: 8px; }
+  .dmeth table { border-collapse: collapse; width: 100%; max-width: 720px; font-size: 15px; margin: 0 0 16px; }
+  .dmeth th, .dmeth td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #E2E8F0; }
+  .dmeth .table-wrap { overflow-x: auto; }
+</style>
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "How the data is collected and calculated",
+  "url": "https://www.americanvisaguide.com/data/methodology",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer",
+      "givenName": "Erin",
+      "familyName": "Dyer",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "dateModified": "2026-12-02",
+  "about": {
+    "@type": "DataCatalog",
+    "@id": "https://www.americanvisaguide.com/data#catalog",
+    "url": "https://www.americanvisaguide.com/data"
+  }
+}
+</script>
+<!-- /fair:jsonld -->
+</head>
+<body class="has-snav">
+  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+
+  <div id="nav-placeholder"></div>
+
+  <main data-pagefind-body id="main-content" class="dmeth">
+
+    <section class="hero-section dsx-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">How the data works</li></ol></nav>
+        <h1 id="page-title" class="dsx-h1">How the data works</h1>
+        <p class="dsx-source">How we collect member timelines, turn them into wait times, protect members' privacy and source the official figures. Last reviewed 2 December 2026.</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="collect-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="collect-hd">Where member data comes from</h2>
+        <p>Families going through a US family immigrant visa case at the US Embassy London fill in a <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">timeline form</a>. They choose which dates to share, and they can update them as the case moves. We store submissions in a Supabase database. Our <a href="/privacy">privacy policy</a> covers what we keep and how to ask us to delete it.</p>
+        <p>Members are a self-selected group. Families who join an online community and post their dates may differ from the families who don't, so treat member figures as a guide to what members saw, not as the embassy's figures.</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="clean-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="clean-hd">How we clean it</h2>
+        <ol>
+          <li>We keep London cases only.</li>
+          <li>We keep one record per member: the latest submission replaces earlier ones.</li>
+          <li>We drop dates in the future for milestones that can only be in the past, such as an interview letter dated next year. Appointment dates (medical, interview, flight) can be in the future and stay.</li>
+          <li>When a member reports a rescheduled interview or a second interview, we measure from the new date.</li>
+          <li>We leave expedited interviews out of wait-time figures and count them separately.</li>
+          <li>Each step has a plausibility cap. We drop gaps longer than the cap as entry errors. The cap for I-130 approval to the NVC welcome letter is 90 days, for example.</li>
+        </ol>
+        <p>We correct individual records by hand when a member tells us about a mistake. Each correction is a numbered database migration in the <a href="https://github.com/erindyersaxon/american-visa-guide/tree/main/db/migrations">project repository</a>, so you can see what changed and why.</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="calc-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="calc-hd">How we calculate wait times</h2>
+        <ul>
+          <li><strong>Calendar days.</strong> We count days between two milestone dates.</li>
+          <li><strong>Median and quartiles.</strong> We report the median, with the 25th and 75th percentiles as the typical range. Waits have a long tail, and a few very long cases pull an average up. Percentiles use linear interpolation.</li>
+          <li><strong>Rolling window.</strong> We count cases whose step started recently. The window starts at 180 days and widens to 270, 365, 545 and 730 days, then all time, until it holds at least 30 finished cases. Each figure shows the window we used.</li>
+          <li><strong>Small samples.</strong> We hide a figure when fewer than 10 cases support it and flag it when fewer than 30 do. The 30-case flag follows the minimum sample size in the <a href="https://www.cdc.gov/nchs/data/series/sr_02/sr02_175.pdf">National Center for Health Statistics data presentation standards</a> (Parker et al., 2017). The 10-case floor is our own.</li>
+          <li><strong>Still waiting.</strong> A median of finished cases leaves out the members still waiting. When a backlog grows, it understates the wait. Each step shows how many members are still waiting so you can judge that.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="privacy-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="privacy-hd">How we protect members</h2>
+        <ul>
+          <li>The downloadable data holds totals and statistics only. It leaves out individual timelines, usernames and contact details.</li>
+          <li>It leaves out minimum and maximum values, because each one describes a single member.</li>
+          <li>In tables that show where members live or enter the US, we withhold counts below 5. A small count next to a date someone posted elsewhere could identify a family.</li>
+          <li>If you ask us to delete your timeline, we remove it and the next version of the data reflects that.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="official-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="official-hd">Where official figures come from</h2>
+        <p>We copy these figures from the reports below into CSV files. They count every case, not only members', and they arrive weeks or months after the period they cover.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Publisher</th><th scope="col">Report</th><th scope="col">What we use</th></tr></thead>
+            <tbody>
+              <tr><td>USCIS</td><td><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">I-130 performance data and quarterly all-forms reports</a></td><td>Immediate-relative I-130 receipts, decisions, pending cases and median processing time, by quarter and office type</td></tr>
+              <tr><td>USCIS</td><td><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">Monthly reports to Congress</a></td><td>All-category I-130 receipts, decisions and pending cases by month</td></tr>
+              <tr><td>USCIS</td><td><a href="https://egov.uscis.gov/processing-times/historic-pt">Historic processing times</a></td><td>Median months for immediate-relative I-130s by fiscal year</td></tr>
+              <tr><td>State Department</td><td><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html">Monthly immigrant visa issuances by post and class</a></td><td>Visas issued at London each month, by class</td></tr>
+              <tr><td>State Department</td><td><a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/annual-reports.html">Report of the Visa Office</a></td><td>London issuances and visas issued to UK-born applicants, by fiscal year</td></tr>
+              <tr><td>National Visa Center</td><td><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html">NVC timeframes</a></td><td>The date NVC reports working on for case creation and document review</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The extraction scripts live in <a href="https://github.com/erindyersaxon/american-visa-guide/tree/main/scripts/official-stats">scripts/official-stats</a>. US Government works carry no US copyright (17 U.S.C. § 105).</p>
+      </div>
+    </section>
+
+    <section class="content-section" aria-labelledby="reuse-hd">
+      <div class="container">
+        <h2 class="section-hd__title" id="reuse-hd">Downloads, versions and reuse</h2>
+        <p>We publish snapshots of the data on <a href="https://zenodo.org/">Zenodo</a>, a research repository run by CERN. Each snapshot gets its own DOI, and one DOI always points to the latest. Each snapshot holds:</p>
+        <ul>
+          <li>CSV files of the member statistics and official figures</li>
+          <li>a data dictionary giving every column's type, unit and meaning</li>
+          <li>a README with these methods, the privacy rules and the citation</li>
+        </ul>
+        <p>The data and the guide text use the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a> licence. You can share and adapt them for any purpose if you credit American Visa Guide, link to the licence and say what you changed.</p>
+        <p>The live pages reload member figures each time you open them, so they can differ from a snapshot. Cite the snapshot DOI when you need someone else to see the same numbers you saw.</p>
+        <p>Spotted an error? Email <a href="mailto:AmericanVisaGuideInfo@gmail.com">AmericanVisaGuideInfo@gmail.com</a>.</p>
+      </div>
+    </section>
+
+  <!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Dyer, E. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="/js/env.js?v=20260609"></script>
+  <script src="/js/main.js?v=20260609"></script>
+</body>
+</html>

@@ -19,11 +19,119 @@
   <link rel="stylesheet" href="/css/components.css?v=20261024c">
   <link rel="stylesheet" href="/css/data-section.css?v=20261126d">
   <link rel="stylesheet" href="/css/nav.css?v=20261115b">
-  <script src="/js/nav.js?v=20261129hl" defer></script>
+  <script src="/js/nav.js?v=20261202fair" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261025c">
 <link rel="stylesheet" href="/css/readability.css?v=20261024c">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261117grp">
-<script src="/js/section-nav.js?v=20261129hl" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261202fair" data-section="data" defer></script>
+<!-- fair:jsonld -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Family immigrant visas issued at US Embassy London and worldwide",
+  "description": "State Department monthly and annual counts of family immigrant visas issued at London and worldwide.",
+  "url": "https://www.americanvisaguide.com/data/family-visas",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": [
+    {
+      "@type": "Person",
+      "name": "Erin Dyer",
+      "givenName": "Erin",
+      "familyName": "Dyer",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "American Visa Guide"
+      }
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "American Visa Guide",
+    "url": "https://www.americanvisaguide.com"
+  },
+  "keywords": [
+    "immigration",
+    "immigrant visa",
+    "family-based immigration",
+    "consular processing",
+    "National Visa Center",
+    "US Embassy London",
+    "Form I-130",
+    "CR1",
+    "IR1",
+    "processing times"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "London, United Kingdom (US Embassy London immigrant visa unit)"
+  },
+  "measurementTechnique": "Figures transcribed from official USCIS and State Department reports; see methodology.",
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "@id": "https://www.americanvisaguide.com/data#catalog",
+    "url": "https://www.americanvisaguide.com/data"
+  },
+  "citation": "https://www.americanvisaguide.com/data/methodology",
+  "dateModified": "2026-11-26",
+  "variableMeasured": [
+    "month",
+    "IR1",
+    "CR1",
+    "spouse_total",
+    "IR2",
+    "CR2",
+    "IR5",
+    "F1",
+    "F2A",
+    "F2B",
+    "F3",
+    "F4",
+    "worldwide_IR1_CR1",
+    "post",
+    "visa_class",
+    "issued",
+    "fiscal_year",
+    "london_immigrant_visas_issued_all_classes",
+    "uk_born_immediate_relative_visas_worldwide",
+    "stage",
+    "as_of",
+    "working_on",
+    "days_behind"
+  ],
+  "isBasedOn": [
+    {
+      "@type": "Dataset",
+      "name": "Monthly Immigrant Visa Issuance Statistics (IV Issuances by Post and Visa Class)",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Department of State"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "Report of the Visa Office, FY2015 to FY2024",
+      "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/annual-reports.html",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Department of State"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "name": "NVC Timeframes",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Department of State, National Visa Center"
+      }
+    }
+  ]
+}
+</script>
+<!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
   <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
@@ -192,7 +300,15 @@
       </nav>
     </div>
 
-  </main>
+  <!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Dyer, E. (2026). London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://www.americanvisaguide.com/data</p>
+  <p>Licence: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. Versioned CSV downloads with a DOI are on the way. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
 
   <div id="footer-placeholder"></div>
 
