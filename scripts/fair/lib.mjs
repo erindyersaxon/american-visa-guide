@@ -292,7 +292,8 @@ export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {
   const license = meta.license.url
   const creator = meta.creators.map(person)
   const publisher = { '@type': 'Organization', name: meta.publisher, url: meta.site }
-  const doi = meta.doi || meta.concept_doi
+  // The concept DOI resolves to the latest version, so it wins when both exist.
+  const doi = meta.concept_doi || meta.doi
   const identifier = doi ? doiUrl(doi) : undefined
   const catalogUrl = `${meta.site}/data`
 

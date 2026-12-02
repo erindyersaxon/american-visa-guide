@@ -91,7 +91,7 @@ test('the citation follows APA and names the licence', async () => {
   const { citationText } = await lib();
   assert.equal(
     citationText(META, { year: 2026, version: '2026.12.02' }),
-    `Saxon, E. D. (2026). ${META.title} (Version 2026.12.02) [Data set]. American Visa Guide. ${META.concept_doi ? `https://doi.org/${META.concept_doi}` : 'https://www.americanvisaguide.com/data'}`,
+    `Saxon, E. D. (2026). ${META.title} (Version 2026.12.02) [Data set]. American Visa Guide. ${(META.concept_doi || META.doi) ? `https://doi.org/${META.concept_doi || META.doi}` : 'https://www.americanvisaguide.com/data'}`,
   );
   assert.equal(META.license.id, 'CC-BY-4.0');
 });
