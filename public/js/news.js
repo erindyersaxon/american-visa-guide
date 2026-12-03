@@ -125,6 +125,63 @@
       ]
     },
     {
+      "id": "d5acbd1c6c",
+      "date": "2026-11-30",
+      "type": "community",
+      "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
+      "title": "London this week: 23–30 November. Expedited case reaches London but gets no interview date",
+      "url": "",
+      "note": "No one reported a first interview letter from NVC this week, and an approved medical expedite did not bring an interview date straight away. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. This overlaps with the 16–26 November roundup, so the points say what is new. These are member reports, not an embassy announcement.",
+      "period": {
+        "from": "2026-11-23",
+        "to": "2026-11-30"
+      },
+      "points": [
+        {
+          "label": "Interview letters and scheduling",
+          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November had the case sent to London that day. On 30 November the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available. A direct consular filing applicant with an approved I-130 says the portal has shown the same message every day for over a month. Mixed for K-1s, who book their own slots: most still see none, but one commenter says they found one by checking on a Wednesday at 1pm, and another in a UK thread has a December interview after the case went in transit in October (embassy not stated). Continuing: an applicant DQ'd in July 2026 is still waiting."
+        },
+        {
+          "label": "Reschedules",
+          "text": "New: one commenter says some November and December interviews have been moved to February; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October interview moved to December. Also new: an F2A applicant whose 27 August interview was canceled heard nothing from the Visa Information Unit for over a month, then emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
+        },
+        {
+          "label": "Outcomes",
+          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November and told they were approved. CEAC stayed on Ready, showed Administrative Processing on 20 November and Issued on 21 November, and the passport arrived on 27 November. The applicant said the officer hit a technical problem submitting the approval, as happened with others. Continuing: K-1 applicants with November interviews report visas issued, including one interviewed on 13 November."
+        },
+        {
+          "label": "Public charge and 221(g)",
+          "text": "New: a second K-1 applicant at London was refused under 221(g), around 23 November, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process; no result had been reported by 29 November. The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring. One 221(g) case has now waited over 140 days, and a lawyer is trying to find the right embassy address for an inquiry."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IR-1 London: medical expedite approved but no interview appointments",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/"
+        },
+        {
+          "label": "F2A London: visa in hand",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y8ghps/"
+        },
+        {
+          "label": "K-1 interview: embassy needs more documentation",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y4aoxr/"
+        },
+        {
+          "label": "K-1 fiancé visa: London embassy appointment",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y3sp7j/"
+        },
+        {
+          "label": "K-1 visa UK to US timeline",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y6c9ui/"
+        },
+        {
+          "label": "London embassy lawyer (221(g) over 140 days)",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y7mp9i/"
+        }
+      ]
+    },
+    {
       "id": "c21373f918",
       "date": "2026-11-26",
       "type": "community",
