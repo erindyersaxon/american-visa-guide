@@ -359,7 +359,7 @@ var AVG_DOCS = {
     {
      "list": "binder",
      "id": "s3-1",
-     "label": "<strong>Form I-864, Petitioner</strong>, does not need to be the wet signed original; a printed copy is fine. Any I-864 signed from Oct. 1, 2026, must be the <strong>08/24/26</strong> edition"
+     "label": "<strong>Form I-864, Petitioner</strong>, does not need to be the wet signed original; a printed copy is fine. Use the <strong>08/24/26</strong> edition, even if an older edition is already in CEAC"
     }
    ]
   },

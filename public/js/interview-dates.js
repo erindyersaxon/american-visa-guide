@@ -112,8 +112,8 @@
 
       // Interview on/after Oct. 1, 2026: I-864 edition
       if (interview >= parse('2026-10-01')) {
-        out.push(item('info', 'Any new I-864 must be on the 08/24/26 edition',
-          ' USCIS accepts only that edition from Oct. 1, 2026. It applies to any affidavit signed now, for example from a new or replacement joint sponsor. Sponsors should lift any credit freeze. <a href="/public-charge/sponsors#i864">Details</a>.'));
+        out.push(item('info', 'Every sponsor: sign the 08/24/26 edition of the I-864',
+          ' USCIS accepts only that edition from Oct. 1, 2026. Upload it in CEAC in place of any older edition, and bring a signed copy to the interview. Sponsors should lift any credit freeze first. <a href="/public-charge/sponsors#i864-edition">Why</a>.'));
       }
     }
 
