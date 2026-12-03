@@ -129,7 +129,7 @@
       "date": "2026-11-30",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
-      "title": "London this week: 23–30 November. Expedited case reaches London but gets no interview date",
+      "title": "London: 23–30 November. Expedited case reaches London but gets no interview date",
       "url": "",
       "note": "No one reported a first interview letter from NVC this week, and an approved medical expedite did not bring an interview date straight away. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. This overlaps with the 16–26 November roundup, so the points say what is new. These are member reports, not an embassy announcement.",
       "period": {
