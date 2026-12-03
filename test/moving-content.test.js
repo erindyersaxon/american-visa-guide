@@ -28,7 +28,7 @@ test('Stage 8 action list covers the moving tasks', () => {
   }
 });
 
-// CBP confirmed on Nov. 17, 2026 that Form 3299 stays valid despite its
+// CBP confirmed on 17 November 2026 that Form 3299 stays valid despite its
 // expired OMB date, so the page links CBP's form page (not a stray PDF copy)
 // and tells readers about the date.
 test('Stage 8 shipping guidance protects personal details and links CBP Form 3299 with its date caveat', () => {

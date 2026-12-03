@@ -11,7 +11,7 @@
         period. The 3 years of marriage and of the spouse's citizenship
         must be complete on the day you file (8 CFR 319.1(a)(3)).
       - Fees follow the USCIS fee schedule (G-1055) in force since
-        April 1, 2024. Update FEES below if the schedule changes.
+        1 April 2024. Update FEES below if the schedule changes.
  */
 (function () {
   'use strict';
@@ -42,7 +42,7 @@
   }
   function addYears(d, n) {
     const r = new Date(Date.UTC(d.getUTCFullYear() + n, d.getUTCMonth(), d.getUTCDate()));
-    // Feb. 29 anniversaries fall on March 1 in non-leap years
+    // 29 February anniversaries fall on 1 March in non-leap years
     return r;
   }
   function addMonths(d, n) {

@@ -5,9 +5,9 @@
 
    2025 civics test: USCIS, "128 Civics Questions and Answers (2025
      version)", M-1778 (09/25). For Form N-400 filed on or after
-     Oct. 20, 2025: up to 20 questions asked, 12 correct to pass.
+     20 October 2025: up to 20 questions asked, 12 correct to pass.
      Checked against "One Nation, One People: The USCIS 2025 Civics
-     Test Study Guide" (M-1175). Applicants who filed before Oct. 20,
+     Test Study Guide" (M-1175). Applicants who filed before 20 October,
      2025 take the 2008 test; the page links to USCIS for that list
      rather than reproducing it.
 
@@ -117,7 +117,7 @@
       {"n": 76, "q": "What war did the Americans fight to win independence from Britain?", "a": ["American Revolution", "The (American) Revolutionary War", "War for (American) Independence"], "topic": "colonial"},
       {"n": 77, "q": "Name one reason why the Americans declared independence from Britain.", "a": ["High taxes", "Taxation without representation", "British soldiers stayed in Americans’ houses (boarding, quartering)", "They did not have self-government", "Boston Massacre", "Boston Tea Party (Tea Act)", "Stamp Act", "Sugar Act", "Townshend Acts", "Intolerable (Coercive) Acts"], "topic": "colonial"},
       {"n": 78, "q": "Who wrote the Declaration of Independence?", "a": ["(Thomas) Jefferson"], "topic": "colonial", "star": true},
-      {"n": 79, "q": "When was the Declaration of Independence adopted?", "a": ["July 4, 1776"], "topic": "colonial"},
+      {"n": 79, "q": "When was the Declaration of Independence adopted?", "a": ["4 July 1776"], "topic": "colonial"},
       {"n": 80, "q": "The American Revolution had many important events. Name one.", "a": ["(Battle of) Bunker Hill", "Declaration of Independence", "Washington Crossing the Delaware (Battle of Trenton)", "(Battle of) Saratoga", "Valley Forge (Encampment)", "(Battle of) Yorktown (British surrender at Yorktown)"], "topic": "colonial"},
       {"n": 81, "q": "There were 13 original states. Name five.", "a": ["New Hampshire", "Massachusetts", "Rhode Island", "Connecticut", "New York", "New Jersey", "Pennsylvania", "Delaware", "Maryland", "Virginia", "North Carolina", "South Carolina", "Georgia"], "topic": "colonial"},
       {"n": 82, "q": "What founding document was written in 1787?", "a": ["(U.S.) Constitution"], "topic": "colonial"},
@@ -153,8 +153,8 @@
       {"n": 112, "q": "What did the civil rights movement do?", "a": ["Fought to end racial discrimination"], "topic": "recent"},
       {"n": 113, "q": "Martin Luther King, Jr. is famous for many things. Name one.", "a": ["Fought for civil rights", "Worked for equality for all Americans", "Worked to ensure that people would “not be judged by the color of their skin, but by the content of their character”"], "topic": "recent", "star": true},
       {"n": 114, "q": "Why did the United States enter the Persian Gulf War?", "a": ["To force the Iraqi military from Kuwait"], "topic": "recent"},
-      {"n": 115, "q": "What major event happened on September 11, 2001 in the United States?", "a": ["Terrorists attacked the United States", "Terrorists took over two planes and crashed them into the World Trade Center in New York City", "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia", "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"], "topic": "recent", "star": true},
-      {"n": 116, "q": "Name one U.S. military conflict after the September 11, 2001 attacks.", "a": ["(Global) War on Terror", "War in Afghanistan", "War in Iraq"], "topic": "recent"},
+      {"n": 115, "q": "What major event happened on 11 September 2001 in the United States?", "a": ["Terrorists attacked the United States", "Terrorists took over two planes and crashed them into the World Trade Center in New York City", "Terrorists took over a plane and crashed into the Pentagon in Arlington, Virginia", "Terrorists took over a plane originally aimed at Washington, D.C., and crashed in a field in Pennsylvania"], "topic": "recent", "star": true},
+      {"n": 116, "q": "Name one U.S. military conflict after the 11 September 2001 attacks.", "a": ["(Global) War on Terror", "War in Afghanistan", "War in Iraq"], "topic": "recent"},
       {"n": 117, "q": "Name one American Indian tribe in the United States.", "a": ["Apache", "Blackfeet", "Cayuga", "Cherokee", "Cheyenne", "Chippewa", "Choctaw", "Creek", "Crow", "Hopi", "Huron", "Inupiat", "Lakota", "Mohawk", "Mohegan", "Navajo", "Oneida", "Onondaga", "Pueblo", "Seminole", "Seneca", "Shawnee", "Sioux", "Teton", "Tuscarora"], "topic": "recent", "note": "For a complete list of tribes, USCIS points to bia.gov."},
       {"n": 118, "q": "Name one example of an American innovation.", "a": ["Light bulb", "Automobile (cars, internal combustion engine)", "Skyscrapers", "Airplane", "Assembly line", "Landing on the moon", "Integrated circuit (IC)"], "topic": "recent"},
       {"n": 119, "q": "What is the capital of the United States?", "a": ["Washington, D.C."], "topic": "symbols"},

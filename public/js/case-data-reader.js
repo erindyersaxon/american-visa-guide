@@ -19,7 +19,7 @@
 
   const RECEIPT_RE = /^[A-Z]{3}\d{10}$/;
 
-  /* On July 22 and 23, 2026 a USCIS system error added an H008 event to many
+  /* On 22 and 23 July 2026 a USCIS system error added an H008 event to many
      I-130s that had not been approved. Members report the event stayed in
      their data after USCIS reversed the false approvals, dated (createdAt)
      on one of these days but often back-dated (eventDateTime) to earlier. */
@@ -136,13 +136,13 @@
     return d ? d.toISOString().slice(0, 10) : null;
   }
 
-  // US dates, AP style: "Nov. 17, 2026".
-  const MONTHS = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+    'August', 'September', 'October', 'November', 'December'];
 
   function formatDay(day) {
     if (!day) return 'unknown date';
     const [y, m, d] = day.split('-').map(Number);
-    return MONTHS[m - 1] + ' ' + d + ', ' + y;
+    return d + ' ' + MONTHS[m - 1] + ' ' + y;
   }
 
   /* ---- Summary ------------------------------------------------------ */
@@ -264,7 +264,7 @@
   function h008Paragraphs(h) {
     const out = [];
     if (h.glitch.length) {
-      out.push('Your data has an H008 event added on ' + h.glitch.map(formatDay).join(' and ') + '. On July 22 and 23, 2026, a USCIS system error added H008 to many I-130s that had not been approved and briefly showed them as approved. USCIS reversed the false approvals, but the H008 event stayed in many members’ data. No approval notice was issued for them.');
+      out.push('Your data has an H008 event added on ' + h.glitch.map(formatDay).join(' and ') + '. On 22 and 23 July 2026, a USCIS system error added H008 to many I-130s that had not been approved and briefly showed them as approved. USCIS reversed the false approvals, but the H008 event stayed in many members’ data. No approval notice was issued for them.');
     }
     if (h.other.length) {
       out.push((h.glitch.length ? 'Your data also has' : 'Your data has') + ' an H008 event added on ' + h.other.map(formatDay).join(' and ') + '. In members’ real approvals, a new H008 appeared on the day of approval, often a day after an FTA0, together with an approval notice and a "Case Approved" status. But some members also have H008 events from before July 2026 that did not come with an approval, so the code alone does not tell you.');
@@ -320,7 +320,7 @@
 
     if (s.accessDenied) {
       target.appendChild(box('warn', 'USCIS said "Access Denied"', [
-        'Since about Nov. 22, 2026, members report these links return "Access Denied", even when signed in. Make sure you are signed in to my.uscis.gov in this same browser and try again later.',
+        'Since about 22 November 2026, members report these links return "Access Denied", even when signed in. Make sure you are signed in to my.uscis.gov in this same browser and try again later.',
         'The myUSCIS case page still has to load this data to show your case, so it may still appear in your browser\'s developer tools (Network tab). We have not confirmed this.',
       ]));
     } else if (s.errors.length) {

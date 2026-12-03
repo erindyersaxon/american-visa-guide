@@ -349,7 +349,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Wet-signed (not digital). Each sponsor completes separately. 08/24/26 edition from Oct. 1, 2026; signing authorizes a credit check, so lift any credit freeze or be ready to.",
+   "note": "Wet-signed (not digital). Each sponsor completes separately. 08/24/26 edition from 1 October 2026; signing authorizes a credit check, so lift any credit freeze or be ready to.",
    "items": [
     {
      "list": "nvc",

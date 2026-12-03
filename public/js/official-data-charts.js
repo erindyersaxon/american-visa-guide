@@ -264,9 +264,9 @@
       ]);
     });
     if (pauseStart > 0) {
-      var px = f.pad.left + slot * pauseStart + slot * 0.6; // Jan. 21 sits ~two-thirds into January
+      var px = f.pad.left + slot * pauseStart + slot * 0.6; // 21 January sits ~two-thirds into January
       el('line', { x1: px, x2: px, y1: f.pad.top - 14, y2: f.pad.top + f.ih, class: 'od-annot' }, f.svg);
-      text(f.svg, px - 4, f.pad.top - 18, 'Pause from Jan. 21, 2026', 'od-annot-label', 'end');
+      text(f.svg, px - 4, f.pad.top - 18, 'Pause from 21 January 2026', 'od-annot-label', 'end');
     }
     var last = data[data.length - 1];
     var lx = f.pad.left + slot * (data.length - 1) + slot / 2;
