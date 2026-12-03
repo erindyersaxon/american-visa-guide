@@ -294,9 +294,102 @@
     },
   };
 
+  /* Related tools: a short list of tools at the bottom of each page, so you
+     can reach the checklist or worksheet for the step you just read about
+     without going back to /tools. TOOLS holds each tool's name and one line;
+     RELATED_TOOLS lists, per page, the tools to show, most useful first.
+     A page never lists itself. */
+  const TOOLS = {
+    '/tools/master-checklist': { title: 'Master Checklist', desc: 'Every document for every stage in one table.' },
+    '/tools/workbook': { title: 'Master workbook', desc: 'Tasks, documents, costs and shipping in one spreadsheet.' },
+    '/tools/checklist-i130': { title: 'I-130 Pre-Submission Checklist', desc: 'Check the petition before you file it.' },
+    '/tools/relationship-evidence': { title: 'Relationship Evidence Template', desc: 'Lay out photos, messages and call logs with captions.' },
+    '/tools/relationship-evidence/example': { title: 'Relationship Evidence Example', desc: 'A finished evidence pack for a fictional couple.' },
+    '/tools/case-data-reader': { title: 'myUSCIS Case Data Reader', desc: 'See which office has your I-130 and what each event code means.' },
+    '/tools/checklist-nvc': { title: 'NVC Document Checklist', desc: 'Everything to upload to CEAC, in order.' },
+    '/tools/i864-household': { title: 'I-864 Household Decision Tree', desc: 'Work out household size and whether you need a joint sponsor.' },
+    '/tools/worksheet-i864': { title: 'I-864 Affidavit of Support Worksheet', desc: 'Draft the I-864 answers before you fill in the form.' },
+    '/tools/worksheet-ds260': { title: 'DS-260 Preparation Worksheet', desc: 'Plan your DS-260 answers offline before CEAC times out.' },
+    '/tools/checklist-medical': { title: 'Medical Day Checklist', desc: 'What to bring to VisaMedicals and what happens there.' },
+    '/tools/checklist-binder': { title: 'Interview Binder Layout', desc: 'What goes in each section of your document folder.' },
+    '/tools/checklist-interview': { title: 'Interview Day Checklist', desc: 'Final checks and what to bring in the last week.' },
+    '/interview/day-sheet': { title: 'Interview-day sheet', desc: 'One printable page for the night before.' },
+    '/interview/questions': { title: 'Interview Question Bank', desc: 'Questions members were asked at London, with flashcards.' },
+    '/interview/dates': { title: 'Interview date checker', desc: 'Your statement deadline and last day to enter the US.' },
+    '/interview/templates': { title: 'Interview email templates', desc: 'Emails for reschedules, CEAC uploads and 221(g) responses.' },
+    '/interview/221g/green-sheet': { title: 'Green sheet triage', desc: 'Tick your 221(g) boxes and get a to-do list and deadline.' },
+    '/interview/221g/history-worksheet': { title: '15-year history worksheet', desc: 'Travel, address, work and education history, checked against your DS-260.' },
+    '/public-charge/statement': { title: 'Public charge statement builder', desc: 'Answer the questions and get the finished statement and email.' },
+    '/public-charge/template': { title: 'Public charge statement template', desc: 'The email that sends your statement to the embassy.' },
+    '/data/how-long': { title: 'How long will it take?', desc: 'Estimate your timeline from members’ reported waits.' },
+    '/naturalization/when-can-i-apply': { title: 'When can I apply? calculator', desc: 'Your earliest N-400 filing date from your green card date.' },
+    '/naturalization/checklist': { title: 'N-400 preparation list', desc: 'Every step from deciding to file to the oath, with tick boxes.' },
+    '/naturalization/test#flashcards': { title: 'Civics test flashcards', desc: 'All 128 questions and answers of the 2025 civics test.' },
+    '/naturalization/english-test': { title: 'English test practice', desc: 'The USCIS reading and writing vocabulary.' },
+  };
+
+  const RELATED_TOOLS = {
+    // Guide
+    '/guide': ['/tools/master-checklist', '/tools/workbook', '/data/how-long', '/tools/checklist-binder'],
+    '/guide/i130': ['/tools/checklist-i130', '/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/case-data-reader'],
+    '/guide/i130/rfe': ['/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/case-data-reader', '/tools/checklist-i130'],
+    '/guide/delayed-i130': ['/tools/case-data-reader', '/data/how-long', '/tools/checklist-i130'],
+    '/guide/delayed-i130/mandamus': ['/tools/case-data-reader', '/data/how-long'],
+    '/guide/crba': ['/tools/master-checklist', '/tools/checklist-binder', '/tools/workbook'],
+    '/guide/nvc': ['/tools/checklist-nvc', '/tools/i864-household', '/tools/worksheet-i864', '/tools/worksheet-ds260', '/public-charge/statement'],
+    '/guide/waiting': ['/data/how-long', '/tools/checklist-binder', '/public-charge/statement', '/tools/master-checklist'],
+    '/guide/interview-letter': ['/tools/checklist-medical', '/interview/dates', '/tools/checklist-binder', '/public-charge/statement'],
+    '/guide/medical': ['/tools/checklist-medical', '/interview/dates', '/tools/checklist-binder'],
+    '/guide/interview': ['/tools/checklist-binder', '/tools/checklist-interview', '/interview/day-sheet', '/interview/questions', '/public-charge/statement', '/interview/templates'],
+    '/guide/after-interview': ['/interview/221g/green-sheet', '/interview/221g/history-worksheet', '/interview/templates', '/interview/dates'],
+    '/guide/before-you-leave': ['/tools/workbook', '/interview/dates', '/tools/master-checklist'],
+    '/guide/us-entry': ['/tools/workbook', '/interview/dates', '/naturalization/when-can-i-apply'],
+
+    // Interview
+    '/interview': ['/tools/checklist-interview', '/interview/day-sheet', '/interview/questions', '/interview/dates', '/interview/templates', '/public-charge/statement'],
+    '/interview/221g': ['/interview/221g/green-sheet', '/interview/221g/history-worksheet', '/interview/templates', '/tools/checklist-binder'],
+    '/interview/221g/administrative-processing': ['/interview/221g/history-worksheet', '/interview/templates', '/interview/221g/green-sheet'],
+    '/interview/221g/domicile': ['/interview/221g/green-sheet', '/interview/templates', '/tools/worksheet-i864'],
+    '/interview/221g/green-sheet': ['/interview/221g/history-worksheet', '/interview/templates', '/tools/worksheet-i864'],
+    '/interview/221g/history-worksheet': ['/interview/221g/green-sheet', '/tools/worksheet-ds260', '/interview/templates'],
+    '/interview/dates': ['/interview/day-sheet', '/tools/checklist-interview', '/interview/templates'],
+    '/interview/day-sheet': ['/tools/checklist-interview', '/tools/checklist-binder', '/interview/dates'],
+    '/interview/questions': ['/public-charge/statement', '/tools/relationship-evidence', '/tools/checklist-interview', '/interview/day-sheet'],
+    '/interview/reinterview': ['/interview/questions', '/interview/templates', '/tools/checklist-binder', '/public-charge/statement'],
+    '/interview/templates': ['/interview/dates', '/interview/221g/green-sheet', '/tools/checklist-interview'],
+    '/interview/visa-pause': ['/interview/dates', '/interview/templates', '/interview/221g/green-sheet'],
+
+    // Public charge
+    '/public-charge': ['/public-charge/statement', '/public-charge/template', '/tools/i864-household', '/tools/worksheet-i864'],
+    '/public-charge/statement': ['/public-charge/template', '/tools/worksheet-i864', '/tools/checklist-binder'],
+    '/public-charge/template': ['/public-charge/statement', '/tools/worksheet-i864', '/interview/dates'],
+    '/public-charge/evidence': ['/public-charge/statement', '/tools/checklist-binder', '/tools/worksheet-i864'],
+    '/public-charge/questions': ['/interview/questions', '/public-charge/statement', '/interview/day-sheet'],
+    '/public-charge/sponsors': ['/tools/i864-household', '/tools/worksheet-i864', '/public-charge/statement'],
+    '/public-charge/children-and-parents': ['/tools/i864-household', '/tools/worksheet-i864', '/public-charge/statement'],
+    '/public-charge/refused': ['/interview/221g/green-sheet', '/interview/templates', '/public-charge/statement'],
+    '/public-charge/sources': ['/public-charge/statement', '/tools/i864-household'],
+
+    // Naturalization
+    '/naturalization': ['/naturalization/when-can-i-apply', '/naturalization/checklist', '/naturalization/test#flashcards', '/naturalization/english-test'],
+    '/naturalization/paths': ['/naturalization/when-can-i-apply', '/naturalization/checklist'],
+    '/naturalization/eligibility': ['/naturalization/when-can-i-apply', '/naturalization/checklist'],
+    '/naturalization/good-moral-character': ['/naturalization/checklist', '/naturalization/when-can-i-apply'],
+    '/naturalization/file-n400': ['/naturalization/checklist', '/naturalization/when-can-i-apply'],
+    '/naturalization/biometrics': ['/naturalization/checklist', '/naturalization/test#flashcards'],
+    '/naturalization/test': ['/naturalization/english-test', '/naturalization/checklist'],
+    '/naturalization/english-test': ['/naturalization/test#flashcards', '/naturalization/checklist'],
+    '/naturalization/interview': ['/naturalization/test#flashcards', '/naturalization/english-test', '/naturalization/checklist'],
+    '/naturalization/oath': ['/naturalization/checklist'],
+    '/naturalization/after-citizenship': ['/naturalization/checklist'],
+    '/naturalization/when-can-i-apply': ['/naturalization/checklist', '/naturalization/test#flashcards'],
+    '/naturalization/delays-and-denials': ['/naturalization/checklist', '/naturalization/when-can-i-apply'],
+    '/naturalization/checklist': ['/naturalization/when-can-i-apply', '/naturalization/test#flashcards', '/naturalization/english-test'],
+  };
+
   // Node (tests): hand over the lists and stop before touching the DOM.
   if (typeof document === 'undefined') {
-    if (typeof module !== 'undefined' && module.exports) module.exports = { SECTIONS };
+    if (typeof module !== 'undefined' && module.exports) module.exports = { SECTIONS, TOOLS, RELATED_TOOLS };
     return;
   }
 
@@ -395,9 +488,50 @@
     }
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount);
-  } else {
+  /* Related tools at the bottom of the page: above the previous/next links
+     when the page has them, otherwise at the end of <main>. */
+  function mountRelatedTools() {
+    const main = document.querySelector('main');
+    if (!main || main.querySelector('.related-tools')) return;
+    const here = clean(window.location.pathname);
+    const hrefs = (RELATED_TOOLS[here] || []).filter(function (href) {
+      return TOOLS[href] && clean(href.split('#')[0]) !== here;
+    });
+    if (!hrefs.length) return;
+
+    const items = hrefs.map(function (href) {
+      const t = TOOLS[href];
+      return '<li><a class="related-tools__card" href="' + href + '">' +
+        '<span class="related-tools__name">' + t.title + '</span>' +
+        '<span class="related-tools__desc">' + t.desc + '</span>' +
+        '</a></li>';
+    }).join('');
+
+    const box = document.createElement('aside');
+    box.className = 'related-tools';
+    box.setAttribute('aria-labelledby', 'related-tools-title');
+    box.setAttribute('data-pagefind-ignore', '');
+    box.innerHTML =
+      '<h2 class="related-tools__title" id="related-tools-title">Related tools</h2>' +
+      '<ul class="related-tools__list" role="list">' + items + '</ul>' +
+      '<p class="related-tools__all"><a href="/tools">All tools, by stage →</a></p>';
+
+    const prevnext = main.querySelector('.stage-prevnext');
+    if (prevnext) {
+      prevnext.parentNode.insertBefore(box, prevnext);
+    } else {
+      main.appendChild(box);
+    }
+  }
+
+  function start() {
     mount();
+    mountRelatedTools();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 })();
