@@ -38,6 +38,6 @@ Drafted from Erin's answers below and linked from the footer, the About page and
 - Givers get Erin's appreciation and "a little happy thought" when the money pays for something on the site or a cup of coffee. Nothing else.
 - Any costs or in-kind help you want to name (for example, tools donated or volunteer time).
 
-## Still open
+## Done since
 
-- A test that the footer links resolve.
+- Dec. 3, 2026: `test/chrome-links.test.js` checks that every internal link in the nav, identity strip and footer reaches a page in `public/`, and that any `#anchor` exists on that page.
