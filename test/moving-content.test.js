@@ -28,9 +28,14 @@ test('Stage 8 action list covers the moving tasks', () => {
   }
 });
 
-test('Stage 8 shipping guidance protects personal details and links no form', () => {
+// CBP confirmed on Nov. 17, 2026 that Form 3299 stays valid despite its
+// expired OMB date, so the page links CBP's form page (not a stray PDF copy)
+// and tells readers about the date.
+test('Stage 8 shipping guidance protects personal details and links CBP Form 3299 with its date caveat', () => {
   assert.ok(leave.includes('Never put your date of birth'));
-  assert.doesNotMatch(leave, /3299\.pdf|cbp\.gov\/document\/forms/);
+  assert.doesNotMatch(leave, /3299\.pdf/);
+  assert.match(leave, /href="https:\/\/www\.cbp\.gov\/document\/forms\/form-3299-declaration-free-entry-unaccompanied-articles"/);
+  assert.ok(leave.includes('The form shows an expired date'));
 });
 
 test('Stage 9 action list covers health cover from arrival', () => {
