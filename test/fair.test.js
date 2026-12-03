@@ -151,3 +151,17 @@ test('the creator carries a valid ORCID iD', () => {
   const r = (12 - (t % 11)) % 11;
   assert.equal(d[15], r === 10 ? 'X' : String(r));
 });
+
+test('the Zenodo collected period ends when the figures were computed, not at the newest case date', async () => {
+  const { buildTables, dateRange, collectedRange } = await lib();
+  const tables = buildTables(API, { exportedAt: '2026-12-03T09:00:00.000Z' });
+  const cases = dateRange(tables);
+  const collected = collectedRange(tables);
+  assert.ok(cases.end < '2026-12-02', `newest case date ${cases.end} sits before the snapshot`);
+  assert.equal(collected.start, cases.start);
+  assert.equal(collected.end, '2026-12-02'); // API meta.last_updated
+
+  // No computed time from the API: fall back to the export time.
+  const noStamp = buildTables({ ...API, meta: { ...API.meta, last_updated: null } }, { exportedAt: '2026-12-03T09:00:00.000Z' });
+  assert.equal(collectedRange(noStamp).end, '2026-12-03');
+});

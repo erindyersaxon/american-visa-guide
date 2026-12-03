@@ -231,6 +231,19 @@ export function dateRange(tables) {
   return { start: dates[0], end: dates[dates.length - 1] }
 }
 
+// The Zenodo "Collected" period. It starts at the earliest case date in the
+// tables, but ends on the day the figures were computed: the latest case date
+// is only the newest milestone a member has reached, often months earlier.
+export function collectedRange(tables) {
+  const range = dateRange(tables)
+  if (!range) return null
+  const snap = tables['snapshot.csv']?.[0] || {}
+  const stamp = snap.source_computed_at || snap.exported_at
+  const day = typeof stamp === 'string' ? stamp.slice(0, 10) : null
+  if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return range
+  return { start: range.start, end: day > range.end ? day : range.end }
+}
+
 // ---------- Data dictionary ----------
 
 export function dictionaryRows(officialHeaders = {}) {
