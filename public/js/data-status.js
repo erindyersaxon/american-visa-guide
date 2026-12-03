@@ -42,12 +42,12 @@
       const dq = parse(last.dq_date_to);
       return {
         lead: 'New interview letters went out on ' + long(lastDate) + '.',
-        rest: dq ? 'They covered cases ready (DQ) by ' + long(dq) + '.' : '',
+        rest: dq ? 'They covered cases Documentarily Qualified (DQ) by ' + long(dq) + '.' : '',
       };
     }
 
     const lastDq = parse(last && last.dq_date_to);
-    const cutoff = lastDq ? ', for cases ready (DQ) by ' + long(lastDq) : '';
+    const cutoff = lastDq ? ', for cases Documentarily Qualified (DQ) by ' + long(lastDq) : '';
     let ago;
     if (lastDate) {
       const n = daysBetween(lastDate, today);
