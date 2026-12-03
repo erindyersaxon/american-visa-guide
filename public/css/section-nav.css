@@ -350,3 +350,83 @@ body.has-snav .wrap {
   color: var(--color-ink);
   background: var(--color-tint);
 }
+
+/* Related tools: cards at the bottom of each section page.
+   Markup is injected by /js/section-nav.js (mountRelatedTools). */
+.related-tools {
+  margin: 48px 0 24px;
+  padding: 20px;
+  background: var(--color-tint);
+  border-radius: 10px;
+  font-family: var(--snav-font);
+}
+
+.related-tools .related-tools__title {
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+  font-family: var(--snav-font);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--snav-strong);
+}
+
+.related-tools__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.related-tools__list li { margin: 0; padding: 0; }
+.related-tools__list li::before { content: none; }
+
+.related-tools__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  min-height: 44px;
+  padding: 12px 14px;
+  background: var(--snav-surface);
+  border: 1px solid var(--snav-border);
+  border-radius: 8px;
+  color: var(--snav-strong);
+  text-decoration: none;
+}
+
+.related-tools__card:hover { border-color: var(--snav-strong); }
+
+.related-tools__card:focus-visible {
+  outline: 3px solid var(--snav-strong);
+  outline-offset: 2px;
+}
+
+.related-tools__name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.related-tools__desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--snav-text);
+}
+
+.related-tools__all {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.related-tools__all a {
+  color: var(--snav-strong);
+  font-weight: 600;
+}
+
+@media print {
+  .related-tools { display: none; }
+}
