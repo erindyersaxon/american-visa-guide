@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
   TABLES, SMALL_CELL, buildTables, toCsv, dictionaryRows, DICTIONARY_COLUMNS,
-  citationText, dateRange,
+  citationText, dateRange, collectedRange,
 } from './lib.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -163,7 +163,7 @@ Figures in official/ are works of the US Government (17 U.S.C. § 105). The lice
 `
 }
 
-function zenodoMetadata({ version, exportedAt, range }) {
+function zenodoMetadata({ version, exportedAt, collected }) {
   const related = [
     { identifier: `${META.site}/data`, relation: 'isSupplementTo', resource_type: 'other' },
     { identifier: META.methodology_url, relation: 'isDocumentedBy', resource_type: 'publication-other' },
@@ -190,7 +190,7 @@ function zenodoMetadata({ version, exportedAt, range }) {
       license: META.license.id.toLowerCase(),
       keywords: META.keywords,
       related_identifiers: related,
-      ...(range ? { dates: [{ type: 'Collected', start: range.start, end: range.end }] } : {}),
+      ...(collected ? { dates: [{ type: 'Collected', start: collected.start, end: collected.end }] } : {}),
       language: 'eng',
     },
   }
@@ -208,6 +208,7 @@ async function main() {
   const tables = buildTables(api, { exportedAt })
   const official = officialHeaders()
   const range = dateRange(tables)
+  const collected = collectedRange(tables)
 
   fs.rmSync(dir, { recursive: true, force: true })
   fs.mkdirSync(path.join(dir, 'official'), { recursive: true })
@@ -222,7 +223,7 @@ async function main() {
   fs.writeFileSync(path.join(dir, 'README.md'), readme({ version, exportedAt, range, official }))
   fs.writeFileSync(path.join(dir, 'LICENSE.txt'), licenseText(exportedAt.slice(0, 4)))
   fs.writeFileSync(path.join(dir, 'zenodo-metadata.json'),
-    JSON.stringify(zenodoMetadata({ version, exportedAt, range }), null, 2) + '\n')
+    JSON.stringify(zenodoMetadata({ version, exportedAt, collected }), null, 2) + '\n')
 
   const zipPath = path.join(outRoot, `${name}.zip`)
   fs.rmSync(zipPath, { force: true })
