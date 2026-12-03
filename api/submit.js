@@ -1,4 +1,4 @@
-import { normalizeFields } from './_lib/submit-fields.js'
+import { normalizeFields, dropFutureMilestones } from './_lib/submit-fields.js'
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -41,6 +41,7 @@ export default async function handler(req, res) {
   )
 
   Object.assign(cleaned, normalizeFields(cleaned))
+  Object.assign(cleaned, dropFutureMilestones(cleaned))
 
   const username = cleaned.username_raw?.trim?.() || null
   const baseHeaders = {
