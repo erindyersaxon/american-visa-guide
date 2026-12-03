@@ -107,7 +107,7 @@ test('Boxes serves customs, the mover and insurance', () => {
 
 test('About thanks Nikki and dates the file', () => {
   const text = values(book.getWorksheet('About')).flat().join(' ');
-  for (const s of ['Nikki', 'Moving to the USA Workbook', 'not legal advice', 'Nov. 16, 2026', 'https://www.americanvisaguide.com/guide']) {
+  for (const s of ['Nikki', 'Moving to the USA Workbook', 'not legal advice', '16 November 2026', 'https://www.americanvisaguide.com/guide']) {
     assert.ok(text.includes(s), s);
   }
 });

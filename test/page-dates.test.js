@@ -12,8 +12,8 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
 });
 const SECTIONS = ['guide', 'interview', 'public-charge', 'naturalization'];
 const pages = SECTIONS.flatMap((s) => [path.join(PUB, `${s}.html`), ...walk(path.join(PUB, s))]);
-const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-const ap = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${AP[m - 1]} ${d}, ${y}`; };
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const dmy = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
 
 for (const f of pages) {
   const rel = path.relative(PUB, f);
@@ -23,10 +23,10 @@ for (const f of pages) {
     assert.ok(line, 'a page-dates line straight after the h1');
     const updated = line[1].match(/Last updated <time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/);
     assert.ok(updated, 'Last updated with a machine-readable date');
-    assert.equal(updated[2], ap(updated[1]));
+    assert.equal(updated[2], dmy(updated[1]));
     const reviewed = line[1].match(/Last reviewed <time datetime="(\d{4}-\d{2}-\d{2})">([^<]+)<\/time>/);
     if (reviewed) {
-      assert.equal(reviewed[2], ap(reviewed[1]));
+      assert.equal(reviewed[2], dmy(reviewed[1]));
       assert.ok(reviewed[1] <= updated[1], 'reviewed on or before the last update');
     }
     if (/What changed/.test(line[1])) assert.match(html, /id="page-history"/, 'What changed points at the page history');

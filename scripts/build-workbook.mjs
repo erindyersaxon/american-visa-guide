@@ -26,9 +26,7 @@ function headerRow(sheet, rowNo, labels) {
 }
 
 function formatDate(date) {
-  // US dates, AP style: "Nov. 16, 2026"
-  const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-  return `${AP[date.getUTCMonth()]} ${date.getUTCDate()}, ${date.getUTCFullYear()}`;
+  return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
 function addTasks(book, stages) {

@@ -206,7 +206,7 @@ test('critique: the letters page badge uses the landing status line\'s words', (
 test('critique: interview letters are named the same way across the section', () => {
   const hub = read('data.html');
   assert.match(hub, />See every interview letter drop</);
-  assert.match(hub, /for cases ready \(DQ\) by April 13, 2026\./, 'no-JS status text has the cut-off');
+  assert.match(hub, /for cases ready \(DQ\) by 13 April 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
   assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
   const labels = [...letters.matchAll(/class="metric-card__label">([^<]+)</g)].map((m) => m[1].trim());

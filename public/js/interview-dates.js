@@ -34,10 +34,7 @@
   }
   function iso(d) { return d.toISOString().slice(0, 10); }
   function fmt(d) {
-    // US dates, AP style: "Tue., July 14, 2026"
-    const AP = ['Jan.', 'Feb.', 'March', 'April', 'May', 'June', 'July', 'Aug.', 'Sept.', 'Oct.', 'Nov.', 'Dec.'];
-    const DAYS = ['Sun.', 'Mon.', 'Tue.', 'Wed.', 'Thu.', 'Fri.', 'Sat.'];
-    return `${DAYS[d.getUTCDay()]}, ${AP[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   }
   function addMonths(d, n) {
     const y = d.getUTCFullYear(), m = d.getUTCMonth() + n, day = d.getUTCDate();
@@ -110,10 +107,10 @@
           ? ' That is already past. Send it now anyway: upload to CEAC, then email LNDIVSubmissions@state.gov. A late statement is better than none, but it may not be read before the interview. <a href="/public-charge/statement">Build it</a>.'
           : ` Five working days before the interview, not counting weekends or UK and US holidays. ${left === 0 ? 'That is today.' : left + ' day' + (left === 1 ? '' : 's') + ' from now.'} <a href="/public-charge/statement">Build it</a>.`));
 
-      // Interview on/after Oct. 1, 2026: I-864 edition
+      // Interview on/after 1 October 2026: I-864 edition
       if (interview >= parse('2026-10-01')) {
         out.push(item('info', 'Every sponsor: sign the 08/24/26 edition of the I-864',
-          ' USCIS accepts only that edition from Oct. 1, 2026. Upload it in CEAC in place of any older edition, and bring a signed copy to the interview. Sponsors should lift any credit freeze first. <a href="/public-charge/sponsors#i864-edition">Why</a>.'));
+          ' USCIS accepts only that edition from 1 October 2026. Upload it in CEAC in place of any older edition, and bring a signed copy to the interview. Sponsors should lift any credit freeze first. <a href="/public-charge/sponsors#i864-edition">Why</a>.'));
       }
     }
 
@@ -178,7 +175,7 @@
       const have = Number(v.taxyear);
       if (have < latestFileable) {
         out.push(item('warn', `A ${latestFileable} tax return may now be available`,
-          ` Your CEAC documents go up to ${have}. The US filing deadline for ${latestFileable} returns was April 15, ${latestFileable + 1}. If any sponsor has filed, upload the new IRS Tax Return Transcript for every sponsor before the interview. <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">Get a transcript</a>.`));
+          ` Your CEAC documents go up to ${have}. The US filing deadline for ${latestFileable} returns was 15 April, ${latestFileable + 1}. If any sponsor has filed, upload the new IRS Tax Return Transcript for every sponsor before the interview. <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">Get a transcript</a>.`));
       } else {
         out.push(item('ok', 'Tax year looks current', ` ${have} is the most recent year a sponsor would normally have filed.`));
       }

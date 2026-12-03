@@ -32,7 +32,7 @@ const ROOT = path.join(__dirname, '..');
 const OUT_PDF = path.join(ROOT, 'public', 'downloads');
 const OUT_DOC = path.join(ROOT, 'build', 'printables');
 const SITE = 'https://www.americanvisaguide.com';
-const REVIEWED = 'Nov. 11, 2026';
+const REVIEWED = '11 November 2026';
 
 // ---------- load site data ----------
 function loadWindowScript(file) {
@@ -191,7 +191,7 @@ function civicsCards() {
            ${q.note ? '<div class="note">Study note: ' + esc(q.note) + '</div>' : ''}`,
   }));
 }
-const CIVICS_LEAD = `All 128 questions and answers of the 2025 civics test, word for word from USCIS, "128 Civics Questions and Answers (2025 version)" (M-1778, 09/25). It applies to every N-400 filed on or after Oct. 20, 2025. The officer asks up to 20 questions and you need 12 correct. Give one listed answer, or as many as the question asks for. Questions marked * are the 20 for applicants aged 65 or older with 20 or more years as a permanent resident. Study notes naming current officials are not part of the official answer: check <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a> the week before your interview.`;
+const CIVICS_LEAD = `All 128 questions and answers of the 2025 civics test, word for word from USCIS, "128 Civics Questions and Answers (2025 version)" (M-1778, 09/25). It applies to every N-400 filed on or after 20 October 2025. The officer asks up to 20 questions and you need 12 correct. Give one listed answer, or as many as the question asks for. Questions marked * are the 20 for applicants aged 65 or older with 20 or more years as a permanent resident. Study notes naming current officials are not part of the official answer: check <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a> the week before your interview.`;
 function civicsDocHtml() {
   return `<html><body>
     <h1>2025 Civics Test Flashcards</h1>
