@@ -14,7 +14,8 @@
     "build:workbook": "node scripts/build-workbook.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",
     "export:data": "node scripts/fair/export-dataset.mjs",
-    "zenodo": "node --env-file-if-exists=.env scripts/fair/publish-zenodo.mjs"
+    "zenodo": "node --env-file-if-exists=.env scripts/fair/publish-zenodo.mjs",
+    "fingerprint": "node scripts/fingerprint/check.mjs"
   },
   "dependencies": {
     "express": "^4.18.4"
