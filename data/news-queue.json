@@ -55,7 +55,7 @@
   "items": [
     {
       "id": "4ef1afc6dc",
-      "status": "pending",
+      "status": "rejected",
       "source": "gnews-family",
       "sourceName": "TheRadar",
       "type": "press",
@@ -68,7 +68,8 @@
         "visa"
       ],
       "score": 4,
-      "foundAt": "2026-12-04T15:14:52.866Z"
+      "foundAt": "2026-12-04T15:14:52.866Z",
+      "decidedAt": "2026-12-04T15:20:52.140Z"
     },
     {
       "id": "fae42f7d2f",
@@ -315,7 +316,7 @@
     },
     {
       "id": "e5b6499484",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -327,11 +328,12 @@
         "letter"
       ],
       "score": 3,
-      "foundAt": "2026-12-02T03:21:37.630Z"
+      "foundAt": "2026-12-02T03:21:37.630Z",
+      "decidedAt": "2026-12-04T15:20:52.142Z"
     },
     {
       "id": "d8de79e4e7",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -343,11 +345,12 @@
         "letter"
       ],
       "score": 3,
-      "foundAt": "2026-12-02T03:21:37.630Z"
+      "foundAt": "2026-12-02T03:21:37.630Z",
+      "decidedAt": "2026-12-04T15:20:52.142Z"
     },
     {
       "id": "dd3cf92413",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -359,11 +362,12 @@
         "order"
       ],
       "score": 3,
-      "foundAt": "2026-12-02T03:21:37.630Z"
+      "foundAt": "2026-12-02T03:21:37.630Z",
+      "decidedAt": "2026-12-04T15:20:52.142Z"
     },
     {
       "id": "9161af7c6c",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -375,7 +379,8 @@
         "motion"
       ],
       "score": 3,
-      "foundAt": "2026-12-02T03:21:37.630Z"
+      "foundAt": "2026-12-02T03:21:37.630Z",
+      "decidedAt": "2026-12-04T15:20:52.142Z"
     },
     {
       "id": "c8de48c066",
@@ -398,7 +403,7 @@
     },
     {
       "id": "558e42bad0",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -410,7 +415,8 @@
         "letter"
       ],
       "score": 3,
-      "foundAt": "2026-12-02T03:21:37.630Z"
+      "foundAt": "2026-12-02T03:21:37.630Z",
+      "decidedAt": "2026-12-04T15:20:52.142Z"
     },
     {
       "id": "5a03626057",
