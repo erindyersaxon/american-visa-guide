@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/consent.js?v=20261202d" defer></script>
+  <title>What came before I-130 approvals in 2026: Data | American Visa Guide</title>
+  <meta name="description" content="503 spouse I-130 approvals shared in 2026, coded for what people did first: inquiries, expedites, demand letters and writs of mandamus. How the mix changed, and how soon approval followed.">
+  <link rel="canonical" href="https://www.americanvisaguide.com/data/escalations">
+  <meta property="og:title" content="What came before I-130 approvals in 2026: Data | American Visa Guide">
+  <meta property="og:description" content="503 spouse I-130 approvals shared in 2026, coded for what people did first, and how soon approval followed.">
+  <meta property="og:image" content="https://www.americanvisaguide.com/images/og-home.png">
+  <meta property="og:url" content="https://www.americanvisaguide.com/data/escalations">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
+
+  <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css?v=20261202d">
+  <link rel="stylesheet" href="/css/main.css?v=20261202d">
+  <link rel="stylesheet" href="/css/components.css?v=20261202b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261202d">
+  <link rel="stylesheet" href="/css/nav.css?v=20261202d">
+  <script src="/js/nav.js?v=20261202p" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261204dyk">
+<link rel="stylesheet" href="/css/readability.css?v=20261202q">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261203rt">
+<script src="/js/section-nav.js?v=20261204esc" data-section="data" defer></script>
+  <style>
+  /* Escalations page, scoped to .esc. Steps are ordinal (none -> lawsuit), so they use one
+     teal ramp, light to dark, rather than unrelated hues. */
+  .esc{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
+    --s-none:#C3D4D6;--s-other:#7AA8AD;--s-dl:#2C7880;--s-wom:#0E3B41;--accent:#0F5E66;--font-display:var(--font-heading);
+    color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
+  .dsx-h1 em{color:#0F5E66;font-style:italic;font-weight:500}
+  .esc h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
+  .esc h3{font-size:16px;font-weight:600;margin:0}
+  .esc p{margin:0;max-width:80ch}
+  .esc .lede{font-size:18px;color:var(--ink-2)}
+  .esc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .esc .stat{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+  .esc .stat b{font-family:var(--font-display);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+  .esc .stat .label{font-size:15px;font-weight:500}
+  .esc .stat .help{font-size:14px;color:var(--muted);line-height:1.5}
+  .esc section{display:flex;flex-direction:column;gap:16px}
+  .esc .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+  .esc .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2);align-items:center}
+  .esc .key{display:inline-flex;align-items:center;gap:8px}
+  .esc .sw{width:12px;height:12px;border-radius:2px}
+  .esc .chart{position:relative;width:100%}
+  .esc .chart svg{display:block;overflow:visible}
+  .esc .chart text{fill:var(--muted);font-size:12px;font-family:var(--font-body)}
+  .esc .chart text.lab{fill:var(--ink-2);font-size:13px}
+  .esc .chart text.val{fill:var(--ink);font-size:12px;font-weight:600}
+  .esc .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+  .esc .tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 4px 16px color-mix(in srgb, var(--color-ink) 12%, transparent);white-space:nowrap;z-index:2}
+  .esc .tip strong{display:block;font-weight:600}
+  .esc .note{font-size:14px;color:var(--muted)}
+  .esc .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+  .esc .callout strong{color:var(--ink)}
+  .esc details{font-size:14px}
+  .esc summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+  .esc .tablewrap{overflow-x:auto;margin-top:8px}
+  .esc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+  .esc th,.esc td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  .esc th:first-child,.esc td:first-child{text-align:left}
+  .esc th{color:var(--muted);font-weight:500;font-size:13px}
+  .esc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+  .esc a{color:var(--accent)}
+  .esc .sources li{font-size:14px;color:var(--ink-2)}
+  .esc dl.terms{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;font-size:15px;max-width:80ch}
+  .esc dl.terms dt{font-weight:600}
+  .esc dl.terms dd{margin:0;color:var(--ink-2)}
+  @media (max-width:560px){.esc dl.terms{grid-template-columns:1fr}.esc dl.terms dd{margin-bottom:6px}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body class="has-snav">
+  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+
+  <div id="nav-placeholder"></div>
+
+  <main data-pagefind-body id="main-content">
+
+    <section class="hero-section dsx-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">What came before I-130 approvals</li></ol></nav>
+
+        <span class="dsx-tag dsx-tag--members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>From members</span>
+        <h1 id="page-title" class="dsx-h1">Since August, most I-130 approvals came <em>after a demand letter or a lawsuit</em></h1>
+        <p class="dsx-source">From 503 spouse I-130 approvals that members posted themselves in the <a href="https://trackmyvisa.com">Track My Visa</a> Discord, January to 3 December 2026. We read and counted the posts; this isn't data released by Track My Visa.</p>
+
+      </div>
+    </section>
+
+    <section class="content-section" aria-label="Escalations before approval">
+      <div class="container">
+        <div class="esc">
+
+<div class="stats">
+  <div class="stat"><b>93%</b><span class="label">of approvals since August followed an escalation</span><span class="help">149 of 160. In January and early February, it was 8%.</span></div>
+  <div class="stat"><b>2½ months</b><span class="label">sooner for people who sent a demand letter</span><span class="help">Compared with people who filed at the same time (February to April 2025) and didn't escalate.</span></div>
+  <div class="stat"><b>31 days</b><span class="label">typical gap from demand letter to approval</span><span class="help">4 in 10 were approved within 2 weeks of sending one.</span></div>
+  <div class="stat"><b>66 days</b><span class="label">the longest anyone waited after filing a writ of mandamus</span><span class="help">All 35 dated cases were approved within 66 days of filing or serving it.</span></div>
+</div>
+
+<p class="lede">Members of the <a href="https://trackmyvisa.com">Track My Visa</a> Discord post in its approvals channel when their I-130 is approved, and most say what they tried first. We read every 2026 post and noted each step. These are approvals only: people who escalated and are still waiting aren't here. So this shows what approved people did and how soon approval followed, not how often each step works.</p>
+
+<section id="terms">
+  <h2>The steps, from least to most formal</h2>
+  <dl class="terms">
+    <dt>Inquiries</dt><dd>Asking your congressional representative, senator, the White House or the CIS Ombudsman to check on the case. Most people say they got a "within normal processing times" reply.</dd>
+    <dt>Expedite request</dt><dd>Asking USCIS to speed the case up for a reason on its list, such as a medical emergency or military service.</dd>
+    <dt>Review request</dt><dd>A polite letter or email asking USCIS to look at the case, with no deadline.</dd>
+    <dt>Demand letter</dt><dd>A formal letter to USCIS's lawyers asking for a decision by a deadline, usually 30 days, and saying you'll go to court if not.</dd>
+    <dt>Writ of mandamus</dt><dd>A federal lawsuit asking a judge to order USCIS to decide the case. Not a request for approval, just a decision.</dd>
+  </dl>
+  <p class="note">Charts group each approval by the most formal step the person took. Someone who did inquiries and then sent a demand letter counts as a demand letter.</p>
+</section>
+
+<section id="mix">
+  <h2>Escalation went from rare to almost universal</h2>
+  <p>In January and early February, USCIS was approving cases in priority-date order at about 13 months, and almost nobody mentioned escalating. After approvals slowed in mid-February, demand letters started to appear. By August, nearly everyone posting an approval had sent one or gone to court.</p>
+  <div class="card">
+    <div class="chart" id="chart-mix" role="img" aria-label="Stacked bars, one per month of 2026, showing the share of spouse approvals by the most formal step taken. No escalation falls from 91% in January to under 10% from August, while demand letters and lawsuits rise from about 1% to between 60% and 85%."></div>
+    <div class="legend" id="legend-mix"></div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="tablewrap"><table id="table-mix">
+        <thead><tr><th>Approved in</th><th>Approvals</th><th>No escalation mentioned</th><th>Inquiries, expedite or review</th><th>Demand letter</th><th>Writ of mandamus</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+  <p class="note">Before August the approvals template didn't ask about escalation, so "no escalation mentioned" in those months may include people who escalated and didn't say.</p>
+</section>
+
+<section id="same-queue">
+  <h2>Same place in the queue, about 2½ months sooner</h2>
+  <p>Everyone who escalates has been waiting a long time, so comparing them with everyone else isn't fair. This chart only includes people who filed between February and April 2025 and were approved from August onwards: the same place in the queue. Those who sent a demand letter waited a typical 18.2 months. Those who didn't escalate waited 20.8.</p>
+  <div class="card">
+    <div class="chart" id="chart-same" role="img" aria-label="Dot plot of waits from filing to approval for people who filed February to April 2025 and were approved August to December 2026, one row per step. Typical waits: no escalation 20.8 months (9 people), inquiries, expedite or review 18.9 months (13), demand letter 18.2 months (50), writ of mandamus 19.1 months (19)."></div>
+    <div class="legend"><span class="key"><svg width="20" height="12" aria-hidden="true"><line x1="10" y1="0" x2="10" y2="12" stroke="var(--color-ink)" stroke-width="2.5"/></svg>Typical wait (the middle person)</span><span class="key"><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="#0F5E66" fill-opacity=".6"/></svg>One approval</span></div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="tablewrap"><table id="table-same">
+        <thead><tr><th>Most formal step</th><th>Approvals</th><th>Typical wait</th><th>Shortest</th><th>Longest</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+  <div class="callout"><strong>Why lawsuits look slower than demand letters here:</strong> most people only file a writ of mandamus after a demand letter got no response, so these are the harder cases. It doesn't mean a lawsuit works less well than a letter. Only 9 people in this group didn't escalate, so the gap is a rough guide.</div>
+</section>
+
+<section id="lag">
+  <h2>How soon approval followed</h2>
+  <p>Approvals after a demand letter came in two waves. About 4 in 10 arrived within two weeks, often within days of the letter being delivered. Most of the rest came 1 to 2 months later, often after USCIS called the petitioner in for an interview. After a writ of mandamus, approvals were spread more evenly, and none took longer than 66 days. The government has 60 days to answer a mandamus complaint once it's served, and USCIS usually decides the case before then.</p>
+  <div class="card">
+    <div class="pair">
+      <div><h3>After a demand letter <span class="note">(77 people, no lawsuit)</span></h3><div class="chart" id="chart-dl" role="img" aria-label="Histogram of days from sending a demand letter to approval, 77 people. In two-week steps: 30 within 14 days, 7 in days 15 to 28, 14 in 29 to 42, 8 in 43 to 56, 8 in 57 to 70, 5 in 71 to 84, 2 in 85 to 98 and 3 in 99 to 112. Typical gap 31 days."></div></div>
+      <div><h3>After a writ of mandamus <span class="note">(35 people)</span></h3><div class="chart" id="chart-wom" role="img" aria-label="Histogram of days from filing or serving a writ of mandamus to approval, 35 people. In two-week steps: 7 within 14 days, 10 in days 15 to 28, 5 in 29 to 42, 8 in 43 to 56, 5 in 57 to 70 and none after 70 days. Typical gap 32 days."></div></div>
+    </div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="tablewrap"><table id="table-lag">
+        <thead><tr><th>Days to approval</th><th>After a demand letter</th><th>After a writ of mandamus</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+  <p class="note">Counted from the day the letter was sent or the lawsuit filed. Where a post only gave the delivery or service date, that date is used. Recent letters and lawsuits have had less time to produce an approval, so the slower group is a little undercounted.</p>
+</section>
+
+<section id="used">
+  <h2>What people tried, August to December</h2>
+  <p>Most people tried several things. Inquiries were as common as demand letters, but they were rarely the last step before approval. People mainly used the replies as proof they'd tried everything else, which a mandamus case needs.</p>
+  <div class="card">
+    <div class="chart" id="chart-used" role="img" aria-label="Bar chart of the share of 160 spouse approvals from August to December 2026 that mentioned each step: congressional or Senate inquiry 61%, demand letter 61%, writ of mandamus 23%, expedite request 18%, White House inquiry 16%, review request 14%, Ombudsman 9%."></div>
+    <p class="note">Share of the 160 spouse approvals from August to December that mentioned each step. People could mention more than one.</p>
+  </div>
+  <ul>
+    <li><strong>Petitioner interviews often came after a demand letter.</strong> 23 of the 77 demand-letter approvals from August onwards came after USCIS interviewed the U.S. citizen, usually 1 to 2 months after the letter. Most were approved the same day as the interview.</li>
+    <li><strong>Expedite requests are mostly turned down, but not always.</strong> The five fastest approvals of the year were urgent expedites (pregnancy, medical and military reasons) approved 5 to 12 months after filing. They're left out of the charts above because they jumped the queue.</li>
+    <li><strong>About 1 in 10 approvals came right after an RFE or NOID response.</strong> USCIS asked for more evidence and approved soon after getting it. Most of these were before August.</li>
+  </ul>
+</section>
+
+<section id="reading">
+  <h2>How to read this</h2>
+  <ul>
+    <li><strong>These are approvals only.</strong> People who sent a demand letter or filed a lawsuit and are still waiting don't post in the approvals channel. So this can't say how often each step works.</li>
+    <li>Everything comes from what people chose to post. Some didn't say what they tried, and posts before August weren't asked.</li>
+    <li>Waits are counted from the priority date to the approval date, in months of 30.4 days.</li>
+    <li>Only spouse petitions (IR1 and CR1) are charted. Parent, child and F2A cases are left out because they move in different queues.</li>
+    <li>This isn't legal advice. Whether to send a demand letter or file a lawsuit depends on your case. Many members got help from a lawyer or drafted their own with care.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><span class="src__kind src-community">Community</span> Approval posts written by members in the <a href="https://trackmyvisa.com">Track My Visa</a> Discord, read and coded by American Visa Guide on 4 December 2026. Track My Visa didn't supply or release this data. The posts cover 553 I-130 approvals, 503 of them spouse petitions approved in 2026. Usernames, nationalities and exact dates were removed before analysis. <a href="https://github.com/erindyersaxon/american-visa-guide/blob/main/data/i130-approvals-2026.csv">Download the anonymised data</a> and <a href="https://github.com/erindyersaxon/american-visa-guide/blob/main/data/i130-approvals-2026.md">read what each column means</a>.</li>
+  </ul>
+</section>
+
+<p class="note">Prepared by American Visa Guide from members' own posts. Not legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="stage-prevnext" aria-label="Previous and next page">
+        <a class="prev" href="/data/interviews" rel="prev"><small>← Previous</small> Interviews and passports</a>
+        <a class="next" href="/data/i130-us" rel="next"><small>Next →</small> I-130s across the US</a>
+      </nav>
+    </div>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="/js/env.js?v=20260609"></script>
+  <script src="/js/main.js?v=20261202a"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script>
+// Aggregates from data/i130-approvals-2026.csv (spouse, approved 2026, urgent-expedite outliers excluded).
+// MONTHLY: [month, none, inquiries/expedite/review, demand letter, writ of mandamus]
+const MONTHLY = [["2026-01",134,11,1,1],["2026-02",82,3,0,0],["2026-03",28,4,0,1],["2026-04",18,9,2,1],["2026-05",8,6,3,0],["2026-06",8,0,6,1],["2026-07",9,1,4,2],["2026-08",2,9,20,7],["2026-09",0,5,20,4],["2026-10",2,10,13,10],["2026-11",6,9,19,15],["2026-12",1,2,5,1]];
+// Waits (months) for PD Feb-Apr 2025, approved Aug-Dec 2026
+const SAME = {none:[17.0,18.2,20.4,20.6,20.8,20.8,21.2,21.4,21.8],other:[17.2,17.3,17.7,18.0,18.0,18.0,18.9,19.0,19.9,20.1,20.4,20.8,20.9],dl:[16.2,16.3,16.3,16.4,16.8,16.8,16.9,16.9,17.2,17.2,17.3,17.4,17.4,17.4,17.4,17.5,17.5,17.5,17.5,17.6,17.7,17.9,17.9,18.0,18.2,18.2,18.2,18.3,18.5,18.5,18.5,18.6,18.7,18.7,19.2,19.3,19.5,19.6,19.7,19.9,19.9,20.0,20.2,20.3,20.3,20.4,20.5,20.6,20.8,20.9],wom:[16.7,17.0,17.0,17.2,17.5,17.6,18.3,18.4,18.9,19.1,19.3,19.3,19.4,19.8,20.1,20.5,20.6,21.0,21.0]};
+// Days from demand letter (no lawsuit) / writ of mandamus to approval
+const DL = [1,1,2,2,2,3,4,4,4,4,5,5,6,6,7,7,7,7,7,8,10,10,10,12,13,13,13,14,14,14,17,19,21,22,23,25,28,30,31,31,34,36,36,37,38,38,39,39,41,42,42,43,44,44,48,49,49,53,54,57,58,58,58,58,62,63,68,72,75,79,80,81,91,94,102,108,112];
+const WM = [1,7,7,9,10,12,12,18,20,20,21,21,21,23,24,26,28,32,32,39,40,42,44,44,46,49,50,55,56,56,59,60,62,62,66];
+// Aug-Dec spouse approvals (160) mentioning each step
+const USED = [['Congressional or Senate inquiry',97],['Demand letter',98],['Writ of mandamus',37],['Expedite request',29],['White House inquiry',25],['Review request',22],['Ombudsman',14]];
+const USED_N = 160;
+
+const STEPS = [
+  {k:'wom', i:4, label:'Writ of mandamus', c:'var(--s-wom)'},
+  {k:'dl', i:3, label:'Demand letter', c:'var(--s-dl)'},
+  {k:'other', i:2, label:'Inquiries, expedite or review', c:'var(--s-other)'},
+  {k:'none', i:1, label:'No escalation mentioned', c:'var(--s-none)'},
+];
+const ROWS = [...STEPS].reverse(); // least to most formal
+const pct = d3.format('.0%'), f1 = d3.format('.1f');
+const fmtMonth = m => d3.utcFormat('%B %Y')(new Date(m+'-01T00:00:00Z'));
+const short = m => d3.utcFormat('%b')(new Date(m+'-01T00:00:00Z'));
+const initial = m => short(m)[0];
+
+function tipFor(el){ let t = el.querySelector('.tip'); if(!t){ t = document.createElement('div'); t.className='tip'; t.hidden = true; el.appendChild(t);} return t; }
+function place(t, el, ev){ const [x,y] = d3.pointer(ev, el); const w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(0, Math.min(x + 12, el.clientWidth - w)) + 'px'; t.style.top = Math.max(0, y - h - 10) + 'px'; }
+function tipHTML(t, title, lines){ t.replaceChildren(); const s = document.createElement('strong'); s.textContent = title; t.appendChild(s); for (const l of lines){ const d = document.createElement('div'); d.textContent = l; t.appendChild(d);} }
+const total = r => r[1]+r[2]+r[3]+r[4];
+
+function drawMix(){
+  const el = document.getElementById('chart-mix');
+  const W = el.clientWidth, H = W < 520 ? 280 : 320, m = {t:22, r:8, b:40, l:40};
+  d3.select(el).select('svg').remove();
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
+  const x = d3.scaleBand().domain(MONTHLY.map(r => r[0])).range([m.l, W - m.r]).paddingInner(W < 520 ? .2 : .3);
+  const y = d3.scaleLinear().domain([0, 1]).range([H - m.b, m.t]);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0,.25,.5,.75,1]).tickFormat(pct).tickSize(-(W-m.l-m.r)))
+    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke','var(--line)'));
+  const ax = svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickFormat(W < 520 ? initial : short).tickSizeOuter(0).tickSize(0).tickPadding(8))
+    .call(g => g.select('.domain').style('stroke','var(--axis)'));
+  if (W >= 520) ax.selectAll('.tick').append('text').attr('y', 26).attr('fill','currentColor').style('font-size','11px').text(d => 'n=' + total(MONTHLY.find(r => r[0] === d)));
+  const bw = x.bandwidth(), gap = 2;
+  for (const r of MONTHLY){
+    const n = total(r); let acc = 0;
+    const segs = STEPS.map(s => ({s, v: r[s.i]})).filter(d => d.v);
+    segs.forEach((d, j) => {
+      const y0 = y(acc / n), y1 = y((acc + d.v) / n); acc += d.v;
+      const top = j === segs.length - 1;
+      const h = Math.max(0, y0 - y1 - (top ? 0 : gap));
+      const rr = top ? Math.min(4, h, bw/2) : 0, X = x(r[0]), Y = y0 - h;
+      svg.append('path').attr('d', `M${X},${y0}V${Y+rr}Q${X},${Y} ${X+rr},${Y}H${X+bw-rr}Q${X+bw},${Y} ${X+bw},${Y+rr}V${y0}Z`).style('fill', d.s.c);
+    });
+  }
+  const t = tipFor(el);
+  svg.append('g').selectAll('rect.hit').data(MONTHLY).join('rect')
+    .attr('x', r => x(r[0]) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill','transparent')
+    .on('pointerenter pointermove', (ev, r) => {
+      const n = total(r);
+      tipHTML(t, fmtMonth(r[0]) + ' · ' + n + ' approvals', ROWS.map(s => `${s.label}: ${r[s.i]} (${pct(r[s.i]/n)})`));
+      t.hidden = false; place(t, el, ev);
+    })
+    .on('pointerleave', () => { t.hidden = true; });
+  el.appendChild(t);
+}
+
+function drawSame(){
+  const el = document.getElementById('chart-same');
+  const narrow = el.clientWidth < 560;
+  const W = el.clientWidth, rowH = 52, m = {t:8, r:16, b:34, l: narrow ? 8 : 200};
+  const H = m.t + m.b + rowH * ROWS.length + (narrow ? 18 * ROWS.length : 0);
+  d3.select(el).select('svg').remove();
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
+  const x = d3.scaleLinear().domain([15.5, 22.5]).range([m.l, W - m.r]);
+  const band = narrow ? rowH + 18 : rowH;
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(narrow ? [16,18,20,22] : [16,17,18,19,20,21,22]).tickFormat(d => d + ' mo').tickSize(-(H-m.t-m.b)))
+    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke','var(--line)'));
+  const t = tipFor(el);
+  ROWS.forEach((s, i) => {
+    const vals = SAME[s.k], med = d3.median(vals), cy = m.t + i*band + (narrow ? 18 : 0) + rowH/2;
+    const lab = svg.append('text').attr('class','lab').attr('x', narrow ? m.l : m.l - 12).attr('y', narrow ? cy - rowH/2 - 2 : cy + 4).attr('text-anchor', narrow ? 'start' : 'end');
+    lab.append('tspan').text(s.label); lab.append('tspan').attr('dx', 6).style('fill','var(--muted)').style('font-size','12px').text(narrow ? `${vals.length} · typical ${f1(med)} mo` : vals.length);
+    // stack equal values so every dot shows
+    const seen = {};
+    svg.append('g').selectAll('circle').data(vals).join('circle')
+      .attr('cx', v => x(v)).attr('cy', v => { const k = v.toFixed(1), c = seen[k] = (seen[k] || 0) + 1; return cy + ((c % 2 ? 1 : -1) * Math.floor(c/2)) * 7; })
+      .attr('r', 4.5).style('fill', 'var(--accent)').style('fill-opacity', .6).style('stroke','var(--surface)').attr('stroke-width', 1);
+    svg.append('line').attr('x1', x(med)).attr('x2', x(med)).attr('y1', cy - 16).attr('y2', cy + 16).style('stroke','var(--color-ink)').attr('stroke-width', 2.5).attr('stroke-linecap','round');
+    if (!narrow) svg.append('text').attr('class','val').attr('x', x(med)).attr('y', cy - 20).attr('text-anchor','middle').text(f1(med));
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', cy - band/2).attr('height', band).attr('fill','transparent')
+      .on('pointerenter pointermove', ev => { tipHTML(t, s.label, [`${vals.length} approvals`, `Typical wait: ${f1(med)} months`, `Range: ${f1(vals[0])} to ${f1(vals[vals.length-1])} months`]); t.hidden = false; place(t, el, ev); })
+      .on('pointerleave', () => { t.hidden = true; });
+  });
+  el.appendChild(t);
+}
+
+// Equal two-week bins, so bar heights compare fairly
+const BINS = [[0,14,'1–14'],[15,28,'15–28'],[29,42,'29–42'],[43,56,'43–56'],[57,70,'57–70'],[71,84,'71–84'],[85,98,'85–98'],[99,112,'99–112']];
+const binned = xs => BINS.map(([a,b,l]) => ({l, n: xs.filter(v => v >= a && v <= b).length}));
+function drawHist(id, xs, color, ymax){
+  const el = document.getElementById(id);
+  const W = el.clientWidth, H = 240, m = {t:16, r:4, b:42, l:32}, narrow = W < 420;
+  d3.select(el).select('svg').remove();
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
+  const data = binned(xs);
+  const x = d3.scaleBand().domain(data.map(d => d.l)).range([m.l, W - m.r]).paddingInner(.12);
+  const y = d3.scaleLinear().domain([0, ymax]).range([H - m.b, m.t]);
+  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0,10,20,30]).tickSize(-(W-m.l-m.r)))
+    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke','var(--line)'));
+  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat((d, i) => narrow ? String(2*i+2) : d))
+    .call(g => g.select('.domain').style('stroke','var(--axis)'));
+  svg.append('text').attr('x', (m.l + W - m.r)/2).attr('y', H - 6).attr('text-anchor','middle').text(narrow ? "weeks to approval (2-week steps)" : "days to approval");
+  const bw = x.bandwidth();
+  for (const d of data){
+    if (!d.n) continue;
+    const X = x(d.l), Y = y(d.n), h = y(0) - Y, rr = Math.min(4, h, bw/2);
+    svg.append('path').attr('d', `M${X},${y(0)}V${Y+rr}Q${X},${Y} ${X+rr},${Y}H${X+bw-rr}Q${X+bw},${Y} ${X+bw},${Y+rr}V${y(0)}Z`).style('fill', color);
+    svg.append('text').attr('class','val').attr('x', X + bw/2).attr('y', Y - 4).attr('text-anchor','middle').text(d.n);
+  }
+  const t = tipFor(el);
+  svg.append('g').selectAll('rect.hit').data(data).join('rect')
+    .attr('x', d => x(d.l) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill','transparent')
+    .on('pointerenter pointermove', (ev, d) => { tipHTML(t, d.l + ' days', [`${d.n} of ${xs.length} approvals (${pct(d.n/xs.length)})`]); t.hidden = false; place(t, el, ev); })
+    .on('pointerleave', () => { t.hidden = true; });
+  el.appendChild(t);
+}
+
+function drawUsed(){
+  const el = document.getElementById('chart-used');
+  const narrow = el.clientWidth < 560;
+  const W = el.clientWidth, rowH = narrow ? 44 : 30, m = {t:4, r:44, b:8, l: narrow ? 0 : 220};
+  const H = m.t + m.b + rowH * USED.length;
+  d3.select(el).select('svg').remove();
+  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
+  const data = [...USED].sort((a,b) => b[1]-a[1]);
+  const x = d3.scaleLinear().domain([0, 1]).range([m.l, W - m.r]);
+  data.forEach(([label, n], i) => {
+    const top = m.t + i*rowH, bh = 14, by = narrow ? top + 20 : top + (rowH - bh)/2, v = n/USED_N;
+    svg.append('text').attr('class','lab').attr('x', narrow ? 0 : m.l - 12).attr('y', narrow ? top + 14 : by + bh - 2).attr('text-anchor', narrow ? 'start' : 'end').text(label);
+    const X = x(0), w = x(v) - X, rr = Math.min(4, w);
+    svg.append('path').attr('d', `M${X},${by}H${X+w-rr}Q${X+w},${by} ${X+w},${by+rr}V${by+bh-rr}Q${X+w},${by+bh} ${X+w-rr},${by+bh}H${X}Z`).style('fill', 'var(--accent)');
+    svg.append('text').attr('class','val').attr('x', X + w + 6).attr('y', by + bh - 2).text(pct(v));
+  });
+}
+
+function tables(){
+  const tb = document.querySelector('#table-mix tbody');
+  for (const r of MONTHLY){ const n = total(r), row = tb.insertRow(); for (const c of [fmtMonth(r[0]), n, ...[1,2,3,4].map(i => `${r[i]} (${pct(r[i]/n)})`)]) row.insertCell().textContent = c; }
+  const ts = document.querySelector('#table-same tbody');
+  for (const s of ROWS){ const v = SAME[s.k], row = ts.insertRow(); for (const c of [s.label, v.length, f1(d3.median(v)) + ' months', f1(v[0]), f1(v[v.length-1])]) row.insertCell().textContent = c; }
+  const tl = document.querySelector('#table-lag tbody'), a = binned(DL), b = binned(WM);
+  a.forEach((d, i) => { const row = tl.insertRow(); for (const c of [d.l, d.n, b[i].n]) row.insertCell().textContent = c; });
+  const row = tl.insertRow(); for (const c of ['Typical gap', d3.median(DL) + ' days', d3.median(WM) + ' days']) row.insertCell().textContent = c;
+  const lg = document.getElementById('legend-mix');
+  for (const s of ROWS.slice().reverse()){ const k = document.createElement('span'); k.className = 'key'; const sw = document.createElement('i'); sw.className = 'sw'; sw.style.background = s.c; k.append(sw, s.label); lg.appendChild(k); }
+}
+
+function drawAll(){ drawMix(); drawSame(); drawHist('chart-dl', DL, 'var(--s-dl)', 34); drawHist('chart-wom', WM, 'var(--s-wom)', 34); drawUsed(); }
+tables(); drawAll();
+let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(drawAll, 80); }).observe(document.querySelector('.esc'));
+</script>
+</body>
+</html>

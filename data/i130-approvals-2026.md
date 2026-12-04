@@ -1,7 +1,9 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 553 self-reported I-130 approvals posted in the [Track My Visa](https://trackmyvisa.com)
-Discord approvals channel, approved 19 Nov 2025 – 3 Dec 2026, coded by hand on 4 Dec 2026.
+`i130-approvals-2026.csv` holds 553 self-reported I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 3 Dec 2026,
+read and coded by hand by American Visa Guide on 4 Dec 2026. This is not data released by
+Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
 exact dates. Dates are given only to the month; the gaps that matter (PD to approval,
