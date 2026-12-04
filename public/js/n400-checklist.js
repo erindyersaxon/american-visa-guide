@@ -14,7 +14,7 @@
 
   const PREP = [
     { key: 'before', title: 'Before you file: start 3 to 6 months ahead', items: [
-      ['b1', 'Confirm your earliest filing date', 'Use the <a href="/naturalization/when-can-i-apply">filing date calculator</a>, then check it with the ' + link('https://www.uscis.gov/early-filing-calculator', 'USCIS early filing calculator') + '.'],
+      ['b1', 'Confirm your earliest filing date', 'Use the <a href="/naturalization/when-can-i-apply">filing date calculator</a>, then check it against the ' + link('https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6', 'USCIS Policy Manual, Vol. 12, Part D, Ch. 6') + '.'],
       ['b2', 'List every trip outside the US since you became a resident', 'Dates out and back, and where you went. Check them against your ' + link('https://i94.cbp.dhs.gov/', 'CBP I-94 travel history') + ' and passport stamps. Add up the days abroad to check physical presence.'],
       ['b3', 'Check that no single trip lasted 6 months or more', 'If one did, gather evidence that you kept your US home, job and tax residence.'],
       ['b4', 'Confirm you have lived 3 months in your current state or USCIS district', 'You file with the office covering where you live now.'],
