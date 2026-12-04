@@ -237,7 +237,7 @@
             <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">This calculator projected interview dates from historical Interview Letter drops. The embassy has stopped issuing ILs, so those patterns no longer predict anything. It returns once ILs resume and a new pattern emerges.</p>
 
             <label for="dq-date" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Documentarily Qualified (DQ) date</label>
-            <input type="date" id="dq-date" disabled style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4); cursor: not-allowed;">
+            <input type="date" id="dq-date" data-clarity-mask="True" disabled style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4); cursor: not-allowed;">
 
             <button type="button" disabled style="width: 100%; padding: 10px; background: var(--color-text-secondary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: not-allowed;">Out of order</button>
           </div>
@@ -248,7 +248,7 @@
             <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">When will I get my passport?</p>
 
             <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Interview date</label>
-            <input type="date" id="interview-date" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
+            <input type="date" id="interview-date" data-clarity-mask="True" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
 
             <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Delivery method</label>
             <select id="delivery-method" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
@@ -259,7 +259,7 @@
 
             <button onclick="calculateInterviewToPassport()" style="width: 100%; padding: 10px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: var(--space-4);">Calculate</button>
 
-            <div id="passport-result" style="display: none; padding: var(--space-4); background: rgba(79, 133, 115, 0.08); border-radius: 6px; border-left: 3px solid var(--color-primary);">
+            <div id="passport-result" data-clarity-mask="True" style="display: none; padding: var(--space-4); background: rgba(79, 133, 115, 0.08); border-radius: 6px; border-left: 3px solid var(--color-primary);">
               <div style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: 6px;">Expected passport arrival</div>
               <div style="font-size: 18px; font-weight: 700; color: var(--color-text); margin-bottom: var(--space-3);" id="passport-date"></div>
               <div style="color: var(--color-text-secondary);" id="passport-range"></div>
