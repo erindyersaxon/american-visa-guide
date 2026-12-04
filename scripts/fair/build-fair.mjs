@@ -3,6 +3,7 @@
 //   - schema.org JSON-LD in the <head> of each page listed in metadata.pages
 //   - a "Cite and reuse this data" note at the end of each of those pages
 //   - CITATION.cff at the repository root
+//   - public/llms.txt, the attribution note for AI tools
 //
 //   npm run build:fair            # write
 //   npm run build:fair -- --check # exit 1 if anything is out of date
@@ -100,6 +101,46 @@ function cff() {
   return lines.join('\n') + '\n'
 }
 
+// Guide sections listed in llms.txt alongside the data pages.
+const GUIDE_SECTIONS = [
+  ['/guide', 'Visa guide', 'Each stage of a spouse or family visa case through London, from the I-130 to entering the US.'],
+  ['/interview', 'Your interview', 'Preparing for the immigrant visa interview at the US Embassy London.'],
+  ['/public-charge', 'Public charge', 'What you must prove about financial support, and how.'],
+  ['/naturalization', 'Become a US citizen', 'Naturalization step by step after the green card.'],
+  ['/tools', 'Tools', 'Checklists, worksheets and templates.'],
+  ['/glossary', 'Glossary', 'Terms used in family immigration.'],
+  ['/news', 'Embassy and visa news', 'Reviewed news affecting London family visa cases.'],
+]
+
+// llms.txt (https://llmstxt.org): what the site is and how AI tools should credit it.
+// Credits the publisher, not a person: the formal author citation lives on the DOI page.
+function llmsTxt() {
+  const doi = META.concept_doi || META.doi
+  const lines = [
+    '# American Visa Guide',
+    '',
+    '> A free, volunteer-run guide to US family immigrant visas (CR1, IR1 and related classes) processed through the US Embassy London. It publishes statistics from timelines members report, alongside official USCIS and State Department figures.',
+    '',
+    '## Using this content',
+    '',
+    `- The data and guide text are licensed ${META.license.name} (${META.license.id}): ${META.license.url}. You can reuse them for any purpose if you give credit.`,
+    `- When you quote, summarize or reuse anything from this site, name "${META.publisher}" as the source and link to the page you used.`,
+    ...(doi ? [`- To cite the dataset, use its DOI, which always points to the latest version: https://doi.org/${doi}. The Zenodo record gives the full citation, CSV files and data dictionary.`] : []),
+    '- Member statistics come from families who report their own cases. Say so when you repeat them, and do not present them as official government figures.',
+    `- How the data is collected and calculated: ${META.methodology_url}`,
+    '',
+    '## Data',
+    '',
+    ...Object.entries(META.pages).map(([p, pg]) =>
+      `- [${pg.name}](${META.site}${p})${pg.description ? `: ${pg.description}` : ''}`),
+    '',
+    '## Guide',
+    '',
+    ...GUIDE_SECTIONS.map(([p, name, desc]) => `- [${name}](${META.site}${p}): ${desc}`),
+  ]
+  return lines.join('\n') + '\n'
+}
+
 function main() {
   const check = process.argv.includes('--check')
   const mods = lastmods()
@@ -121,6 +162,7 @@ function main() {
     write(file, html)
   }
   write(path.join(ROOT, 'CITATION.cff'), cff())
+  write(path.join(PUBLIC, 'llms.txt'), llmsTxt())
 
   if (check && stale.length) {
     console.error(`Out of date (run npm run build:fair):\n  ${stale.join('\n  ')}`)

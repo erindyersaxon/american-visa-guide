@@ -1,0 +1,32 @@
+# American Visa Guide
+
+> A free, volunteer-run guide to US family immigrant visas (CR1, IR1 and related classes) processed through the US Embassy London. It publishes statistics from timelines members report, alongside official USCIS and State Department figures.
+
+## Using this content
+
+- The data and guide text are licensed Creative Commons Attribution 4.0 International (CC-BY-4.0): https://creativecommons.org/licenses/by/4.0/. You can reuse them for any purpose if you give credit.
+- When you quote, summarize or reuse anything from this site, name "American Visa Guide" as the source and link to the page you used.
+- To cite the dataset, use its DOI, which always points to the latest version: https://doi.org/10.5281/zenodo.24757256. The Zenodo record gives the full citation, CSV files and data dictionary.
+- Member statistics come from families who report their own cases. Say so when you repeat them, and do not present them as official government figures.
+- How the data is collected and calculated: https://www.americanvisaguide.com/data/methodology
+
+## Data
+
+- [London family visa data](https://www.americanvisaguide.com/data)
+- [Interview letter batches from the US Embassy London](https://www.americanvisaguide.com/data/interview-letters): Each batch of interview letters London has sent, as members report them: the date, the range of documentarily qualified (DQ) dates covered, letters and interview dates reported, and members still waiting by DQ month.
+- [London family visa wait times by step](https://www.americanvisaguide.com/data/wait-times): Median and interquartile days for each step of a London family immigrant visa case, from I-130 approval to passport return, from member timelines.
+- [London family visa interview outcomes and passport return](https://www.americanvisaguide.com/data/interviews): Interview outcomes members report (approved, 221(g) and later cleared, refused), milestone counts, passport return times, and where members settle and enter the US.
+- [Form I-130 receipts, decisions and processing times across the US](https://www.americanvisaguide.com/data/i130-us): USCIS figures for immediate-relative I-130 petitions: receipts, approvals, denials, pending cases and median processing months.
+- [Family immigrant visas issued at US Embassy London and worldwide](https://www.americanvisaguide.com/data/family-visas): State Department monthly and annual counts of family immigrant visas issued at London and worldwide.
+- [Member I-130 approval times compared with USCIS figures](https://www.americanvisaguide.com/data/tracker-vs-uscis): How long members waited for I-130 approval, next to the national immediate-relative median USCIS publishes.
+- [How the data is collected and calculated](https://www.americanvisaguide.com/data/methodology)
+
+## Guide
+
+- [Visa guide](https://www.americanvisaguide.com/guide): Each stage of a spouse or family visa case through London, from the I-130 to entering the US.
+- [Your interview](https://www.americanvisaguide.com/interview): Preparing for the immigrant visa interview at the US Embassy London.
+- [Public charge](https://www.americanvisaguide.com/public-charge): What you must prove about financial support, and how.
+- [Become a US citizen](https://www.americanvisaguide.com/naturalization): Naturalization step by step after the green card.
+- [Tools](https://www.americanvisaguide.com/tools): Checklists, worksheets and templates.
+- [Glossary](https://www.americanvisaguide.com/glossary): Terms used in family immigration.
+- [Embassy and visa news](https://www.americanvisaguide.com/news): Reviewed news affecting London family visa cases.
