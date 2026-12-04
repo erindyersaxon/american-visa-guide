@@ -94,11 +94,13 @@ const EXCLUDE_RES = EXCLUDE.map((t) => [t, re(t)]);
 
 /**
  * @param {{title: string, summary: string}} item
- * @param {{needs: 'visa' | 'visa+london' | 'docket'}} source
+ * @param {{needs: 'visa' | 'visa+london' | 'docket' | 'search'}} source
  * @returns {{keep: boolean, score: number, matched: string[], reason?: string}}
  */
 export function judge(item, source) {
   const text = `${item.title}\n${item.summary}`;
+
+  if (source.needs === 'search') return { keep: true, score: 3, matched: ['court search'] };
 
   if (source.needs === 'docket') {
     if (DOCKET_SKIP.test(text)) return { keep: false, score: 0, matched: [], reason: 'docket housekeeping' };

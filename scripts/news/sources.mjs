@@ -21,6 +21,9 @@
      'docket'         a court docket entry: keep orders, opinions, motions,
                       letters, status reports and hearings; drop lawyers'
                       appearances and other housekeeping (see filter.mjs)
+     'search'         a CourtListener search feed: the search query is the
+                      filter, so every result is queued (its snippet rarely
+                      contains the visa terms the keyword filter looks for)
 
    Docket sources also carry `case`, the short case name put in front of
    each entry's description to make its title, and `since`: entries filed
@@ -43,6 +46,13 @@ const fr = (params) =>
 
 // CourtListener publishes an Atom feed of new entries for every docket.
 const docket = (id) => `https://www.courtlistener.com/docket/${id}/feed/`;
+
+// ...and an Atom feed for any saved search, newest first, no API token
+// needed. type=o is written opinions (rulings); type=r would be every RECAP
+// filing, which is mostly one family's own delay suit and far too noisy.
+const clSearch = (q, type = 'o') =>
+  'https://www.courtlistener.com/feed/search/?' +
+  new URLSearchParams({ type, q, order_by: 'dateFiled desc' }).toString();
 
 const gnews = (q) =>
   'https://news.google.com/rss/search?' +
@@ -122,6 +132,17 @@ export const SOURCES = [
     needs: 'docket',
     since: '2026-10-24',
     url: docket(74793181),
+  },
+  // New rulings in cases we do not follow yet. This is how a new case gets
+  // noticed; once one matters, give it its own docket source above.
+  {
+    id: 'cl-rulings',
+    name: 'CourtListener: new immigrant visa rulings',
+    label: 'CourtListener',
+    kind: 'atom',
+    type: 'official',
+    needs: 'search',
+    url: clSearch('"immigrant visa" AND (mandamus OR "unreasonably delayed" OR proclamation OR "public charge" OR "visa pause" OR "221(g)")'),
   },
   {
     id: 'gnews-embassy',
