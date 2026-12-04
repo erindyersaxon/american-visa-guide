@@ -97,6 +97,37 @@
       ]
     },
     {
+      "id": "75ba5ddaea",
+      "date": "2026-12-01",
+      "type": "official",
+      "source": "Cordahi v. Rowlands (D.D.C.)",
+      "title": "Court dismisses a family's lawsuit over 18 months in administrative processing",
+      "url": "https://www.courtlistener.com/opinion/11184348/cordahi-v-rowlands/",
+      "note": "A federal judge in Washington, DC dismissed a lawsuit asking the court to force the State Department to decide an immediate relative visa application. The case had been in administrative processing since June 2025, about 18 months. The judge rejected two of the government's arguments: that a consular officer has no duty to decide a case in administrative processing, and that courts can't review consular decisions. But the judge held that 18 months is \"well within the range of reasonableness\" and dismissed the case. Below, what other courts have decided about how long is too long.",
+      "points": [
+        {
+          "label": "How courts judge a delay",
+          "text": "Judges weigh six factors from a 1984 case known as TRAC. In visa cases the two that matter most are how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line. Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
+        },
+        {
+          "label": "Waits courts called reasonable",
+          "text": "In the rulings we read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
+        },
+        {
+          "label": "The rule of thumb judges quote",
+          "text": "Courts in Washington, DC repeat that waits of three to five years are often not unreasonable, and waits over five years usually are. The DC appeals court held in 2023 that four and a half years was not unreasonable (Da Costa, an investor visa case that judges now cite in family cases)."
+        },
+        {
+          "label": "When families got further",
+          "text": "The cases that survived the government's motion to dismiss did so on something other than length. In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order; the oldest case was only 25 months old. In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver. Surviving dismissal means the case continues, not that the family won."
+        },
+        {
+          "label": "What this means for London families",
+          "text": "A lawsuit over a wait of less than about three years is very unlikely to succeed in Washington, DC, where most of these suits are filed. This is our reading of published rulings, not legal advice: talk to an immigration attorney about your own case."
+        }
+      ]
+    },
+    {
       "id": "fae42f7d2f",
       "date": "2026-11-30",
       "type": "official",
@@ -365,6 +396,15 @@
           "url": "https://www.uscis.gov/visabulletininfo"
         }
       ]
+    },
+    {
+      "id": "665b4b62b8",
+      "date": "2026-11-12",
+      "type": "official",
+      "source": "Al Ibrahim v. Rubio (D.D.C.)",
+      "title": "Court dismisses a family's lawsuit over a five-month wait for an interview",
+      "url": "https://www.courtlistener.com/opinion/11060344/al-ibrahim-v-rubio/",
+      "note": "A federal judge in Washington, DC dismissed a lawsuit from a family waiting for an immigrant visa interview at the US Embassy in Riyadh. The court counted the wait from the government's last action, an email telling them to schedule once their medical results were uploaded, which made it just over five months. The judge said that is \"simply not long enough\", citing earlier rulings where 9 and 17 months also failed. The judge also accepted the US conflict with Iran as a reason for the Riyadh embassy's pace, and found that ordering an interview would only move this family ahead of others waiting in the same position."
     },
     {
       "id": "i130-renewed-activity",
