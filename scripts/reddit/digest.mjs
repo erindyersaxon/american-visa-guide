@@ -15,9 +15,11 @@
    Then:  npm run news:review   (approve copies note, points, sources, period)
 
    Only comments posted inside the week count, so an old thread doesn't
-   replay old news. The id is per ISO week: a rerun in the same week replaces
-   that week's roundup while it is still pending (approved or rejected ones
-   are left alone).
+   replay old news. The id is per period (from–to), so a roundup approved
+   early in an ISO week no longer blocks that week's own run. A rerun
+   replaces any still-pending roundup whose period overlaps this one by more
+   than the shared boundary day; approved or rejected ones are left alone,
+   and so is last week's pending roundup if Erin hasn't approved it yet.
 */
 import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -59,15 +61,6 @@ const MONTHS = 'January|February|March|April|May|June|July|August|September|Octo
 const MONTH_RE = new RegExp(`\\b(${MONTHS})\\b`, 'gi');
 const MONTH_NAMES = MONTHS.split('|');
 
-function isoWeek(d) {
-  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
-  const day = t.getUTCDay() || 7;
-  t.setUTCDate(t.getUTCDate() + 4 - day);
-  const y = t.getUTCFullYear();
-  const wk = Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7);
-  return `${y}-W${String(wk).padStart(2, '0')}`;
-}
-
 const hashId = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10);
 const dayMonth = (iso) => {
   const [, m, d] = iso.split('-').map(Number);
@@ -83,7 +76,6 @@ function rangeLabel(from, to) {
 const run = JSON.parse(readFileSync(file, 'utf8'));
 const to = run.generated.slice(0, 10);
 const from = run.since ?? new Date(Date.parse(to) - 7 * 864e5).toISOString().slice(0, 10);
-const week = isoWeek(new Date(run.generated));
 const now = new Date().toISOString();
 
 // Older runs doubled the host ("https://www.reddit.comhttps://...").
@@ -136,7 +128,7 @@ if (!ranked.length) {
 }
 
 const roundup = {
-  id: hashId(`reddit-london-week-${week}`),
+  id: hashId(`reddit-london-period-${from}_${to}`),
   status: 'pending',
   source: 'reddit-london-week',
   sourceName: subs.length <= 2 ? `Reddit: ${subs.join(', ')}` : `Reddit: ${subs.slice(0, 2).join(', ')} and others`,
@@ -164,10 +156,20 @@ if (DRY) {
 }
 
 const queue = JSON.parse(readFileSync(QUEUE_PATH, 'utf8'));
-const i = queue.items.findIndex((x) => x.id === roundup.id);
+const same = queue.items.find((x) => x.id === roundup.id);
 let action = 'added';
-if (i < 0) queue.items.push(roundup);
-else if (queue.items[i].status === 'pending') { queue.items[i] = roundup; action = 'replaced'; }
-else action = `left alone (already ${queue.items[i].status})`;
+if (same && same.status !== 'pending') {
+  action = `left alone (already ${same.status})`;
+} else {
+  // Drop pending roundups this run supersedes: same id, or a period that
+  // overlaps by more than the boundary day (a same-week rerun).
+  const superseded = (x) =>
+    x.source === 'reddit-london-week' && x.status === 'pending' &&
+    (x.id === roundup.id || (x.period && x.period.from < to && x.period.to > from));
+  const before = queue.items.length;
+  queue.items = queue.items.filter((x) => !superseded(x));
+  if (queue.items.length < before) action = 'replaced';
+  queue.items.push(roundup);
+}
 writeFileSync(QUEUE_PATH, JSON.stringify(queue, null, 2) + '\n');
 console.log(`Weekly roundup ${roundup.id} ${action}: ${roundup.title}, ${ranked.length} threads. Run: npm run news:review`);
