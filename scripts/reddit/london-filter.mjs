@@ -21,12 +21,26 @@ const IV_RE = new RegExp(
 
 // Never in scope: non-immigrant US visas, UK visas, planning questions.
 const EXCLUDE_RE = /\b(H-?1B|transit visa|F-1 (visa|student)|F-1 administrative|student visa|standard visitor|UKVI|B1\/B2|ESTA|tourist visa|EB-?1C)\b|^F-1\b/i;
-const EXCLUDE_SUBS = new Set(['ukvisa', 'interpol']);
+const EXCLUDE_SUBS = new Set(['ukvisa', 'interpol', 'spousevisauk']);
+
+// Posts whose own case is at another post, naming London only as a
+// comparison ("going through Montreal Consulate") or as the post they are
+// leaving ("change embassy from London to Islamabad").
+const OTHER_POSTS =
+  'montreal|toronto|vancouver|calgary|ottawa|islamabad|karachi|new delhi|delhi|mumbai|chennai|' +
+  'dhaka|manila|lagos|abuja|accra|nairobi|ciudad ju[aá]rez|mexico city|bogot[aá]|guangzhou|' +
+  'ho chi minh city|dublin|frankfurt|sydney|santo domingo';
+const OWN_OTHER_POST_RE = new RegExp(
+  '\\b(going through|interview(?:ing)? (?:at|in)|case is (?:at|with)|' +
+    '(?:change|transfer)\\w* (?:my |our |the )?(?:embassy |consulate |case )?(?:from london )?to)' +
+    `\\s+(?:the\\s+)?(?:us\\s+)?(?:(?:embassy|consulate)\\s+in\\s+)?(?:${OTHER_POSTS})\\b`,
+  'i',
+);
 
 /** @param {{title: string, selftext: string, subreddit?: string}} post */
 export function isLondonIV(post) {
   if (EXCLUDE_SUBS.has((post.subreddit ?? '').toLowerCase())) return false;
   const text = `${post.title}\n${post.selftext}`;
-  if (EXCLUDE_RE.test(text)) return false;
+  if (EXCLUDE_RE.test(text) || OWN_OTHER_POST_RE.test(text)) return false;
   return LONDON_RE.test(text) && IV_RE.test(text);
 }
