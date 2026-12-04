@@ -15,6 +15,8 @@
 
   // match: the exact text to find (case-sensitive). Omit for terms that are
   // listed but never auto-marked (multi-word community phrases).
+  // official: the term's entry in the DHS statistics glossary. Write the full
+  // URL: scripts/build-search.mjs evaluates this array on its own.
   const TERMS = [
     // Forms
     { term: 'I-130', full: 'Petition for Alien Relative', def: 'The form the US citizen or permanent resident files with USCIS to prove the family relationship. Approval moves the case to NVC.', match: 'I-130' },
@@ -23,17 +25,17 @@
     { term: 'I-864A', full: 'Contract Between Sponsor and Household Member', def: 'Lets a household member\'s income count toward the sponsor\'s I-864.', match: 'I-864A' },
     { term: 'DS-260', full: 'Immigrant Visa Electronic Application', def: 'The beneficiary\'s visa application, completed online in CEAC during the NVC stage.', match: 'DS-260' },
     { term: 'I-751', full: 'Petition to Remove Conditions on Residence', def: 'Filed by CR1 and CR2 holders before the 2-year conditional green card expires.', match: 'I-751' },
-    { term: 'N-400', full: 'Application for Naturalization', def: 'The form a permanent resident files to become a US citizen.', match: 'N-400' },
+    { term: 'N-400', full: 'Application for Naturalization', def: 'The form a permanent resident files to become a US citizen.', match: 'N-400', official: 'https://ohss.dhs.gov/glossary#naturalization' },
     { term: 'I-601', full: 'Application for Waiver of Grounds of Inadmissibility', def: 'Asks USCIS to waive a ground the consular officer refused the visa on, where a waiver is available.', match: 'I-601' },
     { term: '221(g)', full: 'INA section 221(g) refusal', def: 'A refusal at the interview while the officer waits for something more. Usually resolved by sending exactly what the green sheet asks for.', match: '221(g)', link: '/interview/221g' },
 
     // Agencies and systems
-    { term: 'USCIS', full: 'US Citizenship and Immigration Services', def: 'Decides the I-130, and later issues the green card.', match: 'USCIS' },
+    { term: 'USCIS', full: 'US Citizenship and Immigration Services', def: 'Decides the I-130, and later issues the green card.', match: 'USCIS', official: 'https://ohss.dhs.gov/glossary#uscis' },
     { term: 'NVC', full: 'National Visa Center', def: 'Part of the State Department. Collects fees, the DS-260 and documents after I-130 approval, then sends the case to London.', match: 'NVC' },
     { term: 'CEAC', full: 'Consular Electronic Application Center', def: 'The State Department website where you pay NVC fees, complete the DS-260, upload documents and check case status.', match: 'CEAC' },
     { term: 'AIS', full: 'Appointment and courier system', def: 'The London visa appointment site (ais.usvisa-info.com). You register your interview and choose how your passport comes back.', match: 'AIS' },
-    { term: 'DOS', full: 'US Department of State', def: 'Runs NVC and the embassy. Decides the visa itself.', match: 'DOS' },
-    { term: 'CBP', full: 'US Customs and Border Protection', def: 'Inspects you at the port of entry. You become a permanent resident when a CBP officer admits you.', match: 'CBP' },
+    { term: 'DOS', full: 'US Department of State', def: 'Runs NVC and the embassy. Decides the visa itself.', match: 'DOS', official: 'https://ohss.dhs.gov/glossary#department-of-state' },
+    { term: 'CBP', full: 'US Customs and Border Protection', def: 'Inspects you at the port of entry. You become a permanent resident when a CBP officer admits you.', match: 'CBP', official: 'https://ohss.dhs.gov/glossary#cbp' },
     { term: 'IRS', full: 'Internal Revenue Service', def: 'The US tax authority. Issues the Tax Return Transcripts sponsors upload.', match: 'IRS' },
     { term: 'SSA', full: 'Social Security Administration', def: 'Issues Social Security numbers.', match: 'SSA' },
     { term: 'SSN', full: 'Social Security Number', def: 'The US identity number for work, tax and banking. Requested through the DS-260.', match: 'SSN' },
@@ -51,9 +53,9 @@
     { term: 'PD', full: 'Priority date', def: 'The date USCIS received your I-130. Sets your place in the queue.', match: 'PD' },
 
     // Visa categories and routes
-    { term: 'IR', full: 'Immediate Relative', def: 'Spouses, unmarried children under 21 and parents of US citizens. No annual cap.', match: 'IR' },
+    { term: 'IR', full: 'Immediate Relative', def: 'Spouses, unmarried children under 21 and parents of US citizens. No annual cap.', match: 'IR', official: 'https://ohss.dhs.gov/glossary#immediate-relatives-of-us-citizen' },
     { term: 'CR1 / IR1', full: 'Conditional or 10-year resident spouse', def: 'CR1 if married under 2 years when you enter the US (2-year green card); IR1 if 2 years or more (10-year green card).', match: 'CR1' },
-    { term: 'F categories', full: 'Family Preference (F1, F2A, F2B, F3, F4)', def: 'Capped categories. The priority date must be current on the Visa Bulletin before a visa can be issued.' },
+    { term: 'F categories', full: 'Family Preference (F1, F2A, F2B, F3, F4)', def: 'Capped categories. The priority date must be current on the Visa Bulletin before a visa can be issued.', official: 'https://ohss.dhs.gov/glossary#family-sponsored-preferences' },
     { term: 'F2A', full: 'Spouses and children under 21 of permanent residents', def: 'A capped family category, so the case waits for its priority date on the Visa Bulletin. Becomes an immediate relative case if the petitioner naturalizes.', match: 'F2A' },
     { term: 'F2B', full: 'Unmarried sons and daughters, 21 or older, of permanent residents', def: 'A capped family category, usually with a wait of several years. Moves to F1 if the petitioner naturalizes.', match: 'F2B' },
 
@@ -65,8 +67,8 @@
     { term: 'Retrogression', full: '', def: 'When a Visa Bulletin date moves backwards because demand is higher than the visas left. A case that was current can fall behind again.' },
     { term: 'Chargeability', full: '', def: 'The country a visa counts against, normally the beneficiary\'s country of birth. Decides which Visa Bulletin column applies.' },
     { term: 'ROW', full: 'Rest of world', def: 'Forum name for the Visa Bulletin column "All Chargeability Areas Except Those Listed". Used by everyone not born in mainland China, India, Mexico or the Philippines, including the UK.' },
-    { term: 'LPR', full: 'Lawful permanent resident', def: 'A green card holder.', match: 'LPR' },
-    { term: 'AOS', full: 'Adjustment of Status', def: 'Getting a green card from inside the US. This site covers the other route, consular processing through London.', match: 'AOS' },
+    { term: 'LPR', full: 'Lawful permanent resident', def: 'A green card holder.', match: 'LPR', official: 'https://ohss.dhs.gov/glossary#LPR' },
+    { term: 'AOS', full: 'Adjustment of Status', def: 'Getting a green card from inside the US. This site covers the other route, consular processing through London.', match: 'AOS', official: 'https://ohss.dhs.gov/glossary#adjustment-of-status' },
     { term: 'DCF', full: 'Direct Consular Filing', def: 'Filing the I-130 at an embassy instead of USCIS, for a US citizen living abroad in exceptional cases. The I-130 page sums up the London criteria; this site does not support DCF cases.', match: 'DCF' },
     { term: 'CRBA', full: 'Consular Report of Birth Abroad', def: 'Proof that a child born abroad was a US citizen at birth. Replaces an immigrant visa for that child.', match: 'CRBA' },
 
@@ -150,7 +152,8 @@
 
   function row(t, withId) {
     const full = t.full ? `<span class="glossary__full">${t.full}</span>` : '';
-    const link = t.link ? ` <a href="${t.link}">More</a>` : '';
+    const link = (t.link ? ` <a href="${t.link}">More</a>` : '') +
+      (t.official ? ` <a href="${t.official}" target="_blank" rel="noopener noreferrer">DHS definition</a>` : '');
     const id = withId ? ` id="${slug(t)}"` : '';
     return `<li class="glossary__row"${id}><div class="glossary__term">${t.term}${full}</div><p class="glossary__body">${t.def}${link}</p></li>`;
   }
