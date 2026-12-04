@@ -79,6 +79,15 @@
     });
   }
 
+  /* UK-born yearly table: fiscal year, then green cards and citizens */
+  function readYears(tableId) {
+    var rows = document.querySelectorAll('#' + tableId + ' tbody tr');
+    return Array.prototype.map.call(rows, function (tr) {
+      var tds = tr.querySelectorAll('td');
+      return { year: tr.querySelector('th').textContent.trim(), lpr: num(tds[0]), natz: num(tds[1]) };
+    });
+  }
+
   function readQueue(tableId) {
     var rows = document.querySelectorAll('#' + tableId + ' tbody tr');
     return Array.prototype.map.call(rows, function (tr) {
@@ -336,6 +345,32 @@
     xLabels(f, data, slot, function (d) { return d.q; }, function (d) { return d.year; });
   }
 
+  /* UK-born green cards and new citizens, paired columns per fiscal year */
+  function ukChart(host, data) {
+    var f = frame(host, 260, 40);
+    var max = niceMax(Math.max.apply(null, data.map(function (d) { return Math.max(d.lpr, d.natz); })), 5000);
+    var ticks = []; for (var t = 0; t <= max; t += 5000) ticks.push(t);
+    yAxis(f, max, ticks, compact);
+    var slot = f.iw / data.length;
+    var bw = Math.min(16, (slot - 8) / 2);
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    data.forEach(function (d, i) {
+      var x0 = f.pad.left + slot * i + (slot - bw * 2 - 2) / 2;
+      var base = f.pad.top + f.ih;
+      var hL = (d.lpr / max) * f.ih, hN = (d.natz / max) * f.ih;
+      var g = el('g', { class: 'od-hit' }, f.svg);
+      el('rect', { x: f.pad.left + slot * i, y: f.pad.top, width: slot, height: f.ih, class: 'od-hitarea' }, g);
+      el('path', { d: columnPath(x0, base - hL, bw, hL, true), class: 'od-mark', style: 'fill: var(--viz-s1)' }, g);
+      el('path', { d: columnPath(x0 + bw + 2, base - hN, bw, hN, true), class: 'od-mark', style: 'fill: var(--viz-s2)' }, g);
+      bindHover(g, host, 'Fiscal year ' + d.year, [
+        { key: '--viz-s1', value: fmt(d.lpr), name: 'new green card holders' },
+        { key: '--viz-s2', value: fmt(d.natz), name: 'new US citizens' }
+      ]);
+    });
+    // Two-digit years fit narrow screens; the table has the full years
+    xLabels(f, data, slot, function (d) { return slot < 44 ? "'" + d.year.slice(2) : d.year; }, function () { return ''; });
+  }
+
   /* ---------- mount ---------- */
 
   function render() {
@@ -353,6 +388,9 @@
     var qu = document.getElementById('od-chart-queue');
     var qd = readQueue('od-queue-table');
     if (qu && qd.length) queueChart(qu, qd);
+    var uk = document.getElementById('od-chart-uk');
+    var ud = readYears('od-uk-table');
+    if (uk && ud.length) ukChart(uk, ud);
   }
 
   function init() {

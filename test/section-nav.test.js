@@ -89,7 +89,7 @@ test('the data section lists its pages in the agreed groups', () => {
   assert.ok(s, 'SECTIONS.data exists');
   assert.equal(s.label, 'Data');
   assert.deepEqual(s.groups.map((g) => g.heading || null), [null, 'From members', 'From official reports', null]);
-  assert.deepEqual(linksOf('data').slice(0, 8), ['/data', '/data/how-long', '/data/interview-letters', '/data/wait-times', '/data/interviews', '/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis']);
-  assert.deepEqual(s.groups[2].links.map((l) => l.text), ['I-130s across the US', 'London and worldwide family visa data', "Do members' waits match USCIS?"]);
-  assert.equal(linksOf('data')[8], 'https://forms.fillout.com/t/dTRqnkx9uxus');
+  assert.deepEqual(linksOf('data').slice(0, 9), ['/data', '/data/how-long', '/data/interview-letters', '/data/wait-times', '/data/interviews', '/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis', '/data/uk-born']);
+  assert.deepEqual(s.groups[2].links.map((l) => l.text), ['I-130s across the US', 'London and worldwide family visa data', "Do members' waits match USCIS?", 'UK-born green card holders and new citizens']);
+  assert.equal(linksOf('data')[9], 'https://forms.fillout.com/t/dTRqnkx9uxus');
 });

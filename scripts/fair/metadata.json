@@ -94,6 +94,27 @@
       "title": "NVC Timeframes",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
       "description": "The date NVC reports working on for case creation and document review, and how many days behind that is."
+    },
+    {
+      "file": "ohss_uk_born_by_year.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "Yearbook of Immigration Statistics 2024, Tables 3, 21 and 22",
+      "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
+      "description": "UK-born and all new green card holders and new citizens by fiscal year, with naturalization applications filed and denied. Counts by country of birth, rounded to the nearest 10."
+    },
+    {
+      "file": "ohss_uk_born_by_class.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "Yearbook of Immigration Statistics 2024, Table 10",
+      "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
+      "description": "New green card holders by broad class of admission, UK-born and all, fiscal year 2024."
+    },
+    {
+      "file": "ohss_uk_born_by_state.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "Yearbook of Immigration Statistics 2024, Lawful Permanent Residents and Naturalizations Supplemental Table 1",
+      "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
+      "description": "UK-born new green card holders and new citizens by state or territory of residence, fiscal year 2024."
     }
   ],
   "pages": {
@@ -136,6 +157,12 @@
       "name": "Member I-130 approval times compared with USCIS figures",
       "description": "How long members waited for I-130 approval, next to the national immediate-relative median USCIS publishes.",
       "files": ["official/time_measures.csv", "official/ir_quarterly.csv", "phases.csv"]
+    },
+    "/data/uk-born": {
+      "kind": "official",
+      "name": "UK-born green card holders and new US citizens",
+      "description": "DHS counts of people born in the United Kingdom who became lawful permanent residents or naturalized US citizens, by fiscal year, class of admission and state, with national totals.",
+      "files": ["official/ohss_uk_born_by_year.csv", "official/ohss_uk_born_by_class.csv", "official/ohss_uk_born_by_state.csv"]
     },
     "/data/methodology": {
       "kind": "methodology",

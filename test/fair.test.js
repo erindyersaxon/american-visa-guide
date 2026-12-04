@@ -84,7 +84,7 @@ test('every official CSV has a source in metadata.json', () => {
   const files = fs.readdirSync(path.join(ROOT, 'data/official-stats')).filter(f => f.endsWith('.csv'));
   const listed = new Set(META.official_sources.map(s => s.file));
   for (const f of files) assert.ok(listed.has(f), `${f} needs an official_sources entry`);
-  for (const s of META.official_sources) assert.match(s.url, /^https:\/\/[a-z.]*(uscis|state)\.gov\//, s.file);
+  for (const s of META.official_sources) assert.match(s.url, /^https:\/\/[a-z.]*(uscis|state|dhs)\.gov\//, s.file);
 });
 
 test('the citation follows APA and names the license', async () => {

@@ -241,6 +241,7 @@
             { href: '/data/i130-us', text: 'I-130s across the US' },
             { href: '/data/family-visas', text: 'London and worldwide family visa data' },
             { href: '/data/tracker-vs-uscis', text: "Do members' waits match USCIS?" },
+            { href: '/data/uk-born', text: 'UK-born green card holders and new citizens' },
           ],
         },
         {
