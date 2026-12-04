@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-02T03:21:37.630Z",
+  "lastRun": "2026-12-04T15:14:52.866Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
-      "fetched": 1,
+      "lastOk": "2026-12-04T15:14:52.866Z",
+      "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
-      "fetched": 50,
-      "queued": 0
+      "lastOk": "2026-12-04T15:14:52.866Z",
+      "fetched": 61,
+      "queued": 1
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 30,
-      "queued": 5
+      "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-02T03:21:37.630Z",
+      "lastOk": "2026-12-04T15:14:52.866Z",
       "fetched": 30,
       "queued": 0
     },
@@ -53,6 +53,23 @@
     }
   },
   "items": [
+    {
+      "id": "4ef1afc6dc",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "TheRadar",
+      "type": "press",
+      "date": "2026-12-03",
+      "title": "UK spouse visa for a Nigerian partner: £5,169, £29,000, A1",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxORnNhMWFlVXdJajRYaGp2dlFwWU5iUEsxTEM5OHI4cUVzLVEtaXFaRlRkbHdvODR0MEZaM2JqZ2VZTUNDZnVYckRodGU0WmswcC13NHZPclpmZHBWcnRXcHRtbi13Q0pFajBmcDJodkozV19lVElucWY5RUdEWFA2QXRmV2pIN0ZiTkpoSURneUR2VFd3cC1ZeE12NHAzRWwyaFQ1c2dhNWpEZ2QtNEE?oc=5",
+      "summary": "UK spouse visa for a Nigerian partner: £5,169, £29,000, A1 TheRadar",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-04T15:14:52.866Z"
+    },
     {
       "id": "fae42f7d2f",
       "status": "approved",
@@ -69,6 +86,88 @@
       "score": 3,
       "foundAt": "2026-11-30T19:38:37.053Z",
       "decidedAt": "2026-11-30T23:42:04.170Z"
+    },
+    {
+      "id": "d5acbd1c6c",
+      "status": "approved",
+      "source": "reddit-london-week",
+      "sourceName": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
+      "type": "community",
+      "date": "2026-11-30",
+      "period": {
+        "from": "2026-11-23",
+        "to": "2026-11-30"
+      },
+      "title": "London: 23–30 November. Expedited case reaches London but gets no interview date",
+      "url": "",
+      "note": "No one reported a first interview letter from NVC this week, and an approved medical expedite did not bring an interview date straight away. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. This overlaps with the 16–26 November roundup, so the points say what is new. These are member reports, not an embassy announcement.",
+      "points": [
+        {
+          "label": "Interview letters and scheduling",
+          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November had the case sent to London that day. On 30 November the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available. A direct consular filing applicant with an approved I-130 says the portal has shown the same message every day for over a month. Mixed for K-1s, who book their own slots: most still see none, but one commenter says they found one by checking on a Wednesday at 1pm, and another in a UK thread has a December interview after the case went in transit in October (embassy not stated). Continuing: an applicant DQ'd in July 2026 is still waiting."
+        },
+        {
+          "label": "Reschedules",
+          "text": "New: one commenter says some November and December interviews have been moved to February; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October interview moved to December. Also new: an F2A applicant whose 27 August interview was canceled heard nothing from the Visa Information Unit for over a month, then emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
+        },
+        {
+          "label": "Outcomes",
+          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November and told they were approved. CEAC stayed on Ready, showed Administrative Processing on 20 November and Issued on 21 November, and the passport arrived on 27 November. The applicant said the officer hit a technical problem submitting the approval, as happened with others. Continuing: K-1 applicants with November interviews report visas issued, including one interviewed on 13 November."
+        },
+        {
+          "label": "Public charge and 221(g)",
+          "text": "New: a second K-1 applicant at London was refused under 221(g), around 23 November, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process; no result had been reported by 29 November. The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring. One 221(g) case has now waited over 140 days, and a lawyer is trying to find the right embassy address for an inquiry."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IR-1 London: medical expedite approved but no interview appointments",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/"
+        },
+        {
+          "label": "F2A London: visa in hand",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y8ghps/"
+        },
+        {
+          "label": "K-1 interview: embassy needs more documentation",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y4aoxr/"
+        },
+        {
+          "label": "K-1 fiancé visa: London embassy appointment",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y3sp7j/"
+        },
+        {
+          "label": "K-1 visa UK to US timeline",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y6c9ui/"
+        },
+        {
+          "label": "London embassy lawyer (221(g) over 140 days)",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y7mp9i/"
+        }
+      ],
+      "urls": [
+        "https://www.reddit.com/r/K1VisaInfo/comments/1y3sp7j/k1_fiancé_visa_london_embassy_appointment/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1y8ghps/f2a_london_embassy_visa_in_hand/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1y4aoxr/k1_interview_embassy_needs_more_documentation/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1y4ltus/k1_interview_london/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/ir1_london_embassy_medical_expedite_approved_but/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1y597ee/concerns_about_being_denied_us_petitioner_uk/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1y6c9ui/k1_visa_uk_to_us_timeline/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1y51l0m/new_interview_london_us_embassy/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1y7mp9i/london_embassy_lawyer/",
+        "https://www.reddit.com/r/usvisascheduling/comments/1y96903/ir1_london_embassy_medical_expedite_approved_but/",
+        "https://www.reddit.com/r/USCIS_F2A/comments/1y46015/london_dcf_i130_recent_experiences_and_timelines/"
+      ],
+      "summary": "12 thread(s) with 52 in-week mention(s), 2026-11-23 to 2026-11-30. Rewrite note and points before approving.",
+      "matched": [
+        "il",
+        "reschedule",
+        "outcome"
+      ],
+      "score": 52,
+      "reports": 52,
+      "foundAt": "2026-11-30T16:55:02.574Z",
+      "decidedAt": "2026-11-30T16:57:52.015Z"
     },
     {
       "id": "c21373f918",
@@ -820,88 +919,6 @@
       "review": "suggest reject",
       "reviewNote": "Inflation increases to H.R. 1 fees for asylum, parole, EAD and TPS (effective 16 Oct 2026); none apply to family immigrant visas.",
       "decidedAt": "2026-11-15T19:59:53.624Z"
-    },
-    {
-      "id": "d5acbd1c6c",
-      "status": "approved",
-      "source": "reddit-london-week",
-      "sourceName": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
-      "type": "community",
-      "date": "2026-11-30",
-      "period": {
-        "from": "2026-11-23",
-        "to": "2026-11-30"
-      },
-      "title": "London: 23–30 November. Expedited case reaches London but gets no interview date",
-      "url": "",
-      "note": "No one reported a first interview letter from NVC this week, and an approved medical expedite did not bring an interview date straight away. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. This overlaps with the 16–26 November roundup, so the points say what is new. These are member reports, not an embassy announcement.",
-      "points": [
-        {
-          "label": "Interview letters and scheduling",
-          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November had the case sent to London that day. On 30 November the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available. A direct consular filing applicant with an approved I-130 says the portal has shown the same message every day for over a month. Mixed for K-1s, who book their own slots: most still see none, but one commenter says they found one by checking on a Wednesday at 1pm, and another in a UK thread has a December interview after the case went in transit in October (embassy not stated). Continuing: an applicant DQ'd in July 2026 is still waiting."
-        },
-        {
-          "label": "Reschedules",
-          "text": "New: one commenter says some November and December interviews have been moved to February; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October interview moved to December. Also new: an F2A applicant whose 27 August interview was canceled heard nothing from the Visa Information Unit for over a month, then emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
-        },
-        {
-          "label": "Outcomes",
-          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November and told they were approved. CEAC stayed on Ready, showed Administrative Processing on 20 November and Issued on 21 November, and the passport arrived on 27 November. The applicant said the officer hit a technical problem submitting the approval, as happened with others. Continuing: K-1 applicants with November interviews report visas issued, including one interviewed on 13 November."
-        },
-        {
-          "label": "Public charge and 221(g)",
-          "text": "New: a second K-1 applicant at London was refused under 221(g), around 23 November, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process; no result had been reported by 29 November. The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring. One 221(g) case has now waited over 140 days, and a lawyer is trying to find the right embassy address for an inquiry."
-        }
-      ],
-      "sources": [
-        {
-          "label": "IR-1 London: medical expedite approved but no interview appointments",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/"
-        },
-        {
-          "label": "F2A London: visa in hand",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y8ghps/"
-        },
-        {
-          "label": "K-1 interview: embassy needs more documentation",
-          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y4aoxr/"
-        },
-        {
-          "label": "K-1 fiancé visa: London embassy appointment",
-          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y3sp7j/"
-        },
-        {
-          "label": "K-1 visa UK to US timeline",
-          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1y6c9ui/"
-        },
-        {
-          "label": "London embassy lawyer (221(g) over 140 days)",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1y7mp9i/"
-        }
-      ],
-      "urls": [
-        "https://www.reddit.com/r/K1VisaInfo/comments/1y3sp7j/k1_fiancé_visa_london_embassy_appointment/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1y8ghps/f2a_london_embassy_visa_in_hand/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1y4aoxr/k1_interview_embassy_needs_more_documentation/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1y4ltus/k1_interview_london/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/ir1_london_embassy_medical_expedite_approved_but/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1y597ee/concerns_about_being_denied_us_petitioner_uk/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1y6c9ui/k1_visa_uk_to_us_timeline/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1y51l0m/new_interview_london_us_embassy/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1y7mp9i/london_embassy_lawyer/",
-        "https://www.reddit.com/r/usvisascheduling/comments/1y96903/ir1_london_embassy_medical_expedite_approved_but/",
-        "https://www.reddit.com/r/USCIS_F2A/comments/1y46015/london_dcf_i130_recent_experiences_and_timelines/"
-      ],
-      "summary": "12 thread(s) with 52 in-week mention(s), 2026-11-23 to 2026-11-30. Rewrite note and points before approving.",
-      "matched": [
-        "il",
-        "reschedule",
-        "outcome"
-      ],
-      "score": 52,
-      "reports": 52,
-      "foundAt": "2026-11-30T16:55:02.574Z",
-      "decidedAt": "2026-11-30T16:57:52.015Z"
     }
   ]
 }
