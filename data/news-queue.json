@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-04T15:14:52.866Z",
+  "lastRun": "2026-12-04T19:09:37.617Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
-      "fetched": 61,
-      "queued": 1
+      "lastOk": "2026-12-04T19:09:37.617Z",
+      "fetched": 60,
+      "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-04T15:14:52.866Z",
+      "lastOk": "2026-12-04T19:09:37.617Z",
       "fetched": 30,
       "queued": 0
     },
@@ -50,6 +50,11 @@
       "lastOk": "2026-11-15T19:52:37.554Z",
       "fetched": 30,
       "queued": 6
+    },
+    "cl-rulings": {
+      "lastOk": "2026-12-04T19:09:37.617Z",
+      "fetched": 20,
+      "queued": 5
     }
   },
   "items": [
@@ -70,6 +75,45 @@
       "score": 4,
       "foundAt": "2026-12-04T15:14:52.866Z",
       "decidedAt": "2026-12-04T15:20:52.140Z"
+    },
+    {
+      "id": "75ba5ddaea",
+      "status": "approved",
+      "source": "cl-rulings",
+      "sourceName": "Cordahi v. Rowlands (D.D.C.)",
+      "type": "official",
+      "date": "2026-12-01",
+      "title": "Cordahi v. Rowlands",
+      "url": "https://www.courtlistener.com/opinion/11184348/cordahi-v-rowlands/",
+      "summary": "District Court, District of Columbia: adjudication constitutes agency action unreasonably delayed in violation of the Administrative Procedure",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-04T19:09:37.617Z",
+      "points": [
+        {
+          "label": "How courts judge a delay",
+          "text": "Judges weigh six factors from a 1984 case known as TRAC. In visa cases the two that matter most are how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line. Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
+        },
+        {
+          "label": "Waits courts called reasonable",
+          "text": "In the rulings we read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
+        },
+        {
+          "label": "The rule of thumb judges quote",
+          "text": "Courts in Washington, DC repeat that waits of three to five years are often not unreasonable, and waits over five years usually are. The DC appeals court held in 2023 that four and a half years was not unreasonable (Da Costa, an investor visa case that judges now cite in family cases)."
+        },
+        {
+          "label": "When families got further",
+          "text": "The cases that survived the government's motion to dismiss did so on something other than length. In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order; the oldest case was only 25 months old. In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver. Surviving dismissal means the case continues, not that the family won."
+        },
+        {
+          "label": "What this means for London families",
+          "text": "A lawsuit over a wait of less than about three years is very unlikely to succeed in Washington, DC, where most of these suits are filed. This is our reading of published rulings, not legal advice: talk to an immigration attorney about your own case."
+        }
+      ],
+      "decidedAt": "2026-12-04T19:22:27.926Z"
     },
     {
       "id": "fae42f7d2f",
@@ -256,6 +300,22 @@
       "decidedAt": "2026-11-26T15:36:33.059Z"
     },
     {
+      "id": "5dac01d5a0",
+      "status": "pending",
+      "source": "cl-rulings",
+      "sourceName": "CourtListener",
+      "type": "official",
+      "date": "2026-11-24",
+      "title": "Ali v. Blanche",
+      "url": "https://www.courtlistener.com/opinion/11070332/ali-v-blanche/",
+      "summary": "Court of Appeals for the Second Circuit: 2006, Ali tried again. This time, he sought an immigrant visa, and he used a different name and birthdate",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-04T19:09:37.617Z"
+    },
+    {
       "id": "82b90d2052",
       "status": "rejected",
       "source": "docket-clinic-sdny",
@@ -417,6 +477,38 @@
       "score": 3,
       "foundAt": "2026-12-02T03:21:37.630Z",
       "decidedAt": "2026-12-04T15:20:52.142Z"
+    },
+    {
+      "id": "2315cbee51",
+      "status": "pending",
+      "source": "cl-rulings",
+      "sourceName": "CourtListener",
+      "type": "official",
+      "date": "2026-11-18",
+      "title": "Lu v. Mullin",
+      "url": "https://www.courtlistener.com/opinion/11065585/lu-v-mullin/",
+      "summary": "District Court, District of Columbia: (“APA”), 5 U.S.C. §§ 555(b), 706(1), and the Mandamus Act, 28 U.S.C. § 1361. See Plaintiff’s Original",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-04T19:09:37.617Z"
+    },
+    {
+      "id": "3e47e885f9",
+      "status": "pending",
+      "source": "cl-rulings",
+      "sourceName": "CourtListener",
+      "type": "official",
+      "date": "2026-11-18",
+      "title": "Christian v. Mullin",
+      "url": "https://www.courtlistener.com/opinion/11065640/christian-v-mullin/",
+      "summary": "District Court, District of Columbia: 271(b) (transferring authority to adjudicate immigrant visa petitions and all other adjudications previously",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-04T19:09:37.617Z"
     },
     {
       "id": "5a03626057",
@@ -730,6 +822,23 @@
       "note": "Applicants report approvals for rebooked IR-1, F2A and K-1 interviews, usually with the passport kept and a few days of administrative processing before the case shows Issued. Interviews now include public charge questions on housing, health insurance, savings and work plans. Reports include an IR-1 refused under 212(a)(4) and a K-1 given a 221(g) asking for insurance and job-search evidence. Cases put in 221(g) before the pause (April to August) report little movement, though one K-1 from August was automatically scheduled for a re-interview in late November. These are member reports, not an embassy announcement.",
       "decidedAt": "2026-11-15T18:47:51.300Z",
       "replacedBy": "8d5f5a83f1"
+    },
+    {
+      "id": "665b4b62b8",
+      "status": "approved",
+      "source": "cl-rulings",
+      "sourceName": "Al Ibrahim v. Rubio (D.D.C.)",
+      "type": "official",
+      "date": "2026-11-12",
+      "title": "Al Ibrahim v. Rubio",
+      "url": "https://www.courtlistener.com/opinion/11060344/al-ibrahim-v-rubio/",
+      "summary": "District Court, District of Columbia: Form DS-260 (the Electronic Application for Immigrant Visa and Alien Registration).” Id. (citing 22 C",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-04T19:09:37.617Z",
+      "decidedAt": "2026-12-04T19:22:28.260Z"
     },
     {
       "id": "f6a2fd3102",
