@@ -562,3 +562,7 @@
 /* Spacing the article pages' inline margins used to give */
 .guide-article .article-return { margin-top: 2rem; }
 .guide-article .article-reviewed { margin-top: 1.75rem; font-size: 14px; color: var(--ga-muted); }
+
+/* "Did you know?" facts from official figures: a quiet aside, not a callout */
+main.guide-article p.dyk { font-size: 15px; color: var(--ga-muted); border-left: 2px solid var(--ga-border); padding-left: 12px; margin: 1rem 0; }
+main.guide-article p.dyk strong { color: var(--ga-text); font-family: var(--font-ui); }
