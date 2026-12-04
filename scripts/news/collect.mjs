@@ -86,11 +86,14 @@ function parseAtom(xml, source) {
     const desc = stripTags(decode(tag(body, 'summary') || tag(body, 'content')));
     const raw = stripTags(decode(tag(body, 'title')));
     const short = desc.length > 140 ? desc.slice(0, 137).replace(/\s+\S*$/, '') + '…' : desc;
+    // Search feeds name the court as the entry's author; docket feeds don't need it.
+    const court = source.needs === 'search' ? stripTags(decode(tag(body, 'name'))) : '';
     return {
       title: source.case && desc ? `${source.case}: ${short}` : raw,
       url: link ? decode(link[1]) : '',
       date: tag(body, 'published') || tag(body, 'updated'),
-      summary: [desc, pdf ? `Document: ${decode(pdf[1])}` : ''].filter(Boolean).join(' ').slice(0, 400),
+      summary: [court && `${court}:`, desc.replace(/\s*Original document$/, ''), pdf ? `Document: ${decode(pdf[1])}` : '']
+        .filter(Boolean).join(' ').slice(0, 400),
       key: link ? decode(link[1]) : undefined,
     };
   });
