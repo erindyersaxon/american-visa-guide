@@ -1,7 +1,6 @@
 -- Migration: DHS yearbook figures in national_stats
--- NOT YET APPLIED. Run in the Supabase SQL editor for project
--- lkssaokcpqilrfwagxnv, then change this line to the date it was applied
--- (Supabase migration name: national_stats_ohss_yearbook).
+-- Applied 4 December 2026 to project lkssaokcpqilrfwagxnv
+-- (Supabase migration name: national_stats_ohss_yearbook); 60 rows.
 --
 -- UK-born and all new green card holders (Table 3) and new citizens
 -- (Table 22), with naturalization applications filed and denied (Table 21),
