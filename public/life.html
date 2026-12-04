@@ -177,6 +177,11 @@
   .state-join{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;background:var(--accent);color:var(--color-on-ink);font-family:var(--font-ui);font-size:14px;font-weight:700;border-radius:var(--radius-md,0.375rem);text-decoration:none}
   .state-none{font-size:14px;color:var(--muted)}
   .state-none a{color:var(--color-role-petitioner)}
+  .state-official{flex:1 1 100%;max-width:none;margin:2px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+  .state-official .so-k{font-family:var(--font-ui);font-weight:700;color:color-mix(in srgb, var(--color-ink) 85%, transparent)}
+  .state-official a{color:var(--color-role-petitioner)}
+  .map-source{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  .map-source a{color:var(--color-role-petitioner)}
   .rank-h{font-family:var(--font-ui);font-size:15px;font-weight:700;color:var(--white);margin:28px 0 8px}
   .rank-bars{list-style:none;margin:0;padding:0}
   .rank-row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 2.5rem;align-items:center;gap:12px;padding:5px 0;border-bottom:1px solid var(--border-subtle)}
@@ -1177,6 +1182,7 @@
       <select id="state-select"><option value="">Choose a state</option></select>
       <div class="state-panel" id="state-panel" aria-live="polite">Tap a state on the map, or choose one here, to see how many members live there and which regional group covers it.</div>
     </div>
+    <p class="map-source">Map and member counts come from members. &ldquo;Did you know?&rdquo; facts use the <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024" target="_blank" rel="noopener noreferrer">Department of Homeland Security yearbook</a> for fiscal year 2024, rounded to the nearest 10. <a href="/data/uk-born">More UK-born figures</a></p>
 
     <h4 class="rank-h">Members by state</h4>
     <ol class="rank-bars" id="state-board" data-no-glossary>
@@ -1307,6 +1313,47 @@ const REGIONS = [...document.querySelectorAll('.chat-grid li[data-states]')].map
 const regionFor = state => REGIONS.find(r => r.states.includes(state));
 
 let mapCounts = {};
+let official = null;
+const fmt = n => Number(n).toLocaleString('en-US');
+const ordinal = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+// FUN-FACT START
+// One fact per state from the DHS 2024 figures, most striking first:
+// a top-5 UK-born state; an unusually large UK-born share of new green cards;
+// more UK-born new citizens than new green cards; then how many new green
+// card holders arrived from abroad on an immigrant visa, as most members do.
+// DHS rounds to the nearest 10, so shares and comparisons use counts of 40+.
+function factFor(name, off) {
+  const o = off && off.states[name];
+  if (!o) return '';
+  const place = name === 'District of Columbia' ? 'Washington, DC' : name;
+  const P = esc(place);
+  const all = Object.values(off.states);
+  const sum = k => all.reduce((a, x) => a + (x[k] || 0), 0);
+  const rank = key => {
+    const v = o[key] || 0, above = all.filter(x => (x[key] || 0) > v).length;
+    const tied = all.filter(x => (x[key] || 0) === v).length > 1;
+    return { r: above + 1, joint: tied };
+  };
+  const most = ({ r, joint }) => (joint ? 'the joint ' : 'the ') + (r === 1 ? 'most' : ordinal(r) + ' most');
+  const g = o.uk_born_new_green_cards || 0, c = o.uk_born_naturalized || 0;
+  const gr = rank('uk_born_new_green_cards'), cr = rank('uk_born_naturalized');
+  if (gr.r <= 5 && g) return `${P} had ${most(gr)} UK-born new green card holders of any state in 2024: ${fmt(g)}.`;
+  if (cr.r <= 5 && c) return `${P} had ${most(cr)} UK-born new US citizens of any state in 2024: ${fmt(c)}.`;
+  const usOneIn = Math.round(sum('new_green_cards') / sum('uk_born_new_green_cards'));
+  const oneIn = g >= 40 ? Math.round(o.new_green_cards / g) : 0;
+  if (oneIn && oneIn <= usOneIn * 2 / 3) return `About 1 in ${oneIn} new green cards in ${P} went to someone born in the UK in 2024, against 1 in ${usOneIn} across the US.`;
+  if (g >= 40 && c >= g * 1.5) return `In 2024, ${fmt(c)} people born in the UK became US citizens in ${P}, nearly twice the ${fmt(g)} who got a green card there.`.replace('nearly twice', c >= g * 1.9 ? 'about twice' : 'well over');
+  const arr = o.new_arrivals / o.new_green_cards, usArr = sum('new_arrivals') / sum('new_green_cards');
+  const pct = x => Math.round(x * 100);
+  if (Math.abs(pct(arr) - pct(usArr)) >= 8) return `${pct(arr)}% of new green card holders in ${P} in 2024 arrived from abroad on an immigrant visa, the route most members take. Across the US it was ${pct(usArr)}%.`;
+  const few = n => n ? fmt(n) : 'fewer than 5';
+  return `In 2024, ${few(g)} people born in the UK got a green card in ${P}, and ${few(c)} became US citizens.`;
+}
+// FUN-FACT END
+const officialLine = name => {
+  const f = factFor(name, official);
+  return f ? `<p class="state-official"><span class="so-k">Did you know?</span> ${f}</p>` : '';
+};
 function selectState(name) {
   const panel = document.getElementById('state-panel');
   const sel = document.getElementById('state-select');
@@ -1319,12 +1366,13 @@ function selectState(name) {
   const who = `<span><strong>${esc(name)}</strong>: ${n ? plural(n, 'member') : 'no members yet'}</span>`;
   panel.innerHTML = who + (region
     ? `<a class="state-join" href="${esc(region.url)}" target="_blank" rel="noopener noreferrer">Join the ${esc(region.name)} group on Signal</a>`
-    : `<span class="state-none">No regional group covers ${esc(name)} yet. <a href="#community">See the nearest groups</a>.</span>`);
+    : `<span class="state-none">No regional group covers ${esc(name)} yet. <a href="#community">See the nearest groups</a>.</span>`) + officialLine(name);
 }
 
 async function buildMap() {
   // Load community data first: airport stats render even if the map CDN fails
   let dist = {};
+  const officialReq = fetch('/data/official-states.json').then(r => r.ok ? r.json() : null).catch(() => null);
   try {
     const res = await fetch('/api/data');
     const data = await res.json();
@@ -1332,6 +1380,7 @@ async function buildMap() {
     renderAirports(data.entry_airports || {});
   } catch(e) { console.warn('API error', e); renderAirports({}); }
 
+  official = await officialReq;
   const counts = {};
   for (const [k, v] of Object.entries(dist)) counts[k] = (counts[k] || 0) + v;
   mapCounts = counts;

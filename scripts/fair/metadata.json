@@ -115,6 +115,13 @@
       "title": "Yearbook of Immigration Statistics 2024, Lawful Permanent Residents and Naturalizations Supplemental Table 1",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
       "description": "UK-born new green card holders and new citizens by state or territory of residence, fiscal year 2024."
+    },
+    {
+      "file": "ohss_state_fy2024.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "State immigration data 2013 to 2024 (fiscal year 2024 rows), with UK-born figures from the Yearbook of Immigration Statistics 2024",
+      "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
+      "description": "New green card holders (already in the US and new arrivals) and new citizens by state of residence, with ranks, fiscal year 2024. Shown on the Life in the USA map."
     }
   ],
   "pages": {
