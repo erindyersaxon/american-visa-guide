@@ -1,4 +1,5 @@
 import { normalizeFields, dropFutureMilestones } from './_lib/submit-fields.js'
+import { hasValidSecret } from './_lib/submit-auth.js'
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
@@ -12,6 +13,7 @@ export default async function handler(req, res) {
   const missingEnv = [
     !process.env.NEXT_PUBLIC_SUPABASE_URL && 'NEXT_PUBLIC_SUPABASE_URL',
     !process.env.SUPABASE_SERVICE_ROLE_KEY && 'SUPABASE_SERVICE_ROLE_KEY',
+    !process.env.SUBMIT_WEBHOOK_SECRET && 'SUBMIT_WEBHOOK_SECRET',
   ].filter(Boolean)
 
   if (missingEnv.length) {
@@ -19,6 +21,11 @@ export default async function handler(req, res) {
       error: 'Submission endpoint not configured',
       missing: missingEnv,
     })
+  }
+
+  // Only the FillOut webhook may write. See api/_lib/submit-auth.js.
+  if (!hasValidSecret(req, process.env.SUBMIT_WEBHOOK_SECRET)) {
+    return res.status(401).json({ error: 'Unauthorized' })
   }
 
   const raw = req.body
