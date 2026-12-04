@@ -261,9 +261,9 @@
 
 <section id="coverage">
   <h2>How much of London the tracker sees</h2>
-  <p>The State Department publishes how many spouse visas (IR1 and CR1) London issues each month. Next to those counts, the tracker's reported approvals are small: never more than three a month through February 2026. Most members' approvals came after that, in months the State Department hasn't published yet.</p>
+  <p>The State Department publishes how many spouse visas (IR1 and CR1) London issues each month. Next to those counts, the tracker's reported approvals are small: never more than three a month through February 2026. The tracker's earliest recorded visa approval is from May 2025, marked on the chart; there are no tracker records before then. Most members' approvals came after that, in months the State Department hasn't published yet.</p>
   <div class="card">
-    <div class="chart" id="chart-cov" role="img" aria-label="Bar chart of IR1 and CR1 visas issued at London each month from October 2023 to February 2026, between 42 and 227 a month, with tracker-reported approvals of 0 to 3 a month in that period and up to 20 a month from March to November 2026, when State Department figures are not yet published."></div>
+    <div class="chart" id="chart-cov" role="img" aria-label="Bar chart of IR1 and CR1 visas issued at London each month from October 2023 to February 2026, between 42 and 227 a month. A dashed line marks May 2025, where the tracker's records begin. Tracker-reported approvals of 0 to 3 a month in that period and up to 20 a month from March to November 2026, when State Department figures are not yet published."></div>
     <div class="legend">
       <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>Visas issued at London (State Department)</span>
       <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Approvals reported to the tracker</span>
@@ -346,10 +346,12 @@ const SMALL = 10; // quarters with fewer members are shown faded
 
 const LONDON = [['2023-10',165],['2023-11',141],['2023-12',133],['2024-01',165],['2024-02',101],['2024-03',134],['2024-04',197],['2024-05',133],['2024-06',106],['2024-07',42],['2024-08',113],['2024-09',127],['2024-10',114],['2024-11',134],['2024-12',104],['2025-01',227],['2025-02',112],['2025-03',132],['2025-04',106],['2025-05',115],['2025-06',128],['2025-07',107],['2025-08',107],['2025-09',101],['2025-10',180],['2025-11',115],['2025-12',133],['2026-01',131],['2026-02',129]];
 const TRACKER_VISAS = {'2025-05':1,'2025-06':1,'2025-08':2,'2025-09':1,'2025-10':3,'2025-11':3,'2025-12':1,'2026-01':1,'2026-02':1,'2026-03':5,'2026-04':7,'2026-05':14,'2026-06':7,'2026-07':20,'2026-08':5,'2026-10':6,'2026-11':1};
+// Earliest visa approval recorded in the tracker (9 May 2025). Months before this have no tracker records, not zero approvals.
+const RECORDS_START = '2025-05';
 const months = [];
 for (let d = new Date('2023-10-01T00:00:00Z'); d <= new Date('2026-11-01T00:00:00Z'); d = addM(d,1)) months.push(d.toISOString().slice(0,7));
 const issued = Object.fromEntries(LONDON);
-const COV = months.map(m => ({m, issued: issued[m] ?? null, trk: TRACKER_VISAS[m] ?? 0}));
+const COV = months.map(m => ({m, issued: issued[m] ?? null, trk: m < RECORDS_START ? null : (TRACKER_VISAS[m] ?? 0)}));
 const fmtMonth = m => d3.utcFormat('%b %Y')(new Date(m+'-01T00:00:00Z'));
 const fmtAxis = d3.utcFormat("%b '%y");
 const f1 = d3.format('.1f');
@@ -424,7 +426,13 @@ function drawCov(){
   const g = svg.append('g');
   const firstPending = x('2026-03');
   g.append('rect').attr('x', firstPending - x.step()*x.paddingInner()/2).attr('width', x.range()[1] - firstPending + x.step()*x.paddingInner()/2).attr('y', m.t).attr('height', H - m.t - m.b).style('fill','var(--pending)').style('opacity', .14);
-  g.append('text').attr('x', firstPending + 2).attr('y', m.t + 14).text(W < 520 ? 'Not published' : 'State Dept not yet published');
+  if (W < 520) g.append('text').attr('x', x.range()[1] - 2).attr('y', m.t + 50).attr('text-anchor','end').text('Not published');
+  else g.append('text').attr('x', firstPending + 2).attr('y', m.t + 14).text('State Dept not yet published');
+  // where the tracker's records begin
+  const rx = x(RECORDS_START) - x.step()*x.paddingInner()/2;
+  g.append('line').attr('x1', rx).attr('x2', rx).attr('y1', m.t).attr('y2', H - m.b).style('stroke','var(--tracker)').attr('stroke-width', 1.5).attr('stroke-dasharray','4 3');
+  g.append('text').attr('x', rx + 4).attr('y', m.t + 14).text(W < 520 ? 'Records begin' : 'Tracker records begin');
+  g.append('text').attr('x', rx + 4).attr('y', m.t + 30).text('May 2025');
   for (const d of COV){
     bar(g, x(d.m), d.issued, 'var(--uscis)', .85);
     // tracker bar drawn on top, inset so both stay visible
@@ -437,8 +445,8 @@ function drawCov(){
   svg.append('g').selectAll('rect.hit').data(COV).join('rect')
     .attr('x', d => x(d.m) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill','transparent')
     .on('pointerenter pointermove', (ev, d) => {
-      const lines = [d.issued == null ? 'Issued at London: not published yet' : 'Issued at London: ' + d.issued, 'Reported to tracker: ' + d.trk];
-      if (d.issued) lines.push('Share captured: ' + f1(100*d.trk/d.issued) + '%');
+      const lines = [d.issued == null ? 'Issued at London: not published yet' : 'Issued at London: ' + d.issued, d.trk == null ? 'Tracker: before its earliest records' : 'Reported to tracker: ' + d.trk];
+      if (d.issued && d.trk != null) lines.push('Share captured: ' + f1(100*d.trk/d.issued) + '%');
       tipHTML(t, fmtMonth(d.m), lines); t.hidden = false; place(t, el, ev);
     })
     .on('pointerleave', () => { t.hidden = true; });
@@ -455,7 +463,7 @@ function tables(){
   const tc = document.querySelector('#table-cov tbody');
   for (const d of COV.filter(d => d.issued != null || d.trk)){
     const row = tc.insertRow();
-    for (const c of [fmtMonth(d.m), d.issued ?? 'not published', d.trk, d.issued ? f1(100*d.trk/d.issued)+'%' : '—']) row.insertCell().textContent = c;
+    for (const c of [fmtMonth(d.m), d.issued ?? 'not published', d.trk ?? 'no records yet', d.issued && d.trk != null ? f1(100*d.trk/d.issued)+'%' : '—']) row.insertCell().textContent = c;
   }
 }
 
