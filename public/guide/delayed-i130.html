@@ -21,6 +21,7 @@
 <script src="/js/nav.js?v=20261202p" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261204dyk">
 <link rel="stylesheet" href="/css/readability.css?v=20261202q">
+<link rel="stylesheet" href="/css/delay-calc.css?v=20261204pt">
 <style>
   /* Escalation steps, merged from the remedies page on 15 Nov 2026 */
   .timeline { margin: 1rem 0 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
@@ -166,17 +167,17 @@
 
     <header class="article-header">
     <h1>If your I-130 is delayed</h1>
-    <p class="page-dates">Last reviewed <time datetime="2026-09-27">27 September 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="page-dates">Last reviewed <time datetime="2026-09-27">27 September 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-04">4 December 2026</time></p>
 
     <p class="article-meta">
-      <span>Think about escalating 12 months after your priority date</span>
-      <span>Demand letter at 15–18 months; writ 30 days after USCIS receives the letter</span>
+      <span>Escalation fits once your wait passes USCIS's posted processing time, currently <span data-pt="i130ir.posted.months">29.5</span> months</span>
+      <span>Demand letter before or after the posted time, strongest well past it; writ 30 days after USCIS receives the letter</span>
     </p>
 
     <div class="article-summary">
-      <p><strong>You are here:</strong> Your I-130 has waited much longer than normal processing times, usually 12 months or more after your priority date.</p>
+      <p><strong>You are here:</strong> Your I-130 has waited longer than USCIS's posted processing time (currently <span data-pt="i130ir.posted.months">29.5</span> months).</p>
       <p><strong>What happens:</strong> You can push USCIS to act, in this order: a USCIS case inquiry, a congressional inquiry, a demand letter, then a writ of mandamus. The inquiries are requests for help. Only the writ is a legal remedy, and it can force a decision, not an approval.</p>
-      <p><strong>Do this first:</strong> At 12 months or more, start a congressional inquiry. Speak to an AILA immigration attorney before you take any legal action.</p>
+      <p><strong>Do this first:</strong> Use <a href="#where-you-stand">the calculator</a> to see where your case stands against the posted time. Once you are past it, start a congressional inquiry. Speak to an AILA immigration attorney before you take any legal action.</p>
     </div>
     </header>
 
@@ -186,6 +187,7 @@
         <li><a href="#action-list-title">Action list</a></li>
         <li><a href="#stage-tools-title">Tools for this stage</a></li>
         <li><a href="#delayed">When this stage applies</a></li>
+        <li><a href="#where-you-stand">Where does your case stand?</a></li>
         <li><a href="#steps-title">The escalation steps</a></li>
         <li><a href="#sources">Sources</a></li>
         <li><a href="#before-you-move-on-title">Before you move on</a></li>
@@ -197,8 +199,8 @@
     <section class="article-actions-section" aria-labelledby="action-list-title">
       <h2 id="action-list-title">Action list</h2>
       <ol class="article-actions">
-        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> At 12 months or more, submit a USCIS case inquiry. Then start a congressional inquiry through one office. USCIS discusses the petition only with you or with an attorney named on a Form G-28, never with the beneficiary. You can also use the White House contact form, but it is optional and informal.</li>
-        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Keep a record of every step you take. Send a demand letter at 15–18 months, once you have started and recorded the earlier steps. If USCIS has not decided 30 days after it receives the letter, the next step is a writ of mandamus.</li>
+        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Once your case inquiry date passes, submit a USCIS case inquiry. Then start a congressional inquiry through one office. USCIS discusses the petition only with you or with an attorney named on a Form G-28, never with the beneficiary. You can also use the White House contact form, but it is optional and informal.</li>
+        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Keep a record of every step you take. Each month, save a dated screenshot of the posted processing time: a record of what USCIS posted throughout your wait is evidence for your case. You can send a demand letter before or after your wait passes the posted processing time, once you have started and recorded the earlier steps. The further past it you are, the stronger the letter. If USCIS has not decided 30 days after it receives the letter, the next step is a writ of mandamus.</li>
         <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Before a demand letter or a writ, speak to an immigration attorney who belongs to the American Immigration Lawyers Association (AILA).</li>
         <li><span class="role role--either">Either<span class="sr-only">:</span></span> Read <a href="#steps">the escalation steps</a> below before you start, so you know how each step works.</li>
       </ol>
@@ -215,12 +217,12 @@
     <div data-glossary></div>
 
     <section class="section stage-content" id="delayed">
-            <p>This stage is for an I-130 that has waited much longer than normal processing times: usually 12 months or more after your priority date, with no approval. You have options to push USCIS to act. This page lists them in the order you would use them. A demand letter works best at 15–18 months. A writ follows 30 days after USCIS receives a demand letter it has not answered.</p>
+            <p>This stage is for an I-130 that has waited longer than USCIS's posted processing time (currently <span data-pt="i130ir.posted.months">29.5</span> months), with no approval. You have options to push USCIS to act. This page lists them in the order you would use them. You can send a demand letter before or after your wait passes the posted time, but it is strongest well past it. A writ follows 30 days after USCIS receives a demand letter it has not answered.</p>
 
             <div class="callout callout-warn">
               <div class="callout-title">Why this stage now applies to almost every consular case</div>
-              <p>Consular I-130 decisions stalled in February 2026. The front of the line barely moved until November 2026, when it reached priority dates of around <strong>6 March 2025</strong>. Anyone at or behind that date has waited 20 months or more, past both markers below, without being an unusual case.</p>
-              <p>The month markers on this page assume a moving queue. They still tell you when escalation is worth trying, but they no longer separate a delayed case from an ordinary one. See <a href="/guide/i130">Stage 1: I-130</a> for the current status. At best, escalation forces a decision. It never forces an approval.</p>
+              <p>Consular I-130 decisions stalled in February 2026. The front of the line barely moved until November 2026, when it reached priority dates of around <strong>6 March 2025</strong>. Anyone at or behind that date has waited 20 months or more without being an unusual case. USCIS's posted processing time has risen with the stall, to <span data-pt="i130ir.posted.months">29.5</span> months, so many of these cases are still inside it.</p>
+              <p>The markers on this page are measured from the posted time, so they move when USCIS updates it. Inside the posted time, the government can say your case is moving in order. Past it, you have something to argue. See <a href="/guide/i130">Stage 1: I-130</a> for the current status. At best, escalation forces a decision. It never forces an approval.</p>
             </div>
 
             <div class="callout callout-warn">
@@ -232,10 +234,42 @@
             <div class="callout callout-good">
               <strong>Timeline</strong>
               <ul>
-                <li><strong>12 months or more:</strong> submit a USCIS case inquiry, then a congressional inquiry through one office.</li>
-                <li><strong>15–18 months:</strong> send a demand letter, once you have recorded the earlier steps.</li>
+                <li><strong>Past your case inquiry date:</strong> submit a USCIS case inquiry.</li>
+                <li><strong>Past the posted processing time:</strong> start a congressional inquiry through one office.</li>
+                <li><strong>Any time, strongest well past the posted time:</strong> send a demand letter, once you have recorded the earlier steps.</li>
+                <li><strong>Throughout:</strong> save a dated screenshot of the posted processing time each month.</li>
                 <li><strong>30 days after USCIS receives the demand letter:</strong> if USCIS has not decided, file a writ of mandamus.</li>
               </ul>
+            </div>
+
+            <h2 id="where-you-stand">Where does your case stand?</h2>
+            <p>Enter your receipt date and the processing time USCIS posts today. Open the <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer">USCIS processing times tool</a>, choose Form I-130, the category "U.S. citizen filing for a spouse, parent, or child under 21", and "All Field Offices". There is no service center option, even if your receipt notice names one: USCIS has moved most of these petitions to field offices (see <a href="/guide/i130#which-office">which office has your petition</a>). Nothing you enter leaves your browser.</p>
+            <div class="delay-calc">
+              <form class="calc" id="dc-form" data-clarity-mask="True" novalidate>
+                <div class="calc-grid">
+                  <div class="field">
+                    <label for="dc-receipt">Receipt date</label>
+                    <input type="date" id="dc-receipt" required>
+                    <p class="hint">The "Received date" on your I-797C receipt notice (NOA1).</p>
+                  </div>
+                  <div class="field">
+                    <label for="dc-posted">Posted processing time (months)</label>
+                    <input type="number" id="dc-posted" min="1" max="199" step="0.5" inputmode="decimal" required>
+                    <p class="hint">Filled in with All Field Offices, <span data-pt="i130ir.posted.months">29.5</span> months, checked <span data-pt="checked">4 December 2026</span>. Use this even if your case is at the National Benefits Center: USCIS says that office's figure is for adoption cases.</p>
+                  </div>
+                  <div class="field field-wide">
+                    <label for="dc-letter">Date USCIS received your demand letter (optional)</label>
+                    <input type="date" id="dc-letter">
+                    <p class="hint">From your delivery receipt. Leave blank if you have not sent one.</p>
+                  </div>
+                </div>
+                <div class="calc-actions">
+                  <button type="submit" class="btn-primary">Check my case</button>
+                  <button type="button" class="ctrl" id="dc-reset">Clear</button>
+                </div>
+                <p class="calc-error" id="dc-error" role="alert" hidden></p>
+              </form>
+              <div class="result" id="dc-result" aria-live="polite" hidden></div>
             </div>
 
       <a href="#main-content" class="section-top-link" aria-label="Back to top of page">↑ Back to top</a>
@@ -272,12 +306,12 @@
             <span class="tl-text">Submit a USCIS case inquiry. This is the prerequisite for every step below. Use one channel only.</span>
           </div>
           <div class="tl-item">
-            <span class="tl-pill">12+ months</span>
+            <span class="tl-pill">Past the posted time</span>
             <span class="tl-text">Open a congressional inquiry with one of your federal offices. A White House contact request is an informal extra, not a remedy.</span>
           </div>
           <div class="tl-item">
-            <span class="tl-pill">15&ndash;18 months</span>
-            <span class="tl-text">Send a demand letter, once lower-risk steps have been tried and documented. 12 months is early for one: judges do not treat USCIS estimates as binding, but being under them leaves you with nothing to argue.</span>
+            <span class="tl-pill">Well past it</span>
+            <span class="tl-text">Send a demand letter, once lower-risk steps have been tried and documented. You can send one before your wait passes the posted time, but it is weaker there: judges do not treat USCIS estimates as binding, and being under them leaves you with little to argue. The longer past the posted time, the clearer it is that the delay is unreasonable and that you are not asking to jump ahead of others.</span>
           </div>
           <div class="tl-item">
             <span class="tl-pill">30 days after the demand letter</span>
@@ -286,13 +320,13 @@
         </div>
 
         <div class="callout callout-info">
-          <span class="callout-title">Why 12 months is considered early</span>
-          Congress set no adjudication deadline for the I-130 (the 180-day goal at <a href="https://www.law.cornell.edu/uscode/text/8/1571">8 U.S.C. &sect;&nbsp;1571(b)</a> is policy, and courts dispute whether it is enforceable). So while your case is inside the posted USCIS estimate, the government has an easy answer: the queue is moving in order, and you are asking to jump it. You can file earlier than these markers. In community experience, though, each step has its best chance with a demand letter at 15 to 18 months, then a writ if USCIS has not decided 30 days after receiving the letter. <strong>Since the February 2026 stall these markers have shifted underneath everyone.</strong> The front of the line has not moved past priority dates of around 25 February 2025, so cases at the line have already waited 19+ months. The posted USCIS estimate for IR consular cases has climbed to about 17 to 18 months and keeps rising. The upside: a frozen queue is harder to describe as moving in a sensible order, which is the first TRAC factor. Nobody has tested how much weight a court gives that, so raise it with an AILA attorney rather than assume it.
+          <span class="callout-title">Why a wait inside the posted time is considered early</span>
+          Congress set no adjudication deadline for the I-130 (the 180-day goal at <a href="https://www.law.cornell.edu/uscode/text/8/1571">8 U.S.C. &sect;&nbsp;1571(b)</a> is policy, and courts dispute whether it is enforceable). So while your case is inside the posted USCIS estimate, the government has an easy answer: the queue is moving in order, and you are asking to jump it. You can file earlier than these markers. In community experience and in published rulings, though, each step has its best chance once the wait is past the posted time, with a demand letter a few months after that, then a writ if USCIS has not decided 30 days after receiving the letter. <strong>Since the February 2026 stall the posted time has moved underneath everyone.</strong> It now reads <span data-pt="i130ir.posted.months">29.5</span> months for a U.S. citizen's spouse, parent or child (80% of cases decided within that time, checked <span data-pt="checked">4 December 2026</span>), so a long wait can still be inside it. The upside: a frozen queue is harder to describe as moving in a sensible order, which is the first TRAC factor. Nobody has tested how much weight a court gives that, so raise it with an AILA attorney rather than assume it.
         </div>
 
         <div class="callout callout-warn">
           <span class="callout-title">Why immediate relatives have a stronger argument</span>
-          USCIS publishes one I-130 processing time. It lumps immediate relatives (IR/CR1, no quota) in with preference categories (F1, F2A, F3, F4) that carry years of visa backlog. That combined figure overstates the reasonable time for an IR/CR1 petition. Make this argument explicitly when claiming your delay is unreasonable.
+          USCIS's processing times tool lists immediate relatives (a U.S. citizen filing for a spouse, parent, or child under 21) separately from the preference categories (F1, F2A, F3, F4), which carry years of visa backlog. Use the immediate-relative figure. Immediate relatives have no quota, so there is no visa backlog to explain a long wait. Make this argument explicitly when claiming your delay is unreasonable.
         </div>
 
         <!-- GLANCE TABLE -->
@@ -325,7 +359,7 @@
               </tr>
               <tr>
                 <td>Congressional inquiry</td>
-                <td>12+ months</td>
+                <td>Past the posted processing time</td>
                 <td>Free</td>
                 <td>No</td>
               </tr>
@@ -337,7 +371,7 @@
               </tr>
               <tr>
                 <td>Demand letter</td>
-                <td>15&ndash;18 months; 12 is considered early</td>
+                <td>Any time; strongest well past the posted time</td>
                 <td>Free to ~$500</td>
                 <td>Sometimes prompts it</td>
               </tr>
@@ -373,8 +407,8 @@
 
             <h3>Find your case inquiry date first</h3>
 
-            <p>Use the <a href="https://egov.uscis.gov/processing-times/">USCIS processing times tool</a>, choose Form I-130 and the office that holds your petition, and look under "When can I ask about my case?" Do not submit before that date, because the system rejects early requests. Being outside the posted time does not, by itself, qualify you for an expedite.</p>
-            <p>That is now a field office for most immediate-relative petitions, even if your receipt notice names a service center. See <a href="/guide/i130#which-office">which office has your petition</a>.</p>
+            <p>Use the <a href="https://egov.uscis.gov/processing-times/">USCIS processing times tool</a>, choose Form I-130, the category "U.S. citizen filing for a spouse, parent, or child under 21" and "All Field Offices", and look under "When can I ask about my case?" Do not submit before that date, because the system rejects early requests. Being outside the posted time does not, by itself, qualify you for an expedite.</p>
+            <p>The tool offers only "All Field Offices" and the National Benefits Center for this category, and the National Benefits Center figure is for adoption cases. Use "All Field Offices" even if your receipt notice names a service center: most immediate-relative petitions are now at a field office. See <a href="/guide/i130#which-office">which office has your petition</a>.</p>
 
             <h3>Use one channel only</h3>
 
@@ -474,7 +508,7 @@
               <span class="remedy-title">Congressional inquiry</span>
               <span class="remedy-badges">
                 <span class="badge badge-gold">Free</span>
-                <span class="badge badge-muted">12+ months</span>
+                <span class="badge badge-muted">Past the posted time</span>
                 <span class="badge badge-muted">Agency response: 4 to 8 weeks</span>
               </span>
             </span>
@@ -690,7 +724,7 @@
               <span class="remedy-title">Demand letter</span>
               <span class="remedy-badges">
                 <span class="badge badge-gold">Free to ~$500</span>
-                <span class="badge badge-muted">15&ndash;18 months</span>
+                <span class="badge badge-muted">Strongest well past the posted time</span>
                 <span class="badge badge-warn">Attorney optional but recommended</span>
               </span>
             </span>
@@ -708,7 +742,9 @@
 
             <h3>Key points</h3>
             <ul>
-              <li><strong>Timing:</strong> The law sets no number of months, and you can send one earlier. In community experience, the best chance of success is at 15 to 18 months. 12 months is early. Longer only strengthens the record.</li>
+              <li><strong>Timing:</strong> The law sets no number of months. You can send one before or after your wait passes the posted processing time. In community experience and in published rulings, it is strongest well past the posted time. Unfortunately, longer is better: the further past it you are, the more obvious it is that the delay is unreasonable, not an attempt to push ahead of others in the queue.</li>
+              <li><strong>Evidence of the posted time:</strong> Save a dated screenshot of the <a href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener noreferrer">USCIS processing times tool</a> each month, and include them with the letter. A record of what USCIS posted throughout your wait shows how far past it your case has gone.</li>
+              <li><strong>Send one, not several:</strong> Do not send multiple demand letters. The letter is a warning that you will file a lawsuit: you either mean that, or you don't. A second letter tells USCIS you did not mean the first. If USCIS has not decided 30 days after it receives your letter, the next step is the writ.</li>
               <li><strong>Effect:</strong> USCIS often adjudicates within 30 to 60 days of receiving a demand letter, though it can also slow-roll the response.</li>
               <li><strong>Representation:</strong> You can send it yourself. A letter on attorney letterhead adds weight.</li>
               <li><strong>Courtesy copy:</strong> Many filers email a copy to <a href="https://www.uscis.gov/laws-and-policy/uscis-service-of-process-notice">uscis.serviceofprocess@uscis.dhs.gov</a> and retain the acknowledgment.</li>
@@ -721,7 +757,8 @@
 
             <h3>Submission checklist</h3>
             <ul class="checklist">
-              <li>I-130 has been pending 15&ndash;18 months or longer (12 is considered early)</li>
+              <li>How long the I-130 has been pending, compared with USCIS's posted processing time (<span data-pt="i130ir.posted.months">29.5</span> months). Past it is stronger, and well past it stronger still</li>
+              <li>Dated screenshots of the posted processing time, saved throughout your wait</li>
               <li>All lower-risk steps documented: case inquiry with confirmation number, congressional inquiries, White House contact if filed</li>
               <li>The office that holds your petition confirmed, and its mailing address found (see <a href="#demand-where">where to send it</a>)</li>
               <li>Current USCIS Director verified at <a href="https://www.uscis.gov/about-us/organization/leadership">uscis.gov/about-us/organization/leadership</a></li>
@@ -816,7 +853,7 @@
 
             <p>There is no month count in the law. Most courts apply the six TRAC factors from <em>Telecommunications Research &amp; Action Center v. FCC</em>, <a href="https://law.justia.com/cases/federal/appellate-courts/F2/750/70/389443/">750 F.2d 70 (D.C. Cir. 1984)</a>: whether a rule of reason governs the agency's timetable; whether Congress supplied a deadline; whether health or welfare are at stake; the effect of expediting on other agency priorities; the nature of the interests prejudiced; and whether bad faith is alleged (it need not be). No single factor is determinative. For a plain-language walkthrough of all six, see the Mandamus Lawyers explainer, <a href="https://mandamuslawyers.com/trac-factors-federal-courts-unreasonable-delay/">The TRAC Factors: How Federal Courts Decide If Your Delay Is Unreasonable</a>.</p>
 
-            <p>I-130 delay suits are usually won or lost on the first two factors: is the agency working through a sensible queue, and did Congress set a deadline? Congress set none for the I-130 (courts dispute whether the 180-day goal at <a href="https://www.law.cornell.edu/uscode/text/8/1571">8 U.S.C. &sect;&nbsp;1571(b)</a> is enforceable). So while your case is inside the posted estimate, the government argues the line is moving in order and you are asking to jump it. Judges do not treat USCIS estimates as binding: being under them just leaves you with nothing to argue. That is why filing at 12 months pending is considered early. Members usually file 30 days after USCIS receives an unanswered demand letter sent at 15 to 18 months. The IR/CR1 argument, that preference categories inflate the published processing time, makes the claim stronger.</p>
+            <p>I-130 delay suits are usually won or lost on the first two factors: is the agency working through a sensible queue, and did Congress set a deadline? Congress set none for the I-130 (courts dispute whether the 180-day goal at <a href="https://www.law.cornell.edu/uscode/text/8/1571">8 U.S.C. &sect;&nbsp;1571(b)</a> is enforceable). So while your case is inside the posted estimate, the government argues the line is moving in order and you are asking to jump it. Judges do not treat USCIS estimates as binding: being under them just leaves you with nothing to argue. That is why filing inside the posted processing time is considered early. Members usually file 30 days after USCIS receives an unanswered demand letter sent once the wait is past the posted time. The IR/CR1 argument, that immediate relatives have no quota and so no visa backlog to explain the wait, makes the claim stronger.</p>
 
             <h3>Requirements</h3>
 
@@ -914,7 +951,7 @@
     <section class="stage-verify" aria-labelledby="before-you-move-on-title">
       <h2 id="before-you-move-on-title">Before you move on</h2>
       <ul class="checklist">
-        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> My petition has waited 12 months or more since its priority date, outside normal processing times.</li>
+        <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> My petition has waited longer than USCIS's posted processing time, checked with the calculator on this page.</li>
         <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> I have started, and kept a record of, a USCIS case inquiry and a congressional inquiry.</li>
         <li><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> I have spoken to an AILA immigration attorney before any demand letter or writ.</li>
         <li><span class="role role--either">Either<span class="sr-only">:</span></span> I understand a writ of mandamus can force a decision, not an approval.</li>
@@ -938,6 +975,8 @@
 <!-- Stage page behaviour: accordions, sidebar, mobile drawer, back to top -->
 <script src="/js/stage.js?v=20261116x"></script>
 <script src="/js/remedies.js?v=20261115d8"></script>
+<script src="/js/processing-times.js?v=20261204pt4"></script>
+<script src="/js/delay-calculator.js?v=20261204pt7"></script>
 <script src="/js/glossary.js?v=20261203gl"></script>
 <script src="/js/page-contents.js?v=20261202d"></script>
 </body>
