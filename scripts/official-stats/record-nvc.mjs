@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Record one reading of the NVC Timeframes page.
+//
+// travel.state.gov sits behind a Cloudflare bot check, so the page can't be
+// fetched by a script: someone reads it in their own browser once a month and
+// runs this with the three "working on" dates it shows.
+//
+//   npm run nvc:record -- --as-of 2026-11-30 --case-creation 2026-11-02 \
+//     --document-review 2026-09-17 --inquiry 2026-11-21
+//
+// --as-of is the page's own "As of" date ("As of 30-Nov-26, we are working
+// on..."), not the day you read it: NVC updates weekly, so measuring from
+// today would overstate how far behind it is. It is required.
+// It adds the reading to data/official-stats/nvc_timeframes.csv (one row per
+// stage per reading; a second reading on the same day replaces the first) and
+// prints the SQL that stores it in Supabase's national_stats table.
+// Standard library only.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const CSV = path.join(ROOT, 'data/official-stats/nvc_timeframes.csv')
+const URL = 'https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html'
+
+// The page's three stages: CSV name, national_stats series, command-line flag
+const STAGES = [
+  ['Case creation', 'case_creation_days_behind', 'case-creation'],
+  ['Document review', 'document_review_days_behind', 'document-review'],
+  ['Public Inquiry Form reply', 'public_inquiry_form_reply_days_behind', 'inquiry'],
+]
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+const args = Object.fromEntries(
+  process.argv.slice(2).join(' ').split(/\s*--/).filter(Boolean).map((a) => a.split(/[\s=]+/))
+)
+const asOf = args['as-of']
+const fail = (msg) => { console.error(msg + '\n\nUsage: npm run nvc:record -- --as-of YYYY-MM-DD --case-creation YYYY-MM-DD --document-review YYYY-MM-DD --inquiry YYYY-MM-DD'); process.exit(1) }
+if (!asOf || !DATE.test(asOf)) fail(`--as-of must be the page's "As of" date as YYYY-MM-DD, got "${asOf ?? ''}"`)
+
+const day = (s) => Date.parse(s + 'T00:00:00Z')
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const longDate = (s) => { const [y, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}` } // "14 Sep 2026", as stored
+
+const readings = STAGES.map(([stage, series, flag]) => {
+  const working = args[flag]
+  if (!working || !DATE.test(working)) fail(`--${flag} must be YYYY-MM-DD, got "${working ?? ''}"`)
+  const behind = Math.round((day(asOf) - day(working)) / 864e5)
+  if (behind < 0 || behind > 730) fail(`--${flag} ${working} is ${behind} days before --as-of ${asOf}; check the dates`)
+  return { stage, series, working, behind }
+})
+
+// Keep every earlier reading; replace any row for the same stage and date
+const header = 'stage,as_of,working_on,days_behind'
+const kept = fs.existsSync(CSV)
+  ? fs.readFileSync(CSV, 'utf8').trim().split(/\r?\n/).slice(1).filter((l) => l && l.split(',')[1] !== asOf)
+  : []
+const added = readings.map((r) => [r.stage, asOf, r.working, r.behind].join(','))
+const rows = [...kept, ...added].sort((a, b) => a.split(',')[1].localeCompare(b.split(',')[1]) || STAGES.findIndex((s) => s[0] === a.split(',')[0]) - STAGES.findIndex((s) => s[0] === b.split(',')[0]))
+fs.writeFileSync(CSV, [header, ...rows].join('\r\n') + '\r\n') // CRLF, like the other official CSVs
+
+console.log(`Recorded NVC Timeframes as of ${asOf} in ${path.relative(ROOT, CSV)} (${rows.length / 3} readings so far):`)
+for (const r of readings) console.log(`  ${r.stage.padEnd(26)} working on ${r.working}, ${r.behind} days behind`)
+console.log('\nSQL for Supabase (national_stats):\n')
+console.log(`INSERT INTO public.national_stats
+  (source, series, period_type, period_start, period_label, value, unit, source_title, source_url)
+VALUES
+${readings.map((r) => `  ('nvc_timeframes', '${r.series}', 'day', '${asOf}', 'Working on ${longDate(r.working)}', ${r.behind}, 'days', 'NVC Timeframes page', '${URL}')`).join(',\n')}
+ON CONFLICT (source, series, period_start) DO UPDATE
+  SET value = EXCLUDED.value, period_label = EXCLUDED.period_label
+RETURNING series, period_start, value;`)

@@ -8,6 +8,7 @@
     "start": "node dist/index.js",
     "news:collect": "node --max-http-header-size=131072 scripts/news/collect.mjs",
     "news:review": "node scripts/news/review.mjs",
+    "nvc:record": "node scripts/official-stats/record-nvc.mjs",
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",
     "build:search": "node scripts/build-search.mjs",
