@@ -2,13 +2,13 @@
    Reader survey banner: a one-line, dismissible invitation to the
    "paid London tier" reader survey on Fillout.
 
-   It is shown only on pages that load this script. Those are the
-   early-stage pages (I-130, NVC, waiting, the delayed-I-130 page, and
+   It is shown only on pages that load this script: the homepage, and
+   the early-stage pages (I-130, NVC, waiting, the delayed-I-130 page, and
    the I-130/NVC checklists and DS-260/I-864 worksheets), because the
    survey so far has mostly heard from people who have already finished.
 
    Include once at the end of <body> on a page:
-     <script src="/js/survey-banner.js?v=20261205b"></script>
+     <script src="/js/survey-banner.js?v=20261205c"></script>
 
    - Placed under the breadcrumb (and the "Part of ..." line, if any).
    - Closing it, or clicking through to the survey, stores
@@ -68,7 +68,10 @@
 }
 .avg-survey__close:hover { background: var(--color-tint-strong, #e2e8f0); color: var(--color-ink, #0f172a); }
 .avg-survey__close:focus-visible { outline: 2px solid var(--color-focus, #2e4a7d); outline-offset: 2px; }
-@media print { .avg-survey { display: none; } }`;
+/* homepage: no breadcrumb above it, so give it room under the nav */
+.home-survey { padding-top: 1.5rem; }
+.home-survey .avg-survey { margin-bottom: 0; }
+@media print { .avg-survey, .home-survey { display: none; } }`;
 
   function surveyHref() {
     const page = location.pathname.replace(/\.html$/, '') || '/';
@@ -88,13 +91,23 @@
       <a href="${surveyHref()}" target="_blank" rel="noopener">Help shape it in a 3-minute survey</a>.</p>
       </div>
       <button type="button" class="avg-survey__close" aria-label="Close the survey invitation">&times;</button>`;
-    box.querySelector('a').addEventListener('click', () => { remember(); box.remove(); });
-    box.querySelector('button').addEventListener('click', () => { remember(); box.remove(); });
+    const close = () => {
+      remember();
+      const wrap = box.parentElement;
+      box.remove();
+      if (wrap && wrap.classList.contains('home-survey')) wrap.hidden = true;
+    };
+    box.querySelector('a').addEventListener('click', close);
+    box.querySelector('button').addEventListener('click', close);
     return box;
   }
 
-  // Under the breadcrumb, and under the "Part of ..." line when there is one.
+  // A page can say exactly where it goes with <div data-survey-banner>
+  // (the homepage does). Otherwise: under the breadcrumb, and under the
+  // "Part of ..." line when there is one.
   function anchor() {
+    const mount = document.querySelector('[data-survey-banner]');
+    if (mount) return { mount };
     const main = document.querySelector('main');
     if (!main) return null;
     let after = main.querySelector('.avg-crumbs');
@@ -108,11 +121,13 @@
     if (!shouldShow()) return;
     const a = anchor();
     if (!a) return;
+    if (a.mount && a.mount.parentElement) a.mount.parentElement.removeAttribute('hidden');
     const st = document.createElement('style');
     st.textContent = CSS;
     document.head.appendChild(st);
     const box = build();
-    if (a.after) a.after.insertAdjacentElement('afterend', box);
+    if (a.mount) a.mount.replaceWith(box);
+    else if (a.after) a.after.insertAdjacentElement('afterend', box);
     else a.main.insertAdjacentElement('afterbegin', box);
   }
 
