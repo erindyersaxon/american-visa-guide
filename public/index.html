@@ -170,6 +170,9 @@
 
   <main data-pagefind-body id="main-content">
 
+    <!-- Reader survey invitation (public/js/survey-banner.js); stays hidden once closed -->
+    <div class="home-wrap home-survey" hidden><div data-survey-banner></div></div>
+
     <!-- HERO -->
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-wrap home-hero__banner">
@@ -659,5 +662,6 @@
       ? document.addEventListener('DOMContentLoaded', boot)
       : boot();
   </script>
+<script src="/js/survey-banner.js?v=20261205c"></script>
 </body>
 </html>
