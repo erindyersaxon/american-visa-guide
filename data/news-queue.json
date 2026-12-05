@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-04T19:09:37.617Z",
+  "lastRun": "2026-12-05T15:52:53.478Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
-      "fetched": 60,
+      "lastOk": "2026-12-05T15:52:53.478Z",
+      "fetched": 62,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 1
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +52,28 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-04T19:09:37.617Z",
+      "lastOk": "2026-12-05T15:52:53.478Z",
       "fetched": 20,
-      "queued": 5
+      "queued": 0
     }
   },
   "items": [
+    {
+      "id": "af094891fb",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-04",
+      "title": "CLINIC v. Rubio: LETTER addressed to Judge Jeannette A. Vargas from All Defendants dated 12/4/2026 re: ECF No. 146. Document filed by Marco Rubio, United…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-147",
+      "summary": "LETTER addressed to Judge Jeannette A. Vargas from All Defendants dated 12/4/2026 re: ECF No. 146. Document filed by Marco Rubio, United States Department of State. (Attachments: # 1 Affidavit of John Armstrong).(Ansari, Susan) (Entered: 12/04/2026) Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.147.0.pdf",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-05T15:52:53.478Z"
+    },
     {
       "id": "4ef1afc6dc",
       "status": "rejected",
