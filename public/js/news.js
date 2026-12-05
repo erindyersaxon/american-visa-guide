@@ -567,7 +567,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Department reports more than 43,000 pause refusals",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "The Department told the court that more than 43,000 applications were refused under the pause. It has given no date for finishing them."
+      "note": "The Department told the court that more than 43,000 applications were refused under the pause. It has given no date for finishing them. (Later corrected to about 44,274: see the 4 December 2026 item.)"
     },
     {
       "id": "training-cable",
