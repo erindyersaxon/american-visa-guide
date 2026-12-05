@@ -469,6 +469,20 @@
       rail.scrollTop = current.offsetTop - rail.clientHeight / 2;
     }
 
+    // Get out of the footer's way: hide the rail once the footer's top edge
+    // reaches the rail's bottom edge, show it again on the way back up.
+    // The footer comes from nav.js, so look it up when needed. Scroll events
+    // already arrive at most once a frame, so no extra throttling.
+    function clearFooter() {
+      const footer = document.querySelector('.avg-footer');
+      if (!footer) return;
+      const hide = footer.getBoundingClientRect().top < rail.getBoundingClientRect().bottom;
+      rail.classList.toggle('snav-rail--hidden', hide);
+    }
+    window.addEventListener('scroll', clearFooter, { passive: true });
+    window.addEventListener('resize', clearFooter);
+    clearFooter();
+
     // Narrower screens: fold-out under the breadcrumb (and its "Part of" line)
     const main = document.querySelector('main');
     if (!main) return;
