@@ -50,7 +50,7 @@
   .tvu .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
   .tvu .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2);align-items:center}
   .tvu .key{display:inline-flex;align-items:center;gap:8px}
-  .tvu .sw-dot{width:10px;height:10px;border-radius:50%;background:var(--tracker);opacity:.55}
+  .tvu .sw-dot{width:10px;height:10px;border-radius:50%;background:var(--tracker);opacity:.7}
   .tvu .sw-line{width:20px;height:0;border-top:3px solid}
   .tvu .sw-bar{width:12px;height:12px;border-radius:2px}
   .tvu .controls{display:flex;flex-wrap:wrap;gap:8px}
@@ -58,6 +58,11 @@
   .tvu .controls button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
   .tvu .controls button:focus-visible{outline:2px solid var(--tracker);outline-offset:2px}
   .tvu .chart{position:relative;width:100%;min-height:300px}
+  .tvu .sbars{display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center;font-size:14px}
+  .tvu .sbars .sname{color:var(--ink);text-align:right}
+  .tvu .sbars .spair{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .tvu .sbars .sbar{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13px}
+  .tvu .sbars .sbar i{display:block;height:10px;border-radius:0 3px 3px 0;min-width:2px}
   .tvu .chart svg{display:block;overflow:visible}
   .tvu .chart text{fill:var(--muted);font-size:12px;font-family:var(--font-body)}
   .tvu .tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 4px 16px color-mix(in srgb, var(--color-ink) 12%, transparent);white-space:nowrap;z-index:2}
@@ -246,6 +251,7 @@
     <div class="legend">
       <span class="key"><i class="sw-dot"></i>One tracker member</span>
       <span class="key"><i class="sw-line" style="border-color:var(--tracker)"></i>Tracker median</span>
+      <span class="key"><i class="sw-line" style="border-color:var(--tracker);border-top-style:dotted"></i>Tracker median, too few members</span>
       <span class="key"><i class="sw-line" style="border-color:var(--uscis);border-top-style:dashed"></i>USCIS median, all IR petitions</span>
     </div>
     <details>
@@ -256,7 +262,7 @@
       </table></div>
     </details>
   </div>
-  <div class="callout"><strong>Since April 2026 only 10 members have reported an I-130 approval</strong>, and several of them had waited well over a year. That's too few to compare with USCIS, so the tracker median for those quarters is shown faded and left out of the headline figure.</div>
+  <div class="callout"><strong>Since April 2026 only 10 members have reported an I-130 approval</strong>, and several of them had waited well over a year. That's too few to compare with USCIS, so the tracker median for those quarters is shown as a dotted line and left out of the headline figure.</div>
 </section>
 
 <section id="coverage">
@@ -266,7 +272,7 @@
     <div class="chart" id="chart-cov" role="img" aria-label="Bar chart of IR1 and CR1 visas issued at London each month from October 2023 to February 2026, between 42 and 227 a month. A dashed line marks May 2025, where the tracker's records begin. Tracker-reported approvals of 0 to 3 a month in that period and up to 20 a month from March to November 2026, when State Department figures are not yet published."></div>
     <div class="legend">
       <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>Visas issued at London (State Department)</span>
-      <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Approvals reported to the tracker</span>
+      <span class="key"><i class="sw-dot" style="opacity:1;box-shadow:0 0 0 1.5px var(--surface),0 0 0 2.5px var(--tracker)"></i>Approvals reported to the tracker</span>
       <span class="key"><i class="sw-bar" style="background:var(--pending);opacity:.35"></i>State Department figures not yet published</span>
     </div>
     <details>
@@ -279,6 +285,26 @@
   </div>
 </section>
 
+<section id="states">
+  <h2>Where members settle</h2>
+  <p>88 members have told the tracker which state they moved to. They spread across the country much like everyone born in the UK who got a green card in 2024. Five states lead both lists: California, New York, Texas, Florida and Massachusetts. Those five took 47% of members and 51% of UK-born green card holders. California is the top state on both lists.</p>
+  <div class="card">
+    <div class="sbars" id="state-bars" role="img" aria-label="Paired bars for the 12 states with the most new UK-born green card holders in fiscal year 2024, comparing each state's share of tracker members with its share of UK-born green card holders. California leads both, with 22% of members and 16% of UK-born green card holders."></div>
+    <div class="legend">
+      <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Tracker members (88 who gave a state)</span>
+      <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>UK-born new green card holders, FY2024 (DHS)</span>
+    </div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="tablewrap"><table id="table-states">
+        <thead><tr><th>State</th><th>Members</th><th>Share of members</th><th>UK-born new green cards</th><th>Share of UK-born</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+  <p>Members lean a little more towards North Carolina, Virginia, Washington and Massachusetts, and less towards New York, Florida and New Jersey. With 88 members, one or two people can move a state's share by a couple of points, so read the small states loosely.</p>
+</section>
+
 <section id="reading">
   <h2>How to read this</h2>
   <ul>
@@ -286,6 +312,7 @@
     <li>Tracker members chose to share their timelines. The close match suggests they're typical at the I-130 stage, but it doesn't prove they're typical later, at NVC or the embassy.</li>
     <li>Waits are measured from the I-130 priority date to the approval date, in months of 30.4 days. A handful of very short waits are likely upgrades or typing mistakes; they're shown but barely move the median.</li>
     <li>USCIS quarters follow the government's fiscal year, so Q1 is October to December. USCIS can revise a past quarter in a later report, so a quarter's figure here may shift slightly when new reports come out. <a href="/data/methodology#reading-hd">How to read official figures</a> explains more.</li>
+    <li>The state comparison counts different things. DHS counts people by country of birth and the state they live in, whatever embassy they used; the tracker counts London members by the state they moved to. Most members are spouses, while DHS's UK-born figure also includes people who came for work.</li>
     <li>The coverage figures will change once the State Department publishes March 2026 onwards, which is when most tracker approvals happened.</li>
   </ul>
 </section>
@@ -295,6 +322,7 @@
   <ul class="sources">
     <li><span class="src__kind src-official">Official</span> USCIS, I-130 performance data and quarterly all-forms reports, FY2025 Q1 to FY2026 Q3: median processing time for immediate-relative I-130s. <a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">uscis.gov immigration and citizenship data</a></li>
     <li><span class="src__kind src-official">Official</span> U.S. Department of State, monthly immigrant visa issuances by post and visa class, October 2023 to February 2026. <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html">travel.state.gov monthly issuances</a></li>
+    <li><span class="src__kind src-official">Official</span> DHS Office of Homeland Security Statistics, Yearbook of Immigration Statistics 2024: new lawful permanent residents born in the United Kingdom, by state of residence, fiscal year 2024. <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024">ohss.dhs.gov yearbook 2024</a></li>
     <li><span class="src__kind src-community">Community</span> American Visa Guide London tracker: timelines members submitted, read 25 November 2026. 184 members with an immediate-relative I-130 approved from January 2025 onwards.</li>
   </ul>
 </section>
@@ -344,7 +372,7 @@ const TRK = groups.map(([s, ps]) => {
   const v = ps.map(p => p.m).sort(d3.ascending);
   return {start: new Date(s), n: v.length, med: d3.quantileSorted(v,.5), q1: d3.quantileSorted(v,.25), q3: d3.quantileSorted(v,.75)};
 });
-const SMALL = 10; // quarters with fewer members are shown faded
+const SMALL = 10; // quarters with fewer members are drawn dotted
 
 const LONDON = [['2023-10',165],['2023-11',141],['2023-12',133],['2024-01',165],['2024-02',101],['2024-03',134],['2024-04',197],['2024-05',133],['2024-06',106],['2024-07',42],['2024-08',113],['2024-09',127],['2024-10',114],['2024-11',134],['2024-12',104],['2025-01',227],['2025-02',112],['2025-03',132],['2025-04',106],['2025-05',115],['2025-06',128],['2025-07',107],['2025-08',107],['2025-09',101],['2025-10',180],['2025-11',115],['2025-12',133],['2026-01',131],['2026-02',129]];
 const TRACKER_VISAS = {'2025-05':1,'2025-06':1,'2025-08':2,'2025-09':1,'2025-10':3,'2025-11':3,'2025-12':1,'2026-01':1,'2026-02':1,'2026-03':5,'2026-04':7,'2026-05':14,'2026-06':7,'2026-07':20,'2026-08':5,'2026-10':6,'2026-11':1};
@@ -380,15 +408,16 @@ function drawWaits(){
   if (showDots){
     svg.append('g').selectAll('circle').data(PTS).join('circle')
       .attr('cx', (p, i) => x(new Date(+p.date + jitter(i) * 864e5))).attr('cy', p => y(p.m)).attr('r', 3.5)
-      .style('fill','var(--tracker)').style('opacity',.35);
+      .style('fill','var(--tracker)').style('fill-opacity',.7).style('stroke','var(--surface)').attr('stroke-width', 1);
   }
-  const seg = (arr, cls, color, dash, op) => svg.append('g').selectAll('line.'+cls).data(arr).join('line')
+  const seg = (arr, cls, color, dash) => svg.append('g').selectAll('line.'+cls).data(arr).join('line')
       .attr('x1', d => x(d.start)).attr('x2', d => x(addM(d.start,3)) - 2)
       .attr('y1', d => y(d.v)).attr('y2', d => y(d.v))
       .style('stroke', color).attr('stroke-width', 3).attr('stroke-linecap','round')
-      .attr('stroke-dasharray', dash).style('opacity', op);
-  seg(USCIS.map(([,s,v]) => ({start: new Date(s+'T00:00:00Z'), v})), 'u', 'var(--uscis)', '6 4', d => 1);
-  seg(TRK.map(t => ({start: t.start, v: t.med, n: t.n})), 't', 'var(--tracker)', null, d => d.n >= SMALL ? 1 : .35);
+      .attr('stroke-dasharray', dash);
+  seg(USCIS.map(([,s,v]) => ({start: new Date(s+'T00:00:00Z'), v})), 'u', 'var(--uscis)', () => '6 4');
+  // quarters with too few members are dotted rather than faded, so the line stays visible
+  seg(TRK.map(t => ({start: t.start, v: t.med, n: t.n})), 't', 'var(--tracker)', d => d.n >= SMALL ? null : '0.1 7');
   // hover: nearest quarter column
   const t = tipFor(el);
   svg.append('g').selectAll('rect.hit').data(QSTARTS).join('rect')
@@ -441,6 +470,8 @@ function drawCov(){
     if (d.trk){
       const h = Math.max(2, y(0) - y(d.trk));
       g.append('rect').attr('x', x(d.m) + bw*0.2).attr('width', bw*0.6).attr('y', y(0) - h).attr('height', h).attr('rx', Math.min(2, bw*0.3)).style('fill','var(--tracker)').style('stroke','var(--surface)').attr('stroke-width', 1);
+      // small counts are only a few pixels tall, so a white-ringed dot marks each one
+      g.append('circle').attr('cx', x(d.m) + bw/2).attr('cy', y(0) - h).attr('r', 3.5).style('fill','var(--tracker)').style('stroke','var(--surface)').attr('stroke-width', 1.5);
     }
   }
   const t = tipFor(el);
@@ -486,6 +517,29 @@ function quarterTable(){
     for (const c of [tr.n, f1(tr.med) + ' months', f1(v) + ' months', diff(tr.med - v)]) row.insertCell().textContent = c;
   }
 }
+
+// Members by state they moved to (tracker, read 4 Dec 2026) and UK-born new green cards
+// by state of residence (DHS Yearbook 2024). Top 12 UK-born states; the rest are grouped.
+const STATES = [['California',19,1480],['New York',5,1050],['Texas',8,870],['Florida',4,840],['Massachusetts',5,340],['New Jersey',0,340],['Georgia',2,310],['Illinois',3,290],['North Carolina',5,290],['Washington',5,250],['Virginia',5,240],['Pennsylvania',4,230],['All other states',23,2460]];
+function drawStates(){
+  const el = document.getElementById('state-bars'), tb = document.querySelector('#table-states tbody');
+  const M = d3.sum(STATES, d => d[1]), U = d3.sum(STATES, d => d[2]);
+  const max = d3.max(STATES.slice(0, -1), d => Math.max(d[1]/M, d[2]/U));
+  const pct = v => Math.round(100 * v) + '%';
+  for (const [name, m, u] of STATES){
+    const n = document.createElement('div'); n.className = 'sname'; n.textContent = name;
+    const pair = document.createElement('div'); pair.className = 'spair';
+    for (const [v, color, who] of [[m/M, 'var(--tracker)', 'Members'], [u/U, 'var(--uscis)', 'UK-born']]){
+      const b = document.createElement('div'); b.className = 'sbar';
+      const i = document.createElement('i'); i.style.background = color; i.style.width = (name === 'All other states' ? 0 : 100 * v / max * 0.72) + '%';
+      b.append(i, (name === STATES[0][0] ? who + ' ' : '') + pct(v)); pair.appendChild(b);
+    }
+    el.append(n, pair);
+    const row = tb.insertRow();
+    for (const c of [name, m, pct(m/M), u.toLocaleString('en-US'), pct(u/U)]) row.insertCell().textContent = c;
+  }
+}
+drawStates();
 
 function setMode(dots){
   showDots = dots;
