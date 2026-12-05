@@ -83,7 +83,7 @@ export const EXCLUDE = [
 // Court docket entries (needs: 'docket'). Keep what moves the case; drop
 // housekeeping. SKIP wins over KEEP ("order granting ... pro hac vice").
 export const DOCKET_KEEP = /\b(order|opinion|judgment|memorandum|motion|letter|status report|declaration|notice of appeal|stay|enforce|hearing|conference|transcript|complaint|brief|response|reply|mandate|stipulation)\b/i;
-export const DOCKET_SKIP = /(notice of appearance|appearance|pro hac vice|admission|attorney,|notice to attorney|party modification|certificate of service|substitute counsel|corporate disclosure|summons|clerk'?s notice|filing error|deficien|notice to court|transcript order|set deadlines|usca case number|extension of time|letter from|\*{3}sealed\*{3}|notice of filing under seal|letter motion for leave to file (?:attachments|exhibits|documents?\b|under seal))/i;
+export const DOCKET_SKIP = /(notice of appearance|appearance|pro hac vice|admission|attorney,|notice to attorney|party modification|certificate of service|substitute counsel|corporate disclosure|summons|clerk'?s notice|filing error|deficien|notice to court|transcript order|set deadlines|usca case number|extension of time|letter from|\*{3}sealed\*{3}|notice of filing under seal|transcript of proceedings|official transcript|defective document|scheduling notification|letter motion for leave to file reply|letter motion for leave to file (?:attachments|exhibits|documents?\b|under seal))/i;
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const re = (term) => new RegExp(`(?<![\\w-])${esc(term)}(?![\\w-])`, 'i');
