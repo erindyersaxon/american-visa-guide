@@ -31,7 +31,9 @@ test('the shared data script uses the status line and marks fallback figures', (
 const fileFor = (url) => url.slice(1) + '.html';
 const MEMBER = ['/data/interview-letters', '/data/wait-times', '/data/interviews'];
 const OFFICIAL = ['/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis'];
-const ORDER = ['/data', ...MEMBER, ...OFFICIAL];
+// Escalations is a member page built from Discord posts, not live tracker data,
+// so it sits in the member group but isn't in MEMBER (no live data script).
+const ORDER = ['/data', ...MEMBER, '/data/escalations', ...OFFICIAL];
 
 function checkTopicPage(url, kind) {
   const html = read(fileFor(url));
@@ -39,9 +41,10 @@ function checkTopicPage(url, kind) {
   assert.match(html, /section-nav\.js\?v=[^"]*" data-section="data"/, `${url}: sidebar`);
   assert.match(html, /<body[^>]*class="[^"]*\bhas-snav\b/, `${url}: has-snav`);
   assert.match(html, /class="avg-crumbs"[\s\S]*?href="\/data"/, `${url}: breadcrumb to /data`);
-  const tag = kind === 'members' ? /class="dsx-tag dsx-tag--members"[^>]*>[\s\S]*?From members/ : /class="dsx-tag dsx-tag--official"[^>]*>[\s\S]*?From official reports/;
+  const tag = kind !== 'official' ? /class="dsx-tag dsx-tag--members"[^>]*>[\s\S]*?From members/ : /class="dsx-tag dsx-tag--official"[^>]*>[\s\S]*?From official reports/;
   assert.match(html, tag, `${url}: group tag`);
   assert.match(html, kind === 'members' ? /class="dsx-source" data-live/ : /class="dsx-source">[^<]+</, `${url}: source line`);
+  // kind 'members-static': member data that doesn't load live, so a plain source line
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `${url}: one h1`);
   assert.match(html, /<main data-pagefind-body/, `${url}: searchable`);
   // previous / next follow the sidebar order
@@ -51,6 +54,7 @@ function checkTopicPage(url, kind) {
 }
 
 for (const url of MEMBER) test(`${url} is a member page`, () => checkTopicPage(url, 'members'));
+test('/data/escalations is a member page', () => checkTopicPage('/data/escalations', 'members-static'));
 
 test('member pages hold the sections moved from /data', () => {
   const has = (url, ids) => { const h = read(fileFor(url)); for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${url} #${id}`); };
