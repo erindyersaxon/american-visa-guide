@@ -469,15 +469,22 @@
       rail.scrollTop = current.offsetTop - rail.clientHeight / 2;
     }
 
-    // Get out of the footer's way: hide the rail once the footer's top edge
-    // reaches the rail's bottom edge, show it again on the way back up.
-    // The footer comes from nav.js, so look it up when needed. Scroll events
-    // already arrive at most once a frame, so no extra throttling.
+    // Get out of the footer's way. As the footer rises, the rail gets shorter
+    // (its list scrolls) so it always ends above the footer; once there is
+    // too little room left to be useful it hides, and it comes back on the
+    // way up. The footer comes from nav.js, so look it up when needed. Scroll
+    // events already arrive at most once a frame, so no extra throttling.
+    const FOOTER_GAP = 24;   // space kept between rail and footer
+    const MIN_RAIL = 200;    // shorter than this, the rail hides
     function clearFooter() {
       const footer = document.querySelector('.avg-footer');
       if (!footer) return;
-      const hide = footer.getBoundingClientRect().top < rail.getBoundingClientRect().bottom;
-      rail.classList.toggle('snav-rail--hidden', hide);
+      const railTop = rail.getBoundingClientRect().top;
+      const room = footer.getBoundingClientRect().top - railTop - FOOTER_GAP;
+      // The CSS max-height leaves the same gap at the bottom of the window
+      const cssMax = window.innerHeight - railTop - FOOTER_GAP;
+      rail.style.maxHeight = room < cssMax ? Math.max(room, 0) + 'px' : '';
+      rail.classList.toggle('snav-rail--hidden', room < MIN_RAIL);
     }
     window.addEventListener('scroll', clearFooter, { passive: true });
     window.addEventListener('resize', clearFooter);
