@@ -233,7 +233,7 @@
             { href: '/data/interview-letters', text: 'Interview letters' },
             { href: '/data/wait-times', text: 'Wait times and calculator' },
             { href: '/data/interviews', text: 'Interviews and passports' },
-            { href: '/data/escalations', text: 'What came before I-130 approvals' },
+            { href: '/data/escalations', text: 'I-130 escalations and outcomes' },
           ],
         },
         {
