@@ -60,6 +60,10 @@
   .tvu .chart{position:relative;width:100%;min-height:300px}
   .tvu .sbars{display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center;font-size:14px}
   .tvu .sbars .sname{color:var(--ink);text-align:right}
+  .tvu #cat-bars{grid-template-columns:minmax(0,15rem) 1fr;gap:16px 14px}
+  .tvu #cat-bars .sname{text-align:left;font-weight:500;line-height:1.35}
+  @media (max-width:640px){.tvu #cat-bars{grid-template-columns:1fr;gap:6px}.tvu #cat-bars .spair{margin-bottom:12px}}
+  .tvu .sbars .scodes{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
   .tvu .sbars .spair{display:flex;flex-direction:column;gap:3px;min-width:0}
   .tvu .sbars .sbar{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13px}
   .tvu .sbars .sbar i{display:block;height:10px;border-radius:0 3px 3px 0;min-width:2px}
@@ -285,6 +289,26 @@
   </div>
 </section>
 
+<section id="categories">
+  <h2>Which visas the tracker sees</h2>
+  <p>Almost every member who submitted a timeline is a husband or wife of a U.S. citizen: 237 of the 247 who said which visa they applied for, or 96%. Of all the family visas the London embassy issued, husbands and wives were only about half. London also issues visas to parents and children of U.S. citizens, and in the family preference categories to green card holders' spouses and children, adult sons and daughters, and brothers and sisters. The tracker hears from very few of them.</p>
+  <div class="card">
+    <div class="sbars" id="cat-bars" role="img" aria-label="Paired bars comparing members who submitted a timeline with every family visa London issued. Husbands and wives of U.S. citizens: 96% of members, 55% of all London. Parents of U.S. citizens: 1% of members, 13% of all London. Children under 21 of U.S. citizens: 2% of members, 6% of all London. Other relatives who wait for a visa number: 2% of members, 26% of all London."></div>
+    <div class="legend">
+      <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Members: the 247 London families who submitted a timeline and said which visa they applied for</span>
+      <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>All London: every family visa the embassy issued, October 2023 to February 2026 (6,836, State Department)</span>
+    </div>
+    <details>
+      <summary>Show the numbers</summary>
+      <div class="tablewrap"><table id="table-cats">
+        <thead><tr><th>Who the visa is for</th><th>Members</th><th>Share of members</th><th>All London</th><th>Share of all London</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+    </details>
+  </div>
+  <p>So the tracker's dates are a guide for husbands and wives of U.S. citizens. Parents, children and other relatives go through the same embassy, but the tracker has too few of them to say how long their steps take. Other relatives also wait in line for a visa number first, often for years.</p>
+</section>
+
 <section id="states">
   <h2>Where members settle</h2>
   <p>88 members have told the tracker which state they moved to. They spread across the country much like everyone born in the UK who got a green card in 2024. Five states lead both lists: California, New York, Texas, Florida and Massachusetts. Those five took 47% of members and 51% of UK-born green card holders. California is the top state on both lists.</p>
@@ -312,6 +336,7 @@
     <li>Tracker members chose to share their timelines. The close match suggests they're typical at the I-130 stage, but it doesn't prove they're typical later, at NVC or the embassy.</li>
     <li>Waits are measured from the I-130 priority date to the approval date, in months of 30.4 days. A handful of very short waits are likely upgrades or typing mistakes; they're shown but barely move the median.</li>
     <li>USCIS quarters follow the government's fiscal year, so Q1 is October to December. USCIS can revise a past quarter in a later report, so a quarter's figure here may shift slightly when new reports come out. <a href="/data/methodology#reading-hd">How to read official figures</a> explains more.</li>
+    <li>The category comparison leaves out members who didn't give a category or gave a work-based one, and one direct consular filing. London's counts cover October 2023 to February 2026, the months the State Department has published; most members' cases were decided in 2025 and 2026.</li>
     <li>The state comparison counts different things. DHS counts people by country of birth and the state they live in, whatever embassy they used; the tracker counts London members by the state they moved to. Most members are spouses, while DHS's UK-born figure also includes people who came for work.</li>
     <li>The coverage figures will change once the State Department publishes March 2026 onwards, which is when most tracker approvals happened.</li>
   </ul>
@@ -521,25 +546,42 @@ function quarterTable(){
 // Members by state they moved to (tracker, read 4 Dec 2026) and UK-born new green cards
 // by state of residence (DHS Yearbook 2024). Top 12 UK-born states; the rest are grouped.
 const STATES = [['California',19,1480],['New York',5,1050],['Texas',8,870],['Florida',4,840],['Massachusetts',5,340],['New Jersey',0,340],['Georgia',2,310],['Illinois',3,290],['North Carolina',5,290],['Washington',5,250],['Virginia',5,240],['Pennsylvania',4,230],['All other states',23,2460]];
-function drawStates(){
-  const el = document.getElementById('state-bars'), tb = document.querySelector('#table-states tbody');
-  const M = d3.sum(STATES, d => d[1]), U = d3.sum(STATES, d => d[2]);
-  const max = d3.max(STATES.slice(0, -1), d => Math.max(d[1]/M, d[2]/U));
+// Members by family visa category (tracker, read 4 Dec 2026; London cases with a known
+// family category) and London family immigrant visas issued Oct 2023 to Feb 2026 (State Dept):
+// spouses IR1+CR1, children IR2+CR2+IH3, parents IR5, preference F1, F2A, F2B, F3, F4, FX.
+// A name can be [plain words, visa codes]: the codes show smaller underneath.
+const CATEGORIES = [
+  [['Husbands and wives of U.S. citizens', 'CR1, IR1'], 237, 3732],
+  [['Parents of U.S. citizens', 'IR5'], 2, 858],
+  [['Children under 21 of U.S. citizens', 'IR2, CR2'], 4, 442],
+  [['Other relatives, who wait in line for a visa number', 'F1 to F4: adult sons and daughters, brothers and sisters, and green card holders\' husbands, wives and children'], 4, 1804]];
+
+// Paired bars: members (teal) above an official figure (brown), as shares of each total.
+// The first pair names both series so colour isn't the only cue. A grouped last row
+// ("All other ...") shows its shares without bars.
+function drawPairs(rows, barsId, tableId, officialWho, groupedLast){
+  const el = document.getElementById(barsId), tb = document.querySelector('#' + tableId + ' tbody');
+  const M = d3.sum(rows, d => d[1]), U = d3.sum(rows, d => d[2]);
+  const max = d3.max(groupedLast ? rows.slice(0, -1) : rows, d => Math.max(d[1]/M, d[2]/U));
   const pct = v => Math.round(100 * v) + '%';
-  for (const [name, m, u] of STATES){
-    const n = document.createElement('div'); n.className = 'sname'; n.textContent = name;
+  rows.forEach(([name, m, u], r) => {
+    const grouped = groupedLast && r === rows.length - 1;
+    const [title, codes] = Array.isArray(name) ? name : [name];
+    const n = document.createElement('div'); n.className = 'sname'; n.textContent = title;
+    if (codes){ const c = document.createElement('span'); c.className = 'scodes'; c.textContent = codes; n.appendChild(c); }
     const pair = document.createElement('div'); pair.className = 'spair';
-    for (const [v, color, who] of [[m/M, 'var(--tracker)', 'Members'], [u/U, 'var(--uscis)', 'UK-born']]){
+    for (const [v, color, who] of [[m/M, 'var(--tracker)', 'Members'], [u/U, 'var(--uscis)', officialWho]]){
       const b = document.createElement('div'); b.className = 'sbar';
-      const i = document.createElement('i'); i.style.background = color; i.style.width = (name === 'All other states' ? 0 : 100 * v / max * 0.72) + '%';
-      b.append(i, (name === STATES[0][0] ? who + ' ' : '') + pct(v)); pair.appendChild(b);
+      const i = document.createElement('i'); i.style.background = color; i.style.width = (grouped ? 0 : 100 * v / max * 0.72) + '%';
+      b.append(i, (r === 0 ? who + ' ' : '') + pct(v)); pair.appendChild(b);
     }
     el.append(n, pair);
     const row = tb.insertRow();
-    for (const c of [name, m, pct(m/M), u.toLocaleString('en-US'), pct(u/U)]) row.insertCell().textContent = c;
-  }
+    for (const c of [codes ? `${title} (${codes.split(':')[0]})` : title, m, pct(m/M), u.toLocaleString('en-US'), pct(u/U)]) row.insertCell().textContent = c;
+  });
 }
-drawStates();
+drawPairs(CATEGORIES, 'cat-bars', 'table-cats', 'All London', false);
+drawPairs(STATES, 'state-bars', 'table-states', 'UK-born', true);
 
 function setMode(dots){
   showDots = dots;
