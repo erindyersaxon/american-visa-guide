@@ -2,15 +2,12 @@
    Reader survey banner: a one-line, dismissible invitation to the
    "paid London tier" reader survey on Fillout.
 
-   It is shown only on pages that load this script: the homepage, and
-   the early-stage pages (I-130, NVC, waiting, the delayed-I-130 page, and
-   the I-130/NVC checklists and DS-260/I-864 worksheets), because the
-   survey so far has mostly heard from people who have already finished.
+   It shows on every page: /js/nav.js loads this file (see
+   SURVEY_BANNER_SRC there). Bump the ?v= in nav.js when this changes.
 
-   Include once at the end of <body> on a page:
-     <script src="/js/survey-banner.js?v=20261205c"></script>
-
-   - Placed under the breadcrumb (and the "Part of ..." line, if any).
+   - Placed at <div data-survey-banner> when a page has one (the
+     homepage), else under the breadcrumb (and the "Part of ..." line),
+     else at the top of <main>.
    - Closing it, or clicking through to the survey, stores
      `avg-survey-dismissed` in localStorage so it never comes back.
      That note stays on the visitor's device (see /privacy.html).
@@ -68,10 +65,14 @@
 }
 .avg-survey__close:hover { background: var(--color-tint-strong, #e2e8f0); color: var(--color-ink, #0f172a); }
 .avg-survey__close:focus-visible { outline: 2px solid var(--color-focus, #2e4a7d); outline-offset: 2px; }
+/* pages whose <main> has no padding of its own */
+.avg-survey-wrap { max-width: 1200px; margin: 0 auto 1rem; padding: 1.5rem 24px 0; box-sizing: border-box; }
+.avg-survey-wrap .avg-survey { margin-bottom: 0; }
+@media (max-width: 640px) { .avg-survey-wrap { padding-inline: 16px; } }
 /* homepage: no breadcrumb above it, so give it room under the nav */
 .home-survey { padding-top: 1.5rem; }
 .home-survey .avg-survey { margin-bottom: 0; }
-@media print { .avg-survey, .home-survey { display: none; } }`;
+@media print { .avg-survey, .home-survey, .avg-survey-wrap { display: none; } }`;
 
   function surveyHref() {
     const page = location.pathname.replace(/\.html$/, '') || '/';
@@ -95,7 +96,7 @@
       remember();
       const wrap = box.parentElement;
       box.remove();
-      if (wrap && wrap.classList.contains('home-survey')) wrap.hidden = true;
+      if (wrap && (wrap.classList.contains('home-survey') || wrap.classList.contains('avg-survey-wrap'))) wrap.hidden = true;
     };
     box.querySelector('a').addEventListener('click', close);
     box.querySelector('button').addEventListener('click', close);
@@ -128,7 +129,19 @@
     const box = build();
     if (a.mount) a.mount.replaceWith(box);
     else if (a.after) a.after.insertAdjacentElement('afterend', box);
-    else a.main.insertAdjacentElement('afterbegin', box);
+    else if (parseFloat(getComputedStyle(a.main).paddingLeft) >= 8) a.main.insertAdjacentElement('afterbegin', box);
+    else {
+      // <main> with no padding of its own (About, Privacy, 404): give the
+      // banner the same centred width and breathing room as the content.
+      const wrap = document.createElement('div');
+      wrap.className = 'avg-survey-wrap';
+      // Line it up with the page's heading, which sets the text column.
+      const h1 = a.main.querySelector('h1');
+      const w = h1 ? Math.round(h1.getBoundingClientRect().width) : 0;
+      if (w > 320) wrap.style.maxWidth = `calc(${w}px + 48px)`;
+      wrap.appendChild(box);
+      a.main.insertAdjacentElement('afterbegin', wrap);
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render);

@@ -349,4 +349,15 @@
   } else {
     mount();
   }
+
+  /* Reader survey banner on every page. It lives in its own file, which
+     decides whether to show (closed already, past its end date) and
+     where. To stop it everywhere, set SURVEY_BANNER_SRC to ''. */
+  const SURVEY_BANNER_SRC = '/js/survey-banner.js?v=20261205d';
+  if (SURVEY_BANNER_SRC && !document.querySelector('script[src*="/js/survey-banner.js"]')) {
+    const s = document.createElement('script');
+    s.src = SURVEY_BANNER_SRC;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
 })();
