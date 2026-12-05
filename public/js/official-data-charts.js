@@ -79,12 +79,12 @@
     });
   }
 
-  /* UK-born yearly table: fiscal year, then green cards and citizens */
+  /* Yearly tables: fiscal year, then two series (a, b) in the first two columns */
   function readYears(tableId) {
     var rows = document.querySelectorAll('#' + tableId + ' tbody tr');
     return Array.prototype.map.call(rows, function (tr) {
       var tds = tr.querySelectorAll('td');
-      return { year: tr.querySelector('th').textContent.trim(), lpr: num(tds[0]), natz: num(tds[1]) };
+      return { year: tr.querySelector('th').textContent.trim(), a: num(tds[0]), b: num(tds[1]) };
     });
   }
 
@@ -345,11 +345,12 @@
     xLabels(f, data, slot, function (d) { return d.q; }, function (d) { return d.year; });
   }
 
-  /* UK-born green cards and new citizens, paired columns per fiscal year */
-  function ukChart(host, data) {
+  /* Two series side by side for each fiscal year: s1 first, then s2.
+     names: [s1 name, s2 name] for the tooltip; step: y-axis tick spacing. */
+  function pairedYearsChart(host, data, names, step) {
     var f = frame(host, 260, 40);
-    var max = niceMax(Math.max.apply(null, data.map(function (d) { return Math.max(d.lpr, d.natz); })), 5000);
-    var ticks = []; for (var t = 0; t <= max; t += 5000) ticks.push(t);
+    var max = niceMax(Math.max.apply(null, data.map(function (d) { return Math.max(d.a, d.b); })), step);
+    var ticks = []; for (var t = 0; t <= max; t += step) ticks.push(t);
     yAxis(f, max, ticks, compact);
     var slot = f.iw / data.length;
     var bw = Math.min(16, (slot - 8) / 2);
@@ -357,14 +358,14 @@
     data.forEach(function (d, i) {
       var x0 = f.pad.left + slot * i + (slot - bw * 2 - 2) / 2;
       var base = f.pad.top + f.ih;
-      var hL = (d.lpr / max) * f.ih, hN = (d.natz / max) * f.ih;
+      var hA = (d.a / max) * f.ih, hB = (d.b / max) * f.ih;
       var g = el('g', { class: 'od-hit' }, f.svg);
       el('rect', { x: f.pad.left + slot * i, y: f.pad.top, width: slot, height: f.ih, class: 'od-hitarea' }, g);
-      el('path', { d: columnPath(x0, base - hL, bw, hL, true), class: 'od-mark', style: 'fill: var(--viz-s1)' }, g);
-      el('path', { d: columnPath(x0 + bw + 2, base - hN, bw, hN, true), class: 'od-mark', style: 'fill: var(--viz-s2)' }, g);
+      el('path', { d: columnPath(x0, base - hA, bw, hA, true), class: 'od-mark', style: 'fill: var(--viz-s1)' }, g);
+      el('path', { d: columnPath(x0 + bw + 2, base - hB, bw, hB, true), class: 'od-mark', style: 'fill: var(--viz-s2)' }, g);
       bindHover(g, host, 'Fiscal year ' + d.year, [
-        { key: '--viz-s1', value: fmt(d.lpr), name: 'new green card holders' },
-        { key: '--viz-s2', value: fmt(d.natz), name: 'new US citizens' }
+        { key: '--viz-s1', value: fmt(d.a), name: names[0] },
+        { key: '--viz-s2', value: fmt(d.b), name: names[1] }
       ]);
     });
     // Two-digit years fit narrow screens; the table has the full years
@@ -390,7 +391,10 @@
     if (qu && qd.length) queueChart(qu, qd);
     var uk = document.getElementById('od-chart-uk');
     var ud = readYears('od-uk-table');
-    if (uk && ud.length) ukChart(uk, ud);
+    if (uk && ud.length) pairedYearsChart(uk, ud, ['new green card holders', 'new US citizens'], 5000);
+    var tr = document.getElementById('od-chart-trend');
+    var td = readYears('od-trend-table');
+    if (tr && td.length) pairedYearsChart(tr, td, ['immigrant visas issued at London', 'visas for UK-born immediate relatives, worldwide'], 1000);
   }
 
   function init() {
