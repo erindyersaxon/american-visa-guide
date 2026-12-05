@@ -40,6 +40,15 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "af094891fb",
+      "date": "2026-12-04",
+      "type": "official",
+      "source": "CLINIC v. Rubio (S.D.N.Y.)",
+      "title": "Government tells the court how far reconsideration of pause refusals has got",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-147",
+      "note": "Answering the judge’s six questions (ECF 147, sworn declaration of John Armstrong of the Bureau of Consular Affairs), the government says posts were told of the ruling verbally on 22–23 August and in writing only on 10 September (cable 26 STATE 88862), and now puts pause refusals at about 44,274, up from its earlier estimate of 43,000. As of 3 December, 6,106 had a new decision: 3,932 approved and 2,174 refused again, including 221(g) refusals for documents, medicals or extra vetting; it could not give reliable interview figures and could not say what individual applicants were told. See [the nationality visa pause, struck down](/interview/visa-pause#since)."
+    },
+    {
       "id": "nvc-slowdown-2026-12",
       "date": "2026-12-01",
       "type": "official",
