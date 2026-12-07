@@ -146,8 +146,8 @@
 <footer class="avg-footer" role="contentinfo">
   <div class="avg-footer__container">
     <div class="avg-footer__note">
-      <p class="avg-footer__note-hd"><strong>Not legal advice</strong></p>
-      <p>This page is based on published government sources, court filings and community experience. It is not legal advice, and your situation may differ. If you have complex circumstances, such as prior public benefits use, gaps in employment, or a medical condition, consider consulting an immigration attorney affiliated with the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association</a> before you act.</p>
+      <p class="avg-footer__note-hd"><strong>Disclaimer</strong></p>
+      <p>The information provided on this website is for general educational and informational purposes only and does not constitute legal advice. Immigration policies, fees, and USCIS processing times change frequently and may not reflect the most current developments. Reading this content does not create an attorney-client relationship. You should consult a qualified immigration attorney or <a href="https://www.justice.gov/eoir/recognition-accreditation-roster-reports" target="_blank" rel="noopener noreferrer">accredited representative</a> regarding your specific immigration situation before taking action. You can find an immigration attorney through the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a>.</p>
     </div>
     <div class="avg-footer__cols">
       <div>
