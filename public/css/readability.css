@@ -250,3 +250,51 @@ li > .src__kind:first-child { margin-right: 0.4em; }
   .correction dl { grid-template-columns: 1fr; gap: 0.25rem; }
   .correction dd + dt { margin-top: 0.5rem; }
 }
+
+/* Footnotes: a small superscript number in the text, notes at the foot of
+   the page. Official and member sources share one plain style so neither
+   leads the reading. Markup: <sup class="fn"><a id="fnref-1"
+   href="#fn-1" aria-describedby="notes-title">1</a></sup> and an
+   <ol class="footnotes"> of <li id="fn-1"> with a .fn-back link. */
+sup.fn {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+  margin-left: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+sup.fn a,
+main sup.fn a {
+  color: var(--color-ink-muted);
+  text-decoration: none;
+  padding: 0 0.15em;
+}
+
+sup.fn a:hover,
+sup.fn a:focus-visible { color: var(--color-ink); text-decoration: underline; }
+
+.page-notes {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-mid);
+}
+
+.page-notes h2 { font-size: 1.05rem; margin: 0 0 0.25rem; }
+.page-notes > p { font-size: 14px; color: var(--color-ink-muted); margin: 0 0 0.75rem; }
+
+ol.footnotes {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-ink-soft);
+  padding-left: 1.5rem;
+  margin: 0;
+}
+
+ol.footnotes li { margin-bottom: 0.4rem; scroll-margin-top: 5rem; }
+ol.footnotes li:target { background: var(--color-card); outline: 1px solid var(--color-border-mid); }
+.fn-back { margin-left: 0.3em; text-decoration: none; }
+
+@media print {
+  .fn-back { display: none; }
+}
