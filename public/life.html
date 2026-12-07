@@ -199,6 +199,8 @@
   .tl-section{margin-bottom:64px}
   .tl-h2{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1.25;color:var(--white);margin:0 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;scroll-margin-top:80px}
   .tl-when{font-family:var(--font-ui);font-size:13px;font-weight:700;color:var(--color-on-ink);background:var(--accent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  /* readability.css forces "h2 span" to inherit the heading colour; keep the pill text light */
+  .tl-h2 .tl-when{color:var(--color-on-ink) !important}
   .tl-intro{font-size:17px;line-height:1.6;color:color-mix(in srgb, var(--color-ink) 85%, transparent);margin:0 0 16px}
   .content-section .tl-h3,.tl-h3{font-family:var(--font-ui);font-size:15px;font-weight:700;color:var(--white);margin:24px 0 8px}
   .due-tag{display:inline-block;font-size:12px;font-weight:700;color:var(--color-danger);background:var(--color-danger-bg);border:1px solid var(--color-danger-line);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}
