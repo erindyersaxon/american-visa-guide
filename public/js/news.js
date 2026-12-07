@@ -40,6 +40,51 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "9d49d76786",
+      "date": "2026-12-07",
+      "type": "community",
+      "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
+      "title": "London this week: 30 November – 7 December. One new interview letter reported",
+      "url": "",
+      "note": "One IR-1 applicant reported a first interview letter on Reddit, the first report of one since July. Booking is otherwise still very hard. These are member reports, not an embassy announcement.",
+      "period": {
+        "from": "2026-11-30",
+        "to": "2026-12-07"
+      },
+      "points": [
+        {
+          "label": "Interview letters",
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. June DQs and others have nothing yet, so the site’s scheduling dates are unchanged until members report it in their timelines."
+        },
+        {
+          "label": "Booking and reschedules",
+          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March."
+        },
+        {
+          "label": "Outcomes",
+          "text": "An EB-3 applicant rebooked from 25 November was interviewed on 1 December and had the visa back by 4 December."
+        }
+      ],
+      "sources": [
+        {
+          "label": "London Interview movement - IR1 first interview date",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/"
+        },
+        {
+          "label": "US Embassy London – IR1/CR1 interview appointment availability issues",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yaihf3/us_embassy_london_ir1cr1_interview_appointment/"
+        },
+        {
+          "label": "Appointment Rescheduled (London)",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yck5ec/appointment_rescheduled_london/"
+        },
+        {
+          "label": "K-1 Visa London – Document Review with Missing Documents",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1ydvf9p/k1_visa_london_document_review_with_missing/"
+        }
+      ]
+    },
+    {
       "id": "af094891fb",
       "date": "2026-12-04",
       "type": "official",
