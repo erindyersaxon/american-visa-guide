@@ -81,7 +81,7 @@ test('no page links to a section at its old address', () => {
 });
 
 test('child pages: every same-page link has a target, and footnotes pair up', () => {
-  for (const kid of Object.values(CHILDREN).flat().filter((k) => !k.endsWith('/rfe'))) {
+  for (const kid of Object.values(CHILDREN).flat()) {
     const html = read(fileOf(kid));
     const here = ids(html);
     for (const m of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(here.has(m[1]), `${kid}: #${m[1]}`);
