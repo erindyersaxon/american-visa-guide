@@ -93,3 +93,18 @@ test('the data section lists its pages in the agreed groups', () => {
   assert.deepEqual(s.groups[2].links.map((l) => l.text), ['I-130s across the US', 'London and worldwide family visa data', "Do members' waits match USCIS?", 'UK-born green card holders and new citizens']);
   assert.equal(linksOf('data')[10], 'https://forms.fillout.com/t/dTRqnkx9uxus');
 });
+
+// Stage pages: text on the left, "On this page" and "Related tools" in a
+// rail on the right (section-nav.js, mountPageRail). The /guide overview
+// keeps the left sidebar, because it is the list of stages itself.
+test('every guide page except the overview uses the right-hand rail', () => {
+  for (const { url, html } of ALL) {
+    if (url.split('/')[1] !== 'guide') continue;
+    const body = (html.match(/<body[^>]*class="([^"]*)"/) || [])[1] || '';
+    if (url === '/guide') {
+      assert.doesNotMatch(body, /\bhas-srail\b/, '/guide keeps the left sidebar');
+    } else {
+      assert.match(body, /\bhas-srail\b/, `${url}: body.has-srail`);
+    }
+  }
+});

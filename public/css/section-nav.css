@@ -437,3 +437,117 @@ body.has-snav .wrap {
 @media print {
   .related-tools { display: none; }
 }
+
+/* ------------------------------------------------------------------
+   Stage pages (body.has-srail): text on the left, a rail on the right
+   with "On this page" and "Related tools", like an HKS Hub article.
+   The section list lives in the "In this section" fold-out at every width.
+   ------------------------------------------------------------------ */
+:root {
+  --srail-width: 280px;
+  --srail-gap: 56px;
+  /* The page column: 1120px, or the window less 24px each side. At 1440px
+     wide that leaves the text about 780px, near 80 characters a line. */
+  --srail-frame: min(1120px, calc(100vw - 48px));
+}
+
+.srail { display: none; }
+
+@media (min-width: 1100px) {
+  body.has-srail .snav-fold { display: block; }
+
+  body.has-snav.has-srail .wrap {
+    margin-left: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  body.has-snav.has-srail .wrap > main {
+    margin-left: calc((100vw - var(--srail-frame)) / 2);
+    margin-right: 0;
+    max-width: calc(var(--srail-frame) - var(--srail-width) - var(--srail-gap));
+    padding-left: 0;
+  }
+
+  .srail {
+    display: block;
+    position: fixed;
+    top: calc(var(--sticky-offset, 64px) + 40px);
+    right: calc((100vw - var(--srail-frame)) / 2);
+    z-index: 10;
+    width: var(--srail-width);
+    max-height: calc(100vh - var(--sticky-offset, 64px) - 56px);
+    overflow-y: auto;
+    padding: 2px 4px 2px 2px;
+    box-sizing: border-box;
+    font-family: var(--snav-font);
+    transition: opacity 0.2s ease, visibility 0.2s;
+  }
+  .srail--hidden { opacity: 0; visibility: hidden; }
+
+  /* The rail carries these on wide screens */
+  body.has-srail main div.toc,
+  body.has-srail main .related-tools,
+  body.has-srail .contents-fab { display: none !important; }
+}
+
+.srail-hd {
+  margin: 0 0 10px;
+  font-family: var(--snav-font);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--snav-strong);
+}
+
+.srail-toc ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-left: 1px solid var(--snav-border-soft);
+}
+.srail-toc a {
+  display: block;
+  margin-left: -1px;
+  padding: 6px 0 6px 14px;
+  border-left: 3px solid transparent;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--snav-text);
+  text-decoration: none;
+}
+.srail-toc a:hover { color: var(--snav-strong); text-decoration: underline; }
+.srail-toc a[aria-current="true"] {
+  border-left-color: var(--color-mark);
+  color: var(--snav-strong);
+  font-weight: 600;
+}
+
+.srail-related {
+  margin-top: 24px;
+  padding: 18px 20px;
+  background: var(--color-tint);
+  border-radius: 0.5rem;
+}
+.srail-related ul { list-style: none; margin: 0; padding: 0; }
+.srail-related li + li { margin-top: 12px; }
+.srail-related a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--snav-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.srail-related span {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--snav-text);
+}
+.srail a:focus-visible {
+  outline: 3px solid var(--snav-strong);
+  outline-offset: 2px;
+}
+
+@media print { .srail { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .srail { transition: none; } }
