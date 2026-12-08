@@ -7,7 +7,9 @@
    it, keeping the fragment so the reader lands on the same spot. Section
    ids go to the bare page. #i130 and #after-interview never existed on
    the old page but were linked from elsewhere, so they are mapped too.
-   #overview, #visa-ir, #visa-f and #interview-cancellations stay here.
+   #overview, #visa-ir and #visa-f stay here. #interview-cancellations
+   was the live notice's anchor; the hub no longer shows that notice
+   (December 2026), so it goes to the weekly London updates on /news.
 
    Generated from the Phase 0 baseline of guide.html. Load in <head>,
    not deferred, so the hop happens before the hub renders.
@@ -52,7 +54,9 @@
     'id-me-account': '/guide/interview-letter#id-me-account',
     'il-drops-paused': '/guide/waiting#il-drops-paused',
     'public-charge-statement': '/guide/waiting#public-charge-statement',
-    'life': '/life'
+    'life': '/life',
+    'interview-cancellations': '/news',
+    'documents': '/tools'
   };
   function go() {
     var target = MAP[decodeURIComponent(location.hash.slice(1))];

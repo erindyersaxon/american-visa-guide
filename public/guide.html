@@ -13,13 +13,13 @@
 <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
 <script src="/js/nav.js?v=20261207disc3" defer></script>
 <!-- Legacy /guide#<stage> deep links → /guide/<stage> (fragments never reach the server) -->
-<script src="/js/guide-anchors.js?v=20261208split"></script>
-<link rel="stylesheet" href="/css/guide-article.css?v=20261208split">
+<script src="/js/guide-anchors.js?v=20261208hub"></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208white">
 <script src="/js/section-nav.js?v=20261208split" data-section="guide" defer></script>
 </head>
-<body class="has-snav">
+<body class="has-snav has-srail">
 
 <!-- Nav -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -27,260 +27,146 @@
 
 <div class="wrap">
 
+  <!-- Main: the handbook outline. Wait times live on / and /data/how-long, the
+       London update on / and /news; this page does not repeat them. -->
+  <main data-pagefind-body class="main guide-article guide-hub" id="main-content">
 
-  <!-- Main -->
-  <main data-pagefind-body class="main guide-article" id="main-content">
-    <div class="page-hero page-hero--compact">
-      <h1 class="page-hero-h1">Your visa, <span>step by step</span></h1>
-      <p class="page-dates">Last reviewed <time datetime="2026-09-27">27 September 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-11-30">30 November 2026</time></p>
-      <p class="page-hero-sub">Every stage of a US family immigrant visa through the London embassy, in order. Find the stage you are at and start there. Written from community experience: members’ own timelines and reports, checked against the rules. Each stage page ends with its notes. <a href="/about/editorial-policy#sources">How we source pages</a>.</p>
-    </div>
+    <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Guide</li></ol></nav>
 
-    <div data-live-notice="full"></div>
+    <header class="article-header">
+    <h1>Your visa, step by step</h1>
+    <p class="page-dates">Last reviewed <time datetime="2026-12-08">8 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-08">8 December 2026</time></p>
+    <p class="child-lead">US family immigrant visas through the US Embassy London, from the I-130 petition to US entry. Members’ timelines and reports, checked against the rules. <a href="/about/editorial-policy#sources">How we source pages</a>.</p>
+    </header>
 
-
-    <!-- Table of contents -->
-    <section class="section hub-toc" id="stages" aria-labelledby="stages-title">
-      <h2 class="section-title" id="stages-title">The stages, in order</h2>
-      <p class="text-muted">Each stage has its own page. At the top: where you are, what to do first, an action list and the documents you need.</p>
-      <p id="documents" class="text-muted">For every stage: <a href="/tools/master-checklist">master checklist</a>, <a href="/tools/workbook">master workbook</a>, and everything else in <a href="/tools">Tools</a>.</p>
-      <p>Filing now? See <a href="/data/how-long">how long it will take</a>.</p>
-      <table class="hub-toc-table">
-        <thead><tr><th scope="col">Stage</th><th scope="col">What happens</th><th scope="col">Typical wait</th><th scope="col">Your documents</th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/i130">1 · USCIS / I-130</a></th>
-            <td data-label="What happens">Prove the relationship to USCIS</td>
-            <td data-label="Typical wait">Moving slowly after a nine-month stall, per community tracking (USCIS has not acknowledged a pause). In November 2026 the front of the line reached priority dates of around 6 March 2025. IR petitions filed after that date have waited 20+ months. For the latest, see <a href="/news">embassy and visa news</a>. See <a href="/guide/delayed-i130">escalation options</a></td>
-            <td data-label="Your documents"><a href="/tools/checklist-i130">I-130 checklist</a>, <a href="/I-130_Visual.png">category overview</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/delayed-i130">If your I-130 is delayed</a></th>
-            <td data-label="What happens">Only if your I-130 is well past processing times: how to push USCIS to decide</td>
-            <td data-label="Typical wait">—</td>
-            <td data-label="Your documents"><a href="/guide/delayed-i130">Remedies guide</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/crba">If your child is already a US citizen (CRBA)</a></th>
-            <td data-label="What happens">Only if your child was born a US citizen: a CRBA and passport instead of a visa</td>
-            <td data-label="Typical wait">~4 weeks</td>
-            <td data-label="Your documents">—</td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/nvc">2 · NVC</a></th>
-            <td data-label="What happens">Fees, DS-260, financial and civil documents</td>
-            <td data-label="Typical wait">Review about 74 days behind (30 November 2026)</td>
-            <td data-label="Your documents"><a href="/tools/checklist-nvc">NVC checklist</a>, <a href="/tools/worksheet-i864">I-864 worksheet</a>, <a href="/tools/worksheet-ds260">DS-260 worksheet</a>, <a href="/tools/i864-household">I-864 household calculator</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/waiting">3 · Waiting for the interview letter</a></th>
-            <td data-label="What happens">The queue, and how to use the wait</td>
-            <td data-label="Typical wait">77-day average; drops currently stopped</td>
-            <td data-label="Your documents"><a href="/public-charge">Public charge</a>, <a href="/interview/221g">221(g)</a>, <a href="/data">data tracker</a>, <a href="/tools/checklist-binder">binder checklist</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/interview-letter">4 · Interview Letter (IL) received</a></th>
-            <td data-label="What happens">Book the medical, register your interview on AIS, and update tax documents</td>
-            <td data-label="Typical wait">Interview ~2 months after the IL</td>
-            <td data-label="Your documents"><a href="/tools/checklist-medical">Medical checklist</a>, <a href="/interview/dates">date checker</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/medical">5 · Medical</a></th>
-            <td data-label="What happens">The medical at one London clinic, then the <a href="/guide/medical#doc-check-cancelled">same-day embassy document check</a></td>
-            <td data-label="Typical wait">1 day in London; at least 10 working days before interview</td>
-            <td data-label="Your documents"><a href="/tools/checklist-medical">Medical checklist</a>, <a href="/tools/checklist-binder">binder checklist</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/interview">6 · Interview</a></th>
-            <td data-label="What happens">The embassy appointment</td>
-            <td data-label="Typical wait">20–40 minutes, a recent shift; 1.5–4.5 hours in the embassy</td>
-            <td data-label="Your documents"><a href="/interview">Start here</a>, <a href="/tools/checklist-interview">interview checklist</a>, <a href="/interview/questions">question bank</a>, <a href="/interview/dates">date checker</a>, <a href="/interview/reinterview">re-interview</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/after-interview">7 · After the interview</a></th>
-            <td data-label="What happens">Outcomes, passport return, fees</td>
-            <td data-label="Typical wait">~4–11 days for the passport</td>
-            <td data-label="Your documents"><a href="/interview/221g">221(g)</a>, <a href="/interview/visa-pause">visa pause</a>, <a href="/data">data tracker</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/before-you-leave">8 · Before you leave the UK</a></th>
-            <td data-label="What happens">HMRC, student loans, NI, ISAs</td>
-            <td data-label="Typical wait">—</td>
-            <td data-label="Your documents"><a href="/tools/workbook">Workbook</a>, <a href="/downloads/american-visa-guide-master-workbook.xlsx">spreadsheet</a></td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/guide/us-entry">9 · US entry</a></th>
-            <td data-label="What happens">Port of entry and green card</td>
-            <td data-label="Typical wait">Green card up to 90 days</td>
-            <td data-label="Your documents">—</td>
-          </tr>
-          <tr>
-            <th scope="row" data-label="Stage"><a href="/life">10 · Life in the USA</a></th>
-            <td data-label="What happens">Banking, tax, settling</td>
-            <td data-label="Typical wait">—</td>
-            <td data-label="Your documents">—</td>
-          </tr>
+    <section class="hub-sec" id="overview" aria-labelledby="overview-title">
+      <h2 id="overview-title">Is this guide for you?</h2>
+      <p>The guide covers the family categories below. Find the relative you are filing for.<sup class="fn"><a id="fnref-1" href="#fn-1" aria-describedby="notes-title">1</a></sup></p>
+      <table class="article-table wrap-table hub-cats">
+        <caption class="sr-only">Family immigrant visa categories covered by this guide</caption>
+        <thead><tr><th scope="col">Visa</th><th scope="col">Who it is for</th><th scope="col">Yearly cap</th></tr></thead>
+        <tbody id="visa-ir">
+          <tr><th scope="row">IR1 / CR1</th><td>Spouse of a US citizen</td><td>No</td></tr>
+          <tr><th scope="row">IR2 / CR2</th><td>Unmarried child under 21 of a US citizen</td><td>No</td></tr>
+          <tr><th scope="row">IR5</th><td>Parent of a US citizen aged 21 or over</td><td>No</td></tr>
+        </tbody>
+        <tbody id="visa-f">
+          <tr><th scope="row">F1</th><td>Unmarried son or daughter, 21 or over, of a US citizen</td><td>Yes</td></tr>
+          <tr><th scope="row">F2A</th><td>Spouse, or unmarried child under 21, of a green card holder</td><td>Yes</td></tr>
+          <tr><th scope="row">F2B</th><td>Unmarried son or daughter, 21 or over, of a green card holder</td><td>Yes</td></tr>
+          <tr><th scope="row">F3</th><td>Married son or daughter of a US citizen</td><td>Yes</td></tr>
+          <tr><th scope="row">F4</th><td>Brother or sister of a US citizen aged 21 or over</td><td>Yes</td></tr>
         </tbody>
       </table>
+      <ul>
+        <li><strong>Spouses:</strong> married under 2 years on the day you enter the US, you get a 2-year conditional green card (CR1). Married 2 years or more, a 10-year card (IR1). <a href="/guide/us-entry#two-year-card">Two-year or ten-year card</a> explains the rule.</li>
+        <li><strong>Categories with a yearly cap:</strong> your priority date must be current in the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" target="_blank" rel="noopener noreferrer">Visa Bulletin</a> before NVC starts work, and that can take years. After that, you follow the same stages. Wait times on the <a href="/data">data pages</a> describe IR cases.</li>
+        <li><strong>Your child was born a US citizen:</strong> they need a <a href="/guide/crba">CRBA and a US passport</a>, not a visa.</li>
+      </ul>
+      <p>The guide does not cover adjustment of status, for a relative already in the US. <a href="/guide/i130/filing#dcf-london">Filing the I-130</a> summarises who can file at the London embassy (Direct Consular Filing), but the guide does not follow those cases.</p>
+      <p>The documents each category files with are in the <a href="/tools/checklist-i130#family">I-130 checklist</a>.</p>
+    </section>
+
+    <section class="hub-sec" id="stages" aria-labelledby="stages-title">
+      <h2 id="stages-title">Stages and their pages</h2>
+      <p>Each stage page opens with where you are, what to do first and an action list. For a timeline, see <a href="/data/how-long">How long will it take?</a></p>
+      <ol class="hub-stages">
+        <li>
+          <a class="hub-stages__stage" href="/guide/i130">USCIS / I-130</a>
+          <span class="hub-stages__desc">The petitioner proves the family relationship to USCIS.</span>
+          <ul class="hub-stages__pages" aria-label="Stage 1 pages">
+            <li><a href="/guide/i130/evidence">Evidence for your I-130</a></li>
+            <li><a href="/guide/i130/filing">Filing the I-130</a></li>
+            <li><a href="/guide/i130/while-you-wait">While USCIS reviews it</a></li>
+            <li><a href="/guide/i130/rfe">If you get an RFE</a></li>
+            <li><a href="/guide/i130/petitioner-interview">Petitioner interview</a></li>
+            <li><a href="/guide/i130/mistakes-and-denials">Mistakes and denials</a></li>
+            <li><a href="/guide/delayed-i130">If your I-130 is delayed</a></li>
+          </ul>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-i130">I-130 checklist</a>, <a href="/tools/relationship-evidence">relationship evidence template</a>, <a href="/I-130_Visual.png">category overview (image)</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/nvc">National Visa Center (NVC)</a>
+          <span class="hub-stages__desc">Pay the fees, file the DS-260 and upload your financial and civil documents until NVC marks the case documentarily qualified (DQ).</span>
+          <ul class="hub-stages__pages" aria-label="Stage 2 pages">
+            <li><a href="/guide/nvc/financial">Steps 4 and 5: I-864 and finances</a></li>
+            <li><a href="/guide/nvc/documents">Steps 6 to 9: DS-260 and documents</a></li>
+            <li><a href="/guide/nvc/dq">Step 10: DQ</a></li>
+          </ul>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-nvc">NVC checklist</a>, <a href="/tools/worksheet-i864">I-864 worksheet</a>, <a href="/tools/worksheet-ds260">DS-260 worksheet</a>, <a href="/tools/i864-household">I-864 household calculator</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/waiting">Waiting for the interview letter</a>
+          <span class="hub-stages__desc">How London’s queue works, and what to prepare while you wait.</span>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-binder">binder checklist</a>, <a href="/data">data tracker</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/interview-letter">Interview letter (IL) received</a>
+          <span class="hub-stages__desc">Book the medical, register your interview on AIS and update your tax documents.</span>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-medical">medical checklist</a>, <a href="/interview/dates">interview date checker</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/medical">Medical exam</a>
+          <span class="hub-stages__desc">The exam at the London clinic, then the <a href="/guide/medical#doc-check-cancelled">same-day embassy document check</a>.</span>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-medical">medical checklist</a>, <a href="/tools/checklist-binder">binder checklist</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/interview">Embassy interview</a>
+          <span class="hub-stages__desc">The appointment at the embassy. First, rescheduled or called back: <a href="/interview">Interview: start here</a> sorts the steps for your case.</span>
+          <ul class="hub-stages__pages" aria-label="Stage 6 pages">
+            <li><a href="/interview/questions">Interview question bank</a></li>
+            <li><a href="/interview/reinterview">Called back for a re-interview</a></li>
+          </ul>
+          <p class="hub-stages__tools">Tools: <a href="/tools/checklist-interview">interview day checklist</a>, <a href="/interview/dates">interview date checker</a></p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/after-interview">After the interview</a>
+          <span class="hub-stages__desc">The possible outcomes, getting your passport back, and the USCIS Immigrant Fee.</span>
+          <ul class="hub-stages__pages" aria-label="Stage 7 pages">
+            <li><a href="/interview/221g">If you were handed a 221(g)</a></li>
+            <li><a href="/interview/visa-pause">The nationality visa pause</a></li>
+          </ul>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/before-you-leave">Before you leave the UK</a>
+          <span class="hub-stages__desc">HMRC, student loans, National Insurance and ISAs.</span>
+          <p class="hub-stages__tools">Tools: <a href="/tools/workbook">master workbook</a> (<a href="/downloads/american-visa-guide-master-workbook.xlsx">spreadsheet</a>)</p>
+        </li>
+        <li>
+          <a class="hub-stages__stage" href="/guide/us-entry">US entry</a>
+          <span class="hub-stages__desc">The port of entry, your green card and your Social Security number.</span>
+        </li>
+      </ol>
+      <p class="hub-stages__after">After you land: <a href="/life">Life in the USA</a> covers your first weeks and first year: banking, tax, health cover and settling in.</p>
       <div data-glossary></div>
     </section>
 
-    <!-- Overview -->
-    <section class="section" id="overview">
-
-      <div class="section-header">
-        <div>
-          <div class="section-number">Overview</div>
-          <h2 class="section-title" id="overview-title">What this guide covers</h2>
-        </div>
-      </div>
-
-      <p>This guide covers consular processing of US family-based immigrant visas through the US Embassy in London. It covers IR and F visa categories for spouses (IR-1/CR-1), children (IR-2), parents (IR-5), and family preference (F visas).</p>
-
-      <div class="callout callout-info">
-        <div class="callout-title">Core principle</div>
-        <p>This process rewards overpreparation. When in doubt, follow the strictest reading of official guidance. Prepare more than the minimum evidence before you file, so nothing is missing when someone checks. After a 221(g), the opposite applies: send exactly what the sheet asks for.</p>
-      </div>
-
-      <h3>What this guide does not cover</h3>
-      <ul>
-        <li><strong>Local I-130 / DCF filing</strong>: used when a US citizen resides in the UK and meets exceptional criteria</li>
-        <li><strong>Adjustment of Status (AOS)</strong>: used when the beneficiary is already inside the United States</li>
+    <section class="hub-sec" id="across-stages" aria-labelledby="across-stages-title">
+      <h2 id="across-stages-title">Topics across stages</h2>
+      <ul class="hub-topics">
+        <li><a href="/interview/221g">Avoiding a 221(g)</a><span>How to prevent the green refusal sheet at each stage, and how to resolve one.</span></li>
+        <li><a href="/interview/221g/domicile">Petitioner domicile</a><span>Whether the petitioner has a US domicile, and the evidence that shows it.</span></li>
+        <li><a href="/public-charge">Public charge</a><span>What the officer weighs, the written statement and its template.</span></li>
+        <li><a href="/news">Embassy and visa news</a><span>Court rulings, State Department cables and weekly London updates.</span></li>
+        <li><a href="/data">Data tracker</a><span>Community wait times and outcomes at London, and official national figures.</span></li>
+        <li><a href="/glossary">Glossary</a><span>Every form, agency and abbreviation on this site, in plain language.</span></li>
       </ul>
-
-      <h3>Visa categories at a glance</h3>
-      <p><strong>Immediate Relative (IR)</strong> visas have no annual cap: once USCIS approves the I-130, the case moves straight to NVC. <strong>Family Preference (F)</strong> visas have yearly limits. Your priority date must be current on the monthly <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" target="_blank" rel="noopener noreferrer">Visa Bulletin</a> before NVC starts work, and that can take years. After that, every category follows the same London process in this guide. The wait times on the <a href="/data">data page</a> describe IR cases.</p>
-
-      <div class="sub-controls">
-        <button class="sub-ctrl" onclick="subAccGroup('visa-cats', true)">Expand all</button>
-        <button class="sub-ctrl" onclick="subAccGroup('visa-cats', false)">Collapse all</button>
-      </div>
-      <div class="sub-acc-item" id="visa-ir" data-sub-group="visa-cats">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="visa-ir-body" onclick="toggleSubAcc('visa-ir')">
-          <span class="sub-acc-label">Immediate Relatives (IR), no annual cap: CR1, IR1, IR2, IR5</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="visa-ir-body">
-          <div class="sub-acc-content">
-            <div class="card-grid">
-              <div class="callout callout-info">
-                <div class="callout-title">CR1</div>
-                <p>Spouse of US citizen, married <strong>&lt;2 years</strong> at US entry. Conditional green card, valid 2 years. Requires I-751 to remove conditions before permanent residency and citizenship eligibility.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> see the CR1 and IR1 note below the cards.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-spouse-or-fiance-k-1-.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">IR1</div>
-                <p>Spouse of US citizen, married <strong>≥2 years</strong> at US entry. Green card valid 10 years. No I-751 required. A CR1 automatically converts to IR1 if the marriage crosses 2 years before entry.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> see the CR1 and IR1 note below the cards.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-spouse-or-fiance-k-1-.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">IR2</div>
-                <p>Unmarried child under 21 of a US citizen. Child must not be a US citizen at birth (if so, CRBA applies instead). Can be CR2 (parents married &lt;2 years at entry) or IR2 (≥2 years).</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Child's birth certificate naming both parents. If stepchild: marriage certificate of petitioner and biological parent. If biological parent is not the petitioner: evidence of legal custody or relationship. Proof of petitioner's US citizenship.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-child.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">IR5</div>
-                <p>Parent of a US citizen, where the petitioner is <strong>21 or older</strong>. No annual cap. Green card valid 10 years. The US citizen child files the I-130 as the petitioner.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Petitioner's birth certificate naming the parent being sponsored. Proof of petitioner's US citizenship. If sponsoring a stepparent: marriage certificate of biological parent and stepparent, plus evidence that the marriage occurred before the petitioner turned 18.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-parent.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-            </div>
-            <div class="callout callout-good">
-              <div class="callout-title">CR1 and IR1: evidence, and when the category is set</div>
-              <p><strong>Evidence at filing:</strong> spouse petitions get the closest scrutiny, and USCIS is assessing fraud risk. Weak financial integration is the most common gap. Include joint accounts, a lease or mortgage in both names, insurance naming each other, tax returns (joint preferred), dated photos over time, and travel and communication records.</p>
-              <p>The category is set at US entry, not at I-130 approval. Carry your original marriage certificate when entering. If your marriage crosses the 2-year mark before you enter, bring proof of that. The same applies to CR2/IR2 for children.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="sub-acc-item" id="visa-f" data-sub-group="visa-cats">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="visa-f-body" onclick="toggleSubAcc('visa-f')">
-          <span class="sub-acc-label">Family Preference (F): subject to annual caps (F1, F2A, F2B, F3, F4)</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="visa-f-body">
-          <div class="sub-acc-content">
-            <p>Waits range from months to over a decade, depending on category and country of chargeability.</p>
-            <div class="card-grid">
-              <div class="callout callout-info">
-                <div class="callout-title">F1</div>
-                <p>Unmarried adult child (21+) of a US citizen.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Child's birth certificate naming petitioner. Proof of petitioner's US citizenship. Evidence of child's unmarried status (e.g. statutory declaration). If the child has previously been married: divorce or death certificate for each prior marriage.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-child.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">F2A</div>
-                <p>Spouse and unmarried children under 21 of a <strong>lawful permanent resident (LPR)</strong>. Shortest wait among preference categories.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Marriage certificate (spouse) or birth certificate (child). Copy of petitioner's green card (front and back). Proof of termination of any prior marriages. Bona fide marriage evidence for spouse petitions.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-spouse-or-fiance-k-1-.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">F2B</div>
-                <p>Unmarried adult child (21+) of a <strong>lawful permanent resident (LPR)</strong>.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Child's birth certificate naming petitioner. Copy of petitioner's green card (front and back). Evidence of child's unmarried status. Divorce or death certificate for any prior marriages of the child.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-child.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">F3</div>
-                <p>Married child of a US citizen (any age). Spouse and minor children can be included as derivatives.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Child's birth certificate naming petitioner. Proof of petitioner's US citizenship. Child's marriage certificate. Derivative beneficiaries (spouse, children): their birth or marriage certificates.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-child.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-              <div class="callout callout-info">
-                <div class="callout-title">F4</div>
-                <p>Sibling of a US citizen, where the petitioner is <strong>21 or older</strong>. Longest waits of all preference categories, often 10+ years depending on country.</p>
-                <p class="text-muted"><strong class="text-muted">Evidence at filing:</strong> Birth certificates of both petitioner and sibling showing at least one shared parent. Proof of petitioner's US citizenship. If the shared parent's name differs on documents (e.g. through marriage): marriage certificate or name change documentation. Derivative beneficiaries (sibling's spouse and children): their birth or marriage certificates.</p>
-                <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration/immigrant-visa-for-a-sibling.html" target="_blank" rel="noopener noreferrer">Official info</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <a href="#main-content" class="section-top-link" aria-label="Back to top of page">↑ Back to top</a>
+      <p>For every stage: the <a href="/tools/master-checklist">master checklist</a>, the <a href="/tools/workbook">master workbook</a>, and everything else in <a href="/tools">Tools</a>.</p>
     </section>
 
-    <!-- Cross-cutting pages -->
-    <section class="section" id="across-stages" aria-labelledby="across-stages-title">
-      <h2 class="section-title" id="across-stages-title">Across every stage</h2>
-      <ul class="hub-list">
-        <li><a href="/interview">Your interview: start here</a> — first, rescheduled or re-interview: the steps for your situation, in order</li>
-        <li><a href="/interview/221g">Avoiding a 221(g)</a> — the green refusal sheet, how to prevent one at each stage, and how to resolve one</li>
-        <li><a href="/interview/221g/domicile">Petitioner domicile</a> — whether the petitioner has a US domicile, what evidence shows it, and <a href="/interview/221g/domicile#when-to-do-what">what to do at each stage</a></li>
-        <li><a href="/public-charge">Public charge</a> — what the officer now weighs, the written statement and its template, and the questions asked at London</li>
-        <li><a href="/news">Embassy and visa news</a> — dated court rulings, State Department cables and weekly London updates, including the immigrant visa pause</li>
-        <li><a href="/glossary">Glossary</a> — every form, agency, abbreviation and community word used on this site, in plain language</li>
-        <li><a href="/data">Data tracker</a> — community wait times, IL drop history and outcomes at London, plus <a href="/data/i130-us">official national I-130 and visa figures</a></li>
-      </ul>
-      <h3 id="life-stub-title">Stage 10: Life in the USA: Practical First Steps</h3>
-      <div class="article-prompt article-prompt--large">
-        <span class="prompt-icon"></span>
-        <div>
-          <div class="prompt-title">You made it: now read the Life in the USA guide</div>
-          <p class="text-muted">Green card, SSN, banking, tax obligations, Selective Service, and where the community has settled. Includes a live map of member locations across the US.</p>
-          <a class="article-cta" href="/life">Go to Life in the USA →</a>
-        </div>
-      </div>
-
-      <a href="#main-content" class="section-top-link" aria-label="Back to top of page">↑ Back to top</a>
+    <section class="page-notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">Notes</h2>
+      <ol class="footnotes">
+        <li id="fn-1">US Department of State, <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/family-immigration.html" target="_blank" rel="noopener noreferrer">Family immigration</a>; INA 201(b)(2)(A)(i), <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1151&amp;num=0&amp;edition=prelim" target="_blank" rel="noopener noreferrer">8 USC 1151(b)(2)(A)(i)</a> (no yearly cap); INA 203(a), <a href="https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title8-section1153&amp;num=0&amp;edition=prelim" target="_blank" rel="noopener noreferrer">8 USC 1153(a)</a> (family preference). <a class="fn-back" href="#fnref-1" aria-label="Back to note 1 in the text">↩</a></li>
+      </ol>
     </section>
-
-    <!-- Every checklist and worksheet, by stage -->
-
-    <!-- Footer -->
   </main>
 <div id="footer-placeholder"></div>
 </div>
 
 <button id="back-top" aria-label="Back to top"
   class="back-top">↑</button>
-<!-- Shared live policy notice (single source, mounted into [data-live-notice]) -->
-<script src="/js/live-notice.js?v=20261203dmy"></script>
-<!-- Stage page behaviour: accordions, sidebar, mobile drawer, back to top -->
+<!-- Stage page behaviour: sidebar, mobile drawer, back to top -->
 <script src="/js/stage.js?v=20261116x"></script>
 <script src="/js/glossary.js?v=20261208az"></script>
 </body>

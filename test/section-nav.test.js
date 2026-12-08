@@ -94,17 +94,30 @@ test('the data section lists its pages in the agreed groups', () => {
   assert.equal(linksOf('data')[10], 'https://forms.fillout.com/t/dTRqnkx9uxus');
 });
 
-// Stage pages: text on the left, "On this page" and "Related tools" in a
+// Guide pages: text on the left, "On this page" and "Related tools" in a
 // rail on the right (section-nav.js, mountPageRail). The /guide overview
-// keeps the left sidebar, because it is the list of stages itself.
-test('every guide page except the overview uses the right-hand rail', () => {
+// lists every stage and child page in its body, so it takes the rail too
+// and the section list stays in the fold-out (GUIDE_HUB_REVIEW.md, G3).
+test('every guide page uses the right-hand rail', () => {
   for (const { url, html } of ALL) {
     if (url.split('/')[1] !== 'guide') continue;
     const body = (html.match(/<body[^>]*class="([^"]*)"/) || [])[1] || '';
-    if (url === '/guide') {
-      assert.doesNotMatch(body, /\bhas-srail\b/, '/guide keeps the left sidebar');
-    } else {
-      assert.match(body, /\bhas-srail\b/, `${url}: body.has-srail`);
-    }
+    assert.match(body, /\bhas-srail\b/, `${url}: body.has-srail`);
   }
+});
+
+// The hub's outline is the full map of the guide: when a stage gains a child
+// page in the sidebar list, the hub must list it too.
+test('the /guide outline lists every page in the guide sidebar', () => {
+  const hub = ALL.find((p) => p.url === '/guide').html;
+  const main = hub.slice(hub.indexOf('<main'), hub.indexOf('</main>'));
+  const stages = SECTIONS.guide.groups.find((g) => g.heading === 'Stages').links;
+  for (const { href } of stages) assert.ok(main.includes(`href="${href}"`), `/guide body links ${href}`);
+});
+
+// One notice above the content at most (EDITORIAL_STANDARDS_REVIEW.md, H1): the
+// hub leaves the weekly London update to / and /news.
+test('the /guide hub carries no live notice', () => {
+  const hub = ALL.find((p) => p.url === '/guide').html;
+  assert.doesNotMatch(hub, /data-live-notice|live-notice\.js/);
 });
