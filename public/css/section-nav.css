@@ -467,6 +467,16 @@ body.has-snav .wrap {
     padding-left: 0;
   }
 
+  /* Article pages whose <main> sits straight in <body> (interview,
+     public charge, naturalization), with no .wrap around it */
+  body.has-snav.has-srail > main {
+    margin-left: calc((100vw - var(--srail-frame)) / 2);
+    margin-right: 0;
+    max-width: calc(var(--srail-frame) - var(--srail-width) - var(--srail-gap));
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .srail {
     display: block;
     position: fixed;
