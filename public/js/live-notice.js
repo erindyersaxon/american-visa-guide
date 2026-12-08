@@ -1,10 +1,12 @@
 /*
    Single source of truth for the live notice: a one-line link to the
-   weekly London roundups on /news. Rendered on the Guide Hub, the stage pages and the interview
+   weekly London roundups on /news. Rendered on the stage pages and the interview
    pages. Edit the notice HERE only; every page updates.
 
    Mount points (each replaced by the same notice):
-     data-live-notice="full"       Guide Hub; carries #interview-cancellations
+     data-live-notice="full"       carries #interview-cancellations (no page uses
+                                   it since the Guide Hub dropped the notice;
+                                   guide-anchors.js sends that anchor to /news)
      data-live-notice="medical", "doc-check", "interview", "page"
                                    stage pages and pages outside the guide
 

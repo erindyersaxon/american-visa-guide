@@ -123,12 +123,13 @@ Each stage line uses a semantic `<ol>` with nested `<ul>` so the outline reads i
 | Typical wait column | Already on `/` and `/data/how-long` |
 | Latest London update notice | Already on `/` and `/news` |
 | Survey banner | `/` and `/news` only (H1) |
-| Evidence at filing, per category | `/guide/i130/evidence`, new section "Evidence by category" |
-| Core principle callout | Opening of `/guide/i130`; 221(g) half to `/interview/221g` |
+| Evidence at filing, per category | Dropped: `/tools/checklist-i130#family` already lists it per category, with citations and more cases (stepchild, adoption, legitimation). The hub links there |
+| Core principle callout | "Prepare more than the minimum" line in the `/guide/i130` summary. The 221(g) half already exists on `/interview/221g/green-sheet` |
+| CR1/IR1 set on the day of entry | `/guide/us-entry#two-year-card`, with 8 USC 1186a(g)(1) and the USCIS page cited. No other page stated it |
 | Life in the USA promo box | One line at the end of the stage outline |
 | Left sidebar | Replaced by right rail, as on stage pages |
 
-`#visa-ir` and `#visa-f` must still land: point them at the new category table in `js/guide-anchors.js`.
+`#visa-ir` and `#visa-f` land on the two halves of the new category table. `#interview-cancellations` (the old live notice's anchor) goes to `/news`; `#documents` goes to `/tools`.
 
 ## 5. Next steps
 
@@ -151,3 +152,12 @@ Step 6 keeps the hub honest: when a stage gains a child page, the test fails unt
 - Nielsen Norman Group, [Accordions on desktop: when and how to use](https://www.nngroup.com/articles/accordions-on-desktop/) (hidden content and in-page search).
 - W3C WAI, [Page structure: lists](https://www.w3.org/WAI/tutorials/page-structure/content/#lists).
 - GOV.UK, [Style guide A to Z](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) (sentence case headings).
+
+## 6. Status (8 December 2026)
+
+Built: steps 1, 2, 3, 6 and 7. Measured after the change at iPhone 13: H1 at 296px (was 529px), page 7,364px tall (was 8,828px including footer), about 750 words in `<main>` including the glossary box.
+
+Not built:
+- Step 4 (survey on `/` and `/news` only). The survey ends on its own on 1 January 2027 (`END_DATE` in `survey-banner.js`), and limiting it changes how many readers see it. Erin's call.
+- Step 5 (one stage count). The hub now numbers nine stages and puts Life in the USA after them, matching the homepage. The guide sidebar still labels Life "Life in the USA →" without a number, which already agrees.
+- The evidence move in step 1: the I-130 checklist already holds it (section 4).
