@@ -82,8 +82,9 @@ function copyChecklistForDocs(btn) {
   const title = document.querySelector('h1')?.textContent.trim() || 'Checklist';
   const lines = [title, '='.repeat(title.length), ''];
 
-  container.querySelectorAll('h3, .checklist-item, .content-item, .copy-note').forEach(el => {
-    if (el.tagName === 'H3') {
+  // Section headings are h2 (T16); their sub-headings stay out of the copy.
+  container.querySelectorAll('h2, .checklist-item, .content-item, .copy-note').forEach(el => {
+    if (el.tagName === 'H2') {
       lines.push('', el.textContent.trim().replace(/\s+/g, ' '), '');
     } else if (el.classList.contains('copy-note')) {
       lines.push(`Note: ${el.textContent.trim()}`, '');

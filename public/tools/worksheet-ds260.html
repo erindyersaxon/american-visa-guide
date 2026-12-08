@@ -6,7 +6,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script src="/js/consent.js?v=20261202d" defer></script>
-  <title>DS-260 Preparation Worksheet | American Visa Guide</title>
+  <title>DS-260 preparation worksheet | American Visa Guide</title>
   <meta name="description" content="Private planning worksheet for DS-260 visa application. Browser-only storage, no data sharing.">
   <link rel="canonical" href="https://www.americanvisaguide.com/tools/worksheet-ds260">
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -59,10 +59,10 @@
     @media print { body { background: var(--color-card); } .save-buttons, .warning-banner { display: none; } .privacy-warning { border: 1px solid #000; background: var(--color-card); color: #000; } .ws-input, .ws-textarea, .ws-select { border: 1px solid #000; background: var(--color-card); color: #000; } .ws-conditional.show { display: block !important; } }
   </style>
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
-  <script src="/js/nav.js?v=20261208d4" defer></script>
+  <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
-<script src="/js/section-nav.js?v=20261208d2" data-section="tools" defer></script>
+<script src="/js/section-nav.js?v=20261208t9" data-section="tools" defer></script>
 </head>
 <body class="has-snav">
   <!-- Skip to main content link -->
@@ -74,7 +74,7 @@
       <header class="ws-header">
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">DS-260 worksheet</li></ol></nav>
         <p class="avg-partof">Part of <a href="/guide/nvc">Stage 2: NVC</a></p>
-        <h1 class="ws-title">DS-260 Preparation Worksheet</h1>
+        <h1 class="ws-title">DS-260 preparation worksheet</h1>
         <p class="ws-subtitle">Plan your answers before logging into CEAC</p>
       </header>
       <div class="privacy-warning"><strong>Privacy Notice (cannot be dismissed):</strong> This is a personal planning tool. It is not connected to USCIS, NVC, or any official system. Do not submit it, share it, or send it to anyone. Your answers are only stored in your current browser tab: if you close or refresh this tab, your answers are gone. Save your work using the Print or Copy buttons below before closing.</div>
@@ -82,7 +82,7 @@
       <div class="warning-banner"><strong>CEAC Warning:</strong> CEAC times out after ~10 minutes of inactivity and is very unreliable. Complete this worksheet in full before logging in. Once you submit the DS-260 you cannot edit it: double-check every answer. The DS-260 confirmation page must be printed and brought to your medical and interview.</div>
       <form id="worksheetForm" data-clarity-mask="True">
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 1: Personal Information (Beneficiary)</h2>
+          <h2 class="ws-section-title">Section 1: Personal information (beneficiary)</h2>
           <div class="ws-field-group"><label class="ws-label">Full legal name (exactly as in passport) *</label><input type="text" class="ws-input" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Have you ever used other names?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="otherNames" value="no" checked onchange="toggleConditional(this, 'otherNamesText')"> No</label><label class="ws-radio-label"><input type="radio" name="otherNames" value="yes" onchange="toggleConditional(this, 'otherNamesText')"> Yes</label></div><div id="otherNamesText" class="ws-conditional"><textarea class="ws-textarea" placeholder="List all other names used" autocomplete="off"></textarea></div></div>
           <div class="ws-field-group"><label class="ws-label">Sex</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="sex" value="Male" required> Male</label><label class="ws-radio-label"><input type="radio" name="sex" value="Female" required> Female</label></div></div>
@@ -94,7 +94,7 @@
           <div class="ws-field-group"><label class="ws-label">Do you hold or have you ever held another passport?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="otherPassport" value="no" checked onchange="toggleConditional(this, 'otherPassportText')"> No</label><label class="ws-radio-label"><input type="radio" name="otherPassport" value="yes" onchange="toggleConditional(this, 'otherPassportText')"> Yes</label></div><div id="otherPassportText" class="ws-conditional"><textarea class="ws-textarea" placeholder="Document numbers and details" autocomplete="off"></textarea></div></div>
         </section>
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 2: Address and Contact</h2>
+          <h2 class="ws-section-title">Section 2: Address and contact</h2>
           <div class="ws-field-group"><label class="ws-label">Present address *</label><input type="text" class="ws-input" placeholder="Street address" autocomplete="off" required><input type="text" class="ws-input" style="margin-top: var(--space-2);" placeholder="City / Town" autocomplete="off" required><input type="text" class="ws-input" style="margin-top: var(--space-2);" placeholder="Postal code" autocomplete="off" required><input type="text" class="ws-input" style="margin-top: var(--space-2);" placeholder="Country" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Is mailing address the same?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="mailingAddrSame" value="yes" checked onchange="toggleConditional(this, 'mailingAddress')"> Yes</label><label class="ws-radio-label"><input type="radio" name="mailingAddrSame" value="no" onchange="toggleConditional(this, 'mailingAddress')"> No</label></div><div id="mailingAddress" class="ws-conditional"><textarea class="ws-textarea" placeholder="Mailing address" autocomplete="off"></textarea></div></div>
           <div class="ws-field-group"><label class="ws-label">Phone number(s)</label><input type="text" class="ws-input" autocomplete="off"></div>
@@ -103,7 +103,7 @@
           <div class="ws-field-group"><label class="ws-label">Social media handles (last 5 years)</label><textarea class="ws-textarea" placeholder="Optional" autocomplete="off"></textarea><span class="ws-hint">Optional</span></div>
         </section>
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 3: Passport / Travel Document</h2>
+          <h2 class="ws-section-title">Section 3: Passport / travel document</h2>
           <div class="ws-field-group"><label class="ws-label">Passport number *</label><input type="text" class="ws-input" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Date of issue *</label><input type="text" class="ws-input" placeholder="MM/DD/YYYY" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Date of expiry *</label><input type="text" class="ws-input" placeholder="MM/DD/YYYY" autocomplete="off" required></div>
@@ -118,7 +118,7 @@
           <div class="ws-field-group"><label class="ws-label">Has anyone ever filed an immigrant petition on your behalf?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="petitionFiled" value="no" checked onchange="toggleConditional(this, 'petitionFiledText')"> No</label><label class="ws-radio-label"><input type="radio" name="petitionFiled" value="yes" onchange="toggleConditional(this, 'petitionFiledText')"> Yes</label></div><div id="petitionFiledText" class="ws-conditional"><textarea class="ws-textarea" placeholder="Details" autocomplete="off"></textarea></div></div>
         </section>
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 5: US Contacts</h2>
+          <h2 class="ws-section-title">Section 5: US contacts</h2>
           <div class="ws-field-group"><label class="ws-label">Contact in the US: name</label><input type="text" class="ws-input" autocomplete="off"></div>
           <div class="ws-field-group"><label class="ws-label">Relationship</label><input type="text" class="ws-input" autocomplete="off"></div>
           <div class="ws-field-group"><label class="ws-label">Address and phone</label><textarea class="ws-textarea" autocomplete="off"></textarea></div>
@@ -134,7 +134,7 @@
           <div class="ws-field-group"><label class="ws-label"><strong>Children</strong></label><div id="children"></div><button type="button" class="ws-repeatable-add" onclick="addChild()">+ Add child</button></div>
         </section>
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 7: Work and Education</h2>
+          <h2 class="ws-section-title">Section 7: Work and education</h2>
           <div class="ws-note">The officer reads this section beside your <a href="/public-charge/statement">public charge statement</a>, which covers the same history under education and skills. Make the jobs, dates, qualifications and language skills here match the statement and the CV in your evidence pack.</div>
           <div class="ws-field-group"><label class="ws-label">Current occupation</label><input type="text" class="ws-input" autocomplete="off"></div>
           <div class="ws-field-group"><label class="ws-label">Present employer / school name and address</label><textarea class="ws-textarea" autocomplete="off"></textarea></div>
@@ -143,7 +143,7 @@
           <div class="ws-field-group"><label class="ws-label">Language skills</label><input type="text" class="ws-input" autocomplete="off"></div>
         </section>
         <section class="ws-section">
-          <h2 class="ws-section-title">Section 8: Security Questions</h2>
+          <h2 class="ws-section-title">Section 8: Security questions</h2>
           <div class="ws-note">Answer truthfully. These questions mirror the actual DS-260. Your answers here are never stored or submitted. This worksheet is for your own preparation only.</div>
           <div class="ws-field-group" style="margin-top: var(--space-4);"><label class="ws-label">Do you have a communicable disease of public health significance?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="sec1" value="no" checked onchange="toggleConditional(this, 'sec1Text')"> No</label><label class="ws-radio-label"><input type="radio" name="sec1" value="yes" onchange="toggleConditional(this, 'sec1Text')"> Yes</label></div><div id="sec1Text" class="ws-conditional"><textarea class="ws-textarea" placeholder="Explain" autocomplete="off"></textarea></div></div>
           <div class="ws-field-group"><label class="ws-label">Do you have a mental or physical disorder or drug addiction?</label><div class="ws-radio-group"><label class="ws-radio-label"><input type="radio" name="sec2" value="no" checked onchange="toggleConditional(this, 'sec2Text')"> No</label><label class="ws-radio-label"><input type="radio" name="sec2" value="yes" onchange="toggleConditional(this, 'sec2Text')"> Yes</label></div><div id="sec2Text" class="ws-conditional"><textarea class="ws-textarea" placeholder="Explain" autocomplete="off"></textarea></div></div>
