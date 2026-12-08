@@ -503,19 +503,32 @@
     // events already arrive at most once a frame, so no extra throttling.
     const FOOTER_GAP = 24;   // space kept between rail and footer
     const MIN_RAIL = 200;    // shorter than this, the rail hides
+    // Start level with the breadcrumb, below the site banner and the
+    // sticky header, then stay put under the header once the page scrolls.
+    const sticky = parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue('--sticky-offset')) || 64;
+    const startAt = document.querySelector('.avg-crumbs') ||
+      document.querySelector('main');
+    function place() {
+      if (!startAt) return;
+      const top = Math.max(sticky + 24, startAt.getBoundingClientRect().top);
+      rail.style.top = Math.round(top) + 'px';
+    }
     function clearFooter() {
-      const footer = document.querySelector('.avg-footer');
-      if (!footer) return;
       const railTop = rail.getBoundingClientRect().top;
-      const room = footer.getBoundingClientRect().top - railTop - FOOTER_GAP;
-      // The CSS max-height leaves the same gap at the bottom of the window
-      const cssMax = window.innerHeight - railTop - FOOTER_GAP;
-      rail.style.maxHeight = room < cssMax ? Math.max(room, 0) + 'px' : '';
+      // Keep the same gap at the bottom of the window, wherever the rail starts
+      const winMax = window.innerHeight - railTop - FOOTER_GAP;
+      const footer = document.querySelector('.avg-footer');
+      const room = footer
+        ? footer.getBoundingClientRect().top - railTop - FOOTER_GAP
+        : winMax;
+      rail.style.maxHeight = Math.max(Math.min(room, winMax), 0) + 'px';
       rail.classList.toggle('snav-rail--hidden', room < MIN_RAIL);
     }
-    window.addEventListener('scroll', clearFooter, { passive: true });
-    window.addEventListener('resize', clearFooter);
-    clearFooter();
+    function onScroll() { place(); clearFooter(); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
 
     mountFold(list, label);
   }
