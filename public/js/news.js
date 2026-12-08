@@ -32,7 +32,11 @@
 
    Mounts: <div data-news></div> on /news (full list with filters), and
    <div data-news data-news-limit="3" data-news-compact></div> on the
-   homepage (headlines only, each linking to its full entry on /news). Bump ?v= on the script tag in BOTH pages after edits.
+   homepage (headlines only, each linking to its full entry on /news).
+   On /news the list is grouped by month, with a "News by date" rail on
+   the right at 1100px and wider (article layout, as on the stage
+   pages) and a "Jump to a month" row on narrower screens. Links:
+   /news#<item id> and /news#month-YYYY-MM. Bump ?v= on the script tag in BOTH pages after edits.
  */
 (function () {
   'use strict';
@@ -999,7 +1003,57 @@
     .news-sources a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
     .news-empty { color:#334155; }
     .news-more { margin:1rem 0 0; }
-    .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }`;
+    .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .news-month { scroll-margin-top:5rem; }
+    .news-month + .news-month { margin-top:2rem; }
+    .news-month-hd { font-size:20px; font-weight:700; color:var(--color-ink, #1c1f23); margin:0 0 0.75rem; padding-bottom:0.4rem; border-bottom:2px solid var(--color-ink, #1c1f23); }
+
+    /* Phones and tablets: jump to a month. The rail takes over at 1100px. */
+    .news-jump { margin:0 0 1.5rem; padding:0.85rem 1rem; background:var(--color-tint, #f1f4f8); border-radius:0.5rem; font-size:15px; line-height:1.7; }
+    .news-jump-hd { font-size:15px; font-weight:700; margin:0 0 0.25rem; color:var(--color-ink, #1c1f23); }
+    .news-jump p { margin:0; display:flex; flex-wrap:wrap; column-gap:0.6rem; }
+    .news-jump b { font-weight:600; margin-right:0.1rem; }
+    .news-jump a { color:var(--color-ink, #1c1f23); text-decoration:underline; text-underline-offset:2px; }
+    .news-jump a[hidden] { display:none; }
+
+    /* Wide screens: text on the left, a "News by date" rail on the right,
+       on the same frame as the stage pages' rail (section-nav.css, .srail). */
+    .news-rail { display:none; }
+    @media (min-width:1100px) {
+      body.has-news-rail { --nrail-width:300px; --nrail-gap:56px; --nrail-frame:min(1120px, calc(100vw - 48px)); }
+      body.has-news-rail main > .container { max-width:none; padding-inline:0; }
+      body.has-news-rail .pg-container {
+        margin-left:calc((100vw - var(--nrail-frame)) / 2); margin-right:0;
+        max-width:min(68ch, calc(var(--nrail-frame) - var(--nrail-width) - var(--nrail-gap)));
+      }
+      .news-jump { display:none; }
+      .news-rail {
+        display:block; position:fixed; z-index:10;
+        top:calc(var(--sticky-offset, 64px) + 40px);
+        right:calc((100vw - var(--nrail-frame)) / 2);
+        width:var(--nrail-width);
+        max-height:calc(100vh - var(--sticky-offset, 64px) - 56px);
+        overflow-y:auto; overscroll-behavior:contain;
+        padding:2px 6px 2px 2px; box-sizing:border-box;
+        transition:opacity 0.2s ease, visibility 0.2s;
+      }
+      .news-rail--hidden { opacity:0; visibility:hidden; }
+    }
+    .news-rail-hd { font-size:15px; font-weight:700; margin:0 0 10px; color:var(--color-ink, #1c1f23); }
+    @media (min-width:1100px) { .news-rail-hd { position:sticky; top:-2px; z-index:1; padding:2px 0 8px; margin-bottom:2px; background:var(--color-surface, #fff); } }
+    .news-rail-month { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-ink-muted, #4d5560); margin:16px 0 4px; }
+    .news-rail-month:first-of-type { margin-top:0; }
+    .news-rail ol { list-style:none; margin:0; padding:0; border-left:1px solid color-mix(in srgb, var(--color-ink, #1c1f23) 12%, transparent); }
+    .news-rail li[hidden] { display:none; }
+    .news-rail a { display:block; margin-left:-1px; padding:5px 0 5px 12px; border-left:3px solid transparent; font-size:14px; line-height:1.35; color:var(--color-ink-muted, #4d5560); text-decoration:none; }
+    .news-rail a time { display:block; font-size:12px; font-weight:600; color:var(--color-ink-muted, #4d5560); }
+    .news-rail a span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .news-rail a:hover { color:var(--color-ink, #1c1f23); }
+    .news-rail a:hover span { text-decoration:underline; }
+    .news-rail a[aria-current="true"] { border-left-color:var(--color-mark, #991b1b); color:var(--color-ink, #1c1f23); font-weight:600; }
+    .news-rail a:focus-visible, .news-jump a:focus-visible { outline:3px solid var(--color-ink, #1c1f23); outline-offset:2px; }
+    @media print { .news-rail, .news-jump { display:none !important; } }
+    @media (prefers-reduced-motion: reduce) { .news-rail { transition:none; } }`;
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
@@ -1007,6 +1061,20 @@
   function formatDate(iso) {
     const [y, m, d] = iso.split('-').map(Number);
     return `${d} ${MONTHS[m - 1]} ${y}`;
+  }
+
+  const SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // "7 Dec", or "30 Nov – 7 Dec" for a weekly roundup. The rail's month
+  // label carries the year.
+  function shortDate(item) {
+    const one = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${d} ${SHORT[m - 1]}`; };
+    return item.period ? `${one(item.period.from)} – ${one(item.period.to)}` : one(item.date);
+  }
+
+  function monthLabel(key) {
+    const [y, m] = key.split('-').map(Number);
+    return `${MONTHS[m - 1]} ${y}`;
   }
 
   // Weekly roundups cover a period: "8–15 November 2026".
@@ -1124,6 +1192,35 @@
       return;
     }
 
+    // Full list: one section per month, newest first, so the rail and the
+    // phone jump row can link to a month and to each item.
+    const months = [];
+    items.forEach((i) => {
+      const key = i.date.slice(0, 7);
+      if (!months.length || months[months.length - 1].key !== key) months.push({ key, items: [] });
+      months[months.length - 1].items.push(i);
+    });
+    const body = el('div', { class: 'news-months' });
+    months.forEach((m) => {
+      const sec = el('section', { class: 'news-month', id: 'month-' + m.key, 'aria-labelledby': 'month-' + m.key + '-hd' });
+      sec.append(el('h2', { class: 'news-month-hd', id: 'month-' + m.key + '-hd' }, monthLabel(m.key)));
+      const ul = el('ul', { class: 'news-list' });
+      m.items.forEach(i => ul.append(itemNode(i, false)));
+      sec.append(ul);
+      body.append(sec);
+    });
+
+    const rail = buildRail(months);
+    const applyFilter = (t) => {
+      body.querySelectorAll('.news-item').forEach(li => {
+        li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
+      });
+      body.querySelectorAll('.news-month').forEach(sec => {
+        sec.hidden = !sec.querySelector('.news-item:not([hidden])');
+      });
+      rail.sync();
+    };
+
     const present = Object.keys(TYPES).filter(t => items.some(i => i.type === t || (i.tags || []).includes(t)));
     if (present.length > 1) {
       const bar = el('div', { class: 'news-filters', role: 'group', 'aria-label': 'Filter by source' });
@@ -1132,15 +1229,149 @@
           t === 'all' ? 'All' : TYPES[t].label);
         btn.addEventListener('click', () => {
           bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          list.querySelectorAll('.news-item').forEach(li => {
-            li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
-          });
+          applyFilter(t);
         });
         bar.append(btn);
       });
       mount.append(bar);
     }
-    mount.append(list);
+    mount.append(rail.jump, body);
+    rail.mount(body);
+  }
+
+  /* The date index, article-rail style. Wide screens: a fixed rail on the right,
+     "News by date", one entry per item under its month, with the item in
+     view marked. Narrower screens: a row of month links above the list.
+     Both are built from the same months; CSS shows one or the other. */
+  function buildRail(months) {
+    // Phone and tablet: months by year.
+    const jump = el('nav', { class: 'news-jump', 'aria-labelledby': 'news-jump-hd', 'data-pagefind-ignore': '' });
+    jump.append(el('h2', { class: 'news-jump-hd', id: 'news-jump-hd' }, 'Jump to a month'));
+    const years = [];
+    months.forEach((m) => {
+      const y = m.key.slice(0, 4);
+      if (!years.length || years[years.length - 1].y !== y) years.push({ y, months: [] });
+      years[years.length - 1].months.push(m);
+    });
+    years.forEach(({ y, months: ms }) => {
+      const p = el('p');
+      p.append(el('b', null, y));
+      ms.forEach((m) => {
+        const a = el('a', { href: '#month-' + m.key, 'data-month': m.key }, MONTHS[Number(m.key.slice(5)) - 1].slice(0, 3));
+        a.setAttribute('aria-label', monthLabel(m.key));
+        p.append(a);
+      });
+      jump.append(p);
+    });
+
+    // Wide screens: every item, by month.
+    const aside = el('aside', { class: 'news-rail', 'aria-labelledby': 'news-rail-hd', 'data-pagefind-ignore': '' });
+    aside.append(el('h2', { class: 'news-rail-hd', id: 'news-rail-hd' }, 'News by date'));
+    months.forEach((m) => {
+      const label = el('h3', { class: 'news-rail-month', 'data-month': m.key }, monthLabel(m.key));
+      const ol = el('ol', { role: 'list', 'data-month': m.key });
+      m.items.forEach((i) => {
+        const a = el('a', { href: '#' + i.id });
+        a.append(el('time', { datetime: i.date }, shortDate(i)), el('span', null, i.title));
+        const li = el('li', { 'data-for': i.id });
+        li.append(a);
+        ol.append(li);
+      });
+      aside.append(label, ol);
+    });
+
+    let pairs = [];
+    let body = null;
+
+    // Show only what the filter leaves on the page.
+    function sync() {
+      if (!body) return;
+      aside.querySelectorAll('li[data-for]').forEach((li) => {
+        const item = document.getElementById(li.dataset.for);
+        li.hidden = !item || item.hidden;
+      });
+      aside.querySelectorAll('ol[data-month]').forEach((ol) => {
+        const empty = !ol.querySelector('li:not([hidden])');
+        ol.hidden = empty;
+        aside.querySelector(`.news-rail-month[data-month="${ol.dataset.month}"]`).hidden = empty;
+      });
+      jump.querySelectorAll('a[data-month]').forEach((a) => {
+        const sec = document.getElementById('month-' + a.dataset.month);
+        a.hidden = !sec || sec.hidden;
+      });
+      pairs = Array.from(aside.querySelectorAll('li[data-for]:not([hidden]) a')).map((a) =>
+        [a, document.getElementById(a.getAttribute('href').slice(1))]);
+      onScroll();
+    }
+
+    const sticky = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-offset')) || 64;
+
+    // The rail starts level with the breadcrumb, then stays under the sticky header.
+    function place() {
+      const start = document.querySelector('main .avg-crumbs') || body;
+      const top = Math.max(sticky() + 32, start.getBoundingClientRect().top);
+      aside.style.top = Math.round(top) + 'px';
+    }
+
+    // Mark the item being read: the last one whose top has passed the line.
+    // Keep it in view inside the rail, which scrolls on its own.
+    function spy() {
+      const line = Math.max(sticky() + 48, window.innerHeight * 0.3);
+      let current = null;
+      pairs.forEach(([a, item]) => { if (item && item.getBoundingClientRect().top < line) current = a; });
+      if (!current && pairs.length) current = pairs[0][0];
+      pairs.forEach(([a]) => {
+        if (a === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      if (current && getComputedStyle(aside).position === 'fixed') {
+        const r = current.getBoundingClientRect();
+        const box = aside.getBoundingClientRect();
+        if (r.top < box.top + 40) aside.scrollTop -= box.top + 40 - r.top;
+        else if (r.bottom > box.bottom - 40) aside.scrollTop += r.bottom - (box.bottom - 40);
+      }
+    }
+
+    // Step aside when the footer scrolls up to it.
+    function clearFooter() {
+      const footer = document.querySelector('.avg-footer');
+      if (!footer) return;
+      const railTop = aside.getBoundingClientRect().top;
+      const room = footer.getBoundingClientRect().top - railTop - 24;
+      const cssMax = window.innerHeight - railTop - 24;
+      aside.style.maxHeight = room < cssMax ? Math.max(room, 0) + 'px' : '';
+      aside.classList.toggle('news-rail--hidden', room < 160);
+    }
+
+    let queued = false;
+    function onScroll() {
+      if (queued || !body) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; place(); spy(); clearFooter(); });
+    }
+
+    function mount(listBody) {
+      body = listBody;
+      document.body.classList.add('has-news-rail');
+      // After <main> in the reading and tab order; CSS fixes it in place.
+      (document.querySelector('main') || listBody).insertAdjacentElement('afterend', aside);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      sync();
+    }
+
+    return { jump, mount, sync };
+  }
+
+  // Move the highlight to the item a rail link (or any /news#<id> link) opens.
+  function markTarget() {
+    document.querySelectorAll('.news-item--target').forEach(n => n.classList.remove('news-item--target'));
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && target.classList.contains('news-item')) {
+      target.classList.add('news-item--target');
+      return target;
+    }
+    return null;
   }
 
   function init() {
@@ -1154,11 +1385,10 @@
     mounts.forEach(render);
     // Items render after load, so the browser's own jump to /news#<id>
     // has already happened (and missed). Do it now.
-    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target && target.classList.contains('news-item')) {
-      target.classList.add('news-item--target');
-      target.scrollIntoView();
-    }
+    const target = markTarget() ||
+      (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))));
+    if (target && target.closest('[data-news]')) target.scrollIntoView();
+    window.addEventListener('hashchange', markTarget);
   }
 
   window.AVG_NEWS = { items: ITEMS, render: init };
