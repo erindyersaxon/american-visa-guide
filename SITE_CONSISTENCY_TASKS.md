@@ -1,0 +1,110 @@
+# Site consistency task log: bringing every section to the hub style
+
+**Date:** 8 December 2026
+**Baseline:** branch `ccr-7ba6b806-u29nit` (PR #314), after #312 (hub layout) and the `/guide` rebuild.
+**Standard:** `HKS_PRINCIPLES_REVIEW.md` (H1 to H13), `GUIDE_HUB_REVIEW.md` (G1 to G6), and the patterns #312 and #314 set up on the guide pages:
+
+| Pattern | What it means on a page |
+|---|---|
+| Right rail | `body.has-snav.has-srail`: text on the left; "On this page" and "Related tools" on the right; section list in the "In this section" fold-out |
+| Article components | `<main class="main guide-article">`, breadcrumb, `article-header` with H1 and `page-dates` |
+| Open sections | Real H2/H3 headings; no closed accordions, no Expand all / Collapse all |
+| Fewer boxes | Information and good-news callouts as a left rule; only warnings and alerts boxed |
+| Dates | "Last reviewed" and "Last updated" on every content page |
+| One notice | At most one notice above the H1 |
+| Sentence case | One case for every heading and label |
+| Hubs outline | A section's landing page lists its pages; it does not repeat figures kept elsewhere |
+
+**Method:** a script over `<main>` on all 101 HTML pages in `public/` (layout classes, dates, headings, callouts, accordions, notices, inline styles, word counts); desktop renders of one page from each of six sections (interview, public charge, naturalization, tools, data, `/life`); a side-by-side of stage names on the homepage, `/guide`, the sidebar and each H1.
+
+## Where each section stands
+
+| Section | Pages | On `guide-article` | Right rail | Left sidebar | "Last reviewed" | Closed accordions | Inline styles |
+|---|---|---|---|---|---|---|---|
+| Guide | 22 | 22 | 22 | — | 22 | 0 | 1 |
+| Interview | 12 | 11 | 0 | fold-out only, no `has-snav` | 6 | 0 | 3 |
+| Naturalization | 14 | 13 | 0 | 14 | 13 | 0 | 11 |
+| Public charge | 9 | 1 | 0 | fold-out only, no `has-snav` | 0 (8 show "Last updated" only) | 0 | 73 |
+| Tools | 22 | 10 | 0 | 21 | 0 | 0 | 141 |
+| Data | 11 | 2 | 0 | 11 | 1 | 0 | 71 |
+| `/life` | 1 | 0 | 0 | none | 0 | 30, plus 5 Expand all | 273 |
+| About, privacy, glossary, news, search, home | 10 | 4 | 0 | none | 0 | 0 | 8 |
+
+Only the guide section matches the hub style today. The other sections show four page layouts between them.
+
+## Task log
+
+Status key: `todo`, `decide` (needs Erin's call first), `done`. Size: S (under an hour), M (a session), L (several sessions).
+
+### Phase 1: decisions
+
+| ID | Status | Task | Evidence | Size |
+|---|---|---|---|---|
+| D1 | decide | Which sections take the right rail. Recommendation: interview, public charge and naturalization (articles read top to bottom, like stage pages). Tools and data keep the left sidebar, because readers switch between sibling tools and datasets. | 35 article pages use the left sidebar or no sidebar; the guide uses the rail | S |
+| D2 | decide | One name per stage across the homepage, `/guide`, the sidebar and the H1. Mismatches: sidebar "5: Medical" and "6: Interview" against "Medical exam" and "Embassy interview" everywhere else; "Interview Letter (IL) received" on four surfaces against "Interview letter (IL) received" on `/guide` (introduced in #314). Recommendation: sentence case, full names, sidebar included. | `public/js/section-nav.js` lines 52 to 58 (lines 228 and 280 already use "Stage 6: Embassy interview"); `public/index.html`; `public/guide.html` | S |
+| D3 | decide | Where the London live notice appears. It now mounts on 10 pages: `/interview`, 6 interview child pages, `/tools/checklist-interview`, `/guide/interview`, and `/guide/medical` twice (the `medical` and `doc-check` mounts render the same line). Recommendation: the stage pages where London status changes what you do (3 to 7) and `/interview`, once per page. | `grep '<div data-live-notice'` | S |
+| D4 | decide | Survey banner on every page until 1 January 2027, or `/` and `/news` only (HKS H1). | `public/js/nav.js` line 353 | S |
+| D5 | decide | Em dashes. No repo file bans them; your own writing rules do. If they apply to the site, add the rule to the style guide (T1) and clear them: 31 in the main text of 9 guide pages, most on `/guide/interview` (8). | Audit count | S |
+
+### Phase 2: foundations
+
+| ID | Status | Task | Evidence | Size |
+|---|---|---|---|---|
+| T1 | todo | Write `docs/style-guide.md` (HKS H9): the pattern table at the top of this file, plus heading case, bold, notices, dates and review cadence, page length limits, and the D-decisions. Link it from `docs/site-labels.md`. | No written standard beyond labels | S |
+| T2 | todo | Tests that hold the style site-wide: (a) every content page has "Last reviewed"; (b) no heading skips a level; (c) no more than one live notice mount per page; (d) every page in an article section has `has-srail` (after D1); (e) no `sub-acc-trigger` or "Expand all" outside tools. | Today only the guide section is tested for rail and dates | M |
+
+### Phase 3: layout migrations
+
+| ID | Status | Task | Pages | Size |
+|---|---|---|---|---|
+| T3 | todo | Interview section to the right rail: add `has-snav has-srail` to `<body>` (both missing now, so the fold-out shifts the layout on load), add `RELATED_TOOLS` entries, move `/interview/questions` onto `guide-article`. | 12 | M |
+| T4 | todo | Public charge to article components: 8 of 9 pages sit outside `guide-article`, so their information callouts stay boxed and their header differs from the rest of the site (see `/public-charge/evidence`: no breadcrumb spacing, no review date). Move to `article-header`, `page-dates`, the rail, and shared classes; remove 73 inline styles. | 9 | L |
+| T5 | todo | Naturalization to the right rail: swap the left sidebar for the rail; the step list stays in the fold-out, as on stage pages. Move `/naturalization/english-test` onto `guide-article` (H1 is title case and the page has no dates). | 14 | M |
+| T6 | todo | Data pages onto `guide-article` header and dates, keeping the left sidebar (D1). 9 of 11 pages sit outside it; 71 inline styles, 26 of them on `/data/wait-times`. | 11 | M |
+| T7 | todo | Tool pages onto one header: `guide-article`, sentence-case H1, `page-dates`. 12 of 22 sit outside it; 141 inline styles, 32 on `/tools/checklist-binder`. Keep the left sidebar (D1). | 22 | L |
+| T8 | todo | Split `/life` (12,313 words, 30 closed accordions, 5 Expand all buttons, 273 inline styles, `page-hero`, no section nav, no dates) with the public-charge pattern: overview plus child pages with the rail. Already step 4 of the HKS review. | 1 to about 7 | L |
+| T9 | todo | Remove leftover accordion markup on open sections (`sub-acc-item open`, `sub-acc-body`) on `/guide/crba` (6), `/guide/nvc` (4), `/guide/us-entry` (1); use plain `<section>` and `<h3>`. Keep their anchor ids. | 3 | S |
+| T10 | todo | Review the 40 `<details>` blocks outside the guide (public charge 13, data 16, interview 6, tools 4, naturalization 1) and the 8 in the guide. Keep them for source lists and worked examples; open the ones that hold rules the reader must see (HKS accordion rule). | 13 pages | M |
+
+### Phase 4: hubs
+
+| ID | Status | Task | Evidence | Size |
+|---|---|---|---|---|
+| T11 | todo | Apply the `/guide` hub review to `/interview`, `/public-charge`, `/naturalization`, `/tools` and `/data`: each lists its pages in order with one line each, and drops figures kept on another page. | `/guide` done in #314 | M |
+| T12 | todo | `/data` opens with "No new interview letters yet. London last sent letters on 14 July 2026…", which the homepage's Stage 3 line also states. Keep it on one, link from the other. | `public/data.html`, `public/index.html` | S |
+| T13 | todo | `/public-charge` hub runs 2,829 words with 20 inline styles; check it against the hub pattern once T4 lands. | Audit | S |
+
+### Phase 5: dates and review
+
+| ID | Status | Task | Pages | Size |
+|---|---|---|---|---|
+| T14 | todo | Add "Last reviewed" to every content page that lacks it: tools (22), data (10; only `/data/methodology` has one), public charge (9, which show "Last updated" only), interview tools (6: green sheet, history worksheet, dates, day sheet, questions, templates), `/life`, `/glossary`, `/news`, `/about`, `/about/corrections`, `/about/funding`, `/privacy`, `/naturalization/english-test`. | 55 | M |
+| T15 | todo | Re-review pages last reviewed over 60 days ago: `/guide/after-interview`, `/guide/before-you-leave`, `/guide/crba`, `/guide/delayed-i130`, `/guide/us-entry` (27 September); `/naturalization/checklist`, `/naturalization/when-can-i-apply` (27 September); `/interview/221g/administrative-processing` (1 October); `/interview/reinterview` (2 October); `/guide/delayed-i130/mandamus` (16 October); `/interview/221g` (22 October). | 11 | M |
+
+### Phase 6: headings and copy
+
+| ID | Status | Task | Pages | Size |
+|---|---|---|---|---|
+| T16 | todo | Fix heading skips (HKS H5, still open): `/public-charge/children-and-parents`, `/public-charge/sponsors`, `/tools/master-checklist` and the five `/tools/checklist-*` pages. | 8 | S |
+| T17 | todo | Sentence case on headings (HKS H12): tool H1s ("NVC Document Checklist", "Medical Day Checklist", "Interview Day Checklist", "I-130 Pre-Submission Checklist", "Master Document Checklist", "DS-260 Preparation Worksheet", "I-864 Affidavit of Support Worksheet", "myUSCIS Case Data Reader"), 20 section headings in `/tools/worksheet-i864`, `/tools/worksheet-ds260` and `/tools/checklist-binder`, 5 on `/privacy`, `/interview/questions` H1, `/naturalization/english-test` H1. Leave proper nouns ("Certificate of Naturalization", "GP Summary Care Record"). | 14 pages, about 35 headings | S |
+| T18 | todo | "On this page" for long pages without the rail (HKS H3). After T3 to T5 the rail covers interview, public charge and naturalization. Left: `/about/corrections` (2,287 words), `/data/escalations` (1,835), `/privacy` (1,606), `/tools/checklist-i130` (2,614), `/tools/i864-household` (2,382), `/tools/relationship-evidence` (4,269), `/tools/relationship-evidence/adopted-child-example` (1,502), `/tools/worksheet-i864` (1,512). | 8 | S |
+| T19 | todo | Bold lead-ins that act as headings (HKS H4), outside the "You are here / What happens / Do this first" summaries: guide 111, tools 70, naturalization 52, `/life` 29, interview 13, data 13, privacy 13, public charge 12. Promote recurring ones to H3; keep one bold warning per section. | site-wide | L |
+| T20 | todo | Copy pass, page by page as each is next reviewed: 297 paragraphs over 60 words; 133 uses of "below" or "above"; 14 "This page covers/explains" openers; 15 "Please" or "Note:". Heaviest: `/tools/relationship-evidence` (13 long paragraphs), `/interview/221g` (11), `/guide/us-entry` (10), `/public-charge/template` and `/tools/i864-household` (10 directional words each). | site-wide | L |
+| T21 | todo | Drop the 11 "↑ Back to top" text links on guide stage pages; the floating back-to-top button and the rail cover it. | 11 | S |
+
+## Order of work
+
+1. D1 to D5 (decisions).
+2. T1 and T2, so every later change has a rule and a test.
+3. T9, T16, T17, T21 (small, independent).
+4. T3, T5, then T4 (layout, one section per PR).
+5. T14 and T15 (dates), then T11 to T13 (hubs).
+6. T6, T7, T8 (largest).
+7. T18 to T20 as each page comes up for review.
+
+## Sources
+
+- Harvard Kennedy School, *HKS Hub Content Editors/Approvers Guide*, updated 30 June 2026, pp. 5 to 15 (as summarised in `HKS_PRINCIPLES_REVIEW.md`).
+- W3C WAI, [Headings tutorial](https://www.w3.org/WAI/tutorials/page-structure/headings/).
+- GOV.UK, [Style guide A to Z](https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style) ("Headings"; "Bold").
+- Nielsen, J., [10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) (4: consistency and standards).
