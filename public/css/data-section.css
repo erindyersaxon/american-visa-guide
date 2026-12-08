@@ -281,7 +281,8 @@
       grid-template-columns: 1fr;
       gap: var(--space-4);
     }
-    @media (min-width: 560px) { .outcome-grid { grid-template-columns: 1fr 1fr 1fr; } }
+    @media (min-width: 560px) { .outcome-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 900px) { .outcome-grid { grid-template-columns: repeat(4, 1fr); } }
     .outcome-card {
       background: var(--color-surface);
       border: 1px solid var(--color-border);
@@ -301,6 +302,7 @@
     .outcome-card--approved .outcome-card__value { color: var(--color-success); }
     .outcome-card--221g     .outcome-card__value { color: var(--color-warning); }
     .outcome-card--denied   .outcome-card__value { color: var(--color-destructive); }
+    .outcome-card--public-charge .outcome-card__value { color: var(--color-destructive); }
     .outcome-card__label { margin-top: var(--space-3); }
 
     /* Passport grid */
