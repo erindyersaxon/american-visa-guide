@@ -2,8 +2,8 @@
    Reader survey banner: a one-line, dismissible invitation to the
    "paid London tier" reader survey on Fillout.
 
-   It shows on every page: /js/nav.js loads this file (see
-   SURVEY_BANNER_SRC there). Bump the ?v= in nav.js when this changes.
+   It shows on the homepage and /news only: /js/nav.js loads this file
+   there (see SURVEY_BANNER_SRC and SURVEY_PAGES). Bump the ?v= in nav.js when this changes.
 
    - Placed at <div data-survey-banner> when a page has one (the
      homepage), else under the breadcrumb (and the "Part of ..." line),
