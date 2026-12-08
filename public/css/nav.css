@@ -179,7 +179,7 @@ html {
 
 .nav-brand-text span {
   font-style: italic;
-  color: var(--nav-mark);
+  color: var(--nav-text-strong);
 }
 
 .nav-menu {
