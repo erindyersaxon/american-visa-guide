@@ -50,12 +50,8 @@ const NO_REVIEW_DATE_YET = [
   'tools/workbook.html', 'tools/worksheet-ds260.html', 'tools/worksheet-i864.html',
 ];
 
-// (b) No heading skips a level (H5; W3C WAI headings tutorial). Left to do: T16.
-const HEADING_SKIPS_YET = [
-  'public-charge/sponsors.html', 'tools/checklist-binder.html', 'tools/checklist-i130.html',
-  'tools/checklist-interview.html', 'tools/checklist-medical.html', 'tools/checklist-nvc.html',
-  'tools/master-checklist.html',
-];
+// (b) No heading skips a level (H5; W3C WAI headings tutorial). T16 cleared the list.
+const HEADING_SKIPS_YET = [];
 
 // (e) No closed accordions or "Expand all" outside tools (page length rule). Left to do: T8.
 const ACCORDIONS_YET = ['life.html'];

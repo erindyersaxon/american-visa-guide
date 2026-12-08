@@ -45,6 +45,16 @@
   font-weight: 700;
 }
 .guide-article .template-details > summary + * { margin-top: 0.8rem; }
+/* A summary that names a section holds its h2, so the outline has no gaps (T16) */
+.guide-article .template-details > summary h2 {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--ga-font-ui);
+  font-size: 1em;
+  line-height: inherit;
+}
 
 /* Statement templates and the copy button */
 .guide-article .email-template {

@@ -163,7 +163,7 @@
       </div>
       <div>
         <p class="avg-footer__hd">Legal</p>
-        <a href="/privacy">Privacy Policy</a>
+        <a href="/privacy">Privacy policy</a>
         <button type="button" class="avg-footer__linkbtn" data-consent-open>Cookie settings</button>
       </div>
       <div>
