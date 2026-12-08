@@ -11,142 +11,49 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
-    <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
+    <link rel="stylesheet" href="/css/article-base.css?v=20261202d" />
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
-    <style>
-      .pg-container { max-width: var(--max-width-prose); margin: 0 auto; }
-      .pg-header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
-      .pg-title { font-size: var(--size-3xl); font-weight: var(--weight-bold); color: var(--color-navy); margin-bottom: var(--space-4); }
-      .pg-dateline { font-size: var(--size-xs); color: var(--color-text-muted); }
-      .pg-intro { font-size: var(--size-base); color: var(--color-text); line-height: var(--line-lg); margin-bottom: var(--space-8); }
-      .info-card { padding: var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .info-card strong { color: var(--color-navy); }
-      .info-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .info-card ul, .info-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .info-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card { padding: var(--space-6); background: var(--color-gold-xlight); border: 1px solid var(--color-gold); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .tip-card strong { color: var(--color-navy); }
-      .tip-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card ul, .tip-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .tip-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card a { color: var(--color-navy); font-weight: var(--weight-semibold); }
-      .warning-card { padding: var(--space-6); background: #fee2e2; border: 2px solid var(--color-error); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .warning-card strong { color: var(--color-error); }
-      .warning-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .warning-card ul { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .warning-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .toc { padding: var(--space-5) var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .toc strong { color: var(--color-navy); font-size: var(--size-sm); }
-      .toc ol { margin: var(--space-3) 0 0 var(--space-6); }
-      .toc li { margin-bottom: var(--space-2); font-size: var(--size-sm); }
-      .table-wrapper { width: 100%; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-6); background: var(--color-surface); }
-      .table { width: 100%; border-collapse: collapse; font-size: var(--size-sm); line-height: var(--line-lg); }
-      .table caption { caption-side: top; text-align: left; padding: var(--space-4) var(--space-5) 0; font-size: var(--size-sm); font-weight: var(--weight-semibold); color: var(--color-navy); }
-      .table th { padding: var(--space-3) var(--space-4); text-align: left; font-weight: var(--weight-semibold); color: var(--color-navy); background: var(--color-surface-alt); border-bottom: 1px solid var(--color-border-strong); vertical-align: top; }
-      .table td { padding: var(--space-3) var(--space-4); color: var(--color-text); border-bottom: 1px solid var(--color-border); vertical-align: top; }
-      .table tbody tr:last-child td { border-bottom: none; }
-      .table th:first-child, .table td:first-child { padding-left: var(--space-5); }
-      .table th:last-child, .table td:last-child { padding-right: var(--space-5); }
-      .email-template { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-6); font-family: 'Courier New', monospace; font-size: var(--size-sm); line-height: 1.8; color: var(--color-text); white-space: pre-wrap; word-wrap: break-word; }
-      .email-placeholder { color: var(--color-navy); font-style: italic; }
-      .copy-btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--color-navy); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--size-sm); font-weight: var(--weight-semibold); cursor: pointer; transition: all var(--transition-fast); margin-bottom: var(--space-6); }
-      .copy-btn:hover { background: var(--color-navy-dark); }
-      .copy-btn:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
-      .section-title { font-size: var(--size-xl); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-8) 0 var(--space-4) 0; }
-      h3.sub-title { font-size: var(--size-lg); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-6) 0 var(--space-3) 0; }
-      .source-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: calc(var(--space-2) * -1); margin-bottom: var(--space-6); }
-      .source-note a { color: var(--color-text-muted); }
-      .embassy-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .embassy-note ul { margin: var(--space-3) 0 var(--space-5) var(--space-6); }
-      .embassy-note li { margin-bottom: var(--space-2); }
-      @media print { .copy-btn { display: none; } .table-wrapper { overflow-x: visible; } }
-      /* Wide screens: let tables use some of the margin the prose column
-         leaves behind. The container is 1280px; the prose column is 68ch. */
-      @media (min-width: 1024px) {
-        .table-wrapper { width: calc(100% + 12rem); margin-left: -6rem; }
-      }
-      /* Narrow screens: restack table rows as labelled blocks. Three columns
-         of prose do not survive a phone, and most readers arrive on one. */
-      @media (max-width: 640px) {
-        .table-wrapper { overflow-x: visible; }
-        .table, .table caption, .table tbody, .table tr, .table td { display: block; width: auto; }
-        .table thead { display: none; }
-        .table caption { padding: var(--space-4) var(--space-5) var(--space-2); }
-        .table tr { border-bottom: 1px solid var(--color-border-strong); padding: var(--space-3) 0; }
-        .table tr:last-child { border-bottom: none; }
-        .table td { border-bottom: none; padding: var(--space-2) var(--space-5); }
-        .table td::before { content: attr(data-label); display: block; font-size: var(--size-xs); font-weight: var(--weight-semibold); letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 2px; }
-      }
-      .pg-container code { overflow-wrap: anywhere; }
-      /* Keep anchored headings clear of the sticky site header. */
-      .body-sm { font-size: var(--size-sm); line-height: var(--line-lg); margin-bottom: var(--space-5); }
-      .body-sm li { margin-bottom: var(--space-2); }
-      .scope-note { font-size: var(--size-xs); color: var(--color-text-muted); line-height: var(--line-lg); margin-bottom: var(--space-6); }
-      .cta-card { padding: var(--space-6); background: var(--color-surface); border: 2px solid var(--color-navy); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .cta-card strong { display: block; font-size: var(--size-lg); color: var(--color-navy); }
-      .cta-card p { margin: var(--space-3) 0 var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .cta-card .btn { white-space: normal; text-align: center; }
-      .cta-card .cta-alt { margin: var(--space-3) 0 0; font-size: var(--size-xs); color: var(--color-text-muted); }
-      .template-details { margin-bottom: var(--space-6); }
-      .template-details > summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--color-navy); font-size: var(--size-sm); padding: var(--space-3) 0; }
-      /* Public charge topic: page list on the overview, previous/next on each page */
-      .pc-topic { padding: var(--space-6); background: var(--color-surface, var(--color-card)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .pc-topic__hd { margin: 0 0 var(--space-3); font-weight: var(--weight-bold); color: var(--color-navy); }
-      .pc-topic__hd--sub { margin-top: var(--space-6); }
-      .pc-topic ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-      .pc-topic li { margin: 0; max-width: none; }
-      .pc-topic li a { font-weight: var(--weight-semibold); }
-      .pc-topic li span { display: block; font-size: var(--size-sm); color: var(--color-text-muted); }
-      .pc-topic__onpage { gap: var(--space-2) !important; }
-      .pc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-12) 0 var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .pc-pager a { display: block; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-weight: var(--weight-semibold); text-decoration: none; color: var(--color-navy); }
-      .pc-pager a:hover { border-color: var(--color-navy); }
-      .pc-pager span { display: block; font-size: var(--size-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); margin-bottom: var(--space-1); }
-      .pc-pager__next { grid-column: 2; text-align: right; }
-      @media (max-width: 560px) { .pc-pager { grid-template-columns: 1fr; } .pc-pager__next { grid-column: 1; } }
-    </style>
     <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208d4" defer></script>
   <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
   <script src="/js/section-nav.js?v=20261208d2" data-section="public-charge" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
+<link rel="stylesheet" href="/css/public-charge.css?v=20261208t4">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 </head>
-  <body>
+  <body class="has-snav has-srail">
     <a href="#main" class="skip-link">Skip to main content</a>
     <nav role="navigation" aria-label="Main navigation"></nav>
 
-    <main data-pagefind-body id="main">
-      <div class="container">
-        <div class="pg-container">
+    <main data-pagefind-body class="page-wrap guide-article" id="main">
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Public charge</li></ol></nav>
           <p class="avg-partof">Part of <a href="/guide/interview">Stage 6: Embassy interview</a></p>
-          <header class="pg-header">
-            <h1 class="pg-title">Public charge: what you must prove, and how</h1>
-            <p class="page-dates">Last updated <time datetime="2026-12-07">7 December 2026</time></p>
-            <p class="pg-dateline"><a href="#changes">What changed</a>.</p>
+          <header class="article-header">
+            <h1>Public charge: what you must prove, and how</h1>
+            <p class="page-dates">Last updated <time datetime="2026-12-07">7 December 2026</time> <span aria-hidden="true">·</span> <a href="#changes">What changed</a></p>
           </header>
 
-          <div class="warning-card" id="changed">
-            <strong>The rules changed. Officers now test public charge in every case.</strong>
-            <p style="margin-top: var(--space-3);">A sufficient Form I-864 no longer settles the question. The officer looks at five factors about <strong>you, the beneficiary</strong>, and must be satisfied you will not depend on public support. The law puts the burden of proof on you (<a href="https://www.law.cornell.edu/uscode/text/8/1361" target="_blank" rel="noopener noreferrer">INA 291</a>). Since August 2026 each officer works through a public charge worksheet, and supervisors review decisions. London canceled its September interviews to train officers on it. <a href="/public-charge/sources#timeline">Dates and court filings</a>.</p>
-            <ul style="margin-bottom: 0;">
+          <div class="callout callout-alert" id="changed">
+            <span class="callout-title">The rules changed. Officers now test public charge in every case.</span>
+            <p>A sufficient Form I-864 no longer settles the question. The officer looks at five factors about <strong>you, the beneficiary</strong>, and must be satisfied you will not depend on public support. The law puts the burden of proof on you (<a href="https://www.law.cornell.edu/uscode/text/8/1361" target="_blank" rel="noopener noreferrer">INA 291</a>). Since August 2026 each officer works through a public charge worksheet, and supervisors review decisions. London canceled its September interviews to train officers on it. <a href="/public-charge/sources#timeline">Dates and court filings</a>.</p>
+            <ul>
               <li><strong>Treat the statement and an evidence pack as mandatory.</strong> The embassy says you <em>may</em> send a statement. Send it, with a labeled pack of documents behind every claim in it, for you as well as your sponsors. <a href="/public-charge/evidence#deliverables">The pack</a>.</li>
               <li><strong>Expect no benefit of the doubt.</strong> A document you cannot produce or a figure you cannot give can lead to a <a href="/public-charge/refused#refused">212(a)(4) refusal</a>. You can overcome one with new evidence; nobody has published how long that takes.</li>
               <li><strong>Lead with income. Savings back it up; they do not replace it.</strong> A salary or pension pays every month for as long as you live in the US, and savings run down. London has refused cases that met the I-864 asset test on paper. <a href="#risks">Why</a>.</li>
-              <li style="margin-bottom: 0;"><strong>You answer the questions, not your sponsor.</strong> Learn the petitioner's income, debts and insurance as well as your own.</li>
+              <li><strong>You answer the questions, not your sponsor.</strong> Learn the petitioner's income, debts and insurance as well as your own.</li>
             </ul>
           </div>
 
-          <div class="cta-card">
-            <strong>Start here: build your statement</strong>
+          <div class="pc-cta">
+            <span class="callout-title">Start here: build your statement</span>
             <p>The statement builder asks for each detail and writes the finished statement, in the order the officer reads it. It takes about 30 minutes. Your answers never leave your browser, and the browser deletes them when you close the tab, so download your statement before you close it.</p>
-            <a class="btn btn-primary" href="/public-charge/statement">Open the statement builder</a>
-            <p class="cta-alt">Prefer to edit text? Use the <a href="/public-charge/template#template">statement template</a>.</p>
+            <a class="article-cta" href="/public-charge/statement">Open the statement builder</a>
+            <p class="pc-cta__alt">Prefer to edit text? Use the <a href="/public-charge/template#template">statement template</a>.</p>
           </div>
 
-          <div class="tip-card">
-            <strong>Then do these four things</strong>
-            <ol style="margin-top: var(--space-3);">
+          <div class="callout callout-good">
+            <span class="callout-title">Then do these four things</span>
+            <ol>
               <li><strong>Build the evidence pack:</strong> one labeled PDF per document, for the petitioner, any joint sponsor and you. <a href="/public-charge/evidence#deliverables">The list</a>.</li>
               <li><strong>Upload the statement and the pack to CEAC, then email the same files</strong> to <code>LNDIVSubmissions@state.gov</code>, at least five working days before your interview. <a href="/interview/dates">Work out the date</a>. <a href="#submit">How</a>.</li>
               <li><strong>Print the statement and the pack</strong> for your <a href="/tools/checklist-binder">interview binder</a>, under the same file labels, so you can hand over any document the officer names.</li>
@@ -154,34 +61,37 @@
             </ol>
           </div>
 
-          <nav class="pc-topic" aria-labelledby="pc-topic-hd">
-            <p class="pc-topic__hd" id="pc-topic-hd">In this topic</p>
-            <ul>
-              <li><a href="/public-charge/statement">Statement builder</a><span>Answer the questions and get the finished statement and email.</span></li>
-              <li><a href="/public-charge/evidence">The evidence pack</a><span>Every document to label, upload and email, for each person.</span></li>
-              <li><a href="/public-charge/questions">Questions to rehearse</a><span>What London officers ask, and a full interview account.</span></li>
-              <li><a href="/public-charge/sponsors">Sponsors and the I-864</a><span>Joint sponsors, the credit check, gross and net income.</span></li>
-              <li><a href="/public-charge/children-and-parents">Children and parents of US citizens</a><span>IR2 and IR5: who needs an I-864, and what each must show.</span></li>
-              <li><a href="/public-charge/template">The statement template</a><span>Edit the text yourself instead of using the builder.</span></li>
-              <li><a href="/public-charge/refused">If the officer refuses under 212(a)(4)</a><span>What the letter means, and how to overcome it.</span></li>
-              <li><a href="/public-charge/sources">What is confirmed, and sources</a><span>What is settled, what is still moving, and the timeline.</span></li>
-            </ul>
-            <p class="pc-topic__hd pc-topic__hd--sub">On this page</p>
-            <ul class="pc-topic__onpage">
+          <nav class="stage-pages pc-topic" aria-labelledby="pc-topic-hd">
+            <p class="toc-title" id="pc-topic-hd">In this topic</p>
+            <ol>
+              <li><a href="/public-charge/statement">Statement builder</a><span class="stage-pages__desc">Answer the questions and get the finished statement and email.</span></li>
+              <li><a href="/public-charge/evidence">The evidence pack</a><span class="stage-pages__desc">Every document to label, upload and email, for each person.</span></li>
+              <li><a href="/public-charge/questions">Questions to rehearse</a><span class="stage-pages__desc">What London officers ask, and a full interview account.</span></li>
+              <li><a href="/public-charge/sponsors">Sponsors and the I-864</a><span class="stage-pages__desc">Joint sponsors, the credit check, gross and net income.</span></li>
+              <li><a href="/public-charge/children-and-parents">Children and parents of US citizens</a><span class="stage-pages__desc">IR2 and IR5: who needs an I-864, and what each must show.</span></li>
+              <li><a href="/public-charge/template">The statement template</a><span class="stage-pages__desc">Edit the text yourself instead of using the builder.</span></li>
+              <li><a href="/public-charge/refused">If the officer refuses under 212(a)(4)</a><span class="stage-pages__desc">What the letter means, and how to overcome it.</span></li>
+              <li><a href="/public-charge/sources">What is confirmed, and sources</a><span class="stage-pages__desc">What is settled, what is still moving, and the timeline.</span></li>
+            </ol>
+          </nav>
+
+          <div class="toc">
+            <p class="toc-title">On this page</p>
+            <ol>
               <li><a href="#when-to-do-what">When to do what</a></li>
               <li><a href="#factors">The five factors the officer weighs</a></li>
               <li><a href="#risks">Where cases go wrong</a></li>
               <li><a href="#benefits">Benefits and care at public expense</a></li>
               <li><a href="#submit">How to submit</a></li>
-            </ul>
-          </nav>
+            </ol>
+          </div>
 
-<h2 class="section-title" id="when-to-do-what">When to do what</h2>
+<h2 id="when-to-do-what">When to do what</h2>
 
-          <p class="body-sm">Start at the I-130 stage, not when the interview letter arrives. Each stage of the guide tags these tasks <strong>Public charge</strong>. Select a stage to go to them.</p>
+          <p>Start at the I-130 stage, not when the interview letter arrives. Each stage of the guide tags these tasks <strong>Public charge</strong>. Select a stage to go to them.</p>
 
-          <div class="table-wrapper">
-            <table class="table">
+          <div class="table-card">
+            <table class="article-table">
               <caption>Public charge work at each stage</caption>
               <thead>
                 <tr><th scope="col">Stage</th><th scope="col">What to do</th></tr>
@@ -223,12 +133,12 @@
             </table>
           </div>
 
-<h2 class="section-title" id="factors">The five factors the officer weighs</h2>
+<h2 id="factors">The five factors the officer weighs</h2>
 
-          <p class="body-sm">The statute sets five factors (<a href="https://www.law.cornell.edu/uscode/text/8/1182" target="_blank" rel="noopener noreferrer">INA 212(a)(4)(B)</a>). Each one is about you. The officer still asks about the petitioner's age, dependents and debts, because those shape how far the household income stretches. Your statement needs a block for each factor.</p>
+          <p>The statute sets five factors (<a href="https://www.law.cornell.edu/uscode/text/8/1182" target="_blank" rel="noopener noreferrer">INA 212(a)(4)(B)</a>). Each one is about you. The officer still asks about the petitioner's age, dependents and debts, because those shape how far the household income stretches. Your statement needs a block for each factor.</p>
 
-          <div class="table-wrapper">
-            <table class="table">
+          <div class="table-card">
+            <table class="article-table">
               <caption>The five factors, and what your statement must show</caption>
               <thead>
                 <tr><th scope="col">Factor</th><th scope="col">What the officer looks for</th><th scope="col">What you show</th></tr>
@@ -262,34 +172,34 @@
               </tbody>
             </table>
           </div>
-          <p class="source-note">Sources: INA 212(a)(4); <a href="https://fam.state.gov/fam/09FAM/09FAM030208.html" target="_blank" rel="noopener noreferrer">9 FAM 302.8</a>; CLINIC's analysis of the unpublished November 2025 cable, <a href="https://www.cliniclegal.org/resources/ground-inadmissibility-and-deportability/state-department-redefines-public-charge" target="_blank" rel="noopener noreferrer">State Department Redefines Public Charge Standard</a>.</p>
+          <p class="text-small text-muted">Sources: INA 212(a)(4); <a href="https://fam.state.gov/fam/09FAM/09FAM030208.html" target="_blank" rel="noopener noreferrer">9 FAM 302.8</a>; CLINIC's analysis of the unpublished November 2025 cable, <a href="https://www.cliniclegal.org/resources/ground-inadmissibility-and-deportability/state-department-redefines-public-charge" target="_blank" rel="noopener noreferrer">State Department Redefines Public Charge Standard</a>.</p>
 
 
-          <details class="template-details detail-block" id="dependents">
+          <details class="template-details" id="dependents">
             <summary>In detail: who counts as a dependent</summary>
-            <div style="margin-top: var(--space-3);">
-<p class="prose">Posts' written questionnaires count <em>all</em> of the petitioner's dependents, and list them: minor children, spouse, parents, <strong>or extended family and friends you are financially supporting</strong>. Form I-864 has no equivalent of that last clause. It builds household size from tax dependents and sponsored immigrants.</p>
-          <p class="prose">A petitioner who sends money to a parent abroad, or supports a sibling or friend, has a dependent for the questionnaire and none on the affidavit. Both counts can be correct. Work out each one before the interview, and prepare to explain the difference. For the affidavit's arithmetic, use the <a href="/tools/i864-household">I-864 household decision tree</a>.</p>
+            <div>
+<p>Posts' written questionnaires count <em>all</em> of the petitioner's dependents, and list them: minor children, spouse, parents, <strong>or extended family and friends you are financially supporting</strong>. Form I-864 has no equivalent of that last clause. It builds household size from tax dependents and sponsored immigrants.</p>
+          <p>A petitioner who sends money to a parent abroad, or supports a sibling or friend, has a dependent for the questionnaire and none on the affidavit. Both counts can be correct. Work out each one before the interview, and prepare to explain the difference. For the affidavit's arithmetic, use the <a href="/tools/i864-household">I-864 household decision tree</a>.</p>
             </div>
           </details>
 
-          <h2 class="section-title" id="risks">Where cases go wrong</h2>
+          <h2 id="risks">Where cases go wrong</h2>
 
-          <div class="warning-card">
-            <strong>Savings support your case. They do not replace regular income.</strong>
-            <p style="margin-top: var(--space-3);">The I-864 lets assets fill an income shortfall, and the officer weighs assets under the financial factor. At London that has not been enough on its own. London has refused cases built on assets, including some that met the I-864 asset test on paper, and required a joint sponsor anyway. Applicants report this across many cases; the embassy has not published it.</p>
+          <div class="callout callout-alert">
+            <span class="callout-title">Savings support your case. They do not replace regular income.</span>
+            <p>The I-864 lets assets fill an income shortfall, and the officer weighs assets under the financial factor. At London that has not been enough on its own. London has refused cases built on assets, including some that met the I-864 asset test on paper, and required a joint sponsor anyway. Applicants report this across many cases; the embassy has not published it.</p>
             <p>The officer asks what pays the rent, the insurance and the food in the second year and the fifth. A salary or a pension answers that. A savings balance shrinks each month you draw on it.</p>
-            <ul style="margin-bottom: 0;">
+            <ul>
               <li>Make recurring income the answer to every cost in your statement: a salary, a pension, or rental income with a lease behind it.</li>
               <li>List savings last, as a buffer for emergencies, and say how many months they would cover.</li>
               <li>If the sponsor's income sits at or near 125% of the Federal Poverty Guidelines, add a joint sponsor rather than more savings. Use the <a href="/tools/i864-household">I-864 household decision tree</a>.</li>
-              <li style="margin-bottom: 0;">The same holds for children and parents: see <a href="/public-charge/children-and-parents#adult-child">sons and daughters</a> and <a href="/public-charge/children-and-parents#ir5">parents</a>.</li>
+              <li>The same holds for children and parents: see <a href="/public-charge/children-and-parents#adult-child">sons and daughters</a> and <a href="/public-charge/children-and-parents#ir5">parents</a>.</li>
             </ul>
           </div>
 
-          <div class="info-card" id="failures">
-            <strong>The failures applicants report most often</strong>
-            <ul style="margin-top: var(--space-3);">
+          <div class="callout callout-info" id="failures">
+            <span class="callout-title">The failures applicants report most often</span>
+            <ul>
               <li><strong>Your answers contradict the statement, because you never saw the sponsor's figures.</strong><br>Go through <a href="/public-charge/questions#questions">the questions to rehearse</a> aloud with the petitioner before the interview.</li>
               <li><strong>The statement arrives too late for anyone to read it.</strong><br>Send it at least five working days ahead.</li>
               <li><strong>You name an asset you cannot prove at the window.</strong><br>Put proof of every asset you name in the <a href="/public-charge/evidence#deliverables">evidence pack</a> and in your binder, or leave the asset out.</li>
@@ -298,22 +208,22 @@
               <li><strong>You treat a health condition as a non-issue.</strong><br>State how you manage it, its US cost, and who pays.</li>
               <li><strong>Your qualifications need relicensing in the US.</strong><br>Name the evaluation body or exams and your timeline.</li>
               <li><strong>You assume clearing NVC means your finances passed.</strong><br>NVC checks completeness only. Prepare as if no one has reviewed your finances. See <a href="/interview/221g">how to prevent a 221(g)</a>.</li>
-              <li style="margin-bottom: 0;"><strong>You cannot document cash or informal income.</strong><br>Describe it as it is, do not inflate it, and lead with income you can document.</li>
+              <li><strong>You cannot document cash or informal income.</strong><br>Describe it as it is, do not inflate it, and lead with income you can document.</li>
             </ul>
           </div>
 
-          <div class="info-card" id="student-loans">
-            <strong>UK student loans: disclose them</strong>
-            <p style="margin-top: var(--space-3);">The officer weighs debts against income, and a student loan is a debt. State the plan type, the balance in pounds and dollars, and the expected monthly repayment in dollars with the income that pays it. Send your latest Student Loans Company statement.</p>
-            <p style="margin-bottom: 0;">Moving abroad does not cancel the loan. If you will live outside the UK for more than three months, tell the Student Loans Company before you leave and complete its overseas income assessment. If you skip it, the Company charges a fixed monthly repayment and may apply its highest interest rate. See <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer">GOV.UK: repaying your student loan</a>.</p>
+          <div class="callout callout-info" id="student-loans">
+            <span class="callout-title">UK student loans: disclose them</span>
+            <p>The officer weighs debts against income, and a student loan is a debt. State the plan type, the balance in pounds and dollars, and the expected monthly repayment in dollars with the income that pays it. Send your latest Student Loans Company statement.</p>
+            <p>Moving abroad does not cancel the loan. If you will live outside the UK for more than three months, tell the Student Loans Company before you leave and complete its overseas income assessment. If you skip it, the Company charges a fixed monthly repayment and may apply its highest interest rate. See <a href="https://www.gov.uk/repaying-your-student-loan" target="_blank" rel="noopener noreferrer">GOV.UK: repaying your student loan</a>.</p>
           </div>
 
-          <h2 class="section-title" id="benefits">Benefits and care at public expense</h2>
+          <h2 id="benefits">Benefits and care at public expense</h2>
 
-          <p class="body-sm">Officers consider any support you received because your income or savings fell below a threshold, in any country, including charity. Posts' written questionnaires name food banks. Answer for yourself, the petitioner and any joint sponsor, now and in the past.</p>
+          <p>Officers consider any support you received because your income or savings fell below a threshold, in any country, including charity. Posts' written questionnaires name food banks. Answer for yourself, the petitioner and any joint sponsor, now and in the past.</p>
 
-          <div class="table-wrapper">
-            <table class="table">
+          <div class="table-card">
+            <table class="article-table">
               <caption>UK examples</caption>
               <thead>
                 <tr><th scope="col">Counts</th><th scope="col">Does not count</th></tr>
@@ -327,40 +237,38 @@
             </table>
           </div>
 
-          <ul class="body-sm" style="margin-left: var(--space-6);">
+          <ul>
             <li><strong>Disclose it.</strong> Receipt does not disqualify you. Concealment can, as misrepresentation.</li>
             <li><strong>Give the context:</strong> when, why, for how long, and what changed. The builder and template have a block for this.</li>
             <li><strong>Personal Independence Payment does not count,</strong> but it points to a health condition. Prepare the health answer: how you manage it, and who pays in the US.</li>
             <li><strong>Institutional care:</strong> posts ask whether you or the petitioner spent a long time in care paid for by the government. Examples: a council-funded care home place, or a long detention under the Mental Health Act. Ordinary NHS care, hospital stays included, does not count.</li>
           </ul>
 
-          <h2 class="section-title" id="submit">How to submit</h2>
+          <h2 id="submit">How to submit</h2>
 
-          <div class="tip-card">
-            <strong>Upload to CEAC first, then email. Do both.</strong>
-            <ol style="margin-top: var(--space-3);">
+          <div class="callout callout-good">
+            <span class="callout-title">Upload to CEAC first, then email. Do both.</span>
+            <ol>
               <li><strong>Make one PDF per row of <a href="/public-charge/evidence#deliverables">the pack</a></strong>, each 2 MB or less to be safe, named with its code and what it is: <code>00_Public_Charge_Statement.pdf</code>, <code>P01_Petitioner_IRS_Tax_Return_Transcripts_2023-2025.pdf</code>, <code>P03_Petitioner_Bank_Statements_Jul-Sep_2026.pdf</code>, <code>J03_Joint_Sponsor_Relationship_Statement.pdf</code>, <code>B01_Beneficiary_CV.pdf</code>, <code>B03_Beneficiary_Bank_Statements_Jul-Sep_2026.pdf</code>. List them in the same order at the end of the statement.</li>
               <li><strong>Upload them to your case in CEAC.</strong> Log in at <a href="https://ceac.state.gov/IV/Login.aspx" target="_blank" rel="noopener noreferrer">ceac.state.gov/IV</a> with your case number and invoice ID, and use <strong>SUBMIT DOCUMENTS</strong>, in red at the bottom of the page.</li>
               <li><strong>Email the same files to <code>LNDIVSubmissions@state.gov</code></strong> so the unit knows to look. Subject line: <code>Public Charge Statement &ndash; LND0123456789 &ndash; FULL NAME</code>. If the files are too large for one email, number the emails (1 of 3, 2 of 3) under the same subject.</li>
               <li><strong>Finish at least five working days before your interview.</strong> <a href="/interview/dates">Work out the date</a>.</li>
             </ol>
             <p>Upload <em>and</em> email: posts use both routes. The Rio de Janeiro refusal letter in <a href="/public-charge/refused#refused">if the officer refuses</a> tells applicants to do the same with a reconsideration package.</p>
-            <p style="margin-bottom: 0;">Posts confirm a complete submission by email and do not expedite cases. Once you have sent it, leave it alone. Print the same files, in the same order, for the public charge tab of your <a href="/tools/checklist-binder">interview binder</a>.</p>
+            <p>Posts confirm a complete submission by email and do not expedite cases. Once you have sent it, leave it alone. Print the same files, in the same order, for the public charge tab of your <a href="/tools/checklist-binder">interview binder</a>.</p>
           </div>
 
-                    <p class="scope-note" style="margin-top: var(--space-6);">This page covers immigrant visa interviews at a US embassy or consulate. The five factors apply at every post; the submission address is London's. Adjusting status inside the US? USCIS applies its own rules: see the <a href="https://www.uscis.gov/policy-manual/volume-8-part-g" target="_blank" rel="noopener noreferrer">USCIS Policy Manual, Volume 8, Part G</a>.</p>
+                    <p class="text-small text-muted">This page covers immigrant visa interviews at a US embassy or consulate. The five factors apply at every post; the submission address is London's. Adjusting status inside the US? USCIS applies its own rules: see the <a href="https://www.uscis.gov/policy-manual/volume-8-part-g" target="_blank" rel="noopener noreferrer">USCIS Policy Manual, Volume 8, Part G</a>.</p>
 
 
-          <details class="toc" id="changes" style="margin-top: var(--space-6);">
-            <summary><strong>What changed on this page</strong></summary>
+          <details class="template-details" id="changes">
+            <summary>What changed on this page</summary>
             <p>26 November 2026: the refusal page now covers the fee after one year, why you cannot appeal, petitioner domicile, unexplained deposits, public charge bonds and Rio&rsquo;s upload details. The sources page separates the 18 September DHS rule from the State cables.</p>
             <p>15 November 2026: the page is split into this overview and separate pages for the evidence pack, questions, sponsors, children and parents, the template, refusals and sources. Section numbers in the entries below refer to the single page before the split.</p>
             <p>23 October 2026: the page now says plainly, at the top and in sections 4, 7 and 8, that savings back up regular income and do not replace it, and the statement builder says so beside the savings box. 22 October 2026: the statement template in section 11 now has options for sons, daughters and parents, and a second template for a child under 18. Earlier the same day: the statement builder now writes statements for children, sons and daughters, and parents, and the evidence pack adds rows B14 to B17. Earlier the same day: new sections 7 and 8 for applicants with no spouse case. Section 7 covers children on IR2, including sons and daughters aged 21 or over, whose own income counts on the I-864 only if they live with the sponsor, and whose own savings count at three times the shortfall. Section 8 covers parents on IR5. Later sections move down two numbers. Earlier the same day: the refusal section, now section 10, adds a 212(a)(4) refusal form issued in London that day, a tick-box form that gives no reason, beside the Rio de Janeiro letter. Earlier the same day: the failures in section 4 are now a list, each with its fix underneath. Earlier the same day: corrected the opening card and the evidence pack note. Failing the public charge test leads to a 212(a)(4) refusal, not a 221(g); the two are different refusals. Earlier the same day: officers now ask the beneficiary for a retirement plan, so the page adds a retirement question, a retirement block in the template and pack row B13. Earlier the same day: anyone self-employed should send 12 months of bank statements, from the business account where there is one, with proof the business is registered and trading (new rows P09, J05 and B12). Earlier the same day: the evidence list is now one labeled evidence pack to upload to CEAC, email and print for your binder, with rows for the beneficiary&rsquo;s CV, diplomas, bank accounts and home-country assets. New section on 212(a)(4) refusals, with a Rio de Janeiro refusal letter and how to build a reconsideration package. Added reports of several officers observing interviews. 16 October 2026: merged the companion evidence page into this one. Its questionnaire, London interview account, joint sponsor questions, dependents, credit check, income note, court filings and sources now sit, collapsed, in the section each supports. 1 October 2026: the page now opens with what changed and what the officer expects of you, and puts the statement builder first. We merged the two question lists and the two evidence tables, and moved the written questionnaire, the court filings, the full London interview account, the joint sponsor questions and the credit check to a companion page. Later the same day we merged the opening cards into one and shortened the to-do list. 30 September 2026: send bank statements with the payslips, and add the petitioner's health insurance proof, after a Warsaw interview where the officer asked for both. 27 September 2026: send 3 years of tax returns and 3 months of payslips with the statement; UK student loans added. Earlier updates on 24 and 15 September 2026, covered the questionnaire asked out loud at another post, the 10 September cable and the public charge worksheet.</p>
           </details>
 
-          <p style="margin: var(--space-6) 0;"><a href="/guide/interview" style="font-weight:600;">&larr; Back to Stage 6: the embassy interview</a> &middot; <a href="/interview" style="font-weight:600;">Your interview hub</a></p>
-        </div>
-      </div>
+          <p class="article-return"><a href="/guide/interview">&larr; Back to Stage 6: the embassy interview</a> &middot; <a href="/interview">Your interview hub</a></p>
     </main>
 
     <footer></footer>
