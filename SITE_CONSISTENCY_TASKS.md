@@ -59,8 +59,8 @@ Erin accepted every recommendation on 8 December 2026. `test/style-decisions.tes
 
 | ID | Status | Task | Evidence | Size |
 |---|---|---|---|---|
-| T1 | todo | Write `docs/style-guide.md` (HKS H9): the pattern table at the top of this file, plus heading case, bold, notices, dates and review cadence, page length limits, and the D-decisions. Link it from `docs/site-labels.md`. | No written standard beyond labels | S |
-| T2 | todo | Tests that hold the style site-wide: (a) every content page has "Last reviewed"; (b) no heading skips a level; (c) no more than one live notice mount per page; (d) every page in an article section has `has-srail` (after D1); (e) no `sub-acc-trigger` or "Expand all" outside tools. | Today only the guide section is tested for rail and dates | M |
+| T1 | done | `docs/style-guide.md`: reader, page layout (D1), headings and stage names (D2), text (bold, paragraph length, directional words, em dashes: D5), callouts and folded sections, notices (D3, D4), dates and review cadence, sources, and a pre-publish check. Each rule names its source (H1 to H13, G1 to G6) and says whether `npm test` holds it. The review cadence keeps the editorial policy's triggers and adds the 60-day backstop T15 uses. `docs/site-labels.md` links to it. | No written standard beyond labels | S |
+| T2 | done | `test/style-rules.test.js`: (a) every content page shows "Last reviewed" with a `<time>`; (b) no heading skips a level; (e) no `sub-acc-trigger` or "Expand all" outside tools; plus one `<main>` and one H1 per page. Each rule lists the pages that break it today (58, 7 and 1); a listed page fails once fixed, so the lists only shrink as T14, T16 and T8 land. (c) and (d) were already covered: `style-decisions.test.js` (D3) and `section-nav.test.js` (rail). | Today only the guide section is tested | M |
 
 ### Phase 3: layout migrations
 
@@ -87,7 +87,7 @@ Erin accepted every recommendation on 8 December 2026. `test/style-decisions.tes
 
 | ID | Status | Task | Pages | Size |
 |---|---|---|---|---|
-| T14 | todo | Add "Last reviewed" to every content page that lacks it: tools (22), data (10; only `/data/methodology` has one), public charge (9, which show "Last updated" only), interview tools (6: green sheet, history worksheet, dates, day sheet, questions, templates), `/life`, `/glossary`, `/news`, `/about`, `/about/corrections`, `/about/funding`, `/privacy`, `/naturalization/english-test`. | 55 | M |
+| T14 | todo | Add "Last reviewed" to every content page that lacks it: tools (22), data (11), public charge (9, which show "Last updated" only), interview tools (6: green sheet, history worksheet, dates, day sheet, questions, templates), `/life`, `/glossary`, `/news`, `/about`, `/about/corrections`, `/about/funding`, `/privacy`, `/naturalization/english-test`, `/about/editorial-policy`, and `/data/methodology` (its review date is a sentence at the foot of the page, not the dated line under the H1). The full list is `NO_REVIEW_DATE_YET` in `test/style-rules.test.js`. | 58 | M |
 | T15 | todo | Re-review pages last reviewed over 60 days ago: `/guide/after-interview`, `/guide/before-you-leave`, `/guide/crba`, `/guide/delayed-i130`, `/guide/us-entry` (27 September); `/naturalization/checklist`, `/naturalization/when-can-i-apply` (27 September); `/interview/221g/administrative-processing` (1 October); `/interview/reinterview` (2 October); `/guide/delayed-i130/mandamus` (16 October); `/interview/221g` (22 October). | 11 | M |
 
 ### Phase 6: headings and copy
