@@ -18,7 +18,7 @@
       .progress-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-6); background: var(--color-surface-alt); border-radius: var(--radius-lg); margin: var(--space-8) 0; }
       .progress-text { font-weight: var(--weight-medium); color: var(--color-navy); }
       .checklist-section { margin: var(--space-12) 0; }
-      .checklist-section h3 { margin-bottom: var(--space-6); }
+      .checklist-section h2 { margin-bottom: var(--space-6); }
       .checklist-item { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
       .checklist-item input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: var(--color-gold); }
       .checklist-item label { flex: 1; cursor: pointer; }
@@ -86,7 +86,7 @@
 
           <div data-checklist="i130">
             <section class="checklist-section">
-              <h3>1. Case classification</h3>
+              <h2>1. Case classification</h2>
               <div class="checklist-item" data-item-id="class-1">
                 <input type="checkbox" id="class-1" />
                 <label for="class-1">Petitioner status confirmed (USC or permanent resident)</label>
@@ -109,7 +109,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>2. Forms and filing integrity</h3>
+              <h2>2. Forms and filing integrity</h2>
               <div class="checklist-item" data-item-id="form-1">
                 <input type="checkbox" id="form-1" />
                 <label for="form-1">I-130 Part 1 (petitioner info): all fields complete</label>
@@ -137,7 +137,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>3. Document categories at I-130 stage</h3>
+              <h2>3. Document categories at I-130 stage</h2>
               <table class="doc-summary-table">
                 <thead>
                   <tr>
@@ -191,7 +191,7 @@
             </section>
 
             <section class="checklist-section" id="family">
-              <h3>4. Proof of the family relationship</h3>
+              <h2>4. Proof of the family relationship</h2>
               <p>Open your category and send every document it lists. Each petition proves the link between the petitioner and the beneficiary with civil records: who was born to whom, and who married whom (I-130 Instructions, pp. 6&ndash;8; 8 CFR 204.2).</p>
               <details class="family-cat">
                 <summary>Spouse: CR1/IR1 (US citizen) or F2A (permanent resident)</summary>
@@ -254,7 +254,7 @@
               </div>
             </section>
             <section class="checklist-section" id="bona-fide">
-              <h3>5. Bona fide marriage evidence (spouses only)</h3>
+              <h2>5. Bona fide marriage evidence (spouses only)</h2>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted); margin-bottom: var(--space-4);">Essential evidence to prove genuine spousal relationship and prevent RFE:</p>
               <div class="checklist-item" data-doc-item="evid-1"></div>
               <div class="checklist-item" data-doc-item="evid-2"></div>
@@ -268,7 +268,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>6. Consistency audit</h3>
+              <h2>6. Consistency audit</h2>
               <div class="checklist-item" data-item-id="cons-1">
                 <input type="checkbox" id="cons-1" />
                 <label for="cons-1">Petitioner names identical across all documents</label>
@@ -293,11 +293,11 @@
             </section>
 
             <section class="checklist-section">
-              <h3>7. RFE risk scan</h3>
+              <h2>7. RFE risk scan</h2>
               <div class="reference-box">
                 <p><strong>Load your first filing fully.</strong> Take the month or two you need to gather every document and put them together as one coherent package, in the order this checklist follows. USCIS can deny a petition that lacks required evidence without sending an RFE or a Notice of Intent to Deny first (<a href="https://www.uscis.gov/policy-manual/volume-1-part-e-chapter-6" target="_blank" rel="noopener noreferrer">Policy Manual, Vol. 1, Part E, Ch. 6.F</a>). An RFE, if you get one, stops your case until you answer. Weeks spent preparing cost less than either.</p>
               </div>
-              <h4 class="rfe-group">Every petition</h4>
+              <h3 class="rfe-group">Every petition</h3>
               <div class="checklist-item" data-item-id="rfe-3">
                 <input type="checkbox" id="rfe-3" />
                 <label for="rfe-3">No major timeline gaps without explanation</label>
@@ -310,7 +310,7 @@
                 <input type="checkbox" id="rfe-5" />
                 <label for="rfe-5">Documents are legible (scans are clear, photocopies readable)</label>
               </div>
-              <h4 class="rfe-group">Spouses</h4>
+              <h3 class="rfe-group">Spouses</h3>
               <div class="checklist-item" data-item-id="rfe-1">
                 <input type="checkbox" id="rfe-1" />
                 <label for="rfe-1">Commingling of finances is strong (joint accounts, shared bills)</label>
@@ -347,7 +347,7 @@
                 <input type="checkbox" id="rfe-17" />
                 <label for="rfe-17">Optional, if neither of you was married before: RFEs members shared asked for &ldquo;No Record&rdquo; letters, or a Certificate of No Impediment or marital status affirmation for a UK beneficiary. The regulation asks only for proof that earlier marriages ended (8 CFR 204.2(a)(2)), so this is community experience, not a rule. GOV.UK&rsquo;s <a href="https://www.gov.uk/marriages-civil-partnerships-abroad/get-documents-for-a-marriage-or-civil-partnership-abroad" target="_blank" rel="noopener noreferrer">proof you&rsquo;re free to marry</a> service is built for people planning a marriage abroad and may not fit if you are already married</label>
               </div>
-              <h4 class="rfe-group">Children, parents and siblings</h4>
+              <h3 class="rfe-group">Children, parents and siblings</h3>
               <div class="checklist-item" data-item-id="rfe-7">
                 <input type="checkbox" id="rfe-7" />
                 <label for="rfe-7">Every birth certificate is the full version that names the parents. A short certificate leaves them out and cannot prove the relationship</label>
@@ -383,7 +383,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>8. CR1 vs IR1 forward planning</h3>
+              <h2>8. CR1 vs IR1 forward planning</h2>
               <div class="checklist-item" data-item-id="cr-1">
                 <input type="checkbox" id="cr-1" />
                 <label for="cr-1">Marriage date confirmed and documented</label>
@@ -399,7 +399,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>9. Plan ahead: domicile and public charge</h3>
+              <h2>9. Plan ahead: domicile and public charge</h2>
               <p class="text-muted">USCIS tests neither one, but the embassy tests both, and both need months of evidence. See the <a href="/guide/i130#domicile-public-charge">Stage 1 tasks</a>.</p>
               <div class="checklist-item" data-item-id="plan-1">
                 <input type="checkbox" id="plan-1" />
@@ -420,7 +420,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>10. Final packaging</h3>
+              <h2>10. Final packaging</h2>
               <div class="checklist-item" data-item-id="pack-1">
                 <input type="checkbox" id="pack-1" />
                 <label for="pack-1">Documents organized in logical order</label>
@@ -444,7 +444,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>11. Post-submission monitoring</h3>
+              <h2>11. Post-submission monitoring</h2>
               <div class="checklist-item" data-item-id="post-1">
                 <input type="checkbox" id="post-1" />
                 <label for="post-1">Expected: months of inactivity and generic "case is being processed" messages</label>
@@ -474,7 +474,7 @@
     <footer></footer>
     <script src="/js/shared.js?v=20260612"></script>
     <script src="/js/checklist-data.js?v=20261207irs"></script>
-<script src="/js/checklist.js?v=20260609"></script>
+<script src="/js/checklist.js?v=20261208t16"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         renderPage({

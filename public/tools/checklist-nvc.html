@@ -17,7 +17,7 @@
       .progress-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-6); background: var(--color-surface-alt); border-radius: var(--radius-lg); margin: var(--space-8) 0; }
       .progress-text { font-weight: var(--weight-medium); color: var(--color-navy); }
       .checklist-section { margin: var(--space-12) 0; }
-      .checklist-section h3 { margin-bottom: var(--space-6); }
+      .checklist-section h2 { margin-bottom: var(--space-6); }
       .checklist-item { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
       .checklist-item input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: var(--color-gold); }
       .checklist-item label { flex: 1; cursor: pointer; }
@@ -82,7 +82,7 @@
 
           <div data-checklist="nvc">
             <section class="checklist-section">
-              <h3>1. Before you start</h3>
+              <h2>1. Before you start</h2>
               <div class="checklist-item" data-item-id="nvc-1">
                 <input type="checkbox" id="nvc-1" />
                 <label for="nvc-1">Case created in CEAC</label>
@@ -98,7 +98,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>2. DS-260 (Visa application)</h3>
+              <h2>2. DS-260 (Visa application)</h2>
               <div class="checklist-item" data-item-id="nvc-4">
                 <input type="checkbox" id="nvc-4" />
                 <label for="nvc-4">One DS-260 per applicant</label>
@@ -118,7 +118,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>3. Financial documents (I-864)</h3>
+              <h2>3. Financial documents (I-864)</h2>
               <div class="warning-box">
                 <p><strong>IRS Tax Return Transcript. Treat as required for London:</strong> NVC accepts a transcript OR a complete copy of the return. London has still issued a 221(g) after interview for a missing transcript, even after DQ. Obtain the transcript from <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">irs.gov/individuals/get-transcript</a> for every sponsor and joint sponsor and upload it before the interview date. See the <a href="/guide/nvc">NVC guide</a> for what to submit if the transcript is not yet available.</p>
               </div>
@@ -158,7 +158,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>4. Document categories at NVC stage</h3>
+              <h2>4. Document categories at NVC stage</h2>
               <table class="doc-summary-table">
                 <thead>
                   <tr>
@@ -211,7 +211,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>5. Police certificates (ACRO for UK)</h3>
+              <h2>5. Police certificates (ACRO for UK)</h2>
               <div class="info-box">
                 <p><strong>ACRO (UK):</strong></p>
                 <ul style="margin: var(--space-4) 0;">
@@ -233,7 +233,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>6. Supporting documents</h3>
+              <h2>6. Supporting documents</h2>
               <div class="checklist-item" data-doc-item="nvc-23"></div>
               <div class="checklist-item" data-doc-item="nvc-24"></div>
               <div class="checklist-item" data-doc-item="nvc-25"></div>
@@ -241,7 +241,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>7. Final checks</h3>
+              <h2>7. Final checks</h2>
               <div class="checklist-item" data-item-id="nvc-27">
                 <input type="checkbox" id="nvc-27" />
                 <label for="nvc-27">Documents uploaded to correct category (not random folders)</label>
@@ -269,7 +269,7 @@
     <footer></footer>
     <script src="/js/shared.js?v=20260612"></script>
     <script src="/js/checklist-data.js?v=20261207irs"></script>
-<script src="/js/checklist.js?v=20260609"></script>
+<script src="/js/checklist.js?v=20261208t16"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         renderPage({
