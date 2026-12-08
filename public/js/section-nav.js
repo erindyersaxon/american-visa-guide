@@ -11,6 +11,11 @@
    - wide screens: a fixed rail on the left (same look as the guide sidebar);
    - narrower screens: an "In this section" fold-out under the breadcrumb.
    CSS shows one or the other. The current page is marked with aria-current.
+
+   Stage pages (<body class="has-snav has-srail">) work the other way round,
+   like a standard article: text on the left and a rail on the right
+   with "On this page" and "Related tools". The section list stays in the
+   "In this section" fold-out at every width.
  */
 
 (function () {
@@ -454,6 +459,12 @@
     const list = listHTML(section, here);
     const label = section.label;
 
+    if (document.body.classList.contains('has-srail')) {
+      mountFold(list, label);
+      mountPageRail(here);
+      return;
+    }
+
     // Wide screens: fixed rail
     const rail = document.createElement('nav');
     rail.className = 'snav-rail';
@@ -490,7 +501,11 @@
     window.addEventListener('resize', clearFooter);
     clearFooter();
 
-    // Narrower screens: fold-out under the breadcrumb (and its "Part of" line)
+    mountFold(list, label);
+  }
+
+  // Narrower screens: fold-out under the breadcrumb (and its "Part of" line)
+  function mountFold(list, label) {
     const main = document.querySelector('main');
     if (!main) return;
     const fold = document.createElement('details');
@@ -509,6 +524,138 @@
     } else {
       main.insertBefore(fold, main.firstChild);
     }
+  }
+
+
+  /* Right-hand rail for stage pages: "On this page" and "Related tools".
+     The contents come from the page's own "On this page" box when it has
+     one, otherwise from its section headings. The rail is fixed, like the
+     left rail, and gets out of the footer's way the same way. */
+  const RAIL_SKIP = /^(notes|sources)$/i;
+
+  function slug(text) {
+    return 'sec-' + text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+  }
+
+  function pageContents(main) {
+    const toc = main.querySelector('div.toc');
+    if (toc) {
+      return Array.prototype.map.call(toc.querySelectorAll('a[href^="#"]'), function (a) {
+        return { href: a.getAttribute('href'), text: a.textContent.trim() };
+      });
+    }
+    // Section headings. A page with few of them keeps its sections in
+    // accordions (.sub-acc-item, which stage.js opens from a link), so list
+    // those titles too.
+    const headings = main.querySelectorAll('h2');
+    const withAccordions = headings.length < 6;
+    const out = [];
+    main.querySelectorAll(withAccordions ? 'h2, .sub-acc-item[id]' : 'h2').forEach(function (el) {
+      const isAcc = el.classList.contains('sub-acc-item');
+      if (isAcc && el.parentElement.closest('.sub-acc-item')) return;
+      const label = isAcc ? el.querySelector('.sub-acc-label') : el;
+      if (!label) return;
+      const text = label.textContent.replace(/\s+/g, ' ').trim();
+      if (!text || RAIL_SKIP.test(text) || el.closest('.snav-fold, .related-tools')) return;
+      if (!el.id) {
+        let id = slug(text);
+        while (document.getElementById(id)) id += '-2';
+        el.id = id;
+      }
+      out.push({ href: '#' + el.id, text: text });
+    });
+    return out;
+  }
+
+  function escapeHTML(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function mountPageRail(here) {
+    const main = document.querySelector('main');
+    if (!main || document.querySelector('.srail')) return;
+
+    const contents = pageContents(main);
+    const tools = (RELATED_TOOLS[here] || []).filter(function (href) {
+      return TOOLS[href] && clean(href.split('#')[0]) !== here;
+    });
+    if (!contents.length && !tools.length) return;
+
+    let html = '';
+    if (contents.length) {
+      html += '<nav class="srail-toc" aria-labelledby="srail-toc-hd">' +
+        '<h2 class="srail-hd" id="srail-toc-hd">On this page</h2><ol role="list">' +
+        contents.map(function (c) {
+          return '<li><a href="' + c.href + '">' + escapeHTML(c.text) + '</a></li>';
+        }).join('') + '</ol></nav>';
+    }
+    if (tools.length) {
+      html += '<section class="srail-related" aria-labelledby="srail-rel-hd">' +
+        '<h2 class="srail-hd" id="srail-rel-hd">Related tools</h2><ul role="list">' +
+        tools.map(function (href) {
+          return '<li><a href="' + href + '">' + TOOLS[href].title + '</a>' +
+            '<span>' + TOOLS[href].desc + '</span></li>';
+        }).join('') + '</ul></section>';
+    }
+
+    const rail = document.createElement('aside');
+    rail.className = 'srail';
+    rail.setAttribute('aria-label', 'On this page and related tools');
+    rail.setAttribute('data-pagefind-ignore', '');
+    rail.innerHTML = html;
+    // Straight after the text in the reading and tab order; CSS fixes it in place.
+    main.insertAdjacentElement('afterend', rail);
+
+    // Mark the section being read: the last one whose heading has passed
+    // under the sticky header.
+    const links = Array.prototype.slice.call(rail.querySelectorAll('.srail-toc a'));
+    const pairs = links.map(function (a) {
+      return [a, document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)))];
+    }).filter(function (p) { return p[1]; });
+    const sticky = parseFloat(getComputedStyle(document.documentElement)
+      .getPropertyValue('--sticky-offset')) || 64;
+    // The rail starts level with the breadcrumb, then stays put under the
+    // sticky header once the page scrolls.
+    const startAt = main.querySelector('.avg-crumbs') || main;
+    function place() {
+      const top = Math.max(sticky + 32, startAt.getBoundingClientRect().top);
+      rail.style.top = Math.round(top) + 'px';
+    }
+    function spy() {
+      const line = Math.max(sticky + 48, window.innerHeight * 0.3);
+      let current = null;
+      pairs.forEach(function (p) {
+        if (p[1].getBoundingClientRect().top < line) current = p[0];
+      });
+      links.forEach(function (a) {
+        if (a === current) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    }
+
+    const FOOTER_GAP = 24;
+    const MIN_RAIL = 160;
+    function clearFooter() {
+      const footer = document.querySelector('.avg-footer');
+      if (!footer) return;
+      const railTop = rail.getBoundingClientRect().top;
+      const room = footer.getBoundingClientRect().top - railTop - FOOTER_GAP;
+      const cssMax = window.innerHeight - railTop - FOOTER_GAP;
+      rail.style.maxHeight = room < cssMax ? Math.max(room, 0) + 'px' : '';
+      rail.classList.toggle('srail--hidden', room < MIN_RAIL);
+    }
+
+    let queued = false;
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; place(); spy(); clearFooter(); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    place();
+    spy();
+    clearFooter();
   }
 
   /* Related tools at the bottom of the page: above the previous/next links
