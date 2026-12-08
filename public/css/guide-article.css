@@ -407,6 +407,27 @@
 .guide-article .child-sec { margin: 0 0 8px; }
 .guide-article .stage-content .child-sec > h2 { margin-top: 40px; }
 
+/* Guide hub (/guide, December 2026): the handbook outline. Stages are an
+   ordered list; each lists its child pages and tools under it. */
+.guide-article.guide-hub .hub-sec { margin: 0 0 40px; }
+.guide-article.guide-hub .hub-sec > h2 { margin-top: 40px; }
+.guide-article .hub-cats tbody + tbody { border-top: 2px solid var(--ga-border); }
+.guide-article .hub-cats th[scope="row"] { white-space: nowrap; }
+.guide-article .hub-stages { margin: 16px 0 0; padding-left: 1.75em; }
+.guide-article .hub-stages > li { padding: 14px 0 16px; border-bottom: 1px solid var(--ga-border); }
+.guide-article .hub-stages > li::marker { font-weight: 700; }
+.guide-article .hub-stages__stage { font-weight: 700; font-size: 1.0625rem; }
+.guide-article .hub-stages__desc { display: block; margin-top: 2px; }
+.guide-article .hub-stages__pages { margin: 8px 0 0; padding-left: 1.1em; }
+.guide-article .hub-stages__pages li { margin: 2px 0; }
+.guide-article .hub-stages__tools { margin: 8px 0 0; color: var(--ga-muted); font-size: 0.9375rem; }
+.guide-article .hub-stages__after { margin-top: 16px; }
+.guide-article .hub-topics { list-style: none; padding: 0; margin: 12px 0 16px; }
+.guide-article .hub-topics li { padding: 10px 0; border-bottom: 1px solid var(--ga-border); }
+.guide-article .hub-topics li:last-child { border-bottom: 0; }
+.guide-article .hub-topics li > a { font-weight: 700; }
+.guide-article .hub-topics li > span { display: block; margin-top: 2px; color: var(--ga-muted); }
+
 /* ---- Article pages (standalone reference and tool pages) ---- */
 
 .guide-article .article-eyebrow {
