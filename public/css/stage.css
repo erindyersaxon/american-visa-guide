@@ -908,10 +908,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: none;
+  /* Brand blue with a white ring, so it shows on the white page and on
+     the deep blue footer alike */
+  border: 2px solid var(--color-on-blue);
   border-radius: 50%;
-  background: var(--accent);
-  color: var(--text-inverse);
+  background: var(--color-brand-blue);
+  color: var(--color-on-blue);
+  box-shadow: 0 0 0 1px var(--color-brand-blue);
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
