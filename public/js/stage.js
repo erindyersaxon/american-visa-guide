@@ -37,7 +37,7 @@ function subAccGroup(group, expand) {
 }
 document.querySelectorAll('.sub-acc-item').forEach(syncSubAccAria)
 
-// Deep links (e.g. /guide/i130#uscis-api-check, /guide/nvc#dq-notice) should
+// Deep links (e.g. /guide/nvc#nvc_rfe, /guide/crba#crba_3) should
 // open the accordion that is, or contains, the target, not just scroll to a
 // collapsed heading, and land below the sticky header.
 // Height of the sticky nav, from the --sticky-offset that css/nav.css defines; falls back to the nav.

@@ -395,6 +395,18 @@
 .guide-article .callout-info .callout-title { color: var(--color-brand-blue, var(--ga-info)); }
 .guide-article .callout-good { border-left-color: var(--ga-good); }
 
+/* Overview and child pages (December 2026). /guide/i130 and /guide/nvc
+   list their child pages in order; each child page opens with one line. */
+.guide-article .stage-pages { margin: 40px 0 8px; }
+.guide-article .stage-pages ol { margin: 12px 0 0; padding-left: 1.5em; }
+.guide-article .stage-pages li { padding: 10px 0; border-bottom: 1px solid var(--ga-border); }
+.guide-article .stage-pages li:last-child { border-bottom: 0; }
+.guide-article .stage-pages li > a { font-weight: 700; }
+.guide-article .stage-pages__desc { display: block; margin-top: 2px; color: var(--ga-muted); }
+.guide-article .child-lead { margin: 0 0 24px; font-size: 1.1875rem; color: var(--ga-text); max-width: 64ch; }
+.guide-article .child-sec { margin: 0 0 8px; }
+.guide-article .stage-content .child-sec > h2 { margin-top: 40px; }
+
 /* ---- Article pages (standalone reference and tool pages) ---- */
 
 .guide-article .article-eyebrow {
