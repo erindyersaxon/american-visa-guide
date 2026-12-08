@@ -349,6 +349,64 @@
   .guide-article .grid-3 { grid-template-columns: 1fr 1fr 1fr; }
 }
 
+/* Open sections (December 2026). Stage pages used to hide sections in
+   accordions; they now show every section under a real heading, so readers
+   scan the page and the right-hand rail links straight to each one.
+   .sub-acc-item stays in the markup so old links such as #nvc_4 still land. */
+.guide-article .sub-acc-item.sub-sec {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
+}
+.guide-article .sub-acc-item.sub-sec:hover { background: none; }
+.guide-article .sub-sec .sub-acc-body { max-height: none; overflow: visible; transition: none; }
+.guide-article .sub-sec .sub-acc-content { padding: 0; background: none; }
+.guide-article .stage-content .sub-sec-title {
+  margin: 36px 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ga-text);
+}
+.guide-article .stage-content h3.sub-sec-title { font-size: 1.3125rem; }
+.guide-article .stage-content h4.sub-sec-title { font-size: 1.125rem; margin-top: 28px; }
+.guide-article .stage-content h3.heading-small {
+  margin: 44px 0 4px;
+  padding-top: 20px;
+  border-top: 1px solid var(--ga-border);
+  font-size: 1.3125rem;
+  font-weight: 700;
+}
+
+/* Fewer boxes. Only warnings and alerts, which carry a risk, keep a shaded
+   panel. Information and good-news notes read as text with a coloured rule
+   on the left, so a page holds one or two boxes instead of ten. */
+.guide-article .callout-info,
+.guide-article .callout-good {
+  padding: 2px 0 2px 16px;
+  background: none;
+  border: 0;
+  border-left: 3px solid var(--ga-info);
+  border-radius: 0;
+}
+.guide-article .callout-info { border-left-color: var(--color-brand-blue, var(--ga-info)); }
+.guide-article .callout-info .callout-title { color: var(--color-brand-blue, var(--ga-info)); }
+.guide-article .callout-good { border-left-color: var(--ga-good); }
+
+/* Overview and child pages (December 2026). /guide/i130 and /guide/nvc
+   list their child pages in order; each child page opens with one line. */
+.guide-article .stage-pages { margin: 40px 0 8px; }
+.guide-article .stage-pages ol { margin: 12px 0 0; padding-left: 1.5em; }
+.guide-article .stage-pages li { padding: 10px 0; border-bottom: 1px solid var(--ga-border); }
+.guide-article .stage-pages li:last-child { border-bottom: 0; }
+.guide-article .stage-pages li > a { font-weight: 700; }
+.guide-article .stage-pages__desc { display: block; margin-top: 2px; color: var(--ga-muted); }
+.guide-article .child-lead { margin: 0 0 24px; font-size: 1.1875rem; color: var(--ga-text); max-width: 64ch; }
+.guide-article .child-sec { margin: 0 0 8px; }
+.guide-article .stage-content .child-sec > h2 { margin-top: 40px; }
+
 /* ---- Article pages (standalone reference and tool pages) ---- */
 
 .guide-article .article-eyebrow {

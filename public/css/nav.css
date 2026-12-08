@@ -10,14 +10,15 @@
  */
 
 :root {
-  --nav-bg: var(--color-ink);
-  --nav-raised: var(--color-ink-raised);
-  --nav-line: var(--color-ink-soft);
-  --nav-text: var(--color-on-ink-muted);
-  --nav-text-muted: var(--color-on-ink-faint);
-  --nav-text-strong: var(--color-on-ink);
-  --nav-mark: var(--color-mark-on-ink);
-  --nav-control: var(--color-ink-muted);
+  --nav-bg: var(--color-brand-blue);
+  --nav-raised: var(--color-blue-raised);
+  --nav-deep: var(--color-blue-deep);
+  --nav-line: var(--color-blue-line);
+  --nav-text: var(--color-on-blue-muted);
+  --nav-text-muted: var(--color-on-blue-faint);
+  --nav-text-strong: var(--color-on-blue);
+  --nav-mark: var(--color-mark-on-blue);
+  --nav-control: var(--color-blue-control);
 }
 
 /* Sitewide rules that every page needs. nav.css is the one stylesheet that
@@ -74,7 +75,7 @@ html {
 /* Sitewide policy banner: sits above the nav, injected by /js/nav.js. */
 
 .site-banner {
-  background-color: var(--nav-raised);
+  background-color: var(--nav-deep);
   color: var(--nav-text-strong);
   font-family: var(--font-body);
   font-size: 0.875rem;
@@ -95,8 +96,7 @@ html {
   flex-shrink: 0;
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0;
 }
 
 .site-banner p {

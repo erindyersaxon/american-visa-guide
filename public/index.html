@@ -30,12 +30,12 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=20261202d">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/nav.css?v=20261202d">
+  <link rel="stylesheet" href="/css/nav.css?v=20261208white">
   <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202h">
-  <link rel="stylesheet" href="/css/home.css?v=20261202h">
+  <link rel="stylesheet" href="/css/home.css?v=20261208white">
   <script src="/js/nav.js?v=20261207disc3" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
@@ -161,7 +161,7 @@
     }
 
   </style>
-<link rel="stylesheet" href="/css/readability.css?v=20261202q">
+<link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -186,11 +186,31 @@
             <p class="tg-credit" aria-hidden="true">by Erin, with a lot of help from members in London</p>
           </div>
       </div>
-      <div class="home-wrap home-hero__grid">
-        <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
-        <div class="home-hero__side">
-          <p>Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
-          <p class="home-mono">Data reviewed <time datetime="2026-11-30">30 November 2026</time> · <a href="/data/methodology">Method</a></p>
+      <div class="home-band">
+        <div class="home-wrap home-band__in">
+          <div class="home-band__main">
+            <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
+            <form class="home-search" action="/search" method="get" role="search">
+              <label class="home-search__label" for="home-q">Search the guide</label>
+              <div class="home-search__row">
+                <input id="home-q" name="q" type="search" placeholder="Try: joint sponsor, ACRO" autocomplete="off">
+                <button type="submit">Search</button>
+              </div>
+            </form>
+            <p class="home-band__lede">Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
+          </div>
+          <nav class="home-band__quick" aria-labelledby="home-quick-hd">
+            <h2 id="home-quick-hd">Popular pages</h2>
+            <ul role="list">
+              <li><a class="home-chip" href="/interview/dates">Interview date checker</a></li>
+              <li><a class="home-chip" href="/interview/221g">I got a 221(g)</a></li>
+              <li><a class="home-chip" href="/tools/i864-household">Do I need a joint sponsor?</a></li>
+              <li><a class="home-chip" href="/data/how-long">How long will it take?</a></li>
+              <li><a class="home-chip" href="/tools/checklist-nvc">NVC document checklist</a></li>
+              <li><a class="home-chip" href="/interview/questions">Interview questions</a></li>
+            </ul>
+            <p class="home-band__data">Data reviewed <time datetime="2026-11-30">30 November 2026</time>. <a href="/data/methodology">Method</a></p>
+          </nav>
         </div>
       </div>
     </section>

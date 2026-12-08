@@ -61,3 +61,17 @@ test('community dates are written the US way', () => {
   assert.doesNotMatch(html, /en-GB/);
   assert.match(html, /toLocaleDateString\('en-US'/);
 });
+
+test('the search band sits under the banner and searches the whole site', () => {
+  const banner = html.indexOf('class="tg-banner"');
+  const band = html.indexOf('class="home-band"');
+  assert.ok(banner > -1 && band > banner, 'band after the banner');
+  const form = html.match(/<form class="home-search"[^>]*>([\s\S]*?)<\/form>/);
+  assert.ok(form, 'search form');
+  assert.match(form[0], /action="\/search"/);
+  assert.match(form[1], /<label[^>]*for="home-q"/);
+  assert.match(form[1], /<input id="home-q" name="q" type="search"/);
+  for (const [, href] of html.matchAll(/class="home-chip" href="([^"]+)"/g)) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'public', href.slice(1) + '.html')), `${href} exists`);
+  }
+});
