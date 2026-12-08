@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-07T17:14:16.932Z",
+  "lastRun": "2026-12-08T18:56:50.256Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
-      "fetched": 59,
+      "lastOk": "2026-12-08T18:56:50.256Z",
+      "fetched": 62,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,7 +52,7 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-07T17:14:16.932Z",
+      "lastOk": "2026-12-08T18:56:50.256Z",
       "fetched": 20,
       "queued": 1
     }
@@ -73,6 +73,92 @@
       ],
       "score": 3,
       "foundAt": "2026-12-07T17:14:16.932Z"
+    },
+    {
+      "id": "9d49d76786",
+      "status": "approved",
+      "source": "reddit-london-week",
+      "sourceName": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
+      "type": "community",
+      "date": "2026-12-07",
+      "period": {
+        "from": "2026-11-30",
+        "to": "2026-12-07"
+      },
+      "title": "London this week: 30 November – 7 December. One new interview letter reported",
+      "url": "",
+      "note": "One IR-1 applicant reported a first interview letter on Reddit, the first report of one since July. Booking is otherwise still very hard. These are member reports, not an embassy announcement.",
+      "points": [
+        {
+          "label": "Interview letters",
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. June DQs and others have nothing yet, so the site’s scheduling dates are unchanged until members report it in their timelines."
+        },
+        {
+          "label": "Booking and reschedules",
+          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March."
+        },
+        {
+          "label": "Outcomes",
+          "text": "An EB-3 applicant rebooked from 25 November was interviewed on 1 December and had the visa back by 4 December."
+        }
+      ],
+      "sources": [
+        {
+          "label": "London Interview movement - IR1 first interview date",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/"
+        },
+        {
+          "label": "US Embassy London – IR1/CR1 interview appointment availability issues",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yaihf3/us_embassy_london_ir1cr1_interview_appointment/"
+        },
+        {
+          "label": "Appointment Rescheduled (London)",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yck5ec/appointment_rescheduled_london/"
+        },
+        {
+          "label": "K-1 Visa London – Document Review with Missing Documents",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1ydvf9p/k1_visa_london_document_review_with_missing/"
+        }
+      ],
+      "urls": [
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1yck5ec/appointment_rescheduled_london/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1yd9mx7/will_i_be_refused_under_the_new_public_charge_a/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1yayuif/london_embassy_new_blanket_email/",
+        "https://www.reddit.com/r/K1VisaInfo/comments/1ydvf9p/k1_visa_london_document_review_with_missing/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/ir1_london_embassy_medical_expedite_approved_but/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/",
+        "https://www.reddit.com/r/USCIS_EB3/comments/1yck74n/london_appointment_rescheduled_eb3/",
+        "https://www.reddit.com/r/NationalVisaCenter/comments/1yaihf3/us_embassy_london_ir1cr1_interview_appointment/",
+        "https://www.reddit.com/r/usvisascheduling/comments/1yck6g1/london_appointment_rescheduled_eb3_visa/",
+        "https://www.reddit.com/r/USCIS/comments/1yck87x/london_appointment_rescheduled_eb3/",
+        "https://www.reddit.com/r/usvisascheduling/comments/1yas9lr/us_embassy_london_ir1cr1_interview_appointment/"
+      ],
+      "summary": "11 thread(s) with 60 in-week mention(s), 2026-11-30 to 2026-12-07. Rewrite note and points before approving.",
+      "matched": [
+        "il",
+        "reschedule",
+        "outcome"
+      ],
+      "score": 60,
+      "reports": 60,
+      "foundAt": "2026-12-07T17:44:09.074Z",
+      "decidedAt": "2026-12-07T17:57:44.737Z"
+    },
+    {
+      "id": "0785c3707d",
+      "status": "pending",
+      "source": "cl-rulings",
+      "sourceName": "CourtListener",
+      "type": "official",
+      "date": "2026-12-07",
+      "title": "Hossain Hashimi v. Rubio",
+      "url": "https://www.courtlistener.com/opinion/11311086/hossain-hashimi-v-rubio/",
+      "summary": "District Court, District of Columbia: government officials have unreasonably delayed adjudication of his Special Immigrant Visa (“SIV”) application",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-08T18:56:50.256Z"
     },
     {
       "id": "af094891fb",
@@ -1066,76 +1152,6 @@
       "review": "suggest reject",
       "reviewNote": "Inflation increases to H.R. 1 fees for asylum, parole, EAD and TPS (effective 16 Oct 2026); none apply to family immigrant visas.",
       "decidedAt": "2026-11-15T19:59:53.624Z"
-    },
-    {
-      "id": "9d49d76786",
-      "status": "approved",
-      "source": "reddit-london-week",
-      "sourceName": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
-      "type": "community",
-      "date": "2026-12-07",
-      "period": {
-        "from": "2026-11-30",
-        "to": "2026-12-07"
-      },
-      "title": "London this week: 30 November – 7 December. One new interview letter reported",
-      "url": "",
-      "note": "One IR-1 applicant reported a first interview letter on Reddit, the first report of one since July. Booking is otherwise still very hard. These are member reports, not an embassy announcement.",
-      "points": [
-        {
-          "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. June DQs and others have nothing yet, so the site’s scheduling dates are unchanged until members report it in their timelines."
-        },
-        {
-          "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March."
-        },
-        {
-          "label": "Outcomes",
-          "text": "An EB-3 applicant rebooked from 25 November was interviewed on 1 December and had the visa back by 4 December."
-        }
-      ],
-      "sources": [
-        {
-          "label": "London Interview movement - IR1 first interview date",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/"
-        },
-        {
-          "label": "US Embassy London – IR1/CR1 interview appointment availability issues",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yaihf3/us_embassy_london_ir1cr1_interview_appointment/"
-        },
-        {
-          "label": "Appointment Rescheduled (London)",
-          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yck5ec/appointment_rescheduled_london/"
-        },
-        {
-          "label": "K-1 Visa London – Document Review with Missing Documents",
-          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1ydvf9p/k1_visa_london_document_review_with_missing/"
-        }
-      ],
-      "urls": [
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1yck5ec/appointment_rescheduled_london/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1yd9mx7/will_i_be_refused_under_the_new_public_charge_a/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1yayuif/london_embassy_new_blanket_email/",
-        "https://www.reddit.com/r/K1VisaInfo/comments/1ydvf9p/k1_visa_london_document_review_with_missing/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1y968ul/ir1_london_embassy_medical_expedite_approved_but/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/",
-        "https://www.reddit.com/r/USCIS_EB3/comments/1yck74n/london_appointment_rescheduled_eb3/",
-        "https://www.reddit.com/r/NationalVisaCenter/comments/1yaihf3/us_embassy_london_ir1cr1_interview_appointment/",
-        "https://www.reddit.com/r/usvisascheduling/comments/1yck6g1/london_appointment_rescheduled_eb3_visa/",
-        "https://www.reddit.com/r/USCIS/comments/1yck87x/london_appointment_rescheduled_eb3/",
-        "https://www.reddit.com/r/usvisascheduling/comments/1yas9lr/us_embassy_london_ir1cr1_interview_appointment/"
-      ],
-      "summary": "11 thread(s) with 60 in-week mention(s), 2026-11-30 to 2026-12-07. Rewrite note and points before approving.",
-      "matched": [
-        "il",
-        "reschedule",
-        "outcome"
-      ],
-      "score": 60,
-      "reports": 60,
-      "foundAt": "2026-12-07T17:44:09.074Z",
-      "decidedAt": "2026-12-07T17:57:44.737Z"
     }
   ]
 }
