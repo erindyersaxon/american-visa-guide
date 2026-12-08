@@ -1,5 +1,5 @@
 /*
-   American Visa Guide: Interview Question Bank
+   American Visa Guide: Interview question bank
    Single source of truth for the consular interview question bank.
 
    Almost every question here comes from a real community interview
