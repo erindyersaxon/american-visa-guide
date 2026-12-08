@@ -1,0 +1,109 @@
+# Style guide
+
+The rules every page on americanvisaguide.com follows. Use it when you write a page, edit one, or ask an agent to. Section names and link labels live in [site-labels.md](site-labels.md). The public promises about sources, dates and corrections live on [/about/editorial-policy](../public/about/editorial-policy.html); this guide does not change them.
+
+Sources for the rules: `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `GUIDE_HUB_REVIEW.md` (G1 to G6) and the decisions D1 to D5 in `SITE_CONSISTENCY_TASKS.md`. A rule marked **(test)** fails `npm test` when a page breaks it.
+
+## 1. Who you write for
+
+One UK applicant, on a phone, with one question about one stage of their own case. They often arrive from a Reddit or Facebook link, mid-page.
+
+- Address the reader as "you". Write "I" for Erin where the site speaks for itself (the editorial policy, the about pages).
+- Lead with the answer. No "This page covers…" or "This page explains…" openers (H11).
+- Use "they" for a person whose pronouns you don't know.
+
+## 2. Page layout
+
+| Pattern | Rule | Where |
+|---|---|---|
+| Right rail | `<body class="has-snav has-srail">`. Text sits on the left; "On this page" and "Related tools" on the right; the section's pages in the "In this section" fold-out. **(test)** | Guide, interview, public charge, naturalization (D1) |
+| Left sidebar | `<body class="has-snav">`. Readers switch between sibling pages, so the list stays in view. | Tools, data (D1) |
+| Article components | `<main class="… guide-article">`, a breadcrumb, then `<header class="article-header">` holding the H1 and the `page-dates` line. Load `guide-article.css` before `readability.css`. | Every article page |
+| Related tools | Add the page to `RELATED_TOOLS` in `public/js/section-nav.js`. | Every rail page |
+| On this page | The rail builds it from the page's H2s, or from a `div.toc` if the page has one. Give a page with no rail a `div.toc` once it passes 1,500 words (H3). | Every page |
+
+Put styles in a stylesheet, never in a `style` attribute. When only one section uses a component, it goes in that section's stylesheet (`public-charge.css` is the model). Every change to a file in `/css` or `/js` needs a new `?v=` on every page that loads it, because Vercel serves those folders as immutable.
+
+## 3. Headings
+
+- **Sentence case** for every heading, label, button and link text: "Interview letter (IL) received", not "Interview Letter (IL) Received". Proper nouns keep their capitals (H12; GOV.UK style guide, "Headings").
+- **One H1** per page.
+- **No skipped levels.** An H3 sits under an H2, an H4 under an H3 (H5; W3C WAI Headings tutorial). **(test)**
+- **Descriptive headings, no FAQ sections.** Write the question's answer as the heading.
+- **Five H3s per H2 at most.** A section that outgrows five H3s, or about 1,200 words, becomes its own page with a breadcrumb, a previous/next pager and a redirect for the old anchor (`public-charge-anchors.js` is the template) (H2).
+
+### Stage names (D2)
+
+Use these in the sidebar, homepage, `/guide`, each H1, breadcrumbs, pagers and tables:
+
+1. USCIS / I-130
+2. National Visa Center (NVC); breadcrumbs and short labels may say "NVC"
+3. Waiting for the interview letter
+4. Interview letter (IL) received
+5. Medical exam
+6. Embassy interview
+7. After the interview
+8. Before you leave the UK
+9. US entry
+
+Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a stage name anywhere; `test/style-decisions.test.js` holds it.
+
+## 4. Text
+
+- **Paragraphs:** 60 words at most. A sentence that lists three or more items becomes a list (H8).
+- **Bold:** for one critical warning per section, and for the "You are here / What happens / Do this first" summary labels. A bold label that introduces a block of text is a heading: make it an H3 with an id (H4; GOV.UK style guide, "Bold").
+- **No "below" or "above".** The layout changes between phone and desktop, and folded sections hide text. Link to the anchor instead (H10).
+- **"Please" and "Note:"** once per page at most, for something critical and easy to miss (H13).
+- **No em dashes** in page text (D5). **(test)** Use a full stop, a colon or a semicolon. Lists of links read "link: description".
+- **Lists:** order by sequence or by risk, never alphabetically by default.
+- **Dates:** "7 December 2026": day, month, year.
+
+## 5. Callouts and folded sections
+
+| Kind | Class | Looks like | Use for |
+|---|---|---|---|
+| Information | `callout callout-info` | Text with a blue rule on the left | Context the reader should know |
+| Good news, or what to do | `callout callout-good` | Text with a green rule on the left | A next step or a reassurance |
+| Warning | `callout callout-warn` | Amber panel | A risk to the case that the reader can avoid |
+| Alert | `callout callout-alert` | Red panel | A change or rule that refuses cases now |
+
+- Start each callout with `<span class="callout-title">`. Title 55 characters at most, body 300 (H1).
+- Information and good news stay unboxed; only warnings and alerts get a panel (fewer boxes).
+- **Open sections:** no closed accordions and no "Expand all". Fold content in a `<details>` only for source lists, worked examples, templates and page history. A rule the reader must see stays open (page length rule). **(test)**
+
+## 6. Notices
+
+- One notice above the H1 at most, the cookie dialog included (H1).
+- The London live notice (`<div data-live-notice>`) mounts once, on `/interview` and on Stages 3 to 7: `/guide/waiting`, `/guide/interview-letter`, `/guide/medical`, `/guide/interview`, `/guide/after-interview` (D3). **(test)**
+- The survey banner shows on `/` and `/news` only (D4). **(test)**
+
+## 7. Dates and review
+
+Every content page shows its dates straight after the H1, in the `article-header`:
+
+```html
+<p class="page-dates">Last reviewed <time datetime="2026-12-07">7 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-07">7 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+```
+
+- **Last reviewed:** the date you checked the page against its sources. Change it only after that check.
+- **Last updated:** the date the content last changed. A wording change moves it; a fix to a wrong fact also goes in the corrections log.
+- **What changed:** optional. If present, it points at `id="page-history"`. **(test)**
+- Both dates use `<time datetime>`, and the reviewed date is on or before the updated date. **(test)**
+
+**When to review** (the editorial policy's triggers, plus a backstop):
+
+- When a rule, form edition or fee changes; when news affects London cases; when a reader flags a problem.
+- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15).
+
+## 8. Sources
+
+- Link every rule, form, fee and deadline to its official source, with a source badge naming its kind: Official, Organization, Press, Community or Our analysis. **(test)**
+- Where an official source and applicants' reports disagree, show both and say so.
+- Guide pages put citations in a "Notes" section of numbered footnotes; article pages may use a "Sources" list.
+
+## 9. Before you publish
+
+1. `npm test` passes, apart from known failures listed in the PR.
+2. Render the page at 1366px and on a phone: no overlap with the rail, nothing clipped, no sideways scroll.
+3. Every `?v=` is bumped for the files you changed.
+4. Anchor ids are unchanged, or the old ones redirect.
