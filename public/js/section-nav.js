@@ -553,7 +553,7 @@
     main.querySelectorAll(withAccordions ? 'h2, .sub-acc-item[id]' : 'h2').forEach(function (el) {
       const isAcc = el.classList.contains('sub-acc-item');
       if (isAcc && el.parentElement.closest('.sub-acc-item')) return;
-      const label = isAcc ? el.querySelector('.sub-acc-label') : el;
+      const label = isAcc ? el.querySelector('.sub-sec-title, .sub-acc-label') : el;
       if (!label) return;
       const text = label.textContent.replace(/\s+/g, ' ').trim();
       if (!text || RAIL_SKIP.test(text) || el.closest('.snav-fold, .related-tools')) return;
