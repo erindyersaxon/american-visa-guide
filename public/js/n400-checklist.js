@@ -1,5 +1,5 @@
 /*
-   American Visa Guide: N-400 preparation list (/naturalization/checklist).
+   American Visa Guide: N-400 checklist (/naturalization/checklist).
    Ticks are saved in localStorage only (key avg-natz-prep).
  */
 (function () {
