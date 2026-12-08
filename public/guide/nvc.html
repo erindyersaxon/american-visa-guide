@@ -14,17 +14,18 @@
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
+<script src="/js/moved-anchors.js?v=20261208split"></script>
 <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/tokens.css?v=20261202d">
-<link rel="stylesheet" href="/css/stage.css?v=20261202m">
-<link rel="stylesheet" href="/css/nav.css?v=20261202d">
+<link rel="stylesheet" href="/css/tokens.css?v=20261208white">
+<link rel="stylesheet" href="/css/stage.css?v=20261208white">
+<link rel="stylesheet" href="/css/nav.css?v=20261208white">
 <script src="/js/nav.js?v=20261207disc3" defer></script>
-<link rel="stylesheet" href="/css/guide-article.css?v=20261204dyk">
-<link rel="stylesheet" href="/css/readability.css?v=20261207fn">
-<link rel="stylesheet" href="/css/section-nav.css?v=20261205ft">
-<script src="/js/section-nav.js?v=20261208n400" data-section="guide" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208split">
+<link rel="stylesheet" href="/css/readability.css?v=20261208white2">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261208white">
+<script src="/js/section-nav.js?v=20261208split" data-section="guide" defer></script>
 </head>
-<body class="has-snav">
+<body class="has-snav has-srail">
 
 <!-- Nav -->
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -61,10 +62,8 @@
         <li><a href="#action-list-title">Action list</a></li>
         <li><a href="#stage-tools-title">Tools for this stage</a></li>
         <li><a href="#nvc_rfe">Common mistakes to avoid</a></li>
-        <li><a href="#nvc_0">The NVC steps, 1 to 10</a></li>
-        <li><a href="#nvc_9">Joint sponsor documents</a></li>
-        <li><a href="#nvc_8">Police certificate decision tree</a></li>
-        <li><a href="#dq-notice">What the DQ notice email looks like</a></li>
+        <li><a href="#nvc_0">Steps 1 to 3</a></li>
+        <li><a href="#nvc-more-steps">Steps 4 to 10</a></li>
         <li><a href="#before-you-move-on-title">Before you move on</a></li>
       </ol>
     </div>
@@ -118,11 +117,8 @@
 
       <h2>The most common RFEs (Requests for Evidence)</h2>
       <p>NVC does not use the term RFE. The community calls it an RFE when NVC rejects a document in CEAC and asks for it again.</p>
-      <div class="sub-acc-item open" id="nvc_rfe" data-sub-group="nvc-alerts">
-        <button class="sub-acc-trigger" aria-expanded="true" aria-controls="nvc_rfe-body" onclick="toggleSubAcc('nvc_rfe')">
-          <span class="sub-acc-label">Avoid these common mistakes</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
+      <div class="sub-acc-item sub-sec open" id="nvc_rfe">
+        <h3 class="sub-sec-title">Avoid these common mistakes</h3>
         <div class="sub-acc-body" id="nvc_rfe-body">
           <div class="sub-acc-content">
             <ul>
@@ -141,28 +137,17 @@
         </div>
       </div>
 
-            <div class="sub-controls">
-        <button class="sub-ctrl" onclick="subAccGroup('nvc', true)">Expand all</button>
-        <button class="sub-ctrl" onclick="subAccGroup('nvc', false)">Collapse all</button>
-      </div>
-
       <h3 class="heading-small">Getting started</h3>
-      <div class="sub-acc-item" id="nvc_0" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_0-body" onclick="toggleSubAcc('nvc_0')">
-          <span class="sub-acc-label">Step 1: Welcome letter</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
+      <div class="sub-acc-item sub-sec open" id="nvc_0">
+        <h4 class="sub-sec-title">Step 1: Welcome letter</h4>
         <div class="sub-acc-body" id="nvc_0-body">
           <div class="sub-acc-content">
             <p>Usually 1–7 days after I-130 approval. Now and then it takes 2–3 weeks, which is nothing to worry about. As of 30 November 2026, NVC was creating cases USCIS sent on 2 November, so expect about 4 weeks for now. NVC emails the petitioner and beneficiary from <strong>National_Visa_Center@state.gov</strong> with the subject <em>Notice of Immigrant Visa Case Creation</em>. The email contains your <strong>NVC Case Number</strong> (3 letters + 10 digits) and <strong>Invoice ID Number</strong> (IVSCA + 11 digits). Save both: you need them to sign in to CEAC.</p>
           </div>
         </div>
       </div>
-      <div class="sub-acc-item" id="nvc_1" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_1-body" onclick="toggleSubAcc('nvc_1')">
-          <span class="sub-acc-label">Step 2: CEAC</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
+      <div class="sub-acc-item sub-sec open" id="nvc_1">
+        <h4 class="sub-sec-title">Step 2: CEAC</h4>
         <div class="sub-acc-body" id="nvc_1-body">
           <div class="sub-acc-content">
             <p>Sign in at <a href="https://ceac.state.gov/IV/Login.aspx" target="_blank" rel="noopener noreferrer">ceac.state.gov/IV</a> with your Case Number and Invoice ID. The account can take up to 72 hours to work after the welcome letter. In CEAC you pay fees, submit the DS-260, upload documents and get messages from NVC.</p>
@@ -176,11 +161,8 @@
       </div>
 
       <h3 class="heading-small">Payments and application</h3>
-      <div class="sub-acc-item" id="nvc_2" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_2-body" onclick="toggleSubAcc('nvc_2')">
-          <span class="sub-acc-label">Step 3: Fees</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
+      <div class="sub-acc-item sub-sec open" id="nvc_2">
+        <h4 class="sub-sec-title">Step 3: Fees</h4>
         <div class="sub-acc-body" id="nvc_2-body">
           <div class="sub-acc-content">
             <table class="fee-table">
@@ -194,386 +176,22 @@
           </div>
         </div>
       </div>
-      <div class="sub-acc-item" id="nvc_3" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_3-body" onclick="toggleSubAcc('nvc_3')">
-          <span class="sub-acc-label">Step 4: I-864 affidavit of support</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_3-body">
-          <div class="sub-acc-content">
-            <p>The petitioner's income must reach <strong>125% of the US Federal Poverty Guidelines</strong> for their household size. If it falls short, you need a <strong>joint sponsor</strong>. A petitioner living abroad should not assume their income counts. Income from a foreign job generally counts only if it appears on the US tax return and will continue after the move to the US. A foreign job usually will not continue. Use the <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-1-submit-a-petition/affidavit-of-support.html" target="_blank" rel="noopener noreferrer">NVC Poverty Guidelines Calculator</a> to check.</p>
-      <p>Sign the I-864 <strong>by hand</strong>: print it, sign it in ink, and scan it. Do not use a digital or e-signature.<sup class="fn"><a id="fnref-3" href="#fn-3" aria-describedby="notes-title">3</a></sup> The I-864EZ exists for simple cases, but many people have problems with it. We recommend the standard I-864 for everyone.</p>
-
-      <div class="callout callout-warn">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Relying on assets is risky at London</div>
-        <p>London is highly skeptical of petitioners who rely only on assets. Cases resting mainly on savings, property or investments have drawn a 221(g) at interview even when they met the asset rules, and often ended up needing a joint sponsor anyway. If you rely only on assets, get a joint sponsor. The same discretion applies to income. Officers have judged sponsor income "too low" at the window and asked for a joint sponsor even where it exceeded the 125% guideline. If income is near the threshold, line up a joint sponsor in advance.</p>
-      </div>
-
-      <div class="callout callout-info" id="part-6-income">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Part 6: your own income first, then the tax return as filed</div>
-        <p>Part 6 asks for income twice. The two figures often differ, above all for a sponsor or joint sponsor who files a joint tax return.</p>
-        <ul>
-          <li><strong>Item 7, current individual annual income:</strong> enter what the sponsor expects to earn this year from their own job, self-employment or retirement. Leave out a spouse's income, even on a joint return. You can count it only if the spouse signs Form I-864A and you list it in Items 8 to 14. Do not enter the joint return's adjusted gross income here.</li>
-          <li><strong>Items 15 to 19, federal tax returns:</strong> in Item 16, enter the Total Income line from each return exactly as filed. USCIS reads Total Income, not adjusted gross income. On a joint return this figure includes the spouse's income and can sit well above Item 7. That is expected. CLINIC reports that NVC sends an I-864 back when this figure does not match the return.</li>
-          <li><strong>Income changed since the last return:</strong> Item 7 still takes this year's figure. An employer letter with salary and up to six months of pay stubs explains the gap. The instructions call this evidence optional.</li>
-          <li><strong>Joint filers:</strong> upload the sponsor's own W-2s and 1099s with the transcript or the copy of the return. The instructions require them with a copy of the return, and with a transcript when the sponsor filed jointly and qualifies on their own income. They show the officer which part of the joint total is the sponsor's.</li>
-          <li><strong>What counts:</strong> Item 7 can include alimony, child support, dividends, interest and other income, taxed or not. It cannot include means-tested public benefits, such as SSI or TANF.<sup class="fn"><a id="fnref-4" href="#fn-4" aria-describedby="notes-title">4</a></sup></li>
-        </ul>
-      </div>
-
-      <div class="callout callout-good">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> I-864 preparation worksheet</div>
-        <p>Prepare every answer on the worksheet before you open CEAC. The form is long and CEAC is unreliable, so a finished worksheet saves you from losing work.</p>
-        <a class="article-cta" href="/tools/worksheet-i864" target="_blank" rel="noopener noreferrer">Open I-864 Worksheet</a>
-      </div>
-
-      <div class="callout callout-info" id="uscis-online-account-number">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Finding your USCIS Online Account Number</div>
-        <p>The I-864 asks for your USCIS Online Account Number "(if any)". This 12-digit number is not your IOE receipt number, and myUSCIS does not show it on your profile. If you filed the I-130 on paper and never got a USCIS Account Access Notice, you may not have one. Leave the field blank. A blank answer does not make your case incomplete.</p>
-        <p>If your account shows a case with an IOE receipt number, you can make myUSCIS display the number by opening a new online I-130 draft. You enter nothing and submit nothing.</p>
+      <section class="stage-pages" aria-labelledby="nvc-more-steps">
+        <h2 id="nvc-more-steps">Steps 4 to 10</h2>
+        <p>The rest of the NVC steps each have their own page. Work through them in order.</p>
         <ol>
-          <li>Log in at <a href="https://my.uscis.gov/" target="_blank" rel="noopener noreferrer">my.uscis.gov</a>. Under <strong>My Account → Home</strong>, check that <strong>Your Cases</strong> lists a receipt number starting with IOE.</li>
-          <li>Go to <strong>My Account → File a form online</strong>.</li>
-          <li>In <strong>Select the form you want to file online</strong>, choose <strong>I-130, Petition for Alien Relative</strong> and click <strong>Continue</strong>.</li>
-          <li>Select <strong>Fill Out Form Field Online</strong>.</li>
-          <li>Scroll down and click <strong>Next</strong>, then scroll down again and click <strong>Start</strong>.</li>
-          <li>Select <strong>Next</strong> through the next six or so pages, without typing anything. Stop at the <strong>Additional information</strong> page, which opens with "What is your current immigration status?"</li>
-          <li>Scroll to <strong>What is your USCIS Online Account Number?</strong> myUSCIS fills in the number for you. Copy it into the I-864.</li>
+        <li><a href="/guide/nvc/financial">Steps 4 and 5: the I-864 and financial documents</a><span class="stage-pages__desc">The affidavit of support, the tax and income evidence behind it, and the documents each joint sponsor sends.</span></li>
+        <li><a href="/guide/nvc/documents">Steps 6 to 9: the DS-260 and civil documents</a><span class="stage-pages__desc">The DS-260 application, which police certificates you need, and scanning and submitting your civil documents.</span></li>
+        <li><a href="/guide/nvc/dq">Step 10: Documentarily Qualified (DQ)</a><span class="stage-pages__desc">What DQ means, what the DQ email looks like, and choosing when to finish NVC.</span></li>
         </ol>
-        <p>Do not submit the draft or pay a fee. USCIS does not publish this route. A member of r/immigration shared it, and USCIS can change the screens at any time. For the form's own wording, see the <a href="https://www.uscis.gov/i-864" target="_blank" rel="noopener noreferrer">I-864 instructions on uscis.gov</a>.</p>
-      </div>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="heading-small">Documents and checks</h3>
-      <div class="sub-acc-item" id="nvc_4" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_4-body" onclick="toggleSubAcc('nvc_4')">
-          <span class="sub-acc-label">Step 5: Financial documents</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_4-body">
-          <div class="sub-acc-content">
-            <div class="callout callout-warn">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> IRS Tax Return Transcript: treat it as required for London</div>
-        <p>NVC accepts either an IRS Tax Return Transcript or a complete copy of the filed return for the most recent year, and only "strongly recommends" the transcript.<sup class="fn"><a id="fnref-5" href="#fn-5" aria-describedby="notes-title">5</a></sup> London has still issued 221(g)s for a missing transcript after DQ, with the full return, W-2 and pay stubs on file. <strong>Get the transcript from <a href="https://www.irs.gov/individuals/get-transcript" target="_blank" rel="noopener noreferrer">irs.gov/individuals/get-transcript</a> for every sponsor and joint sponsor, and upload it before the interview.</strong></p>
-        <p><strong>If you cannot get the transcript yet:</strong></p>
-        <ul>
-          <li><strong>Filed an extension</strong> (DOS-recognized): a copy of IRS Form 4868 or a signed statement confirming it, plus the year before's transcript or return.</li>
-          <li><strong>Not required to file</strong> (DOS-recognized): a signed statement citing the IRS filing threshold, plus other evidence of income such as pay stubs, benefit statements or an employer letter. <strong>Check the threshold for your filing status first.</strong> Married filing separately has a filing threshold of <strong>$5 of gross income</strong>.<sup class="fn"><a id="fnref-6" href="#fn-6" aria-describedby="notes-title">6</a></sup> Many petitioners married to a UK spouse file this way, because the spouse has no SSN and an ITIN takes months to get. If that is you, you are almost certainly required to file. Foreign earned income counts toward the threshold even if you exclude it from tax.<sup class="fn"><a id="fnref-7" href="#fn-7" aria-describedby="notes-title">7</a></sup></li>
-          <li><strong>Filed, but the IRS has not issued the transcript</strong> (no official substitute): upload the signed 1040, W-2s, pay stubs and the IRS e-file acceptance, and add a CEAC note that the transcript will follow before the interview. Some members also put "Where's My Refund" screenshots and the acceptance email into one labeled PDF. That helps before the interview, but it has not cleared a 221(g) once issued. Only the transcript does that.</li>
-        </ul>
-        <p>On 21 October 2026, London approved Matt without his joint sponsor's 2025 transcript. He had the sponsor's 2025 return, the extension to file, and returns and transcripts for the two years before, and the officer did not ask about it (<a href="/guide/interview#matt-ir1">Matt's account</a>).</p>
-      </div>
-
-      <div class="callout callout-info" id="petitioner-abroad-tax">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Living abroad? You still file US taxes</div>
-        <p>As a US citizen, you owe the IRS a return on your <strong>worldwide income</strong>, wherever you live.<sup class="fn"><a id="fnref-8" href="#fn-8" aria-describedby="notes-title">8</a></sup> The Foreign Earned Income Exclusion (Form 2555) and the Foreign Tax Credit (Form 1116) often cut the tax you owe to nothing. Neither removes your duty to file. The UK–US tax treaty works the same way: it stops you paying twice, and you still report.</p>
-        <ul>
-          <li><strong>Deadline:</strong> 15 April. If you live and work outside the US on that date, you get an automatic extension to 15 June; attach a statement saying why. Form 4868 extends it to 15 October.<sup class="fn"><a id="fnref-9" href="#fn-9" aria-describedby="notes-title">9</a></sup></li>
-          <li><strong>Foreign bank accounts:</strong> if your non-US accounts add up to more than $10,000 at any point in the year, file an FBAR (FinCEN Form 114) as well.<sup class="fn"><a id="fnref-10" href="#fn-10" aria-describedby="notes-title">10</a></sup> It is separate from your tax return.</li>
-          <li><strong>Behind on filing?</strong> NVC wants your most recent return. If you missed filing without meaning to, the IRS <a href="https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures" target="_blank" rel="noopener noreferrer">Streamlined Foreign Offshore Procedures</a> let you catch up with 3 years of returns and 6 years of FBARs, with no penalty if you meet the non-residence test.<sup class="fn"><a id="fnref-11" href="#fn-11" aria-describedby="notes-title">11</a></sup> A tax preparer who handles expat returns can tell you whether you qualify.</li>
-        </ul>
-        <p>Filing does not fix the I-864 income test. Income you earn abroad and exclude usually counts for little or nothing; see the <a href="/tools/worksheet-i864">I-864 worksheet</a>. Once your spouse has a green card, the same rules reach them. They file on worldwide income every year they hold it, including any years you both live back in the UK, until they surrender it with Form I-407 and USCIS acknowledges it. See <a href="/life">life after arrival</a>.</p>
-      </div>
-
-      <div class="callout callout-good">
-        <div class="callout-title">NVC is where you plan against a 221(g)</div>
-        <p>The best step you can take to avoid a 221(g) at interview: upload the IRS Tax Return Transcript itself for every sponsor here, and line up a joint sponsor if income is anywhere near the threshold. Our 221(g) page explains what to put in place now, before you DQ.</p>
-        <a href="/interview/221g" class="article-cta">Plan against a 221(g) →</a>
-      </div>
-
-            <ul class="checklist">
-        <li>IRS Tax Return Transcript for the latest year, from <a href="https://www.irs.gov/" target="_blank" rel="noopener noreferrer">IRS.gov</a>. Sign in with ID.me or Login.gov. Without a US address, the IRS says to choose ID.me. Use the Tax Return Transcript, which the IRS has accepted and verified. The form needs only the latest year, but we strongly recommend the last 3.</li>
-        <li>Credit check (new in the 08/24/26 edition of Form I-864): every sponsor now lets USCIS and the State Department pull their credit reports and scores.<sup class="fn"><a id="fnref-12" href="#fn-12" aria-describedby="notes-title">12</a></sup> <strong>Lift any credit freeze</strong>, or be ready to lift it fast when asked. Check your own reports before you sign. See <a href="/public-charge/sponsors#i864">what the I-864 does and does not settle</a>.</li>
-        <li>W-2s / 1099s</li>
-        <li>Proof of current employment: employment letter and recent pay stubs</li>
-        <li>Joint sponsor: a separate I-864, their own Tax Return Transcript, W-2s, and proof of US status and domicile. See "Joint sponsor: documents for each situation" below.</li>
-        <li>Evidence of US domicile <strong>for the petitioner</strong>, even if NVC does not list it, and for any joint sponsor. Upload it under "Other": driver's license, job offer, lease, US bills, school enrollment, moving quote, or a letter of intent. A joint sponsor can fix low income but <strong>cannot fix the petitioner's domicile</strong>. <strong>Have this in place before you submit for review.</strong> The rules allow until the beneficiary immigrates, but London has put at least one case into administrative processing over domicile. See <a href="/interview/221g/domicile#timing">the petitioner's domicile problem</a></li>
-      </ul>
-
-      <div class="callout callout-info">
-        <div class="callout-title"><span class="role role--petitioner">Petitioner<span class="sr-only">:</span></span> Self-employed sponsors</div>
-        <p><strong>Required (USCIS I-864 checklist):</strong></p>
-        <ul>
-          <li>The complete federal tax return with every schedule attached: Schedule C (sole proprietor / single-member LLC), Schedule E (rental / partnership / S-corp), Schedule F (farm income), Schedule SE</li>
-          <li>The latest tax year is required; we strongly recommend up to 3 years</li>
-          <li>Any 1099s issued to or by the business</li>
-        </ul>
-        <p><strong>Recommended (makes the case stronger and an RFE or 221(g) less likely):</strong></p>
-        <ul>
-          <li>12 months of business bank statements</li>
-          <li>A signed, dated statement describing the business and the sponsor's role and share of ownership</li>
-          <li>Business registration or EIN letter, and any license the occupation requires</li>
-          <li>A signed year-to-date profit and loss statement</li>
-          <li>Client contracts or invoices showing ongoing work</li>
-        </ul>
-        <p>None of these replaces the tax return. Officers treat Schedule C as the main evidence. Self-employed joint sponsors need the same.</p>
-      </div>
-          </div>
-        </div>
-      </div>
-      <div class="sub-acc-item" id="nvc_9" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_9-body" onclick="toggleSubAcc('nvc_9')">
-          <span class="sub-acc-label">Joint sponsor: documents for each situation</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_9-body">
-          <div class="sub-acc-content">
-            <p><strong>Every joint sponsor needs:</strong></p>
-            <ul>
-              <li>Form I-864, separate from the petitioner's and signed by hand</li>
-              <li>IRS Tax Return Transcript (see the transcript box under Step 5: treat it as required for London)</li>
-              <li>Proof of US citizenship or LPR status</li>
-              <li>Proof of US domicile</li>
-            </ul>
-            <p><strong>W-2 employed:</strong></p>
-            <ul>
-              <li>W-2s for the latest tax year (3 years recommended)</li>
-              <li>Employment letter on company letterhead (position, start date, salary)</li>
-              <li>Recent pay stubs (minimum 3, ideally 6 months)</li>
-            </ul>
-            <p><strong>Self-employed, or not required to file taxes:</strong> the same evidence as for the petitioner under Step 5 above.</p>
-            <p><strong>Retired:</strong></p>
-            <ul>
-              <li>Social Security benefit statement (SSA-1099) or pension statement</li>
-              <li>Proof of ongoing benefit (award letter, most recent 1099-R)</li>
-              <li>If drawing from retirement accounts: statements showing distribution pattern</li>
-            </ul>
-            <p><strong>Military:</strong></p>
-            <ul>
-              <li>LES (Leave and Earnings Statement) showing base pay, BAH, BAS</li>
-              <li>Most recent W-2</li>
-            </ul>
-            <p><strong>Using a household member's income (I-864A):</strong></p>
-            <ul>
-              <li>Form I-864A completed by the household member</li>
-              <li>Household member's proof of income (same as their employment type above)</li>
-              <li>Proof the household member resides with the joint sponsor</li>
-              <li>Proof of relationship or lawful basis for including them</li>
-            </ul>
-            <p><strong>Using assets instead of, or alongside, income:</strong></p>
-            <ul>
-              <li>London has refused cases resting on assets even where the multiplier was met: 3× the shortfall for a US citizen's spouse or unmarried child aged 18 to 20, 5× in most other cases, including a son or daughter aged 21 or over.<sup class="fn"><a id="fnref-13" href="#fn-13" aria-describedby="notes-title">13</a></sup> Get a joint sponsor instead.</li>
-              <li>If you use assets anyway: proof of ownership, acquisition date and value, and any liens against them.</li>
-            </ul>
-            <p><strong>If the sponsor is married and files jointly with a spouse who is not sponsoring:</strong></p>
-            <ul>
-              <li>Upload the full joint return or its transcript, plus the sponsor's own W-2s and 1099s. The I-864 instructions require the W-2s even with a transcript when the sponsor files jointly and qualifies on their own income.</li>
-              <li>Put the sponsor's own current income in Part 6, Item 7, and the joint return's Total Income, as filed, in Item 16. Only the sponsor's own income counts, unless the spouse also signs Form I-864A. See <a href="#part-6-income">Part 6: your own income first</a> under Step 4.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="sub-acc-item" id="nvc_5" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_5-body" onclick="toggleSubAcc('nvc_5')">
-          <span class="sub-acc-label">Step 6: DS-260</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_5-body">
-          <div class="sub-acc-content">
-            <p>The DS-260 is the immigrant visa application form. You fill it in on CEAC. <sup class="fn"><a id="fnref-14" href="#fn-14" aria-describedby="notes-title">14</a></sup> <strong>CEAC times out after about 10 minutes of inactivity, and you lose your work.</strong> Prepare every answer on the worksheet before you sign in. Once you submit, you cannot edit it yourself, so check everything twice. If you find an error, ask NVC to reopen it through the <a href="https://nvc.state.gov/inquiry" target="_blank" rel="noopener noreferrer">Public Inquiry Form</a>, or tell the consular officer at the interview, who can correct it there.</p>
-      <p>You need: passport details, every address since age 16, 10 years of jobs, 5 years of travel, family details, and US contact details. Print the DS-260 confirmation page after you submit. You need it at the medical and the interview.</p>
-      <p><strong>Pull your US travel dates from CBP before you answer the travel questions.</strong> If you have visited the US, open the <a href="https://i94.cbp.dhs.gov/home" target="_blank" rel="noopener noreferrer">CBP I-94 website</a> and choose <strong>View Travel History</strong>. Enter your name, date of birth and passport details, and CBP lists your US arrivals and departures for the past 10 years. It is free. Search once for each passport you have held, since CBP files each trip under the passport you traveled on. CBP calls the history "not an official record for legal purposes" and says some travel may not appear, so check it against your passport stamps and boarding passes. Use the same dates on the DS-260, the I-130 and your relationship evidence. <sup class="fn"><a id="fnref-15" href="#fn-15" aria-describedby="notes-title">15</a></sup></p>
-      <p>On the vaccination question: if you plan to get missing vaccines at the medical, choose "Other" and explain in the box.</p>
-      <p>For a child who is a US citizen (through a CRBA, for example), answer <strong>No</strong> to "Is the child immigrating with you?" The child returns as a citizen; they are not immigrating.</p>
-
-      <div class="callout callout-good">
-        <div class="callout-title"><span class="role role--beneficiary">Beneficiary<span class="sr-only">:</span></span> DS-260 preparation worksheet</div>
-        <p>Fill this in before you sign in to CEAC, so a timeout does not lose your work.</p>
-        <a class="article-cta" href="/tools/worksheet-ds260" target="_blank" rel="noopener noreferrer">Open DS-260 Worksheet</a>
-      </div>
-          </div>
-        </div>
-      </div>
-
-      <h3 class="heading-small">Final steps at NVC</h3>
-      <div class="sub-acc-item" id="nvc_8" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_8-body" onclick="toggleSubAcc('nvc_8')">
-          <span class="sub-acc-label">Police certificate decision tree</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_8-body">
-          <div class="sub-acc-content">
-            <p class="text-muted">Use this to work out which police certificates you need. You may need more than one. Each must be an original or a certified copy; NVC does not accept photocopies. <sup class="fn"><a id="fnref-16" href="#fn-16" aria-describedby="notes-title">16</a></sup></p>
-
-      <div class="callout callout-warn">
-        <div class="callout-title"><span class="role role--beneficiary">Beneficiary<span class="sr-only">:</span></span> Citizen of another country? Act early</div>
-        <p>If you are a citizen of a country you no longer live in, and you lived there for more than 6 months at any time, even as a child, you need a police certificate from that country. Holding the passport without ever living there does not mean you need one. The embassy will not issue a visa until you meet this requirement.</p>
-        <p>The UK ACRO certificate lasts 12 months. Certificates from other countries generally never expire, as long as you have not gone back to live there. Order early anyway, because processing times vary widely by country.</p>
-        <p>A police certificate from a country you do not live in now can take months, and you may have to go there in person. Find out early what you need, and start near the end of the I-130 wait or early at NVC. NVC needs every certificate before it grants DQ. The UK ACRO certificate takes up to 20 working days.</p>
-      </div>
-
-      <div class="table-card">
-        <table class="article-table">
-          <thead>
-            <tr>
-              <th>If you…</th>
-              <th>And…</th>
-              <th>You need a certificate from…</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="text-strong">Hold citizenship of any country</td>
-              <td>You are 16 or older, and lived there for more than 6 months at any point in your life, including as a child</td>
-              <td class="text-strong">That country, even if you left long ago</td>
-            </tr>
-            <tr class="row-alt">
-              <td class="text-strong">Are 16 or older</td>
-              <td>Currently living in a country different from your nationality, for more than 6 months</td>
-              <td class="text-strong">Your current country of residence</td>
-            </tr>
-            <tr>
-              <td class="text-strong">Have ever lived in another country for 12+ months</td>
-              <td>Were 16 or older when you lived there</td>
-              <td class="text-strong">That country</td>
-            </tr>
-            <tr class="row-alt">
-              <td class="text-strong">Were ever arrested anywhere</td>
-              <td>Whatever your age, the length of stay or the outcome</td>
-              <td class="text-strong">The city and/or country where you were arrested</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="table-note">
-          <p class="text-muted"><strong>Note:</strong> People who live or lived in the US do <strong>not</strong> need a US police certificate.</p>
-          <p class="text-muted"><strong>Validity (London embassy guidance):</strong> The UK police certificate (ACRO) lasts <strong>12 months</strong> from the date of issue. Every other police certificate lasts <strong>indefinitely</strong>, unless you go back and live in that country for 6+ months (your country of birth or current residence) or 12+ months (any other country). Source: <a href="https://uk.usembassy.gov/immigrant-visas-faqs-visa-processing-documents/" target="_blank" rel="noopener noreferrer">US Embassy London FAQ</a></p>
-        </div>
-      </div>
-          </div>
-        </div>
-      </div>
-      <div class="sub-acc-item" id="nvc_6" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_6-body" onclick="toggleSubAcc('nvc_6')">
-          <span class="sub-acc-label">Steps 7–9: civil documents, scanning and submission</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_6-body">
-          <div class="sub-acc-content">
-            <ul class="checklist">
-        <li>Birth certificate (long form with parent names)</li>
-        <li>Marriage certificate</li>
-        <li>Divorce or death certificates for every earlier marriage, if any</li>
-        <li>UK ACRO police certificate: required for every applicant aged 16 or over. The embassy accepts it for 12 months, whatever shorter validity it shows.</li>
-        <li>Foreign police certificates: one for every country you lived in for 12+ months after age 16, every country of nationality you lived in for more than 6 months, and every country where you were arrested. The decision tree above confirms what you need.</li>
-        <li>Passport biographic page</li>
-        <li>Court, prison, or military records (if applicable)</li>
-      </ul>
-      <p class="text-muted">Documents not in English need certified translations. Check the <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country.html" target="_blank" rel="noopener noreferrer">NVC Document Finder / Reciprocity Schedule</a> for each country's rules. It says which office issues each document and in what form; UK applicants use the <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/UnitedKingdom.html" target="_blank" rel="noopener noreferrer">United Kingdom page</a>. Send that version: it is the primary evidence for your country (see <a href="/guide/i130#evidence-ranking">how USCIS ranks your evidence</a>). Scan in color, include every page, and keep each file to 2 MB or less to be safe; PDF is best.<sup class="fn"><a id="fnref-17" href="#fn-17" aria-describedby="notes-title">17</a></sup> For certified translations, members recommend <a href="https://rushtranslate.com/" target="_blank" rel="noopener noreferrer">Rush Translate</a>.</p>
-      <p class="text-muted">After you upload everything, select <strong>Submit Documents</strong>. Uploading alone does not put you in the review queue. Do not post originals to NVC. Bring them to the interview.</p>
-          </div>
-        </div>
-      </div>
-      <div class="sub-acc-item" id="nvc_7" data-sub-group="nvc">
-        <button class="sub-acc-trigger" aria-expanded="false" aria-controls="nvc_7-body" onclick="toggleSubAcc('nvc_7')">
-          <span class="sub-acc-label">Step 10: DQ (Documentarily Qualified)</span>
-          <span class="sub-acc-chevron">▼</span>
-        </button>
-        <div class="sub-acc-body" id="nvc_7-body">
-          <div class="sub-acc-content">
-            <p>Once you submit, your case joins NVC's review queue. As of 30 November 2026, NVC was reviewing documents submitted on 17 September, a 74-day (about 11-week) wait. Plan on that wait before DQ, even if every document is right. NVC posts the current date on its <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes page</a> and updates it every week. The wait grew from 69 days on 26 October as newly current family preference cases reached NVC. <a href="/news#nvc-slowdown-2026-12">Why NVC is slowing down</a>.</p>
-
-      <p>Two possible outcomes:</p>
-      <ul>
-        <li><strong>RFE (Request for Evidence)</strong>: fix the problem, upload again and resubmit. Each resubmission goes back into NVC's review queue, so an RFE can add weeks.</li>
-        <li><strong>DQ (Documentarily Qualified)</strong>: NVC accepts every document, and your case joins the embassy queue. CEAC still shows "At NVC" until your interview letter arrives.</li>
-      </ul>
-      <p><strong>Note:</strong> DQ does not mean your evidence is enough. It only puts you in the queue for an interview. London often expects more at interview than NVC does for DQ. Meet the higher bar the first time where you can, to avoid delay.</p>
-
-      <div class="callout callout-warn">
-        <div class="callout-title">What DQ does not mean</div>
-        <ul>
-          <li>that your interview is scheduled</li>
-          <li>that CEAC shows your case at the embassy: it still says "At NVC"</li>
-          <li>that you will get a visa</li>
-          <li>that nobody will ask for more documents</li>
-        </ul>
-      </div>
-
-      <h2 id="dq-notice">What the DQ notice email looks like</h2>
-      <p class="text-muted">The DQ notice arrives by email from <strong>National_Visa_Center@state.gov</strong> with the subject <strong>Notice regarding your Immigrant Visa Case becoming Documentarily Qualified</strong>. The name and Case ID below are placeholders. Read what it says and what it does not. NVC has everything it needs and will now work with London on scheduling. <strong>Your interview is not scheduled yet.</strong> The date comes later, in a separate notice (see <a href="/guide/waiting">Stage 3</a>).</p>
-
-      <div class="callout callout-warn">
-        <div class="callout-title">Expect this wording to change</div>
-        <p>NVC can change this notice at any time, and we expect it to change with the coming public charge changes, above all the line saying sponsors may need to give updated evidence of other income, assets and current employment. The text below is the notice as NVC sent it when we wrote this, not a fixed template. Read it with the <a href="/guide/waiting#public-charge-statement">public charge section</a>.</p>
-      </div>
-
-      <div class="email-mock">
-        <div class="email-mock-head">
-          <div class="text-strong">From: National Visa Center &lt;National_Visa_Center@state.gov&gt;</div>
-          <div class="text-muted">To: [Beneficiary] / [Petitioner]</div>
-          <div class="text-muted">Subject: <strong>Notice regarding your Immigrant Visa Case becoming Documentarily Qualified</strong></div>
-        </div>
-
-        <p>Dear BENEFICIARY,</p>
-        <p>The National Visa Center (NVC) received all of the fees, forms, and documents that are required prior to scheduling your immigrant visa interview at the U.S. Embassy/Consulate General overseas.</p>
-        <p>NVC will work with the U.S. Embassy/Consulate General in LONDON, GRBR to schedule an interview appointment for you. Once we have confirmed an interview date, we will send a notice to you, your petitioner, and attorney (if applicable).</p>
-        <p>Please do NOT make any travel arrangements, sell property, or give up employment until you have received an immigrant visa from the U.S. Embassy/Consulate General.</p>
-        <p>The U.S. Embassy/Consulate General may require additional documentation at the time of the interview. Please visit <a href="https://nvc.state.gov/prep" target="_blank" rel="noopener noreferrer">https://nvc.state.gov/prep</a> for information about immigrant visa interviews. Additionally, the petitioner, as the sponsor, and all other sponsors (household members and joint sponsors), may be required to provide updated or additional evidence to you to present at the time of your interview, such as:</p>
-        <ul>
-          <li>Other income</li>
-          <li>Assets</li>
-          <li>Proof of current employment</li>
-        </ul>
-        <p><strong>Note:</strong> You submitted documentation to the National Visa Center through the Consular Electronic Application Center (CEAC). You can continue to upload documents to CEAC up until the date of your visa interview.</p>
-        <p>Regards,<br>National Visa Center,<br>U.S. Department of State</p>
-        <p><strong>Case ID:</strong> LND0123456789</p>
-        <p><strong>**NOTE: Please do not reply to this email. This is not a monitored account. If you have questions, please review the help topics available to you at <a href="https://nvc.state.gov/ask" target="_blank" rel="noopener noreferrer">https://nvc.state.gov/ask</a>.**</strong></p>
-      </div>
-
-      <p><strong>If NVC has not reviewed your documents by the date on its <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes page</a>, send a <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/ask-nvc.html" target="_blank" rel="noopener noreferrer">Public Inquiry</a>.</strong> As of 30 November 2026, NVC was answering inquiries received on 21 November. Send a second inquiry only if NVC has not replied within that window. NVC says duplicate inquiries slow its replies.</p>
-
-      <div class="callout callout-warn">
-        <div class="callout-title">Family members with different DQ dates: act now</div>
-        <p>If several family members apply together, such as a spouse and children who could not get a CRBA, or stepchildren, they may reach DQ at different times and get different interview dates.</p>
-        <p><strong>Email the embassy and ask it to put every case in the same interview appointment.</strong> Include the IOE numbers (case reference numbers) for every applicant. The embassy can group them so everyone is seen on the same day.</p>
-        <p>Email: <a href="mailto:LNDIVSubmissions@state.gov">LNDIVSubmissions@state.gov</a></p>
-        <p class="text-muted">Do this as soon as you see the DQ dates differ. Do not wait until separate ILs have gone out.</p>
-      </div>
-
-
-      <div class="callout callout-good">
-        <div class="callout-title" id="nvc-strategic-hold">Choosing when to finish NVC</div>
-        <p>Some applicants hold off on paying NVC fees or submitting documents, to control when their case joins the London queue. They may want a better time of year for the interview, to match a job start date, or to avoid disrupting a school year.</p>
-        <p>That is a fair personal choice, and NVC does not penalize a slower case. The London queue may be longer or shorter by the time you DQ, and nobody can predict it more than a few months ahead.</p>
-        <p>If you do hold at NVC, look at the <a href="https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html" target="_blank" rel="noopener noreferrer">Visa Bulletin</a> and any known backlogs when you decide. Community data on <a href="/data">the tracker</a> shows where the London queue stands now.</p>
-        <div class="callout callout-alert">
-          <p class="text-strong">12-month inactivity rule: INA §203(g)</p>
-          <p>If you do not apply within one year of NVC telling you a visa is available, NVC closes the case under INA 203(g), and the I-130 approval is canceled automatically. To reopen it, you must prove within two years that the delay was beyond your control.<sup class="fn"><a id="fnref-2b" href="#fn-2" aria-describedby="notes-title">2</a></sup> Only a real step on the case resets the clock: paying fees, submitting the DS-260 or documents, or contacting NVC. NVC may not count signing in to CEAC as contact, so do not rely on it. If you are holding your case on purpose, take a real step well inside every 12 months.</p>
-        </div>
-      </div>
-
-      <div class="callout callout-good">
-        <div class="callout-title">NVC document checklist</div>
-        <p>The full submission checklist: financial and civil documents, upload standards, and common mistakes.</p>
-        <a href="/tools/checklist-nvc" target="_blank" rel="noopener noreferrer" class="article-cta">Open NVC Checklist</a>
-      </div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <section class="page-notes" aria-labelledby="notes-title">
         <h2 id="notes-title">Notes</h2>
         <p>Practical detail on this page comes from members who have been through it. Rules, forms and fees come from the US and UK governments. <a href="/about/editorial-policy#sources">How we source pages</a>.</p>
         <ol class="footnotes">
           <li id="fn-1"><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html" target="_blank" rel="noopener noreferrer">State Department, Fees for Visa Services</a>: $325 immigrant visa application fee for immediate relative and family cases, $120 Affidavit of Support review. <a class="fn-back" href="#fnref-1" aria-label="Back to note 1 in the text">↩</a></li>
-          <li id="fn-2"><a href="https://www.law.cornell.edu/uscode/text/8/1153" target="_blank" rel="noopener noreferrer">INA 203(g), 8 U.S.C. 1153(g)</a>; <a href="https://www.law.cornell.edu/cfr/text/8/205.1" target="_blank" rel="noopener noreferrer">8 CFR 205.1(a)(1)</a>. <a class="fn-back" href="#fnref-2" aria-label="Back to note 2 in the text">↩</a> <a class="fn-back" href="#fnref-2b" aria-label="Back to the second use of note 2 in the text">↩</a></li>
-          <li id="fn-3"><a href="https://www.uscis.gov/i-864" target="_blank" rel="noopener noreferrer">Form I-864 Instructions</a>: USCIS rejects a stamped or typed name, and accepts a scan of a signature in ink. <a class="fn-back" href="#fnref-3" aria-label="Back to note 3 in the text">↩</a></li>
-          <li id="fn-4"><a href="https://www.uscis.gov/i-864" target="_blank" rel="noopener noreferrer">Form I-864 Instructions</a>, edition 08/24/26, Part 6, pages 9 to 10; CLINIC, <a href="https://www.cliniclegal.org/resources/family-based-immigration-law/five-most-common-mistakes-completing-i-864" target="_blank" rel="noopener noreferrer">The Five Most Common Mistakes in Completing the I-864</a> (2015; it cites item numbers from an older edition of the form). <a class="fn-back" href="#fnref-4" aria-label="Back to note 4 in the text">↩</a></li>
-          <li id="fn-5"><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents.html" target="_blank" rel="noopener noreferrer">travel.state.gov, Step 5</a>. <a class="fn-back" href="#fnref-5" aria-label="Back to note 5 in the text">↩</a></li>
-          <li id="fn-6"><a href="https://www.irs.gov/publications/p501" target="_blank" rel="noopener noreferrer">IRS Publication 501</a>, Table 1. <a class="fn-back" href="#fnref-6" aria-label="Back to note 6 in the text">↩</a></li>
-          <li id="fn-7"><a href="https://www.irs.gov/publications/p54" target="_blank" rel="noopener noreferrer">IRS Publication 54</a>. <a class="fn-back" href="#fnref-7" aria-label="Back to note 7 in the text">↩</a></li>
-          <li id="fn-8"><a href="https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-about-international-individual-tax-matters" target="_blank" rel="noopener noreferrer">IRS international tax FAQs</a>. <a class="fn-back" href="#fnref-8" aria-label="Back to note 8 in the text">↩</a></li>
-          <li id="fn-9"><a href="https://www.irs.gov/individuals/international-taxpayers/us-citizens-and-resident-aliens-abroad-automatic-2-month-extension-of-time-to-file" target="_blank" rel="noopener noreferrer">IRS, Automatic 2-month extension for taxpayers abroad</a>. <a class="fn-back" href="#fnref-9" aria-label="Back to note 9 in the text">↩</a></li>
-          <li id="fn-10"><a href="https://www.fincen.gov/report-foreign-bank-and-financial-accounts" target="_blank" rel="noopener noreferrer">FinCEN</a>. <a class="fn-back" href="#fnref-10" aria-label="Back to note 10 in the text">↩</a></li>
-          <li id="fn-11"><a href="https://www.irs.gov/individuals/international-taxpayers/us-taxpayers-residing-outside-the-united-states" target="_blank" rel="noopener noreferrer">IRS, Streamlined Foreign Offshore Procedures</a>. <a class="fn-back" href="#fnref-11" aria-label="Back to note 11 in the text">↩</a></li>
-          <li id="fn-12"><a href="https://www.uscis.gov/i-864" target="_blank" rel="noopener noreferrer">USCIS, Form I-864</a>: the 08/24/26 edition adds a privacy release for consumer reporting agencies, and a credit freeze can delay the case. <a class="fn-back" href="#fnref-12" aria-label="Back to note 12 in the text">↩</a></li>
-          <li id="fn-13"><a href="https://www.uscis.gov/i-864" target="_blank" rel="noopener noreferrer">Form I-864 Instructions</a>, Part 7; <a href="https://www.law.cornell.edu/cfr/text/8/213a.2" target="_blank" rel="noopener noreferrer">8 CFR 213a.2(c)(2)(iii)(B)</a>. <a class="fn-back" href="#fnref-13" aria-label="Back to note 13 in the text">↩</a></li>
-          <li id="fn-14"><a href="https://ceac.state.gov/IV/Login.aspx" target="_blank" rel="noopener noreferrer">State Department, CEAC</a> (where you fill in the DS-260). <a class="fn-back" href="#fnref-14" aria-label="Back to note 14 in the text">↩</a></li>
-          <li id="fn-15"><a href="https://i94.cbp.dhs.gov/home" target="_blank" rel="noopener noreferrer">CBP, I-94 travel history</a>. <a class="fn-back" href="#fnref-15" aria-label="Back to note 15 in the text">↩</a></li>
-          <li id="fn-16"><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/the-immigrant-visa-process/step-5-collect-financial-evidence-and-other-supporting-documents/step-7-collect-civil-documents.html" target="_blank" rel="noopener noreferrer">State Department, Collect civil documents</a>. <a class="fn-back" href="#fnref-16" aria-label="Back to note 16 in the text">↩</a></li>
-          <li id="fn-17">CEAC&rsquo;s <a href="https://ceac.state.gov/IV/Docs/Tips.aspx" target="_blank" rel="noopener noreferrer">scanning and uploading tips</a> allow files of up to 4 MB, but NVC&rsquo;s own guide, <em>How to Upload Documents to CEAC</em>, says each file must be no larger than 2 MB and that a larger file gets an error message. A file of 2 MB or less meets both. Both accept only .jpg, .jpeg or .pdf, and CEAC does not accept zipped files. NVC can read your files only after you click Submit Documents, which turns red once every required document is uploaded. <a class="fn-back" href="#fnref-17" aria-label="Back to note 17 in the text">↩</a></li>
+          <li id="fn-2"><a href="https://www.law.cornell.edu/uscode/text/8/1153" target="_blank" rel="noopener noreferrer">INA 203(g), 8 U.S.C. 1153(g)</a>; <a href="https://www.law.cornell.edu/cfr/text/8/205.1" target="_blank" rel="noopener noreferrer">8 CFR 205.1(a)(1)</a>. <a class="fn-back" href="#fnref-2" aria-label="Back to note 2 in the text">↩</a></li>
         </ol>
       </section>
       <a href="#main-content" class="section-top-link" aria-label="Back to top of page">↑ Back to top</a>

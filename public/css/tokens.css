@@ -100,18 +100,18 @@
   --leading-body: 1.6;
   --measure: 72ch;
 
-  /* Neutrals: warm paper, near-black ink */
-  --color-paper:         #faf8f4;  /* page background */
+  /* Neutrals: white page, cool grey tints, near-black ink */
+  --color-paper:         #ffffff;  /* page background */
   --color-card:          #ffffff;  /* cards, inputs, raised panels */
-  --color-tint:          #f0ece4;  /* callouts, summary boxes, stripes */
-  --color-tint-strong:   #e6e0d4;  /* hover on tinted rows */
+  --color-tint:          #f1f4f8;  /* warning panels, summary boxes, stripes */
+  --color-tint-strong:   #e3e8ef;  /* hover on tinted rows */
   --color-ink:           #1c1f23;  /* text, button fill, focus */
   --color-ink-raised:    #2b2f35;  /* button hover, dark panels */
   --color-ink-deep:      #111316;  /* pressed */
   --color-ink-soft:      #3a4048;  /* secondary text */
   --color-ink-muted:     #4d5560;  /* meta text, captions */
-  --color-border:        #e3ded3;  /* decorative hairlines only */
-  --color-border-mid:    #d2cbbd;  /* hairlines that need to show */
+  --color-border:        #e1e5eb;  /* decorative hairlines only */
+  --color-border-mid:    #c7cfda;  /* hairlines that need to show */
   --color-border-strong: #5f6874;  /* inputs and controls (3:1) */
   --color-on-ink:        #faf8f4;  /* text on ink */
   --color-on-ink-muted:  #d8d3c9;
@@ -120,7 +120,15 @@
   /* Accents */
   --color-mark:          #991b1b;  /* the one accent */
   --color-mark-on-ink:   #f87171;
-  --color-brand-blue:    #2e4a7d;
+  --color-brand-blue:    #2e4a7d;  /* header, footer, home band */
+  --color-blue-raised:   #3b5a91;  /* hover and active on blue */
+  --color-blue-deep:     #243b64;  /* policy strip above the header */
+  --color-blue-line:     #5a75a6;  /* hairlines on blue */
+  --color-blue-control:  #9fb2d3;  /* control edges on blue (3:1) */
+  --color-on-blue:       #ffffff;
+  --color-on-blue-muted: #dfe6f2;
+  --color-on-blue-faint: #cdd7e9;
+  --color-mark-on-blue:  #ffb4b4;  /* current-page marker on blue */
 
   /* Status: always paired with a text label */
   --color-danger:        #7f1d1d;
