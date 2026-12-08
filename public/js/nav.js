@@ -350,11 +350,14 @@
     mount();
   }
 
-  /* Reader survey banner on every page. It lives in its own file, which
-     decides whether to show (closed already, past its end date) and
-     where. To stop it everywhere, set SURVEY_BANNER_SRC to ''. */
+  /* Reader survey banner, on the homepage and /news only: one notice
+     above the content at most (HKS_PRINCIPLES_REVIEW.md, H1). It lives in
+     its own file, which decides whether to show (closed already, past its
+     end date) and where. To stop it everywhere, set SURVEY_BANNER_SRC to ''. */
   const SURVEY_BANNER_SRC = '/js/survey-banner.js?v=20261205d';
-  if (SURVEY_BANNER_SRC && !document.querySelector('script[src*="/js/survey-banner.js"]')) {
+  const SURVEY_PAGES = ['/', '/index', '/news'];
+  const surveyHere = SURVEY_PAGES.includes(location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/');
+  if (SURVEY_BANNER_SRC && surveyHere && !document.querySelector('script[src*="/js/survey-banner.js"]')) {
     const s = document.createElement('script');
     s.src = SURVEY_BANNER_SRC;
     s.defer = true;
