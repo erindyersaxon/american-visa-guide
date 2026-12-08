@@ -38,13 +38,22 @@ Status key: `todo`, `decide` (needs Erin's call first), `done`. Size: S (under a
 
 ### Phase 1: decisions
 
+Erin accepted every recommendation on 8 December 2026. `test/style-decisions.test.js` holds D2 to D5.
+
+- **D1, decided:** interview, public charge and naturalization take the right rail; tools and data keep the left sidebar. T3, T4 and T5 carry it out.
+- **D2, done:** one name per stage, in sentence case, in the sidebar, homepage, `/guide`, each H1, breadcrumbs, prev/next links, the `/tools` groups and the public charge and domicile tables: "National Visa Center (NVC)", "Interview letter (IL) received", "Medical exam", "Embassy interview". Breadcrumbs and labels may still shorten Stage 2 to "NVC".
+- **D3, done:** the London notice mounts once on Stages 3 to 7 (`waiting`, `interview-letter`, `medical`, `interview`, `after-interview`) and `/interview`. Removed from 7 interview and tool pages, `/news`, and the second mount on `/guide/medical`; `live-notice.js` no longer loads on pages without a mount.
+- **D4, done:** `nav.js` loads the survey on `/` and `/news` only.
+- **D5, done:** all 31 em dashes in page text are gone (the "Tools for this stage" lists now read "link: description"). The two left in `/data/tracker-vs-uscis` are empty-cell placeholders in a table script.
+
+
 | ID | Status | Task | Evidence | Size |
 |---|---|---|---|---|
-| D1 | decide | Which sections take the right rail. Recommendation: interview, public charge and naturalization (articles read top to bottom, like stage pages). Tools and data keep the left sidebar, because readers switch between sibling tools and datasets. | 35 article pages use the left sidebar or no sidebar; the guide uses the rail | S |
-| D2 | decide | One name per stage across the homepage, `/guide`, the sidebar and the H1. Mismatches: sidebar "5: Medical" and "6: Interview" against "Medical exam" and "Embassy interview" everywhere else; "Interview Letter (IL) received" on four surfaces against "Interview letter (IL) received" on `/guide` (introduced in #314). Recommendation: sentence case, full names, sidebar included. | `public/js/section-nav.js` lines 52 to 58 (lines 228 and 280 already use "Stage 6: Embassy interview"); `public/index.html`; `public/guide.html` | S |
-| D3 | decide | Where the London live notice appears. It now mounts on 10 pages: `/interview`, 6 interview child pages, `/tools/checklist-interview`, `/guide/interview`, and `/guide/medical` twice (the `medical` and `doc-check` mounts render the same line). Recommendation: the stage pages where London status changes what you do (3 to 7) and `/interview`, once per page. | `grep '<div data-live-notice'` | S |
-| D4 | decide | Survey banner on every page until 1 January 2027, or `/` and `/news` only (H1). | `public/js/nav.js` line 353 | S |
-| D5 | decide | Em dashes. No repo file bans them; your own writing rules do. If they apply to the site, add the rule to the style guide (T1) and clear them: 31 in the main text of 9 guide pages, most on `/guide/interview` (8). | Audit count | S |
+| D1 | decided | Which sections take the right rail. Recommendation: interview, public charge and naturalization (articles read top to bottom, like stage pages). Tools and data keep the left sidebar, because readers switch between sibling tools and datasets. | 35 article pages use the left sidebar or no sidebar; the guide uses the rail | S |
+| D2 | done | One name per stage across the homepage, `/guide`, the sidebar and the H1. Mismatches: sidebar "5: Medical" and "6: Interview" against "Medical exam" and "Embassy interview" everywhere else; "Interview Letter (IL) received" on four surfaces against "Interview letter (IL) received" on `/guide` (introduced in #314). Recommendation: sentence case, full names, sidebar included. | `public/js/section-nav.js` lines 52 to 58 (lines 228 and 280 already use "Stage 6: Embassy interview"); `public/index.html`; `public/guide.html` | S |
+| D3 | done | Where the London live notice appears. It now mounts on 10 pages: `/interview`, 6 interview child pages, `/tools/checklist-interview`, `/guide/interview`, and `/guide/medical` twice (the `medical` and `doc-check` mounts render the same line). Recommendation: the stage pages where London status changes what you do (3 to 7) and `/interview`, once per page. | `grep '<div data-live-notice'` | S |
+| D4 | done | Survey banner on every page until 1 January 2027, or `/` and `/news` only (H1). | `public/js/nav.js` line 353 | S |
+| D5 | done | Em dashes. No repo file bans them; your own writing rules do. If they apply to the site, add the rule to the style guide (T1) and clear them: 31 in the main text of 9 guide pages, most on `/guide/interview` (8). | Audit count | S |
 
 ### Phase 2: foundations
 
