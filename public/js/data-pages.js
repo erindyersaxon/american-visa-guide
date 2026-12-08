@@ -39,7 +39,7 @@
       { key:"interview_to_passport", group:"after", label:"Interview → passport back", median:5, p25:3, p75:7, n:47, window_days:180, suppressed:false, small_sample:false, still_waiting:null },
     ],
     phase_groups: [ { key:"nvc", label:"NVC" }, { key:"waiting", label:"Waiting for your interview" }, { key:"interview", label:"Interview stage" }, { key:"after", label:"After the interview" } ],
-    outcomes: { approved:98, not_approved:3, cleared:5, denied:1, visa_pause:3, total:110, approval_pct:94 },
+    outcomes: { approved:98, not_approved:3, cleared:5, denied:1, visa_pause:3, public_charge:0, total:110, approval_pct:94 },
     stage_avgs: { approval_to_welcome:6, welcome_to_fees:8, fees_to_docs:19, docs_to_dq:19, il_to_medical:46, interview_to_passport:6 },
     il_schedule: {
       last_il_drop:'2026-07-14', latest_dq_with_il:'2026-04-13', estimated_next_window:'2026-08-06 to 2026-08-16', avg_gap_days:19,
@@ -92,6 +92,7 @@
       // every reported outcome.
       rejected_221g_pct: pct((o.not_approved ?? 0) + (o.visa_pause ?? 0)),
       denied_pct: pct(o.denied),
+      public_charge_pct: pct(o.public_charge),
       median_pickup_days: d.key_stats?.median_pickup_days ?? null,
       median_mail_days:   d.key_stats?.median_mail_days ?? null,
       latest_dq_with_il:  sched.latest_dq_with_il ?? null,
@@ -302,6 +303,7 @@
     set('o-approved', stats.approved_pct      != null ? `${stats.approved_pct}%`      : 'n/a');
     set('o-221g',     stats.rejected_221g_pct != null ? `${stats.rejected_221g_pct}%` : 'n/a');
     set('o-denied',   stats.denied_pct        != null ? `${stats.denied_pct}%`        : 'n/a');
+    set('o-public-charge', stats.public_charge_pct != null ? `${stats.public_charge_pct}%` : 'n/a');
   }
 
   function renderPassport(stats) {

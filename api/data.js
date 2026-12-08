@@ -158,15 +158,24 @@ export default async function handler(req, res) {
   // one of: approved | cleared | not_approved | visa_pause | denied | null.
   // Tally it directly rather than re-deriving categories from strings here.
   const withOutcome = deduped.filter(r => r.interview_outcome)
-  const tally = { approved: 0, cleared: 0, not_approved: 0, visa_pause: 0, denied: 0 }
+  // outcome_status has no category for INA 212(a)(4) public charge refusals:
+  // the column files them under not_approved or denied. Count a refusal whose
+  // answers cite 212(a)(4) or public charge on its own, and not twice.
+  const PUBLIC_CHARGE = /212\s*\(\s*a\s*\)\s*\(\s*4\s*\)|public charge/i
+  const isPublicCharge = r =>
+    ['not_approved', 'denied'].includes(r.outcome_status) &&
+    PUBLIC_CHARGE.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' '))
+  const tally = { approved: 0, cleared: 0, not_approved: 0, visa_pause: 0, denied: 0, public_charge: 0 }
   for (const r of deduped) {
-    if (r.outcome_status && tally[r.outcome_status] !== undefined) tally[r.outcome_status]++
+    if (isPublicCharge(r)) tally.public_charge++
+    else if (r.outcome_status && tally[r.outcome_status] !== undefined) tally[r.outcome_status]++
   }
   const approved   = tally.approved
   const cleared    = tally.cleared
   const notApproved = tally.not_approved
   const visaPause  = tally.visa_pause
   const denied     = tally.denied
+  const publicCharge = tally.public_charge
 
   // --- Passport by method ---
   const pickupDays = deduped
@@ -700,6 +709,7 @@ export default async function handler(req, res) {
       not_approved: notApproved,
       visa_pause:   visaPause,
       denied,
+      public_charge: publicCharge,
       total: withOutcome.length,
       approval_pct: withOutcome.length
         ? Math.round(((approved + cleared) / withOutcome.length) * 100)
