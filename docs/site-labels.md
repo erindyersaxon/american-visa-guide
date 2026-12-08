@@ -1,5 +1,7 @@
 # Site labels
 
+The rest of the house style (layout, headings, text, callouts, notices, dates and sources) is in [style-guide.md](style-guide.md).
+
 One name per section, used the same way in the top nav (`public/js/nav.js`), breadcrumbs, homepage cards and in-text links. Page `<title>`s and H1s can say more ("Your interview: start here"), but link text that points at a section uses the label below.
 
 | Section | Label | URL | Not |
