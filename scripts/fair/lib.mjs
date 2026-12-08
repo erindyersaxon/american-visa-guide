@@ -287,9 +287,13 @@ const person = (c) => ({
 const sourceRefs = (meta, files) =>
   meta.official_sources
     .filter(s => files.some(f => f === `official/${s.file}`))
+    // Typed CreativeWork, not Dataset: Google checks every Dataset node for
+    // its own required fields, and these are the agencies' report pages,
+    // whose licence the site doesn't state.
     .map(s => ({
-      '@type': 'Dataset',
+      '@type': 'CreativeWork',
       name: s.title,
+      ...(s.description ? { description: s.description } : {}),
       url: s.url,
       publisher: { '@type': 'GovernmentOrganization', name: s.publisher },
     }))
@@ -325,7 +329,15 @@ export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {
       ...(identifier ? { identifier } : {}),
       dataset: Object.entries(meta.pages)
         .filter(([, p]) => p.kind === 'members' || p.kind === 'official')
-        .map(([p, d]) => ({ '@type': 'Dataset', name: d.name, url: `${meta.site}${p}` })),
+        // Each entry carries what Google requires of any Dataset node.
+        .map(([p, d]) => ({
+          '@type': 'Dataset',
+          name: d.name,
+          description: d.description,
+          url: `${meta.site}${p}`,
+          license,
+          creator,
+        })),
     }
   }
 
