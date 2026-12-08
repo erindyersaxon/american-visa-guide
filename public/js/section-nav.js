@@ -89,7 +89,7 @@
           links: [
             { href: '/naturalization/when-can-i-apply', text: 'When can I apply? (calculator)' },
             { href: '/naturalization/delays-and-denials', text: 'Delays, denials and your options' },
-            { href: '/naturalization/checklist', text: 'N-400 preparation list' },
+            { href: '/naturalization/checklist', text: 'N-400 checklist' },
             { href: '/naturalization/test#flashcards', text: 'Civics flashcards' },
           ],
         },
@@ -175,7 +175,7 @@
         {
           heading: 'Naturalization',
           links: [
-            { href: '/naturalization/checklist', text: 'N-400 preparation list' },
+            { href: '/naturalization/checklist', text: 'N-400 checklist' },
             { href: '/naturalization/test#flashcards', text: 'Civics flashcards' },
             { href: '/naturalization/english-test', text: 'English test practice' },
           ],
@@ -325,7 +325,7 @@
     '/public-charge/template': { title: 'Public charge statement template', desc: 'The email that sends your statement to the embassy.' },
     '/data/how-long': { title: 'How long will it take?', desc: 'Estimate your timeline from members’ reported waits.' },
     '/naturalization/when-can-i-apply': { title: 'When can I apply? calculator', desc: 'Your earliest N-400 filing date from your green card date.' },
-    '/naturalization/checklist': { title: 'N-400 preparation list', desc: 'Every step from deciding to file to the oath, with tick boxes.' },
+    '/naturalization/checklist': { title: 'N-400 checklist', desc: 'Every step from deciding to file to the oath, with tick boxes.' },
     '/naturalization/test#flashcards': { title: 'Civics test flashcards', desc: 'All 128 questions and answers of the 2025 civics test.' },
     '/naturalization/english-test': { title: 'English test practice', desc: 'The USCIS reading and writing vocabulary.' },
   };
