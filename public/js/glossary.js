@@ -166,6 +166,14 @@
     });
   }
 
+  // Alphabetical, ignoring case and a leading "The", with numbers first
+  // ("221(g)" before "ACRO"). The /glossary page and each "Terms on this
+  // page" list both use this order.
+  const sortName = t => t.term.replace(/^the\s+/i, '');
+  function byName(a, b) {
+    return sortName(a).localeCompare(sortName(b), 'en', { sensitivity: 'base', numeric: true });
+  }
+
   function render() {
     if (!document.getElementById('glossary-css')) {
       const st = document.createElement('style');
@@ -178,7 +186,7 @@
 
     document.querySelectorAll('[data-glossary]').forEach(el => {
       const all = el.getAttribute('data-glossary') === 'all';
-      const list = all ? TERMS : onPage;
+      const list = (all ? TERMS : onPage).slice().sort(byName);
       if (!list.length) { el.remove(); return; }
       if (all) {
         el.outerHTML = `<div class="glossary" style="padding:0"><ul class="glossary__list" style="border-top:none">${list.map(t => row(t, true)).join('')}</ul></div>`;
@@ -198,6 +206,9 @@
       target.scrollIntoView({ block: 'start', behavior: 'instant' });
     }
   }
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = { TERMS, byName };
+  if (typeof document === 'undefined') return;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', render);
