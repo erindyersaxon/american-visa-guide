@@ -10,149 +10,56 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
-    <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
+    <link rel="stylesheet" href="/css/article-base.css?v=20261202d" />
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
-    <style>
-      .pg-container { max-width: var(--max-width-prose); margin: 0 auto; }
-      .pg-header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
-      .pg-title { font-size: var(--size-3xl); font-weight: var(--weight-bold); color: var(--color-navy); margin-bottom: var(--space-4); }
-      .pg-dateline { font-size: var(--size-xs); color: var(--color-text-muted); }
-      .pg-intro { font-size: var(--size-base); color: var(--color-text); line-height: var(--line-lg); margin-bottom: var(--space-8); }
-      .info-card { padding: var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .info-card strong { color: var(--color-navy); }
-      .info-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .info-card ul, .info-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .info-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card { padding: var(--space-6); background: var(--color-gold-xlight); border: 1px solid var(--color-gold); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .tip-card strong { color: var(--color-navy); }
-      .tip-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card ul, .tip-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .tip-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card a { color: var(--color-navy); font-weight: var(--weight-semibold); }
-      .warning-card { padding: var(--space-6); background: #fee2e2; border: 2px solid var(--color-error); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .warning-card strong { color: var(--color-error); }
-      .warning-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .warning-card ul { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .warning-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .toc { padding: var(--space-5) var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .toc strong { color: var(--color-navy); font-size: var(--size-sm); }
-      .toc ol { margin: var(--space-3) 0 0 var(--space-6); }
-      .toc li { margin-bottom: var(--space-2); font-size: var(--size-sm); }
-      .table-wrapper { width: 100%; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-6); background: var(--color-surface); }
-      .table { width: 100%; border-collapse: collapse; font-size: var(--size-sm); line-height: var(--line-lg); }
-      .table caption { caption-side: top; text-align: left; padding: var(--space-4) var(--space-5) 0; font-size: var(--size-sm); font-weight: var(--weight-semibold); color: var(--color-navy); }
-      .table th { padding: var(--space-3) var(--space-4); text-align: left; font-weight: var(--weight-semibold); color: var(--color-navy); background: var(--color-surface-alt); border-bottom: 1px solid var(--color-border-strong); vertical-align: top; }
-      .table td { padding: var(--space-3) var(--space-4); color: var(--color-text); border-bottom: 1px solid var(--color-border); vertical-align: top; }
-      .table tbody tr:last-child td { border-bottom: none; }
-      .table th:first-child, .table td:first-child { padding-left: var(--space-5); }
-      .table th:last-child, .table td:last-child { padding-right: var(--space-5); }
-      .email-template { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-6); font-family: 'Courier New', monospace; font-size: var(--size-sm); line-height: 1.8; color: var(--color-text); white-space: pre-wrap; word-wrap: break-word; }
-      .email-placeholder { color: var(--color-navy); font-style: italic; }
-      .copy-btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--color-navy); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--size-sm); font-weight: var(--weight-semibold); cursor: pointer; transition: all var(--transition-fast); margin-bottom: var(--space-6); }
-      .copy-btn:hover { background: var(--color-navy-dark); }
-      .copy-btn:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
-      .section-title { font-size: var(--size-xl); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-8) 0 var(--space-4) 0; }
-      h3.sub-title { font-size: var(--size-lg); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-6) 0 var(--space-3) 0; }
-      .source-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: calc(var(--space-2) * -1); margin-bottom: var(--space-6); }
-      .source-note a { color: var(--color-text-muted); }
-      .embassy-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .embassy-note ul { margin: var(--space-3) 0 var(--space-5) var(--space-6); }
-      .embassy-note li { margin-bottom: var(--space-2); }
-      @media print { .copy-btn { display: none; } .table-wrapper { overflow-x: visible; } }
-      /* Wide screens: let tables use some of the margin the prose column
-         leaves behind. The container is 1280px; the prose column is 68ch. */
-      @media (min-width: 1024px) {
-        .table-wrapper { width: calc(100% + 12rem); margin-left: -6rem; }
-      }
-      /* Narrow screens: restack table rows as labelled blocks. Three columns
-         of prose do not survive a phone, and most readers arrive on one. */
-      @media (max-width: 640px) {
-        .table-wrapper { overflow-x: visible; }
-        .table, .table caption, .table tbody, .table tr, .table td { display: block; width: auto; }
-        .table thead { display: none; }
-        .table caption { padding: var(--space-4) var(--space-5) var(--space-2); }
-        .table tr { border-bottom: 1px solid var(--color-border-strong); padding: var(--space-3) 0; }
-        .table tr:last-child { border-bottom: none; }
-        .table td { border-bottom: none; padding: var(--space-2) var(--space-5); }
-        .table td::before { content: attr(data-label); display: block; font-size: var(--size-xs); font-weight: var(--weight-semibold); letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 2px; }
-      }
-      .pg-container code { overflow-wrap: anywhere; }
-      /* Keep anchored headings clear of the sticky site header. */
-      .body-sm { font-size: var(--size-sm); line-height: var(--line-lg); margin-bottom: var(--space-5); }
-      .body-sm li { margin-bottom: var(--space-2); }
-      .scope-note { font-size: var(--size-xs); color: var(--color-text-muted); line-height: var(--line-lg); margin-bottom: var(--space-6); }
-      .cta-card { padding: var(--space-6); background: var(--color-surface); border: 2px solid var(--color-navy); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .cta-card strong { display: block; font-size: var(--size-lg); color: var(--color-navy); }
-      .cta-card p { margin: var(--space-3) 0 var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .cta-card .btn { white-space: normal; text-align: center; }
-      .cta-card .cta-alt { margin: var(--space-3) 0 0; font-size: var(--size-xs); color: var(--color-text-muted); }
-      .template-details { margin-bottom: var(--space-6); }
-      .template-details > summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--color-navy); font-size: var(--size-sm); padding: var(--space-3) 0; }
-      /* Public charge topic: page list on the overview, previous/next on each page */
-      .pc-topic { padding: var(--space-6); background: var(--color-surface, var(--color-card)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .pc-topic__hd { margin: 0 0 var(--space-3); font-weight: var(--weight-bold); color: var(--color-navy); }
-      .pc-topic__hd--sub { margin-top: var(--space-6); }
-      .pc-topic ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-      .pc-topic li { margin: 0; max-width: none; }
-      .pc-topic li a { font-weight: var(--weight-semibold); }
-      .pc-topic li span { display: block; font-size: var(--size-sm); color: var(--color-text-muted); }
-      .pc-topic__onpage { gap: var(--space-2) !important; }
-      .pc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-12) 0 var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .pc-pager a { display: block; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-weight: var(--weight-semibold); text-decoration: none; color: var(--color-navy); }
-      .pc-pager a:hover { border-color: var(--color-navy); }
-      .pc-pager span { display: block; font-size: var(--size-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); margin-bottom: var(--space-1); }
-      .pc-pager__next { grid-column: 2; text-align: right; }
-      @media (max-width: 560px) { .pc-pager { grid-template-columns: 1fr; } .pc-pager__next { grid-column: 1; } }
-    </style>
     <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208d4" defer></script>
   <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
   <script src="/js/section-nav.js?v=20261208d2" data-section="public-charge" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
+<link rel="stylesheet" href="/css/public-charge.css?v=20261208t4c">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 </head>
-  <body>
+  <body class="has-snav has-srail">
     <a href="#main" class="skip-link">Skip to main content</a>
     <nav role="navigation" aria-label="Main navigation"></nav>
 
-    <main data-pagefind-body id="main">
-      <div class="container">
-        <div class="pg-container">
+    <main data-pagefind-body class="page-wrap guide-article" id="main">
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/public-charge">Public charge</a></li><li aria-current="page">What is confirmed, and sources</li></ol></nav>
-          <header class="pg-header">
-            <h1 class="pg-title" id="sources">What is confirmed, and sources</h1>
+          <header class="article-header">
+            <h1 id="sources">What is confirmed, and sources</h1>
             <p class="page-dates">Last updated <time datetime="2026-12-03">3 December 2026</time></p>
-            <p class="pg-dateline">Part of <a href="/public-charge">public charge: what you must prove, and how</a>.</p>
           </header>
 
-<div class="info-card" id="fluid">
-            <strong>Confirmed in published documents</strong>
-            <p style="margin-top: var(--space-3);">The worksheet, the 1 September training and supervisor review, and the 10 September cable all appear in government filings in federal court. The I-864 changes appear on the form itself.</p>
+<div class="callout callout-info" id="fluid">
+            <span class="callout-title">Confirmed in published documents</span>
+            <p>The worksheet, the 1 September training and supervisor review, and the 10 September cable all appear in government filings in federal court. The I-864 changes appear on the form itself.</p>
             <p><strong>From other posts.</strong> The <a href="/public-charge/questions#asked">written questionnaire</a>, the <a href="/interview/221g#publiccharge">public charge 221(g) checklist</a> and the <a href="/public-charge/refused#refused">Rio de Janeiro 212(a)(4) letter</a> are real documents, issued outside London. No London applicant has reported receiving either.</p>
             <p><strong>From London.</strong> On 22 October 2026, a London applicant received a <a href="/public-charge/refused#refused">212(a)(4) refusal form</a>: London has refused at least one applicant as likely to become a public charge. The form gives no reason, so the five factors remain your guide to what the officer weighed. Later London reports are on <a href="/news">embassy and visa news</a>.</p>
-            <p style="margin-bottom: 0;"><strong>Not published.</strong> The November 2025 cable and the worksheet's contents. What this page says about them comes from practitioner analysis, court filings that describe them, documents other posts have handed applicants, and interview reports. London has interviewed few applicants under the new standard so far, and this page will change as reports come in. Prepare for the strict version: the evidence costs an afternoon to gather, and a 221(g) costs months. <a href="#fluid">The full evidence base</a>.</p>
+            <p><strong>Not published.</strong> The November 2025 cable and the worksheet's contents. What this page says about them comes from practitioner analysis, court filings that describe them, documents other posts have handed applicants, and interview reports. London has interviewed few applicants under the new standard so far, and this page will change as reports come in. Prepare for the strict version: the evidence costs an afternoon to gather, and a 221(g) costs months. <a href="#fluid">The full evidence base</a>.</p>
           </div>
 
 
-          <details class="template-details detail-block" id="timeline">
+          <details class="template-details" id="timeline">
             <summary>In detail: the worksheet, the training and the cable</summary>
-            <div style="margin-top: var(--space-3);">
-<ul class="prose-list">
+            <div>
+<ul>
             <li><strong>15 August 2026.</strong> The Department sent consular officers a public charge worksheet for use at every post. Officers use it to weigh the totality of your circumstances.</li>
             <li><strong>1 September 2026.</strong> Cable 26 STATE 86164 set four requirements: the worksheet, online training on the public charge analysis within 60 days, wider manager review, and in-person training at each consular section. Posts must finish them before processing new immigrant visa cases. Cases refused under the 75-country pause are exempt from the in-person part: see <a href="/interview/visa-pause#training">why pause cases are moving and new interviews are not</a>.</li>
             <li><strong>10 September 2026.</strong> Cable 26 STATE 88862 reminded every post to complete the worksheet in every immigrant visa case.</li>
             <li><strong>14 September 2026.</strong> Cable 26 STATE 89798 set the wider review. A manager reviews, every day, each case where the officer found you overcame public charge, plus a random 10% of issuances and 10% of refusals. An approved case then goes through a further check, called IVAR, before the visa prints.</li>
           </ul>
-          <p class="prose">Your officer works through all five factors on a set form, and a supervisor may review the decision. Write your statement around the same five factors, and the officer finds each answer where the form asks for it.</p>
-          <p class="prose"><strong>You can read the filings.</strong> The government filed the cable as ECF 95-1 in <em>Medani v. Trump</em>, No. 5:26-cv-06332 (N.D. Cal.), on 11 September 2026. The worksheet and training details come from two filings the Department made on 8 September 2026, in <em>CLINIC v. Rubio</em>, No. 1:26-cv-00858 (S.D.N.Y.): a status report (ECF 96), and a declaration by the Principal Deputy Assistant Secretary, Bureau of Consular Affairs (ECF 96-1). Cable 86164 is ECF 115-2 in <em>Medani</em>. Cable 89798 and the 21 September message to posts on IVAR are ECF 114-2 and 114-3 in <em>CLINIC</em>.</p>
-          <p class="prose"><strong>The manual has not changed.</strong> Under 9 FAM 302.8, a properly filed, non-fraudulent Form I-864, where one is required, is <em>normally sufficient</em> to meet INA 212(a)(4) and satisfy the totality of the circumstances analysis. The Department has not amended that text to match the November 2025 cable. This page describes what officers have done since November 2025.</p>
-          <p class="prose"><strong>18 September 2026, is a USCIS date.</strong> On that date a DHS final rule rescinding the 2022 public charge regulation took effect (<a href="https://www.federalregister.gov/documents/2026/07/20/2026-14539/public-charge-ground-of-inadmissibility" target="_blank" rel="noopener noreferrer">91 FR, 20 July 2026</a>). It governs adjustment of status filed with USCIS inside the US. Consular officers deciding your immigrant visa follow the State cables above and 9 FAM 302.8.</p>
-          <p class="prose" id="lawsuit"><strong>The 22-state lawsuit.</strong> On 14 September 2026, 22 states, the District of Columbia and the governor of Pennsylvania sued DHS and USCIS to set aside that rule (<a href="https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/" target="_blank" rel="noopener noreferrer">State of New York v. DHS, No. 1:26-cv-07978, S.D.N.Y.</a>). Judge Ronnie Abrams also has the related cases brought by New York City and by Make the Road New York. As of 3 December 2026, no court has blocked the rule. The docket shows no motion for a preliminary injunction; the judge set the case for summary judgment. The states file first on 11 December 2026, and the last brief is due 12 March 2027. The suit challenges a USCIS rule, so a ruling would not change the State cables or 9 FAM that govern your interview.</p>
+          <p>Your officer works through all five factors on a set form, and a supervisor may review the decision. Write your statement around the same five factors, and the officer finds each answer where the form asks for it.</p>
+          <p><strong>You can read the filings.</strong> The government filed the cable as ECF 95-1 in <em>Medani v. Trump</em>, No. 5:26-cv-06332 (N.D. Cal.), on 11 September 2026. The worksheet and training details come from two filings the Department made on 8 September 2026, in <em>CLINIC v. Rubio</em>, No. 1:26-cv-00858 (S.D.N.Y.): a status report (ECF 96), and a declaration by the Principal Deputy Assistant Secretary, Bureau of Consular Affairs (ECF 96-1). Cable 86164 is ECF 115-2 in <em>Medani</em>. Cable 89798 and the 21 September message to posts on IVAR are ECF 114-2 and 114-3 in <em>CLINIC</em>.</p>
+          <p><strong>The manual has not changed.</strong> Under 9 FAM 302.8, a properly filed, non-fraudulent Form I-864, where one is required, is <em>normally sufficient</em> to meet INA 212(a)(4) and satisfy the totality of the circumstances analysis. The Department has not amended that text to match the November 2025 cable. This page describes what officers have done since November 2025.</p>
+          <p><strong>18 September 2026, is a USCIS date.</strong> On that date a DHS final rule rescinding the 2022 public charge regulation took effect (<a href="https://www.federalregister.gov/documents/2026/07/20/2026-14539/public-charge-ground-of-inadmissibility" target="_blank" rel="noopener noreferrer">91 FR, 20 July 2026</a>). It governs adjustment of status filed with USCIS inside the US. Consular officers deciding your immigrant visa follow the State cables above and 9 FAM 302.8.</p>
+          <p id="lawsuit"><strong>The 22-state lawsuit.</strong> On 14 September 2026, 22 states, the District of Columbia and the governor of Pennsylvania sued DHS and USCIS to set aside that rule (<a href="https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/" target="_blank" rel="noopener noreferrer">State of New York v. DHS, No. 1:26-cv-07978, S.D.N.Y.</a>). Judge Ronnie Abrams also has the related cases brought by New York City and by Make the Road New York. As of 3 December 2026, no court has blocked the rule. The docket shows no motion for a preliminary injunction; the judge set the case for summary judgment. The states file first on 11 December 2026, and the last brief is due 12 March 2027. The suit challenges a USCIS rule, so a ruling would not change the State cables or 9 FAM that govern your interview.</p>
             </div>
           </details>
 
-          <details class="sources-list">
-            <summary style="cursor:pointer;font-weight:600;">Published authorities (13)</summary>
-          <div class="embassy-note" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <details class="template-details">
+            <summary>Published authorities (13)</summary>
+          <div class="text-small text-muted">
             <ul>
               <li><a href="https://www.law.cornell.edu/uscode/text/8/1182" target="_blank" rel="noopener noreferrer">INA 212(a)(4), 8 U.S.C. &sect; 1182(a)(4)</a>: the public charge ground and the five factors</li>
               <li><a href="https://www.law.cornell.edu/uscode/text/8/1361" target="_blank" rel="noopener noreferrer">INA 291, 8 U.S.C. &sect; 1361</a>: the applicant's burden of proof</li>
@@ -188,11 +95,9 @@
           </details>
 
 
-          <nav class="pc-pager" aria-label="Public charge pages">
-            <a class="pc-pager__prev" href="/public-charge/refused"><span>Previous</span>If the officer refuses under 212(a)(4)</a>
+          <nav class="stage-prevnext" aria-label="Previous and next page">
+            <a class="prev" href="/public-charge/refused" rel="prev"><small>← Previous</small> If the officer refuses under 212(a)(4)</a>
           </nav>
-        </div>
-      </div>
     </main>
 
     <footer></footer>
