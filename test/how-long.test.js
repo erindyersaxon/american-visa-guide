@@ -71,11 +71,13 @@ test('newcomers can find the page', () => {
       { source, destination: '/data/how-long', permanent: true }, source);
 });
 
-test("the hub's NVC wait matches the page and the log", () => {
+// The Guide Hub links here for timings and carries none of its own: one
+// wording per figure, kept on / and /data/how-long (GUIDE_HUB_REVIEW.md, G1).
+test('the hub links here and repeats no wait figures', () => {
   const hub = read('public/guide.html');
-  const asOf = text(html).match(/On (\d+ \w+ \d{4}), NVC's document review/)[1];
-  assert.doesNotMatch(hub, /~14 days per review/);
-  assert.ok(hub.includes(`Review about ${last.nvc_review_days} days behind (${asOf})`));
+  const main = hub.slice(hub.indexOf('<main'), hub.indexOf('</main>'));
+  assert.match(main, /href="\/data\/how-long"/);
+  assert.doesNotMatch(main, /Typical wait|days behind|\d+-day average/);
 });
 
 // stage.css turns every row of a plain table into its own table at 600px and
