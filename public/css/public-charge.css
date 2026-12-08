@@ -112,6 +112,25 @@
   }
 }
 
+/* Phones, the evidence pack: one line per file ("P01 · Petitioner"), the
+   evidence under it, and no repeated column labels. About a third shorter
+   than a labelled block per cell. */
+@media (max-width: 640px) {
+  .guide-article .pc-pack tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "file whose" "evidence evidence";
+    column-gap: 6px;
+    padding: 10px 0;
+  }
+  .guide-article .pc-pack td { padding: 0 12px; }
+  .guide-article .pc-pack td::before { content: none; }
+  .guide-article .pc-pack td[data-label="File"] { grid-area: file; padding-right: 0; }
+  .guide-article .pc-pack td[data-label="Whose"] { grid-area: whose; padding-left: 0; font-weight: 600; color: var(--ga-muted); }
+  .guide-article .pc-pack td[data-label="Whose"]::before { content: "· "; display: inline; font-size: inherit; color: inherit; }
+  .guide-article .pc-pack td[data-label="Evidence"] { grid-area: evidence; margin-top: 2px; }
+}
+
 /* Previous and next page, as on the guide's child pages */
 .guide-article .stage-prevnext {
   display: grid;
