@@ -178,8 +178,7 @@ a.src:hover .src__name { text-decoration: underline; }
   font-family: var(--font-mono);
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--color-ink);
   white-space: nowrap;
 }
@@ -297,4 +296,13 @@ ol.footnotes li:target { background: var(--color-card); outline: 1px solid var(-
 
 @media print {
   .fn-back { display: none; }
+}
+
+/* Small h2 labels (rail, action list, documents, verify) are set at 14 to
+   17px, where the display tracking above squeezes the words together. */
+.srail .srail-hd,
+.article-actions-section h2,
+.stage-docs h2,
+.stage-verify h2 {
+  letter-spacing: 0 !important;
 }
