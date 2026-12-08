@@ -43,7 +43,7 @@ const PAIRS = [
   ['--color-on-ink', '--color-role-petitioner', 4.5], ['--color-on-ink', '--color-role-beneficiary', 4.5],
   ['--color-on-ink', '--color-role-either', 4.5],
   ['--color-on-blue', '--color-brand-blue', 4.5], ['--color-on-blue', '--color-blue-raised', 4.5], ['--color-on-blue', '--color-blue-deep', 4.5],
-  ['--color-on-blue-muted', '--color-brand-blue', 4.5], ['--color-on-blue-muted', '--color-blue-raised', 4.5],
+  ['--color-on-blue-muted', '--color-brand-blue', 4.5], ['--color-on-blue-muted', '--color-blue-deep', 4.5], ['--color-mark-on-blue', '--color-blue-deep', 4.5], ['--color-on-blue-muted', '--color-blue-raised', 4.5],
   ['--color-on-blue-faint', '--color-brand-blue', 4.5], ['--color-on-blue-faint', '--color-blue-raised', 4.5],
   ['--color-mark-on-blue', '--color-brand-blue', 4.5], ['--color-blue-control', '--color-brand-blue', 3],
   ['--color-brand-blue', '--color-tint', 4.5],
