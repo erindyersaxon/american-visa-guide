@@ -23,6 +23,8 @@
     n400Paper: 760,
     n400Reduced: 380,
     i751: 750,
+    i751Online: 700,
+    n470: 420,
     n600Paper: 1385,
     n600Online: 1335,
     n336Paper: 830,
@@ -277,14 +279,14 @@
     html += row('N-400', 'Application for Naturalization', 'req',
       money(FEES.n400Online) + ' online<br>' + money(FEES.n400Paper) + ' paper<br>' + money(FEES.n400Reduced) + ' reduced (paper only)', 'https://www.uscis.gov/n-400');
     if (conditional && i751 === 'notyet') {
-      html += row('I-751', 'Petition to Remove Conditions on Residence', 'req', money(FEES.i751), 'https://www.uscis.gov/i-751');
+      html += row('I-751', 'Petition to Remove Conditions on Residence', 'req', money(FEES.i751Online) + ' online<br>' + money(FEES.i751) + ' paper', 'https://www.uscis.gov/i-751');
     }
     html += row('I-912', 'Fee waiver, if you receive a means-tested benefit, have income at or below 150% of the poverty guidelines, or face financial hardship. Paper filing only', 'if', 'No fee', 'https://www.uscis.gov/i-912');
     html += row('N-648', 'Medical Certification for Disability Exceptions (English and civics waiver)', 'if', 'No fee', 'https://www.uscis.gov/n-648');
     html += row('G-28', 'Notice of appearance, if an attorney or accredited representative acts for you', 'if', 'No fee', 'https://www.uscis.gov/g-28');
     html += row('AR-11', 'Change of address. Required within 10 days of any move; you can update it online', 'if', 'No fee', 'https://www.uscis.gov/ar-11');
-    html += row('N-470', 'Preserve residence, only for certain work abroad (US government, US companies, research). File before the absence reaches 1 year', 'if', 'See fee schedule', 'https://www.uscis.gov/n-470');
-    html += row('N-336', 'Request a hearing if the N-400 is denied. File within 30 days of the decision', 'if',
+    html += row('N-470', 'Preserve residence, only for certain work abroad (US government, US companies, research). File before the absence reaches 1 year', 'if', money(FEES.n470), 'https://www.uscis.gov/n-470');
+    html += row('N-336', 'Request a hearing if the N-400 is denied. File within 30 days of the decision, or 33 days if USCIS mailed it', 'if',
       money(FEES.n336Online) + ' online<br>' + money(FEES.n336Paper) + ' paper', 'https://www.uscis.gov/n-336');
     html += '</tbody></table></div>';
     html += '<p style="font-size:14px;color:var(--muted);">Fees from the ' + link('https://www.uscis.gov/g-1055', 'USCIS fee schedule (G-1055)') + '. Biometrics are included in the N-400 fee. Check the ' + link('https://www.uscis.gov/feecalculator', 'USCIS fee calculator') + ' on the day you file.</p>';
