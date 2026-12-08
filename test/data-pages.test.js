@@ -60,7 +60,7 @@ test('member pages hold the sections moved from /data', () => {
   const has = (url, ids) => { const h = read(fileFor(url)); for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${url} #${id}`); };
   has('/data/interview-letters', ['il-banner', 'm-last-drop', 'il-latest-dq', 'm-interview-range', 'drops-hd', 'drops-tbody', 'backlog-hd', 'backlog-tbody', 'bk-note']);
   has('/data/wait-times', ['pipeline-hd', 'phases-hd', 'phase-cards', 'calculator', 'calc-hd', 'passport-result']);
-  has('/data/interviews', ['outcomes-hd', 'o-approved', 'o-denied', 'passport-hd', 'pp-pickup', 'pp-mail']);
+  has('/data/interviews', ['outcomes-hd', 'o-approved', 'o-denied', 'o-public-charge', 'passport-hd', 'pp-pickup', 'pp-mail']);
   assert.match(read('data/wait-times.html'), /\/js\/data-calculator\.js\?v=/);
   for (const url of MEMBER) assert.match(read(fileFor(url)), /\/js\/data-pages\.js\?v=/, `${url}: live data`);
 });

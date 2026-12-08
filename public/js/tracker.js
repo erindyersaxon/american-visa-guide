@@ -289,6 +289,7 @@ function renderOutcomes(data) {
     { label: "Cleared", key: "cleared", outcomes },
     { label: "Not approved", key: "not_approved", outcomes },
     { label: "Denied", key: "denied", outcomes },
+    { label: "Public charge (212(a)(4))", key: "public_charge", outcomes },
   ];
 
   let html = "";
