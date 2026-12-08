@@ -1,0 +1,168 @@
+/* American Visa Guide: public charge pages (/public-charge and its children).
+   The pages use the shared article components in guide-article.css
+   (article-header, callouts, table-card, toc, stage-pages). This file holds
+   only what no other section uses: the statement templates and copy
+   buttons, the call to action for the builder, the folded "In detail"
+   sections, tables that restack on phones, and the previous/next links.
+   SITE_CONSISTENCY_TASKS.md, T4. */
+
+/* article-base.css zeroes the last paragraph's margin, which removes the
+   date line's gap when it closes the header */
+.guide-article .article-header { margin-bottom: 1.5rem; }
+
+/* Lists and notes inside callouts: guide-article sets callout paragraphs
+   to no margin, so lists need their own gap */
+.guide-article .callout > ul,
+.guide-article .callout > ol { margin: 8px 0 0; }
+.guide-article .callout > ul + p,
+.guide-article .callout > ol + p,
+.guide-article .callout > p + div,
+.guide-article .callout > div + p { margin-top: 8px; }
+
+/* Call to action: the statement builder */
+.guide-article .pc-cta {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border: 1px solid var(--ga-border);
+  border-left: 3px solid var(--ga-text);
+  border-radius: var(--ga-radius);
+}
+.guide-article .pc-cta .callout-title { font-size: 1.1em; }
+.guide-article .pc-cta p { margin: 6px 0 12px; }
+.guide-article .pc-cta .article-cta { white-space: normal; }
+.guide-article .pc-cta .pc-cta__alt { margin: 12px 0 0; font-size: 14px; color: var(--ga-muted); }
+
+/* "In this topic" on the overview: the shared stage-pages list, nearer the top */
+.guide-article .pc-topic { margin: 24px 0 32px; }
+.guide-article .pc-topic .toc-title { margin-bottom: 0; }
+
+/* Folded sections: "In detail", the templates, what changed */
+.guide-article .template-details { margin: 16px 0 24px; }
+.guide-article .template-details > summary {
+  cursor: pointer;
+  padding: 8px 0;
+  font-family: var(--ga-font-ui);
+  font-weight: 700;
+}
+.guide-article .template-details > summary + * { margin-top: 0.8rem; }
+
+/* Statement templates and the copy button */
+.guide-article .email-template {
+  margin-bottom: 16px;
+  padding: 20px;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-border);
+  border-radius: var(--ga-radius);
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.guide-article .email-placeholder { font-style: italic; color: var(--ga-muted); }
+.guide-article .copy-btn {
+  margin-bottom: 24px;
+  padding: 8px 16px;
+  background: var(--ga-text);
+  color: var(--color-on-ink);
+  border: 0;
+  border-radius: var(--ga-radius);
+  font-family: var(--ga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.guide-article .copy-btn:hover { opacity: 0.9; }
+
+/* Tables: captions, plain lists in cells, and a note under a cell's label */
+.guide-article .table-card { margin: 1.1rem 0 1.4rem; }
+.guide-article .article-table caption {
+  caption-side: top;
+  padding: 12px 12px 4px;
+  text-align: left;
+  font-family: var(--ga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+}
+.guide-article .article-table th { white-space: normal; }
+.guide-article .article-table td ol,
+.guide-article .article-table td ul { margin: 0; }
+.guide-article .article-table .pc-cell-note { display: block; font-weight: 400; font-size: 14px; color: var(--ga-muted); }
+
+/* Phones: each row becomes a labelled block. Three columns of prose do not
+   survive a phone, and most readers arrive on one. */
+@media (max-width: 640px) {
+  .guide-article .table-card { overflow-x: visible; }
+  .guide-article .article-table,
+  .guide-article .article-table caption,
+  .guide-article .article-table tbody,
+  .guide-article .article-table tr,
+  .guide-article .article-table td { display: block; width: auto; }
+  .guide-article .article-table thead { display: none; }
+  .guide-article .article-table tr { padding: 8px 0; border-bottom: 1px solid var(--ga-border); }
+  .guide-article .article-table tr:last-child { border-bottom: 0; }
+  .guide-article .article-table td { padding: 4px 12px; border-bottom: 0; background: none !important; }
+  .guide-article .article-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--ga-font-ui);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ga-muted);
+  }
+}
+
+/* Phones, the evidence pack: one line per file ("P01 · Petitioner"), the
+   evidence under it, and no repeated column labels. About a third shorter
+   than a labelled block per cell. */
+@media (max-width: 640px) {
+  .guide-article .pc-pack tr {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas: "file whose" "evidence evidence";
+    column-gap: 6px;
+    padding: 10px 0;
+  }
+  .guide-article .pc-pack td { padding: 0 12px; }
+  .guide-article .pc-pack td::before { content: none; }
+  .guide-article .pc-pack td[data-label="File"] { grid-area: file; padding-right: 0; }
+  .guide-article .pc-pack td[data-label="Whose"] { grid-area: whose; padding-left: 0; font-weight: 600; color: var(--ga-muted); }
+  .guide-article .pc-pack td[data-label="Whose"]::before { content: "· "; display: inline; font-size: inherit; color: inherit; }
+  .guide-article .pc-pack td[data-label="Evidence"] { grid-area: evidence; margin-top: 2px; }
+}
+
+/* Previous and next page, as on the guide's child pages */
+.guide-article .stage-prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 48px 0 24px;
+}
+.guide-article .stage-prevnext a {
+  display: block;
+  padding: 12px 16px;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-border);
+  border-radius: var(--ga-radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+.guide-article .stage-prevnext a:hover { border-color: var(--ga-text); }
+.guide-article .stage-prevnext small {
+  display: block;
+  font-family: var(--ga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ga-muted);
+}
+.guide-article .stage-prevnext .next { grid-column: 2; text-align: right; }
+@media (max-width: 600px) {
+  .guide-article .stage-prevnext { grid-template-columns: 1fr; }
+  .guide-article .stage-prevnext .next { grid-column: 1; }
+}
+
+@media print {
+  .guide-article .copy-btn,
+  .guide-article .stage-prevnext { display: none; }
+  .guide-article .table-card { overflow-x: visible; }
+}

@@ -100,7 +100,7 @@ test('the data section lists its pages in the agreed groups', () => {
 // child page in its body, so it takes the rail too (GUIDE_HUB_REVIEW.md, G3).
 // SITE_CONSISTENCY_TASKS.md, D1: interview, public charge and naturalization
 // join as each moves (T3, T4, T5); tools and data keep the left sidebar.
-const RAIL_SECTIONS = ['guide', 'interview', 'naturalization'];
+const RAIL_SECTIONS = ['guide', 'interview', 'public-charge', 'naturalization'];
 
 test('every page in a rail section uses the right-hand rail', () => {
   for (const { url, html } of ALL) {

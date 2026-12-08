@@ -10,129 +10,36 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
-    <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
+    <link rel="stylesheet" href="/css/article-base.css?v=20261202d" />
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
-    <style>
-      .pg-container { max-width: var(--max-width-prose); margin: 0 auto; }
-      .pg-header { margin-bottom: var(--space-8); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
-      .pg-title { font-size: var(--size-3xl); font-weight: var(--weight-bold); color: var(--color-navy); margin-bottom: var(--space-4); }
-      .pg-dateline { font-size: var(--size-xs); color: var(--color-text-muted); }
-      .pg-intro { font-size: var(--size-base); color: var(--color-text); line-height: var(--line-lg); margin-bottom: var(--space-8); }
-      .info-card { padding: var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .info-card strong { color: var(--color-navy); }
-      .info-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .info-card ul, .info-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .info-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card { padding: var(--space-6); background: var(--color-gold-xlight); border: 1px solid var(--color-gold); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .tip-card strong { color: var(--color-navy); }
-      .tip-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card ul, .tip-card ol { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .tip-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .tip-card a { color: var(--color-navy); font-weight: var(--weight-semibold); }
-      .warning-card { padding: var(--space-6); background: #fee2e2; border: 2px solid var(--color-error); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .warning-card strong { color: var(--color-error); }
-      .warning-card p { margin-bottom: var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .warning-card ul { margin: var(--space-4) 0 var(--space-4) var(--space-6); }
-      .warning-card li { margin-bottom: var(--space-2); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .toc { padding: var(--space-5) var(--space-6); background: var(--color-navy-xlight); border: 1px solid var(--color-navy-light); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .toc strong { color: var(--color-navy); font-size: var(--size-sm); }
-      .toc ol { margin: var(--space-3) 0 0 var(--space-6); }
-      .toc li { margin-bottom: var(--space-2); font-size: var(--size-sm); }
-      .table-wrapper { width: 100%; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-6); background: var(--color-surface); }
-      .table { width: 100%; border-collapse: collapse; font-size: var(--size-sm); line-height: var(--line-lg); }
-      .table caption { caption-side: top; text-align: left; padding: var(--space-4) var(--space-5) 0; font-size: var(--size-sm); font-weight: var(--weight-semibold); color: var(--color-navy); }
-      .table th { padding: var(--space-3) var(--space-4); text-align: left; font-weight: var(--weight-semibold); color: var(--color-navy); background: var(--color-surface-alt); border-bottom: 1px solid var(--color-border-strong); vertical-align: top; }
-      .table td { padding: var(--space-3) var(--space-4); color: var(--color-text); border-bottom: 1px solid var(--color-border); vertical-align: top; }
-      .table tbody tr:last-child td { border-bottom: none; }
-      .table th:first-child, .table td:first-child { padding-left: var(--space-5); }
-      .table th:last-child, .table td:last-child { padding-right: var(--space-5); }
-      .email-template { background: white; border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); margin-bottom: var(--space-6); font-family: 'Courier New', monospace; font-size: var(--size-sm); line-height: 1.8; color: var(--color-text); white-space: pre-wrap; word-wrap: break-word; }
-      .email-placeholder { color: var(--color-navy); font-style: italic; }
-      .copy-btn { display: inline-block; padding: var(--space-3) var(--space-5); background: var(--color-navy); color: white; border: none; border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--size-sm); font-weight: var(--weight-semibold); cursor: pointer; transition: all var(--transition-fast); margin-bottom: var(--space-6); }
-      .copy-btn:hover { background: var(--color-navy-dark); }
-      .copy-btn:focus-visible { outline: 2px solid var(--color-navy); outline-offset: 2px; }
-      .section-title { font-size: var(--size-xl); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-8) 0 var(--space-4) 0; }
-      h3.sub-title { font-size: var(--size-lg); font-weight: var(--weight-semibold); color: var(--color-navy); margin: var(--space-6) 0 var(--space-3) 0; }
-      .source-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: calc(var(--space-2) * -1); margin-bottom: var(--space-6); }
-      .source-note a { color: var(--color-text-muted); }
-      .embassy-note { font-size: var(--size-xs); color: var(--color-text-muted); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .embassy-note ul { margin: var(--space-3) 0 var(--space-5) var(--space-6); }
-      .embassy-note li { margin-bottom: var(--space-2); }
-      @media print { .copy-btn { display: none; } .table-wrapper { overflow-x: visible; } }
-      /* Wide screens: let tables use some of the margin the prose column
-         leaves behind. The container is 1280px; the prose column is 68ch. */
-      @media (min-width: 1024px) {
-        .table-wrapper { width: calc(100% + 12rem); margin-left: -6rem; }
-      }
-      /* Narrow screens: restack table rows as labelled blocks. Three columns
-         of prose do not survive a phone, and most readers arrive on one. */
-      @media (max-width: 640px) {
-        .table-wrapper { overflow-x: visible; }
-        .table, .table caption, .table tbody, .table tr, .table td { display: block; width: auto; }
-        .table thead { display: none; }
-        .table caption { padding: var(--space-4) var(--space-5) var(--space-2); }
-        .table tr { border-bottom: 1px solid var(--color-border-strong); padding: var(--space-3) 0; }
-        .table tr:last-child { border-bottom: none; }
-        .table td { border-bottom: none; padding: var(--space-2) var(--space-5); }
-        .table td::before { content: attr(data-label); display: block; font-size: var(--size-xs); font-weight: var(--weight-semibold); letter-spacing: 0.04em; color: var(--color-text-muted); margin-bottom: 2px; }
-      }
-      .pg-container code { overflow-wrap: anywhere; }
-      /* Keep anchored headings clear of the sticky site header. */
-      .body-sm { font-size: var(--size-sm); line-height: var(--line-lg); margin-bottom: var(--space-5); }
-      .body-sm li { margin-bottom: var(--space-2); }
-      .scope-note { font-size: var(--size-xs); color: var(--color-text-muted); line-height: var(--line-lg); margin-bottom: var(--space-6); }
-      .cta-card { padding: var(--space-6); background: var(--color-surface); border: 2px solid var(--color-navy); border-radius: var(--radius-lg); margin-bottom: var(--space-6); }
-      .cta-card strong { display: block; font-size: var(--size-lg); color: var(--color-navy); }
-      .cta-card p { margin: var(--space-3) 0 var(--space-4); font-size: var(--size-sm); line-height: var(--line-lg); }
-      .cta-card .btn { white-space: normal; text-align: center; }
-      .cta-card .cta-alt { margin: var(--space-3) 0 0; font-size: var(--size-xs); color: var(--color-text-muted); }
-      .template-details { margin-bottom: var(--space-6); }
-      .template-details > summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--color-navy); font-size: var(--size-sm); padding: var(--space-3) 0; }
-      /* Public charge topic: page list on the overview, previous/next on each page */
-      .pc-topic { padding: var(--space-6); background: var(--color-surface, var(--color-card)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); margin-bottom: var(--space-8); }
-      .pc-topic__hd { margin: 0 0 var(--space-3); font-weight: var(--weight-bold); color: var(--color-navy); }
-      .pc-topic__hd--sub { margin-top: var(--space-6); }
-      .pc-topic ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
-      .pc-topic li { margin: 0; max-width: none; }
-      .pc-topic li a { font-weight: var(--weight-semibold); }
-      .pc-topic li span { display: block; font-size: var(--size-sm); color: var(--color-text-muted); }
-      .pc-topic__onpage { gap: var(--space-2) !important; }
-      .pc-pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-12) 0 var(--space-6); padding-top: var(--space-6); border-top: 1px solid var(--color-border); }
-      .pc-pager a { display: block; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-weight: var(--weight-semibold); text-decoration: none; color: var(--color-navy); }
-      .pc-pager a:hover { border-color: var(--color-navy); }
-      .pc-pager span { display: block; font-size: var(--size-xs); font-weight: var(--weight-medium); color: var(--color-text-muted); margin-bottom: var(--space-1); }
-      .pc-pager__next { grid-column: 2; text-align: right; }
-      @media (max-width: 560px) { .pc-pager { grid-template-columns: 1fr; } .pc-pager__next { grid-column: 1; } }
-    </style>
     <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208d4" defer></script>
   <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
   <script src="/js/section-nav.js?v=20261208d2" data-section="public-charge" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
+<link rel="stylesheet" href="/css/public-charge.css?v=20261208t4c">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 </head>
-  <body>
+  <body class="has-snav has-srail">
     <a href="#main" class="skip-link">Skip to main content</a>
     <nav role="navigation" aria-label="Main navigation"></nav>
 
-    <main data-pagefind-body id="main">
-      <div class="container">
-        <div class="pg-container">
+    <main data-pagefind-body class="page-wrap guide-article" id="main">
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/public-charge">Public charge</a></li><li aria-current="page">The statement template</li></ol></nav>
-          <header class="pg-header">
-            <h1 class="pg-title" id="template">The statement template</h1>
+          <header class="article-header">
+            <h1 id="template">The statement template</h1>
             <p class="page-dates">Last updated <time datetime="2026-11-16">16 November 2026</time></p>
-            <p class="pg-dateline">Part of <a href="/public-charge">public charge: what you must prove, and how</a>.</p>
           </header>
 
-<div class="cta-card">
-            <strong>Use the builder unless you want to write your own</strong>
+<div class="pc-cta">
+            <span class="callout-title">Use the builder unless you want to write your own</span>
             <p>The <a href="/public-charge/statement">statement builder</a> writes this same statement from a form and drops the sentences that do not apply. The templates below suit you if you want to write it yourself. The first serves a spouse, a son or daughter, or a parent, with options marked for each. The second is for a child under 18, written by the petitioner. Replace every bracketed placeholder. Keep each block to one or two paragraphs.</p>
-            <a class="btn btn-primary" href="/public-charge/statement">Open the statement builder</a>
+            <a class="article-cta" href="/public-charge/statement">Open the statement builder</a>
           </div>
 
           <details class="template-details" id="template-text">
             <summary>Show the full template: spouse, son or daughter, or parent</summary>
-            <p class="body-sm" style="margin-top: var(--space-4);">The blocks run in the order the officer needs them: income answers each cost, and savings come last. Give the petitioner's income both before and after tax; the I-864 uses gross figures and posts' questionnaires ask for net. The appendices list work and education history because posts ask for lists.</p>
+            <p>The blocks run in the order the officer needs them: income answers each cost, and savings come last. Give the petitioner's income both before and after tax; the I-864 uses gross figures and posts' questionnaires ask for net. The appendices list work and education history because posts ask for lists.</p>
           <div class="email-template">To: LNDIVSubmissions@state.gov
 
 Subject: Public Charge Statement – <span class="email-placeholder">[Your Case Number e.g. LND0123456789]</span> – <span class="email-placeholder">[Beneficiary Full Name]</span>
@@ -253,7 +160,7 @@ APPENDIX B: EDUCATION AND QUALIFICATIONS
 
           <details class="template-details" id="template-child">
             <summary>Show the template for a child under 18, written by the petitioner</summary>
-            <p class="body-sm" style="margin-top: var(--space-4);">You, the petitioner, write this on the child's behalf and sign it. The officer reads the child's schooling, custody and care, then your income. If the child will become a citizen on arrival under INA 320, say so; otherwise say you signed an I-864. <a href="/public-charge/children-and-parents#minor-child">Which applies</a>.</p>
+            <p>You, the petitioner, write this on the child's behalf and sign it. The officer reads the child's schooling, custody and care, then your income. If the child will become a citizen on arrival under INA 320, say so; otherwise say you signed an I-864. <a href="/public-charge/children-and-parents#minor-child">Which applies</a>.</p>
           <div class="email-template">To: LNDIVSubmissions@state.gov
 
 Subject: Public Charge Statement – <span class="email-placeholder">[Case Number e.g. LND0123456789]</span> – <span class="email-placeholder">[Child's Full Name]</span>
@@ -322,11 +229,9 @@ ATTACHED EVIDENCE
           </details>
 
           
-          <nav class="pc-pager" aria-label="Public charge pages">
-            <a class="pc-pager__prev" href="/public-charge/children-and-parents"><span>Previous</span>Children and parents of US citizens</a><a class="pc-pager__next" href="/public-charge/refused"><span>Next</span>If the officer refuses under 212(a)(4)</a>
+          <nav class="stage-prevnext" aria-label="Previous and next page">
+            <a class="prev" href="/public-charge/children-and-parents" rel="prev"><small>← Previous</small> Children and parents of US citizens</a><a class="next" href="/public-charge/refused" rel="next"><small>Next →</small> If the officer refuses under 212(a)(4)</a>
           </nav>
-        </div>
-      </div>
     </main>
 
     <footer></footer>
