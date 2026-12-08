@@ -94,14 +94,19 @@ test('the data section lists its pages in the agreed groups', () => {
   assert.equal(linksOf('data')[10], 'https://forms.fillout.com/t/dTRqnkx9uxus');
 });
 
-// Guide pages: text on the left, "On this page" and "Related tools" in a
-// rail on the right (section-nav.js, mountPageRail). The /guide overview
-// lists every stage and child page in its body, so it takes the rail too
-// and the section list stays in the fold-out (GUIDE_HUB_REVIEW.md, G3).
-test('every guide page uses the right-hand rail', () => {
+// Article sections: text on the left, "On this page" and "Related tools" in
+// a rail on the right (section-nav.js, mountPageRail); the section list stays
+// in the "In this section" fold-out. The /guide overview lists every stage and
+// child page in its body, so it takes the rail too (GUIDE_HUB_REVIEW.md, G3).
+// SITE_CONSISTENCY_TASKS.md, D1: interview, public charge and naturalization
+// join as each moves (T3, T4, T5); tools and data keep the left sidebar.
+const RAIL_SECTIONS = ['guide', 'interview'];
+
+test('every page in a rail section uses the right-hand rail', () => {
   for (const { url, html } of ALL) {
-    if (url.split('/')[1] !== 'guide') continue;
+    if (!RAIL_SECTIONS.includes(url.split('/')[1])) continue;
     const body = (html.match(/<body[^>]*class="([^"]*)"/) || [])[1] || '';
+    assert.match(body, /\bhas-snav\b/, `${url}: body.has-snav (no layout shift)`);
     assert.match(body, /\bhas-srail\b/, `${url}: body.has-srail`);
   }
 });
