@@ -560,15 +560,15 @@
         return { href: a.getAttribute('href'), text: a.textContent.trim() };
       });
     }
-    // Section headings. A page with few of them keeps its sections in
-    // accordions (.sub-acc-item, which stage.js opens from a link), so list
-    // those titles too.
+    // Section headings. A page with few of them also lists its titled
+    // sections: open sections (section.sub-sec) and any accordions left
+    // (.sub-acc-item, which stage.js opens from a link).
     const headings = main.querySelectorAll('h2');
     const withAccordions = headings.length < 6;
     const out = [];
-    main.querySelectorAll(withAccordions ? 'h2, .sub-acc-item[id]' : 'h2').forEach(function (el) {
-      const isAcc = el.classList.contains('sub-acc-item');
-      if (isAcc && el.parentElement.closest('.sub-acc-item')) return;
+    main.querySelectorAll(withAccordions ? 'h2, .sub-acc-item[id], section.sub-sec[id]' : 'h2').forEach(function (el) {
+      const isAcc = el.classList.contains('sub-acc-item') || el.classList.contains('sub-sec');
+      if (isAcc && el.parentElement.closest('.sub-acc-item, section.sub-sec')) return;
       const label = isAcc ? el.querySelector('.sub-sec-title, .sub-acc-label') : el;
       if (!label) return;
       const text = label.textContent.replace(/\s+/g, ' ').trim();
