@@ -411,7 +411,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Via IRS.gov with ID.me. Choose the <strong>Tax Return Transcript</strong>, not the Account Transcript: the page is headed &ldquo;Tax Return Transcript&rdquo; and lists the income lines from the 1040 as filed. The I-864 requires the most recent tax year for every sponsor (Form I-864 instructions, 08/24/26). For the public charge pack, send the last 3 years of IRS Tax Return Transcripts: a missing transcript is London&rsquo;s most common financial 221(g).",
+   "note": "Via IRS.gov, signing in with ID.me or Login.gov. Choose the <strong>Tax Return Transcript</strong>, not the Account Transcript: the page is headed &ldquo;Tax Return Transcript&rdquo; and lists the income lines from the 1040 as filed. The I-864 requires the most recent tax year for every sponsor (Form I-864 instructions, 08/24/26). For the public charge pack, send the last 3 years of IRS Tax Return Transcripts: a missing transcript is London&rsquo;s most common financial 221(g).",
    "items": [
     {
      "list": "nvc",
