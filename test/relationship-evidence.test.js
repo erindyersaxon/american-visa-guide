@@ -329,7 +329,7 @@ test('stepchild example cites the stepchild rule and links the petitions', () =>
 
 test('stepchild example is linked from the builder, guide, sidebar, checklist and sitemap', () => {
   const href = '/tools/relationship-evidence/stepchild-example';
-  for (const f of ['tools/relationship-evidence.html', 'guide/i130.html', 'js/section-nav.js', 'tools/checklist-i130.html']) {
+  for (const f of ['tools/relationship-evidence.html', 'guide/i130/filing.html', 'js/section-nav.js', 'tools/checklist-i130.html']) {
     assert.ok(fs.readFileSync(path.join(PUBLIC, f), 'utf8').includes(href), f);
   }
   assert.ok(fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8').includes('https://www.americanvisaguide.com' + href));
