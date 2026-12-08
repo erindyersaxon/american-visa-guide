@@ -78,6 +78,17 @@
     <a class="btn btn--ghost" href="/interview/templates#221g">Email template for your submission</a>
   </div>
 
+  <details class="sources" id="sources">
+    <summary><h2>Sources &amp; related pages</h2><span class="sources-hint">(5, tap to show)</span></summary>
+    <ol>
+      <li><span class="src__kind src-official">Official</span> Department of State, <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.83" target="_blank" rel="noopener noreferrer">22 CFR 42.83(b)</a>: the registration ends if, within one year of a 221(g) refusal, you have not given the consular officer evidence to overcome it.</li>
+      <li><span class="src__kind src-official">Official</span> Department of State, <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.81" target="_blank" rel="noopener noreferrer">22 CFR 42.81(e)</a>: the officer reconsiders a refusal when you bring further evidence within one year.</li>
+      <li><span class="src__kind src-official">Official</span> Department of State, <a href="https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-E/section-42.43" target="_blank" rel="noopener noreferrer">22 CFR 42.43(a)</a>: returning a petition to USCIS for reconsideration.</li>
+      <li>INA 221(g), 8 U.S.C. 1201(g) (refusal for missing documents); INA 212(a), 8 U.S.C. 1182(a) (inadmissibility); INA 213A, 8 U.S.C. 1183a (affidavit of support); INA 203(g), 8 U.S.C. 1153(g) (one year to apply).</li>
+      <li>Related on this site: <a href="/interview/221g">221(g) at London</a> &middot; <a href="/interview/221g/domicile">the domicile 221(g)</a> &middot; <a href="/interview/221g/administrative-processing">administrative processing</a>.</li>
+    </ol>
+  </details>
+
   <div class="article-return">
     <a href="/interview/221g#resolve" class="guide-return">&larr; If you already have a 221(g): the full process</a>
   </div>
@@ -132,7 +143,7 @@
     if (d) {
       var p = d.split('-').map(Number);
       var end = new Date(Date.UTC(p[0] + 1, p[1] - 1, p[2]));
-      html.push('<li class="warn"><b>Deadline: ' + fmt(end) + '</b>Under INA §203(g), the application is canceled if you do not act within one year of the date on the letter. There is no reason to wait.</li>');
+      html.push('<li class="warn"><b>Deadline: ' + fmt(end) + '</b>Under INA §203(g) and 22 CFR 42.83(b), the application is canceled if you do not act within one year of the date on the letter. There is no reason to wait.</li>');
     }
     if (!html.length) html.push('<li class="info"><b>Tick the boxes on your sheet</b>Your to-do list appears here.</li>');
     out.innerHTML = html.join('');
