@@ -66,6 +66,15 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/downloads/naturalization-checklist.pdf",
+      "headers": [
+        {
+          "key": "Link",
+          "value": "<https://www.americanvisaguide.com/naturalization/checklist>; rel=\"canonical\""
+        }
+      ]
     }
   ],
   "redirects": [
