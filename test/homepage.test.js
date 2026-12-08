@@ -22,7 +22,7 @@ test('one route list covers all nine stages', () => {
   const titles = [...html.matchAll(/class="route-stop__title" href="([^"]+)">(?:<span class="sr-only">[^<]*<\/span>)?([^<]+)</g)]
     .map((m) => [m[1], m[2]]);
   assert.deepEqual(titles.map((t) => t[1]), ['USCIS / I-130', 'National Visa Center (NVC)',
-    'Waiting for the interview letter', 'Interview Letter (IL) received', 'Medical exam', 'Embassy interview',
+    'Waiting for the interview letter', 'Interview letter (IL) received', 'Medical exam', 'Embassy interview',
     'After the interview', 'Before you leave the UK', 'US entry']);
 });
 
