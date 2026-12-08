@@ -67,7 +67,7 @@ The visa category cards sit in two closed accordions with Expand all / Collapse 
 
 **G6. Style-guide breaks.**
 - "Stage 10: Life in the USA: Practical First Steps" is title case with two colons (H12).
-- "Across every stage" uses em dashes between link and description on seven items. The house style bans em dashes; use a line break or a colon.
+- "Across every stage" uses em dashes between link and description on seven items. No repo file bans them, but Erin's writing rules do; use a line break or a colon. (Corrected: an earlier version of this review called it house style.)
 - "Core principle" is a boxed callout on an index page. The advice (overprepare, then answer a 221(g) exactly) belongs where the reader acts: the top of `/guide/i130` and `/interview/221g`.
 - The intro says "Find the stage you are at and start there", which repeats the homepage's "Where are you in the process?" Start with scope instead.
 - "Your documents" column holds tools, not documents ("date checker", "data tracker").
