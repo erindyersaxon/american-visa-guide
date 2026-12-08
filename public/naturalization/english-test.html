@@ -14,6 +14,12 @@
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
     <style>
       .checklist-container { max-width: var(--max-width-prose); margin: 0 auto; }
+      /* Right-rail layout (section-nav.css): the column is set on <main>,
+         so the old centred containers stop adding their own width */
+      @media (min-width: 1100px) {
+        body.has-srail main > .container { max-width: none; padding-left: 0; padding-right: 0; }
+        body.has-srail .checklist-container { max-width: none; }
+      }
       .subtitle { color: var(--color-text-secondary); }
       .section { margin: var(--space-10) 0; }
       .section h2 { font-size: var(--size-xl); margin-bottom: var(--space-3); }
@@ -42,7 +48,7 @@
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
 <script src="/js/section-nav.js?v=20261208d2" data-section="naturalization" defer></script>
 </head>
-  <body class="has-snav">
+  <body class="has-snav has-srail">
     <a href="#main" class="skip-link">Skip to main content</a>
     <nav role="navigation" aria-label="Main navigation"></nav>
 
@@ -50,7 +56,7 @@
       <div class="container">
         <div class="checklist-container">
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/naturalization">Naturalization</a></li><li aria-current="page">English test</li></ol></nav>
-          <h1>Naturalization English Test</h1>
+          <h1>Naturalization English test</h1>
           <p class="page-dates">Last updated <time datetime="2026-10-22">22 October 2026</time></p>
           <p class="subtitle">How USCIS tests your English at the naturalization interview, and every word that can appear in the reading and writing tests. If English is your first language, you will not need to study for it, but these lists show you exactly what to expect.</p>
 
