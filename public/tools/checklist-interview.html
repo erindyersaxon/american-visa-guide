@@ -17,7 +17,7 @@
       .progress-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-6); background: var(--color-surface-alt); border-radius: var(--radius-lg); margin: var(--space-8) 0; }
       .progress-text { font-weight: var(--weight-medium); color: var(--color-navy); }
       .checklist-section { margin: var(--space-12) 0; }
-      .checklist-section h3 { margin-bottom: var(--space-6); }
+      .checklist-section h2 { margin-bottom: var(--space-6); }
       .checklist-item { display: flex; gap: var(--space-4); margin-bottom: var(--space-4); padding: var(--space-4); background: var(--color-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border); }
       .checklist-item input[type="checkbox"] { flex-shrink: 0; width: 20px; height: 20px; margin-top: 2px; cursor: pointer; accent-color: var(--color-gold); }
       .checklist-item label { flex: 1; cursor: pointer; }
@@ -72,7 +72,7 @@
 
           <div data-checklist="interview">
             <section class="checklist-section">
-              <h3>1. Last checks</h3>
+              <h2>1. Last checks</h2>
               <div class="checklist-item" data-item-id="lc-1">
                 <input type="checkbox" id="lc-1" />
                 <label for="lc-1">Do you have all documents organized in an easy-to-find format with your passport, interview letter, and sealed envelope at the front?</label>
@@ -112,7 +112,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>2. What to bring</h3>
+              <h2>2. What to bring</h2>
               <div class="checklist-item" data-doc-item="int-1"></div>
               <div class="checklist-item" data-doc-item="int-2"></div>
               <div class="checklist-item" data-doc-item="int-3"></div>
@@ -125,7 +125,7 @@
             </section>
 
             <section class="checklist-section">
-              <h3>3. On the day</h3>
+              <h2>3. On the day</h2>
               <ul style="font-size: var(--size-sm); margin-bottom: var(--space-4); padding-left: var(--space-6);">
                 <li><strong>Skip the main queue.</strong> Go to the desk at the front and tell staff "I have an immigrant visa interview." Arrive 15 to 30 minutes early.</li>
                 <li><strong>Read the sticker on the back of your passport.</strong> Staff may not mention it. It shows your queue number and booth; check the name and case number too. If you are not sure you are in the right waiting area, show it to staff and ask.</li>
@@ -138,14 +138,14 @@
             </section>
 
             <section class="checklist-section">
-              <h3>4. If approved</h3>
+              <h2>4. If approved</h2>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted); margin-bottom: var(--space-4);">The officer tells you on the spot and gives you a domestic violence information pamphlet. Passport is retained for visa printing. You'll receive an email from the embassy with collection instructions.</p>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted);">Typical passport return: Mail Boxes Etc (MBE): 2–3 days for pickup, 5–7 days for mail delivery.</p>
               <p style="font-size: var(--size-sm);">See the <a href="/data">data tracker</a> for current community averages on passport return times. Next: <a href="/life">Life in the USA</a></p>
             </section>
 
             <section class="checklist-section">
-              <h3>5. If not approved</h3>
+              <h2>5. If not approved</h2>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted); margin-bottom: var(--space-4);"><strong>221(g) with documents ticked:</strong> the most common London outcome short of approval. Supply exactly what is ticked on the green sheet, all at once, after the follow-up email. You have one year from the date on the sheet. <a href="/interview/221g/green-sheet">Tick your boxes and get a to-do list</a> &middot; <a href="/interview/221g#resolve">How to resolve it</a>.</p>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted); margin-bottom: var(--space-4);"><strong>221(g) with administrative processing ticked:</strong> a different thing. A required review with no set timeframe, and nobody can speed it up. Often you have nothing to send, but some posts ask for 15 years of history and a CV. <a href="/interview/221g/administrative-processing#history">What it means</a> &middot; <a href="/interview/221g/history-worksheet">History worksheet</a>.</p>
               <p style="font-size: var(--size-sm); color: var(--color-text-muted); margin-bottom: var(--space-4);"><strong>Refused before, now called back to interview:</strong> see <a href="/interview/reinterview">re-interview after a 221(g)</a>.</p>
@@ -170,7 +170,7 @@
     <footer></footer>
     <script src="/js/shared.js?v=20260612"></script>
     <script src="/js/checklist-data.js?v=20261207irs"></script>
-<script src="/js/checklist.js?v=20260609"></script>
+<script src="/js/checklist.js?v=20261208t16"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
         renderPage({
