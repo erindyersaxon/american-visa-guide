@@ -2,7 +2,18 @@
 
 Checked 8 December 2026 against official sources. Nine pages last reviewed on or before 2 October 2026. `/guide/delayed-i130/mandamus` and `/interview/221g` pass 60 days later this month and are not in this pass.
 
-How to use this file: mark each proposed fix **approve**, **change** or **reject**. I will edit the pages only after you sign off, then stamp "Last reviewed" on the pages you have approved. Under the editorial policy, the date means you have checked the page against its sources.
+## Outcome, 8 December 2026
+
+Erin approved all fixes on 8 December 2026 and supplied 9 FAM 504.13, 8 FAM 603.3, the *Morales-Santana* opinion and the Congress.gov annotation. Changes from the proposals:
+
+- **F7 withdrawn.** My finding was wrong. [Policy Manual Vol. 12, Part B, Ch. 2](https://www.uscis.gov/policy-manual/volume-12-part-b-chapter-2) says "Proactively submitting at least two letters with the Application for Naturalization … can assist USCIS in determining whether a waiver of the neighborhood investigation is appropriate." The checklist keeps its wording and now cites that chapter.
+- **F6** cites the same Policy Manual chapter, the current policy, in place of 8 CFR 335.1.
+- **F12** stays a citation fix. 9 FAM 504.13-2(A)(1)(3) applies 203(g) when an applicant refused under 221(g) "fails to present evidence … within one-year following the refusal". 9 FAM 504.13-2(A)(2)(b)(2) exempts administrative processing cases while that processing runs. The reinterview page now says both.
+- **F13 added (wrong).** The CRBA page said a child already in the US cannot apply for a CRBA. [8 FAM 603.3-2(A)(d)](https://fam.state.gov/fam/08fam/08fam060303.html) lets parents sign the application before a US notary and send it to the post in the country of birth.
+- The corrections log has entries for F1, F13, F8, F9, F10 and F11. F2 is a typo, which the log's rules leave out.
+- All nine pages carry "Last reviewed 8 December 2026". The items marked unchecked below stayed unchecked.
+
+## Before sign-off
 
 ## What I could not reach
 
