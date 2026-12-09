@@ -329,7 +329,7 @@ Erin asked for the mandamus page to be rewritten as a description of how courts 
 
 **Also checked for the rewrite:** FRCP 5.2(c)(2) (anyone else gets remote access only to "the docket maintained by the court" and "an opinion, order, judgment, or other disposition"); FRCP 5.2(a) (its list does not include alien registration numbers, which the draft named); FRCP 54(d)(1) (costs other than attorney's fees to the prevailing party).
 
-**Still unchecked:** *Da Costa v. Immigration Investor Program Office*, 80 F.4th 330 (D.C. Cir. 2023). The page now says the court upheld the dismissal of EB-5 delay suits and gave the most weight to the first and fourth TRAC factors. CourtListener and the D.C. Circuit site both refused scripted requests, so check that sentence against the opinion by hand.
+**Da Costa, checked by Erin 9 December 2026:** the D.C. Circuit affirmed the dismissal of the consolidated EB-5 I-526 delay suits, found the visa-availability queue a valid rule of reason (factor 1), and held that factor 4 (line-jumping) carries the greatest weight. The draft's "first and fourth factors carry the most weight" overstated it; the page now says what the opinion says.
 
 ### A1. Administrative processing: the 180-day wait (unsupported, for sign-off)
 
