@@ -6,8 +6,29 @@
  */
 let calcCachedData = null;
 
+/* A page with a dated chart snapshot (#av-snapshot) uses its passport
+   return times, so the calculator agrees with the charts and text on the
+   page. Without one, the calculator asks /api/data. */
+function calcFromSnapshot() {
+  const tag = document.getElementById('av-snapshot');
+  if (!tag) return null;
+  try {
+    const rows = (JSON.parse(tag.textContent).data || {}).passport_return || [];
+    const pick = (re) => {
+      const r = rows.find((x) => re.test(x.method));
+      return r ? { avg: +r.avg_days, median: +r.median_days, min: +r.min_days, max: +r.max_days, n: +r.n } : null;
+    };
+    const pickup = pick(/Mail Boxes/i), mail = pick(/Royal Mail/i);
+    return pickup && mail ? { calculator: { passport_pickup_stats: pickup, passport_mail_stats: mail } } : null;
+  } catch (e) {
+    return null;
+  }
+}
+
 async function fetchTimelineData() {
   if (calcCachedData) return calcCachedData;
+  const snap = calcFromSnapshot();
+  if (snap) return (calcCachedData = snap);
   try {
     const response = await fetch('/api/data');
     // An error body ({error, missing}) is truthy, so returning it here

@@ -81,3 +81,18 @@ test('Do members’ waits match USCIS? draws every chart with the shared rendere
   assert.doesNotMatch(html, /id="chart-(waits|cov)"|id="(cat|state)-bars"/, 'old hand-drawn charts are gone');
   assert.doesNotMatch(html, /#[0-9A-Fa-f]{6}/, 'no hard-coded colours: chart marks come from data-section.css');
 });
+
+// Member pages: snapshots written by scripts/data-snapshots/refresh.mjs.
+test('member page snapshots hold what each page asks for, dated as the badge says', async () => {
+  const { PAGES, idsFor, snapshotFor, writeSnapshot } = await import('../scripts/data-snapshots/refresh.mjs');
+  for (const rel of PAGES) {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'public', rel), 'utf8');
+    const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(Object.keys(snap.data).sort(), idsFor(html), `${rel}: snapshot ids`);
+    assert.match(html, new RegExp(`<time data-av-asof datetime="${snap.as_of}">`), `${rel}: badge date`);
+    // A refresh from the same payload changes nothing.
+    const payload = { generated_at: snap.as_of + 'T00:00:00Z', data: snap.data };
+    assert.equal(writeSnapshot(html, snapshotFor(html, payload)), html, `${rel}: refresh is stable`);
+  }
+  assert.ok(idsFor(fs.readFileSync(path.join(__dirname, '..', 'public/data/wait-times.html'), 'utf8')).includes('passport_return'), 'calculator data kept');
+});

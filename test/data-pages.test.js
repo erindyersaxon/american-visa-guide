@@ -31,8 +31,8 @@ test('the shared data script uses the status line and marks fallback figures', (
 const fileFor = (url) => url.slice(1) + '.html';
 const MEMBER = ['/data/interview-letters', '/data/wait-times', '/data/interviews'];
 const OFFICIAL = ['/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis'];
-// Escalations is a member page built from Discord posts, not live tracker data,
-// so it sits in the member group but isn't in MEMBER (no live data script).
+// Escalations is a member page built from Discord posts, so it sits in the
+// member group but isn't in MEMBER (no tracker snapshot).
 const ORDER = ['/data', ...MEMBER, '/data/escalations', ...OFFICIAL];
 
 function checkTopicPage(url, kind) {
@@ -53,16 +53,22 @@ function checkTopicPage(url, kind) {
   if (ORDER[i + 1]) assert.match(html, new RegExp(`class="next" href="${ORDER[i + 1]}"`), `${url}: next`);
 }
 
-for (const url of MEMBER) test(`${url} is a member page`, () => checkTopicPage(url, 'members'));
+for (const url of MEMBER) test(`${url} is a member page`, () => checkTopicPage(url, 'members-static'));
 test('/data/escalations is a member page', () => checkTopicPage('/data/escalations', 'members-static'));
 
 test('member pages hold the sections moved from /data', () => {
   const has = (url, ids) => { const h = read(fileFor(url)); for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${url} #${id}`); };
-  has('/data/interview-letters', ['il-banner', 'm-last-drop', 'il-latest-dq', 'm-interview-range', 'drops-hd', 'drops-tbody', 'backlog-hd', 'backlog-tbody', 'bk-note']);
+  has('/data/interview-letters', ['il-banner', 'drops-hd', 'drops-card', 'drops-tbody', 'backlog-hd', 'awaiting-card', 'bk-note']);
   has('/data/wait-times', ['pipeline-hd', 'phases-hd', 'phase-cards', 'calculator', 'calc-hd', 'passport-result']);
-  has('/data/interviews', ['outcomes-hd', 'o-approved', 'o-denied', 'o-public-charge', 'passport-hd', 'pp-pickup', 'pp-mail']);
+  has('/data/interviews', ['outcomes-hd', 'outcomes-card', 'passport-hd', 'passport-card', 'airports-hd', 'airports-card']);
   assert.match(read('data/wait-times.html'), /\/js\/data-calculator\.js\?v=/);
-  for (const url of MEMBER) assert.match(read(fileFor(url)), /\/js\/data-pages\.js\?v=/, `${url}: live data`);
+  // Member pages draw from a dated snapshot, not the live API.
+  for (const url of MEMBER) {
+    const h = read(fileFor(url));
+    assert.match(h, /\/js\/av-charts\.js\?v=/, `${url}: chart script`);
+    assert.match(h, /id="av-snapshot"/, `${url}: snapshot`);
+    assert.doesNotMatch(h, /\/js\/data-pages\.js|\/js\/data-status\.js|\/js\/phase-cards\.js|data-live/, `${url}: no live scripts`);
+  }
 });
 
 test('the official chart script starts on any page with a chart', () => {
@@ -116,9 +122,11 @@ test('comparison page keeps the agreed heading and quarter table', () => {
 
 // Old links like /data#calculator are forwarded by js/data-anchors.js.
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice']);
+const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice', 'av-snapshot']);
 const anchorsJs = read('js/data-anchors.js');
 const MOVED = Object.fromEntries([...anchorsJs.matchAll(/'([a-z0-9-]+)': '(\/data\/[a-z0-9-]+)(#[a-z0-9-]+)?'/g)].map((m) => [m[1], m[2]]));
+// Where each old id lands: the same id, or the heading that replaced a retired card.
+const TARGET = Object.fromEntries([...anchorsJs.matchAll(/'([a-z0-9-]+)': '(\/data\/[a-z0-9-]+)(?:#([a-z0-9-]+))?'/g)].map((m) => [m[1], m[3] || m[1]]));
 
 test('the anchor map is loaded in the head of the landing page only', () => {
   const hub = read('data.html');
@@ -130,7 +138,7 @@ test('every moved anchor exists on its new page, and not on the landing page', (
   assert.ok(Object.keys(MOVED).length >= 50, 'map parsed');
   const hubIds = ids(read('data.html'));
   for (const [id, url] of Object.entries(MOVED)) {
-    assert.ok(ids(read(fileFor(url))).has(id), `${url} is missing #${id}`);
+    assert.ok(ids(read(fileFor(url))).has(TARGET[id]), `${url} is missing #${TARGET[id]} (for old #${id})`);
     assert.ok(!hubIds.has(id), `#${id} is still on the landing page, so the redirect would hide it`);
   }
 });
@@ -215,15 +223,17 @@ test('critique: interview letters are named the same way across the section', ()
   assert.match(hub, /for cases Documentarily Qualified \(DQ\) by 14 April 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
   assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
-  const labels = [...letters.matchAll(/class="metric-card__label">([^<]+)</g)].map((m) => m[1].trim());
-  assert.deepEqual(labels, ['Last IL drop', 'Days since the last drop', 'Latest DQ with an IL', 'Interview dates', 'Members waiting for an IL', 'Oldest waiting DQ']);
+  // The alert in the hero replaced the metric cards; it spells out DQ before the charts use it.
+  assert.match(letters, /days and counting<\/strong> since London&#8217;s last drop of interview letters/);
+  assert.match(letters, /Latest Documentarily Qualified \(DQ\) date the letters reached/);
+  assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });
 
 test('critique: section headings use sentence case and the menu\'s words', () => {
   const heads = (f) => [...read(f).matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1].trim());
   assert.deepEqual(heads('data/interview-letters.html'), ['Interview letter history', 'Waiting for an interview letter']);
   assert.deepEqual(heads('data/wait-times.html'), ['Where each stage stands', 'Wait times by phase', 'Timeline calculator']);
-  assert.deepEqual(heads('data/interviews.html'), ['Interview outcomes', 'Passport return times']);
+  assert.deepEqual(heads('data/interviews.html'), ['Interview outcomes', 'Passport return times', 'Where members entered the US']);
   assert.match(read('data/wait-times.html'), />DQ to interview</);
   assert.match(read('data/wait-times.html'), />Interview to passport</);
 });

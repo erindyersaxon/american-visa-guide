@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
-  <script src="/js/phase-cards.js?v=20261026b" defer></script>
+  <link rel="stylesheet" href="/css/av-charts.css?v=20261210c">
 <!-- fair:jsonld -->
 <script type="application/ld+json">
 {
@@ -127,13 +127,8 @@
 
         <span class="dsx-tag dsx-tag--members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>From members</span>
         <h1 id="page-title" class="dsx-h1">Wait times and calculator</h1>
-        <p class="dsx-source" data-live>Live from timelines members share. These figures load each time you open the page.</p>
-
-        <!-- Stale data notice -->
-        <div id="data-notice" class="data-notice" role="alert" aria-live="polite">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Live data temporarily unavailable: showing last-known values. Data may be outdated.
-        </div>
+        <p class="dsx-source">From timelines members share. We froze every chart and figure on this page at one snapshot, so they match the text around them.</p>
+        <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
 
       </div>
     </section>
@@ -143,7 +138,7 @@
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="pipeline-hd">Where each stage stands</h2>
-          <p class="section-hd__sub">Current status across all three processing stages.</p>
+          <p class="section-hd__sub">Where each of the three offices stands, from our reading of official notices and member reports.</p>
         </div>
 
         <div class="pipeline" role="list">
@@ -153,12 +148,10 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 12l2 2 4-4"/></svg>
             </div>
             <div class="pipeline-row__head">
-              <div class="pipeline-row__name">USCIS: I-130 Petition</div>
-              <div class="pipeline-row__badge" id="p-uscis-badge"><span class="skel skel--chip" aria-hidden="true"></span></div>
+              <div class="pipeline-row__name">U.S. Citizenship and Immigration Services (USCIS): I-130 petition</div>
+              <div class="pipeline-row__badge" id="p-uscis-badge"><span class="badge badge--warning" aria-label="Status: Slow"><span aria-hidden="true">▲</span> Slow</span></div>
             </div>
-            <p class="pipeline-row__summary" id="p-uscis-summary">
-              <span class="skel skel--line skel--wide" aria-hidden="true"></span>
-            </p>
+            <p class="pipeline-row__summary" id="p-uscis-summary">Community tracking shows USCIS deciding consular I-130s again after a stall from February to October 2026 (USCIS has not acknowledged a pause). In November the front of the line reached priority dates of around 6 March 2025. In Track My Visa's sample, weekly moves out of Received went from 0–6 in September to 22 and 19 in early November, still well below normal. <a href="/news">Latest updates on embassy and visa news →</a></p>
           </div>
 
           <div class="pipeline-row" role="listitem">
@@ -166,12 +159,10 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
             <div class="pipeline-row__head">
-              <div class="pipeline-row__name">NVC: National Visa Center</div>
-              <div class="pipeline-row__badge" id="p-nvc-badge"><span class="skel skel--chip" aria-hidden="true"></span></div>
+              <div class="pipeline-row__name">National Visa Center (NVC)</div>
+              <div class="pipeline-row__badge" id="p-nvc-badge"><span class="badge badge--warning" aria-label="Status: Delayed"><span aria-hidden="true">▲</span> Delayed</span></div>
             </div>
-            <p class="pipeline-row__summary" id="p-nvc-summary">
-              <span class="skel skel--line skel--wide" aria-hidden="true"></span>
-            </p>
+            <p class="pipeline-row__summary" id="p-nvc-summary">As of 7 December 2026, NVC is reviewing documents submitted on 24 September, a 74-day wait. Plan on becoming Documentarily Qualified (DQ) about 11 weeks after you submit complete documents. NVC is creating cases USCIS sent on 2 November, 35 days behind, and answering Public Inquiry Forms received on 1 December. Send a second inquiry only if NVC has not replied within that window. <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html" target="_blank" rel="noopener noreferrer">NVC timeframes →</a> <a href="/news#nvc-slowdown-2026-12">Why NVC is slowing down →</a></p>
           </div>
 
           <div class="pipeline-row" role="listitem">
@@ -180,11 +171,9 @@
             </div>
             <div class="pipeline-row__head">
               <div class="pipeline-row__name">US Embassy London: Interview &amp; Visa</div>
-              <div class="pipeline-row__badge" id="p-london-badge"><span class="skel skel--chip" aria-hidden="true"></span></div>
+              <div class="pipeline-row__badge" id="p-london-badge"><span class="badge badge--destructive" aria-label="Status: Paused"><span aria-hidden="true">✕</span> Paused</span></div>
             </div>
-            <p class="pipeline-row__summary" id="p-london-summary">
-              <span class="skel skel--line skel--wide" aria-hidden="true"></span>
-            </p>
+            <p class="pipeline-row__summary" id="p-london-summary">London has sent no interview letters since 14 July 2026, and other posts report the same. The only applicants interviewing now have a rescheduled interview or a re-interview. London canceled immigrant visa interviews and same-day document checks booked for August to October 2026 for public charge training; medicals appear unaffected. Document checks now happen only on the interview day. So far, September interviews have moved to October and November, and October ones to December. After the court vacated the 75-country pause, London started emailing applicants refused under it or under 221(g) to book a re-interview. <a href="/interview">What to do if you have a new date →</a> <a href="/interview/reinterview">Re-interview after a 221(g) →</a></p>
           </div>
 
         </div>
@@ -196,21 +185,29 @@
     </section>
 
     <!-- WAIT TIMES BY PHASE -->
-    <section class="content-section" aria-labelledby="phases-hd">
+    <section class="content-section av-charts" aria-labelledby="phases-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="phases-hd">Wait times by phase</h2>
-          <p class="section-hd__sub">Median days for each step, with the range most members fall within. Read each median as a weather report from the families a few steps ahead of you.</p>
+          <p class="section-hd__sub">Median days for each step, from I-130 approval to passport back, with the range the middle half of members fall within. Read each median as a weather report from the families a few steps ahead of you.</p>
         </div>
         <p class="trend-note">
-          <strong>Historical data, not a forecast:</strong> the last IL drop landed on 14 July
-          2026<span id="tn-days-since"></span>, a longer gap than any in our recorded history. The
-          DQ &rarr; Interview Letter figures below stop at that drop, when the wait was already
-          lengthening: the recent median runs longer than the all-time median. Until drops resume,
-          they show what happened, not when your letter will arrive. Filing now? See
-          <a href="/data/how-long">how long to plan for</a>.
+          <strong>Historical data, not a forecast:</strong> the last interview letter (IL) drop landed on 14 July
+          2026, <span id="tn-days-since"><span class="av-num" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">148</span> days</span> before this snapshot
+          and a longer gap than any in our recorded history. The DQ to interview letter step below stops
+          at that drop. Until drops resume, it shows what happened, not when your letter will arrive.
+          Filing now? See <a href="/data/how-long">how long to plan for</a>.
         </p>
-        <div id="phase-cards"></div>
+        <div class="av-card" id="phase-cards">
+          <div class="avd-card-head">
+            <h3>Median and middle half of members, in days</h3>
+            <p class="avd-pill"><span class="avd-pill__k">Typical whole wait</span> <strong class="avd-pill__v dash-skeleton" data-draw="cell" data-source="end_to_end" data-field="median_days" data-row="0" data-fmt="days"></strong> <span class="avd-pill__s">median of <span data-draw="cell" data-source="end_to_end" data-field="n" data-row="0" data-fmt="int">–</span> members, I-130 approval to passport back</span></p>
+          </div>
+          <div class="av-chart av-h360 dash-skeleton" data-draw="steps" data-source="phases" data-aria="Bar chart of median days for each of 9 steps, from I-130 approval to passport back, with the middle half of members marked on each bar. DQ to interview letter is the longest step, at 85 days. Interview letter to medical and medical to interview sit inside interview letter to interview, so they don't add to the whole wait."></div>
+          <p class="av-note">Each bar runs from 0 to the step&#8217;s median. The line across it covers the middle half of members: a quarter waited less, a quarter longer. The two shaded steps happen inside &#8220;Interview letter to interview&#8221;, so they don&#8217;t add to the whole wait.</p>
+          <p class="av-note">The whole wait is the median of each member&#8217;s own total, for members who reported both dates (passports back <span data-draw="cell" data-source="end_to_end" data-field="first_back" data-row="0" data-fmt="day">–</span> to <span data-draw="cell" data-source="end_to_end" data-field="last_back" data-row="0" data-fmt="day">–</span>). The middle half took <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p25_days" data-row="0">–</span> to <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p75_days" data-row="0" data-fmt="days">–</span>. Adding up the step medians gives <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="sum_of_step_medians" data-row="0" data-fmt="days">–</span> instead, because a different group of members reported each step.</p>
+          <p class="av-note">Members took a median of <span class="av-num" data-draw="cell" data-source="phases" data-field="median_days" data-where="step=4" data-fmt="days">–</span> from documents submitted to DQ. NVC now takes 74 days to start reviewing documents (see the NVC row above). Members with a DQ date sent their documents before that queue built up, so plan on the NVC figure.</p>
+        </div>
       </div>
     </section>
 
@@ -245,7 +242,7 @@
           <!-- Interview to Passport Calculator -->
           <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6);">
             <h3 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: var(--space-4);">Interview to passport</h3>
-            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">When will I get my passport?</p>
+            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">When will I get my passport? Uses the passport return times in the snapshot.</p>
 
             <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Interview date</label>
             <input type="date" id="interview-date" data-clarity-mask="True" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
@@ -253,7 +250,7 @@
             <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Delivery method</label>
             <select id="delivery-method" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
               <option value="">Select method…</option>
-              <option value="Pickup">MBE pickup</option>
+              <option value="Pickup">Mail Boxes Etc (MBE) pickup</option>
               <option value="Mail">Home delivery (mail)</option>
             </select>
 
@@ -273,7 +270,7 @@
       </div>
     </section>
 
-    <script src="/js/data-calculator.js?v=20261126a"></script>
+    <script src="/js/data-calculator.js?v=20261210a"></script>
 
     <div class="container">
       <nav class="stage-prevnext" aria-label="Previous and next page">
@@ -296,7 +293,9 @@
 
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
-  <script src="/js/data-status.js?v=20261203dmy" defer></script>
-  <script src="/js/data-pages.js?v=20261207pace" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs, then reread the prose. -->
+  <script type="application/json" id="av-snapshot" data-av-keep="passport_return">{"as_of":"2026-12-09","data":{"end_to_end":[{"n":94,"median_days":176,"p25_days":155,"p75_days":211,"first_back":"2025-05-15","last_back":"2026-11-03","sum_of_step_medians":167}],"il_since":[{"last_drop":"2026-07-14","days_since":148}],"passport_return":[{"method":"Mail Boxes Etc pick-up","median_days":4,"avg_days":5,"min_days":2,"max_days":20,"n":46},{"method":"Royal Mail delivery","median_days":6,"avg_days":9,"min_days":2,"max_days":83,"n":50}],"phases":[{"step":1,"label":"I-130 approval to NVC welcome letter","stage":"NVC","median_days":5,"p25_days":4,"p75_days":6,"n":35,"still_waiting":13},{"step":2,"label":"Welcome letter to fees paid","stage":"NVC","median_days":3,"p25_days":1,"p75_days":7,"n":60,"still_waiting":2},{"step":3,"label":"Fees paid to documents submitted","stage":"NVC","median_days":8,"p25_days":5,"p75_days":20,"n":39,"still_waiting":0},{"step":4,"label":"Documents submitted to DQ","stage":"NVC","median_days":13,"p25_days":8,"p75_days":23,"n":59,"still_waiting":1},{"step":5,"label":"DQ to interview letter","stage":"Waiting for your interview","median_days":85,"p25_days":70,"p75_days":96,"n":73,"still_waiting":19},{"step":6,"label":"Interview letter to interview","stage":"Waiting for your interview","median_days":49,"p25_days":40,"p75_days":58,"n":77,"still_waiting":4},{"step":7,"label":"Interview letter to medical","stage":"Interview stage","median_days":35,"p25_days":26,"p75_days":44,"n":71,"still_waiting":3},{"step":8,"label":"Medical to interview","stage":"Interview stage","median_days":14,"p25_days":14,"p75_days":15,"n":43,"still_waiting":2},{"step":9,"label":"Interview to passport back","stage":"After the interview","median_days":4,"p25_days":3,"p75_days":6,"n":30,"still_waiting":null}]}}</script>
+  <script src="/js/av-charts.js?v=20261210c" defer></script>
 </body>
 </html>

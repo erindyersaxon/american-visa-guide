@@ -136,6 +136,21 @@
 
 /* Snapshot badge: a page whose charts draw from a dated snapshot says when
    it was taken, so readers know the charts are fixed, not live. */
-.av-asof { display: inline-flex; align-items: center; gap: 6px; margin: var(--space-2, 0.5rem) 0 0; padding: 2px 10px; border: 1px solid var(--color-border-mid); border-radius: 999px; background: var(--color-card); color: var(--color-ink-muted); font: 400 var(--text-meta, 14px)/1.5 var(--font-ui, var(--font-body)); }
-.av-asof::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
-.av-asof time { color: var(--color-ink); font-weight: 600; }
+.av-asof { display: inline-block; margin: var(--space-2, 0.5rem) 0 0; padding: 2px 10px; border: 1px solid var(--color-border-mid); border-radius: 14px; background: var(--color-card); color: var(--color-ink-muted); font: 400 var(--text-meta, 14px)/1.5 var(--font-ui, var(--font-body)); }
+.av-asof::before { content: ""; display: inline-block; vertical-align: 0.05em; margin-right: 6px; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor; }
+.av-asof time { color: var(--color-ink); font-weight: 600; white-space: nowrap; }
+
+/* Chart cards and grid, shared by the dashboard and the subpages. */
+.av-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.av-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-md)}
+.av-wide{grid-column:1/-1}
+/* Card title with the whole-wait pill: side by side when there is room. */
+.avd-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm) var(--cds-gap-md); }
+/* Card titles on subpages match the dashboard's (.avd h3). */
+.av-charts .av-card h3{font-family:var(--font-body);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);line-height:1.4;margin:0 0 2px}
+.av-charts .av-card > p + .av-chart,.av-charts .av-card > h3 + .av-chart{margin-top:var(--cds-gap-sm)}
+/* Subpage spacing: a note or table above or below a chart card. */
+.av-charts .container > .av-card{margin-top:var(--cds-gap-md)}
+.av-charts .av-table-details{margin-top:var(--cds-gap-lg)}
+.av-charts .av-table-details > summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);margin-bottom:var(--cds-gap-sm)}
+.av-charts .av-table-details td{white-space:nowrap}
