@@ -44,6 +44,43 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "uscis-pa-2026-19-address",
+      "date": "2026-12-09",
+      "type": "official",
+      "source": "USCIS Policy Alert PA-2026-19",
+      "title": "USCIS restates the 10-day change of address rule and drops the blanket ESTA exemption",
+      "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20261209-ChangeOfAddress.pdf",
+      "note": "On 9 December USCIS rewrote the Policy Manual chapter on changes of address, effective 8 January 2027. The 10-day rule has not changed for green card holders: report every move, online or on Form AR-11. USCIS now spells out the penalties and says it ignores addresses that reach it through USPS mail forwarding. See [report every move to USCIS](/life#life-address).",
+      "points": [
+        {
+          "label": "Penalties",
+          "text": "Missing the 10-day deadline is a misdemeanour: a fine of up to $5,000, up to 30 days in jail, or both. It also makes you deportable unless you prove the failure was reasonably excusable or not willful (INA 237(a)(3)(A))."
+        },
+        {
+          "label": "USPS forwarding does not count",
+          "text": "If USPS returns mail to USCIS with a forwarding address, USCIS will not resend it there or update your record. A new address on a case inquiry does not change your record either. Only a change of address filed online or on Form AR-11 counts."
+        },
+        {
+          "label": "ESTA visitors who stay 30 days or more",
+          "text": "Until now USCIS exempted every Visa Waiver Program visitor. From 8 January 2027 only noncitizens in the US for less than 30 days, and diplomats and international organisation staff in A or G status, are exempt. A beneficiary who visits on ESTA for a month or more and moves address must report it within 10 days."
+        },
+        {
+          "label": "Sponsors",
+          "text": "A US citizen who signed an I-864 cannot use the online change of address tool. They report a move on Form I-865 within 30 days while the I-864 obligation lasts. See [keep your address up to date](/guide/us-entry#two-year-card)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "USCIS Policy Alert PA-2026-19 (9 December 2026)",
+          "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20261209-ChangeOfAddress.pdf"
+        },
+        {
+          "label": "USCIS: How to change your address",
+          "url": "https://www.uscis.gov/addresschange"
+        }
+      ]
+    },
+    {
       "id": "clinic-dec9-deadline",
       "date": "2026-12-09",
       "type": "official",
