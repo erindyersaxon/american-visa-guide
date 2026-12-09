@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
+<link rel="stylesheet" href="/css/av-charts.css?v=20261210c">
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -118,96 +119,60 @@
 
         <span class="dsx-tag dsx-tag--members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>From members</span>
         <h1 id="page-title" class="dsx-h1">Interviews and passports</h1>
-        <p class="dsx-source" data-live>Live from timelines members share. These figures load each time you open the page.</p>
-
-        <!-- Stale data notice -->
-        <div id="data-notice" class="data-notice" role="alert" aria-live="polite">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Live data temporarily unavailable: showing last-known values. Data may be outdated.
-        </div>
+        <p class="dsx-source">From timelines members share. We froze every chart and figure on this page at one snapshot, so they match the text around them.</p>
+        <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
 
       </div>
     </section>
 
     <!-- INTERVIEW OUTCOMES -->
-    <section class="content-section" aria-labelledby="outcomes-hd">
+    <section class="content-section av-charts" aria-labelledby="outcomes-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="outcomes-hd">Interview outcomes</h2>
-          <p class="section-hd__sub">Community-reported results at the US Embassy London. Most 221(g) slips our members got eventually turned into visas once the paperwork was in and approved by consular officials.</p>
+          <p class="section-hd__sub">Results members reported from interviews at the US Embassy London. Most members who left with a 221(g) slip later got their visa, once consular officers had the paperwork they asked for.</p>
         </div>
 
-        <div class="outcome-grid" role="group" aria-label="Interview outcome percentages">
-
-          <div class="outcome-card outcome-card--approved">
-            <div class="outcome-card__value" id="o-approved">
-              <span class="skel skel--val" style="display:inline-block;" aria-hidden="true"></span>
-            </div>
-            <div class="outcome-card__label">
-              <span class="badge badge--success">
-                <span aria-hidden="true">✓</span> Approved
-              </span>
-            </div>
+        <div class="av-card" id="outcomes-card">
+          <h3>Every reported interview outcome, one square each</h3>
+          <p class="av-muted">Each column holds 10 members, so the grid counts in tens. Squares run down each column, then on to the next.</p>
+          <div class="avd-waffle">
+            <div class="av-chart dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
+            <div class="avd-tiers" data-draw="outcome-tiers" data-source="outcomes"></div>
           </div>
-
-          <div class="outcome-card outcome-card--221g">
-            <div class="outcome-card__value" id="o-221g">
-              <span class="skel skel--val" style="display:inline-block;" aria-hidden="true"></span>
-            </div>
-            <div class="outcome-card__label">
-              <span class="badge badge--warning">
-                <span aria-hidden="true">▲</span>
-                <abbr title="Administrative Processing under Section 221(g), including cases attributed to the 2025 visa pause">221(g)</abbr>
-              </span>
-            </div>
-          </div>
-
-          <div class="outcome-card outcome-card--denied">
-            <div class="outcome-card__value" id="o-denied">
-              <span class="skel skel--val" style="display:inline-block;" aria-hidden="true"></span>
-            </div>
-            <div class="outcome-card__label">
-              <span class="badge badge--destructive">
-                <span aria-hidden="true">✕</span> Denied, other reasons
-              </span>
-            </div>
-          </div>
-
-          <div class="outcome-card outcome-card--public-charge">
-            <div class="outcome-card__value" id="o-public-charge">
-              <span class="skel skel--val" style="display:inline-block;" aria-hidden="true"></span>
-            </div>
-            <div class="outcome-card__label">
-              <span class="badge badge--destructive">
-                <span aria-hidden="true">□</span>
-                <abbr title="Refused under INA 212(a)(4) as likely to become a public charge">Public charge</abbr>
-              </span>
-            </div>
-          </div>
-
+          <p class="av-note">&#8220;Held by the visa pause&#8221; counts members the embassy refused under the <a href="/interview/visa-pause">75-country immigrant visa pause</a>, in effect from 21 January to 21 August 2026. Their nationality decided the refusal, not missing paperwork, so we keep them apart from 221(g). After the court vacated the pause, London started emailing these applicants to book a re-interview.</p>
         </div>
       </div>
     </section>
 
     <!-- PASSPORT RETURN TIMES -->
-    <section class="content-section" aria-labelledby="passport-hd">
+    <section class="content-section av-charts" aria-labelledby="passport-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="passport-hd">Passport return times</h2>
-          <p class="section-hd__sub">After visa approval at interview: median days to receive your passport with visa stamp.</p>
+          <p class="section-hd__sub">Days from an approved interview to your passport, with the visa inside, back in your hands. The <a href="/data/wait-times#calculator">timeline calculator</a> turns these into dates.</p>
         </div>
 
-        <div class="passport-grid">
-          <div class="metric-card">
-            <div class="metric-card__label">Mail Boxes Etc pick-up</div>
-            <div class="metric-card__value" id="pp-pickup"><span class="skel skel--val" aria-hidden="true"></span></div>
-            <div class="metric-card__sub">median days</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-card__label">Royal Mail delivery</div>
-            <div class="metric-card__value" id="pp-mail"><span class="skel skel--val" aria-hidden="true"></span></div>
-            <div class="metric-card__sub">median days</div>
-          </div>
+        <div class="av-card" id="passport-card">
+          <h3>Days from interview to passport in hand</h3>
+          <p class="av-muted">Line runs from fastest to slowest; dot is the median, tick the mean. Log scale: equal gaps mean equal ratios, so 1 to 2 days takes the same width as 50 to 100.</p>
+          <div class="av-chart av-h120 dash-skeleton" data-draw="passport" data-source="passport_return"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTS OF ENTRY -->
+    <section class="content-section av-charts" aria-labelledby="airports-hd">
+      <div class="container">
+        <div class="section-hd">
+          <h2 class="section-hd__title" id="airports-hd">Where members entered the US</h2>
+          <p class="section-hd__sub">The airport where each member first entered the US on their immigrant visa. Pre-clearance airports, such as Dublin, count as the port of entry, because U.S. Customs and Border Protection (CBP) admits you there.</p>
+        </div>
+
+        <div class="av-card" id="airports-card">
+          <h3>The 12 most-used ports of entry</h3>
+          <p class="av-muted">Shares are of all members who named a port (n&nbsp;=&nbsp;<span class="av-num" data-draw="cell" data-source="entry_airports" data-field="members" data-agg="sum" data-fmt="int">–</span>).</p>
+          <div class="av-chart av-h300 dash-skeleton" data-draw="airports" data-source="entry_airports"></div>
         </div>
       </div>
     </section>
@@ -233,7 +198,9 @@
 
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
-  <script src="/js/data-status.js?v=20261203dmy" defer></script>
-  <script src="/js/data-pages.js?v=20261207pace" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs, then reread the prose. -->
+  <script type="application/json" id="av-snapshot">{"as_of":"2026-12-09","data":{"entry_airports":[{"airport":"Dublin pre-clearance (DUB)","members":10},{"airport":"Boston (BOS)","members":8},{"airport":"Los Angeles (LAX)","members":7},{"airport":"Denver (DEN)","members":5},{"airport":"Atlanta (ATL)","members":4},{"airport":"Chicago O'Hare (ORD)","members":4},{"airport":"Seattle (SEA)","members":4},{"airport":"Washington Dulles (IAD)","members":3},{"airport":"Austin (AUS)","members":2},{"airport":"Dallas/Fort Worth (DFW)","members":2},{"airport":"Newark (EWR)","members":2},{"airport":"Philadelphia (PHL)","members":2},{"airport":"San Francisco (SFO)","members":2},{"airport":"Toronto pre-clearance (YYZ)","members":2},{"airport":"Abu Dhabi pre-clearance (AUH)","members":1},{"airport":"Detroit (DTW)","members":1},{"airport":"Miami (MIA)","members":1},{"airport":"Montreal pre-clearance (YUL)","members":1},{"airport":"New York JFK (JFK)","members":1},{"airport":"Orlando (MCO)","members":1},{"airport":"Other","members":1},{"airport":"Phoenix (PHX)","members":1},{"airport":"Portland (PDX)","members":1},{"airport":"Salt Lake City (SLC)","members":1},{"airport":"San Juan (SJU)","members":1}],"outcomes":[{"outcome":"Approved at interview","members":173},{"outcome":"221(g), later approved","members":11},{"outcome":"221(g), not yet approved","members":4},{"outcome":"Refused under 212(a)(4), public charge","members":1},{"outcome":"Held by the visa pause","members":3},{"outcome":"Refused","members":2}],"passport_return":[{"method":"Mail Boxes Etc pick-up","median_days":4,"avg_days":5,"min_days":2,"max_days":20,"n":46},{"method":"Royal Mail delivery","median_days":6,"avg_days":9,"min_days":2,"max_days":83,"n":50}]}}</script>
+  <script src="/js/av-charts.js?v=20261210c" defer></script>
 </body>
 </html>
