@@ -10,6 +10,10 @@
    Also on 9 December 2026 /interview/221g moved to
    /guide/after-interview/221g (vercel.json redirects it, and the browser
    keeps the #anchor); its prevention sections went to the Prepare page.
+   Later on 9 December 2026 the /interview hub closed. vercel.json sends it
+   to /guide/interview, so its old anchors (#handed, #waiting and so on)
+   arrive here. A target with its own #anchor is used as it stands; any
+   other target gets the old anchor added.
    Links inside the site point straight at the new pages.
  */
 (function () {
@@ -56,7 +60,11 @@
       'sq235-spouse': '/guide/interview/experiences',
       'matt-ir1': '/guide/interview/experiences',
       'chris-ir1': '/guide/interview/experiences',
-      'oct6-reports': '/guide/interview/experiences'
+      'oct6-reports': '/guide/interview/experiences',
+      'first': '/guide/interview#situation',
+      'reinterview': '/guide/interview/reinterview',
+      'handed': '/guide/after-interview/221g#what',
+      'waiting': '/guide/after-interview#post'
     },
     '/guide/after-interview/221g': {
       'financial': '/guide/interview/prepare',
@@ -71,7 +79,8 @@
     var page = MOVED[location.pathname.replace(/\.html$/, '').replace(/\/$/, '')];
     var id = decodeURIComponent((location.hash || '').slice(1));
     if (page && Object.prototype.hasOwnProperty.call(page, id)) {
-      location.replace(page[id] + '#' + id);
+      var to = page[id];
+      location.replace(to.indexOf('#') > -1 ? to : to + '#' + id);
     }
   }
   go();

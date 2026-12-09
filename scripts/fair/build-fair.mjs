@@ -104,7 +104,7 @@ function cff() {
 // Guide sections listed in llms.txt alongside the data pages.
 const GUIDE_SECTIONS = [
   ['/guide', 'Visa guide', 'Each stage of a spouse or family visa case through London, from the I-130 to entering the US.'],
-  ['/interview', 'Your interview', 'Preparing for the immigrant visa interview at the US Embassy London.'],
+  ['/guide/interview', 'Embassy interview', 'Stage 6: preparing for the immigrant visa interview at the US Embassy London, the questions officers ask, and the day itself.'],
   ['/public-charge', 'Public charge', 'What you must prove about financial support, and how.'],
   ['/naturalization', 'Become a US citizen', 'Naturalization step by step after the green card.'],
   ['/tools', 'Tools', 'Checklists, worksheets and templates.'],

@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
-  <script src="/js/nav.js?v=20261208t17" defer></script>
+  <script src="/js/nav.js?v=20261209p3" defer></script>
   <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
   <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
   <!-- Built at deploy time by scripts/build-search.mjs -->
@@ -82,7 +82,7 @@
   </div>
 
   <noscript>
-    <p class="search-fallback">Search needs JavaScript. You can browse the <a href="/guide">guide</a>, the <a href="/interview">interview pages</a> or the <a href="/tools">tools</a> instead.</p>
+    <p class="search-fallback">Search needs JavaScript. You can browse the <a href="/guide">guide</a>, the <a href="/guide/interview">interview pages</a> or the <a href="/tools">tools</a> instead.</p>
   </noscript>
 
 </main>
@@ -98,7 +98,7 @@
 
     if (typeof PagefindUI !== 'function') {
       // Index missing (e.g. a local preview without `npm run build:search`)
-      mount.innerHTML = '<p class="search-fallback">Search isn’t available right now. Try the <a href="/guide">guide</a>, the <a href="/interview">interview pages</a> or the <a href="/tools">tools</a>.</p>';
+      mount.innerHTML = '<p class="search-fallback">Search isn’t available right now. Try the <a href="/guide">guide</a>, the <a href="/guide/interview">interview pages</a> or the <a href="/tools">tools</a>.</p>';
       common.hidden = true;
       return;
     }

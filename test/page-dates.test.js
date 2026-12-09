@@ -3,14 +3,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Every guide, interview, public charge and naturalization page says when it
+// Every guide, public charge and naturalization page says when it
 // last changed, and when it was last checked against sources if it has been.
 const PUB = path.join(__dirname, '..', 'public');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
   const p = path.join(d, e.name);
   return e.isDirectory() ? walk(p) : p.endsWith('.html') ? [p] : [];
 });
-const SECTIONS = ['guide', 'interview', 'public-charge', 'naturalization'];
+const SECTIONS = ['guide', 'public-charge', 'naturalization']; // /interview closed 9 December 2026
 const pages = SECTIONS.flatMap((s) => [path.join(PUB, `${s}.html`), ...walk(path.join(PUB, s))]);
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const dmy = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };

@@ -32,8 +32,10 @@ const CHILDREN = {
 test('every moved anchor lands on its new page and has left the overview', () => {
   for (const [parent, map] of Object.entries(MOVED)) {
     const overview = ids(read(fileOf(parent)));
-    for (const [id, url] of Object.entries(map)) {
-      assert.ok(ids(read(fileOf(url))).has(id), `${url} has #${id}`);
+    for (const [id, to] of Object.entries(map)) {
+      // A target with its own #anchor keeps it; otherwise the old id comes along.
+      const [url, target = id] = to.split('#');
+      assert.ok(ids(read(fileOf(url))).has(target), `${url} has #${target}`);
       assert.ok(!overview.has(id), `${parent} no longer has #${id}`);
     }
   }

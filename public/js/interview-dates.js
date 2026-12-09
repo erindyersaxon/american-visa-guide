@@ -1,5 +1,5 @@
 /*
-   American Visa Guide: interview date checker (/interview/dates).
+   American Visa Guide: interview date checker (/tools/interview-dates).
    Runs entirely in the browser. Inputs are remembered in localStorage on
    this device only, as a convenience; nothing is sent anywhere.
  */

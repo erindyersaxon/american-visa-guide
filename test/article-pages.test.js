@@ -12,13 +12,16 @@ const ROOT = process.env.ARTICLE_PAGES_ROOT || PUBLIC;
 const snapshot = require('./fixtures/article-ids.json');
 const allowlist = require('./fixtures/article-inline-allowlist.json');
 
-const PAGES = ['interview/221g/green-sheet',
-  'interview/221g/history-worksheet', 'interview/dates', 'interview/day-sheet', 'interview/templates', 'interview',
-  'guide/delayed-i130/mandamus', 'public-charge/statement', 'interview/visa-pause',
+// The interview tools moved under /tools on 9 December 2026; the /interview hub
+// and /interview/visa-pause closed the same day (the pause is now a section of
+// /guide/interview/reinterview).
+const PAGES = ['tools/green-sheet',
+  'tools/history-worksheet', 'tools/interview-dates', 'tools/interview-day-sheet', 'tools/interview-emails',
+  'guide/delayed-i130/mandamus', 'public-charge/statement',
 ].map(p => `${p}.html`); // guide/i130/rfe moved to the stage layout on 8 December 2026 (stage-pages.test.js)
-const TOOL_PAGES = ['interview/221g/green-sheet', 'interview/221g/history-worksheet', 'interview/dates', 'interview/day-sheet',
-  'interview/templates', 'public-charge/statement'].map(p => `${p}.html`);
-const STYLE_BLOCK_PAGES = ['interview/221g/history-worksheet', 'interview/day-sheet',
+const TOOL_PAGES = ['tools/green-sheet', 'tools/history-worksheet', 'tools/interview-dates', 'tools/interview-day-sheet',
+  'tools/interview-emails', 'public-charge/statement'].map(p => `${p}.html`);
+const STYLE_BLOCK_PAGES = ['tools/history-worksheet', 'tools/interview-day-sheet',
   'guide/delayed-i130/mandamus', 'public-charge/statement'].map(p => `${p}.html`);
 const OLD = ['eyebrow', 'lead', 'table-wrap', 'stage-card', 'stage-head', 'stage-pill', 'stage-title'];
 const TOOL_CLASSES = ['tool', 'field', 'field-row', 'check', 'btn', 'results', 'output'];

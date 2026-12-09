@@ -49,9 +49,10 @@ test('D2: each stage has one name on the homepage, /guide, the sidebar and its H
   });
 });
 
-// D3: the London notice shows once, on Stages 3 to 7 and the /interview hub.
-test('D3: the live notice mounts once, only on Stages 3 to 7 and /interview', () => {
-  const allowed = ['/interview', '/guide/waiting', '/guide/interview-letter', '/guide/medical',
+// D3: the London notice shows once, on Stages 3 to 7. (The /interview hub
+// carried it too until the hub closed on 9 December 2026.)
+test('D3: the live notice mounts once, only on Stages 3 to 7', () => {
+  const allowed = ['/guide/waiting', '/guide/interview-letter', '/guide/medical',
     '/guide/interview', '/guide/after-interview'];
   for (const { url, html } of ALL) {
     const mounts = (html.match(/<div data-live-notice=/g) || []).length;

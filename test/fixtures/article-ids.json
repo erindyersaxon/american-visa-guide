@@ -1,5 +1,5 @@
 {
-  "interview/221g/green-sheet.html": [
+  "tools/green-sheet.html": [
     "nav-placeholder",
     "main",
     "g-form",
@@ -10,7 +10,7 @@
     "sources",
     "footer-placeholder"
   ],
-  "interview/221g/history-worksheet.html": [
+  "tools/history-worksheet.html": [
     "nav-placeholder",
     "main",
     "h-form",
@@ -42,7 +42,7 @@
     "h-copy",
     "footer-placeholder"
   ],
-  "interview/dates.html": [
+  "tools/interview-dates.html": [
     "nav-placeholder",
     "main",
     "d-form",
@@ -60,12 +60,12 @@
     "rules",
     "footer-placeholder"
   ],
-  "interview/day-sheet.html": [
+  "tools/interview-day-sheet.html": [
     "nav-placeholder",
     "main",
     "footer-placeholder"
   ],
-  "interview/templates.html": [
+  "tools/interview-emails.html": [
     "nav-placeholder",
     "main",
     "t-case",
@@ -77,16 +77,6 @@
     "upload",
     "statement",
     "221g",
-    "footer-placeholder"
-  ],
-  "interview.html": [
-    "nav-placeholder",
-    "main",
-    "first",
-    "reinterview",
-    "handed",
-    "waiting",
-    "page-history",
     "footer-placeholder"
   ],
   "guide/delayed-i130/mandamus.html": [
@@ -240,23 +230,6 @@
     "pc-copy",
     "pc-download",
     "pc-clear",
-    "footer-placeholder"
-  ],
-  "interview/visa-pause.html": [
-    "nav-placeholder",
-    "main-content",
-    "what",
-    "decided",
-    "since",
-    "progress",
-    "cable",
-    "later",
-    "training",
-    "london",
-    "notmean",
-    "do",
-    "read",
-    "page-history",
     "footer-placeholder"
   ]
 }
