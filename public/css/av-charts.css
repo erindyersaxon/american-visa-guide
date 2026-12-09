@@ -1,0 +1,129 @@
+/* Shared chart styles: /data/dashboard and every /data subpage that draws
+   with js/av-charts.js. The chart code names its colours and sizes with the
+   variables below; each maps to a site token (tokens.css) or a data mark
+   (data-section.css: members teal, official brown, warning amber, approved
+   later green, refused red). Scoped to .avd (the dashboard) and .av-charts
+   (a chart wrapper on any other page): --color-fg and friends mean
+   something else elsewhere on the site. */
+.avd, .av-charts {
+  --font-anthropic-sans: var(--font-body);
+  --font-anthropic-serif: var(--font-heading);
+  --color-fg: var(--color-ink);
+  --color-fg-muted: var(--color-ink-muted);
+  --color-bg: var(--color-paper);
+  --color-panel: var(--color-card);
+  --color-border-line: var(--color-border-mid);
+  --color-bad: var(--color-danger);
+  /* Chart marks from data-section.css: members teal, official brown, warning amber. */
+  --av-members: var(--members);
+  --av-members-bg: var(--members-bg);
+  --av-official: var(--official);
+  --av-warn-mark: var(--warning);
+  --av-alert: var(--color-danger);
+  --av-alert-bg: var(--color-danger-bg);
+  --av-alert-line: var(--color-danger-line);
+  --av-later: var(--approved-later);
+  --av-refused: var(--refused);
+  --cds-font-size-caption: var(--text-meta);
+  --cds-font-size-body: var(--text-body);
+  --cds-font-size-heading: var(--text-h2);
+  --cds-font-size-title: var(--text-h1);
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 0.375rem;
+  --cds-gap-sm: 0.625rem;
+  --cds-gap-md: 1rem;
+  --cds-gap-lg: 1.5rem;
+  --cds-gap-xl: 2.5rem;
+  --cds-pad-xs: 0.25rem;
+  --cds-pad-sm: 0.5rem;
+  --cds-pad-md: 0.875rem;
+  --cds-pad-lg: 1.25rem;
+  --cds-radius: var(--radius);
+  --cds-border: var(--color-border-mid);
+  --cds-surface-popover: var(--color-card);
+  --cds-shadow-popover: 0 4px 14px rgba(28, 31, 35, 0.14);
+  --cds-text-secondary: var(--color-ink-muted);
+  --cds-chart-axis: var(--color-border-strong);
+  --cds-chart-grid: var(--color-border);
+  --cds-chart-muted: #aab2bd;
+  --cds-chart-reference: var(--color-ink-soft);
+  --cds-chart-status-critical: var(--refused);
+}
+.avd .dash-skeleton:empty, .av-charts .dash-skeleton:empty { display: inline-block; min-width: 3ch; min-height: 1em; background: var(--color-tint); border-radius: 3px; }
+.avd .av-chart.dash-skeleton, .av-charts .av-chart.dash-skeleton { background: var(--color-tint); border-radius: var(--radius); }
+
+.av-muted,.av-note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.av-note{margin-top:var(--cds-gap-xs)!important}
+.av-chart{position:relative;width:100%;margin-top:var(--cds-gap-sm)}
+.av-chart svg{display:block;overflow:visible}
+.av-h120{min-height:120px}
+.av-h180{min-height:180px}
+.av-h240{min-height:240px}
+.av-h300{min-height:300px}
+.av-h360{min-height:360px}
+.av-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:var(--cds-gap-xs)}
+.av-legend span{display:inline-flex;align-items:center;gap:6px}
+.av-sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--cds-chart-muted)}
+.av-sw.av-line{height:2px;width:14px;border-radius:0}
+.av-sw.av-dash{height:0;width:14px;border-top:2px dashed var(--cds-chart-reference);background:none}
+.av-tick{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.av-lbl{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.av-lbl-m{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.av-seg{fill:var(--color-bg);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans);font-weight:var(--cds-font-weight-medium);pointer-events:none}
+.av-tip{position:absolute;z-index:5;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:var(--cds-pad-xs) var(--cds-pad-sm);font-size:var(--cds-font-size-caption);color:var(--cds-text-secondary);max-width:260px;font-variant-numeric:tabular-nums}
+.av-tip .av-tip-h{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.av-err{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+.av-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
+
+/* Tabular figures in every chart, KPI and note so digits line up. */
+.avd svg text, .av-charts svg text, .avd .av-note, .av-charts .av-note, .avd .av-muted, .av-charts .av-muted, .avd .avd-pill, .av-charts .avd-pill, .avd .av-big { font-variant-numeric: tabular-nums; }
+.avd-pill { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--cds-gap-xs); max-width: 22rem; padding: var(--cds-pad-xs) var(--cds-pad-md); border: 1px solid var(--av-members); border-radius: var(--cds-radius); background: var(--av-members-bg); color: var(--color-ink); font-size: var(--cds-font-size-caption); }
+.avd-pill__v { font-family: var(--font-heading); font-size: 1.25rem; color: var(--av-members); }
+.avd-pill__v.dash-skeleton:empty { min-width: 5ch; }
+.avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
+@media (max-width: 639px) { .avd-pill { max-width: none; } }
+
+/* Current-wait row under the drops chart. Neutral until the wait passes the
+   longest gap on record, then the site's danger colours. */
+.avd-alert { margin-top: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); border: 1px solid var(--color-border-mid); border-left-width: 4px; border-radius: var(--cds-radius); background: var(--color-tint); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.avd-alert p + p { margin-top: 2px; }
+.avd-alert--over { border-color: var(--av-alert-line); border-left-color: var(--av-alert); background: var(--av-alert-bg); color: var(--av-alert); }
+
+/* Outcomes: the waffle grid beside three tier cards; stacked under 768 px. */
+.avd-waffle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: var(--cds-gap-lg); align-items: start; margin-top: var(--cds-gap-sm); }
+.avd-waffle > .av-chart { margin-top: 0; }
+.avd-waffle > .av-chart.dash-skeleton { min-height: 230px; }
+@media (max-width: 767px) { .avd-waffle { grid-template-columns: 1fr; } }
+.avd-tiers { display: grid; gap: var(--cds-gap-sm); }
+.avd-tier { border: 1px solid var(--color-border-mid); border-left: 4px solid var(--av-tier, var(--av-members)); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-variant-numeric: tabular-nums; }
+.avd-tier--approved { --av-tier: var(--av-members); }
+.avd-tier--pending { --av-tier: var(--av-warn-mark); }
+.avd-tier--refused { --av-tier: var(--av-refused); }
+.avd-tier__hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); font-weight: 600; }
+.avd-tier__hd b { font-family: var(--font-heading); font-size: 1.25rem; }
+.avd-tier__pct { color: var(--color-ink-muted); font-weight: 400; font-size: var(--cds-font-size-caption); }
+.avd-tier ul { list-style: none; margin: var(--cds-gap-xs) 0 0; padding: 0; font-size: var(--cds-font-size-caption); }
+.avd-tier li { display: grid; grid-template-columns: 14px 1fr auto; gap: var(--cds-gap-xs); align-items: start; padding: 2px 0; }
+.avd-tier li svg { margin-top: 2px; }
+.avd-tier li .av-num { white-space: nowrap; }
+
+/* Two-dot key at the top of each comparison card. */
+.avd-key { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin-top: var(--cds-gap-sm) !important; font-size: var(--cds-font-size-caption); color: var(--color-ink); }
+.avd-key span { display: inline-flex; align-items: center; gap: 6px; }
+.avd-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.avd-dot--members { background: var(--av-members); }
+.avd-dot--official { background: var(--av-official); }
+
+/* Queue: bar-in-table. Position and oldest DQ date sit in right-aligned
+   columns of their own, so text never meets a bar. */
+.avd-queue { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.avd-queue th, .avd-queue td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--color-border); }
+.avd-queue thead th { color: var(--color-ink-muted); font-weight: 600; border-bottom-color: var(--color-border-mid); }
+.avd-queue tbody th { font-weight: 600; white-space: nowrap; }
+.avd-queue__bar { width: 45%; }
+.avd-queue__r { text-align: right !important; white-space: nowrap; }
+.avd-queue__cell { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+.avd-queue__fill { display: block; height: 14px; min-width: 3px; border-radius: 2px; background: var(--av-members); }
+.avd-queue__live .avd-queue__fill { background: var(--color-card); border: 1.5px dashed var(--av-members); }
+.avd-queue__next { display: block; font-weight: 400; color: var(--color-ink-muted); white-space: normal; }
+@media (max-width: 479px) { .avd-queue__bar { width: auto; } .avd-queue__fill { max-width: 56px; } .avd-queue th, .avd-queue td { padding-left: 3px; padding-right: 3px; } .avd-queue tbody th { white-space: normal; } }

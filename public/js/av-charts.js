@@ -1,9 +1,15 @@
-// /data/dashboard: draws every chart from /api/dashboard.
+// Shared chart renderers for /data/dashboard and the /data subpages.
 //
 // The server works out each figure (api/_lib/dashboard-calcs.js); this file
 // only draws. `dash` below is the small runtime the chart code expects:
 // dash.data(id) gives {status, data}, dash.draw(name, fn) registers the
 // drawing for elements with data-draw="name", and dash.colors is the palette.
+//
+// Data comes from one of two places. A page with
+//   <script type="application/json" id="av-snapshot">{"as_of": "YYYY-MM-DD", "data": {...}}</script>
+// draws from that dated snapshot, so its charts match the prose written
+// beside them; elements with data-av-asof show the snapshot date. Any other
+// page fetches /api/dashboard. Styles: css/av-charts.css.
 (function () {
   const state = {};
   const draws = new Map(), listeners = [];
@@ -815,7 +821,6 @@ dash.draw('states', (el) => {
   AV.dumbbell(el, rows, {fmt: pct1,
     aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
 });
-
 // ---------- Load and draw ----------
 (function () {
   const { state, draws, listeners } = window.dashInternal;
@@ -825,7 +830,7 @@ dash.draw('states', (el) => {
     const fn = draws.get(el.dataset.draw);
     if (!fn) return;
     try { fn(el); } catch (e) {
-      console.error('dashboard: ' + el.dataset.draw, e);
+      console.error('av-charts: ' + el.dataset.draw, e);
       el.replaceChildren();
       const p = document.createElement('p'); p.className = 'av-err'; p.textContent = 'This chart couldn’t be drawn.'; el.appendChild(p);
     }
@@ -841,30 +846,49 @@ dash.draw('states', (el) => {
     ['ir_latest'].forEach(id => ids.add(id));
     return ids;
   }
+  // body: {data, errors} from /api/dashboard or the page's snapshot.
+  function apply(body) {
+    const data = body.data || {}, errors = body.errors || {};
+    for (const id of sources()) {
+      if (id in errors) state[id] = { status: 'error', error: errors[id] };
+      else if (id in data) state[id] = { status: 'ok', data: data[id] };
+      else state[id] = { status: 'missing' };
+    }
+  }
+  function fail(err) {
+    for (const id of sources()) state[id] = { status: 'error', error: String(err) };
+    drawAll();
+  }
 
   function start() {
-    fetch('/api/dashboard', { headers: { Accept: 'application/json' } })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(body => {
-        const data = body.data || {}, errors = body.errors || {};
-        for (const id of sources()) {
-          if (id in errors) state[id] = { status: 'error', error: errors[id] };
-          else if (id in data) state[id] = { status: 'ok', data: data[id] };
-          else state[id] = { status: 'missing' };
-        }
-        const stamp = document.getElementById('dash-generated');
-        if (stamp && body.generated_at) {
-          const t = new Date(body.generated_at);
-          stamp.setAttribute('datetime', body.generated_at);
-          stamp.textContent = t.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
-        }
-        drawAll();
-      })
-      .catch(err => {
-        console.error('dashboard: /api/dashboard', err);
-        for (const id of sources()) state[id] = { status: 'error', error: String(err) };
-        drawAll();
+    const snap = document.getElementById('av-snapshot');
+    if (snap) {
+      let body;
+      try { body = JSON.parse(snap.textContent); } catch (e) { console.error('av-charts: snapshot', e); fail(e); return; }
+      apply(body);
+      // "4 December 2026" wherever the page shows the snapshot date.
+      const asOf = body.as_of ? new Date(body.as_of + 'T00:00:00Z') : null;
+      document.querySelectorAll('[data-av-asof]').forEach(el => {
+        if (!asOf) return;
+        el.setAttribute('datetime', body.as_of);
+        el.textContent = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
       });
+      drawAll();
+    } else {
+      fetch('/api/dashboard', { headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(body => {
+          apply(body);
+          const stamp = document.getElementById('dash-generated');
+          if (stamp && body.generated_at) {
+            const t = new Date(body.generated_at);
+            stamp.setAttribute('datetime', body.generated_at);
+            stamp.textContent = t.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
+          }
+          drawAll();
+        })
+        .catch(err => { console.error('av-charts: /api/dashboard', err); fail(err); });
+    }
 
     let t;
     window.addEventListener('resize', () => {
