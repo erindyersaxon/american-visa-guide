@@ -53,6 +53,36 @@ test('outcomes.csv carries public charge refusals, and its rows add up to the to
   assert.match(desc, /public_charge/);
 });
 
+test('checkOutcomes refuses outcomes that do not add up to the total', async () => {
+  const { checkOutcomes } = await lib();
+  assert.doesNotThrow(() => checkOutcomes(API.outcomes));
+  assert.throws(
+    () => checkOutcomes({ ...API.outcomes, total: 196 }),
+    /add up to 195.*total.*196/s,
+  );
+});
+
+test('checkOutcomes refuses an outcome the export does not know', async () => {
+  const { checkOutcomes } = await lib();
+  assert.throws(() => checkOutcomes({ ...API.outcomes, withdrawn: 1, total: 196 }), /withdrawn/);
+});
+
+test('the export stops and writes nothing when outcomes do not add up', () => {
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'avg-export-'));
+  const input = path.join(tmp, 'api.json');
+  fs.writeFileSync(input, JSON.stringify({ ...API, outcomes: { ...API.outcomes, total: 196 } }));
+  const out = path.join(tmp, 'out');
+  let err;
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/fair/export-dataset.mjs'),
+      '--input', input, '--out', out, '--version', 'test', '--no-zip'], { stdio: 'pipe' });
+  } catch (e) { err = e; }
+  assert.ok(err, 'the export should exit with an error');
+  assert.match(String(err.stderr), /outcomes\.csv/);
+  assert.ok(!fs.existsSync(path.join(out, 'avg-data-test')), 'no files written');
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
 test('statistics the site hides (n < 10) are blank in the export', async () => {
   const { buildTables } = await lib();
   const row = buildTables(API)['phases.csv'].find(r => r.phase === 'il_to_medical');
