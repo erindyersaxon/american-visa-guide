@@ -262,6 +262,7 @@
           links: [
             { href: 'https://forms.fillout.com/t/dTRqnkx9uxus', text: 'Share your timeline' },
             { href: '/data/methodology', text: 'How the data works' },
+            { href: '/data/dashboard', text: 'Every chart on one page' },
           ],
         },
       ],

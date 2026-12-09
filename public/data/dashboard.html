@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script src="/js/consent.js?v=20261202d" defer></script>
+  <title>London family visa dashboard: Data | American Visa Guide</title>
+  <meta name="description" content="Every London family visa chart on one page: wait times, interview letter drops, interview outcomes, I-130 escalations and official USCIS, State Department and DHS figures, updated live.">
+  <link rel="canonical" href="https://www.americanvisaguide.com/data/dashboard">
+  <meta property="og:title" content="London family visa dashboard: Data | American Visa Guide">
+  <meta property="og:description" content="Every London family visa chart on one page, updated live from the tracker and official figures.">
+  <meta property="og:image" content="https://www.americanvisaguide.com/images/og-home.png">
+  <meta property="og:url" content="https://www.americanvisaguide.com/data/dashboard">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
+
+  <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
+  <link rel="stylesheet" href="/css/main.css?v=20261202d">
+  <link rel="stylesheet" href="/css/components.css?v=20261202b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261208white">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261209a">
+  <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
+  <script src="/js/nav.js?v=20261208t17" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
+<link rel="stylesheet" href="/css/readability.css?v=20261208white2">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
+<script src="/js/section-nav.js?v=20261209dash" data-section="data" defer></script>
+</head>
+<body class="has-snav">
+  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+
+  <div id="nav-placeholder"></div>
+
+  <main data-pagefind-body id="main-content">
+
+    <section class="hero-section dsx-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">Dashboard</li></ol></nav>
+        <h1 id="page-title" class="dsx-h1">London family visa dashboard</h1>
+        <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from USCIS, the State Department and DHS.</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-09">9 December 2026</time></p>
+      </div>
+    </section>
+
+<div class="av avd container">
+  <header id="top">
+    <p class="av-lede" id="takeaway">London has sent no interview letters for <span class="av-num dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></span> days, and USCIS approved <span class="av-num dash-skeleton" data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="abspct"></span> <span data-draw="ir-dir">–</span> immediate-relative I-130s in <span data-draw="cell" data-source="ir_latest" data-field="quarter" data-row="0">–</span> than a year earlier.</p>
+
+    <h2 class="sr-only">At a glance</h2>
+    <div class="av-kpis">
+      <div class="av-card av-kpi" id="kpi-members">
+        <h3>Members sharing timelines</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=total_members" data-fmt="int"></div>
+        <p class="av-muted">London family visa cases on the tracker</p>
+      </div>
+      <div class="av-card av-kpi" id="kpi-approval">
+        <h3>Visa approved after interview</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=approval_pct" data-fmt="pct"></div>
+        <p class="av-muted">of <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=outcomes_total" data-fmt="int">–</span> reported outcomes, 221(g) clearances included</p>
+      </div>
+      <div class="av-card av-kpi" id="kpi-drop">
+        <h3>Days since the last letter drop</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></div>
+        <p class="av-muted">Last drop <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span></p>
+      </div>
+      <div class="av-card av-kpi" id="kpi-dqil">
+        <h3>Median wait, DQ to interview letter</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days"></div>
+        <p class="av-muted">Middle half waited <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter">–</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter">–</span> days</p>
+      </div>
+      <div class="av-card av-kpi" id="kpi-i130">
+        <h3>I-130 approvals, latest quarter</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="ir_latest" data-field="approved" data-row="0" data-fmt="int"></div>
+        <p class="av-muted"><span data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="signedpct">–</span> vs <span data-draw="cell" data-source="ir_latest" data-field="year_ago_quarter" data-row="0">–</span>, immediate relatives, all US</p>
+      </div>
+    </div>
+
+    <nav class="av-nav" aria-label="Sections">
+      <a href="#sec-journey">Wait times</a>
+      <a href="#sec-letters">Interview letters</a>
+      <a href="#sec-interviews">Interviews and passports</a>
+      <a href="#sec-escalations">I-130 escalations</a>
+      <a href="#sec-i130">I-130s across the US</a>
+      <a href="#sec-visas">Family visas issued</a>
+      <a href="#sec-tracker">Members vs USCIS</a>
+      <a href="#sec-ukborn">UK-born green cards</a>
+    </nav>
+  </header>
+
+  <section class="av-sec" id="sec-journey">
+    <div class="av-sec-head"><h2>How long each step takes</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/wait-times">Wait times page</a></p></div>
+    <p class="av-muted">The bar strings the median steps end to end, from I-130 approval to passport back. The medical sits inside the interview-letter-to-interview wait, so it shows only in the range chart below.</p>
+    <div class="av-card av-wide" id="journey-card" style="margin-top:var(--cds-gap-md)">
+      <h3>A typical London case, step by step</h3>
+      <div class="av-chart av-h120 dash-skeleton" data-draw="journey" data-source="phases"></div>
+      <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>NVC</span><span><i class="av-sw" data-swatch="1"></i>Waiting for your interview</span><span><i class="av-sw" data-swatch="2"></i>Interview stage</span><span><i class="av-sw" data-swatch="3"></i>After the interview</span></div>
+    </div>
+    <div class="av-card" id="ranges-card" style="margin-top:var(--cds-gap-md)">
+      <h3>Median and middle half of members, in days</h3>
+      <p class="av-muted">Dot is the median. The bar covers the middle half: a quarter of members waited less, a quarter longer.</p>
+      <div class="av-chart av-h360 dash-skeleton" data-draw="ranges" data-source="phases"></div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-letters">
+    <div class="av-sec-head"><h2>Interview letter drops</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/interview-letters">Interview letters page</a></p></div>
+    <p class="av-muted">Each line is one drop of letters from the embassy. It sits at the drop date and spans the DQ dates it covered. A bigger dot means more letters. Latest DQ date covered: <span class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</span>.</p>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="drops-card">
+        <h3>Which DQ dates each drop reached</h3>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="drops" data-source="il_drops"></div>
+      </div>
+      <div class="av-card" id="gaps-card">
+        <h3>Days between drops</h3>
+        <p class="av-muted">The bar on the right is the wait since the last drop, still growing.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="gaps" data-source="il_drops il_since"></div>
+      </div>
+      <div class="av-card" id="awaiting-card">
+        <h3>Members DQ'd and waiting for a letter</h3>
+        <p class="av-muted">By DQ month, oldest first. <span class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</span> members in all; the numbers on the right are queue positions.</p>
+        <div class="av-chart av-h180 dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-interviews">
+    <div class="av-sec-head"><h2>Interviews and passports</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/interviews">Interviews page</a></p></div>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="outcomes-card">
+        <h3>Every reported interview outcome, one square each</h3>
+        <div class="av-chart av-h120 dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
+        <div class="av-legend">
+          <span><i class="av-sw" data-swatch="0"></i>Approved at interview <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Approved at interview">–</b></span>
+          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect width="11" height="11" rx="2" style="fill:var(--color-ok)"/><path d="M2.6 5.7L4.6 7.7L8.5 3.4" style="fill:none;stroke:var(--color-card);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg>221(g), later approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), later approved">–</b></span>
+          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><defs><pattern id="av-lg-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--color-warn)"/><rect width="2" height="5" style="fill:var(--color-card);opacity:.55"/></pattern></defs><rect width="11" height="11" rx="2" style="fill:url(#av-lg-hatch)"/></svg>221(g), not yet approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), not yet approved">–</b></span>
+          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect x="1" y="1" width="9" height="9" rx="2" style="fill:none;stroke:var(--cds-chart-status-critical);stroke-width:2"/></svg>Refused under 212(a)(4), public charge <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused under 212(a)(4), public charge">–</b></span>
+          <span><i class="av-sw" data-swatch="3"></i>Held by the visa pause <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Held by the visa pause">–</b></span>
+          <span><i class="av-sw" data-swatch="crit"></i>Refused <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused">–</b></span>
+        </div>
+      </div>
+      <div class="av-card" id="passport-card">
+        <h3>Days from interview to passport in hand</h3>
+        <p class="av-muted">Line runs from fastest to slowest; dot is the median, tick the mean. Log scale.</p>
+        <div class="av-chart av-h120 dash-skeleton" data-draw="passport" data-source="passport_return"></div>
+      </div>
+      <div class="av-card" id="airports-card">
+        <h3>Where members entered the US</h3>
+        <p class="av-muted">The 12 most-used ports of entry, pre-clearance airports included.</p>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="airports" data-source="entry_airports"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-escalations">
+    <div class="av-sec-head"><h2>I-130 escalations in 2026</h2><p class="av-src"><span class="av-tag">Community posts</span><a href="/data/escalations">Escalations page</a></p></div>
+    <p class="av-muted">Spouse I-130 approvals posted in the Track My Visa Discord, grouped by the most formal step each person took. Approvals only: people still waiting after escalating are not here. Since August, <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="share_pct" data-row="0" data-fmt="pct">–</span> of approvals followed an escalation (<span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="escalated" data-row="0">–</span> of <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="approvals" data-row="0">–</span>).</p>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="esc-monthly-card">
+        <h3>Share of each month's approvals, by most formal step</h3>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-monthly" data-source="esc_monthly"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="3"></i>No escalation mentioned</span><span><i class="av-sw" data-swatch="2"></i>Inquiries, expedite or review</span><span><i class="av-sw" data-swatch="1"></i>Demand letter</span><span><i class="av-sw" data-swatch="0"></i>Writ of mandamus</span></div>
+        <p class="av-note">Before August the approvals template didn't ask about escalation, so "no escalation mentioned" in those months may include people who escalated.</p>
+      </div>
+      <div class="av-card" id="esc-same-card">
+        <h3>Same place in the queue: months from filing to approval</h3>
+        <p class="av-muted">Filed February to April 2025, approved from August 2026. One dot per person; the bar marks each group's median.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-same" data-source="esc_same same_queue_medians"></div>
+      </div>
+      <div class="av-card" id="esc-ecdf-card">
+        <h3>Share approved within N days of escalating</h3>
+        <p class="av-muted">Counted from the day the letter went out or the lawsuit was filed.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-ecdf" data-source="esc_days"></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="1"></i>Demand letter, no lawsuit</span><span><i class="av-sw av-line" data-swatch="0"></i>Writ of mandamus</span></div>
+      </div>
+      <div class="av-card av-wide" id="esc-used-card">
+        <h3>Steps people mentioned, August to December</h3>
+        <p class="av-muted">Share of spouse approvals that mentioned each step. People could mention more than one.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-used" data-source="esc_used"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-i130">
+    <div class="av-sec-head"><h2>I-130s across the US</h2><p class="av-src"><span class="av-tag">USCIS</span><a href="/data/i130-us">I-130s across the US page</a></p></div>
+    <p class="av-muted">USCIS quarterly figures for every family I-130, not only London. Calendar quarters.</p>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="ir-flow-card">
+        <h3>Immediate-relative petitions received, approved and denied</h3>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="ir-flow" data-source="i130_ir"></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="1"></i>Received</span><span><i class="av-sw av-line" data-swatch="0"></i>Approved</span><span><i class="av-sw av-line" data-swatch="crit"></i>Denied</span></div>
+      </div>
+      <div class="av-card" id="denial-card">
+        <h3>Denial rate: denials ÷ (approvals + denials)</h3>
+        <p class="av-muted">Preference cases (F1 to F4) have always run far higher.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates"></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>Immediate relatives</span><span><i class="av-sw av-line" data-swatch="2"></i>Family preference</span></div>
+      </div>
+      <div class="av-card" id="office-card">
+        <h3>Where pending immediate-relative petitions sit</h3>
+        <p class="av-muted">Share of petitions waiting at the end of each quarter.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="office" data-source="i130_office"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Service centers</span><span><i class="av-sw" data-swatch="1"></i>Field offices and National Benefits Center</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-visas">
+    <div class="av-sec-head"><h2>Family visas issued</h2><p class="av-src"><span class="av-tag">State Department</span><a href="/data/family-visas">Family visas page</a></p></div>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="london-card">
+        <h3>Spouse visas issued in London each month</h3>
+        <p class="av-muted">Median month: <span class="av-num" data-draw="cell" data-source="london_median" data-fmt="int">–</span> visas. The State Department has published nothing after February 2026.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="london" data-source="london_monthly london_median"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>IR1</span><span><i class="av-sw" data-swatch="1"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
+      </div>
+      <div class="av-card" id="world-card">
+        <h3>Family visas issued worldwide, by nationality</h3>
+        <p class="av-muted">Shaded: the 75-country pause, in effect from 21 January 2026.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="world" data-source="worldwide"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="1"></i>75 pause countries</span><span><i class="av-sw" data-swatch="0"></i>All other nationals</span></div>
+      </div>
+      <div class="av-card" id="fy-card">
+        <h3>London over 10 fiscal years</h3>
+        <p class="av-muted">Two different counts: every immigrant visa London issued, and UK-born immediate relatives at any embassy.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="fy" data-source="london_fy"></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>Issued at London, all immigrant visas</span><span><i class="av-sw av-line" data-swatch="1"></i>UK-born immediate relatives, worldwide</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-tracker">
+    <div class="av-sec-head"><h2>Do members' waits match USCIS?</h2><p class="av-src"><span class="av-tag">Members + USCIS + State Department</span><a href="/data/tracker-vs-uscis">Comparison page</a></p></div>
+    <div class="av-grid">
+      <div class="av-card av-wide" id="waits-card">
+        <h3>Months from filing to I-130 approval, member by member</h3>
+        <p class="av-muted">Each dot is one member, by approval month. Steps show each quarter's median. Dashed tracker steps have fewer than 10 members.</p>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_waits tracker_quarters uscis_median"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>One member</span><span><i class="av-sw av-line" data-swatch="0"></i>Tracker median</span><span><i class="av-sw av-line" data-swatch="1"></i>USCIS median, all immediate relatives</span></div>
+      </div>
+      <div class="av-card" id="coverage-card">
+        <h3>How much of London the tracker sees</h3>
+        <p class="av-muted">Spouse visas London issued, against approvals reported to the tracker. The State Department has not published months after February 2026.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="coverage" data-source="coverage"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="muted"></i>Issued at London</span><span><i class="av-sw" data-swatch="0"></i>Reported to the tracker</span></div>
+      </div>
+      <div class="av-card" id="cats-card">
+        <h3>Who the visa is for: members vs all of London</h3>
+        <p class="av-muted">Share of each group. London counts run <span data-draw="cell" data-source="london_visa_categories" data-field="from_month" data-row="0">–</span> to <span data-draw="cell" data-source="london_visa_categories" data-field="to_month" data-row="0">–</span>.</p>
+        <div class="av-chart av-h180 dash-skeleton" data-draw="cats" data-source="category_shares"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Members</span><span><i class="av-sw" data-swatch="1"></i>All London family visas</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="av-sec" id="sec-ukborn">
+    <div class="av-sec-head"><h2>UK-born green card holders and new citizens</h2><p class="av-src"><span class="av-tag">DHS</span><a href="/data/uk-born">UK-born page</a></p></div>
+    <p class="av-muted">DHS counts people by country of birth, wherever they applied, rounded to the nearest 10. Fiscal years run October to September.</p>
+    <div class="av-grid">
+      <div class="av-card" id="uk-years-card">
+        <h3>UK-born new green cards and new citizens</h3>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="uk-years" data-source="uk_yearly"></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>New green card holders</span><span><i class="av-sw av-line" data-swatch="1"></i>New US citizens</span></div>
+      </div>
+      <div class="av-card" id="uk-cats-card">
+        <h3>How they qualified, fiscal year 2024</h3>
+        <p class="av-muted">Share of new green cards by route: UK-born against everyone.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>UK-born</span><span><i class="av-sw" data-swatch="1"></i>Everyone</span></div>
+      </div>
+      <div class="av-card av-wide" id="states-card">
+        <h3>Where they settle: share by state</h3>
+        <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards.</p>
+        <div class="av-chart av-h360 dash-skeleton" data-draw="states" data-source="state_shares"></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Tracker members</span><span><i class="av-sw" data-swatch="1"></i>UK-born new green cards</span></div>
+      </div>
+    </div>
+  </section>
+
+    <section class="av-sec" id="notes" aria-labelledby="notes-hd">
+    <div class="av-sec-head"><h2 id="notes-hd">Sources and how to read these figures</h2></div>
+    <ul class="av-foot">
+      <li>Member figures come live from the American Visa Guide tracker, worked out at <time id="dash-generated">load time</time>. The server sends this page counts and medians only; it never sends names, emails or notes.</li>
+      <li>Official figures come live from the site's copy of USCIS quarterly I-130 reports, State Department monthly and annual visa reports, and the DHS Yearbook of Immigration Statistics 2024. <a href="/data/methodology">Methodology</a> says how each is collected.</li>
+      <li>Escalation figures come from approval posts in the Track My Visa Discord, read and coded by American Visa Guide on 4 December 2026. Track My Visa didn't supply them.</li>
+      <li>Median: half of cases took less time, half took more. Waits in months use months of 30.4 days.</li>
+      <li>Data set: Saxon, E. D. (2026). US Embassy London family immigrant visa timelines: community statistics and official figures. American Visa Guide. <a href="https://doi.org/10.5281/zenodo.24757256">doi.org/10.5281/zenodo.24757256</a>. CC BY 4.0. Not legal advice.</li>
+    </ul>
+  </section>
+</div>
+
+<!-- fair:cite -->
+<div class="container">
+<div class="dsx-how">
+  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). US Embassy London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://doi.org/10.5281/zenodo.24757256</p>
+  <p>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. <a href="https://doi.org/10.5281/zenodo.24757256">Download the CSV files and data dictionary on Zenodo</a>. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
+</div>
+</div>
+<!-- /fair:cite -->
+</main>
+
+  <div id="footer-placeholder"></div>
+
+  <script src="/js/env.js?v=20260609"></script>
+  <script src="/js/main.js?v=20261202a"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="/js/dashboard.js?v=20261209a" defer></script>
+</body>
+</html>
