@@ -167,6 +167,31 @@ test('each data page has valid Dataset or catalog JSON-LD and a cite note', () =
   }
 });
 
+// Google Search Console flags any Dataset node, nested ones included, that lacks
+// description (critical), license or creator.
+test('every Dataset node, including catalog entries, has description, license and creator', () => {
+  const datasets = (node, out = []) => {
+    if (Array.isArray(node)) node.forEach(n => datasets(n, out));
+    else if (node && typeof node === 'object') {
+      if (node['@type'] === 'Dataset') out.push(node);
+      Object.values(node).forEach(v => datasets(v, out));
+    }
+    return out;
+  };
+  let seen = 0;
+  for (const url of Object.keys(META.pages)) {
+    const m = read(pageFile(url)).match(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/);
+    for (const d of datasets(JSON.parse(m[1]))) {
+      seen++;
+      const label = `${url}: ${d.name}`;
+      assert.ok(d.description && d.description.length >= 50 && d.description.length <= 5000, `${label}: description 50-5000 chars`);
+      assert.equal(d.license, 'https://creativecommons.org/licenses/by/4.0/', `${label}: license`);
+      assert.ok(Array.isArray(d.creator) && d.creator.length > 0 && d.creator.every(c => c.name), `${label}: creator`);
+    }
+  }
+  assert.ok(seen >= 14, `expected the 7 catalog entries and 7 page datasets, saw ${seen}`);
+});
+
 test('the methodology page is in the sitemap, the data sidebar and the footer', () => {
   assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/data\/methodology<\/loc>/);
   assert.match(read('public/js/section-nav.js'), /href: '\/data\/methodology'/);
