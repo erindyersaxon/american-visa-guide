@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-08T18:56:50.256Z",
+  "lastRun": "2026-12-09T21:32:45.623Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
-      "fetched": 62,
+      "lastOk": "2026-12-09T21:32:45.623Z",
+      "fetched": 58,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 3
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +52,76 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-08T18:56:50.256Z",
+      "lastOk": "2026-12-09T21:32:45.623Z",
       "fetched": 20,
       "queued": 1
     }
   },
   "items": [
+    {
+      "id": "adc3318dbc",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Memorandum & Opinion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-150",
+      "summary": "Memorandum & Opinion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-09T21:32:45.623Z"
+    },
+    {
+      "id": "11d1f4b5f3",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-08",
+      "title": "CLINIC v. Rubio: Letter",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-149",
+      "summary": "Letter Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.149.0.pdf",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-09T21:32:45.623Z"
+    },
+    {
+      "id": "d7a52cad9d",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-08",
+      "title": "CLINIC v. Rubio: Letter",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-148",
+      "summary": "Letter Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.148.0.pdf",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-09T21:32:45.623Z"
+    },
+    {
+      "id": "3f8c25c77a",
+      "status": "pending",
+      "source": "cl-rulings",
+      "sourceName": "CourtListener",
+      "type": "official",
+      "date": "2026-12-08",
+      "title": "Doe v. Rubio",
+      "url": "https://www.courtlistener.com/opinion/11425872/doe-v-rubio/",
+      "summary": "District Court, District of Columbia: the process to apply for an Afghan Special Immigrant Visa under the Afghan Allies Protection Act. Id",
+      "matched": [
+        "court search"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-09T21:32:45.623Z"
+    },
     {
       "id": "4983ce485e",
       "status": "pending",
