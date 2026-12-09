@@ -16,6 +16,9 @@
   --av-members-bg: var(--members-bg);
   --av-official: var(--official);
   --av-warn-mark: var(--warning);
+  --av-alert: var(--color-danger);
+  --av-alert-bg: var(--color-danger-bg);
+  --av-alert-line: var(--color-danger-line);
   /* Outcome marks: green for 221(g) later approved, orange for not yet. */
   --color-ok: #2e7d4f;
   --color-warn: #d9822b;
@@ -108,3 +111,9 @@
 .avd-pill__v.dash-skeleton:empty { min-width: 5ch; }
 .avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
 @media (max-width: 639px) { .avd-pill { max-width: none; } }
+
+/* Current-wait row under the drops chart. Neutral until the wait passes the
+   longest gap on record, then the site's danger colours. */
+.avd-alert { margin-top: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); border: 1px solid var(--color-border-mid); border-left-width: 4px; border-radius: var(--cds-radius); background: var(--color-tint); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.avd-alert p + p { margin-top: 2px; }
+.avd-alert--over { border-color: var(--av-alert-line); border-left-color: var(--av-alert); background: var(--av-alert-bg); color: var(--av-alert); }
