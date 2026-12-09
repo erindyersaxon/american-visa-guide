@@ -1,0 +1,208 @@
+# Interview reintegration: design
+
+**Date:** 9 December 2026
+**Status:** Draft for Erin's review. Nothing built.
+**Scope:** every page a reader uses from the interview letter to the passport coming back: `/interview` and its 13 pages, Stages 4 to 7 of the Guide, the interview tools on `/tools`, and the shared nav (`js/nav.js`, `js/section-nav.js`).
+**Rules applied:** `docs/style-guide.md`, `docs/site-labels.md`, `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `SITE_ARCHITECTURE_REVIEW.md` (F1 to F15), `INTERVIEW_NAVIGATION_REVIEW.md`.
+
+## 1. Recommendation
+
+Fold the interview hub back into the Guide. Stage 6 becomes the interview's home page and gains child pages, the way Stage 1 and Stage 2 already work. Stage 7 gains the 221(g) and administrative processing pages as its children. `/interview` redirects to Stage 6. The top-nav item "Interview" stays and points at Stage 6.
+
+The reader then gets one sidebar, one action list and one order to read things in: prepare, the day, after.
+
+## 2. What goes wrong today
+
+The September review built `/interview` as a router for five situations. It did its job during the cancellations. The architecture review (F2) then flagged the cost: the site has two interview homes, and each one hides half the material.
+
+| Problem | Evidence | Rule it breaks |
+|---|---|---|
+| Two sidebars for one task | Stage 6 shows the Guide sidebar, which lists only "Interview: start here" and "Avoiding a 221(g)" under Related. The 13 interview pages show the Interview sidebar, which lists Stages 6 and 7 but not Stage 4 (letter) or Stage 5 (medical), where the binder and date work starts. | Consistency (Nielsen heuristic 4); one local nav per task (F2) |
+| Two action lists that disagree | The hub's "First interview" list has six steps and starts with the public charge statement. Stage 6's action list has five items and leaves the statement out. A reader who follows only Stage 6 misses the step the hub calls most likely to cause a 221(g). | One canonical home per fact (`STAGE_PAGE_RESTRUCTURE.md`, C2) |
+| Stage 6 is too long | 5,889 words. The style guide splits any page section past five H3s or about 1,200 words (H2). | Page length rule |
+| 221(g) content spans two phases on one page | `/interview/221g` (3,799 words) mixes prevention, which the reader needs weeks before, with resolution, which they need after the window. | Lead with the answer for the reader's stage (style guide §1) |
+| Interview tools sit in three places | `/tools/checklist-binder`, `/tools/checklist-interview` under Tools; `/interview/dates`, `/interview/day-sheet`, `/interview/templates`, `/interview/questions` under Interview; `/public-charge/statement` under Public charge. Breadcrumbs and sidebars change as the reader moves between them. | Pages live under their section's address (site-labels) |
+| Time-bound content in a permanent spot | The hub's "Rescheduled interview" block and the nav banner (`nav.js:22`) still describe the August to October 2026 cancellations. | Review triggers (style guide §7) |
+
+## 3. Options considered
+
+**A. Reintegrate into the Guide (recommended).** Stage 6 becomes the parent page. Interview pages become Stage 6 or Stage 7 children. One sidebar, one breadcrumb trail, one action list. Cost: about 20 redirects and a one-time anchor map.
+
+**B. Keep `/interview` as its own section and widen its sidebar to Stages 4 to 7.** Cheaper to build. It keeps two parallel homes for Stage 6 content, so the action-list drift in §2 returns with every edit.
+
+Option A matches the architecture review's own suggestion (F2, option b) and the Stage 1 pattern readers already use.
+
+## 4. New structure
+
+### 4.1 Guide sidebar, Stages 4 to 7
+
+```
+4: Interview letter (IL) received
+5: Medical exam
+6: Embassy interview                    /guide/interview
+     Prepare for your interview         /guide/interview/prepare
+     Interview questions                /guide/interview/questions
+     On the day                         /guide/interview/on-the-day
+     Called back to interview           /guide/interview/reinterview
+7: After the interview                  /guide/after-interview
+     Handed a 221(g)                    /guide/after-interview/221g
+     Administrative processing          /guide/after-interview/administrative-processing
+```
+
+Under "Related", the sidebar keeps cross-stage topics: Public charge, Petitioner domicile, Tools, Glossary.
+
+The child-page labels describe the reader's situation, matching "If your I-130 is delayed" and "If you get an RFE" in Stage 1.
+
+### 4.2 Stage 6 overview: `/guide/interview`
+
+Target: under 1,500 words. It replaces both the hub and the top of today's Stage 6.
+
+```
+Home › Guide › Embassy interview
+H1  Stage 6: Embassy interview
+    Last reviewed · Last updated · What changed
+[London live notice]
+
+You are here     You have an interview date.
+What happens     A consular officer checks your case against CEAC and decides it at the window.
+Do this first    Send your public charge statement 5 working days before.
+
+H2  Which of these is you?
+    I have my first interview date          → Your interview countdown (#countdown)
+    I've been called back after a 221(g)    → Called back to interview
+    My date moved                           → Prepare › If your date moves
+    I was just handed a 221(g)              → Stage 7 › Handed a 221(g)
+    I'm waiting after my interview          → Stage 7
+
+H2  Your interview countdown              (id="countdown"; the action list)
+    | When                     | Do this                                  | Tool                    |
+    | As soon as the IL lands  | Book the medical; start your binder       | Binder layout           |
+    | Once you know the date   | Check statement deadline, medical window  | Date checker            |
+    | 5 working days before    | Send the public charge statement          | Statement builder       |
+    | Last week                | Every financial document in CEAC; rehearse| Interview checklist, Question bank |
+    | Night before             | Pack; print the day sheet                 | Interview-day sheet     |
+    | On the day               | South Pavilion, 30 to 45 minutes early    | None                    |
+    | After                    | Passport by courier, or a 221(g)          | Stage 7                 |
+
+H2  Tools for this stage                   (existing component; RELATED_TOOLS)
+H2  Before you move on                      (existing component)
+H2  Notes
+```
+
+The countdown table becomes the one action list for the interview. It keeps the Beneficiary / Petitioner / Either tags and the Public charge and Domicile thread tags the stage pages already use. Each row links to the child page that holds the detail. The hub's six steps and Stage 6's five items merge here, so the statement step appears once.
+
+Every timing in the table already appears on the site: 5 working days (`/public-charge`), 30 to 45 minutes (Stage 6 arrival), 6-month medical window (Stage 5 `#medical-validity`). The table adds no new figures.
+
+### 4.3 Stage 6 children
+
+Each child gets the article layout, a breadcrumb `Home › Guide › Embassy interview › …`, the right rail and a previous/next pager in countdown order.
+
+**Prepare for your interview** (`/guide/interview/prepare`). The weeks before. H2s in the order the reader does them:
+
+1. Build your binder (summary; the layout lives at `/tools/checklist-binder`)
+2. Check your dates (statement deadline, medical, passport, ACRO; links the date checker)
+3. Send your public charge statement 5 working days before (summary; the detail stays on `/public-charge`)
+4. Put every financial document in CEAC (from `/interview/221g` "The most common cause: money" and "Prevent it")
+5. If you had no document check (from hub and Stage 5)
+6. If your work is technical or scientific (from the hub; links the history worksheet)
+7. If your date moves (from the hub's rescheduled block, cut to the rules that outlast the 2026 cancellations: confirm by reply, never move earlier in AIS, the GDIT address, medical validity)
+
+**Interview questions** (`/guide/interview/questions`). Today's question bank, plus Stage 6's "What officers assess" and "Common interview questions" sections. The bank keeps its filters, flashcards and `?theme=` / `?cat=` deep links.
+
+**On the day** (`/guide/interview/on-the-day`). Stage 6's Arrival, What to bring and Interview structure, then Community interview experiences with the post-worksheet accounts first. Links the day sheet and the interview checklist at the top.
+
+**Called back to interview** (`/guide/interview/reinterview`). Today's `/interview/reinterview`, unchanged in content.
+
+### 4.4 Stage 7 and its children
+
+**Stage 7 overview** (`/guide/after-interview`) keeps its current content and absorbs "221(g) vs 212(a)(4) vs administrative processing vs visa refused" into Possible outcomes, so the reader sorts their result on one page.
+
+**Handed a 221(g)** (`/guide/after-interview/221g`). From `/interview/221g`: What a 221(g) is, The green sheet, The public charge box, If you already have a 221(g), the one-year clock. Links green sheet triage at the top.
+
+**Administrative processing** (`/guide/after-interview/administrative-processing`). Today's page, plus the AP section from `/interview/221g`.
+
+`/interview/221g` stops existing as a page. Its prevention half goes to Prepare and its resolution half to Stage 7. A small anchor map (`public-charge-anchors.js` is the template) sends every old `#anchor` to its new home.
+
+### 4.5 Cross-stage topics
+
+| Page | Now | Proposed | Why |
+|---|---|---|---|
+| Public charge and its 8 children | `/public-charge/*` | No change | Already a cross-stage topic with its own sidebar (architecture step 7) |
+| Petitioner domicile | `/interview/221g/domicile` | `/guide/domicile` | Its "When to do what" table runs from Stage 1 to Stage 9, so it belongs to no single stage |
+| Visa pause ruling | `/interview/visa-pause` | Decision needed (§8) | A record of the 21 August 2026 ruling, not a step |
+
+### 4.6 Tools
+
+Tools move under `/tools`, so every tool shares one breadcrumb and the left-sidebar layout (style guide §2, D1). Saved ticks key on checklist id, not address, so readers lose nothing.
+
+| Tool | Now | Proposed | Countdown row |
+|---|---|---|---|
+| Interview binder layout | `/tools/checklist-binder` | No change | As soon as the IL lands |
+| Interview date checker | `/interview/dates` | `/tools/interview-dates` | Once you know the date |
+| Statement builder | `/public-charge/statement` | No change | 5 working days before |
+| Interview day checklist | `/tools/checklist-interview` | No change | Last week |
+| Interview-day sheet | `/interview/day-sheet` | `/tools/interview-day-sheet` | Night before |
+| Interview email templates | `/interview/templates` | `/tools/interview-emails` | Any time |
+| Green sheet triage | `/interview/221g/green-sheet` | `/tools/green-sheet` | After |
+| 15-year history worksheet | `/interview/221g/history-worksheet` | `/tools/history-worksheet` | Prepare, or after a request |
+
+The question bank moves into the Guide (§4.3) because most of its value sits in the officer context around the questions.
+
+The `/tools` page keeps its "use this first / in the last week / the night before" labels. Its Stage 6 and Stage 7 groups link to the new Stage 6 overview in place of "Interview: start here".
+
+## 5. Navigation changes
+
+| Place | Change |
+|---|---|
+| Top nav | "Interview" stays and points at `/guide/interview`. `ACTIVE_MAP` lights it for `/guide/interview*` and `/guide/after-interview*`; the rest of `/guide` lights "Guide". |
+| `site-labels.md` | Interview row: URL becomes `/guide/interview`. Drop the "Interview hub and its pages" wording. |
+| Guide sidebar | Children as in §4.1. Remove "Interview: start here" and "Avoiding a 221(g)" from Related. |
+| Interview sidebar | Delete the `interview` entry in `SECTIONS`. |
+| `RELATED_TOOLS` | Re-key the moved pages. The Stage 6 overview lists the tools in countdown order. |
+| Homepage stage picker | Its interview shortcuts point at Stage 6 situation anchors. |
+| Nav banner (`nav.js:22`) | Retire, or rewrite without "September". The live notice on Stages 3 to 7 already covers London changes. |
+| Live notice (D3) | Mounts on Stages 3 to 7 only; drop `/interview` from the list and from `style-decisions.test.js`. |
+
+## 6. Redirects
+
+Every move gets a permanent redirect in `vercel.json`, with and without `.html`, and a row in `scripts/url-map.json`. The inbound link counts below come from `public/**/*.html` today; external links from Reddit and Facebook will rely on the redirects.
+
+| Old | New | Internal links today |
+|---|---|---|
+| `/interview` | `/guide/interview` (hub anchors mapped by script) | 32 |
+| `/interview/221g` | `/guide/after-interview/221g`, with an anchor map for prevention anchors to `/guide/interview/prepare` | 48 |
+| `/interview/221g/domicile` | `/guide/domicile` | 23 |
+| `/interview/reinterview` | `/guide/interview/reinterview` | 19 |
+| `/interview/221g/administrative-processing` | `/guide/after-interview/administrative-processing` | 16 |
+| `/interview/questions` | `/guide/interview/questions` (query string kept) | 14 |
+| `/interview/dates`, `/day-sheet`, `/templates`, `/221g/green-sheet`, `/221g/history-worksheet` | `/tools/…` per §4.6 | 67 |
+
+Anchors on today's Stage 6 (`#arrival`, `#what-to-bring`, `#structure`, `#questions`, `#community`, `#officers`) redirect to the matching child page by script, as `public-charge-anchors.js` does.
+
+## 7. Build order
+
+Each phase ships on its own, passes `npm test`, and leaves no broken link.
+
+| Phase | Work | Readers notice |
+|---|---|---|
+| 1 | Split Stage 6 into overview plus Prepare, Questions, On the day. Merge the two action lists into the countdown. Anchor map for old Stage 6 anchors. | Shorter Stage 6; one action list |
+| 2 | Move re-interview, 221(g) and administrative processing into the Guide. Retire `/interview/221g`. Domicile to `/guide/domicile`. | Before and after content separated |
+| 3 | Move tools under `/tools`. Redirect `/interview`. Update nav, labels, sidebars, `RELATED_TOOLS`, sitemap, homepage, tests (`breadcrumbs`, `section-nav`, `style-decisions`, `homepage`). | One sidebar throughout |
+| 4 | Retire or rewrite time-bound reschedule content and the nav banner. Settle the visa pause page. | Less stale text |
+
+Phase 1 alone fixes the missing statement step and the page length. Phases 2 and 3 carry the redirect risk, so they go after Erin has seen Phase 1 live.
+
+## 8. Decisions for Erin
+
+1. **Top-nav label.** Keep "Interview" as a shortcut into the Guide (recommended: it keeps a one-tap route to the stage with the highest stakes), or remove it and rely on Guide ▾.
+2. **Rescheduled-interview content.** Cut it to the lasting rules in Prepare (recommended), or keep the full 2026 block until London confirms rebooking has finished.
+3. **Visa pause ruling page.** Move it under Called back to interview as a child, move it to News as a dated record, or leave it at its current address with a breadcrumb into the Guide.
+4. **Analytics check.** If Vercel Analytics shows heavy direct traffic to `/interview`, keep the address as a redirect indefinitely and say so in `url-map.json`.
+
+## 9. Principles behind the choices
+
+- **One local nav per task.** Nielsen Norman Group, "Local navigation" and Nielsen heuristic 4 (consistency and standards). The current split shows a different sidebar depending on which interview page the reader lands on.
+- **Content ordered by the reader's sequence.** GOV.UK Service Manual, "Structuring content as a step by step". The countdown orders tasks by when the reader does them.
+- **Page length and splitting.** `EDITORIAL_STANDARDS_REVIEW.md` H2; `docs/style-guide.md` §3.
+- **One canonical home per fact.** `STAGE_PAGE_RESTRUCTURE.md` C2. The merged action list removes the drift in §2.
+- **Address follows hierarchy.** `docs/site-labels.md`; `SITE_ARCHITECTURE_REVIEW.md` F3.
