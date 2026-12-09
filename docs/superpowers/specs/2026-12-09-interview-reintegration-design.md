@@ -1,7 +1,7 @@
 # Interview reintegration: design
 
 **Date:** 9 December 2026
-**Status:** Decisions settled 9 December 2026 (§8). Phases 1 and 2 built 9 December 2026 (§10, §11). Phases 3 and 4 not started.
+**Status:** Decisions settled 9 December 2026 (§8). All four phases built 9 December 2026 (§10 to §12).
 **Scope:** every page a reader uses from the interview letter to the passport coming back: `/interview` and its 13 pages, Stages 4 to 7 of the Guide, the interview tools on `/tools`, and the shared nav (`js/nav.js`, `js/section-nav.js`).
 **Rules applied:** `docs/style-guide.md`, `docs/site-labels.md`, `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `SITE_ARCHITECTURE_REVIEW.md` (F1 to F15), `INTERVIEW_NAVIGATION_REVIEW.md`.
 

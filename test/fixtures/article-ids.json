@@ -82,8 +82,12 @@
   "guide/delayed-i130/mandamus.html": [
     "nav-placeholder",
     "main",
+    "notice",
     "contents",
+    "what-it-does",
+    "trac",
     "steps",
+    "cover-sheet",
     "risks",
     "sources",
     "page-history",

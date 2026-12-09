@@ -22,7 +22,7 @@ const PAGES = ['tools/green-sheet',
 const TOOL_PAGES = ['tools/green-sheet', 'tools/history-worksheet', 'tools/interview-dates', 'tools/interview-day-sheet',
   'tools/interview-emails', 'public-charge/statement'].map(p => `${p}.html`);
 const STYLE_BLOCK_PAGES = ['tools/history-worksheet', 'tools/interview-day-sheet',
-  'guide/delayed-i130/mandamus', 'public-charge/statement'].map(p => `${p}.html`);
+  'public-charge/statement'].map(p => `${p}.html`);
 const OLD = ['eyebrow', 'lead', 'table-wrap', 'stage-card', 'stage-head', 'stage-pill', 'stage-title'];
 const TOOL_CLASSES = ['tool', 'field', 'field-row', 'check', 'btn', 'results', 'output'];
 
