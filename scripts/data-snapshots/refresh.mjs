@@ -31,6 +31,8 @@ export const PAGES = [
   'data/wait-times.html', 'data/interview-letters.html', 'data/interviews.html',
   // Official pages: test/av-charts.test.js checks each snapshot against the page's own tables.
   'data/uk-born.html', 'data/family-visas.html', 'data/i130-us.html',
+  // Member page whose tables are written out in full: test/av-charts.test.js checks them too.
+  'data/escalations.html',
 ];
 const API = 'https://www.americanvisaguide.com/api/dashboard';
 const TAG = /(<script type="application\/json" id="av-snapshot"([^>]*)>)([\s\S]*?)(<\/script>)/;

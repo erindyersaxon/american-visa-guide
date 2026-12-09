@@ -68,10 +68,10 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 
 test('every data-mark colour has 3:1 contrast on white', () => {
   const ds = read('css/data-section.css');
-  for (const name of ['members', 'official', 'official-secondary', 'warning', 'approved-later', 'refused']) {
+  for (const name of ['members', 'members-1', 'members-2', 'members-3', 'members-4', 'official', 'official-secondary', 'warning', 'approved-later', 'refused']) {
     let m = ds.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6}|var\\(--[a-z-]+\\))'));
-    // A mark may point at a tokens.css colour; resolve it there.
-    if (m && m[1].startsWith('var(')) m = read('css/tokens.css').match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})'));
+    // A mark may point at another mark here or at a tokens.css colour; resolve it.
+    if (m && m[1].startsWith('var(')) m = ds.match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})')) || read('css/tokens.css').match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})'));
     assert.ok(m, `--${name} is defined`);
     assert.ok(contrast(m[1], '#FFFFFF') >= 3, `--${name} ${m[1]}: ${contrast(m[1], '#FFFFFF').toFixed(2)}:1`);
   }
@@ -157,4 +157,67 @@ test('official page snapshots match the tables on each page', () => {
   }
   const median = JSON.parse(read('data/family-visas.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.london_median;
   assert.match(read('data/family-visas.html'), new RegExp(`a median of ${median} spouse visas a month`), 'prose median matches the snapshot');
+});
+
+// Escalations are tracker data: the four-step teal scale only, with a hollow
+// "no escalation" mark, and no brown, navy or purple anywhere.
+test('escalation charts use the members teal scale only', () => {
+  const i = js.indexOf('// ---------- Escalations ----------'), j = js.indexOf("dash.draw('esc-used'", i);
+  const esc = js.slice(i, j);
+  for (const name of ['esc-monthly', 'esc-same', 'esc-ecdf']) assert.match(esc, new RegExp(`dash.draw\\('${name}'`), name);
+  assert.doesNotMatch(esc, /AV\.C\(\d|official|#[0-9A-Fa-f]{3,6}\b/, 'no palette index, official colour or hex');
+  for (const k of ['m2', 'm3', 'm4']) assert.match(esc, new RegExp(`AV\\.C\\('${k}'\\)`), k);
+  assert.match(esc, /AV\.C\('m1'\), hollow: true/, 'no escalation is hollow');
+  const palette = js.match(/colors: \[([^\]]*)\]/)[1];
+  assert.doesNotMatch(palette, /#/, 'the numbered palette holds teal tokens, not hex');
+  assert.match(palette, /^'var\(--av-members[^']*'(, 'var\(--av-members-\d\)')*$/, 'the numbered palette is teal only');
+  for (const [file, from] of [['data/escalations.html', 'id="mix"'], ['data/dashboard.html', 'id="sec-escalations"']]) {
+    const html = read(file);
+    const sec = html.slice(html.indexOf(from), html.indexOf(file.includes('dashboard') ? '</section>' : 'id="not-approval"', html.indexOf(from)));
+    assert.doesNotMatch(sec, /data-swatch="\d/, `${file}: legends name the scale steps`);
+    assert.match(sec, /av-sw--hollow/, `${file}: hollow key for no escalation`);
+  }
+  const page = read('data/escalations.html');
+  assert.doesNotMatch(page, /const MONTHLY|--s-(none|other|dl|wom)/, 'the old inline charts and colours are gone');
+  for (const d of ['esc-monthly', 'esc-same', 'esc-ecdf', 'esc-used']) assert.match(page, new RegExp(`data-draw="${d}"`), d);
+});
+
+test('escalations spells out USCIS and RFE before using them', () => {
+  const text = read('data/escalations.html').split('<main')[1].replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+  for (const [abbr, full] of [['USCIS', 'U.S. Citizenship and Immigration Services (USCIS)'], ['RFE', 'Request for Evidence (RFE)']]) {
+    const first = text.search(new RegExp(`\\b${abbr}\\b`));
+    assert.ok(first > 0, abbr);
+    assert.equal(text.indexOf(full) + full.length - abbr.length - 1, first, `${abbr} is spelled out on first use`);
+  }
+});
+
+test('escalations snapshot matches the tables on the page', () => {
+  const html = read('data/escalations.html');
+  const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+  const rows = (id) => {
+    const t = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</table>', html.indexOf(`id="${id}"`)));
+    return [...t.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].filter((m) => m[1].includes('<td')).map((m) => [...m[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((x) => x[1]));
+  };
+  const num = (v) => Number(String(v).match(/[\d.]+/)[0]);
+  const mix = rows('table-mix');
+  assert.equal(mix.length, snap.esc_monthly.length);
+  snap.esc_monthly.forEach((m, i) => {
+    const v = ['no_escalation', 'inquiries_expedite_review', 'demand_letter', 'writ_of_mandamus'].map((k) => +m[k]);
+    assert.equal(num(mix[i][1]), v.reduce((a, b) => a + b), `${m.month} total`);
+    v.forEach((x, j) => assert.equal(num(mix[i][j + 2]), x, `${m.month} column ${j + 2}`));
+  });
+  for (const r of rows('table-same')) {
+    const med = snap.same_queue_medians.find((m) => m.most_formal_step === r[0]);
+    assert.ok(med, r[0]);
+    assert.equal(num(r[1]), med.members, `${r[0]} people`);
+    assert.equal(num(r[1]), snap.esc_same.filter((d) => d.most_formal_step === r[0]).length, `${r[0]} dots`);
+    assert.equal(num(r[2]), med.median_months, `${r[0]} median`);
+  }
+  const days = (s) => snap.esc_days.filter((d) => d.step === s).map((d) => +d.days_to_approval);
+  const lag = rows('table-lag').filter((r) => /^\d/.test(r[0]));
+  for (const r of lag) {
+    const [a, b] = r[0].split('–').map(Number), lo = a === 1 ? 0 : a;
+    assert.equal(+r[1], days('Demand letter').filter((v) => v >= lo && v <= b).length, `demand letter ${r[0]}`);
+    assert.equal(+r[2], days('Writ of mandamus').filter((v) => v >= lo && v <= b).length, `writ ${r[0]}`);
+  }
 });

@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210a">
-  <link rel="stylesheet" href="/css/av-charts.css?v=20261210e">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
+  <link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
   <link rel="stylesheet" href="/css/dashboard.css?v=20261210c">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
@@ -155,8 +155,8 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="esc-monthly-card">
         <h3>Share of each month's approvals, by most formal step</h3>
-        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-monthly" data-source="esc_monthly"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="3"></i>No escalation mentioned</span><span><i class="av-sw" data-swatch="2"></i>Inquiries, expedite or review</span><span><i class="av-sw" data-swatch="1"></i>Demand letter</span><span><i class="av-sw" data-swatch="0"></i>Writ of mandamus</span></div>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="esc-monthly" data-source="esc_monthly" data-counts="true"></div>
+        <div class="av-legend"><span><i class="av-sw av-sw--hollow"></i>No escalation mentioned</span><span><i class="av-sw" data-swatch="m2"></i>Inquiries, expedite or review</span><span><i class="av-sw" data-swatch="m3"></i>Demand letter</span><span><i class="av-sw" data-swatch="m4"></i>Writ of mandamus</span></div>
         <p class="av-note">Before August the approvals template didn't ask about escalation, so "no escalation mentioned" in those months may include people who escalated.</p>
       </div>
       <div class="av-card" id="esc-same-card">
@@ -165,10 +165,10 @@
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-same" data-source="esc_same same_queue_medians"></div>
       </div>
       <div class="av-card" id="esc-ecdf-card">
-        <h3>Share approved within N days of escalating</h3>
+        <h3>Share approved within a given number of days of escalating</h3>
         <p class="av-muted">Counted from the day the letter went out or the lawsuit was filed.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-ecdf" data-source="esc_days"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="1"></i>Demand letter, no lawsuit</span><span><i class="av-sw av-line" data-swatch="0"></i>Writ of mandamus</span></div>
+        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="m3"></i>Demand letter, no lawsuit</span><span><i class="av-sw av-line av-line--dash" data-swatch="m4"></i>Writ of mandamus (dashed)</span></div>
       </div>
       <div class="av-card av-wide" id="esc-used-card">
         <h3>Steps people mentioned, August to December</h3>
@@ -296,6 +296,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261210e" defer></script>
+  <script src="/js/av-charts.js?v=20261210g" defer></script>
 </body>
 </html>
