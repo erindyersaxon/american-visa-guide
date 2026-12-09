@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261208white">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210a">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
+<link rel="stylesheet" href="/css/av-charts.css?v=20261210e">
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -166,22 +167,24 @@
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">London and worldwide family visa data</h1>
         <p class="dsx-source">From State Department monthly and annual reports. The latest covers February 2026.</p>
+        <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
 
       </div>
     </section>
 
     <!-- London: IR1 and CR1 visas issued each month, from data/official-stats/london_issuances.csv -->
-    <section class="content-section" aria-labelledby="london-visas-hd">
+    <section class="content-section av-charts" aria-labelledby="london-visas-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="london-visas-hd">Spouse visas issued in London</h2>
           <p class="section-hd__sub">IR1 and CR1 visas the US Embassy London issued each month, October 2023 to February 2026.</p>
         </div>
         <p class="od-text">London issued a median of 128 spouse visas a month over these 29 months. The State Department hasn't published monthly figures for any month after February 2026 yet.</p>
-        <figure class="od-figure od-figure--wide">
-          <figcaption class="od-figcap">IR1 and CR1 visas issued in London each month, October 2023 to February 2026</figcaption>
-          <div class="od-chart" id="od-chart-london" role="group" aria-label="Bar chart of IR1 and CR1 visas issued in London each month, October 2023 to February 2026. A median of 128 a month, from 42 in July 2024 to 227 in January 2025, and 129 in February 2026. Every figure is in the table below."></div>
-        </figure>
+        <div class="av-card" id="od-chart-london">
+          <h3>IR1 and CR1 visas issued in London each month, October 2023 to February 2026</h3>
+          <div class="av-chart av-h240 dash-skeleton" data-draw="london" data-source="london_monthly london_median" data-aria="Stacked bar chart of IR1 and CR1 visas issued in London each month, October 2023 to February 2026. A median of 128 a month, from 42 in July 2024 to 227 in January 2025, and 129 in February 2026."></div>
+          <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>IR1</span><span><i class="av-sw" data-swatch="official2"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
+        </div>
         <details class="od-details">
           <summary>Show London's monthly figures as a table</summary>
           <div class="table-wrapper" role="region" aria-labelledby="od-london-cap" tabindex="0">
@@ -236,21 +239,18 @@
     </section>
 
     <!-- London over 10 years, from data/official-stats/rvo_fy2015_2024_london_and_uk_born.csv -->
-    <section class="content-section" id="london-trend" aria-labelledby="london-trend-hd">
+    <section class="content-section av-charts" id="london-trend" aria-labelledby="london-trend-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="london-trend-hd">London over 10 years</h2>
           <p class="section-hd__sub">Immigrant visas the US Embassy London issued each year, next to visas for husbands, wives, parents and children of U.S. citizens who were born in the UK, fiscal years 2015 to 2024.</p>
         </div>
         <p class="od-text">London issued 4,099 immigrant visas in fiscal year 2015. That fell to 2,299 in 2020, when routine visa services stopped during Covid, then rose to 4,755 in 2022. It has issued about 4,400 a year since, back to where it was before Covid. Visas for UK-born relatives of U.S. citizens haven&rsquo;t come back the same way: 1,895 in 2015 and 1,434 in 2024.</p>
-        <figure class="od-figure od-figure--wide">
-          <figcaption class="od-figcap">Immigrant visas each fiscal year, 2015 to 2024</figcaption>
-          <ul class="od-legend" aria-label="Legend">
-            <li><span class="od-swatch" style="background: var(--viz-s1);"></span>Issued at London, every kind of immigrant visa</li>
-            <li><span class="od-swatch" style="background: var(--viz-s2);"></span>UK-born husbands, wives, parents and children of U.S. citizens, at any embassy</li>
-          </ul>
-          <div class="od-chart" id="od-chart-trend" role="group" aria-label="Paired columns for each fiscal year from 2015 to 2024. Immigrant visas issued at London: 4,099 in 2015, a low of 2,299 in 2020, a high of 4,755 in 2022, and 4,369 in 2024. Visas for UK-born immediate relatives of U.S. citizens worldwide: 1,895 in 2015 and 1,434 in 2024. Every figure is in the table below."></div>
-        </figure>
+        <div class="av-card" id="od-chart-trend">
+          <h3>Immigrant visas each fiscal year, 2015 to 2024</h3>
+          <p class="av-muted">&#8220;London, all visas&#8221; is every kind of immigrant visa issued at London. &#8220;UK-born relatives&#8221; is UK-born husbands, wives, parents and children of U.S. citizens, at any embassy.</p>
+          <div class="av-chart av-h240 dash-skeleton" data-draw="fy" data-source="london_fy" data-aria="Two lines, one point for each fiscal year from 2015 to 2024. Immigrant visas issued at London: 4,099 in 2015, a low of 2,299 in 2020, a high of 4,755 in 2022, and 4,369 in 2024. Visas for UK-born immediate relatives of U.S. citizens worldwide: 1,895 in 2015 and 1,434 in 2024."></div>
+        </div>
         <ul class="od-list">
           <li><strong>The two counts measure different things.</strong> London&rsquo;s count is every immigrant visa it issued, family, work and diversity lottery, to anyone who applied there, whatever their nationality. The UK-born count is only husbands, wives, parents and children of U.S. citizens, by country of birth, at any U.S. embassy in the world.</li>
           <li><strong>Fiscal years</strong> run from October to September, so 2024 is October 2023 to September 2024.</li>
@@ -289,7 +289,7 @@
     </section>
 
     <!-- Worldwide: family-based visas by the 75 pause countries (moved from the old /data "National Picture" section) -->
-    <section class="content-section" id="worldwide-visas" aria-labelledby="worldwide-hd">
+    <section class="content-section av-charts" id="worldwide-visas" aria-labelledby="worldwide-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="worldwide-hd">Family visas issued worldwide</h2>
@@ -297,14 +297,12 @@
 
         <h3 class="od-h3">State Department: family-based immigrant visas issued</h3>
         <p class="od-text">Visas issued worldwide each month in classes IR1, CR1, IR2, CR2, IR5, F1, F2A, FX, F2B, F3 and F4, split by whether the applicant&rsquo;s nationality appears on the State Department&rsquo;s <a href="https://travel.state.gov/content/travel/en/News/visas-news/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-reliance.html" target="_blank" rel="noopener noreferrer">75-country pause list</a> (in effect from 21 January to 21 August 2026).</p>
-        <figure class="od-figure od-figure--wide">
-          <figcaption class="od-figcap">Family-based immigrant visas issued each month, August 2024 to February 2026</figcaption>
-          <ul class="od-legend" aria-label="Legend">
-            <li><span class="od-swatch" style="background: var(--viz-s2);"></span>Nationals of the 75 pause countries</li>
-            <li><span class="od-swatch" style="background: var(--viz-s1);"></span>All other nationals</li>
-          </ul>
-          <div class="od-chart" id="od-chart-visas" role="group" aria-label="Stacked bar chart of family-based immigrant visas issued worldwide each month, August 2024 to February 2026, split by nationals of the 75 pause countries and all other nationals. Pause-country visas fell to 372 in February 2026; all others were 21,849. Every figure is in the table below."></div>
-        </figure>
+        <div class="av-card" id="od-chart-visas">
+          <h3>Family-based immigrant visas issued each month, August 2024 to February 2026</h3>
+          <p class="av-muted">Shaded: months the 75-country pause was in effect.</p>
+          <div class="av-chart av-h240 dash-skeleton" data-draw="world" data-source="worldwide" data-aria="Stacked bar chart of family-based immigrant visas issued worldwide each month, August 2024 to February 2026, split by nationals of the 75 pause countries and all other nationals. Pause-country visas fell to 372 in February 2026; all others were 21,849."></div>
+          <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Nationals of the 75 pause countries</span><span><i class="av-sw" data-swatch="official2"></i>All other nationals</span></div>
+        </div>
         <ul class="od-list">
           <li><strong>Pause countries:</strong> 36% to 48% of all family-based visas in every month from August 2024 to December 2025. In February 2026 they received 372, against 16,663 in February 2025, a 98% fall.</li>
           <li><strong>Everyone else:</strong> 21,849 in February 2026, against 24,600 in February 2025, an 11% fall.</li>
@@ -386,6 +384,9 @@
 
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
-  <script src="/js/official-data-charts.js?v=20261204trend" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs; a test checks it against the tables on this page. -->
+  <script type="application/json" id="av-snapshot">{"as_of":"2026-12-09","data":{"london_fy":[{"fiscal_year":"2015","london_all_immigrant_visas":"4099","uk_born_immediate_relatives_worldwide":"1895"},{"fiscal_year":"2016","london_all_immigrant_visas":"4231","uk_born_immediate_relatives_worldwide":"1987"},{"fiscal_year":"2017","london_all_immigrant_visas":"3816","uk_born_immediate_relatives_worldwide":"1610"},{"fiscal_year":"2018","london_all_immigrant_visas":"3870","uk_born_immediate_relatives_worldwide":"1502"},{"fiscal_year":"2019","london_all_immigrant_visas":"3898","uk_born_immediate_relatives_worldwide":"1575"},{"fiscal_year":"2020","london_all_immigrant_visas":"2299","uk_born_immediate_relatives_worldwide":"1117"},{"fiscal_year":"2021","london_all_immigrant_visas":"2956","uk_born_immediate_relatives_worldwide":"1602"},{"fiscal_year":"2022","london_all_immigrant_visas":"4755","uk_born_immediate_relatives_worldwide":"1138"},{"fiscal_year":"2023","london_all_immigrant_visas":"4399","uk_born_immediate_relatives_worldwide":"1509"},{"fiscal_year":"2024","london_all_immigrant_visas":"4369","uk_born_immediate_relatives_worldwide":"1434"}],"london_median":128,"london_monthly":[{"month":"2023-10","spouse_visas":165,"ir1":89,"cr1":76},{"month":"2023-11","spouse_visas":141,"ir1":73,"cr1":68},{"month":"2023-12","spouse_visas":133,"ir1":68,"cr1":65},{"month":"2024-01","spouse_visas":165,"ir1":94,"cr1":71},{"month":"2024-02","spouse_visas":101,"ir1":62,"cr1":39},{"month":"2024-03","spouse_visas":134,"ir1":84,"cr1":50},{"month":"2024-04","spouse_visas":197,"ir1":108,"cr1":89},{"month":"2024-05","spouse_visas":133,"ir1":83,"cr1":50},{"month":"2024-06","spouse_visas":106,"ir1":67,"cr1":39},{"month":"2024-07","spouse_visas":42,"ir1":24,"cr1":18},{"month":"2024-08","spouse_visas":113,"ir1":56,"cr1":57},{"month":"2024-09","spouse_visas":127,"ir1":81,"cr1":46},{"month":"2024-10","spouse_visas":114,"ir1":68,"cr1":46},{"month":"2024-11","spouse_visas":134,"ir1":70,"cr1":64},{"month":"2024-12","spouse_visas":104,"ir1":69,"cr1":35},{"month":"2025-01","spouse_visas":227,"ir1":117,"cr1":110},{"month":"2025-02","spouse_visas":112,"ir1":72,"cr1":40},{"month":"2025-03","spouse_visas":132,"ir1":67,"cr1":65},{"month":"2025-04","spouse_visas":106,"ir1":63,"cr1":43},{"month":"2025-05","spouse_visas":115,"ir1":68,"cr1":47},{"month":"2025-06","spouse_visas":128,"ir1":78,"cr1":50},{"month":"2025-07","spouse_visas":107,"ir1":67,"cr1":40},{"month":"2025-08","spouse_visas":107,"ir1":56,"cr1":51},{"month":"2025-09","spouse_visas":101,"ir1":56,"cr1":45},{"month":"2025-10","spouse_visas":180,"ir1":99,"cr1":81},{"month":"2025-11","spouse_visas":115,"ir1":68,"cr1":47},{"month":"2025-12","spouse_visas":133,"ir1":87,"cr1":46},{"month":"2026-01","spouse_visas":131,"ir1":89,"cr1":42},{"month":"2026-02","spouse_visas":129,"ir1":85,"cr1":44}],"worldwide":[{"month":"2024-08","pause_countries":"19121","other_countries":"28372","total":"47493"},{"month":"2024-09","pause_countries":"19992","other_countries":"24893","total":"44885"},{"month":"2024-10","pause_countries":"22123","other_countries":"25813","total":"47936"},{"month":"2024-11","pause_countries":"17271","other_countries":"20143","total":"37414"},{"month":"2024-12","pause_countries":"18711","other_countries":"20605","total":"39316"},{"month":"2025-01","pause_countries":"16625","other_countries":"25313","total":"41938"},{"month":"2025-02","pause_countries":"16663","other_countries":"24600","total":"41263"},{"month":"2025-03","pause_countries":"14903","other_countries":"26532","total":"41435"},{"month":"2025-04","pause_countries":"15094","other_countries":"22434","total":"37528"},{"month":"2025-05","pause_countries":"14023","other_countries":"23343","total":"37366"},{"month":"2025-06","pause_countries":"13766","other_countries":"21339","total":"35105"},{"month":"2025-07","pause_countries":"14508","other_countries":"21741","total":"36249"},{"month":"2025-08","pause_countries":"15348","other_countries":"19017","total":"34365"},{"month":"2025-09","pause_countries":"15897","other_countries":"22300","total":"38197"},{"month":"2025-10","pause_countries":"16670","other_countries":"25476","total":"42146"},{"month":"2025-11","pause_countries":"13988","other_countries":"20563","total":"34551"},{"month":"2025-12","pause_countries":"16343","other_countries":"22968","total":"39311"},{"month":"2026-01","pause_countries":"7272","other_countries":"22777","total":"30049"},{"month":"2026-02","pause_countries":"372","other_countries":"21849","total":"22221"}]}}</script>
+  <script src="/js/av-charts.js?v=20261210e" defer></script>
 </body>
 </html>

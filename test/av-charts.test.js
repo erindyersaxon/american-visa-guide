@@ -68,8 +68,10 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 
 test('every data-mark colour has 3:1 contrast on white', () => {
   const ds = read('css/data-section.css');
-  for (const name of ['members', 'official', 'warning', 'approved-later', 'refused']) {
-    const m = ds.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6})'));
+  for (const name of ['members', 'official', 'official-secondary', 'warning', 'approved-later', 'refused']) {
+    let m = ds.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6}|var\\(--[a-z-]+\\))'));
+    // A mark may point at a tokens.css colour; resolve it there.
+    if (m && m[1].startsWith('var(')) m = read('css/tokens.css').match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})'));
     assert.ok(m, `--${name} is defined`);
     assert.ok(contrast(m[1], '#FFFFFF') >= 3, `--${name} ${m[1]}: ${contrast(m[1], '#FFFFFF').toFixed(2)}:1`);
   }
@@ -95,4 +97,64 @@ test('member page snapshots hold what each page asks for, dated as the badge say
     assert.equal(writeSnapshot(html, snapshotFor(html, payload)), html, `${rel}: refresh is stable`);
   }
   assert.ok(idsFor(fs.readFileSync(path.join(__dirname, '..', 'public/data/wait-times.html'), 'utf8')).includes('passport_return'), 'calculator data kept');
+});
+
+// Teal is for tracker members only: official renderers name official marks.
+test('official charts never use the members teal', () => {
+  const js = read('js/av-charts.js');
+  const block = (start, end) => { const i = js.indexOf(start), j = js.indexOf(end, i); assert.ok(i > 0 && j > i, start); return js.slice(i, j); };
+  const official = [
+    block('// ---------- I-130s across the US ----------', '// ---------- Members vs USCIS ----------'),
+    block("dash.draw('uk-years'", "dash.draw('states'"),
+  ].join('\n');
+  for (const name of ['ir-flow', 'denial', 'office', 'london', 'world', 'fy', 'uk-years', 'uk-cats']) assert.match(official, new RegExp(`dash.draw\\('${name}'`), name);
+  assert.doesNotMatch(official, /AV\.C\(\d|av-members|'members'/, 'no teal or palette index in official renderers');
+  assert.match(js, /official2: 'var\(--av-official-2\)'/);
+  assert.match(read('css/av-charts.css'), /--av-official-2: var\(--official-secondary\)/);
+  // Dashboard legends for these charts name the official marks too.
+  const dash = read('data/dashboard.html');
+  for (const id of ['sec-i130', 'sec-visas', 'sec-ukborn']) {
+    const s = dash.slice(dash.indexOf(`id="${id}"`), dash.indexOf('</section>', dash.indexOf(`id="${id}"`)));
+    assert.doesNotMatch(s, /data-swatch="\d/, `${id}: legend uses named swatches`);
+  }
+});
+
+// Official pages: each snapshot must hold the same figures as the tables printed on the page.
+test('official page snapshots match the tables on each page', () => {
+  const cells = (html, id) => {
+    const t = html.slice(html.indexOf(`id="${id}"`), html.indexOf('</table>', html.indexOf(`id="${id}"`)));
+    return [...t.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].filter((m) => m[1].includes('<td')).map((m) => {
+      const th = m[1].match(/<th[^>]*>([\s\S]*?)<\/th>/)[1].replace(/<span[\s\S]*?<\/span>/g, '').replace(/&ndash;/g, '–').trim();
+      return [th, ...[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').trim())];
+    });
+  };
+  const n = (v) => Number(String(v).replace(/[,%]/g, ''));
+  const month = (k) => new Date(k + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const checks = {
+    'data/uk-born.html': [['od-uk-table', 'uk_yearly', (a) => a.fiscal_year, ['uk_born_green_cards', 'uk_born_new_citizens', 'all_green_cards', 'all_new_citizens']],
+      ['od-class-table', 'uk_categories', (a) => a.category, ['uk_born', 'share_uk_born_pct', 'share_everyone_pct']]],
+    'data/family-visas.html': [['od-london-table', 'london_monthly', (a) => month(a.month), ['spouse_visas', 'ir1', 'cr1']],
+      ['od-trend-table', 'london_fy', (a) => a.fiscal_year, ['london_all_immigrant_visas', 'uk_born_immediate_relatives_worldwide']],
+      ['od-iv-table', 'worldwide', (a) => month(a.month), ['pause_countries', 'other_countries', 'total']]],
+    'data/i130-us.html': [['od-ir-table', 'i130_ir', (a) => a.quarter, ['received', 'approved', 'denied']],
+      ['od-ir-table', 'denial_rates', (a) => a.quarter, [null, null, null, 'immediate_relative_pct']],
+      ['od-fp-table', 'denial_rates', (a) => a.quarter, [null, null, null, 'preference_pct']],
+      ['od-queue-table', 'i130_office', (a) => a.quarter, ['pending_service_centers', 'pending_field_offices', 'received_service_centers', 'received_field_offices']]],
+  };
+  for (const [file, list] of Object.entries(checks)) {
+    const html = read(file);
+    const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+    for (const [table, id, key, fields] of list) {
+      const rows = cells(html, table).filter((r) => r[0] !== 'Total');
+      const byKey = new Map(snap[id].map((a) => [key(a), a]));
+      assert.equal(rows.length, snap[id].length, `${file} ${table}: one row per ${id} entry`);
+      for (const r of rows) {
+        const a = byKey.get(r[0]);
+        assert.ok(a, `${file} ${table}: ${r[0]} is in the ${id} snapshot`);
+        fields.forEach((f, i) => { if (f) assert.equal(n(r[i + 1]), n(a[f]), `${file} ${table} ${r[0]} ${f}`); });
+      }
+    }
+  }
+  const median = JSON.parse(read('data/family-visas.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.london_median;
+  assert.match(read('data/family-visas.html'), new RegExp(`a median of ${median} spouse visas a month`), 'prose median matches the snapshot');
 });

@@ -29,7 +29,10 @@ window.AV = (() => {
   const F = d3.format(','), S = d3.format('.2~s');
   const day = d3.utcParse('%Y-%m-%d'), mon = d3.utcParse('%Y-%m');
   const fDay = d3.utcFormat('%-d %b %Y'), fMon = d3.utcFormat('%b %Y'), fMonS = d3.utcFormat("%b '%y");
-  const C = (i) => i === 'crit' ? 'var(--cds-chart-status-critical)' : i === 'muted' ? 'var(--cds-chart-muted)' : dash.colors[i % dash.colors.length];
+  // Named marks from data-section.css. Official figures (USCIS, State
+  // Department, DHS) use 'official' and 'official2'; 'members' is tracker data only.
+  const NAMED = {crit: 'var(--cds-chart-status-critical)', muted: 'var(--cds-chart-muted)', members: 'var(--av-members)', official: 'var(--av-official)', official2: 'var(--av-official-2)'};
+  const C = (i) => NAMED[i] || dash.colors[i % dash.colors.length];
   const short = (v) => Math.abs(v) >= 10000 ? S(v).replace('k', 'K') : F(v);
   const qShort = (q) => { const m = /^(\w+)–\w+ (\d{4})$/.exec(q); if (!m) return q; const n = {Jan: 1, Apr: 2, Jul: 3, Oct: 4}[m[1]]; return 'Q' + n + " '" + m[2].slice(2); };
 
@@ -137,19 +140,23 @@ window.AV = (() => {
     const ymax = o.ymax || d3.max(rows, r => d3.max(o.series, s => +r[s.field])) * 1.08;
     const y0 = d3.scaleLinear().domain([0, ymax]).nice();
     const lw = measure(probe.svg, y0.ticks(5).map(o.yfmt)) + 10;
-    const endW = o.endLabels ? measure(probe.svg, o.series.map(s => s.name), 'av-lbl') + 14 : 0;
-    const f = frame(el, o.h || 240, {t: 10, r: Math.max(12, endW), b: 26, l: lw}, o.aria);
+    // End labels: a series' short name under 480 px, so the plot keeps its width.
+    const endName = s => narrow && s.short ? s.short : s.name;
+    const endW = o.endLabels ? measure(probe.svg, o.series.map(endName), 'av-lbl') + 14 : 0;
     const keys = rows.map(r => r[o.key]);
+    // Space ticks by the widest label plus a gap, so short labels (FY19) fit more often.
+    const tw = measure(probe.svg, keys.map(o.xfmt || (k => k))) + 18;
+    const f = frame(el, o.h || 240, {t: 10, r: Math.max(12, endW), b: 26, l: lw}, o.aria);
     const x = d3.scalePoint(keys, [0, f.iw]).padding(0.3);
     const y = y0.range([f.ih, 0]);
     ygrid(f.g, y, f.iw, o.yfmt);
-    const every = Math.max(1, Math.ceil(keys.length / Math.max(2, Math.floor(f.iw / (narrow ? 58 : 64)))));
+    const every = Math.max(1, Math.ceil(Math.max(tw, 40) / (x.step() || f.iw)));
     // Count ticks back from the last key, so the newest is always labelled and
     // no two labels crowd together at the end.
     axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(keys.filter((k, i) => (keys.length - 1 - i) % every === 0)).tickFormat(o.xfmt || (k => k)).tickSize(4));
     for (const s of o.series) {
       const pts = rows.filter(r => r[s.field] !== '' && r[s.field] != null);
-      f.g.append('path').datum(pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', 2).attr('stroke-dasharray', s.dashed ? '4 3' : null)
+      f.g.append('path').datum(pts).attr('fill', 'none').style('stroke', s.color).attr('stroke-width', s.width || 2).attr('stroke-dasharray', s.dashed ? '5 3' : null)
         .attr('d', d3.line().x(r => x(r[o.key])).y(r => y(+r[s.field])));
       f.g.selectAll(null).data(pts).join('circle').attr('cx', r => x(r[o.key])).attr('cy', r => y(+r[s.field])).attr('r', 2.8).style('fill', s.color);
     }
@@ -157,7 +164,7 @@ window.AV = (() => {
       // Name each line at its last point, nudged apart if they would touch.
       const ends = o.series.map(s => { const pts = rows.filter(r => r[s.field] !== '' && r[s.field] != null), p = pts[pts.length - 1]; return {s, x: x(p[o.key]), y: y(+p[s.field])}; }).sort((a, b) => a.y - b.y);
       for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 16) ends[i].y = ends[i - 1].y + 16;
-      for (const e of ends) f.g.append('text').attr('class', 'av-lbl').style('fill', e.s.color).style('font-weight', 600).attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.35em').text(e.s.name);
+      for (const e of ends) f.g.append('text').attr('class', 'av-lbl').style('fill', e.s.color).style('font-weight', 600).attr('x', e.x + 8).attr('y', e.y).attr('dy', '0.35em').text(endName(e.s));
     }
     const T = tip(el), step = x.step();
     hover(f.g.append('g').selectAll('rect').data(rows).join('rect').attr('x', r => x(r[o.key]) - step / 2).attr('width', step).attr('y', 0).attr('height', f.ih).attr('fill', 'transparent'),
@@ -184,6 +191,12 @@ window.AV = (() => {
     const color = Object.fromEntries(o.keys.map(s => [s.field, s.color]));
     f.g.append('g').selectAll('g').data(series).join('g').style('fill', s => color[s.key])
       .selectAll('rect').data(s => s).join('rect').attr('x', d => x(d.data.k)).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])));
+    // Segments keep their full height; a 1.5 px card-coloured line drawn over
+    // each join separates them, so no segment is shortened to make a gap.
+    const joins = series.slice(1).flatMap(s => s.filter(d => d[1] > d[0] && d[0] > 0 && y(d[0]) < f.ih));
+    f.g.append('g').attr('class', 'av-joins').selectAll('line').data(joins).join('line')
+      .attr('x1', d => x(d.data.k)).attr('x2', d => x(d.data.k) + x.bandwidth()).attr('y1', d => y(d[0])).attr('y2', d => y(d[0]))
+      .style('stroke', 'var(--color-card)').style('stroke-width', 1.5).style('pointer-events', 'none');
     const T = tip(el);
     hover(f.g.append('g').selectAll('rect').data(data).join('rect').attr('x', d => x(d.k)).attr('width', x.bandwidth()).attr('y', 0).attr('height', f.ih).attr('fill', 'transparent'),
       T, d => [o.tipHead ? o.tipHead(d) : d.k, ...o.keys.slice().reverse().map(s => s.name + ': ' + F(d[s.field]) + (o.pct && d.tot ? ' (' + Math.round(100 * d[s.field] / d.tot) + '%)' : '')), ...(o.tipTotal ? ['Total: ' + F(d.tot)] : [])]);
@@ -244,15 +257,17 @@ window.AV = (() => {
     // marks touch, so it never shows through the ring.
     g.filter(d => Math.abs(x(d.a) - x(d.b)) > 2 * r + 2).append('line')
       .attr('x1', d => x(Math.min(d.a, d.b)) + r).attr('x2', d => x(Math.max(d.a, d.b)) - r).attr('y1', d => d.cy).attr('y2', d => d.cy)
-      .style('stroke', 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'butt');
-    const S = [['a', 'var(--av-members)'], ['b', 'var(--av-official)']];
+      .style('stroke', o.colors ? 'var(--color-border-mid)' : 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'butt');
+    // a: a solid dot; b: an open 2 px ring drawn on top, so both stay visible
+    // when the values nearly match or are equal. Members against an official
+    // figure by default; two official series pass o.colors.
+    const [ca, cb] = o.colors || ['var(--av-members)', 'var(--av-official)'];
+    const S = [['a', ca], ['b', cb]];
     for (const [k, c] of S) {
-      // Members solid; the official figure an open ring (2 px brown), drawn on
-      // top, so both stay visible when the values nearly match or are equal.
       g.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', k === 'a' ? r : r - 1)
         .style('fill', k === 'a' ? c : 'none').style('stroke', k === 'a' ? 'var(--color-card)' : c).style('stroke-width', k === 'a' ? 1.5 : 2);
       const other = k === 'a' ? 'b' : 'a';
-      // The member label goes left when the two are equal, so they still part.
+      // The solid dot's label goes left when the two are equal, so they still part.
       const left = d => d[k] < d[other] || (d[k] === d[other] && k === 'a');
       g.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
         .attr('x', d => x(d[k]) + (left(d) ? -(r + 4) : r + 4)).attr('text-anchor', d => left(d) ? 'end' : 'start')
@@ -668,29 +683,34 @@ dash.draw('esc-used', (el) => {
 dash.draw('ir-flow', (el) => {
   const r = AV.ready(el, ['i130_ir']); if (!r) return;
   AV.lines(el, r[0], {key: 'quarter', h: 300, xfmt: AV.qShort, yfmt: AV.short, tipFmt: AV.F, tipHead: d => d.quarter + ' (' + d.fiscal_quarter + ')',
-    series: [{field: 'received', name: 'Received', color: AV.C(1)}, {field: 'approved', name: 'Approved', color: AV.C(0)}, {field: 'denied', name: 'Denied', color: AV.C('crit')}],
+    endLabels: true,
+    series: [{field: 'received', name: 'Received', color: AV.C('official2')}, {field: 'approved', name: 'Approved', color: AV.C('official'), width: 2.5}, {field: 'denied', name: 'Denied', color: AV.C('official'), dashed: true}],
     aria: 'Immediate-relative I-130 petitions received, approved and denied by USCIS each quarter'});
 });
 
 dash.draw('denial', (el) => {
   const r = AV.ready(el, ['denial_rates']); if (!r) return;
   AV.lines(el, r[0], {key: 'quarter', xfmt: AV.qShort, yfmt: d => d + '%', tipFmt: d => d + '%', ymax: 60, tipHead: d => d.quarter,
-    series: [{field: 'immediate_relative_pct', name: 'Immediate relatives', color: AV.C(0)}, {field: 'preference_pct', name: 'Family preference', color: AV.C(2)}],
+    endLabels: true,
+    series: [{field: 'immediate_relative_pct', name: 'Immediate relatives', short: 'Immediate', color: AV.C('official'), width: 2.5}, {field: 'preference_pct', name: 'Family preference', short: 'Preference', color: AV.C('official2')}],
     aria: 'I-130 denial rate each quarter for immediate-relative and family preference petitions'});
 });
 
+// data-scale="count" draws petitions waiting; the default is each office's share.
 dash.draw('office', (el) => {
   const r = AV.ready(el, ['i130_office']); if (!r) return;
-  AV.stack(el, r[0], {key: 'quarter', pct: true, xfmt: AV.qShort, tipTotal: true,
-    keys: [{field: 'pending_service_centers', name: 'Service centers', color: AV.C(0)}, {field: 'pending_field_offices', name: 'Field offices', color: AV.C(1)}],
-    aria: 'Share of pending immediate-relative I-130 petitions at service centers and at field offices, each quarter'});
+  const count = el.dataset.scale === 'count';
+  AV.stack(el, r[0], {key: 'quarter', pct: !count, xfmt: AV.qShort, tipTotal: true, h: count ? 280 : 240,
+    keys: [{field: 'pending_service_centers', name: 'Service centers', color: AV.C('official2')}, {field: 'pending_field_offices', name: 'Field offices', color: AV.C('official')}],
+    aria: count ? 'Immediate-relative I-130 petitions waiting for a decision at the end of each quarter, at service centers and at field offices'
+      : 'Share of pending immediate-relative I-130 petitions at service centers and at field offices, each quarter'});
 });
 
 // ---------- Family visas ----------
 dash.draw('london', (el) => {
   const r = AV.ready(el, ['london_monthly', 'london_median']); if (!r) return;
   const {f, y} = AV.stack(el, r[0], {key: 'month', xfmt: k => AV.fMonS(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)), tipTotal: true, rm: 70,
-    keys: [{field: 'ir1', name: 'IR1', color: AV.C(0)}, {field: 'cr1', name: 'CR1', color: AV.C(1)}],
+    keys: [{field: 'ir1', name: 'IR1', color: AV.C('official')}, {field: 'cr1', name: 'CR1', color: AV.C('official2')}],
     aria: 'IR1 and CR1 visas issued at the US Embassy London each month'});
   const m = r[1];
   f.g.append('line').attr('x1', 0).attr('x2', f.iw).attr('y1', y(m)).attr('y2', y(m)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.5).attr('stroke-dasharray', '5 4').style('pointer-events', 'none');
@@ -700,7 +720,7 @@ dash.draw('london', (el) => {
 dash.draw('world', (el) => {
   const r = AV.ready(el, ['worldwide']); if (!r) return;
   const {f, x} = AV.stack(el, r[0], {key: 'month', xfmt: k => AV.fMonS(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)), tipTotal: true,
-    keys: [{field: 'other_countries', name: 'All other nationals', color: AV.C(0)}, {field: 'pause_countries', name: '75 pause countries', color: AV.C(1)}],
+    keys: [{field: 'other_countries', name: 'All other nationals', color: AV.C('official2')}, {field: 'pause_countries', name: '75 pause countries', color: AV.C('official')}],
     aria: 'Family-based immigrant visas issued worldwide each month, nationals of the 75 pause countries and everyone else'});
   const PAUSE_START = '2026-01';
   const ks = x.domain(), i = ks.indexOf(PAUSE_START);
@@ -712,8 +732,8 @@ dash.draw('world', (el) => {
 
 dash.draw('fy', (el) => {
   const r = AV.ready(el, ['london_fy']); if (!r) return;
-  AV.lines(el, r[0], {key: 'fiscal_year', yfmt: AV.short, tipFmt: AV.F, xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.fiscal_year,
-    series: [{field: 'london_all_immigrant_visas', name: 'London, all immigrant visas', color: AV.C(0)}, {field: 'uk_born_immediate_relatives_worldwide', name: 'UK-born immediate relatives', color: AV.C(1)}],
+  AV.lines(el, r[0], {key: 'fiscal_year', yfmt: AV.F, tipFmt: AV.F, xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.fiscal_year, endLabels: true,
+    series: [{field: 'london_all_immigrant_visas', name: 'London, all visas', short: 'London', color: AV.C('official'), width: 2.5}, {field: 'uk_born_immediate_relatives_worldwide', name: 'UK-born relatives', short: 'UK-born', color: AV.C('official2')}],
     aria: 'Immigrant visas issued at London and visas for UK-born immediate relatives worldwide, fiscal years 2015 to 2024'});
 });
 
@@ -823,13 +843,13 @@ dash.draw('cats', (el) => {
 dash.draw('uk-years', (el) => {
   const r = AV.ready(el, ['uk_yearly']); if (!r) return;
   AV.lines(el, r[0], {key: 'fiscal_year', yfmt: AV.F, tipFmt: AV.F, xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.fiscal_year, endLabels: true,
-    series: [{field: 'uk_born_green_cards', name: 'New green cards', color: 'var(--av-members)'}, {field: 'uk_born_new_citizens', name: 'New citizens', color: 'var(--av-official)'}],
+    series: [{field: 'uk_born_green_cards', name: 'New green cards', short: 'Green cards', color: AV.C('official'), width: 2.5}, {field: 'uk_born_new_citizens', name: 'New citizens', short: 'Citizens', color: AV.C('official2')}],
     aria: 'UK-born new green card holders and new US citizens, fiscal years 2015 to 2024'});
 });
 
 dash.draw('uk-cats', (el) => {
   const r = AV.ready(el, ['uk_categories']); if (!r) return;
-  AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs,
+  AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs, colors: [AV.C('official'), AV.C('official2')],
     aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
 });
 
