@@ -44,6 +44,47 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "clinic-dec9-deadline",
+      "date": "2026-12-09",
+      "type": "official",
+      "source": "CLINIC v. Rubio (S.D.N.Y.)",
+      "title": "Court orders the State Department to decide pause refusals by 19 March 2027",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf",
+      "note": "On 9 December Judge Vargas ordered the State Department to take all reasonable steps to re-adjudicate every immigrant visa application refused only because of the 75-country pause by 19 March 2027 (ECF 150). The Department must file weekly reports, starting 21 December, counting cases reconsidered, approved and refused since the last report. If your only refusal reason was the pause, your post now has a court deadline to decide your case. The court did not order any outcome, and the officer will still assess public charge with the new worksheet. See [the nationality visa pause, struck down](/interview/visa-pause#progress).",
+      "points": [
+        {
+          "label": "Why the judge set a deadline",
+          "text": "The judge found that the government's delays \"indicate an intent to frustrate this Court's judgment.\" She listed four: posts got written guidance only on 10 September, interviews worldwide stopped within hours of the August ruling, few cases were decided in the first month, and the government told the court on 31 August it would not redo the public charge analysis, then reversed course on 8 September. As of 3 December the Department had decided 6,106 of 44,274 pause refusals. The court puts that at fewer than 2,000 a month, a pace that would take close to two years."
+        },
+        {
+          "label": "How this fits with the appeal",
+          "text": "In October the Second Circuit paused the part of the judgment that set aside individual refusals, but left the vacatur of the policy in force. The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed. With the policy gone, the Department has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+        },
+        {
+          "label": "What the court refused",
+          "text": "The plaintiffs asked the court to make officers decide these cases under the procedures in place before the public charge overhaul. The judge said no: that would intrude on consular decisions and go beyond the August judgment while the appeal is pending. Officers can use the public charge worksheet and new training on these cases."
+        },
+        {
+          "label": "What the deadline means in numbers",
+          "text": "About 38,000 pause refusals were still waiting for a new decision on 3 December. Clearing them by 19 March means roughly 2,500 a week across all posts. This is our arithmetic from the government's figures, not the court's. The weekly reports should show whether posts keep pace."
+        },
+        {
+          "label": "What to do",
+          "text": "Renew an expired medical or police certificate now, and answer any embassy request fast. Of the 6,106 cases decided by 3 December, 2,174 were refused again, including 221(g) refusals for missing documents and out-of-date medicals."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Opinion and Order (ECF 150, 9 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf"
+        },
+        {
+          "label": "CLINIC v. Rubio docket",
+          "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
+        }
+      ]
+    },
+    {
       "id": "9d49d76786",
       "date": "2026-12-07",
       "type": "community",
