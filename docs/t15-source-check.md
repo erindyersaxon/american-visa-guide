@@ -243,6 +243,8 @@ The CRBA error matters most. It tells unmarried US citizen mothers they need 1 y
 
 ## Second pass: findings for sign-off (9 December 2026)
 
+**Outcome, 9 December 2026:** Erin approved M1, M2, G1, G2, G3 and the News link fix. All are applied. M1 is in the corrections log (`#c-2026-12-09-filing-fee`). The mandamus and 221(g) pages carry "Last reviewed 9 December 2026"; the items marked unchecked below stayed unchecked. In News, the 23 November entry now links to the 6 November entry on the public charge cables, and the 6 November entry drops its link to itself.
+
 Checked 9 December 2026: `/guide/delayed-i130/mandamus` (last reviewed 16 October 2026) and `/guide/after-interview/221g` (last reviewed 22 October 2026, formerly `/interview/221g`). The pages are unchanged until you approve.
 
 ### Summary
