@@ -62,8 +62,7 @@ function citeBlock(urlPath, wrapInContainer) {
   const cite = citationText(META)
   // <wbr> after each slash lets a narrow screen break the DOI there, not mid-number.
   const download = doi
-    ? `<a href="https://doi.org/${esc(doi)}">Download the CSV files and data dictionary on Zenodo</a>.` +
-      (META.dataverse_doi ? ` Also on <a href="https://doi.org/${esc(META.dataverse_doi)}">Dataverse</a>.` : '')
+    ? `<a href="https://doi.org/${esc(doi)}">Download the CSV files and data dictionary on Zenodo</a>.`
     : `Versioned CSV downloads with a DOI are on the way.`
   const method = urlPath === '/data/methodology'
     ? ''

@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair. dataverse_doi is the identical copy on Dataverse; citations keep the Zenodo concept DOI.",
+  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair.",
   "title": "US Embassy London family immigrant visa timelines: community statistics and official figures",
   "short_title": "American Visa Guide data",
   "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
@@ -17,7 +17,6 @@
   },
   "doi": "10.5281/zenodo.25014171",
   "concept_doi": "10.5281/zenodo.24757256",
-  "dataverse_doi": null,
   "keywords": [
     "immigration",
     "immigrant visa",
