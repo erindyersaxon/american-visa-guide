@@ -16,7 +16,7 @@
 -- VALUES list, so each figure appears once and the file stays short.
 --
 -- Not member data: RLS is on with no policies, so only the service role and
--- SQL editor can read it. The site does not read this table.
+-- SQL editor can read it. (0019 adds anon SELECT for /api/dashboard.)
 
 CREATE TABLE public.national_stats (
   id           bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
