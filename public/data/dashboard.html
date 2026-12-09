@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/data-section.css?v=20261209out">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261209e">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261210a">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -116,10 +116,10 @@
         </div>
         <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop. Hover or tap a row for interview dates and the gap since the drop before.</p>
       </div>
-      <div class="av-card" id="awaiting-card">
+      <div class="av-card av-wide" id="awaiting-card">
         <h3>Members DQ'd and waiting for a letter</h3>
-        <p class="av-muted">By DQ month, oldest first. <span class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</span> members in all; the numbers on the right are queue positions.</p>
-        <div class="av-chart av-h180 dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
+        <p class="av-muted">By DQ month, oldest first. <span class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</span> members in all. Queue position counts from the oldest DQ date.</p>
+        <div class="av-chart dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
       </div>
     </div>
   </section>
@@ -137,12 +137,12 @@
       </div>
       <div class="av-card" id="passport-card">
         <h3>Days from interview to passport in hand</h3>
-        <p class="av-muted">Line runs from fastest to slowest; dot is the median, tick the mean. Log scale.</p>
+        <p class="av-muted">Line runs from fastest to slowest; dot is the median, tick the mean. Log scale: equal gaps mean equal ratios, so 1 to 2 days takes the same width as 50 to 100.</p>
         <div class="av-chart av-h120 dash-skeleton" data-draw="passport" data-source="passport_return"></div>
       </div>
       <div class="av-card" id="airports-card">
         <h3>Where members entered the US</h3>
-        <p class="av-muted">The 12 most-used ports of entry, pre-clearance airports included.</p>
+        <p class="av-muted">The 12 most-used ports of entry, pre-clearance airports included. Shares are of all members who named a port (n&nbsp;=&nbsp;<span class="av-num" data-draw="cell" data-source="entry_airports" data-field="members" data-agg="sum" data-fmt="int">–</span>).</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="airports" data-source="entry_airports"></div>
       </div>
     </div>
@@ -229,16 +229,14 @@
     <div class="av-sec-head"><h2>Do members' waits match USCIS?</h2><p class="av-src"><span class="av-tag">Members + USCIS + State Department</span><a href="/data/tracker-vs-uscis">Comparison page</a></p></div>
     <div class="av-grid">
       <div class="av-card av-wide" id="waits-card">
-        <h3>Months from filing to I-130 approval, member by member</h3>
-        <p class="av-muted">Each dot is one member, by approval month. Steps show each quarter's median. Dashed tracker steps have fewer than 10 members.</p>
-        <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_waits tracker_quarters uscis_median"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>One member</span><span><i class="av-sw av-line" data-swatch="0"></i>Tracker median</span><span><i class="av-sw av-line" data-swatch="1"></i>USCIS median, all immediate relatives</span></div>
+        <h3>Months from filing to I-130 approval, by quarter</h3>
+        <p class="av-muted">Each step is one quarter&#8217;s median, by approval month. The shaded band covers the middle half of tracker members. Dashed tracker steps have fewer than 10 members, so they get no band.</p>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_quarters uscis_median"></div>
       </div>
       <div class="av-card" id="coverage-card">
         <h3>How much of London the tracker sees</h3>
-        <p class="av-muted">Spouse visas London issued, against approvals reported to the tracker. The State Department has not published months after February 2026.</p>
-        <div class="av-chart av-h240 dash-skeleton" data-draw="coverage" data-source="coverage"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="muted"></i>Issued at London</span><span><i class="av-sw" data-swatch="0"></i>Reported to the tracker</span></div>
+        <p class="av-muted">Spouse visas London issued each month, above approvals members reported to the tracker. The two panels use separate scales, because members report a small fraction of what London issues. The State Department has not published months after February 2026.</p>
+        <div class="av-chart av-h300 dash-skeleton" data-draw="coverage" data-source="coverage"></div>
       </div>
       <div class="av-card" id="cats-card">
         <h3>Who the visa is for: members vs all of London</h3>
@@ -256,7 +254,6 @@
       <div class="av-card" id="uk-years-card">
         <h3>UK-born new green cards and new citizens</h3>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-years" data-source="uk_yearly"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>New green card holders</span><span><i class="av-sw av-line" data-swatch="1"></i>New US citizens</span></div>
       </div>
       <div class="av-card" id="uk-cats-card">
         <h3>How they qualified, fiscal year 2024</h3>
@@ -300,6 +297,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/dashboard.js?v=20261209e" defer></script>
+  <script src="/js/dashboard.js?v=20261210a" defer></script>
 </body>
 </html>

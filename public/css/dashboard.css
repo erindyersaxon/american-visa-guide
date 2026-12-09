@@ -144,3 +144,17 @@
 .avd-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
 .avd-dot--members { background: var(--av-members); }
 .avd-dot--official { background: var(--av-official); }
+
+/* Queue: bar-in-table. Position and oldest DQ date sit in right-aligned
+   columns of their own, so text never meets a bar. */
+.avd-queue { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.avd-queue th, .avd-queue td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--color-border); }
+.avd-queue thead th { color: var(--color-ink-muted); font-weight: 600; border-bottom-color: var(--color-border-mid); }
+.avd-queue tbody th { font-weight: 600; white-space: nowrap; }
+.avd-queue__bar { width: 45%; }
+.avd-queue__r { text-align: right !important; white-space: nowrap; }
+.avd-queue__cell { display: flex; align-items: center; gap: var(--cds-gap-xs); }
+.avd-queue__fill { display: block; height: 14px; min-width: 3px; border-radius: 2px; background: var(--av-members); }
+.avd-queue__live .avd-queue__fill { background: var(--color-card); border: 1.5px dashed var(--av-members); }
+.avd-queue__next { display: block; font-weight: 400; color: var(--color-ink-muted); white-space: normal; }
+@media (max-width: 479px) { .avd-queue__bar { width: auto; } .avd-queue__fill { max-width: 56px; } .avd-queue th, .avd-queue td { padding-left: 3px; padding-right: 3px; } .avd-queue tbody th { white-space: normal; } }
