@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
   <link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261210c">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261210e">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -271,20 +271,24 @@
 
     <section class="av-sec" id="notes" aria-labelledby="notes-hd">
     <div class="av-sec-head"><h2 id="notes-hd">Sources and how to read these figures</h2></div>
-    <ul class="av-foot">
-      <li>Member figures come live from the American Visa Guide tracker, worked out at <time id="dash-generated">load time</time>. The server sends this page counts and medians only; it never sends names, emails or notes.</li>
-      <li>Official figures come live from the site's copy of USCIS quarterly I-130 reports, State Department monthly and annual visa reports, and the DHS Yearbook of Immigration Statistics 2024. <a href="/data/methodology">Methodology</a> says how each is collected.</li>
-      <li>Escalation figures come from approval posts in the Track My Visa Discord, read and coded by American Visa Guide on 4 December 2026. Track My Visa didn't supply them.</li>
-      <li>Median: half of cases took less time, half took more. Waits in months use months of 30.4 days.</li>
-      <li>Data set: Saxon, E. D. (2026). US Embassy London family immigrant visa timelines: community statistics and official figures. American Visa Guide. <a href="https://doi.org/10.5281/zenodo.24757256">doi.org/10.5281/zenodo.24757256</a>. CC BY 4.0. Not legal advice.</li>
-    </ul>
+    <dl class="av-notes">
+      <dt>Member figures</dt>
+      <dd>Live from the American Visa Guide tracker, last calculated <time id="dash-generated">when this page loaded</time>. The server sends this page counts and medians only, never names, emails or notes.</dd>
+      <dt>Official figures</dt>
+      <dd>Live from the site's copy of USCIS quarterly I-130 reports, State Department monthly and annual visa reports, and the DHS <cite>Yearbook of Immigration Statistics 2024</cite>. The <a href="/data/methodology">methodology</a> explains how we collect each one.</dd>
+      <dt>Escalation figures</dt>
+      <dd>American Visa Guide read and coded approval posts in the Track My Visa Discord on 4 December 2026. Track My Visa didn't supply them.</dd>
+      <dt>Medians</dt>
+      <dd>Half of cases took less time and half took more. A month is 30.4 days.</dd>
+    </dl>
+    <p class="av-notes-legal">These figures aren't legal advice.</p>
   </section>
 </div>
 
 <!-- fair:cite -->
 <div class="container">
 <div class="dsx-how">
-  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). US Embassy London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://doi.org/10.5281/zenodo.24757256</p>
+  <p><strong>Cite and reuse this data.</strong> Saxon, E. D. (2026). US Embassy London family immigrant visa timelines: community statistics and official figures [Data set]. American Visa Guide. https://doi.org/<wbr>10.5281/<wbr>zenodo.24757256</p>
   <p>License: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 International</a>. You can reuse it with credit. <a href="https://doi.org/10.5281/zenodo.24757256">Download the CSV files and data dictionary on Zenodo</a>. <a href="/data/methodology">How we collect and calculate the data</a>.</p>
 </div>
 </div>
