@@ -1,5 +1,5 @@
 // Stage 1 (/guide/i130) and Stage 2 (/guide/nvc) became overview pages on
-// 8 December 2026; their long sections moved to child pages. Old links from
+// 8 December 2026, and Stage 6 (/guide/interview) on 9 December 2026; their long sections moved to child pages. Old links from
 // outside the site reach the new pages through public/js/moved-anchors.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -24,6 +24,8 @@ const CHILDREN = {
   '/guide/i130': ['/guide/i130/evidence', '/guide/i130/filing', '/guide/i130/while-you-wait', '/guide/i130/rfe',
     '/guide/i130/petitioner-interview', '/guide/i130/mistakes-and-denials'],
   '/guide/nvc': ['/guide/nvc/financial', '/guide/nvc/documents', '/guide/nvc/dq'],
+  '/guide/interview': ['/guide/interview/prepare', '/guide/interview/questions', '/guide/interview/on-the-day',
+    '/guide/interview/experiences'],
 };
 
 test('every moved anchor lands on its new page and has left the overview', () => {

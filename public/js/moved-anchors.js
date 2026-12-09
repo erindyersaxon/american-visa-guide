@@ -1,10 +1,12 @@
 /*
-   American Visa Guide: old links into Stage 1 and Stage 2.
+   American Visa Guide: old links into Stages 1, 2 and 6.
    On 8 December 2026 /guide/i130 and /guide/nvc became overview pages, and
    their long sections moved to child pages (/guide/i130/filing,
    /guide/nvc/financial and so on). Links from Discord, forums and bookmarks
    still point at the old sections: /guide/nvc#nvc_4. Loaded in the <head>
-   of the two overview pages only, so the jump happens before the page draws.
+   of the three overview pages only, so the jump happens before the page draws.
+   On 9 December 2026 /guide/interview (Stage 6) split the same way, into
+   prepare, questions, on-the-day and experiences.
    Links inside the site point straight at the new pages.
  */
 (function () {
@@ -37,6 +39,21 @@
       'nvc_7': '/guide/nvc/dq',
       'dq-notice': '/guide/nvc/dq',
       'nvc-strategic-hold': '/guide/nvc/dq'
+    },
+    '/guide/interview': {
+      'officers': '/guide/interview/questions',
+      'questions': '/guide/interview/questions',
+      'arrival': '/guide/interview/on-the-day',
+      'passport-sticker': '/guide/interview/on-the-day',
+      'what-to-bring': '/guide/interview/on-the-day',
+      'no-document-check': '/guide/interview/on-the-day',
+      'structure': '/guide/interview/on-the-day',
+      'community': '/guide/interview/experiences',
+      'cheetah-ir1': '/guide/interview/experiences',
+      'sq235-spouse': '/guide/interview/experiences',
+      'matt-ir1': '/guide/interview/experiences',
+      'chris-ir1': '/guide/interview/experiences',
+      'oct6-reports': '/guide/interview/experiences'
     }
   };
   function go() {

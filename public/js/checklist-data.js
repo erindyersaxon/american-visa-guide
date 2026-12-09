@@ -1447,7 +1447,7 @@ var AVG_DOCS = {
     "medical": "yes",
     "interview": "yes"
    },
-   "note": "From embassy document check. Contains passport photo + medical results. Do not open before the interview. No document check? There is no packet: bring all originals and one passport photo to the interview (<a href=\"/guide/interview#no-document-check\">details</a>).",
+   "note": "From embassy document check. Contains passport photo + medical results. Do not open before the interview. No document check? There is no packet: bring all originals and one passport photo to the interview (<a href=\"/guide/interview/on-the-day#no-document-check\">details</a>).",
    "items": [
     {
      "list": "medical",
@@ -1457,7 +1457,7 @@ var AVG_DOCS = {
     {
      "list": "interview",
      "id": "int-1",
-     "label": "Sealed interview packet (from document check), includes your 2x2in passport photo submitted at doc check. <strong>No document check?</strong> There is no packet: bring every original document and one passport photo instead (<a href=\"/guide/interview#no-document-check\">what London asks for</a>)"
+     "label": "Sealed interview packet (from document check), includes your 2x2in passport photo submitted at doc check. <strong>No document check?</strong> There is no packet: bring every original document and one passport photo instead (<a href=\"/guide/interview/on-the-day#no-document-check\">what London asks for</a>)"
     },
     {
      "list": "binder",
