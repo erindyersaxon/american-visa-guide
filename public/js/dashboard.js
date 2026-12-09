@@ -208,53 +208,73 @@ dash.draw('ir-dir', (el) => {
 });
 
 // ---------- Wait times ----------
-dash.draw('journey', (el) => {
+// One row per step, every bar from a shared 0. Bar = median, line = middle
+// half. The medical steps sit inside "Interview letter to interview", so they
+// share a shaded band and indent under it. The longest top-level step takes
+// the warning colour and says so in words.
+dash.draw('steps', (el) => {
   const r = AV.ready(el, ['phases']); if (!r) return;
-  const all = r[0].map(d => ({...d, step: +d.step, med: +d.median_days})).sort((a, b) => a.step - b.step);
-  const stages = Array.from(new Set(all.map(d => d.stage)));
-  const rows = all.filter(d => d.stage !== 'Interview stage');
-  let acc = 0; rows.forEach(d => { d.x0 = acc; acc += d.med; d.x1 = acc; });
-  const f = AV.frame(el, 116, {t: 30, r: 14, b: 26, l: 2}, `A typical London case takes about ${acc} days from I-130 approval to passport back, adding up median steps`);
-  const x = d3.scaleLinear([0, acc], [0, f.iw]);
-  const T = AV.tip(el);
-  const seg = f.g.selectAll('rect').data(rows).join('rect').attr('x', d => x(d.x0)).attr('width', d => Math.max(1, x(d.x1) - x(d.x0) - 2)).attr('y', 0).attr('height', 34).attr('rx', 3).style('fill', d => AV.C(stages.indexOf(d.stage)));
-  AV.hover(seg, T, d => [d.label, `Median ${d.med} days (middle half ${d.p25_days}–${d.p75_days})`, `Day ${d.x0} to day ${d.x1}`, `${d.n} members`]);
-  f.g.selectAll('text.s').data(rows).join('text').attr('class', 'av-seg').attr('x', d => x(d.x0) + 5).attr('y', 22).text(d => d.med + 'd')
-    .each(function (d) { if (this.getComputedTextLength() > x(d.x1) - x(d.x0) - 8) this.remove(); });
-  let lastX = -1e9;
-  const marks = [{x: 0, t: 'I-130 approved'}, ...rows.map(d => ({x: d.x1, t: d.label.split(' to ').pop()}))];
-  for (const m of marks) {
-    const px = x(m.x);
-    const t = f.g.append('text').attr('class', 'av-lbl-m').attr('y', -10).text(m.t.charAt(0).toUpperCase() + m.t.slice(1));
-    const w = t.node().getComputedTextLength();
-    let tx = px - w / 2; tx = Math.max(0, Math.min(f.iw - w, tx));
-    if (tx < lastX + 8) { t.remove(); continue; }
-    t.attr('x', tx); lastX = tx + w;
-    f.g.append('line').attr('x1', px).attr('x2', px).attr('y1', -6).attr('y2', 0).style('stroke', 'var(--cds-chart-axis)');
-  }
-  AV.axis(f.g.append('g').attr('transform', 'translate(0,40)'), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 90))).tickFormat(d => d + ' d').tickSize(4));
-});
-
-dash.draw('ranges', (el) => {
-  const r = AV.ready(el, ['phases']); if (!r) return;
-  const rows = r[0].map(d => ({...d, step: +d.step, med: +d.median_days, lo: +d.p25_days, hi: +d.p75_days})).sort((a, b) => a.step - b.step);
-  const stages = Array.from(new Set(rows.map(d => d.stage)));
-  const narrow = el.clientWidth < 560, rh = narrow ? 44 : 34;
+  const rows = r[0].map(d => ({...d, step: +d.step, med: +d.median_days, lo: +d.p25_days, hi: +d.p75_days, sub: d.stage === 'Interview stage'}))
+    .filter(d => d.median_days != null).sort((a, b) => a.step - b.step);
+  const top = rows.filter(d => !d.sub), worst = top.reduce((a, d) => (d.med > a.med ? d : a), top[0]);
+  const narrow = el.clientWidth < 640, indent = 18, lh = 15;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = narrow ? 0 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + 14, probe.W * 0.45);
-  const f = AV.frame(el, rows.length * rh + 30, {t: 4, r: 54, b: 24, l: lw}, 'Median days and middle half of members for each step of a London case');
-  const x = d3.scaleLinear([0, d3.max(rows, d => d.hi) * 1.04], [0, f.iw]).nice();
+  const tag = d => d === worst ? `${d.med} d · longest wait` : `${d.med} d`;
+  const rw = AV.measure(probe.svg, rows.map(tag), 'av-lbl') + 14;
+  const lw = narrow ? 10 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + indent + 16, probe.W * 0.4);
+  // Wrap a label onto as many lines as it needs; never cut it short.
+  const wrap = (t, max) => {
+    const words = t.text().split(' '); t.text(null);
+    let line = [], ts = t.append('tspan').attr('x', t.attr('x')), n = 1;
+    for (const w of words) {
+      line.push(w); ts.text(line.join(' '));
+      if (ts.node().getComputedTextLength() > max && line.length > 1) {
+        line.pop(); ts.text(line.join(' ')); line = [w]; n++;
+        ts = t.append('tspan').attr('x', t.attr('x')).attr('dy', lh).text(w);
+      }
+    }
+    return n;
+  };
+  const labelMax = d => narrow ? probe.W - lw - (d.sub ? indent : 0) : lw - 16 - (d.sub ? indent : 0);
+  probe.svg.remove();
+  // Lay rows out top to bottom; a row grows when its label wraps.
+  const tmp = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+  let y = 0;
+  for (const d of rows) {
+    const t = tmp.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
+    d.lines = wrap(t, labelMax(d)); t.remove();
+    const lab = (d.lines - 1) * lh;
+    d.h = narrow ? 52 + lab : Math.max(34, 22 + lab);
+    d.y = y; d.cy = narrow ? y + 32 + lab : y + d.h / 2; y += d.h;
+  }
+  const H = y;
+  const f = AV.frame(el, H + 30, {t: 4, r: rw, b: 26, l: lw},
+    `Median days for each step of a London case. Longest step: ${worst.label}, ${worst.med} days.`);
+  const x = d3.scaleLinear([0, d3.max(rows, d => Math.max(d.hi, d.med)) * 1.02], [0, f.iw]).nice();
   const T = AV.tip(el);
-  const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${rows.length * rh})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 70))).tickSize(-rows.length * rh).tickFormat(d => d + ' d'));
+  // Shaded band behind the medical steps.
+  const subs = rows.filter(d => d.sub);
+  if (subs.length) {
+    const y0 = subs[0].y, y1 = subs[subs.length - 1].y + subs[subs.length - 1].h;
+    f.g.append('rect').attr('x', -lw).attr('y', y0).attr('width', lw + f.iw + rw).attr('height', y1 - y0).attr('rx', 4).style('fill', 'var(--av-members-bg)');
+    f.g.append('line').attr('x1', -lw + 6).attr('x2', -lw + 6).attr('y1', y0 + 6).attr('y2', y1 - 6).style('stroke', 'var(--av-members)').style('stroke-width', 2);
+  }
+  const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${H})`),
+    d3.axisBottom(x).tickValues(x.ticks(narrow ? 3 : Math.max(3, Math.floor(f.iw / 80)))).tickSize(-H).tickFormat(d => d + ' d'));
   ax.select('.domain').remove();
-  const g = f.g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
-  const cy = narrow ? 30 : rh / 2;
-  g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -10).attr('y', narrow ? 13 : cy).attr('dy', narrow ? 0 : '0.35em').attr('text-anchor', narrow ? 'start' : 'end').text(d => d.label);
-  g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(Math.max(d.hi, d.lo + 0.4))).attr('y1', cy).attr('y2', cy).attr('stroke-width', 10).attr('stroke-linecap', 'round').style('stroke', d => AV.C(stages.indexOf(d.stage))).style('opacity', 0.35);
-  g.append('circle').attr('cx', d => x(d.med)).attr('cy', cy).attr('r', 6).style('fill', d => AV.C(stages.indexOf(d.stage)));
-  g.append('text').attr('class', 'av-lbl').attr('x', d => x(d.hi) + 10).attr('y', cy).attr('dy', '0.35em').text(d => d.med + ' d');
-  AV.hover(g.append('rect').attr('x', -lw).attr('width', f.iw + lw + 50).attr('height', rh).attr('fill', 'transparent'), T,
-    d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo}–${d.hi} days`, `${d.n} members` + (d.still_waiting !== '' ? `, ${d.still_waiting} still waiting` : '')]);
+  const g = f.g.selectAll('g.r').data(rows).join('g');
+  g.append('text').attr('class', 'av-lbl').attr('x', d => (narrow ? 0 : -lw) + (d.sub ? indent : 0))
+    .attr('y', d => narrow ? d.y + 14 : d.cy - (d.lines - 1) * lh / 2).attr('dy', narrow ? 0 : '0.35em')
+    .text(d => d.label).each(function (d) { wrap(d3.select(this), labelMax(d)); });
+  const fill = d => d === worst ? 'var(--av-warn-mark)' : 'var(--av-members)';
+  g.append('rect').attr('x', 0).attr('y', d => d.cy - 6).attr('height', 12).attr('width', d => Math.max(2, x(d.med))).attr('rx', 2).style('fill', fill);
+  g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', d => d.cy).attr('y2', d => d.cy).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+  for (const k of ['lo', 'hi']) g.append('line').attr('x1', d => x(d[k])).attr('x2', d => x(d[k])).attr('y1', d => d.cy - 6).attr('y2', d => d.cy + 6).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
+  g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(Math.max(d.hi, d.med)) + 8).attr('y', d => d.cy).attr('dy', '0.35em')
+    .style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
+  AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
+    d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} members` + (d.still_waiting !== '' && d.still_waiting != null ? `, ${d.still_waiting} still waiting` : ''),
+      ...(d.sub ? ['Part of the interview letter to interview wait'] : [])]);
 });
 
 // ---------- Interview letters ----------
