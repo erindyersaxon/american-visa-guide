@@ -9,7 +9,8 @@
 /* ---------- Part 1: section pieces ---------- */
 /* Design preview only. Two kinds of data, each with its own tag colour; the
    tag word is always shown, so colour is never the only signal. */
-:root { --members: #0F5E66; --members-bg: #EAF2F3; --official: #7A4A12; --official-bg: #F5EEE6; --warning: #B45309; --approved-later: #2E7D4F; --refused: #B42318; }
+:root { --members: #0F5E66; --members-bg: #EAF2F3; --members-1: #4A9BA3; --members-2: #2F7F87; --members-3: var(--members); --members-4: #06353A; --official: #7A4A12; --official-secondary: var(--color-border-strong); --official-bg: #F5EEE6; --warning: #B45309; --approved-later: #2E7D4F; --refused: #B42318; }
+/* --members (teal, 7.5:1) marks tracker data only. Where tracker categories need an order, --members-1 to -4 run light to dark: 3.2:1, 4.7:1, 7.5:1 and 13.3:1 on white, each above the 3:1 that WCAG 2.2 1.4.11 asks of chart marks. Official figures (USCIS, State Department, DHS) use --official (brown, 7.5:1) and, for a second series, --official-secondary (slate #5F6874, 5.6:1; the same value as --color-border-strong in tokens.css). */
 /* Chart marks, each past the 3:1 WCAG 2.2 1.4.11 asks on white: --warning (5.0:1) for pending items and the longest wait, --approved-later (5.3:1) for 221(g) cases later approved, --refused (6.6:1) for refusals. */
 
 /* The one status line */
@@ -358,43 +359,8 @@
     .od-details summary { cursor: pointer; font-weight: var(--font-semibold); font-size: var(--text-sm); color: var(--color-text); }
     .od-details[open] summary { margin-bottom: var(--space-4); }
 
-    /* Official data charts: tokens validated for colour-blind separation and 3:1 contrast */
-    /* On :root so charts and their tooltips get colours on every data page */
-    :root, .od-viz, #official-data {
-      --viz-s1: #2170a8;   /* all other / single series */
-      --viz-s2: #c0692f;   /* 75 pause countries */
-    }
-    .od-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-5); margin: var(--space-4) 0 var(--space-2); }
-    .od-figure { margin: 0; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-3) var(--space-3) var(--space-2); min-width: 0; }
-    .od-figure--wide { margin: var(--space-4) 0; }
-    .od-figcap { font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--color-text); margin-bottom: var(--space-2); }
-    .od-chart { width: 100%; min-height: 240px; }
+    /* Official data charts are drawn by js/av-charts.js (styles in av-charts.css). */
     .od-chartnote { font-size: var(--text-xs); color: var(--color-text-muted); margin-bottom: var(--space-4); }
-    .od-svg { display: block; overflow: visible; }
-    .od-svg text { font-family: inherit; }
-    .od-grid { stroke: var(--color-border); stroke-width: 1; }
-    .od-baseline { stroke: var(--color-border-strong); stroke-width: 1; }
-    .od-tick { font-size: 13px; fill: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-    .od-tick--year { font-weight: 600; fill: var(--color-text-secondary); }
-    .od-value { font-size: 14px; font-weight: 600; fill: var(--color-text); }
-    .od-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-    .od-dot { stroke: var(--color-surface); stroke-width: 2; }
-    .od-annot { stroke: var(--color-text-muted); stroke-width: 1; }
-    .od-annot-label { font-size: 13px; fill: var(--color-text-secondary); }
-    .od-hitarea { fill: transparent; }
-    .od-hit { cursor: default; outline: none; }
-    .od-hit:focus-visible .od-hitarea { stroke: var(--color-primary); stroke-width: 2; }
-    .od-chart.is-hovering .od-hit .od-mark, .od-chart.is-hovering .od-hit .od-dot { opacity: 0.45; }
-    .od-chart.is-hovering .od-hit.is-active .od-mark, .od-chart.is-hovering .od-hit.is-active .od-dot { opacity: 1; }
-    .od-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: 0 0 var(--space-2); font-size: var(--text-xs); color: var(--color-text-secondary); }
-    .od-legend li { display: flex; align-items: center; gap: 6px; margin: 0; }
-    .od-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
-    .od-tip { position: absolute; z-index: 50; display: none; pointer-events: none; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); box-shadow: var(--shadow-overlay, 0 1px 2px color-mix(in srgb, var(--color-ink) 8%, transparent)); padding: 8px 10px; font-size: 14px; color: var(--color-text-secondary); max-width: 240px; }
-    .od-tip__title { font-weight: 600; color: var(--color-text-muted); margin-bottom: 4px; }
-    .od-tip__row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .od-tip__row strong { color: var(--color-text); font-variant-numeric: tabular-nums; }
-    .od-tip__key { width: 12px; height: 2px; border-radius: 1px; flex-shrink: 0; }
-    @media (forced-colors: active) { .od-mark, .od-dot { forced-color-adjust: none; } }
 
     /* Numeric table cells */
     .num { font-variant-numeric: tabular-nums; text-align: right; }
