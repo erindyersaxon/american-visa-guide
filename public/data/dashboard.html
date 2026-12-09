@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261209warn">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261209b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261209out">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261209e">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -105,16 +105,16 @@
 
   <section class="av-sec" id="sec-letters">
     <div class="av-sec-head"><h2>Interview letter drops</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/interview-letters">Interview letters page</a></p></div>
-    <p class="av-muted">Each line is one drop of letters from the embassy. It sits at the drop date and spans the DQ dates it covered. A bigger dot means more letters. Latest DQ date covered: <span class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</span>.</p>
+    <p class="av-muted">London sends interview letters in batches, which members call drops. Each row is one drop, oldest at the top. The left panel shows the DQ dates the drop reached: the solid bar covers the middle half of them, and thin lines run out to the oldest and newest; the right panel shows how many letters members reported from it.</p>
     <div class="av-grid">
       <div class="av-card av-wide" id="drops-card">
-        <h3>Which DQ dates each drop reached</h3>
-        <div class="av-chart av-h300 dash-skeleton" data-draw="drops" data-source="il_drops"></div>
-      </div>
-      <div class="av-card" id="gaps-card">
-        <h3>Days between drops</h3>
-        <p class="av-muted">The bar on the right is the wait since the last drop, still growing.</p>
-        <div class="av-chart av-h240 dash-skeleton" data-draw="gaps" data-source="il_drops il_since"></div>
+        <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
+        <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops"></div>
+        <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since awaiting_total" role="status">
+          <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days and counting</strong> since the last drop on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
+          <p>Latest DQ date reached: <strong class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</strong>. Members DQ&#8217;d and still waiting: <strong class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</strong>.</p>
+        </div>
+        <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop. Hover or tap a row for interview dates and the gap since the drop before.</p>
       </div>
       <div class="av-card" id="awaiting-card">
         <h3>Members DQ'd and waiting for a letter</h3>
@@ -129,14 +129,10 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="outcomes-card">
         <h3>Every reported interview outcome, one square each</h3>
-        <div class="av-chart av-h120 dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
-        <div class="av-legend">
-          <span><i class="av-sw" data-swatch="0"></i>Approved at interview <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Approved at interview">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect width="11" height="11" rx="2" style="fill:var(--color-ok)"/><path d="M2.6 5.7L4.6 7.7L8.5 3.4" style="fill:none;stroke:var(--color-card);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg>221(g), later approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), later approved">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><defs><pattern id="av-lg-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--color-warn)"/><rect width="2" height="5" style="fill:var(--color-card);opacity:.55"/></pattern></defs><rect width="11" height="11" rx="2" style="fill:url(#av-lg-hatch)"/></svg>221(g), not yet approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), not yet approved">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect x="1" y="1" width="9" height="9" rx="2" style="fill:none;stroke:var(--cds-chart-status-critical);stroke-width:2"/></svg>Refused under 212(a)(4), public charge <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused under 212(a)(4), public charge">–</b></span>
-          <span><i class="av-sw" data-swatch="3"></i>Held by the visa pause <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Held by the visa pause">–</b></span>
-          <span><i class="av-sw" data-swatch="crit"></i>Refused <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused">–</b></span>
+        <p class="av-muted">Each column holds 10 members, so the grid counts in tens. Squares run down each column, then on to the next.</p>
+        <div class="avd-waffle">
+          <div class="av-chart dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
+          <div class="avd-tiers" data-draw="outcome-tiers" data-source="outcomes"></div>
         </div>
       </div>
       <div class="av-card" id="passport-card">
@@ -247,8 +243,8 @@
       <div class="av-card" id="cats-card">
         <h3>Who the visa is for: members vs all of London</h3>
         <p class="av-muted">Share of each group. London counts run <span data-draw="cell" data-source="london_visa_categories" data-field="from_month" data-row="0">–</span> to <span data-draw="cell" data-source="london_visa_categories" data-field="to_month" data-row="0">–</span>.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Members</span><span><i class="avd-dot avd-dot--official"></i>All London family visas</span></p>
         <div class="av-chart av-h180 dash-skeleton" data-draw="cats" data-source="category_shares"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Members</span><span><i class="av-sw" data-swatch="1"></i>All London family visas</span></div>
       </div>
     </div>
   </section>
@@ -265,14 +261,14 @@
       <div class="av-card" id="uk-cats-card">
         <h3>How they qualified, fiscal year 2024</h3>
         <p class="av-muted">Share of new green cards by route: UK-born against everyone.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>UK-born</span><span><i class="avd-dot avd-dot--official"></i>Everyone</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>UK-born</span><span><i class="av-sw" data-swatch="1"></i>Everyone</span></div>
       </div>
       <div class="av-card av-wide" id="states-card">
         <h3>Where they settle: share by state</h3>
-        <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards.</p>
+        <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards, largest first.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Tracker members</span><span><i class="avd-dot avd-dot--official"></i>UK-born new green cards</span></p>
         <div class="av-chart av-h360 dash-skeleton" data-draw="states" data-source="state_shares"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Tracker members</span><span><i class="av-sw" data-swatch="1"></i>UK-born new green cards</span></div>
       </div>
     </div>
   </section>
@@ -304,6 +300,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/dashboard.js?v=20261209b" defer></script>
+  <script src="/js/dashboard.js?v=20261209e" defer></script>
 </body>
 </html>
