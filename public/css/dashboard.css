@@ -137,3 +137,10 @@
 .avd-tier li { display: grid; grid-template-columns: 14px 1fr auto; gap: var(--cds-gap-xs); align-items: start; padding: 2px 0; }
 .avd-tier li svg { margin-top: 2px; }
 .avd-tier li .av-num { white-space: nowrap; }
+
+/* Two-dot key at the top of each comparison card. */
+.avd-key { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); margin-top: var(--cds-gap-sm) !important; font-size: var(--cds-font-size-caption); color: var(--color-ink); }
+.avd-key span { display: inline-flex; align-items: center; gap: 6px; }
+.avd-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.avd-dot--members { background: var(--av-members); }
+.avd-dot--official { background: var(--av-official); }
