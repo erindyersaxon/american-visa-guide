@@ -19,12 +19,13 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261208white">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
+<link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -153,12 +154,13 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">UK-born green card holders and new citizens</h1>
-        <p class="dsx-source">From the DHS Yearbook of Immigration Statistics 2024, published June 2026. The latest year is fiscal year 2024 (October 2023 to September 2024).</p>
+        <p class="dsx-source">From the Department of Homeland Security (DHS) <em>Yearbook of Immigration Statistics 2024</em>, published June 2026. The latest year is fiscal year 2024 (October 2023 to September 2024).</p>
+        <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
       </div>
     </section>
 
     <!-- Every figure comes from data/official-stats/ohss_uk_born_*.csv (scripts/official-stats/extract_ohss.py) -->
-    <section class="content-section" aria-labelledby="uk-hd">
+    <section class="content-section av-charts" aria-labelledby="uk-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="uk-hd">Each year, about 9,000 people born in the UK get a green card</h2>
@@ -170,14 +172,11 @@
           <div class="stat-block"><span class="stat-block__label">New US citizens</span><span class="stat-block__value">10,790</span><span class="stat-block__note">Naturalized in fiscal year 2024</span></div>
         </div>
         <p class="od-text">The number has been steady since 2020, between 9,020 and 9,720 a year. It was higher in 2015 and 2016, at about 12,600. Over the same 10 years, more UK-born people became US citizens than got new green cards in 6 of them, including every year since 2021.</p>
-        <figure class="od-figure od-figure--wide">
-          <figcaption class="od-figcap">People born in the UK who got a green card or became a US citizen, fiscal years 2015 to 2024</figcaption>
-          <ul class="od-legend" aria-label="Legend">
-            <li><span class="od-swatch" style="background: var(--viz-s1);"></span>New green card holders</li>
-            <li><span class="od-swatch" style="background: var(--viz-s2);"></span>New US citizens</li>
-          </ul>
-          <div class="od-chart" id="od-chart-uk" role="group" aria-label="Paired bar chart of UK-born people who got a green card or became a US citizen each fiscal year, 2015 to 2024. New green cards fell from 12,590 in 2015 to 9,020 in 2024. New citizens ranged from 8,840 in 2020 to 12,980 in 2022, and were 10,790 in 2024. Every figure is in the table below."></div>
-        </figure>
+        <div class="av-card" id="od-chart-uk">
+          <h3>People born in the UK who got a green card or became a US citizen, fiscal years 2015 to 2024</h3>
+          <p class="av-muted">Each line is named at its right end.</p>
+          <div class="av-chart av-h240 dash-skeleton" data-draw="uk-years" data-source="uk_yearly" data-aria="Line chart of UK-born people who got a green card or became a US citizen each fiscal year, 2015 to 2024. New green cards fell from 12,590 in 2015 to 9,020 in 2024. New citizens ranged from 8,840 in 2020 to 12,980 in 2022, and were 10,790 in 2024."></div>
+        </div>
         <details class="od-details">
           <summary>Show the yearly figures as a table</summary>
           <div class="table-wrapper" role="region" aria-labelledby="od-uk-cap" tabindex="0">
@@ -213,13 +212,18 @@
       </div>
     </section>
 
-    <section class="content-section" aria-labelledby="class-hd">
+    <section class="content-section av-charts" aria-labelledby="class-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="class-hd">How UK-born people qualified</h2>
           <p class="section-hd__sub">New green card holders by broad category, fiscal year 2024.</p>
         </div>
         <p class="od-text">Most UK-born green card holders qualify through a US citizen spouse, parent or child, the route this guide covers. A much larger share come through a job than among green card holders overall. Very few come through the family preference categories (F1 to F4), where the waits are long.</p>
+        <div class="av-card" id="od-chart-class">
+          <h3>Share of new green cards by route, UK-born against everyone, fiscal year 2024</h3>
+          <p class="avd-key"><span><i class="avd-dot avd-dot--official-solid"></i>UK-born</span><span><i class="avd-dot avd-dot--official2"></i>Everyone</span></p>
+          <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories" data-aria="Dot plot of the share of new green cards by route in fiscal year 2024, UK-born against everyone. Spouses, parents and children of US citizens: 59% of UK-born, 49% of everyone. Through a job: 37% against 13%. Family preference categories: 3% against 14%. Refugees and asylees: 0.2% against 16%."></div>
+        </div>
         <div class="table-wrapper" role="region" aria-labelledby="od-class-cap" tabindex="0">
           <table class="table table--striped table--compact" id="od-class-table">
             <caption id="od-class-cap">New green card holders by broad category, fiscal year 2024</caption>
@@ -283,10 +287,13 @@
               <tr><th scope="row">Pennsylvania</th><td class="num">300</td><td class="num">230</td></tr>
               <tr><th scope="row">Illinois</th><td class="num">260</td><td class="num">290</td></tr>
             </tbody>
+            <tfoot>
+              <tr><th scope="row">All other states, and people with no state recorded</th><td class="num">3,030</td><td class="num">2,490</td></tr>
+            </tfoot>
           </table>
         </div>
         <p class="metrics-note" style="margin-top: var(--space-5);">
-          Source: DHS Office of Homeland Security Statistics, <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024" target="_blank" rel="noopener noreferrer"><em>Yearbook of Immigration Statistics 2024</em></a>, Lawful Permanent Residents and Naturalizations Supplemental Table 1. Every state is in the downloadable data.
+          Source: DHS Office of Homeland Security Statistics, <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024" target="_blank" rel="noopener noreferrer"><em>Yearbook of Immigration Statistics 2024</em></a>, Lawful Permanent Residents and Naturalizations Supplemental Table 1. The last row is the fiscal year 2024 total (10,790 new citizens, 9,020 new green cards) minus the 12 states above. Every state is in the downloadable data.
         </p>
       </div>
     </section>
@@ -299,7 +306,7 @@
         </div>
         <ul class="od-list">
           <li><strong>1,364,090 new green cards</strong> in fiscal year 2024, the most in the 10 years shown. 57% went to people already in the US.</li>
-          <li><strong>818,570 people became citizens</strong> in fiscal year 2024. USCIS received 994,130 naturalization applications and denied 86,410 that year. An application can be filed in one year and decided in another, so these numbers don't subtract.</li>
+          <li><strong>818,570 people became citizens</strong> in fiscal year 2024. U.S. Citizenship and Immigration Services (USCIS) received 994,130 naturalization applications and denied 86,410 that year. An application can be filed in one year and decided in another, so these numbers don't subtract.</li>
           <li><strong>12.8 million green card holders</strong> lived in the US on 1 January 2024. DHS estimates 8.7 million of them met the age and residence rules to apply for citizenship. <a href="/naturalization/when-can-i-apply">When you can apply</a> explains the 3- and 5-year rules.</li>
         </ul>
         <p class="metrics-note" style="margin-top: var(--space-5);">
@@ -342,6 +349,9 @@
 
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
-  <script src="/js/official-data-charts.js?v=20261204trend" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs; a test checks it against the tables on this page. -->
+  <script type="application/json" id="av-snapshot">{"as_of":"2026-12-09","data":{"uk_categories":[{"category":"Spouses, parents and children of US citizens (immediate relatives)","uk_born":"5350","share_uk_born_pct":"59","share_everyone_pct":"49"},{"category":"Through a job (employment-based)","uk_born":"3300","share_uk_born_pct":"37","share_everyone_pct":"13"},{"category":"Other family of citizens and green card holders (F1 to F4)","uk_born":"270","share_uk_born_pct":"3","share_everyone_pct":"14"},{"category":"Other routes","uk_born":"50","share_uk_born_pct":"0.6","share_everyone_pct":"4.6"},{"category":"Diversity visa lottery","uk_born":"30","share_uk_born_pct":"0.3","share_everyone_pct":"3.7"},{"category":"Refugees and asylees","uk_born":"20","share_uk_born_pct":"0.2","share_everyone_pct":"16"}],"uk_yearly":[{"fiscal_year":"2015","uk_born_green_cards":12590,"uk_born_new_citizens":10100,"all_green_cards":1051030,"all_new_citizens":730260},{"fiscal_year":"2016","uk_born_green_cards":12670,"uk_born_new_citizens":9560,"all_green_cards":1183510,"all_new_citizens":753060},{"fiscal_year":"2017","uk_born_green_cards":10950,"uk_born_new_citizens":9050,"all_green_cards":1127170,"all_new_citizens":707270},{"fiscal_year":"2018","uk_born_green_cards":9910,"uk_born_new_citizens":10540,"all_green_cards":1096610,"all_new_citizens":761900},{"fiscal_year":"2019","uk_born_green_cards":11340,"uk_born_new_citizens":12200,"all_green_cards":1031770,"all_new_citizens":843590},{"fiscal_year":"2020","uk_born_green_cards":9660,"uk_born_new_citizens":8840,"all_green_cards":707360,"all_new_citizens":628250},{"fiscal_year":"2021","uk_born_green_cards":9230,"uk_born_new_citizens":11410,"all_green_cards":740000,"all_new_citizens":813860},{"fiscal_year":"2022","uk_born_green_cards":9140,"uk_born_new_citizens":12980,"all_green_cards":1018350,"all_new_citizens":969380},{"fiscal_year":"2023","uk_born_green_cards":9720,"uk_born_new_citizens":10990,"all_green_cards":1172910,"all_new_citizens":878460},{"fiscal_year":"2024","uk_born_green_cards":9020,"uk_born_new_citizens":10790,"all_green_cards":1364090,"all_new_citizens":818570}]}}</script>
+  <script src="/js/av-charts.js?v=20261210g" defer></script>
 </body>
 </html>
