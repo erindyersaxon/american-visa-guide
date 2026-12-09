@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/js/consent.js?v=20261202d" defer></script>
-  <meta name="description" content="How to file a writ of mandamus without a lawyer, step by step, checked against the Federal Rules of Civil Procedure: choosing the court, naming defendants, drafting, service and dismissal.">
+  <meta name="description" content="How a writ of mandamus works for a delayed immigration case: the TRAC factors courts use, the stages of a self-represented filing under the Federal Rules of Civil Procedure, the $411 filing fee, service on USCIS, and the risks.">
   <title>Filing a writ of mandamus yourself | American Visa Guide</title>
   <link rel="canonical" href="https://www.americanvisaguide.com/guide/delayed-i130/mandamus">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -12,21 +12,6 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
-  <style>
-    /* Page-specific: nested list inside a checklist item, and the corrections table
-       stacked into cards on phones so the third column stays visible. */
-    .checklist ul { margin: 0.35rem 0 0; }
-    .checklist ul li::before { content: "\2013"; color: var(--muted); }
-    @media (max-width: 600px) {
-      .stack-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-      .stack-table, .stack-table tbody, .stack-table tr, .stack-table td { display: block; width: 100%; }
-      .stack-table tr { border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
-      .stack-table td { border-bottom: none; padding: 0.3rem 0.9rem; }
-      .stack-table td::before { content: attr(data-label); display: block; font-family: var(--font-ui); font-size: 0.875rem; font-weight: 700; color: var(--muted); }
-      .stack-table td:first-child::before { display: none; }
-      .stack-table tbody tr:nth-child(even) td { background: none; }
-    }
-  </style>
   <script src="/js/nav.js?v=20261209p3" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
@@ -46,115 +31,81 @@
   <h1>Filing a writ of mandamus <span>yourself</span></h1>
   <p class="page-dates">Last reviewed <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
 
-  <p class="article-lead">The steps for filing a writ of mandamus without a lawyer, in order, checked against the Federal Rules of Civil Procedure. They start from a widely shared 2024 <a href="https://www.reddit.com/r/USCIS/comments/1ho0adh/stepbystep_guide_on_how_i_filed_a_writ_of/" target="_blank" rel="noopener noreferrer">community walkthrough</a>, with its errors corrected. Your district's local rules override anything here.</p>
+  <p class="article-lead">A writ of mandamus asks a federal court to order USCIS or the State Department to decide a case it has left pending. This page describes how federal courts judge delay and how a self-represented filing runs under the Federal Rules of Civil Procedure. Where your district's local rules differ, they govern.</p>
   </header>
 
-  <div class="disclaimer">
-    <strong>Pay for one consultation first.</strong> An immigration attorney who belongs to the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a> can tell you three things. Will your delay likely count as unreasonable in your district? Does anything in your file make forcing a decision risky? Are your complaint and service correct? Find one through <a href="https://ailalawyer.com/" target="_blank" rel="noopener noreferrer">AILA Lawyer Search</a>. A writ compels a decision, not an approval. This page is not legal advice.
+  <div class="disclaimer" id="notice">
+    <strong>Important notice.</strong> American Visa Guide is an educational publisher, not a law firm. We do not give legal advice or review individual cases. Federal court rules, filing fees and judicial standards vary by district and change over time. Speak to a licensed immigration attorney before you start federal litigation. <a href="https://ailalawyer.com/" target="_blank" rel="noopener noreferrer">AILA Lawyer Search</a> lists members of the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a>.
   </div>
 
   <div class="toc" id="contents">
     <div class="toc-title">On this page</div>
     <ol>
-      <li><a href="#steps">The steps, corrected</a></li>
+      <li><a href="#what-it-does">What a writ of mandamus does</a></li>
+      <li><a href="#trac">How federal courts judge delay</a></li>
+      <li><a href="#steps">The stages of a self-represented filing</a></li>
+      <li><a href="#cover-sheet">Civil cover sheet and privacy</a></li>
       <li><a href="#risks">Risks and costs</a></li>
       <li><a href="#sources">Sources</a></li>
     </ol>
   </div>
 
-  <div class="callout callout-info">
-    <span class="callout-title">One fast result does not predict yours</span>
-    The 2024 poster won approval three business days after service, on unusually strong facts: an interviewed, complete application pending two years past a one-month expectation. While your case is inside the posted USCIS processing estimate, the government can argue you are asking to jump the queue. That is the first of the <a href="/guide/delayed-i130#mandamus">TRAC factors</a> courts weigh.
-  </div>
+  <h2 id="what-it-does">What a writ of mandamus does</h2>
+  <p>When an immigration application sits far past normal processing times, the applicant can ask a federal court for a writ of mandamus under <a href="https://www.law.cornell.edu/uscode/text/28/1361" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1361</a>. Complaints usually pair it with a claim under the Administrative Procedure Act, <a href="https://www.law.cornell.edu/uscode/text/5/706" target="_blank" rel="noopener noreferrer">5 U.S.C. &sect;&nbsp;706(1)</a>, which lets a court "compel agency action unlawfully withheld or unreasonably delayed".</p>
+  <p>The court can order the agency to decide within a set time. The decision can be an approval, a denial or a request for evidence. The court does not decide whether the petition deserves approval.</p>
 
-  <div class="callout callout-alert">
-    <span class="callout-title">You are responsible for every citation you sign</span>
-    When you sign a complaint, Rule 11(b) certifies that its legal contentions are warranted by existing law, and courts hold self-represented filers to that. Courts have sanctioned pro se filers for citing cases that do not say what the filing claims. The 2024 template, drafted with an AI chatbot, mis-describes all three of its cases. Read every case you cite, or cite none: a delay complaint can rest on the statutes and your facts.
-  </div>
+  <h2 id="trac">How federal courts judge delay</h2>
+  <p>The law sets no number of months. Most courts weigh the six factors from <em>Telecommunications Research &amp; Action Center v. FCC</em>, <a href="https://law.justia.com/cases/federal/appellate-courts/F2/750/70/389443/" target="_blank" rel="noopener noreferrer">750 F.2d 70</a> (D.C. Cir. 1984), known as the TRAC factors:</p>
+  <ol>
+    <li><strong>Rule of reason.</strong> Whether the agency decides cases in a reasoned order, such as first in, first out.</li>
+    <li><strong>Congressional timetable.</strong> Whether Congress set a deadline. For immigration benefits, <a href="https://www.law.cornell.edu/uscode/text/8/1571" target="_blank" rel="noopener noreferrer">8 U.S.C. &sect;&nbsp;1571(b)</a> states a 180-day goal as "the sense of Congress", and courts disagree on how much weight it carries.</li>
+    <li><strong>Health and welfare.</strong> Courts tolerate delay less when it affects human health and welfare than when it affects economic interests.</li>
+    <li><strong>Competing priorities.</strong> What a court order would do to the agency's other work, including the people ahead of you in the same queue.</li>
+    <li><strong>Interests prejudiced.</strong> The nature and extent of the harm the delay causes, such as family separation or lost work.</li>
+    <li><strong>Bad faith.</strong> A court can find a delay unreasonable without finding any impropriety.</li>
+  </ol>
+  <p>In <em>Da Costa v. Immigration Investor Program Office</em>, 80 F.4th 330 (D.C. Cir. 2023), the D.C. Circuit upheld the dismissal of suits over long EB-5 delays and gave the most weight to the first and fourth factors. A suit filed while your case sits inside the posted USCIS processing time runs a high risk of dismissal: the government can argue that a court order would move you ahead of others waiting in order.</p>
+  <p>Cases refused at an embassy face a separate hurdle. In <em>Karimova v. Abate</em>, No.&nbsp;23-5178 (D.C. Cir. 24 July 2024) (unpublished), the court held that a consular officer's refusal under INA 221(g) discharged the duty to decide the visa application, even while the case sat in administrative processing. The <a href="/guide/delayed-i130#mandamus">delayed I-130 guide</a> covers embassy and NVC cases.</p>
 
-  <!-- CORRECTED STEPS -->
-  <h2 id="steps">The steps, corrected</h2>
+  <h2 id="steps">The stages of a self-represented filing</h2>
+  <p>Most district courts publish a guide for self-represented filers, and many run a free help desk or clinic. The stages below follow the Federal Rules of Civil Procedure; each court's local rules add requirements of their own.</p>
 
-  <p>Most district courts publish a pro se guide, and many have a free help desk or clinic. Use yours alongside these steps.</p>
+  <h3>1. Before filing</h3>
+  <p>Filers usually consult an immigration attorney about their facts, their timing and their district first. They also gather a record of each earlier step: the USCIS case inquiry, replies to congressional inquiries, and a demand letter with its certified-mail receipt. The <a href="/guide/delayed-i130">delayed I-130 guide</a> covers each step. A dated screenshot of the posted USCIS processing time for the form and office shows how far the case sits outside it.</p>
 
-  <h3>1. Before you file</h3>
-  <ul class="checklist">
-    <li>Consult an AILA attorney about your specific facts, timing and district.</li>
-    <li>Document every earlier step: USCIS case inquiry, congressional inquiry replies, and a demand letter with its certified-mail receipt. See the <a href="/guide/delayed-i130">remedies guide</a> for each step.</li>
-    <li>Screenshot the current USCIS processing time for your form and office on the day you file.</li>
-    <li>If you pay anyone to draft or edit, check them against their state bar's public license lookup. Some districts require you to disclose that a lawyer drafted your filing.</li>
-    <li>If your case has already been refused at an embassy, including a 221(g) refusal, read the <a href="/guide/delayed-i130#mandamus">221(g) warning</a> first. Courts have treated a refusal as a final decision, so there is usually nothing left to compel.</li>
-  </ul>
+  <h3>2. Venue and parties</h3>
+  <p>Under <a href="https://www.law.cornell.edu/uscode/text/28/1391" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1391(e)(1)</a>, a suit against federal officials can go to the district where a defendant resides, where a substantial part of the events happened, or where the plaintiff resides. Most filers use the district where they live. A plaintiff who lives abroad cannot rely on residence, and filers in that position commonly use the District of Columbia.</p>
+  <p>The plaintiff is the person who filed the delayed form. For an I-130 that is the petitioner, often joined by the beneficiary. The defendants are the agency and its officials in their official capacity. For a case at USCIS, complaints usually name USCIS, its Director and the Secretary of Homeland Security. For a case at NVC or an embassy, they name the Department of State, the Secretary of State and the consular official. When an official leaves office, Rule 25(d) substitutes the successor automatically.</p>
 
-  <h3>2. Choose the court</h3>
-  <p>Under 28 U.S.C. &sect;&nbsp;1391(e)(1), a suit against federal officials can be filed where a defendant resides, where a substantial part of the events happened, or where the plaintiff resides. Most people file in the district where they live. If the plaintiff lives abroad, the residence option is usually not available, and filers commonly use the District of Columbia, where the federal defendants reside. Ask an attorney which district's case law is better for your facts.</p>
+  <h3>3. Drafting and redaction</h3>
+  <p>A signature on the complaint certifies under Rule 11(b) that its legal contentions are warranted by existing law. Courts hold self-represented filers to that standard, and some have sanctioned filers who cited cases for points the cases do not make. A delay complaint can rest on the statutes and the facts alone.</p>
+  <p>The facts usually cover the filing date, the months pending, every contact with USCIS and elected representatives, and the concrete harm. The complaint ends with a declaration under <a href="https://www.law.cornell.edu/uscode/text/28/1746" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1746</a>. A self-represented plaintiff has no attorney's fees to recover, so the complaint asks for costs such as the filing fee.</p>
+  <p>Rule 5.2(a) limits every filing, exhibits included, to the last four digits of a Social Security, taxpayer identification or financial-account number, the year of birth, and a minor's initials.</p>
 
-  <h3>3. Name the right plaintiff</h3>
-  <p>The plaintiff is the person who filed the stuck form. For an I-130 that is the <strong>petitioner</strong>; the beneficiary is often added as a co-plaintiff. For an I-485 it is the applicant. If an I-130 and I-485 are pending together, both people are usually plaintiffs.</p>
+  <h3>4. Filing and fees</h3>
+  <p>The clerk needs the complaint, a civil cover sheet (JS&nbsp;44) and a summons (AO&nbsp;440) for each defendant. The filing fee is <strong>$411</strong> from 1 December 2026: the $350 statutory fee plus a $61 administrative fee. A filer who cannot pay applies to proceed without prepaying fees on Form AO&nbsp;240. Many courts accept filings from self-represented parties by email or upload, and each court sets its own rules.</p>
 
-  <h3>4. Name the right defendants</h3>
-  <p>Sue officials in their <em>official capacity</em>, using the current officeholders: check each agency's leadership page on the day you file, not a template. If an official leaves while the case is pending, Rule 25(d) substitutes the successor automatically.</p>
-  <ul>
-    <li><strong>Case pending with USCIS:</strong> USCIS, the USCIS Director and the Secretary of Homeland Security. Complaints commonly also name the Attorney General.</li>
-    <li><strong>Case at NVC or an embassy:</strong> the Department of State, the Secretary of State, and the relevant embassy or consular official. See <a href="/guide/delayed-i130#mandamus">Embassy and NVC cases</a>.</li>
-  </ul>
-  <p>Whoever you name, you must also serve the US Attorney for your district and the Attorney General (step 8).</p>
+  <h3>5. Service</h3>
+  <p>Rule 4(m) allows <strong>90 days</strong> from filing to serve the complaint, exhibits and summons. Rule 4(c)(2) lets any adult who is not a party serve, so a friend or relative usually does the mailing; courts differ on whether a plaintiff's own certified mailing counts.</p>
+  <p>Rule 4(i) requires registered or certified mail to three places: the civil-process clerk at the US Attorney's office for the district, the Attorney General in Washington, DC, and each agency and official named. USCIS takes service by registered or certified mail only, at USCIS Office of the Chief Counsel, 5900 Capital Gateway Drive, Mail Stop 2120, Camp Springs, MD 20588-0009. It also asks filers to email a copy to uscis.serviceofprocess@uscis.dhs.gov; the email adds to the mailing and does not replace it.</p>
+  <p>Proof of service usually goes on page 2 of each AO&nbsp;440 summons, signed by the person who mailed it, with the tracking printouts and return receipts attached.</p>
 
-  <h3>5. Draft the complaint</h3>
-  <ul class="checklist">
-    <li>Replace every red instruction in the template, including pronouns, form type, receipt numbers, field office and dates.</li>
-    <li>If you start from the 2024 template, delete its <em>Saleh v. Ridge</em> paragraph: that court found a five-year delay <em>not</em> unreasonable and ruled for the government. <em>Han Cao v. Upchurch</em> does not hold that exceeding processing times is enough. <em>Al Karim v. Holder</em> was decided on 29 March 2010, on an eight-year delay, under the APA. Read any case before you cite it.</li>
-    <li>Describe 8 U.S.C. &sect;&nbsp;1571(b) as supporting context. It states a 180-day goal, and courts are split on whether it creates any enforceable duty.</li>
-    <li>Ask for costs, such as the filing fee, rather than attorney's fees: a self-represented plaintiff has none to recover.</li>
-    <li>State your facts precisely: filing date, months pending, every contact with USCIS and your representatives, and concrete harm (for example family separation, an expiring work permit, or medical needs).</li>
-    <li>End with a declaration under 28 U.S.C. &sect;&nbsp;1746 ("I declare under penalty of perjury that the foregoing is true and correct. Executed on [date]."), then sign and date it.</li>
-    <li>Black out personal data as Rule 5.2(a) requires. Show only the last four digits of Social Security and account numbers, only the <em>year</em> of birth, and only initials for minors. This applies to exhibits too, such as passport pages.</li>
-  </ul>
-  <p class="text-muted">In immigration benefits cases, Rule 5.2(c) limits remote electronic access to the parties and their attorneys. The public can still see the docket and read filings at the courthouse, so redact anyway.</p>
+  <h3>6. The government's response and the end of the case</h3>
+  <p>The government has 60 days after service on the US Attorney to answer (Rule 12(a)(2)). In that time an Assistant US Attorney often contacts the plaintiff to ask for more time, to propose holding the case while the agency acts, or to agree a date for a decision. The government can instead move to dismiss under the TRAC factors, and the court then sets a deadline for a written response.</p>
+  <p>When the agency decides, the suit ends. Until the government serves an answer or a motion for summary judgment, the plaintiff can file a notice of voluntary dismissal under Rule 41(a)(1)(A)(i). After that point, the parties file a stipulation of dismissal. A denial also ends the suit, because the court can compel only a decision.</p>
 
-  <h3>6. Assemble exhibits and copies</h3>
-  <p>Put a cover page ("Exhibit A", "Exhibit B" and so on) in front of each piece of evidence: receipt notice, processing-time screenshot, inquiry confirmations, congressional replies, demand letter and its mailing receipt. Count your copies: one for the court, one for each named defendant, one each for the US Attorney and the Attorney General if they are not already named, and one for yourself.</p>
+  <h2 id="cover-sheet">Civil cover sheet and privacy</h2>
+  <p>The clerk's office uses the JS&nbsp;44 to sort cases for its statistics and docket. The JS&nbsp;44 code descriptions put suits that allege a failure to adjudicate an immigration application under nature of suit <strong>465, Other Immigration Actions</strong>, unless they concern naturalization or habeas corpus. Code 462 covers naturalization delays and denials, and code 463 covers habeas petitions by detained immigrants. A suit against federal officials uses basis of jurisdiction 2, <em>U.S. Government Defendant</em>, and origin 1, <em>Original Proceeding</em>.</p>
+  <p>An immigration benefits case also falls under Rule 5.2(c). The parties and their attorneys get remote electronic access to the whole file. Anyone else can read the full file at the courthouse, but can see remotely only the docket and the court's opinions, orders and judgments. The redaction rules in Rule 5.2(a) apply either way.</p>
 
-  <h3>7. File with the clerk</h3>
-  <ul>
-    <li><strong>Civil cover sheet (JS&nbsp;44):</strong> one. Tick <em>U.S. Government Defendant</em> as the basis of jurisdiction, nature of suit <em>465 Other Immigration Actions</em>, and <em>Original Proceeding</em> as the origin. Download it from <a href="https://www.uscourts.gov/forms-rules/forms/civil-cover-sheet" target="_blank" rel="noopener noreferrer">US Courts</a> or your court's website.</li>
-    <li><strong>Summons (AO&nbsp;440):</strong> one for each defendant, with names and titles exactly as in the complaint. Ask the clerk whether they also want summonses addressed to the US Attorney and the Attorney General. Download it from the <a href="https://www.uscourts.gov/forms-rules/forms/civil-forms" target="_blank" rel="noopener noreferrer">US Courts civil forms page</a>.</li>
-    <li><strong>Filing fee:</strong> $411. If you cannot pay, file an application to proceed without prepaying fees (AO&nbsp;240) instead.</li>
-    <li>Ask whether your court accepts pro se filing by email or electronic upload. Many do now, and the rules vary.</li>
-  </ul>
-
-  <h3>8. Serve the government, correctly</h3>
-  <p>Under Rule 4(m) you have <strong>90 days</strong> from filing to complete service. Each copy is the complaint, exhibits and the stamped summons.</p>
-  <ul class="checklist">
-    <li>Have an adult who is not a plaintiff do the mailing. Rule 4(c)(2) bars a party from serving, and courts differ on whether a plaintiff's own certified mailing counts.</li>
-    <li>Send by <strong>Certified Mail with return receipt</strong> (or registered mail), the methods Rule 4(i) names, not Priority Mail Express. Send to:
-      <ul>
-        <li>the civil-process clerk at the US Attorney's office for your district;</li>
-        <li>the Attorney General in Washington, DC;</li>
-        <li>each named agency and official.</li>
-      </ul>
-    </li>
-    <li>Take addresses from each agency's current official service-of-process page, for example the <a href="https://www.uscis.gov/laws-and-policy/uscis-service-of-process-notice" target="_blank" rel="noopener noreferrer">USCIS Service of Process Notice</a>, and from your US Attorney's office website. Do not copy them from a 2024 template.</li>
-    <li>Also email a courtesy copy to USCIS if its service notice still invites that. The email does not replace the certified mail.</li>
-    <li>Keep every tracking number and return receipt.</li>
-  </ul>
-
-  <h3>9. File proof of service</h3>
-  <p>Once everything is delivered, file the proof of service. The standard way is page 2 of each AO&nbsp;440 summons ("Proof of Service"), completed and signed by the person who mailed it, with the tracking printouts and return receipts attached. The date the US Attorney's copy was delivered starts the government's 60 days.</p>
-
-  <h3>10. After service</h3>
-  <ul>
-    <li>An Assistant US Attorney will usually contact you. They may ask for more time, propose putting the case on hold while USCIS acts, or propose an agreed date for a decision. Get any agreement in writing and filed with the court.</li>
-    <li>Meet every court deadline, and keep your mailing address current with the clerk. Missing a deadline can get your case dismissed.</li>
-    <li>If the government moves to dismiss, you will have a deadline to respond in writing. This is the point where many self-represented filers hire an attorney.</li>
-  </ul>
-
-  <h3>11. When USCIS decides</h3>
-  <p>Once USCIS approves the case, the suit is moot. File a <strong>notice of voluntary dismissal</strong> under Rule 41(a)(1)(A)(i) if the government has not yet served an answer or a motion for summary judgment, or a stipulation of dismissal if it has. The court's system notifies the government's attorney once they have appeared, so you usually do not mail it. Wait for the actual approval notice, not just an interview notice or a status change. If USCIS <em>denies</em> the case, the mandamus suit is also over, because the court compelled a decision, not an approval. Talk to an attorney about your options at that point.</p>
-
-  <!-- RISKS -->
   <h2 id="risks">Risks and costs</h2>
-  <p>The <a href="/guide/delayed-i130#mandamus">remedies guide</a> covers these in full. In short: filing early risks dismissal under the TRAC factors and costs you $411. Forcing a decision can bring out a problem that leads to a denial. And if you lose, the court can order you to pay the government's ordinary court costs. An AILA consultation is the cheapest way to find out which of these apply to you.</p>
+  <ul>
+    <li><strong>Cost.</strong> The $411 fee, certified mail and copies. If the government wins, Rule 54(d)(1) lets the court award it ordinary costs, which exclude attorney's fees.</li>
+    <li><strong>Outcome.</strong> A writ compels a decision. Forcing a quick decision on a file with gaps can bring a request for evidence or a denial.</li>
+    <li><strong>Procedure.</strong> Faulty service under Rule 4(i) or a missed deadline can end the case before the court weighs the delay.</li>
+    <li><strong>Timing.</strong> A suit filed inside the posted processing time risks dismissal under the first and fourth TRAC factors.</li>
+  </ul>
+  <p>The <a href="/guide/delayed-i130#mandamus">delayed I-130 guide</a> covers these risks and the steps that come before a writ.</p>
 
   <div class="article-return">
     <a href="/guide/delayed-i130#mandamus" class="guide-return">&larr; Back to the delayed I-130 remedies guide</a>
@@ -162,22 +113,21 @@
 
   <!-- SOURCES -->
   <details class="sources" id="sources">
-    <summary><h2>Sources &amp; related pages</h2><span class="sources-hint">(9, tap to show)</span></summary>
-    <p class="text-muted">Verify current officials, fees and addresses before relying on them.</p>
+    <summary><h2>Sources &amp; related pages</h2><span class="sources-hint">(8, tap to show)</span></summary>
+    <p class="text-muted">Check current officials, fees and addresses before relying on them.</p>
     <ol>
-      <li><span class="src__kind src-community">Community</span> u/Secret_Gas3270, <a href="https://www.reddit.com/r/USCIS/comments/1ho0adh/stepbystep_guide_on_how_i_filed_a_writ_of/" target="_blank" rel="noopener noreferrer">Step-by-Step Guide on How I Filed a Writ of Mandamus Without a Lawyer and How You Can Too</a>, r/USCIS, 28 December 2024, with later edits (links to the author's complaint, proof of service and dismissal templates). Personal account; not legal advice.</li>
-      <li><span class="src__kind src-org">Organization</span> Federal Rules of Civil Procedure (Cornell LII): <a href="https://www.law.cornell.edu/rules/frcp/rule_4" target="_blank" rel="noopener noreferrer">Rule 4</a> (4(c)(2) who may serve; 4(i) serving the United States, its agencies and officers; 4(m) 90-day limit); <a href="https://www.law.cornell.edu/rules/frcp/rule_5.2" target="_blank" rel="noopener noreferrer">Rule 5.2</a> (redaction; remote access in immigration cases); <a href="https://www.law.cornell.edu/rules/frcp/rule_11" target="_blank" rel="noopener noreferrer">Rule 11</a> (signing certifies legal contentions); <a href="https://www.law.cornell.edu/rules/frcp/rule_12" target="_blank" rel="noopener noreferrer">Rule 12(a)(2)</a> (60 days for the United States to respond); <a href="https://www.law.cornell.edu/rules/frcp/rule_25" target="_blank" rel="noopener noreferrer">Rule 25(d)</a> (automatic substitution of public officers); <a href="https://www.law.cornell.edu/rules/frcp/rule_41" target="_blank" rel="noopener noreferrer">Rule 41(a)</a> (voluntary dismissal).</li>
-      <li><span class="src__kind src-org">Organization</span> Cornell LII: <a href="https://www.law.cornell.edu/uscode/text/28/1361" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1361</a> (Mandamus Act); <a href="https://www.law.cornell.edu/uscode/text/28/1391" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1391(e)</a> (venue for suits against federal officials); <a href="https://www.law.cornell.edu/uscode/text/28/1746" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1746</a> (unsworn declarations); <a href="https://www.law.cornell.edu/uscode/text/5/706" target="_blank" rel="noopener noreferrer">5 U.S.C. &sect;&nbsp;706(1)</a> (APA); <a href="https://www.law.cornell.edu/uscode/text/8/1571" target="_blank" rel="noopener noreferrer">8 U.S.C. &sect;&nbsp;1571(b)</a> (180-day processing goal).</li>
-      <li><span class="src__kind src-official">Official</span> <em>Saleh v. Ridge</em>, <a href="https://www.courtlistener.com/opinion/2435899/saleh-v-ridge/" target="_blank" rel="noopener noreferrer">367 F.&nbsp;Supp.&nbsp;2d 508</a> (S.D.N.Y. 2005) (mandamus unavailable; almost five-year delay held not unreasonable; summary judgment for the government).</li>
-      <li><span class="src__kind src-official">Official</span> <em>Han Cao v. Upchurch</em>, <a href="https://www.courtlistener.com/opinion/2350507/han-cao-v-upchurch/" target="_blank" rel="noopener noreferrer">496 F.&nbsp;Supp.&nbsp;2d 569</a> (E.D. Pa. 2007) (four-year I-485 delay presumptively unreasonable where unexplained; adjudication ordered).</li>
-      <li><span class="src__kind src-official">Official</span> <em>Al Karim v. Holder</em>, No.&nbsp;08-cv-00671-REB (D. Colo. Mar.&nbsp;29, 2010), Order re: Motions for Summary Judgment, ECF No.&nbsp;30, via the <a href="https://www.courtlistener.com/docket/4934547/al-karim-v-gonzalez/" target="_blank" rel="noopener noreferrer">CourtListener RECAP docket</a> (I-485 pending since April 2002; adjudication ordered under the APA within 30 days; Mandamus Act claim dismissed).</li>
-      <li><span class="src__kind src-official">Official</span> US Courts, <a href="https://www.uscourts.gov/forms-rules/forms/civil-cover-sheet" target="_blank" rel="noopener noreferrer">Civil Cover Sheet (JS 44)</a> and <a href="https://www.uscourts.gov/forms-rules/forms/civil-forms" target="_blank" rel="noopener noreferrer">Civil Forms</a> (AO 440 summons; AO 240 application to proceed without prepaying fees); <a href="https://www.uscourts.gov/court-programs/fees/district-court-miscellaneous-fee-schedule" target="_blank" rel="noopener noreferrer">District Court miscellaneous fee schedule</a> ($411 civil filing fee from 1 December 2026: $350 plus a $61 administrative fee).</li>
-      <li><span class="src__kind src-official">Official</span> USCIS, <a href="https://www.uscis.gov/laws-and-policy/uscis-service-of-process-notice" target="_blank" rel="noopener noreferrer">Service of Process Notice</a>; USCIS, <a href="https://www.uscis.gov/about-us/organization/leadership" target="_blank" rel="noopener noreferrer">Leadership</a>.</li>
+      <li><span class="src__kind src-org">Organization</span> Cornell LII: <a href="https://www.law.cornell.edu/uscode/text/28/1361" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1361</a> (Mandamus Act); <a href="https://www.law.cornell.edu/uscode/text/28/1391" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1391(e)</a> (venue for suits against federal officials); <a href="https://www.law.cornell.edu/uscode/text/28/1746" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1746</a> (unsworn declarations); <a href="https://www.law.cornell.edu/uscode/text/28/1914" target="_blank" rel="noopener noreferrer">28 U.S.C. &sect;&nbsp;1914(a)</a> ($350 statutory filing fee); <a href="https://www.law.cornell.edu/uscode/text/5/706" target="_blank" rel="noopener noreferrer">5 U.S.C. &sect;&nbsp;706(1)</a> (APA); <a href="https://www.law.cornell.edu/uscode/text/8/1571" target="_blank" rel="noopener noreferrer">8 U.S.C. &sect;&nbsp;1571(b)</a> (180-day processing goal).</li>
+      <li><span class="src__kind src-org">Organization</span> Federal Rules of Civil Procedure (Cornell LII): <a href="https://www.law.cornell.edu/rules/frcp/rule_4" target="_blank" rel="noopener noreferrer">Rule 4</a> (4(c)(2) who may serve; 4(i) serving the United States, its agencies and officers; 4(m) 90-day limit); <a href="https://www.law.cornell.edu/rules/frcp/rule_5.2" target="_blank" rel="noopener noreferrer">Rule 5.2</a> (redaction; remote access in immigration cases); <a href="https://www.law.cornell.edu/rules/frcp/rule_11" target="_blank" rel="noopener noreferrer">Rule 11</a> (signing certifies legal contentions); <a href="https://www.law.cornell.edu/rules/frcp/rule_12" target="_blank" rel="noopener noreferrer">Rule 12(a)(2)</a> (60 days for the United States to answer); <a href="https://www.law.cornell.edu/rules/frcp/rule_25" target="_blank" rel="noopener noreferrer">Rule 25(d)</a> (automatic substitution of public officers); <a href="https://www.law.cornell.edu/rules/frcp/rule_41" target="_blank" rel="noopener noreferrer">Rule 41(a)</a> (voluntary dismissal); <a href="https://www.law.cornell.edu/rules/frcp/rule_54" target="_blank" rel="noopener noreferrer">Rule 54(d)(1)</a> (costs to the prevailing party).</li>
+      <li><span class="src__kind src-org">Organization</span> <em>Telecommunications Research &amp; Action Center v. FCC</em>, <a href="https://law.justia.com/cases/federal/appellate-courts/F2/750/70/389443/" target="_blank" rel="noopener noreferrer">750 F.2d 70 (D.C. Cir. 1984)</a> (the six TRAC factors; full opinion via Justia).</li>
+      <li><span class="src__kind src-official">Official</span> <em>Da Costa v. Immigration Investor Program Office</em>, 80 F.4th 330 (D.C. Cir. 2023) (dismissal of EB-5 delay suits upheld under the TRAC factors).</li>
+      <li><span class="src__kind src-official">Official</span> <em>Karimova v. Abate</em>, No.&nbsp;23-5178 (D.C. Cir. 24 July 2024) (unpublished) (a 221(g) refusal discharges the consular officer's duty to act).</li>
+      <li><span class="src__kind src-official">Official</span> US Courts, <a href="https://www.uscourts.gov/forms-rules/forms/civil-cover-sheet" target="_blank" rel="noopener noreferrer">Civil Cover Sheet (JS 44)</a> and its code descriptions (nature of suit 462, 463 and 465); <a href="https://www.uscourts.gov/forms-rules/forms/civil-forms" target="_blank" rel="noopener noreferrer">Civil Forms</a> (AO 440 summons; AO 240 application to proceed without prepaying fees); <a href="https://www.uscourts.gov/court-programs/fees/district-court-miscellaneous-fee-schedule" target="_blank" rel="noopener noreferrer">District Court Miscellaneous Fee Schedule</a> ($61 administrative fee, effective 1 December 2026).</li>
+      <li><span class="src__kind src-official">Official</span> USCIS, <a href="https://www.uscis.gov/laws-and-policy/uscis-service-of-process-notice" target="_blank" rel="noopener noreferrer">Service of Process Notice</a> (registered or certified mail to the Office of the Chief Counsel; courtesy email; last updated 26 August 2024); USCIS, <a href="https://www.uscis.gov/about-us/organization/leadership" target="_blank" rel="noopener noreferrer">Leadership</a>.</li>
       <li><span class="src__kind src-org">Organization</span> AILA, <a href="https://ailalawyer.com/" target="_blank" rel="noopener noreferrer">Immigration Lawyer Search</a> (membership and licensing criteria for listed attorneys).</li>
     </ol>
   </details>
 
-  <p class="text-small text-muted article-reviewed" id="page-history">Reviewed 9 December 2026, when we checked the page against its sources and updated the filing fee to $411. On 16 October 2026 we removed the summary of the 2024 community post and the line-by-line corrections table, and folded each correction into the steps. This page has corrections in the <a href="/about/corrections">corrections log</a>: <a href="/about/corrections#c-2026-09-29">29 September 2026</a> and <a href="/about/corrections#c-2026-12-09-filing-fee">9 December 2026</a>.</p>
+  <p class="text-small text-muted article-reviewed" id="page-history">Reviewed 9 December 2026. On that date we rewrote the page as a description of how federal courts judge delay and how a self-represented filing runs. We replaced the 2024 community walkthrough and the three district court cases it relied on with the TRAC factors and the <em>Da Costa</em> and <em>Karimova</em> decisions, added the civil cover sheet codes and the USCIS service address, and updated the filing fee to $411. On 16 October 2026 we folded the corrections to the 2024 walkthrough into the steps. This page has corrections in the <a href="/about/corrections">corrections log</a>: <a href="/about/corrections#c-2026-09-29">29 September 2026</a> and <a href="/about/corrections#c-2026-12-09-filing-fee">9 December 2026</a>.</p>
 
 </main>
 

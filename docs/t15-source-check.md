@@ -315,3 +315,26 @@ These sources blocked scripted requests from this session:
 ### Found on the way (not on either page)
 
 - `public/js/news.js` links "why new interviews are waiting" to `/visa-pause#training`. That address now redirects to `/guide/interview/reinterview#pause-only`, which has no training section. Proposed: point the link at the 15 November News entry on the amended complaint, or drop it.
+
+### Mandamus rewrite and the uploaded sources (9 December 2026)
+
+Erin asked for the mandamus page to be rewritten as a description of how courts judge delay and how a self-represented filing runs, and supplied copies of the sources this session could not reach. The rewrite drops the 2024 Reddit walkthrough and the three district court cases it relied on (*Saleh*, *Han Cao*, *Al Karim*), so those no longer need checking.
+
+**Now confirmed from Erin's copies:**
+
+- JS 44 code descriptions: 462 Naturalization Application (8 U.S.C. § 1447(b) and § 1421(c)); 463 Alien Detainee (habeas under § 2241); 465 Other Immigration Actions, "such as complaints alleging failure to adjudicate an application to adjust immigration status". The cover sheet lists basis 2 "U.S. Government Defendant" and origin 1 "Original Proceeding".
+- USCIS Service of Process Notice (last reviewed 26 August 2024): registered or certified mail only, to USCIS Office of the Chief Counsel, 5900 Capital Gateway Drive, Mail Stop 2120, Camp Springs, MD 20588-0009; parties "are encouraged to also email a copy to uscis.serviceofprocess@uscis.dhs.gov".
+- Cable 26 STATE 88862 (10 September 2026), filed as ECF 95-1 in *Medani v. Trump*, No. 5:26-cv-06332-EJD (N.D. Cal.), AILA Doc. No. 26092106: "Consular officers must make clear notes as to the specific reasons for any new refusal, and in both case notes and any communication with the applicant, clearly articulate any reason for an INA 221(g) refusal." The paragraph concerns cases reprocessed after the vacated pauses, as the 221(g) page says.
+- State Department, Administrative Processing Information: "if an applicant does not provide the required additional information within one year, the applicant will have to reapply for the visa and pay another application fee." This agrees with G1.
+
+**Also checked for the rewrite:** FRCP 5.2(c)(2) (anyone else gets remote access only to "the docket maintained by the court" and "an opinion, order, judgment, or other disposition"); FRCP 5.2(a) (its list does not include alien registration numbers, which the draft named); FRCP 54(d)(1) (costs other than attorney's fees to the prevailing party).
+
+**Still unchecked:** *Da Costa v. Immigration Investor Program Office*, 80 F.4th 330 (D.C. Cir. 2023). The page now says the court upheld the dismissal of EB-5 delay suits and gave the most weight to the first and fourth TRAC factors. CourtListener and the D.C. Circuit site both refused scripted requests, so check that sentence against the opinion by hand.
+
+### A1. Administrative processing: the 180-day wait (unsupported, for sign-off)
+
+**Page says** (`/guide/after-interview/administrative-processing`): "The Department asks you to wait at least 180 days before you inquire, counted from the interview or from your last submission, whichever came later."
+
+**Source:** the State Department's Administrative Processing Information page, as saved by Erin on 9 December 2026, no longer gives a waiting period. It says only that "processing times can vary based on individual circumstances" and "If an applicant's situation presents a unique hardship, please inform the consular section where the visa application was made."
+
+**Proposed fix:** "The State Department sets no waiting period before you inquire. It says processing times vary with each case, and asks you to tell the consular section if your situation presents a unique hardship."
