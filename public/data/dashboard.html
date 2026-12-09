@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261208white">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261209a">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261209warn">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261209b">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -66,7 +66,7 @@
         <p class="av-muted">Last drop <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span></p>
       </div>
       <div class="av-card av-kpi" id="kpi-dqil">
-        <h3>Median wait, DQ to interview letter</h3>
+        <h3>Median wait, Documentarily Qualified (DQ) to interview letter</h3>
         <div class="av-big dash-skeleton" data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days"></div>
         <p class="av-muted">Middle half waited <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter">–</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter">–</span> days</p>
       </div>
@@ -91,16 +91,15 @@
 
   <section class="av-sec" id="sec-journey">
     <div class="av-sec-head"><h2>How long each step takes</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/wait-times">Wait times page</a></p></div>
-    <p class="av-muted">The bar strings the median steps end to end, from I-130 approval to passport back. The medical sits inside the interview-letter-to-interview wait, so it shows only in the range chart below.</p>
-    <div class="av-card av-wide" id="journey-card" style="margin-top:var(--cds-gap-md)">
-      <h3>A typical London case, step by step</h3>
-      <div class="av-chart av-h120 dash-skeleton" data-draw="journey" data-source="phases"></div>
-      <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>NVC</span><span><i class="av-sw" data-swatch="1"></i>Waiting for your interview</span><span><i class="av-sw" data-swatch="2"></i>Interview stage</span><span><i class="av-sw" data-swatch="3"></i>After the interview</span></div>
-    </div>
-    <div class="av-card" id="ranges-card" style="margin-top:var(--cds-gap-md)">
-      <h3>Median and middle half of members, in days</h3>
-      <p class="av-muted">Dot is the median. The bar covers the middle half: a quarter of members waited less, a quarter longer.</p>
-      <div class="av-chart av-h360 dash-skeleton" data-draw="ranges" data-source="phases"></div>
+    <p class="av-muted">From I-130 approval to passport back. The National Visa Center (NVC) steps come first. Once NVC has every form and document, your case is Documentarily Qualified (DQ) and waits for London to send an interview letter.</p>
+    <div class="av-card" id="steps-card" style="margin-top:var(--cds-gap-md)">
+      <div class="avd-card-head">
+        <h3>Median and middle half of members, in days</h3>
+        <p class="avd-pill"><span class="avd-pill__k">Typical whole wait</span> <strong class="avd-pill__v dash-skeleton" data-draw="cell" data-source="end_to_end" data-field="median_days" data-row="0" data-fmt="days"></strong> <span class="avd-pill__s">median of <span data-draw="cell" data-source="end_to_end" data-field="n" data-row="0" data-fmt="int">–</span> members, I-130 approval to passport back</span></p>
+      </div>
+      <div class="av-chart av-h360 dash-skeleton" data-draw="steps" data-source="phases"></div>
+      <p class="av-note">Each bar runs from 0 to the step&#8217;s median. The line across it covers the middle half of members: a quarter waited less, a quarter longer. The two shaded steps happen inside &#8220;Interview letter to interview&#8221;, so they don&#8217;t add to the whole wait.</p>
+      <p class="av-note">The whole wait is the median of each member&#8217;s own total, for members who reported both dates (passports back <span data-draw="cell" data-source="end_to_end" data-field="first_back" data-row="0" data-fmt="day">–</span> to <span data-draw="cell" data-source="end_to_end" data-field="last_back" data-row="0" data-fmt="day">–</span>). The middle half took <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p25_days" data-row="0">–</span> to <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p75_days" data-row="0" data-fmt="days">–</span>. Adding up the step medians gives <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="sum_of_step_medians" data-row="0" data-fmt="days">–</span> instead, because a different group of members reported each step.</p>
     </div>
   </section>
 
@@ -305,6 +304,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/dashboard.js?v=20261209a" defer></script>
+  <script src="/js/dashboard.js?v=20261209b" defer></script>
 </body>
 </html>
