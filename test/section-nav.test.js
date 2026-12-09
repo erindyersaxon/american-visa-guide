@@ -89,9 +89,9 @@ test('the data section lists its pages in the agreed groups', () => {
   assert.ok(s, 'SECTIONS.data exists');
   assert.equal(s.label, 'Data');
   assert.deepEqual(s.groups.map((g) => g.heading || null), [null, 'From members', 'From official reports', null]);
-  assert.deepEqual(linksOf('data').slice(0, 10), ['/data', '/data/how-long', '/data/interview-letters', '/data/wait-times', '/data/interviews', '/data/escalations', '/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis', '/data/uk-born']);
+  assert.deepEqual(linksOf('data').slice(0, 11), ['/data', '/data/dashboard', '/data/how-long', '/data/interview-letters', '/data/wait-times', '/data/interviews', '/data/escalations', '/data/i130-us', '/data/family-visas', '/data/tracker-vs-uscis', '/data/uk-born']);
   assert.deepEqual(s.groups[2].links.map((l) => l.text), ['I-130s across the US', 'London and worldwide family visa data', "Do members' waits match USCIS?", 'UK-born green card holders and new citizens']);
-  assert.equal(linksOf('data')[10], 'https://forms.fillout.com/t/dTRqnkx9uxus');
+  assert.equal(linksOf('data')[11], 'https://forms.fillout.com/t/dTRqnkx9uxus');
 });
 
 // Article sections: text on the left, "On this page" and "Related tools" in
