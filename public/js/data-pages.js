@@ -62,11 +62,6 @@
     london: { status:'paused', text:'London has sent no Interview Letters since 14 July 2026, and other posts report the same. The only applicants interviewing now have a rescheduled interview or a re-interview. London canceled immigrant visa interviews and same-day document checks booked for August to October 2026 for public charge training; medicals appear unaffected. Document checks now happen only on the interview day. So far, September interviews have moved to October and November, and October ones to December. After the court vacated the 75-country pause, London started emailing applicants refused under it or under 221(g) to book a re-interview. <a href="/interview">What to do if you have a new date →</a> <a href="/interview/reinterview">Re-interview after a 221(g) →</a>' },
   };
 
-  /* Editorial caveats under phase cards whose member data conflicts with official figures */
-  const PHASE_NOTES = {
-    docs_to_dq: 'Conflicts with NVC\u2019s current 74-day review wait (see the NVC row above). These member reports span 9 months, so plan on the NVC figure.',
-  };
-
   /* Map the /api/data response into the shapes the render functions consume */
   function fromApiData(d) {
     const sched = d.il_schedule || {};
@@ -354,9 +349,6 @@
     renderSource(usedFallback);
     renderBanner(drops, stats);
     renderMetrics(drops, stats, usedFallback);
-    const dqIl = (d.phases || []).find(p => p.key === 'dq_to_il');
-    if (dqIl) dqIl.all_time_median = d.trends?.dq_to_il?.all_time?.median ?? null;
-    if (window.AVGPhaseCards && document.getElementById('phase-cards')) AVGPhaseCards.render(document.getElementById('phase-cards'), d.phases, d.phase_groups, PHASE_NOTES);
     renderPipeline(stats);
     renderDropTable(drops);
     renderAwaiting(d);

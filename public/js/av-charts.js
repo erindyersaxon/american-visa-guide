@@ -14,8 +14,9 @@
   const state = {};
   const draws = new Map(), listeners = [];
   window.dash = {
-    // Members (teal) and official figures (brown) match the other data pages.
-    colors: ['#0F5E66', '#7A4A12', '#2e4a7d', '#6a3d9a', '#a3792c', '#5f6874'],
+    // Tracker data only: the members teal, then its darker and lighter steps.
+    // Official figures use AV.C('official') and AV.C('official2').
+    colors: ['var(--av-members)', 'var(--av-members-4)', 'var(--av-members-2)', 'var(--av-members-1)'],
     data: (id) => state[id] || { status: 'loading' },
     draw: (name, fn) => draws.set(name, fn),
     onData: (fn) => listeners.push(fn),
@@ -31,7 +32,9 @@ window.AV = (() => {
   const fDay = d3.utcFormat('%-d %b %Y'), fMon = d3.utcFormat('%b %Y'), fMonS = d3.utcFormat("%b '%y");
   // Named marks from data-section.css. Official figures (USCIS, State
   // Department, DHS) use 'official' and 'official2'; 'members' is tracker data only.
-  const NAMED = {crit: 'var(--cds-chart-status-critical)', muted: 'var(--cds-chart-muted)', members: 'var(--av-members)', official: 'var(--av-official)', official2: 'var(--av-official-2)'};
+  const NAMED = {crit: 'var(--cds-chart-status-critical)', muted: 'var(--cds-chart-muted)', members: 'var(--av-members)', official: 'var(--av-official)', official2: 'var(--av-official-2)',
+    // The four-step members scale, light to dark, each at least 3:1 on white.
+    m1: 'var(--av-members-1)', m2: 'var(--av-members-2)', m3: 'var(--av-members-3)', m4: 'var(--av-members-4)'};
   const C = (i) => NAMED[i] || dash.colors[i % dash.colors.length];
   const short = (v) => Math.abs(v) >= 10000 ? S(v).replace('k', 'K') : F(v);
   const qShort = (q) => { const m = /^(\w+)–\w+ (\d{4})$/.exec(q); if (!m) return q; const n = {Jan: 1, Apr: 2, Jul: 3, Oct: 4}[m[1]]; return 'Q' + n + " '" + m[2].slice(2); };
@@ -182,15 +185,26 @@ window.AV = (() => {
     const y0 = d3.scaleLinear().domain([0, ymax]).nice();
     const yf = o.pct ? d3.format('.0%') : short;
     const lw = measure(probe.svg, y0.ticks(4).map(yf)) + 10;
-    const f = frame(el, o.h || 240, {t: 10, r: o.rm || 12, b: 26, l: lw}, o.aria);
+    const cw = o.counts ? measure(probe.svg, data.map(d => F(d.tot)), 'av-lbl-m') : 0;
+    const f = frame(el, o.h || 240, {t: o.counts ? 24 : 10, r: o.rm || 12, b: 26, l: lw}, o.aria);
     const x = d3.scaleBand(data.map(d => d.k), [0, f.iw]).padding(0.18);
     const y = y0.range([f.ih, 0]);
     ygrid(f.g, y, f.iw, yf, 4);
     const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(f.iw / (narrow ? 52 : 60)))));
     axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(data.map(d => d.k).filter((k, i) => i % every === 0)).tickFormat(o.xfmt || (k => k)).tickSize(4));
     const color = Object.fromEntries(o.keys.map(s => [s.field, s.color]));
-    f.g.append('g').selectAll('g').data(series).join('g').style('fill', s => color[s.key])
-      .selectAll('rect').data(s => s).join('rect').attr('x', d => x(d.data.k)).attr('width', x.bandwidth()).attr('y', d => y(d[1])).attr('height', d => Math.max(0, y(d[0]) - y(d[1])));
+    // A hollow series is a card-coloured segment with a 2 px border drawn
+    // inside its edges, so it reads as a category without relying on hue.
+    const hollow = new Set(o.keys.filter(s => s.hollow).map(s => s.field));
+    const ins = (d) => d.hol ? 1 : 0;
+    f.g.append('g').selectAll('g').data(series).join('g').style('fill', s => hollow.has(s.key) ? 'var(--color-card)' : color[s.key])
+      .style('stroke', s => hollow.has(s.key) ? color[s.key] : null).style('stroke-width', s => hollow.has(s.key) ? 2 : null)
+      .selectAll('rect').data(s => s.map(d => Object.assign(d, {hol: hollow.has(s.key)}))).join('rect')
+      .attr('x', d => x(d.data.k) + ins(d)).attr('width', d => x.bandwidth() - 2 * ins(d))
+      .attr('y', d => y(d[1]) + ins(d)).attr('height', d => Math.max(0, y(d[0]) - y(d[1]) - 2 * ins(d)));
+    // Totals above the bars, only where every one fits its column.
+    if (o.counts && cw + 4 <= x.step()) f.g.append('g').selectAll('text').data(data).join('text').attr('class', 'av-lbl-m av-num')
+      .attr('x', d => x(d.k) + x.bandwidth() / 2).attr('y', -8).attr('text-anchor', 'middle').text(d => F(d.tot));
     // Segments keep their full height; a 1.5 px card-coloured line drawn over
     // each join separates them, so no segment is shortened to make a gap.
     const joins = series.slice(1).flatMap(s => s.filter(d => d[1] > d[0] && d[0] > 0 && y(d[0]) < f.ih));
@@ -276,12 +290,50 @@ window.AV = (() => {
     hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T, o.tip);
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap};
+
+  // Cumulative-share chart: for each group, the share of its cases done
+  // within x days, as a step line from 0% to 100%. groups [{name, color,
+  // dashed, v: values}]; o.ref draws a dashed reference at that x.
+  function cumshare(el, groups, o) {
+    for (const g of groups) { g.v = g.v.slice().sort(d3.ascending); g.pts = [[0, 0], ...g.v.map((d, i) => [d, (i + 1) / g.v.length])]; }
+    const maxd = d3.max(groups, g => g.v[g.v.length - 1]);
+    const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+    const f = frame(el, o.h || 250, {t: 12, r: 14, b: 42, l: measure(probe.svg, ['100%']) + 10}, o.aria);
+    const x = d3.scaleLinear([0, maxd], [0, f.iw]).nice(), y = d3.scaleLinear([0, 1], [f.ih, 0]);
+    ygrid(f.g, y, f.iw, d3.format('.0%'), 4);
+    axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 56))).tickSize(4));
+    f.g.append('text').attr('class', 'av-lbl-m').attr('x', f.iw / 2).attr('y', f.ih + 36).attr('text-anchor', 'middle').text(o.xlabel || 'Days');
+    if (o.ref != null) {
+      f.g.append('line').attr('x1', x(o.ref)).attr('x2', x(o.ref)).attr('y1', 0).attr('y2', f.ih).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+      f.g.append('text').attr('class', 'av-lbl-m').attr('x', x(o.ref) + 4).attr('y', f.ih - 6).text(o.refLabel || '');
+    }
+    for (const g of groups) f.g.append('path').datum(g.pts).attr('fill', 'none').style('stroke', g.color).attr('stroke-width', g.width || 2.5)
+      .attr('stroke-dasharray', g.dashed ? '6 3' : null).attr('d', d3.line().curve(d3.curveStepAfter).x(d => x(d[0])).y(d => y(d[1])));
+    const T = tip(el);
+    f.g.append('rect').attr('width', f.iw).attr('height', f.ih).attr('fill', 'transparent')
+      .on('pointermove pointerdown', (e) => { const dd = Math.max(0, Math.round(x.invert(d3.pointer(e)[0]))); T.show(e, ['Within ' + dd + ' days', ...groups.map(g => { const k = g.v.filter(v => v <= dd).length; return g.name + ': ' + k + ' of ' + g.v.length + ' (' + Math.round(100 * k / g.v.length) + '%)'; })]); })
+      .on('pointerleave', () => T.hide());
+  }
+
+  // Dot positions for one row of a beeswarm: each dot moves up or down the
+  // least it can so no two dots touch. Returns offsets in the order given.
+  function swarm(xs, r, gap) {
+    const d = 2 * r + gap, placed = [];
+    return xs.map(px => {
+      for (let k = 0; ; k++) {
+        for (const off of k ? [-k * d, k * d] : [0]) {
+          if (placed.every(p => Math.hypot(p[0] - px, p[1] - off) >= d - 0.01)) { placed.push([px, off]); return off; }
+        }
+      }
+    });
+  }
+
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
 dash.onData(() => {
-  document.querySelectorAll('[data-swatch]').forEach(el => { const k = el.dataset.swatch; const c = AV.C(/^\d+$/.test(k) ? +k : k); if (el.classList.contains('av-dash')) return; el.style.background = c; });
+  document.querySelectorAll('[data-swatch]').forEach(el => { const k = el.dataset.swatch; const c = AV.C(/^\d+$/.test(k) ? +k : k); if (el.classList.contains('av-dash') || el.classList.contains('av-sw--hollow')) return; if (el.classList.contains('av-line--dash')) { el.style.borderTopColor = c; return; } el.style.background = c; });
 });
 
 dash.draw('cell', (el) => {
@@ -620,57 +672,61 @@ dash.draw('airports', (el) => {
 });
 
 // ---------- Escalations ----------
-const ESC = [{field: 'writ_of_mandamus', name: 'Writ of mandamus', color: AV.C(0)}, {field: 'demand_letter', name: 'Demand letter', color: AV.C(1)},
-  {field: 'inquiries_expedite_review', name: 'Inquiries, expedite or review', color: AV.C(2)}, {field: 'no_escalation', name: 'No escalation mentioned', color: AV.C(3)}];
+// Tracker data, so teal only: the four-step members scale runs light to
+// dark with formality, and "no escalation" is a hollow segment or ring.
+const ESC = [{field: 'writ_of_mandamus', name: 'Writ of mandamus', color: AV.C('m4')}, {field: 'demand_letter', name: 'Demand letter', color: AV.C('m3')},
+  {field: 'inquiries_expedite_review', name: 'Inquiries, expedite or review', color: AV.C('m2')}, {field: 'no_escalation', name: 'No escalation mentioned', color: AV.C('m1'), hollow: true}];
 dash.draw('esc-monthly', (el) => {
   const r = AV.ready(el, ['esc_monthly']); if (!r) return;
-  AV.stack(el, r[0], {key: 'month', keys: ESC, pct: true, tipTotal: true, xfmt: k => d3.utcFormat('%b')(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)),
+  AV.stack(el, r[0], {key: 'month', keys: ESC, pct: true, tipTotal: true, counts: el.dataset.counts === 'true', h: el.dataset.counts === 'true' ? 264 : 240,
+    xfmt: k => d3.utcFormat('%b')(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)),
     aria: 'Share of each month’s spouse I-130 approvals in 2026 by the most formal escalation step'});
 });
 
 dash.draw('esc-same', (el) => {
   const r = AV.ready(el, ['esc_same', 'same_queue_medians']); if (!r) return;
   const order = ['No escalation mentioned', 'Inquiries, expedite or review', 'Demand letter', 'Writ of mandamus'];
-  const colorOf = {'Writ of mandamus': AV.C(0), 'Demand letter': AV.C(1), 'Inquiries, expedite or review': AV.C(2), 'No escalation mentioned': AV.C(3)};
+  const sty = Object.fromEntries(ESC.map(s => [s.name, s]));
   const pts = r[0].map(d => ({s: d.most_formal_step, v: +d.months_waited}));
   const med = Object.fromEntries(r[1].map(d => [d.most_formal_step, d]));
   const steps = order.filter(s => med[s]);
-  const rh = 50;
-  const f = AV.frame(el, steps.length * rh + 26, {t: 4, r: 12, b: 22, l: 4}, 'Months from filing to I-130 approval by most formal escalation step, one dot per person');
-  const x = d3.scaleLinear(d3.extent(pts, d => d.v), [0, f.iw]).nice();
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${steps.length * rh})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 60))).tickFormat(d => d + ' mo').tickSize(-steps.length * rh)).select('.domain').remove();
-  const T = AV.tip(el);
-  steps.forEach((s, i) => {
-    const g = f.g.append('g').attr('transform', `translate(0,${i * rh})`);
-    const m = med[s];
-    g.append('text').attr('class', 'av-lbl').attr('y', 12).text(`${s} · ${m.members} people · median ${m.median_months} mo`);
+  const rad = 4, gap = 1.5, lh = 16, head = 2 * lh + 4;
+  const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+  const iw = probe.W - 20;
+  const x = d3.scaleLinear(d3.extent(pts, d => d.v), [rad + 1, iw - rad - 1]).nice();
+  // Lay each row out first, so its height fits its tallest stack of dots.
+  let top = 0;
+  const rows = steps.map(s => {
     const ps = pts.filter(p => p.s === s).sort((a, b) => a.v - b.v);
-    const seen = {};
-    AV.hover(g.selectAll('circle').data(ps).join('circle').attr('cx', d => x(d.v)).attr('cy', d => { const k = Math.round(x(d.v) / 6); seen[k] = (seen[k] || 0) + 1; return 30 + ((seen[k] % 2 ? 1 : -1) * Math.floor(seen[k] / 2) * 5); })
-      .attr('r', 3.5).style('fill', colorOf[s]).style('opacity', 0.7), T, d => [s, d.v + ' months from filing to approval']);
-    g.append('line').attr('x1', x(m.median_months)).attr('x2', x(m.median_months)).attr('y1', 18).attr('y2', 42).style('stroke', 'var(--color-fg)').attr('stroke-width', 2.5);
+    const offs = AV.swarm(ps.map(p => x(p.v)), rad, gap);
+    ps.forEach((p, i) => { p.off = offs[i]; });
+    const half = d3.max(offs, Math.abs) + rad + 2;
+    const row = {s, ps, m: med[s], y: top, cy: top + head + half, half};
+    top += head + 2 * half + 14;
+    return row;
   });
+  const f = AV.frame(el, top + 24, {t: 4, r: 12, b: 22, l: 8}, 'Months from filing to I-130 approval by most formal escalation step, one dot per person');
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${top})`), d3.axisBottom(x).tickValues(x.ticks(Math.max(3, Math.floor(f.iw / 64))).filter(Number.isInteger)).tickFormat(d => d + ' mo').tickSize(-top)).select('.domain').remove();
+  const T = AV.tip(el);
+  for (const row of rows) {
+    const g = f.g.append('g');
+    // Two lines, so no label runs past the edge at 375 px.
+    g.append('text').attr('class', 'av-lbl').attr('y', row.y + 13).text(row.s);
+    g.append('text').attr('class', 'av-lbl-m av-num').attr('y', row.y + 13 + lh).text(`${row.m.members} people · median ${row.m.median_months} months`);
+    const st = sty[row.s];
+    AV.hover(g.selectAll('circle').data(row.ps).join('circle').attr('cx', d => x(d.v)).attr('cy', d => row.cy + d.off).attr('r', rad)
+      .style('fill', st.hollow ? 'var(--color-card)' : st.color).style('stroke', st.hollow ? st.color : 'var(--color-card)').style('stroke-width', st.hollow ? 1.75 : 1),
+      T, d => [row.s, d.v + ' months from filing to approval']);
+    g.append('line').attr('x1', x(row.m.median_months)).attr('x2', x(row.m.median_months)).attr('y1', row.cy - row.half - 2).attr('y2', row.cy + row.half + 2)
+      .style('stroke', 'var(--color-fg)').attr('stroke-width', 2.5).attr('stroke-linecap', 'round').style('pointer-events', 'none');
+  }
 });
 
 dash.draw('esc-ecdf', (el) => {
   const r = AV.ready(el, ['esc_days']); if (!r) return;
-  const groups = [['Demand letter', AV.C(1)], ['Writ of mandamus', AV.C(0)]].map(([s, c]) => {
-    const v = r[0].filter(d => d.step === s).map(d => +d.days_to_approval).sort(d3.ascending);
-    return {s, c, v, pts: [[0, 0], ...v.map((d, i) => [d, (i + 1) / v.length])]};
-  });
-  const maxd = d3.max(groups, g => g.v[g.v.length - 1]);
-  const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const f = AV.frame(el, 240, {t: 10, r: 14, b: 26, l: AV.measure(probe.svg, ['100%']) + 10}, 'Cumulative share of escalated cases approved within a given number of days');
-  const x = d3.scaleLinear([0, maxd], [0, f.iw]).nice(), y = d3.scaleLinear([0, 1], [f.ih, 0]);
-  AV.ygrid(f.g, y, f.iw, d3.format('.0%'), 4);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 60))).tickFormat(d => d + ' d').tickSize(4));
-  f.g.append('line').attr('x1', x(14)).attr('x2', x(14)).attr('y1', 0).attr('y2', f.ih).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
-  f.g.append('text').attr('class', 'av-lbl-m').attr('x', x(14) + 4).attr('y', 10).text('2 weeks');
-  for (const g of groups) f.g.append('path').datum(g.pts).attr('fill', 'none').style('stroke', g.c).attr('stroke-width', 2.2).attr('d', d3.line().curve(d3.curveStepAfter).x(d => x(d[0])).y(d => y(d[1])));
-  const T = AV.tip(el);
-  f.g.append('rect').attr('width', f.iw).attr('height', f.ih).attr('fill', 'transparent')
-    .on('pointermove pointerdown', (e) => { const dd = Math.max(0, Math.round(x.invert(d3.pointer(e)[0]))); T.show(e, ['Within ' + dd + ' days', ...groups.map(g => { const k = g.v.filter(v => v <= dd).length; return g.s + ': ' + k + ' of ' + g.v.length + ' (' + Math.round(100 * k / g.v.length) + '%)'; })]); })
-    .on('pointerleave', () => T.hide());
+  const v = s => r[0].filter(d => d.step === s).map(d => +d.days_to_approval);
+  AV.cumshare(el, [{name: 'Demand letter', color: AV.C('m3'), v: v('Demand letter')}, {name: 'Writ of mandamus', color: AV.C('m4'), dashed: true, v: v('Writ of mandamus')}],
+    {ref: 14, refLabel: '2 weeks', xlabel: 'Days from escalating to approval', aria: 'Cumulative share of escalated cases approved within a given number of days'});
 });
 
 dash.draw('esc-used', (el) => {

@@ -17,6 +17,10 @@
   /* Chart marks from data-section.css: members teal, official brown, warning amber. */
   --av-members: var(--members);
   --av-members-bg: var(--members-bg);
+  --av-members-1: var(--members-1);
+  --av-members-2: var(--members-2);
+  --av-members-3: var(--members-3);
+  --av-members-4: var(--members-4);
   --av-official: var(--official);
   --av-official-2: var(--official-secondary);
   --av-warn-mark: var(--warning);
@@ -66,6 +70,8 @@
 .av-legend span{display:inline-flex;align-items:center;gap:6px}
 .av-sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--cds-chart-muted)}
 .av-sw.av-line{height:2px;width:14px;border-radius:0}
+.av-sw.av-sw--hollow{background:var(--color-card);box-shadow:inset 0 0 0 2px var(--av-members-1)}
+.av-sw.av-line.av-line--dash{height:0;background:none;border-top:2px dashed var(--av-members-4)}
 .av-sw.av-dash{height:0;width:14px;border-top:2px dashed var(--cds-chart-reference);background:none}
 .av-tick{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
 .av-lbl{fill:var(--color-fg);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
