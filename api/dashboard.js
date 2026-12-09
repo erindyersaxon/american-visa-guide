@@ -169,19 +169,24 @@ export default async function handler(req, res) {
   ].filter(Boolean)
   if (missing.length) return res.status(503).json({ error: 'Data source not configured', missing })
 
-  let memberRows, statRows
+  // Member data is required. If national_stats fails, member charts still
+  // draw and the official charts show their own error.
+  let memberRows, statRows, statError = null
   try {
     ;[memberRows, statRows] = await Promise.all([
       rest(SUPABASE_URL, SUPABASE_KEY,
         `form_responses?embassy=eq.London%2C%20United%20Kingdom&select=${MEMBER_COLUMNS.join(',')}&order=submitted_at.desc&limit=10000`),
       rest(SUPABASE_URL, SUPABASE_KEY,
-        'national_stats?source=in.(state_iv_issuances,uscis_i130_quarterly,ohss_yearbook)&select=source,series,period_type,period_start,period_label,value&limit=10000'),
+        'national_stats?source=in.(state_iv_issuances,uscis_i130_quarterly,ohss_yearbook)&select=source,series,period_type,period_start,period_label,value&limit=10000')
+        .catch((e) => { statError = String(e.message || e); return null }),
     ])
   } catch (e) {
     return res.status(502).json({ error: String(e.message || e) })
   }
 
-  const { out, errors } = runCalcs({ members: toMembers(memberRows), ...officialDatasets(statRows), ...STATIC })
+  const official = statRows ? officialDatasets(statRows) : {}
+  const { out, errors } = runCalcs({ members: toMembers(memberRows), ...official, ...STATIC })
+  if (statError) errors.national_stats = statError
   const data = Object.fromEntries(Object.entries(out).filter(([k]) => !PRIVATE.has(k)))
 
   res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=3600')
