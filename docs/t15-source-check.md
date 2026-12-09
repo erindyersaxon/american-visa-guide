@@ -338,3 +338,5 @@ Erin asked for the mandamus page to be rewritten as a description of how courts 
 **Source:** the State Department's Administrative Processing Information page, as saved by Erin on 9 December 2026, no longer gives a waiting period. It says only that "processing times can vary based on individual circumstances" and "If an applicant's situation presents a unique hardship, please inform the consular section where the visa application was made."
 
 **Proposed fix:** "The State Department sets no waiting period before you inquire. It says processing times vary with each case, and asks you to tell the consular section if your situation presents a unique hardship."
+
+**Outcome, 9 December 2026:** Erin approved this wording, applied to step 5 of "How to respond": "Send it in one email, once. Then wait for the embassy to contact you. The State Department sets no time limit and no date to inquire, because each case takes as long as its checks need. If waiting causes you a unique hardship, email LNDIVSubmissions@state.gov and explain it." The State Department appears to have dropped the 180-day figure from its page, so this is an update, not a corrections-log entry.
