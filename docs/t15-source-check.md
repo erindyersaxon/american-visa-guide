@@ -240,3 +240,76 @@ The CRBA error matters most. It tells unmarried US citizen mothers they need 1 y
 1. I apply the approved fixes and log factual errors (F1, F2) in the corrections log.
 2. You check the unchecked items you want covered by your sign-off.
 3. I stamp "Last reviewed" with the date you sign off, on the pages you approve.
+
+## Second pass: findings for sign-off (9 December 2026)
+
+Checked 9 December 2026: `/guide/delayed-i130/mandamus` (last reviewed 16 October 2026) and `/guide/after-interview/221g` (last reviewed 22 October 2026, formerly `/interview/221g`). The pages are unchanged until you approve.
+
+### Summary
+
+| Page | Fixes |
+| --- | --- |
+| guide/delayed-i130/mandamus | M1 (out of date), M2 |
+| guide/delayed-i130 | M1 (out of date) |
+| guide/after-interview/221g | G1, G2, G3 |
+
+M1 matters most. The federal filing fee rose on 1 December 2026, and the first pass on 8 December confirmed the old figure for `/guide/delayed-i130`. That page carries "Last reviewed 8 December 2026" with a wrong fee.
+
+### M1. Civil filing fee is now $411 (out of date)
+
+**Pages say:** "$405" (mandamus, 2 places) and "$405 ($350 statutory plus $55 administrative)" (delayed I-130, 5 places: lines 380, 835, 869, 884 and 905).
+
+**Source:** US Courts, [District Court Miscellaneous Fee Schedule](https://www.uscourts.gov/court-programs/fees/district-court-miscellaneous-fee-schedule), "Effective on: December 1, 2026": "Administrative fee for filing a civil action, suit, or proceeding in a district court, $61." The statutory fee is unchanged: [28 U.S.C. § 1914(a)](https://www.law.cornell.edu/uscode/text/28/1914), "a filing fee of $350".
+
+**Proposed fix:** "$411" everywhere, and on the delayed I-130 page "$411 ($350 statutory plus $61 administrative, from 1 December 2026)". Log it in the corrections log, since the first pass signed off the old figure.
+
+### M2. Voluntary dismissal timing (imprecise)
+
+**Page says:** "File a notice of voluntary dismissal under Rule 41(a)(1)(A)(i) if the government has not answered".
+
+**Source:** [FRCP 41(a)(1)(A)(i)](https://www.law.cornell.edu/rules/frcp/rule_41): "a notice of dismissal before the opposing party serves either an answer or a motion for summary judgment".
+
+**Proposed fix:** "…if the government has not yet served an answer or a motion for summary judgment".
+
+### G1. The one-year rule after a 221(g) (imprecise)
+
+**Page says:** "if you do not act within one year of the date on the letter, the post cancels the application under INA §203(g)."
+
+**Source:** [22 CFR 42.83(b)](https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.83): registration "shall be terminated if, within one year following the refusal of the immigrant visa application under INA 221(g), the alien has failed to present to a consular officer evidence purporting to overcome the basis for refusal." 42.83(c) allows reinstatement "before the end of the second year after the INA 221(g) refusal" if the failure "was due to circumstances beyond the alien's control".
+
+**Proposed fix:** "Act within a year. If you send nothing within one year of the refusal, the post ends your registration (INA 203(g); 22 CFR 42.83(b)). You can ask for it back only before the end of the second year, and only if the delay was beyond your control. Submit as soon as your documents are ready."
+
+### G2. Leftover line from the page move (stale)
+
+**Page says (Type 2):** "it most often concerns money, and this page aims to help you avoid it."
+
+Prevention moved to Prepare for your interview on 9 December. **Proposed fix:** "it most often concerns money. To avoid one, see [Prepare for your interview](/guide/interview/prepare)."
+
+### G3. Informal wording (style)
+
+**Page says (212(a)(4) row):** "bring every document in your emotional support binder".
+
+**Proposed fix:** "bring every document in your interview binder".
+
+### Confirmed
+
+- [22 CFR 42.81(e)](https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-I/section-42.81): reconsideration on further evidence within one year of refusal; "an additional application fee shall not be required".
+- [22 CFR 42.43(a)](https://www.ecfr.gov/current/title-22/chapter-I/subchapter-E/part-42/subpart-E/section-42.43): the officer returns the petition "for reconsideration by DHS". The page's "recommendation to revoke" fits the fraud and not-entitled grounds it lists.
+- Proclamation 10998 ([90 FR, 19 December 2025, FR Doc. 2025-23570](https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm)): 39 countries. 19 fully restricted (12 continued, 7 added) and 20 partially restricted (4 continued, Turkmenistan modified, 15 added). Immigrant entry stays suspended for all 39, Turkmenistan included. Section 6(b) has no immediate-relative exception and supersedes the exceptions in Proclamation 10949, so "spouses of US citizens included" on the re-interview page holds. Dual nationals travelling on a passport from a country not listed are exempt.
+- FRCP [4(c)(2)](https://www.law.cornell.edu/rules/frcp/rule_4) ("at least 18 years old and not a party"), 4(i)(1) ("registered or certified mail"), 4(m) (90 days); [5.2(a) and (c)](https://www.law.cornell.edu/rules/frcp/rule_5.2) (redaction; remote access limited in immigration benefits cases); [12(a)(2)](https://www.law.cornell.edu/rules/frcp/rule_12) ("within 60 days after service on the United States attorney"); [25(d)](https://www.law.cornell.edu/rules/frcp/rule_25) ("The officer's successor is automatically substituted").
+- [28 U.S.C. § 1391(e)(1)](https://www.law.cornell.edu/uscode/text/28/1391): a defendant's district, the events' district, or "the plaintiff resides if no real property is involved".
+- [8 U.S.C. § 1571(b)](https://www.law.cornell.edu/uscode/text/8/1571): "the sense of Congress" that processing "should be completed not later than 180 days". The page's "courts are split" framing fits a sense-of-Congress clause.
+
+### Unchecked
+
+These sources blocked scripted requests from this session:
+
+- *Saleh v. Ridge*, *Han Cao v. Upchurch* and *Al Karim v. Holder* (CourtListener returns an empty bot-check page). The 16 October review read these; check by hand only if you want them inside this sign-off.
+- JS 44 nature-of-suit code 465 "Other Immigration Actions" (uscourts.gov PDF returned 503).
+- The USCIS Service of Process Notice and its courtesy-email line (uscis.gov returned 403 this time; the first pass on 8 December reached it).
+- Cable 26 STATE 88862 as filed at ECF 95-1 in *Medani v. Trump* (CourtListener).
+- The State Department Administrative Processing page (travel.state.gov).
+
+### Found on the way (not on either page)
+
+- `public/js/news.js` links "why new interviews are waiting" to `/visa-pause#training`. That address now redirects to `/guide/interview/reinterview#pause-only`, which has no training section. Proposed: point the link at the 15 November News entry on the amended complaint, or drop it.
