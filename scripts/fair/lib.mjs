@@ -70,7 +70,7 @@ export const TABLES = {
   'outcomes.csv': {
     title: 'Interview outcomes members report',
     columns: [
-      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied; total.'),
+      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied (other than public charge); public_charge (refused under INA 212(a)(4), counted here and not under not_approved or denied); total.'),
       col('count', 'integer', 'Members reporting this outcome.', 'members'),
     ],
   },
@@ -166,6 +166,24 @@ const countRows = (obj, keyName) =>
 
 // The API's this_week block and latest_interview name or point to individual
 // members, and min/max describe one person each. None of them are exported.
+// The outcome categories /api/data reports, in export order. approval_pct is
+// derived from them, so it is not exported.
+export const OUTCOMES = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge']
+
+// /api/data counts total from members with interview outcome text, and each
+// category from the database's outcome_status column. If the two drift apart,
+// or the API adds a category this list lacks, outcomes.csv would publish rows
+// that do not add up to total. Stop the export instead.
+export function checkOutcomes(o = {}) {
+  const unknown = Object.keys(o).filter(k => !OUTCOMES.includes(k) && k !== 'total' && k !== 'approval_pct')
+  if (unknown.length)
+    throw new Error(`outcomes.csv: /api/data reports outcomes the export does not know: ${unknown.join(', ')}. Add them to OUTCOMES and the data dictionary in scripts/fair/lib.mjs.`)
+  if (!('total' in o)) return
+  const sum = OUTCOMES.reduce((n, k) => n + (o[k] || 0), 0)
+  if (sum !== o.total)
+    throw new Error(`outcomes.csv: the outcome rows add up to ${sum} but total is ${o.total}. Check how api/data.js counts outcomes before exporting.`)
+}
+
 export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
   const t = {}
 
@@ -184,7 +202,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     })))
 
   const o = api.outcomes || {}
-  t['outcomes.csv'] = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'total']
+  t['outcomes.csv'] = [...OUTCOMES, 'total']
     .filter(k => k in o).map(k => ({ outcome: k, count: o[k] }))
 
   t['stage_counts.csv'] = Object.entries(api.stage_counts || {})

@@ -19,7 +19,7 @@ const API = {
   ],
   intervals: { dq_to_il: { n: 74, median: 85, p25: 69, p75: 96, p90: 101, min: 18, max: 105, suppressed: false, small_sample: false, window_days: 365, censored: 19 } },
   trends: { dq_to_il: { all_time: { avg: 66, median: 68 }, last_1m: { avg: null, median: null } } },
-  outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, total: 194, approval_pct: 95 },
+  outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, public_charge: 1, total: 195, approval_pct: 95 },
   stage_counts: { dq: 205 },
   il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
   awaiting_il: { months: [{ month: '2026-08', count: 3, dq_from: '2026-08-06', dq_to: '2026-08-24' }] },
@@ -41,6 +41,46 @@ test('the export leaves out member names, single-member values and the weekly li
   assert.ok(!Object.keys(tables).some(f => /week/.test(f)));
   const cols = Object.values(TABLES).flatMap(t => t.columns.map(c => c.name));
   assert.ok(!cols.includes('min') && !cols.includes('max'), 'min and max each describe one member');
+});
+
+test('outcomes.csv carries public charge refusals, and its rows add up to the total', async () => {
+  const { buildTables, TABLES } = await lib();
+  const rows = buildTables(API)['outcomes.csv'];
+  assert.deepEqual(rows.find(r => r.outcome === 'public_charge'), { outcome: 'public_charge', count: 1 });
+  const parts = rows.filter(r => r.outcome !== 'total').reduce((sum, r) => sum + r.count, 0);
+  assert.equal(parts, rows.find(r => r.outcome === 'total').count);
+  const desc = TABLES['outcomes.csv'].columns.find(c => c.name === 'outcome').description;
+  assert.match(desc, /public_charge/);
+});
+
+test('checkOutcomes refuses outcomes that do not add up to the total', async () => {
+  const { checkOutcomes } = await lib();
+  assert.doesNotThrow(() => checkOutcomes(API.outcomes));
+  assert.throws(
+    () => checkOutcomes({ ...API.outcomes, total: 196 }),
+    /add up to 195.*total.*196/s,
+  );
+});
+
+test('checkOutcomes refuses an outcome the export does not know', async () => {
+  const { checkOutcomes } = await lib();
+  assert.throws(() => checkOutcomes({ ...API.outcomes, withdrawn: 1, total: 196 }), /withdrawn/);
+});
+
+test('the export stops and writes nothing when outcomes do not add up', () => {
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'avg-export-'));
+  const input = path.join(tmp, 'api.json');
+  fs.writeFileSync(input, JSON.stringify({ ...API, outcomes: { ...API.outcomes, total: 196 } }));
+  const out = path.join(tmp, 'out');
+  let err;
+  try {
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/fair/export-dataset.mjs'),
+      '--input', input, '--out', out, '--version', 'test', '--no-zip'], { stdio: 'pipe' });
+  } catch (e) { err = e; }
+  assert.ok(err, 'the export should exit with an error');
+  assert.match(String(err.stderr), /outcomes\.csv/);
+  assert.ok(!fs.existsSync(path.join(out, 'avg-data-test')), 'no files written');
+  fs.rmSync(tmp, { recursive: true, force: true });
 });
 
 test('statistics the site hides (n < 10) are blank in the export', async () => {

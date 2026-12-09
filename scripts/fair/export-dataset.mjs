@@ -23,7 +23,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
   TABLES, SMALL_CELL, buildTables, toCsv, dictionaryRows, DICTIONARY_COLUMNS,
-  citationText, dateRange, collectedRange,
+  citationText, dateRange, collectedRange, checkOutcomes,
 } from './lib.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -205,6 +205,7 @@ async function main() {
   const dir = path.join(outRoot, name)
 
   const api = await loadApi(opts)
+  checkOutcomes(api.outcomes)
   const tables = buildTables(api, { exportedAt })
   const official = officialHeaders()
   const range = dateRange(tables)
