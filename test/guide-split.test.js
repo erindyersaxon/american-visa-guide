@@ -25,7 +25,8 @@ const CHILDREN = {
     '/guide/i130/petitioner-interview', '/guide/i130/mistakes-and-denials'],
   '/guide/nvc': ['/guide/nvc/financial', '/guide/nvc/documents', '/guide/nvc/dq'],
   '/guide/interview': ['/guide/interview/prepare', '/guide/interview/questions', '/guide/interview/on-the-day',
-    '/guide/interview/experiences'],
+    '/guide/interview/experiences', '/guide/interview/reinterview'],
+  '/guide/after-interview': ['/guide/after-interview/221g', '/guide/after-interview/administrative-processing'],
 };
 
 test('every moved anchor lands on its new page and has left the overview', () => {

@@ -17,7 +17,9 @@ const PAGES = ['guide.html', ...['after-interview', 'before-you-leave', 'crba', 
   'i130/evidence', 'i130/filing', 'i130/while-you-wait', 'i130/rfe', 'i130/petitioner-interview', 'i130/mistakes-and-denials',
   'nvc/financial', 'nvc/documents', 'nvc/dq',
   // Child pages split from Stage 6 on 9 December 2026
-  'interview/prepare', 'interview/questions', 'interview/on-the-day', 'interview/experiences'].map(p => `guide/${p}.html`)];
+  'interview/prepare', 'interview/questions', 'interview/on-the-day', 'interview/experiences',
+  // Moved into the guide from /interview on 9 December 2026
+  'interview/reinterview', 'after-interview/221g', 'after-interview/administrative-processing', 'domicile'].map(p => `guide/${p}.html`)];
 const OLD = ['info-card', 'info-card-head', 'stage-h1', 'stage-meta', 'stage-bottomline', 'stage-actions',
   'warning', 'tip']; // old .info-card modifiers: callouts use callout-warn / callout-good
 

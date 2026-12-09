@@ -12,9 +12,9 @@ const ROOT = process.env.ARTICLE_PAGES_ROOT || PUBLIC;
 const snapshot = require('./fixtures/article-ids.json');
 const allowlist = require('./fixtures/article-inline-allowlist.json');
 
-const PAGES = ['interview/221g/green-sheet', 'interview/221g', 'interview/221g/administrative-processing', 'interview/221g/domicile',
+const PAGES = ['interview/221g/green-sheet',
   'interview/221g/history-worksheet', 'interview/dates', 'interview/day-sheet', 'interview/templates', 'interview',
-  'guide/delayed-i130/mandamus', 'public-charge/statement', 'interview/reinterview', 'interview/visa-pause',
+  'guide/delayed-i130/mandamus', 'public-charge/statement', 'interview/visa-pause',
 ].map(p => `${p}.html`); // guide/i130/rfe moved to the stage layout on 8 December 2026 (stage-pages.test.js)
 const TOOL_PAGES = ['interview/221g/green-sheet', 'interview/221g/history-worksheet', 'interview/dates', 'interview/day-sheet',
   'interview/templates', 'public-charge/statement'].map(p => `${p}.html`);

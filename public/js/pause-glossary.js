@@ -39,7 +39,7 @@
       what: 'A separate presidential proclamation suspending immigrant visas for nationals of 39 countries.',
       status: 'Still in force. The pause rulings do not affect it.',
       uk: 'No, unless you also hold a listed nationality. Check its dual-national exception.',
-      link: '/interview/221g#confusions',
+      link: '/guide/after-interview/221g#confusions',
       linkText: '221(g) vs 212(a)(4) vs AP vs visa refused',
     },
   ];

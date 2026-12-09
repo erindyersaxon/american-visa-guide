@@ -220,12 +220,12 @@
     },
     {
       "source": "/221g",
-      "destination": "/interview/221g",
+      "destination": "/guide/after-interview/221g",
       "permanent": true
     },
     {
       "source": "/221g.html",
-      "destination": "/interview/221g",
+      "destination": "/guide/after-interview/221g",
       "permanent": true
     },
     {
@@ -240,12 +240,12 @@
     },
     {
       "source": "/administrative-processing",
-      "destination": "/interview/221g/administrative-processing",
+      "destination": "/guide/after-interview/administrative-processing",
       "permanent": true
     },
     {
       "source": "/administrative-processing.html",
-      "destination": "/interview/221g/administrative-processing",
+      "destination": "/guide/after-interview/administrative-processing",
       "permanent": true
     },
     {
@@ -260,22 +260,62 @@
     },
     {
       "source": "/domicile",
-      "destination": "/interview/221g/domicile",
+      "destination": "/guide/domicile",
       "permanent": true
     },
     {
       "source": "/domicile.html",
-      "destination": "/interview/221g/domicile",
+      "destination": "/guide/domicile",
       "permanent": true
     },
     {
       "source": "/reinterview",
-      "destination": "/interview/reinterview",
+      "destination": "/guide/interview/reinterview",
       "permanent": true
     },
     {
       "source": "/reinterview.html",
-      "destination": "/interview/reinterview",
+      "destination": "/guide/interview/reinterview",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g",
+      "destination": "/guide/after-interview/221g",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g.html",
+      "destination": "/guide/after-interview/221g",
+      "permanent": true
+    },
+    {
+      "source": "/interview/reinterview",
+      "destination": "/guide/interview/reinterview",
+      "permanent": true
+    },
+    {
+      "source": "/interview/reinterview.html",
+      "destination": "/guide/interview/reinterview",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/administrative-processing",
+      "destination": "/guide/after-interview/administrative-processing",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/administrative-processing.html",
+      "destination": "/guide/after-interview/administrative-processing",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/domicile",
+      "destination": "/guide/domicile",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/domicile.html",
+      "destination": "/guide/domicile",
       "permanent": true
     },
     {

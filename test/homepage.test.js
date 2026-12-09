@@ -32,7 +32,7 @@ test('stage lines carry the agreed wording', () => {
     + 'Documentarily Qualified (DQ)): 74 days (as of 30 November 2026)'));
   assert.ok(t.includes('Case moves formally to the US Embassy London. Interviews are roughly 2 months after receiving the letter.'));
   assert.ok(t.includes('Possible outcomes:'));
-  for (const href of ['/public-charge/refused', '/public-charge', '/interview/221g'])
+  for (const href of ['/public-charge/refused', '/public-charge', '/guide/after-interview/221g'])
     assert.match(html, new RegExp(`class="route-out"[\\s\\S]*href="${href}"`), href);
 });
 

@@ -59,7 +59,10 @@
             { href: '/guide/interview/questions', text: 'Interview questions', sub: true },
             { href: '/guide/interview/on-the-day', text: 'On the day', sub: true },
             { href: '/guide/interview/experiences', text: 'Community interview accounts', sub: true },
+            { href: '/guide/interview/reinterview', text: 'Called back to interview', sub: true },
             { href: '/guide/after-interview', text: '7: After the interview' },
+            { href: '/guide/after-interview/221g', text: 'Handed a 221(g)', sub: true },
+            { href: '/guide/after-interview/administrative-processing', text: 'Administrative processing', sub: true },
             { href: '/guide/before-you-leave', text: '8: Before you leave the UK' },
             { href: '/guide/us-entry', text: '9: US entry' },
             { href: '/life', text: 'Life in the USA →' },
@@ -69,7 +72,8 @@
           heading: 'Related',
           links: [
             { href: '/interview', text: 'Interview: start here' },
-            { href: '/interview/221g', text: 'Avoiding a 221(g)' },
+            { href: '/guide/domicile', text: 'Petitioner domicile' },
+            { href: '/public-charge', text: 'Public charge' },
             { href: '/tools', text: 'Tools' },
             { href: '/glossary', text: 'Glossary' },
             { href: '/about#resources', text: 'Official resources' },
@@ -295,12 +299,13 @@
         {
           heading: '221(g) and called back',
           links: [
-            { href: '/interview/221g', text: '221(g): prevent and resolve' },
+            { href: '/guide/interview/prepare#prevent', text: 'Avoiding a 221(g)' },
+            { href: '/guide/after-interview/221g', text: 'Handed a 221(g)' },
             { href: '/interview/221g/green-sheet', text: 'Green sheet triage', sub: true },
-            { href: '/interview/221g/administrative-processing', text: 'Administrative processing', sub: true },
+            { href: '/guide/after-interview/administrative-processing', text: 'Administrative processing', sub: true },
             { href: '/interview/221g/history-worksheet', text: '15-year history worksheet', sub: true },
-            { href: '/interview/221g/domicile', text: 'Petitioner domicile', sub: true },
-            { href: '/interview/reinterview', text: 'Called back: re-interview' },
+            { href: '/guide/domicile', text: 'Petitioner domicile', sub: true },
+            { href: '/guide/interview/reinterview', text: 'Called back: re-interview' },
           ],
         },
         {
@@ -379,15 +384,15 @@
 
     // Interview
     '/interview': ['/tools/checklist-interview', '/interview/day-sheet', '/interview/questions', '/interview/dates', '/interview/templates', '/public-charge/statement'],
-    '/interview/221g': ['/interview/221g/green-sheet', '/interview/221g/history-worksheet', '/interview/templates', '/tools/checklist-binder'],
-    '/interview/221g/administrative-processing': ['/interview/221g/history-worksheet', '/interview/templates', '/interview/221g/green-sheet'],
-    '/interview/221g/domicile': ['/interview/221g/green-sheet', '/interview/templates', '/tools/worksheet-i864'],
+    '/guide/after-interview/221g': ['/interview/221g/green-sheet', '/interview/templates', '/interview/221g/history-worksheet', '/interview/dates'],
+    '/guide/after-interview/administrative-processing': ['/interview/221g/history-worksheet', '/interview/templates', '/interview/221g/green-sheet'],
+    '/guide/domicile': ['/interview/221g/green-sheet', '/interview/templates', '/tools/worksheet-i864'],
     '/interview/221g/green-sheet': ['/interview/221g/history-worksheet', '/interview/templates', '/tools/worksheet-i864'],
     '/interview/221g/history-worksheet': ['/interview/221g/green-sheet', '/tools/worksheet-ds260', '/interview/templates'],
     '/interview/dates': ['/interview/day-sheet', '/tools/checklist-interview', '/interview/templates'],
     '/interview/day-sheet': ['/tools/checklist-interview', '/tools/checklist-binder', '/interview/dates'],
     '/interview/questions': ['/public-charge/statement', '/tools/relationship-evidence', '/tools/checklist-interview', '/interview/day-sheet'],
-    '/interview/reinterview': ['/interview/questions', '/interview/templates', '/tools/checklist-binder', '/public-charge/statement'],
+    '/guide/interview/reinterview': ['/interview/questions', '/interview/templates', '/tools/checklist-binder', '/public-charge/statement'],
     '/interview/templates': ['/interview/dates', '/interview/221g/green-sheet', '/tools/checklist-interview'],
     '/interview/visa-pause': ['/interview/dates', '/interview/templates', '/interview/221g/green-sheet'],
 
