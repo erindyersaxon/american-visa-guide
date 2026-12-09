@@ -13,7 +13,7 @@
    CSS shows one or the other. The current page is marked with aria-current.
 
    Stage pages (<body class="has-snav has-srail">) work the other way round,
-   like an article on the HKS Hub: text on the left and a rail on the right
+   like a standard article: text on the left and a rail on the right
    with "On this page" and "Related tools". The section list stays in the
    "In this section" fold-out at every width.
  */

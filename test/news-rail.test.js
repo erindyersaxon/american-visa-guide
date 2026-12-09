@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-// /news follows the HKS Hub article layout used on the stage pages: text on
+// /news follows the article layout used on the stage pages: text on
 // the left, a "News by date" rail on the right at 1100px and wider, and a
 // "Jump to a month" row on narrower screens. The homepage keeps headlines only.
 

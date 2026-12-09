@@ -25,7 +25,7 @@ const PAGES = walk(PUB).map((f) => {
 const NOT_CONTENT = ['404.html', 'search.html'];
 
 // (a) Every content page says when it was last checked against its sources
-// (HKS H6). Left to do: T14.
+// (H6). Left to do: T14.
 const NO_REVIEW_DATE_YET = [
   'about.html', 'about/corrections.html', 'about/editorial-policy.html', 'about/funding.html', 'glossary.html', 'index.html',
   'life.html', 'news.html', 'privacy.html', 'tools.html', 'data.html',
@@ -50,10 +50,10 @@ const NO_REVIEW_DATE_YET = [
   'tools/workbook.html', 'tools/worksheet-ds260.html', 'tools/worksheet-i864.html',
 ];
 
-// (b) No heading skips a level (HKS H5; W3C WAI headings tutorial). T16 cleared the list.
+// (b) No heading skips a level (H5; W3C WAI headings tutorial). T16 cleared the list.
 const HEADING_SKIPS_YET = [];
 
-// (e) No closed accordions or "Expand all" outside tools (HKS accordion rule). Left to do: T8.
+// (e) No closed accordions or "Expand all" outside tools (page length rule). Left to do: T8.
 const ACCORDIONS_YET = ['life.html'];
 
 const content = PAGES.filter((p) => !NOT_CONTENT.includes(p.rel));

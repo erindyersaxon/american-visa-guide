@@ -439,7 +439,7 @@ body.has-snav .wrap {
 
 /* ------------------------------------------------------------------
    Stage pages (body.has-srail): text on the left, a rail on the right
-   with "On this page" and "Related tools", like an HKS Hub article.
+   with "On this page" and "Related tools", like a standard article layout.
    The section list lives in the "In this section" fold-out at every width.
    ------------------------------------------------------------------ */
 :root {

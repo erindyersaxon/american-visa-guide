@@ -351,7 +351,7 @@
   }
 
   /* Reader survey banner, on the homepage and /news only: one notice
-     above the content at most (HKS_PRINCIPLES_REVIEW.md, H1). It lives in
+     above the content at most (EDITORIAL_STANDARDS_REVIEW.md, H1). It lives in
      its own file, which decides whether to show (closed already, past its
      end date) and where. To stop it everywhere, set SURVEY_BANNER_SRC to ''. */
   const SURVEY_BANNER_SRC = '/js/survey-banner.js?v=20261205d';

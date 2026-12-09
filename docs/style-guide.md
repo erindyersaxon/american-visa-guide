@@ -2,7 +2,7 @@
 
 The rules every page on americanvisaguide.com follows. Use it when you write a page, edit one, or ask an agent to. Section names and link labels live in [site-labels.md](site-labels.md). The public promises about sources, dates and corrections live on [/about/editorial-policy](../public/about/editorial-policy.html); this guide does not change them.
 
-Sources for the rules: `HKS_PRINCIPLES_REVIEW.md` (H1 to H13), `GUIDE_HUB_REVIEW.md` (G1 to G6) and the decisions D1 to D5 in `SITE_CONSISTENCY_TASKS.md`. A rule marked **(test)** fails `npm test` when a page breaks it.
+Sources for the rules: `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `GUIDE_HUB_REVIEW.md` (G1 to G6) and the decisions D1 to D5 in `SITE_CONSISTENCY_TASKS.md`. A rule marked **(test)** fails `npm test` when a page breaks it.
 
 ## 1. Who you write for
 
@@ -69,7 +69,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 
 - Start each callout with `<span class="callout-title">`. Title 55 characters at most, body 300 (H1).
 - Information and good news stay unboxed; only warnings and alerts get a panel (fewer boxes).
-- **Open sections:** no closed accordions and no "Expand all". Fold content in a `<details>` only for source lists, worked examples, templates and page history. A rule the reader must see stays open (HKS accordion rule). **(test)**
+- **Open sections:** no closed accordions and no "Expand all". Fold content in a `<details>` only for source lists, worked examples, templates and page history. A rule the reader must see stays open (page length rule). **(test)**
 
 ## 6. Notices
 

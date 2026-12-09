@@ -120,7 +120,7 @@ test('the /guide outline lists every page in the guide sidebar', () => {
   for (const { href } of stages) assert.ok(main.includes(`href="${href}"`), `/guide body links ${href}`);
 });
 
-// One notice above the content at most (HKS_PRINCIPLES_REVIEW.md, H1): the
+// One notice above the content at most (EDITORIAL_STANDARDS_REVIEW.md, H1): the
 // hub leaves the weekly London update to / and /news.
 test('the /guide hub carries no live notice', () => {
   const hub = ALL.find((p) => p.url === '/guide').html;

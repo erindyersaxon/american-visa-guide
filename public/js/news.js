@@ -34,7 +34,7 @@
    <div data-news data-news-limit="3" data-news-compact></div> on the
    homepage (headlines only, each linking to its full entry on /news).
    On /news the list is grouped by month, with a "News by date" rail on
-   the right at 1100px and wider (HKS Hub article layout, as on the stage
+   the right at 1100px and wider (article layout, as on the stage
    pages) and a "Jump to a month" row on narrower screens. Links:
    /news#<item id> and /news#month-YYYY-MM. Bump ?v= on the script tag in BOTH pages after edits.
  */
@@ -1239,7 +1239,7 @@
     rail.mount(body);
   }
 
-  /* The date index, HKS Hub style. Wide screens: a fixed rail on the right,
+  /* The date index, article-rail style. Wide screens: a fixed rail on the right,
      "News by date", one entry per item under its month, with the item in
      view marked. Narrower screens: a row of month links above the list.
      Both are built from the same months; CSS shows one or the other. */

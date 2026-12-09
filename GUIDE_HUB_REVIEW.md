@@ -1,8 +1,8 @@
-# `/guide` review against the HKS Hub standard
+# `/guide` review against general editorial standards
 
 **Date:** 8 December 2026
 **Page:** `public/guide.html` ("Your visa, step by step"), live snapshot of 8 December 2026 and the repo at `4f106ef`.
-**Standard:** `HKS_PRINCIPLES_REVIEW.md` (H1 to H13) and the hub layout shipped in #312.
+**Standard:** `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13) and the hub layout shipped in #312.
 **Method:** word counts over `<main>`; Playwright renders at iPhone 13 and 1366×900; a side-by-side read against `public/index.html`.
 **Constraint from Erin:** `/guide` must not repeat what the homepage already says.
 
@@ -10,7 +10,7 @@
 
 The homepage already answers "where am I and how long is this stage?" Its route list names nine stages, gives each a situation link ("NVC emailed me") and a one-line wait or status. `/data/how-long` owns the planning estimate.
 
-`/guide` is the handbook's landing page. In HKS terms it is the parent article that outlines its children (HKS guide, p. 10). A reader on `/guide` wants three things the homepage does not give:
+`/guide` is the handbook's landing page. In handbook terms it is the parent article that outlines its children. A reader on `/guide` wants three things the homepage does not give:
 
 1. Does this guide fit my case? (category, exceptions, what is out of scope)
 2. Every page inside each stage, so I can jump to "Filing the I-130" or "Step 10: DQ" without opening the stage first.
@@ -34,26 +34,26 @@ Rendered height: 8,828px on an iPhone 13 (about 10.5 screens), 5,317px at deskto
 
 ### Severity 3
 
-**G1. The stage table repeats the homepage and contradicts it.** *(HKS "Say less", p. 14; Consistency and Standards, Nielsen heuristic 4)*
+**G1. The stage table repeats the homepage and contradicts it.** *("Say less"; Consistency and Standards, Nielsen heuristic 4)*
 - The "Typical wait" column (109 words) restates the homepage route list in different words. Stage 1 reads "Moving slowly after a nine-month stall… In November 2026 USCIS reached petitions with priority dates around 6 March 2025" on the homepage and a longer variant here. Two wordings of one fact means two edits each week and a chance they drift.
 - The homepage H1 says "in nine stages". `/guide` numbers Life in the USA as Stage 10 and lists two unnumbered rows (delayed I-130, CRBA) inside the sequence. A reader counting stages gets 9, 10 or 12.
 - The table omits the child pages #312 created. Stage 1 now has six child pages and Stage 2 has three; the table links only the overviews.
 
 **Recommendation:** drop the "Typical wait" column. Link to `/data/how-long` once. Replace the table with a stage outline that lists each stage's child pages (section 4).
 
-**G2. Three notices stack above the H1.** *(H1 in the HKS review: one notice per page above the H1)*
-At 1366px the survey banner, the "Latest London update" notice and the cookie dialog all sit above the stage list. On a phone the H1 starts 529px down. The H1 notice budget from the HKS review has not shipped: `nav.js` (line 353) still injects the survey on every page.
+**G2. Three notices stack above the H1.** *(H1 in the editorial standards review: one notice per page above the H1)*
+At 1366px the survey banner, the "Latest London update" notice and the cookie dialog all sit above the stage list. On a phone the H1 starts 529px down. The H1 notice budget from the editorial standards review has not shipped: `nav.js` (line 353) still injects the survey on every page.
 
 **Recommendation:** remove `data-live-notice` from `/guide` (the homepage and `/news` carry it). Limit the survey to `/` and `/news` as H1 recommended.
 
 ### Severity 2
 
-**G3. The sidebar and the body list the same stages on desktop.** *(HKS page overview rule, p. 8; Aesthetic and minimalist design, heuristic 8)*
+**G3. The sidebar and the body list the same stages on desktop.** *(Page overview rule; Aesthetic and minimalist design, heuristic 8)*
 At 1100px and wider, the left "In this section" sidebar shows every stage and child page. The body table shows the same stages a second time beside it. Stage pages moved to the right rail in #312; `/guide` still uses the old left sidebar (`body.has-snav`), so the hub looks different from the pages it introduces.
 
 **Recommendation:** give `/guide` the stage-page layout (`has-srail`): right rail with "On this page" and "Related tools", and the stage tree in the body. The body outline then becomes the only full list.
 
-**G4. Accordions and Expand all / Collapse all survived #312.** *(HKS accordion rule, p. 15; #312 removed 24 accordions from stage pages)*
+**G4. Accordions and Expand all / Collapse all survived #312.** *(Page length rule; #312 removed 24 accordions from stage pages)*
 The visa category cards sit in two closed accordions with Expand all / Collapse all buttons. #312 removed both patterns from stage pages. The category detail is the only unique content on the page, and a reader cannot find it with Ctrl+F or Pagefind highlighting while it is closed.
 
 **Recommendation:** replace the 9 cards with one table: category, who it covers, annual cap (yes/no), conditional green card (yes/no), official link. Move the "Evidence at filing" text per category to `/guide/i130/evidence`, where evidence lives. That page has no F-category evidence today (`grep` finds no F2A or F4 entries), so the move fills a gap.
@@ -147,7 +147,7 @@ Step 6 keeps the hub honest: when a stage gains a child page, the test fails unt
 
 ## Sources
 
-- Harvard Kennedy School, *HKS Hub Content Editors/Approvers Guide*, updated 30 June 2026, pp. 8, 10, 14–15 (as summarised in `HKS_PRINCIPLES_REVIEW.md`).
+- `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13).
 - Nielsen, J., [10 usability heuristics for user interface design](https://www.nngroup.com/articles/ten-usability-heuristics/), Nielsen Norman Group (heuristics 4 and 8).
 - Nielsen Norman Group, [Accordions on desktop: when and how to use](https://www.nngroup.com/articles/accordions-on-desktop/) (hidden content and in-page search).
 - W3C WAI, [Page structure: lists](https://www.w3.org/WAI/tutorials/page-structure/content/#lists).
