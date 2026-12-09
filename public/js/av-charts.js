@@ -1,9 +1,15 @@
-// /data/dashboard: draws every chart from /api/dashboard.
+// Shared chart renderers for /data/dashboard and the /data subpages.
 //
 // The server works out each figure (api/_lib/dashboard-calcs.js); this file
 // only draws. `dash` below is the small runtime the chart code expects:
 // dash.data(id) gives {status, data}, dash.draw(name, fn) registers the
 // drawing for elements with data-draw="name", and dash.colors is the palette.
+//
+// Data comes from one of two places. A page with
+//   <script type="application/json" id="av-snapshot">{"as_of": "YYYY-MM-DD", "data": {...}}</script>
+// draws from that dated snapshot, so its charts match the prose written
+// beside them; elements with data-av-asof show the snapshot date. Any other
+// page fetches /api/dashboard. Styles: css/av-charts.css.
 (function () {
   const state = {};
   const draws = new Map(), listeners = [];
@@ -80,6 +86,15 @@ window.AV = (() => {
     g.selectAll('.tick line').attr('stroke', 'var(--cds-chart-grid)');
     g.selectAll('.tick text').attr('class', 'av-tick');
     return g;
+  }
+  // Date ticks on quarter starts, as many as fit: every quarter, or every
+  // second, third... so labels keep at least 12 px apart.
+  function quarterTicks(svg, x) {
+    const [a, b] = x.domain(), qs = d3.utcMonth.every(3).range(d3.utcMonth.every(3).ceil(a), d3.utcDay.offset(b, 1));
+    const w = measure(svg, qs.map(fMonS), 'av-tick') + 12;
+    const per = qs.length > 1 ? x(qs[1]) - x(qs[0]) : w;
+    const k = Math.max(1, Math.ceil(w / per));
+    return qs.filter((q, i) => i % k === 0);
   }
   function ygrid(g, y, iw, fmt, n) {
     const a = axis(g.append('g'), d3.axisLeft(y).ticks(n || 5).tickSize(-iw).tickFormat(fmt));
@@ -225,14 +240,17 @@ window.AV = (() => {
     g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -lw)
       .attr('y', d => narrow ? d.y + 15 : d.cy - lab(d) / 2).attr('dy', narrow ? 0 : '0.35em').text(d => d.label)
       .each(function (d) { wrap(d3.select(this), narrow ? f.iw : lw - 14, lh); });
-    g.append('line').attr('x1', d => x(Math.min(d.a, d.b))).attr('x2', d => x(Math.max(d.a, d.b))).attr('y1', d => d.cy).attr('y2', d => d.cy)
-      .style('stroke', 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'round');
+    // The bridge stops at the edge of each mark, and is left out when the
+    // marks touch, so it never shows through the ring.
+    g.filter(d => Math.abs(x(d.a) - x(d.b)) > 2 * r + 2).append('line')
+      .attr('x1', d => x(Math.min(d.a, d.b)) + r).attr('x2', d => x(Math.max(d.a, d.b)) - r).attr('y1', d => d.cy).attr('y2', d => d.cy)
+      .style('stroke', 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'butt');
     const S = [['a', 'var(--av-members)'], ['b', 'var(--av-official)']];
     for (const [k, c] of S) {
-      // Members solid; the official figure a ring (white fill, 2 px brown), so
-      // both stay visible when the values nearly match.
+      // Members solid; the official figure an open ring (2 px brown), drawn on
+      // top, so both stay visible when the values nearly match or are equal.
       g.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', k === 'a' ? r : r - 1)
-        .style('fill', k === 'a' ? c : 'var(--color-card)').style('stroke', k === 'a' ? 'var(--color-card)' : c).style('stroke-width', k === 'a' ? 1.5 : 2);
+        .style('fill', k === 'a' ? c : 'none').style('stroke', k === 'a' ? 'var(--color-card)' : c).style('stroke-width', k === 'a' ? 1.5 : 2);
       const other = k === 'a' ? 'b' : 'a';
       // The member label goes left when the two are equal, so they still part.
       const left = d => d[k] < d[other] || (d[k] === d[other] && k === 'a');
@@ -243,7 +261,7 @@ window.AV = (() => {
     hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T, o.tip);
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, ygrid, hbars, lines, stack, dumbbell, wrap};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -701,7 +719,7 @@ dash.draw('fy', (el) => {
 
 // ---------- Members vs USCIS ----------
 // Quarterly medians as step lines: tracker (teal) over a band for its middle
-// half, USCIS (brown). Quarters with fewer than 10 members get a dashed
+// half, USCIS (brown, wide and dashed, underneath). Quarters with fewer than 10 members get a dashed
 // median and no band. Each line is named at its right end.
 dash.draw('waits', (el) => {
   const r = AV.ready(el, ['tracker_quarters', 'uscis_median']); if (!r) return;
@@ -721,20 +739,28 @@ dash.draw('waits', (el) => {
   const x = d3.scaleUtc([start, stop], [0, f.iw]);
   const y = d3.scaleLinear([0, d3.max([...tq.filter(d => !d.small).map(d => d.hi), ...tq.map(d => d.med), ...uq.map(d => d.med)]) * 1.08], [f.ih, 0]).nice();
   AV.ygrid(f.g, y, f.iw, d => d + ' mo', 5);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 80))).tickFormat(AV.fMonS).tickSize(4));
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
   const T = AV.tip(el), q1 = d => d3.utcMonth.offset(d.a, 3);
   // Middle-half band, quarter by quarter.
   f.g.selectAll('rect.band').data(tq.filter(d => !d.small)).join('rect').attr('x', d => x(d.a)).attr('width', d => x(q1(d)) - x(d.a))
     .attr('y', d => y(d.hi)).attr('height', d => Math.max(1, y(d.lo) - y(d.hi))).style('fill', 'var(--av-members)').style('opacity', 0.18);
-  const seg = (rows, color, cls) => f.g.selectAll('line.' + cls).data(rows).join('line').attr('x1', d => x(d.a)).attr('x2', d => x(q1(d)))
-    .attr('y1', d => y(d.med)).attr('y2', d => y(d.med)).style('stroke', color).attr('stroke-width', 3).attr('stroke-dasharray', d => d.small ? '4 3' : null);
+  // w: stroke width; dash(d): dash pattern for one quarter.
+  const seg = (rows, color, cls, w, dash) => f.g.selectAll('line.' + cls).data(rows).join('line').attr('class', cls).attr('x1', d => x(d.a)).attr('x2', d => x(q1(d)))
+    .attr('y1', d => y(d.med)).attr('y2', d => y(d.med)).style('stroke', color).attr('stroke-width', w).attr('stroke-dasharray', dash);
   // Vertical joins between quarters so each series reads as one step line.
-  const join = (rows, color, cls) => f.g.selectAll('line.' + cls).data(rows.slice(1).filter((d, i) => +d.a === +q1(rows[i]))).join('line')
+  const join = (rows, color, cls) => f.g.selectAll('line.' + cls).data(rows.slice(1).filter((d, i) => +d.a === +q1(rows[i]))).join('line').attr('class', cls)
     .attr('x1', d => x(d.a)).attr('x2', d => x(d.a)).attr('y1', (d, i) => y(rows[rows.indexOf(d) - 1].med)).attr('y2', d => y(d.med))
     .style('stroke', color).attr('stroke-width', 1.5).attr('stroke-dasharray', d => d.small ? '4 3' : null);
-  join(uq, 'var(--av-official)', 'uj'); join(tq, 'var(--av-members)', 'tj');
-  AV.hover(seg(uq, 'var(--av-official)', 'u'), T, d => ['USCIS ' + d.fiscal_quarter, 'Median ' + d.med + ' months, all immediate-relative petitions']);
-  AV.hover(seg(tq, 'var(--av-members)', 't'), T, d => ['Tracker, ' + AV.fMon(d.a) + ' quarter', 'Median ' + d.med + ' months', d.n + ' members' + (d.small ? ', too few for a middle half' : ', middle half ' + d.lo + ' to ' + d.hi + ' months')]);
+  // USCIS sits underneath as a wide dashed line; the tracker line on top has
+  // a thin outline in the card colour. Where the two medians match, the
+  // brown dashes still show either side of the teal line.
+  join(uq, 'var(--av-official)', 'uj');
+  const uSeg = seg(uq, 'var(--av-official)', 'u', 7, () => '8 4');
+  seg(tq, 'var(--color-card)', 'tc', 5, null);
+  join(tq, 'var(--av-members)', 'tj');
+  const tSeg = seg(tq, 'var(--av-members)', 't', 3, d => d.small ? '4 3' : null);
+  AV.hover(uSeg, T, d => ['USCIS ' + d.fiscal_quarter, 'Median ' + d.med + ' months, all immediate-relative petitions']);
+  AV.hover(tSeg, T, d => ['Tracker, ' + AV.fMon(d.a) + ' quarter', 'Median ' + d.med + ' months', d.n + ' members' + (d.small ? ', too few for a middle half' : ', middle half ' + d.lo + ' to ' + d.hi + ' months')]);
   // Name each line at its right end; nudge apart if they would touch. On
   // narrow screens the names go under the axis instead.
   const ends = [{t: endText[0], y: y(lastT.med), x: x(q1(lastT)), c: 'var(--av-members)'}, {t: endText[1], y: y(lastU.med), x: x(q1(lastU)), c: 'var(--av-official)'}];
@@ -760,7 +786,7 @@ dash.draw('coverage', (el) => {
   const yb = d3.scaleLinear([0, d3.max(rows, d => d.tracker || 0)], [by + botH, by]).nice();
   const grid = (sc, n) => { const a = AV.axis(f.g.append('g'), d3.axisLeft(sc).ticks(n).tickSize(-f.iw)); a.select('.domain').remove(); a.selectAll('.tick text').attr('x', -6); };
   grid(yt, 4); grid(yb, 3);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 70))).tickFormat(AV.fMonS).tickSize(4));
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
   f.g.append('text').attr('class', 'av-lbl').style('fill', 'var(--av-official)').style('font-weight', 600).attr('x', 0).attr('y', -6).text('Spouse visas issued at London');
   f.g.append('text').attr('class', 'av-lbl').style('fill', 'var(--av-members)').style('font-weight', 600).attr('x', 0).attr('y', by - 8).text('Approvals reported to the tracker');
   const issued = rows.filter(d => d.issued != null), tracked = rows.filter(d => d.tracker != null);
@@ -815,7 +841,6 @@ dash.draw('states', (el) => {
   AV.dumbbell(el, rows, {fmt: pct1,
     aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
 });
-
 // ---------- Load and draw ----------
 (function () {
   const { state, draws, listeners } = window.dashInternal;
@@ -824,8 +849,14 @@ dash.draw('states', (el) => {
   function drawOne(el) {
     const fn = draws.get(el.dataset.draw);
     if (!fn) return;
-    try { fn(el); } catch (e) {
-      console.error('dashboard: ' + el.dataset.draw, e);
+    try {
+      fn(el);
+      // data-aria: a page's own description of the chart, in the words of
+      // its prose, in place of the renderer's generic one.
+      const svg = el.dataset.aria && el.querySelector(':scope > svg');
+      if (svg) svg.setAttribute('aria-label', el.dataset.aria);
+    } catch (e) {
+      console.error('av-charts: ' + el.dataset.draw, e);
       el.replaceChildren();
       const p = document.createElement('p'); p.className = 'av-err'; p.textContent = 'This chart couldn’t be drawn.'; el.appendChild(p);
     }
@@ -841,30 +872,49 @@ dash.draw('states', (el) => {
     ['ir_latest'].forEach(id => ids.add(id));
     return ids;
   }
+  // body: {data, errors} from /api/dashboard or the page's snapshot.
+  function apply(body) {
+    const data = body.data || {}, errors = body.errors || {};
+    for (const id of sources()) {
+      if (id in errors) state[id] = { status: 'error', error: errors[id] };
+      else if (id in data) state[id] = { status: 'ok', data: data[id] };
+      else state[id] = { status: 'missing' };
+    }
+  }
+  function fail(err) {
+    for (const id of sources()) state[id] = { status: 'error', error: String(err) };
+    drawAll();
+  }
 
   function start() {
-    fetch('/api/dashboard', { headers: { Accept: 'application/json' } })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(body => {
-        const data = body.data || {}, errors = body.errors || {};
-        for (const id of sources()) {
-          if (id in errors) state[id] = { status: 'error', error: errors[id] };
-          else if (id in data) state[id] = { status: 'ok', data: data[id] };
-          else state[id] = { status: 'missing' };
-        }
-        const stamp = document.getElementById('dash-generated');
-        if (stamp && body.generated_at) {
-          const t = new Date(body.generated_at);
-          stamp.setAttribute('datetime', body.generated_at);
-          stamp.textContent = t.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
-        }
-        drawAll();
-      })
-      .catch(err => {
-        console.error('dashboard: /api/dashboard', err);
-        for (const id of sources()) state[id] = { status: 'error', error: String(err) };
-        drawAll();
+    const snap = document.getElementById('av-snapshot');
+    if (snap) {
+      let body;
+      try { body = JSON.parse(snap.textContent); } catch (e) { console.error('av-charts: snapshot', e); fail(e); return; }
+      apply(body);
+      // "4 December 2026" wherever the page shows the snapshot date.
+      const asOf = body.as_of ? new Date(body.as_of + 'T00:00:00Z') : null;
+      document.querySelectorAll('[data-av-asof]').forEach(el => {
+        if (!asOf) return;
+        el.setAttribute('datetime', body.as_of);
+        el.textContent = asOf.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
       });
+      drawAll();
+    } else {
+      fetch('/api/dashboard', { headers: { Accept: 'application/json' } })
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(body => {
+          apply(body);
+          const stamp = document.getElementById('dash-generated');
+          if (stamp && body.generated_at) {
+            const t = new Date(body.generated_at);
+            stamp.setAttribute('datetime', body.generated_at);
+            stamp.textContent = t.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
+          }
+          drawAll();
+        })
+        .catch(err => { console.error('av-charts: /api/dashboard', err); fail(err); });
+    }
 
     let t;
     window.addEventListener('resize', () => {

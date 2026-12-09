@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
+<link rel="stylesheet" href="/css/av-charts.css?v=20261210c">
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -124,82 +125,43 @@
 
         <span class="dsx-tag dsx-tag--members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.8c1.6.8 2.6 2.4 3 5.2"/></svg>From members</span>
         <h1 id="page-title" class="dsx-h1">Interview letters</h1>
-        <p class="dsx-source" data-live>Live from timelines members share. These figures load each time you open the page.</p>
+        <p class="dsx-source">From timelines members share. We froze every chart and figure on this page at one snapshot, so they match the text around them.</p>
+        <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
 
-        <!-- Stale data notice -->
-        <div id="data-notice" class="data-notice" role="alert" aria-live="polite">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Live data temporarily unavailable: showing last-known values. Data may be outdated.
-        </div>
-
-        <!-- IL Drop Status Banner -->
-        <div id="il-banner" class="il-banner" role="status" aria-live="polite" aria-label="Interview Letter drop system status">
-          <div class="il-banner__chip">
-            <span class="skel skel--chip" aria-hidden="true"></span>
-          </div>
-          <div class="il-banner__title">
-            <span class="skel skel--line skel--wide" aria-hidden="true"></span>
+        <div class="av-charts">
+          <div class="avd-alert" id="il-banner" data-draw="il-alert" data-source="il_drops il_since awaiting_total" role="status">
+            <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days and counting</strong> since London&#8217;s last drop of interview letters, on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
+            <p>Latest Documentarily Qualified (DQ) date the letters reached: <strong class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</strong>, for standard cases. Members DQ&#8217;d and still waiting: <strong class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</strong>.</p>
           </div>
         </div>
 
-        <!-- 4 key metrics -->
-        <div class="metrics-grid" role="region" aria-label="Key queue metrics">
-
-          <div class="metric-card">
-            <div class="metric-card__label">Last IL drop</div>
-            <div class="metric-card__value" id="m-last-drop">
-              <span class="skel skel--val" aria-hidden="true"></span>
-            </div>
-            <div class="metric-card__sub" id="m-last-drop-sub"></div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-card__label">Days since the last drop</div>
-            <div class="metric-card__value" id="m-days-since">
-              <span class="skel skel--val" aria-hidden="true"></span>
-            </div>
-            <div class="metric-card__sub" id="m-days-since-sub">days ago</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-card__label">Latest DQ with an IL</div>
-            <div class="metric-card__value" id="il-latest-dq">
-              <span class="skel skel--val" aria-hidden="true"></span>
-            </div>
-            <div class="metric-card__sub">Standard cases only</div>
-          </div>
-
-          <div class="metric-card">
-            <div class="metric-card__label">Interview dates</div>
-            <div class="metric-card__value" id="m-interview-range">
-              <span class="skel skel--val" aria-hidden="true"></span>
-            </div>
-            <div class="metric-card__sub" id="m-interview-range-sub"></div>
-          </div>
-
-        </div>
-
-        <p class="metrics-note" id="m-members-note">
-          <span class="skel skel--line skel--narrow" aria-hidden="true"></span>
-        </p>
-
-        <p class="metrics-note" style="margin-top: var(--space-2);">
-          Figures for interview letters (ILs) reflect <strong>Immediate Relative (IR)</strong> visas, based on the volume of data submitted. Family-Sponsored Preference cases follow the same London process but are currently tracking about a month behind IR. For the wider official picture, see <a href="/data/i130-us">the national USCIS figures</a>, the <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/iv-wait-times.html" target="_blank" rel="noopener noreferrer">NVC immigrant visa scheduling status tool</a>, or read more on the <a href="/guide/waiting">guide page</a>.
+        <p class="metrics-note" style="margin-top: var(--space-4);">
+          Figures for interview letters (ILs) reflect <strong>Immediate Relative (IR)</strong> visas, based on the volume of data submitted. Family-Sponsored Preference cases follow the same London process but are currently tracking about a month behind IR. For the wider official picture, see <a href="/data/i130-us">the national U.S. Citizenship and Immigration Services (USCIS) figures</a>, the <a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/iv-wait-times.html" target="_blank" rel="noopener noreferrer">National Visa Center (NVC) immigrant visa scheduling status tool</a>, or read more on the <a href="/guide/waiting">guide page</a>.
         </p>
       </div>
     </section>
 
     <!-- IL DROP HISTORY TABLE -->
-    <section class="content-section" aria-labelledby="drops-hd">
+    <section class="content-section av-charts" aria-labelledby="drops-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="drops-hd">Interview letter history</h2>
-          <p class="section-hd__sub">Interview Letter drops from the US Embassy London. Most recent first. One letter drop usually fills a whole calendar month of interview slots in a single go.</p>
+          <p class="section-hd__sub">London sends interview letters in batches, which members call drops. One drop usually fills a whole calendar month of interview slots in a single go.</p>
         </div>
+
+        <div class="av-card" id="drops-card">
+          <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
+          <p class="av-muted">Each row is one drop, oldest at the top. The left panel shows the DQ dates the drop reached: the solid bar covers the middle half of them, and thin lines run out to the oldest and newest. The right panel shows how many letters members reported from it.</p>
+          <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops" data-aria="Interview letter drops from 17 March 2025 to 14 July 2026, one row per drop, 22 in all: the DQ dates each drop reached and the letters members reported from it, between 1 and 23 a drop. The last drop, on 14 July 2026, reached DQ dates from 3 to 14 April 2026."></div>
+          <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop. Hover or tap a row for interview dates and the gap since the drop before.</p>
+        </div>
+
+        <details class="av-table-details">
+          <summary>Show every drop as a table, most recent first</summary>
 
         <div class="table-wrapper" role="region" aria-labelledby="drops-hd" tabindex="0">
           <table class="table table--striped">
-            <caption class="sr-only">Interview Letter drop history: drop date, day of week, time of drop, DQ date range covered, interview date range scheduled, gap since previous drop, and number of ILs issued</caption>
+            <caption class="sr-only">Interview Letter drop history: drop date, day of week, time of drop, DQ date range covered, interview date range scheduled, gap since previous drop, and number of ILs members reported</caption>
             <thead>
               <tr>
                 <th scope="col">Drop Date</th>
@@ -207,11 +169,11 @@
                 <th scope="col">Time (London)</th>
                 <th scope="col">DQ Dates Covered</th>
                 <th scope="col">Interview Dates</th>
-                <th scope="col">Gap Since Previous</th>
-                <th scope="col">ILs Issued</th>
+                <th scope="col" class="num">Gap Since Previous</th>
+                <th scope="col" class="num">ILs Reported</th>
               </tr>
             </thead>
-            <tbody id="drops-tbody">
+            <tbody id="drops-tbody" data-av-table="il_drops">
               <tr aria-hidden="true"><td colspan="7"><span class="skel skel--row" style="display:block;"></span></td></tr>
               <tr aria-hidden="true"><td colspan="7"><span class="skel skel--row" style="display:block;"></span></td></tr>
               <tr aria-hidden="true"><td colspan="7"><span class="skel skel--row" style="display:block;"></span></td></tr>
@@ -220,49 +182,25 @@
             </tbody>
           </table>
         </div>
+        </details>
       </div>
     </section>
 
     <!-- DQ BACKLOG: AWAITING IL -->
-    <section class="content-section" aria-labelledby="backlog-hd">
+    <section class="content-section av-charts" aria-labelledby="backlog-hd">
       <div class="container">
         <div class="section-hd">
           <h2 class="section-hd__title" id="backlog-hd">Waiting for an interview letter</h2>
-          <p class="section-hd__sub">Tracked members who are Documentarily Qualified but haven't received an Interview Letter yet, grouped by DQ month.</p>
+          <p class="section-hd__sub">Tracked members who are DQ&#8217;d but haven't received an interview letter yet, grouped by DQ month.</p>
         </div>
 
-        <div class="passport-grid" style="margin-bottom: var(--space-5);">
-          <div class="metric-card">
-            <div class="metric-card__label">Members waiting for an IL</div>
-            <div class="metric-card__value" id="bk-total"><span class="skel skel--val" aria-hidden="true"></span></div>
-            <div class="metric-card__sub" id="bk-total-sub"></div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-card__label">Oldest waiting DQ</div>
-            <div class="metric-card__value" id="bk-oldest"><span class="skel skel--val" aria-hidden="true"></span></div>
-            <div class="metric-card__sub">First in line for the next drop</div>
-          </div>
+        <div class="av-card" id="awaiting-card">
+          <h3>Members DQ&#8217;d and waiting for a letter</h3>
+          <p class="av-muted">By DQ month, oldest first. <span class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</span> members in all. Queue position counts from the oldest DQ date.</p>
+          <div class="av-chart dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
         </div>
 
-        <div class="table-wrapper" role="region" aria-labelledby="backlog-hd" tabindex="0">
-          <table class="table table--striped">
-            <caption class="sr-only">Members Documentarily Qualified and awaiting an Interview Letter: DQ month, number waiting, and DQ date range</caption>
-            <thead>
-              <tr>
-                <th scope="col">DQ Month</th>
-                <th scope="col" class="num">Members Waiting</th>
-                <th scope="col">DQ Dates</th>
-              </tr>
-            </thead>
-            <tbody id="backlog-tbody">
-              <tr aria-hidden="true"><td colspan="3"><span class="skel skel--row" style="display:block;"></span></td></tr>
-              <tr aria-hidden="true"><td colspan="3"><span class="skel skel--row" style="display:block;"></span></td></tr>
-              <tr aria-hidden="true"><td colspan="3"><span class="skel skel--row" style="display:block;"></span></td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="section-hd__sub" id="bk-note" style="margin-top: var(--space-4);"></p>
+        <p class="section-hd__sub" id="bk-note" style="margin-top: var(--space-4);">These counts cover tracked members only; the embassy&#8217;s real queue is larger. They leave out members whose DQ date is on or before <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</span>, the latest DQ date a drop reached, but who recorded no letter. Most of them have not updated their timeline.</p>
       </div>
     </section>
 
@@ -287,7 +225,39 @@
 
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
-  <script src="/js/data-status.js?v=20261203dmy" defer></script>
-  <script src="/js/data-pages.js?v=20261207pace" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs, then reread the prose. -->
+  <script type="application/json" id="av-snapshot">{"as_of":"2026-12-09","data":{"awaiting_il":[{"dq_month":"2026-06","members_waiting":2,"oldest_dq":"2026-06-04","newest_dq":"2026-06-16","month_in_progress":"no"},{"dq_month":"2026-08","members_waiting":3,"oldest_dq":"2026-08-06","newest_dq":"2026-08-24","month_in_progress":"no"},{"dq_month":"2026-09","members_waiting":3,"oldest_dq":"2026-09-11","newest_dq":"2026-09-17","month_in_progress":"no"}],"awaiting_total":[{"total":8}],"il_drops":[{"drop_date":"2026-07-14","time_london":"14:53","gap_days":15,"dq_from":"2026-04-03","dq_p25":"2026-04-08","dq_p75":"2026-04-10","dq_to":"2026-04-14","ils_issued":5,"interview_from":"2026-09-02","interview_to":"2026-09-16"},{"drop_date":"2026-06-29","time_london":"15:02","gap_days":31,"dq_from":"2026-03-19","dq_p25":"2026-03-19","dq_p75":"2026-03-25","dq_to":"2026-04-01","ils_issued":8,"interview_from":"2026-08-05","interview_to":"2026-08-26"},{"drop_date":"2026-05-29","time_london":"14:52","gap_days":35,"dq_from":"2025-11-17","dq_p25":"2026-02-19","dq_p75":"2026-03-04","dq_to":"2026-03-26","ils_issued":23,"interview_from":"2026-07-01","interview_to":"2026-07-29"},{"drop_date":"2026-04-24","time_london":"15:45","gap_days":7,"dq_from":"2026-01-14","dq_p25":"2026-01-14","dq_p75":"2026-01-14","dq_to":"2026-01-14","ils_issued":1,"interview_from":"2026-07-23","interview_to":"2026-07-23"},{"drop_date":"2026-04-17","time_london":"16:02","gap_days":17,"dq_from":"2025-09-30","dq_p25":"2026-01-30","dq_p75":"2026-02-12","dq_to":"2026-02-17","ils_issued":12,"interview_from":"2026-06-01","interview_to":"2026-09-01"},{"drop_date":"2026-03-31","time_london":"15:16","gap_days":27,"dq_from":"2025-12-30","dq_p25":"2026-01-01","dq_p75":"2026-01-23","dq_to":"2026-01-27","ils_issued":16,"interview_from":"2026-05-01","interview_to":"2026-05-29"},{"drop_date":"2026-03-04","time_london":"14:08","gap_days":19,"dq_from":"2025-12-17","dq_p25":"2025-12-17","dq_p75":"2025-12-19","dq_to":"2025-12-22","ils_issued":3,"interview_from":"2026-04-08","interview_to":"2026-04-29"},{"drop_date":"2026-02-13","time_london":"13:51","gap_days":29,"dq_from":"2025-10-24","dq_p25":"2025-11-26","dq_p75":"2025-12-15","dq_to":"2026-01-26","ils_issued":13,"interview_from":"2026-04-01","interview_to":"2026-05-15"},{"drop_date":"2026-01-15","time_london":"13:53","gap_days":14,"dq_from":"2025-10-30","dq_p25":"2025-11-04","dq_p75":"2025-11-12","dq_to":"2025-12-04","ils_issued":21,"interview_from":"2026-03-02","interview_to":"2026-04-15"},{"drop_date":"2026-01-01","time_london":"13:59","gap_days":21,"dq_from":"2025-10-20","dq_p25":"2025-10-20","dq_p75":"2025-10-21","dq_to":"2025-10-22","ils_issued":6,"interview_from":"2026-02-03","interview_to":"2026-03-05"},{"drop_date":"2025-12-11","time_london":"13:55","gap_days":15,"dq_from":"2025-10-02","dq_p25":"2025-10-02","dq_p75":"2025-10-11","dq_to":"2025-10-14","ils_issued":7,"interview_from":"2026-02-04","interview_to":"2026-02-18"},{"drop_date":"2025-11-26","time_london":"15:03","gap_days":15,"dq_from":"2025-09-25","dq_p25":"2025-09-25","dq_p75":"2025-09-25","dq_to":"2025-09-25","ils_issued":2,"interview_from":"2026-01-20","interview_to":"2026-01-20"},{"drop_date":"2025-11-11","time_london":"14:02","gap_days":32,"dq_from":"2025-09-05","dq_p25":"2025-09-12","dq_p75":"2025-09-18","dq_to":"2025-09-22","ils_issued":8,"interview_from":"2026-01-07","interview_to":"2026-01-28"},{"drop_date":"2025-10-10","time_london":"15:03","gap_days":30,"dq_from":"2025-04-09","dq_p25":"2025-08-17","dq_p75":"2025-08-30","dq_to":"2025-09-02","ils_issued":7,"interview_from":"2025-12-08","interview_to":"2025-12-30"},{"drop_date":"2025-09-10","time_london":"15:03","gap_days":30,"dq_from":"2025-07-21","dq_p25":"2025-07-24","dq_p75":"2025-08-06","dq_to":"2025-08-12","ils_issued":12,"interview_from":"2025-11-03","interview_to":"2025-11-26"},{"drop_date":"2025-08-11","time_london":"15:09","gap_days":21,"dq_from":"2025-06-20","dq_p25":"2025-06-25","dq_p75":"2025-07-11","dq_to":"2025-07-29","ils_issued":16,"interview_from":"2025-10-03","interview_to":"2025-10-31"},{"drop_date":"2025-07-21","time_london":"15:00","gap_days":45,"dq_from":"2025-05-02","dq_p25":"2025-06-04","dq_p75":"2025-06-11","dq_to":"2025-07-21","ils_issued":11,"interview_from":"2025-09-10","interview_to":"2025-09-29"},{"drop_date":"2025-06-06","time_london":"15:31","gap_days":23,"dq_from":"2025-05-13","dq_p25":"2025-05-13","dq_p75":"2025-05-23","dq_to":"2025-05-27","ils_issued":5,"interview_from":"2025-08-04","interview_to":"2025-08-27"},{"drop_date":"2025-05-14","time_london":"16:46","gap_days":7,"dq_from":"2025-05-05","dq_p25":"2025-05-05","dq_p75":"2025-05-07","dq_to":"2025-05-08","ils_issued":2,"interview_from":"2025-07-07","interview_to":"2025-07-07"},{"drop_date":"2025-05-07","time_london":"16:43","gap_days":26,"dq_from":"2025-02-20","dq_p25":"2025-03-08","dq_p75":"2025-04-09","dq_to":"2025-04-25","ils_issued":2,"interview_from":"2025-07-02","interview_to":"2025-07-07"},{"drop_date":"2025-04-11","time_london":"15:10","gap_days":25,"dq_from":"2025-04-02","dq_p25":"2025-04-02","dq_p75":"2025-04-03","dq_to":"2025-04-04","ils_issued":2,"interview_from":"2025-06-06","interview_to":"2025-06-27"},{"drop_date":"2025-03-17","time_london":"15:46","gap_days":null,"dq_from":"2025-03-03","dq_p25":"2025-03-03","dq_p75":"2025-03-03","dq_to":"2025-03-03","ils_issued":1,"interview_from":"2025-05-09","interview_to":"2025-05-09"}],"il_since":[{"last_drop":"2026-07-14","days_since":148}],"key_stats":[{"metric":"total_members","value":261},{"metric":"approval_pct","value":95},{"metric":"outcomes_total","value":194},{"metric":"latest_dq_with_il","value":"2026-04-14"},{"metric":"last_il_drop","value":"2026-07-14"},{"metric":"avg_gap_days","value":22},{"metric":"awaiting_il_total","value":8},{"metric":"expedited","value":5}]}}</script>
+  <script src="/js/av-charts.js?v=20261210c" defer></script>
+  <script>
+  /* The drop history table, from the same snapshot as the chart. */
+  (function () {
+    var body = document.querySelector('[data-av-table="il_drops"]');
+    var tag = document.getElementById('av-snapshot');
+    if (!body || !tag) return;
+    var rows = (JSON.parse(tag.textContent).data || {}).il_drops || [];
+    var D = function (s) { return s ? new Date(s + 'T00:00:00Z') : null; };
+    var M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var f = function (s) { var d = D(s); return d ? d.getUTCDate() + ' ' + M[d.getUTCMonth()] + ' ' + d.getUTCFullYear() : '–'; };
+    var day = function (s) { var d = D(s); return d ? d.toLocaleDateString('en-GB', { weekday: 'long', timeZone: 'UTC' }) : '–'; };
+    // Shortest unambiguous range: 3–14 Apr 2026, 19 Mar – 1 Apr 2026, 17 Nov 2025 – 26 Mar 2026.
+    var range = function (a, b) {
+      if (!a) return '–';
+      if (!b || a === b) return f(a);
+      var x = D(a), y = D(b);
+      if (x.getUTCFullYear() !== y.getUTCFullYear()) return f(a) + ' – ' + f(b);
+      if (x.getUTCMonth() !== y.getUTCMonth()) return x.getUTCDate() + ' ' + M[x.getUTCMonth()] + ' – ' + f(b);
+      return x.getUTCDate() + '–' + f(b);
+    };
+    body.replaceChildren.apply(body, rows.map(function (r) {
+      var tr = document.createElement('tr');
+      [f(r.drop_date), day(r.drop_date), r.time_london || '–', range(r.dq_from, r.dq_to), range(r.interview_from, r.interview_to),
+       r.gap_days != null && r.gap_days !== '' ? r.gap_days + ' days' : '–', r.ils_issued != null ? String(r.ils_issued) : '–'].forEach(function (t, i) {
+        var td = document.createElement('td'); td.textContent = t; if (i >= 5) td.className = 'num'; tr.appendChild(td);
+      });
+      return tr;
+    }));
+  })();
+  </script>
 </body>
 </html>
