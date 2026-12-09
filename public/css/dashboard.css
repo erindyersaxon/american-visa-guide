@@ -11,6 +11,11 @@
   --color-panel: var(--color-card);
   --color-border-line: var(--color-border-mid);
   --color-bad: var(--color-danger);
+  /* Chart marks from data-section.css: members teal, official brown, warning amber. */
+  --av-members: var(--members);
+  --av-members-bg: var(--members-bg);
+  --av-official: var(--official);
+  --av-warn-mark: var(--warning);
   /* Outcome marks: green for 221(g) later approved, orange for not yet. */
   --color-ok: #2e7d4f;
   --color-warn: #d9822b;
@@ -93,3 +98,13 @@
 .av-foot ul{padding-left:1.2em;margin:var(--cds-gap-xs) 0}
 @media print{.av-nav{display:none}
 .av-sec{break-before:page}}
+
+/* Tabular figures in every chart, KPI and note so digits line up. */
+.avd svg text, .avd .av-big, .avd .av-note, .avd .av-muted, .avd .avd-pill { font-variant-numeric: tabular-nums; }
+/* Card title with the whole-wait pill: side by side when there is room. */
+.avd-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm) var(--cds-gap-md); }
+.avd-pill { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--cds-gap-xs); max-width: 22rem; padding: var(--cds-pad-xs) var(--cds-pad-md); border: 1px solid var(--av-members); border-radius: var(--cds-radius); background: var(--av-members-bg); color: var(--color-ink); font-size: var(--cds-font-size-caption); }
+.avd-pill__v { font-family: var(--font-heading); font-size: 1.25rem; color: var(--av-members); }
+.avd-pill__v.dash-skeleton:empty { min-width: 5ch; }
+.avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
+@media (max-width: 639px) { .avd-pill { max-width: none; } }
