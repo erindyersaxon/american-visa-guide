@@ -278,49 +278,96 @@ dash.draw('steps', (el) => {
 });
 
 // ---------- Interview letters ----------
+// One row per drop, oldest at the top. Left: the DQ dates the drop reached,
+// on a quarterly axis. Right: letters members reported, from 0. Under 768 px
+// the panels stack, each with its own row labels.
 dash.draw('drops', (el) => {
   const r = AV.ready(el, ['il_drops']); if (!r) return;
-  const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued}));
-  const now = new Date();
+  const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued,
+    gap: d.gap_days === '' || d.gap_days == null ? null : +d.gap_days})).sort((p, q) => p.t - q.t);
+  const W = Math.max(260, el.clientWidth || 600), stacked = W < 768, head = 24, axisH = 24;
+  // Phones give each DQ row a second line for its date range, under the bar.
+  const rhB = 26, rhA = stacked ? 40 : 26;
+  const fD = d3.utcFormat("%-d %b '%y"), fDM = d3.utcFormat('%-d %b');
+  const range = d => +d.a === +d.b ? fD(d.a) : (d.a.getUTCFullYear() === d.b.getUTCFullYear() ? `${fDM(d.a)}–${fD(d.b)}` : `${fD(d.a)}–${fD(d.b)}`);
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = AV.measure(probe.svg, ["Sep '25"]) + 12;
-  const f = AV.frame(el, 300, {t: 12, r: 16, b: 28, l: lw}, 'Interview letter drops: each drop date against the range of DQ dates it covered');
-  const x = d3.scaleUtc([d3.utcDay.offset(d3.min(rows, d => d.t), -12), now], [0, f.iw]);
-  const y = d3.scaleUtc([d3.utcDay.offset(d3.min(rows, d => d.a), -10), d3.utcDay.offset(d3.max(rows, d => d.b), 20)], [f.ih, 0]);
-  AV.ygrid(f.g, y, f.iw, AV.fMonS, 6);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 80))).tickFormat(AV.fMonS).tickSize(4));
-  const last = d3.max(rows, d => d.t);
-  f.g.append('rect').attr('x', x(last)).attr('width', Math.max(0, x(now) - x(last))).attr('y', 0).attr('height', f.ih).style('fill', 'var(--cds-chart-muted)').style('opacity', 0.25);
-  const lbl = f.g.append('text').attr('class', 'av-lbl-m').attr('y', 14).text('No drops since');
-  const lwid = lbl.node().getComputedTextLength();
-  if (x(now) - x(last) > lwid + 12) lbl.attr('x', x(last) + 6); else lbl.remove();
-  const rs = d3.scaleSqrt([0, d3.max(rows, d => d.n)], [2, 9]);
+  const dateW = AV.measure(probe.svg, rows.map(d => fD(d.t)), 'av-lbl') + 14;
+  const nW = AV.measure(probe.svg, rows.map(d => String(d.n)), 'av-lbl') + 8;
+  const bodyA = rows.length * rhA, bodyB = rows.length * rhB;
+  const panelA = head + bodyA + axisH, panelB = head + bodyB + axisH;
+  const H = stacked ? panelA + 16 + panelB : panelA;
+  const last = rows[rows.length - 1];
+  const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
+    `Interview letter drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.`);
+  // Panel boxes: [x, y, width] of each plot area, after the date column.
+  const gapW = 44;
+  const barW = stacked ? W - dateW - nW : Math.max(140, Math.min(220, W * 0.22));
+  const spanW = stacked ? W - dateW : W - dateW - barW - nW - gapW;
+  const A = {x: dateW, y: head, w: spanW}, B = stacked ? {x: dateW, y: panelA + 16 + head, w: barW} : {x: dateW + spanW + gapW, y: head, w: barW};
+  // Quarterly x-axis for DQ dates; every other quarter when space is tight.
+  const q0 = d3.utcMonth.every(3).floor(d3.min(rows, d => d.a)), q1 = d3.utcMonth.every(3).ceil(d3.utcDay.offset(d3.max(rows, d => d.b), 1));
+  const xa = d3.scaleUtc([q0, q1], [0, A.w]);
+  const quarters = d3.utcMonth.every(3).range(q0, d3.utcDay.offset(q1, 1));
+  const step = Math.ceil(quarters.length / Math.max(2, Math.floor(A.w / 62)));
+  const ticks = quarters.filter((q, i) => i % step === 0);
+  const xb = d3.scaleLinear([0, d3.max(rows, d => d.n)], [0, B.w]).nice();
   const T = AV.tip(el);
-  const g = f.g.selectAll('g.d').data(rows).join('g');
-  g.append('line').attr('x1', d => x(d.t)).attr('x2', d => x(d.t)).attr('y1', d => y(d.a)).attr('y2', d => y(d.b)).style('stroke', AV.C(0)).attr('stroke-width', 3).attr('stroke-linecap', 'round');
-  g.append('circle').attr('cx', d => x(d.t)).attr('cy', d => y(d.b)).attr('r', d => rs(d.n)).style('fill', AV.C(0)).style('stroke', 'var(--color-bg)');
-  AV.hover(g.append('rect').attr('x', d => x(d.t) - 7).attr('width', 14).attr('y', 0).attr('height', f.ih).attr('fill', 'transparent'), T,
-    d => ['Drop on ' + AV.fDay(d.t) + ', ' + d.time_london, 'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), d.n + ' letters reported', 'Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to)), d.gap_days ? d.gap_days + ' days after the previous drop' : 'First recorded drop']);
+  const panel = (P, title) => {
+    const g = f.g.append('g').attr('transform', `translate(${P.x},${P.y})`);
+    g.append('text').attr('class', 'av-lbl').style('font-weight', 600).attr('x', stacked ? -dateW : 0).attr('y', -9).text(title);
+    return g;
+  };
+  // Left panel: DQ spans.
+  const ga = panel(A, 'DQ dates covered');
+  ga.selectAll('line.grid').data(ticks).join('line').attr('x1', xa).attr('x2', xa).attr('y1', 0).attr('y2', bodyA)
+    .style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', '3 3');
+  const axA = AV.axis(ga.append('g').attr('transform', `translate(0,${bodyA})`), d3.axisBottom(xa).tickValues(ticks).tickFormat(AV.fMonS).tickSize(4));
+  axA.select('.domain').remove();
+  axA.selectAll('.tick text').filter(q => xa(q) > A.w - 24).attr('text-anchor', 'end');
+  // Right panel: letters reported.
+  const gb = panel(B, 'Letters reported to the tracker');
+  AV.axis(gb.append('g').attr('transform', `translate(0,${bodyB})`), d3.axisBottom(xb).ticks(Math.max(2, Math.floor(B.w / 60))).tickSize(-bodyB)).select('.domain').remove();
+  gb.append('line').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', bodyB).style('stroke', 'var(--cds-chart-axis)');
+  // Row stripes and date labels, once per panel when stacked, once overall otherwise.
+  // Bar centre in each panel; on phones the DQ bar sits in the top half of its row.
+  const cyA = (d, i) => i * rhA + (stacked ? 13 : rhA / 2), cy = (d, i) => i * rhB + rhB / 2;
+  for (const [g, rh, c] of stacked ? [[ga, rhA, cyA], [gb, rhB, cy]] : [[ga, rhA, cyA]]) {
+    g.selectAll('rect.stripe').data(rows).join('rect').attr('x', -dateW).attr('y', (d, i) => i * rh).attr('height', rh)
+      .attr('width', W).style('fill', (d, i) => i % 2 ? 'transparent' : 'var(--color-tint)').lower();
+    g.selectAll('text.date').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', -10).attr('y', c).attr('dy', '0.35em')
+      .attr('text-anchor', 'end').text(d => fD(d.t));
+  }
+  ga.selectAll('rect.span').data(rows).join('rect').attr('x', d => xa(d.a)).attr('y', (d, i) => cyA(d, i) - 5).attr('height', 10)
+    .attr('width', d => Math.max(4, xa(d3.utcDay.offset(d.b, 1)) - xa(d.a))).attr('rx', 3).style('fill', 'var(--av-members)');
+  ga.selectAll('text.range').data(rows).join('text').attr('class', 'av-lbl-m av-num').attr('y', cyA).attr('dy', '0.35em').text(range)
+    .each(function (d, i) {
+      const t = d3.select(this), x1 = Math.max(xa(d.a) + 4, xa(d3.utcDay.offset(d.b, 1))), w = this.getComputedTextLength();
+      if (stacked) t.attr('x', Math.max(0, Math.min(xa(d.a), A.w - w))).attr('y', i * rhA + 30);
+      else if (x1 + 6 + w <= A.w + gapW - 10) t.attr('x', x1 + 6);
+      else t.attr('x', xa(d.a) - 6).attr('text-anchor', 'end');
+    });
+  gb.selectAll('rect.n').data(rows).join('rect').attr('x', 0).attr('y', (d, i) => cy(d, i) - 6).attr('height', 12)
+    .attr('width', d => Math.max(1, xb(d.n))).attr('rx', 2).style('fill', 'var(--av-members)');
+  gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
+  const tipRows = d => ['Drop on ' + AV.fDay(d.t) + (d.time_london ? ', ' + d.time_london + ' London time' : ''),
+    'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), d.n + (d.n === 1 ? ' letter' : ' letters') + ' reported',
+    ...(d.interview_from ? ['Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to))] : []),
+    d.gap == null ? 'First drop on record' : d.gap + ' days after the drop before'];
+  for (const [P, g] of [[A, ga], [B, gb]])
+    AV.hover(g.selectAll('rect.hit').data(rows).join('rect').attr('x', stacked || P === A ? -dateW : -gapW).attr('y', (d, i) => i * (P === A ? rhA : rhB))
+      .attr('width', stacked ? W : (P === A ? dateW + A.w + gapW : B.w + nW + gapW)).attr('height', P === A ? rhA : rhB).attr('fill', 'transparent'), T, tipRows);
 });
 
-dash.draw('gaps', (el) => {
-  const r = AV.ready(el, ['il_drops', 'il_since']); if (!r) return;
-  const rows = r[0].filter(d => d.gap_days !== '').map(d => ({k: d.drop_date, v: +d.gap_days, open: false})).sort((a, b) => a.k < b.k ? -1 : 1);
-  const s = r[1][0]; rows.push({k: 'now', v: s.days_since, open: true});
-  const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = AV.measure(probe.svg, ['100']) + 10;
-  const f = AV.frame(el, 240, {t: 16, r: 8, b: 26, l: lw}, 'Days between interview letter drops, with the open gap since the last drop');
-  const x = d3.scaleBand(rows.map(d => d.k), [0, f.iw]).padding(0.2);
-  const y = d3.scaleLinear([0, d3.max(rows, d => d.v)], [f.ih, 0]).nice();
-  AV.ygrid(f.g, y, f.iw, d => d, 4);
-  const ticks = rows.filter((d, i) => i % Math.max(1, Math.ceil(rows.length / Math.floor(f.iw / 60))) === 0 && !d.open).map(d => d.k);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(ticks).tickFormat(k => AV.fMonS(AV.day(k))).tickSize(4));
-  const T = AV.tip(el);
-  const b = f.g.selectAll('rect.b').data(rows).join('rect').attr('x', d => x(d.k)).attr('width', x.bandwidth()).attr('y', d => y(d.v)).attr('height', d => y(0) - y(d.v)).attr('rx', 1)
-    .style('fill', d => d.open ? 'var(--cds-chart-status-critical)' : AV.C(0));
-  const o = rows[rows.length - 1];
-  f.g.append('text').attr('class', 'av-lbl').attr('text-anchor', 'end').attr('x', x(o.k) + x.bandwidth()).attr('y', y(o.v) - 4).text(o.v + ' days and counting');
-  AV.hover(b, T, d => d.open ? ['Since the last drop on ' + AV.fDay(AV.day(s.last_drop)), d.v + ' days so far'] : ['Drop on ' + AV.fDay(AV.day(d.k)), d.v + ' days after the previous drop']);
+// The alert under the drops chart turns red once the current wait is longer
+// than any gap between drops on record, and says how it compares.
+dash.draw('il-alert', (el) => {
+  const drops = dash.data('il_drops'), since = dash.data('il_since');
+  if (drops.status !== 'ok' || since.status !== 'ok' || !since.data[0]) return;
+  const gaps = drops.data.map(d => +d.gap_days).filter(n => n > 0), longest = gaps.length ? Math.max(...gaps) : null;
+  const days = +since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
+  const over = longest != null && days > longest;
+  el.classList.toggle('avd-alert--over', over);
+  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between drops on record (${longest} days)` : `. The longest gap on record is ${longest} days`;
 });
 
 dash.draw('awaiting', (el) => {
