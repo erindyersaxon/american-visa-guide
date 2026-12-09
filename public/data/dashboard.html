@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261209out">
-  <link rel="stylesheet" href="/css/av-charts.css?v=20261210c">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210a">
+  <link rel="stylesheet" href="/css/av-charts.css?v=20261210e">
   <link rel="stylesheet" href="/css/dashboard.css?v=20261210c">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
@@ -40,7 +40,7 @@
       <div class="container">
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">Dashboard</li></ol></nav>
         <h1 id="page-title" class="dsx-h1">London family visa dashboard</h1>
-        <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from USCIS, the State Department and DHS.</p>
+        <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from U.S. Citizenship and Immigration Services (USCIS), the State Department and the Department of Homeland Security (DHS).</p>
         <p class="page-dates">Last reviewed <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-09">9 December 2026</time></p>
       </div>
     </section>
@@ -184,20 +184,19 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="ir-flow-card">
         <h3>Immediate-relative petitions received, approved and denied</h3>
+        <p class="av-muted">Each line is named at its right end. Denied is the dashed line.</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="ir-flow" data-source="i130_ir"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="1"></i>Received</span><span><i class="av-sw av-line" data-swatch="0"></i>Approved</span><span><i class="av-sw av-line" data-swatch="crit"></i>Denied</span></div>
       </div>
       <div class="av-card" id="denial-card">
         <h3>Denial rate: denials ÷ (approvals + denials)</h3>
         <p class="av-muted">Preference cases (F1 to F4) have always run far higher.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>Immediate relatives</span><span><i class="av-sw av-line" data-swatch="2"></i>Family preference</span></div>
       </div>
       <div class="av-card" id="office-card">
         <h3>Where pending immediate-relative petitions sit</h3>
         <p class="av-muted">Share of petitions waiting at the end of each quarter.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="office" data-source="i130_office"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Service centers</span><span><i class="av-sw" data-swatch="1"></i>Field offices and National Benefits Center</span></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Field offices and National Benefits Center</span><span><i class="av-sw" data-swatch="official2"></i>Service centers</span></div>
       </div>
     </div>
   </section>
@@ -209,19 +208,18 @@
         <h3>Spouse visas issued in London each month</h3>
         <p class="av-muted">Median month: <span class="av-num" data-draw="cell" data-source="london_median" data-fmt="int">–</span> visas. The State Department has published nothing after February 2026.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="london" data-source="london_monthly london_median"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>IR1</span><span><i class="av-sw" data-swatch="1"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>IR1</span><span><i class="av-sw" data-swatch="official2"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
       </div>
       <div class="av-card" id="world-card">
         <h3>Family visas issued worldwide, by nationality</h3>
         <p class="av-muted">Shaded: the 75-country pause, in effect from 21 January 2026.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="world" data-source="worldwide"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="1"></i>75 pause countries</span><span><i class="av-sw" data-swatch="0"></i>All other nationals</span></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>75 pause countries</span><span><i class="av-sw" data-swatch="official2"></i>All other nationals</span></div>
       </div>
       <div class="av-card" id="fy-card">
         <h3>London over 10 fiscal years</h3>
-        <p class="av-muted">Two different counts: every immigrant visa London issued, and UK-born immediate relatives at any embassy.</p>
+        <p class="av-muted">Two different counts: every immigrant visa London issued (&#8220;London, all visas&#8221;), and UK-born husbands, wives, parents and children of U.S. citizens at any embassy (&#8220;UK-born relatives&#8221;).</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="fy" data-source="london_fy"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="0"></i>Issued at London, all immigrant visas</span><span><i class="av-sw av-line" data-swatch="1"></i>UK-born immediate relatives, worldwide</span></div>
       </div>
     </div>
   </section>
@@ -259,7 +257,7 @@
       <div class="av-card" id="uk-cats-card">
         <h3>How they qualified, fiscal year 2024</h3>
         <p class="av-muted">Share of new green cards by route: UK-born against everyone.</p>
-        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>UK-born</span><span><i class="avd-dot avd-dot--official"></i>Everyone</span></p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--official-solid"></i>UK-born</span><span><i class="avd-dot avd-dot--official2"></i>Everyone</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories"></div>
       </div>
       <div class="av-card av-wide" id="states-card">
@@ -298,6 +296,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261210c" defer></script>
+  <script src="/js/av-charts.js?v=20261210e" defer></script>
 </body>
 </html>

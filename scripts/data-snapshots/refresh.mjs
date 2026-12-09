@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Refresh the dated chart snapshots on the member /data pages.
+  Refresh the dated chart snapshots on the member and official /data pages.
 
   Each page holds <script type="application/json" id="av-snapshot"> with
   {"as_of": "YYYY-MM-DD", "data": {...}}. js/av-charts.js draws from it
@@ -26,7 +26,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
-export const PAGES = ['data/wait-times.html', 'data/interview-letters.html', 'data/interviews.html'];
+export const PAGES = [
+  // Member pages
+  'data/wait-times.html', 'data/interview-letters.html', 'data/interviews.html',
+  // Official pages: test/av-charts.test.js checks each snapshot against the page's own tables.
+  'data/uk-born.html', 'data/family-visas.html', 'data/i130-us.html',
+];
 const API = 'https://www.americanvisaguide.com/api/dashboard';
 const TAG = /(<script type="application\/json" id="av-snapshot"([^>]*)>)([\s\S]*?)(<\/script>)/;
 

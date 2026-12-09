@@ -71,11 +71,14 @@ test('member pages hold the sections moved from /data', () => {
   }
 });
 
-test('the official chart script starts on any page with a chart', () => {
-  const js = read('js/official-data-charts.js');
-  assert.doesNotMatch(js, /getElementById\('official-data'\)\) return/);
-  assert.match(js, /querySelector\('\.od-chart'\)/);
-  assert.match(js, /function londonChart\(host, data\)/);
+test('the official pages draw with the shared chart script, and the old one is gone', () => {
+  assert.ok(!fs.existsSync(path.join(PUBLIC, 'js/official-data-charts.js')), 'official-data-charts.js retired');
+  for (const url of ['/data/i130-us', '/data/family-visas', '/data/uk-born']) {
+    const h = read(fileFor(url));
+    assert.match(h, /\/js\/av-charts\.js\?v=/, `${url}: av-charts.js`);
+    assert.match(h, /id="av-snapshot"/, `${url}: snapshot`);
+    assert.doesNotMatch(h, /official-data-charts|class="od-(chart|figure|legend)"|--viz-s[12]/, `${url}: no old chart markup`);
+  }
 });
 
 test('the London table matches the collected State Department file', () => {
@@ -98,7 +101,7 @@ test('official pages hold the sections moved from /data', () => {
   const has = (url, ids) => { const h = read(fileFor(url)); for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${url} #${id}`); };
   has('/data/i130-us', ['official-data', 'official-hd', 'od-chart-approvals', 'od-chart-denials', 'od-ir-table', 'od-ir-cap', 'od-fp-table', 'od-fp-cap', 'od-chart-queue', 'od-queue-table', 'od-queue-cap']);
   has('/data/family-visas', ['od-london-table', 'od-london-cap', 'od-chart-london', 'od-chart-visas', 'od-iv-table', 'od-iv-cap']);
-  for (const url of ['/data/i130-us', '/data/family-visas']) assert.match(read(fileFor(url)), /\/js\/official-data-charts\.js\?v=/, url);
+  has('/data/uk-born', ['od-chart-uk', 'od-chart-class', 'od-uk-table', 'od-class-table', 'od-state-table']);
 });
 
 test('/data/tracker-vs-uscis is an official page', () => checkTopicPage('/data/tracker-vs-uscis', 'official'));
@@ -189,12 +192,19 @@ test('every data page is in the sitemap', () => {
 
 test('final review: chart colour tokens are defined for every page, not only #official-data', () => {
   const css = read('css/data-section.css');
-  assert.match(css, /:root[^{}]*\{[^}]*--viz-s1:\s*#2170a8[^}]*--viz-s2:\s*#c0692f/);
+  assert.match(css, /:root \{[^}]*--official: #7A4A12;[^}]*--official-secondary: var\(--color-border-strong\);/);
+  assert.doesNotMatch(css, /--viz-s[12]/, 'the old blue and orange chart colours are gone');
 });
 
 test('final review: each official chart container has a text summary', () => {
-  for (const [file, id] of [['data/i130-us.html', 'od-chart-approvals'], ['data/i130-us.html', 'od-chart-denials'], ['data/i130-us.html', 'od-chart-queue'], ['data/family-visas.html', 'od-chart-london'], ['data/family-visas.html', 'od-chart-visas']]) {
-    assert.match(read(file), new RegExp(`<div class="od-chart" id="${id}" role="group" aria-label="[^"]{30,}"`), `${file} #${id}`);
+  for (const [file, id] of [['data/i130-us.html', 'od-chart-approvals'], ['data/i130-us.html', 'od-chart-denials'], ['data/i130-us.html', 'od-chart-queue'],
+    ['data/family-visas.html', 'od-chart-london'], ['data/family-visas.html', 'od-chart-trend'], ['data/family-visas.html', 'od-chart-visas'],
+    ['data/uk-born.html', 'od-chart-uk'], ['data/uk-born.html', 'od-chart-class']]) {
+    // The card's chart is the first data-draw after its id; it carries the page's own summary.
+    const h = read(file), i = h.indexOf(`id="${id}"`);
+    assert.ok(i > 0, `${file} #${id}`);
+    const chart = h.slice(i).match(/<div class="av-chart[^>]*>/)[0];
+    assert.match(chart, /data-aria="[^"]{30,}"/, `${file} #${id} has a text summary`);
   }
 });
 
