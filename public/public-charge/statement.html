@@ -44,7 +44,7 @@
 
   <header class="article-header">
   <h1>Public charge <span>statement builder</span></h1>
-  <p class="page-dates">Last updated <time datetime="2026-11-16">16 November 2026</time></p>
+  <p class="page-dates">Last updated <time datetime="2026-12-09">9 December 2026</time></p>
   <p class="article-lead">Fill in the form and the builder writes your statement in the order the officer reads it: income first, savings last. It works for a spouse, a child, a son or daughter, or a parent of a US citizen. The bar at the bottom of your screen counts the gaps left. It takes about 30 minutes.</p>
   </header>
 
@@ -202,7 +202,7 @@
         <div class="field"><label for="inspremium">Expected monthly premium</label><input type="text" id="inspremium" placeholder="$450"><span class="hint">A <a href="https://www.healthcare.gov/see-plans/" target="_blank" rel="noopener noreferrer">healthcare.gov quote</a> for your age and ZIP code.</span></div>
       </div>
       <div class="field-row">
-        <div class="field"><label for="insstart">Cover starts <span class="hint">(optional)</span></label><input type="text" id="insstart" placeholder="the day I arrive"><span class="hint">Employer plans differ: some need you in the US, or a Social Security Number, before they add you. Ask the plan.</span></div>
+        <div class="field"><label for="insstart">Cover starts <span class="hint">(optional)</span></label><input type="text" id="insstart" placeholder="the day I arrive"><span class="hint">Employer plans differ. The 30-day window to add a spouse runs from the wedding, so many plans add you only at open enrollment; some need you in the US, or a Social Security Number. Ask HR in writing.</span></div>
         <div class="field"><label for="insbridge">Until then, covered by <span class="hint">(leave empty if there is no gap)</span></label><input type="text" id="insbridge" placeholder="a short-term policy from [provider]"></div>
       </div>
       <div class="field"><label for="inspaid">Premiums paid for by</label><input type="text" id="inspaid" value="my petitioner's income"></div>
@@ -263,7 +263,7 @@
       <label class="check"><input type="checkbox" id="ev-pettax" checked> P01 Petitioner IRS Tax Return Transcripts, last 3 years</label>
       <label class="check"><input type="checkbox" id="ev-petpay" checked> P02 Petitioner payslips, last 3 months, and latest W-2</label>
       <label class="check"><input type="checkbox" id="ev-petbank" checked> P03 Petitioner bank statements, last 3 months</label>
-      <label class="check"><input type="checkbox" id="ev-petins" checked> P04 Petitioner health insurance, plan confirmation or summary of benefits</label>
+      <label class="check"><input type="checkbox" id="ev-petins" checked> P04 Petitioner health insurance: summary of benefits and the plan&rsquo;s letter confirming it will add me</label>
       <label class="check"><input type="checkbox" id="ev-pethousing" checked> P05 Petitioner lease, mortgage statement or property tax record</label>
       <label class="check"><input type="checkbox" id="ev-petsavings"> P06 Petitioner savings, investment and retirement statements</label>
       <label class="check"><input type="checkbox" id="ev-petother"> P07 Petitioner proof of other income</label>
@@ -281,7 +281,7 @@
       <label class="check"><input type="checkbox" id="ev-savings"> B04 My savings and investment statements</label>
       <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-property"> B05 Proof of ownership and value of my property</label>
       <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-employer"> B06 My employer letter, or a US job offer</label>
-      <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-quote" checked> B07 My health insurance quote</label>
+      <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-quote" checked> B07 My health insurance: enrollment confirmation, insurer letter or quote</label>
       <label class="check"><input type="checkbox" id="ev-treatment"> B08 The US price of my ongoing treatment, and who pays</label>
       <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-slc"> B09 My debt statements, including my UK student loan statement</label>
       <label class="check opt" data-show="rel!=child"><input type="checkbox" id="ev-credential"> B10 My credential evaluation or licensing correspondence</label>

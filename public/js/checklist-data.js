@@ -548,7 +548,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Plan confirmation or summary of benefits. At the I-130 stage, find out whether the plan can add you. Under the health factor, officers ask whether you will be covered by the petitioner&rsquo;s plan. See <a href=\"/public-charge/questions\">questions to rehearse</a>.",
+   "note": "The summary of benefits, plus a letter from HR or the insurer confirming the plan will add you and from what date. A summary of benefits alone does not name you. At the I-130 stage, find out whether the plan can add you. Under the health factor, officers ask whether you will be covered by the petitioner&rsquo;s plan. See <a href=\"/public-charge/questions\">questions to rehearse</a>.",
    "items": []
   },
   {
@@ -990,17 +990,17 @@ var AVG_DOCS = {
     "medical": "cond",
     "interview": "cond"
    },
-   "note": "For any country lived 12+ months after age 16 and/or where beneficiary is a citizen. Original required.",
+   "note": "Everyone 16 or older needs one from the country of current residence and the country of nationality, each only if they lived there at least 6 months, and from any other country they lived in for a year or more since turning 16. Anyone arrested, at any age, needs one from that country. Original or certified copy (<a href=\"https://fam.state.gov/fam/09FAM/09FAM050404.html\" target=\"_blank\" rel=\"noopener noreferrer\">9 FAM 504.4-4(B)</a>).",
    "items": [
     {
      "list": "nvc",
      "id": "nvc-19",
-     "label": "Country of nationality: certificate if the applicant lived there more than 6 months (citizenship alone, without residence, does not trigger it)"
+     "label": "Country of nationality: certificate if the applicant lived there at least 6 months (citizenship alone, without residence, does not trigger it)"
     },
     {
      "list": "nvc",
      "id": "nvc-20",
-     "label": "Any other country where the applicant lived more than 12 months after age 16"
+     "label": "Any other country where the applicant lived a year or more since turning 16"
     },
     {
      "list": "nvc",
@@ -1572,7 +1572,7 @@ var AVG_DOCS = {
   {
    "key": "ben-insurance",
    "group": "beneficiary",
-   "name": "Health insurance quote",
+   "name": "Health insurance: enrollment, insurer letter or quote",
    "code": "B07",
    "need": {
     "i130": "no",
@@ -1580,7 +1580,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "A quote for your age and ZIP code from <a href=\"https://www.healthcare.gov/see-plans/\" target=\"_blank\" rel=\"noopener noreferrer\">healthcare.gov</a>. It needs no application or SSN, and a travel policy does not answer this. If the petitioner&rsquo;s health plan will cover you, send proof of that coverage instead. Say when the cover starts and what covers you until then. Losing NHS cover when you move is a qualifying life event, so you can join a plan outside the usual enrollment window: the petitioner&rsquo;s employer plan, a marketplace plan, or your own employer&rsquo;s plan once you start work. Employer plans differ in cost and rules, and some need you in the US, or a Social Security Number, before they add you.",
+   "note": "Proof of how you will be insured, the strongest you can get. Another post&rsquo;s interview document list asks for a policy, enrollment confirmation or insurer letter showing your name, the coverage start date and the coverage period. In order of strength: (1) Enrollment confirmation or an insurer letter that names you, with the start date and coverage period. (2) If the petitioner&rsquo;s employer plan will cover you, a letter from HR or the insurer saying so, and from when. The window to add a spouse after the wedding is 30 days from the marriage date (<a href=\"https://www.law.cornell.edu/cfr/text/29/2590.701-6\" target=\"_blank\" rel=\"noopener noreferrer\">29 CFR 2590.701-6</a>), so for most couples it closed long ago. Unless the plan allows otherwise, it may add you only at its next open enrollment. Ask HR in writing whether and from what date the plan will add you, and send the answer. (3) If neither is possible yet, a quote for your age and ZIP code from <a href=\"https://www.healthcare.gov/see-plans/\" target=\"_blank\" rel=\"noopener noreferrer\">healthcare.gov</a>. It needs no application or SSN. A permanent move to the US opens a 60-day window to buy a marketplace plan, and living abroad in the 60 days before the move meets the prior-coverage rule (<a href=\"https://www.law.cornell.edu/cfr/text/45/155.420\" target=\"_blank\" rel=\"noopener noreferrer\">45 CFR 155.420(a)(5), (c)(1) and (d)(7)</a>). Whichever you send, say what covers you from the day you land until that cover starts, with dates, such as a short-term or new-arrival policy. A travel policy can bridge the gap; it does not replace US cover. For any period you cannot insure, show savings set aside for medical costs and the amount..",
    "items": []
   },
   {
@@ -1735,6 +1735,20 @@ var AVG_DOCS = {
     "interview": "cond"
    },
    "note": "Only if any: means-tested benefits or food bank use by anyone in the household, now or in the past: letters showing when support started and ended, if you have them. Your statement explains when, why, for how long and what changed. Receiving benefits does not disqualify you; concealing them can. <a href=\"/public-charge#benefits\">What counts</a>.",
+   "items": []
+  },
+  {
+   "key": "ben-support-letter",
+   "group": "beneficiary",
+   "name": "Letter of support from someone who is not a sponsor",
+   "code": "B20",
+   "need": {
+    "i130": "no",
+    "nvc": "no",
+    "medical": "no",
+    "interview": "cond"
+   },
+   "note": "Only if any: a signed letter from a relative or friend saying what they will provide, such as housing or money, and for how long, with proof they can afford it. The letter does not bind them the way an I-864 binds a sponsor, so present it as extra support and keep income as your main answer.",
    "items": []
   },
   {
