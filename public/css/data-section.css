@@ -350,6 +350,12 @@
       color: var(--color-text);
       margin: var(--space-6) 0 var(--space-2);
     }
+    .od-h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-semibold);
+      color: var(--color-text);
+      margin: var(--space-5) 0 var(--space-2);
+    }
     .od-text { font-size: var(--text-sm); color: var(--color-text-muted); margin-bottom: var(--space-4); }
     .od-list { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-4) 0; padding-left: 1.25rem; }
     .od-list li { margin-bottom: var(--space-2); }
