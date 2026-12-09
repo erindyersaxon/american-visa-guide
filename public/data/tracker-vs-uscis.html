@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/data-section.css?v=20261208white">
+  <link rel="stylesheet" href="/css/av-charts.css?v=20261210b">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -28,13 +29,13 @@
 <script src="/js/section-nav.js?v=20261210nav" data-section="data" defer></script>
   <style>
   /* Tracker vs USCIS comparison, scoped to .tvu so it can't restyle the site.
-     From the claude.ai comparison artifact, version 5 (26 Nov 2026), with the
-     data section's colours: members teal, USCIS brown. */
+     The charts are drawn by js/av-charts.js, the dashboard's renderers, from
+     the snapshot at the foot of the page; their styles are in av-charts.css. */
   .tvu{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
-    --tracker:#0F5E66;--uscis:#7A4A12;--pending:var(--color-on-ink-faint);--font-display:var(--font-heading);
+    --tracker:var(--members);--font-display:var(--font-heading);
     color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
   .tvu-header{display:flex;flex-direction:column;gap:12px}
-  .dsx-h1 em{color:#0F5E66;font-style:italic;font-weight:500}
+  .dsx-h1 em{color:var(--members);font-style:italic;font-weight:500}
   .tvu h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
   .tvu p{margin:0;max-width:80ch}
   .tvu .lede{font-size:18px;color:var(--ink-2)}
@@ -48,29 +49,6 @@
   .tvu .qsub{display:block;font-size:12px;color:var(--muted)}
   .tvu section{display:flex;flex-direction:column;gap:16px}
   .tvu .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-  .tvu .legend{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2);align-items:center}
-  .tvu .key{display:inline-flex;align-items:center;gap:8px}
-  .tvu .sw-dot{width:10px;height:10px;border-radius:50%;background:var(--tracker);opacity:.7}
-  .tvu .sw-line{width:20px;height:0;border-top:3px solid}
-  .tvu .sw-bar{width:12px;height:12px;border-radius:2px}
-  .tvu .controls{display:flex;flex-wrap:wrap;gap:8px}
-  .tvu .controls button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--axis);background:var(--surface);color:var(--ink-2);cursor:pointer}
-  .tvu .controls button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
-  .tvu .controls button:focus-visible{outline:2px solid var(--tracker);outline-offset:2px}
-  .tvu .chart{position:relative;width:100%;min-height:300px}
-  .tvu .sbars{display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;align-items:center;font-size:14px}
-  .tvu .sbars .sname{color:var(--ink);text-align:right}
-  .tvu #cat-bars{grid-template-columns:minmax(0,15rem) 1fr;gap:16px 14px}
-  .tvu #cat-bars .sname{text-align:left;font-weight:500;line-height:1.35}
-  @media (max-width:640px){.tvu #cat-bars{grid-template-columns:1fr;gap:6px}.tvu #cat-bars .spair{margin-bottom:12px}}
-  .tvu .sbars .scodes{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
-  .tvu .sbars .spair{display:flex;flex-direction:column;gap:3px;min-width:0}
-  .tvu .sbars .sbar{display:flex;align-items:center;gap:8px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2);font-size:13px}
-  .tvu .sbars .sbar i{display:block;height:10px;border-radius:0 3px 3px 0;min-width:2px}
-  .tvu .chart svg{display:block;overflow:visible}
-  .tvu .chart text{fill:var(--muted);font-size:12px;font-family:var(--font-body)}
-  .tvu .tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;color:var(--ink);box-shadow:0 4px 16px color-mix(in srgb, var(--color-ink) 12%, transparent);white-space:nowrap;z-index:2}
-  .tvu .tip strong{display:block;font-weight:600}
   .tvu .note{font-size:14px;color:var(--muted)}
   .tvu .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
   .tvu .callout strong{color:var(--ink)}
@@ -83,6 +61,7 @@
   .tvu th{color:var(--muted);font-weight:500;font-size:13px}
   .tvu ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
   .tvu a{color:var(--tracker)}
+  .tvu .av-chart{margin-top:0}
   .tvu .sources li{font-size:14px;color:var(--ink-2)}
   .tvu footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -220,14 +199,15 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">Our members wait <em>about as long as everyone else</em> for I-130 approval</h1>
-        <p class="dsx-source">From USCIS quarterly reports and timelines members shared, as of 25 November 2026.</p>
+        <p class="dsx-source">From U.S. Citizenship and Immigration Services (USCIS) quarterly reports and timelines members shared. We read members’ I-130 dates on 25 November 2026, and their states and visa types on 4 December 2026.</p>
+        <p class="av-asof">Charts drawn from a fixed snapshot of <time data-av-asof datetime="2026-12-04">4 December 2026</time></p>
 
       </div>
     </section>
 
     <section class="content-section" aria-label="Comparison">
       <div class="container">
-        <div class="tvu">
+        <div class="tvu av-charts">
 <div class="tvu-header">
   <p class="lede">London tracker members waited about as long for I-130 approval as everyone else. From January 2025 to March 2026, our members' typical wait stayed close to the figure USCIS publishes for all spouses, parents and children of U.S. citizens. So the tracker's I-130 dates are a fair guide for other London families.</p>
   <div class="stats">
@@ -246,20 +226,12 @@
 </div>
 
 <section id="waits">
-  <h2>Filing to I-130 approval, member by member</h2>
-  <p>Each dot is one member, placed by the month USCIS approved their I-130 and how long they had waited since filing. The lines show the median for each federal fiscal quarter: blue for tracker members, orange for every IR petition USCIS decided.</p>
+  <h2>Filing to I-130 approval: members against USCIS</h2>
+  <p>Each step on the chart is one quarter. The teal line is the median wait of tracker members whose I-130 was approved that quarter, and the shaded band around it covers the middle half of them: a quarter waited less, a quarter waited longer. The wide dashed brown line is the median USCIS publishes for every immediate-relative (IR) petition it decided that quarter. Where the two lines meet, the brown dashes still show above and below the teal line.</p>
   <div class="card">
-    <div class="controls" role="group" aria-label="What the chart shows">
-      <button type="button" id="btn-both" aria-pressed="true">Members and medians</button>
-      <button type="button" id="btn-med" aria-pressed="false">Medians only</button>
-    </div>
-    <div class="chart" id="chart-waits" role="img" aria-label="Scatter of tracker members' I-130 waits by approval date, January 2025 to November 2026, with quarterly medians for tracker members and USCIS. The two medians track within 0.7 months from January 2025 to March 2026."></div>
-    <div class="legend">
-      <span class="key"><i class="sw-dot"></i>One tracker member</span>
-      <span class="key"><i class="sw-line" style="border-color:var(--tracker)"></i>Tracker median</span>
-      <span class="key"><i class="sw-line" style="border-color:var(--tracker);border-top-style:dotted"></i>Tracker median, too few members</span>
-      <span class="key"><i class="sw-line" style="border-color:var(--uscis);border-top-style:dashed"></i>USCIS median, all IR petitions</span>
-    </div>
+    <p class="avd-key"><span><i class="avd-line avd-line--members"></i>Tracker members&#8217; median</span><span><i class="avd-line avd-line--official"></i>USCIS median, all IR petitions</span></p>
+    <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_quarters uscis_median" data-aria="Median months from filing to I-130 approval, by quarter of approval, January 2025 to December 2026: tracker members with the middle half of their waits, and USCIS for every immediate-relative petition. The two medians stay within 0.7 months of each other from January 2025 to March 2026. From April 2026 fewer than 10 members a quarter reported an approval, so those tracker steps are dashed and have no band."></div>
+    <p class="note">Dashed teal steps are quarters with fewer than 10 members: too few for a middle half. USCIS has not yet published a median after June 2026.</p>
     <details>
       <summary>Show the numbers</summary>
       <div class="tablewrap"><table id="table-waits">
@@ -268,19 +240,15 @@
       </table></div>
     </details>
   </div>
-  <div class="callout"><strong>Since April 2026 only 10 members have reported an I-130 approval</strong>, and several of them had waited well over a year. That's too few to compare with USCIS, so the tracker median for those quarters is shown as a dotted line and left out of the headline figure.</div>
+  <div class="callout"><strong>Since April 2026 only 10 members have reported an I-130 approval</strong>, and several of them had waited well over a year. That's too few to compare with USCIS, so the tracker median for those quarters is shown as a dashed line, with no band, and left out of the headline figure.</div>
 </section>
 
 <section id="coverage">
   <h2>How much of London the tracker sees</h2>
-  <p>The State Department publishes how many spouse visas (IR1 and CR1) London issues each month. Next to those counts, the tracker's reported approvals are small: never more than three a month through February 2026. The tracker's earliest recorded visa approval is from May 2025, marked on the chart; there are no tracker records before then. Most members' approvals came after that, in months the State Department hasn't published yet.</p>
+  <p>The State Department publishes how many spouse visas (IR1 and CR1) London issues each month. Next to those counts, the tracker's reported approvals are small: never more than three a month through February 2026. The tracker's earliest recorded visa approval is from May 2025, where its line starts; there are no tracker records before then. Most members' approvals came after that, in months the State Department hasn't published yet.</p>
   <div class="card">
-    <div class="chart" id="chart-cov" role="img" aria-label="Bar chart of IR1 and CR1 visas issued at London each month from October 2023 to February 2026, between 42 and 227 a month. A dashed line marks May 2025, where the tracker's records begin. Tracker-reported approvals of 0 to 3 a month in that period and up to 20 a month from March to November 2026, when State Department figures are not yet published."></div>
-    <div class="legend">
-      <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>Visas issued at London (State Department)</span>
-      <span class="key"><i class="sw-dot" style="opacity:1;box-shadow:0 0 0 1.5px var(--surface),0 0 0 2.5px var(--tracker)"></i>Approvals reported to the tracker</span>
-      <span class="key"><i class="sw-bar" style="background:var(--pending);opacity:.35"></i>State Department figures not yet published</span>
-    </div>
+    <p class="note">Two panels on one time line, each with its own scale: London issues about a hundred times as many spouse visas as members report, so on one scale the tracker line would lie flat along the bottom.</p>
+    <div class="av-chart av-h300 dash-skeleton" data-draw="coverage" data-source="coverage" data-aria="Two panels sharing a time axis. Top: IR1 and CR1 visas issued at London each month from October 2023 to February 2026, between 42 and 227 a month; the State Department has not published later months. Bottom, on its own scale: approvals members reported to the tracker each month from May 2025, when its records begin, 0 to 3 a month through February 2026 and up to 20 a month from March to November 2026."></div>
     <details>
       <summary>Show the numbers</summary>
       <div class="tablewrap"><table id="table-cov">
@@ -295,11 +263,9 @@
   <h2>Which visas the tracker sees</h2>
   <p>Almost every member who submitted a timeline is a husband or wife of a U.S. citizen: 237 of the 247 who said which visa they applied for, or 96%. Of all the family visas the London embassy issued, husbands and wives were only about half. London also issues visas to parents and children of U.S. citizens, and in the family preference categories to green card holders' spouses and children, adult sons and daughters, and brothers and sisters. The tracker hears from very few of them.</p>
   <div class="card">
-    <div class="sbars" id="cat-bars" role="img" aria-label="Paired bars comparing members who submitted a timeline with every family visa London issued. Husbands and wives of U.S. citizens: 96% of members, 55% of all London. Parents of U.S. citizens: 1% of members, 13% of all London. Children under 21 of U.S. citizens: 2% of members, 6% of all London. Other relatives who wait for a visa number: 2% of members, 26% of all London."></div>
-    <div class="legend">
-      <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Members: the 247 London families who submitted a timeline and said which visa they applied for</span>
-      <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>All London: every family visa the embassy issued, October 2023 to February 2026 (6,836, State Department)</span>
-    </div>
+    <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Members: the 247 London families who submitted a timeline and said which visa they applied for</span><span><i class="avd-dot avd-dot--official"></i>All London: every family visa the embassy issued, October 2023 to February 2026 (6,836, State Department)</span></p>
+    <div class="av-chart av-h180 dash-skeleton" data-draw="cats" data-source="category_shares" data-aria="Dot plot comparing members who submitted a timeline with every family visa London issued, as shares of each. Husbands and wives of U.S. citizens: 96% of members, 55% of all London. Parents of U.S. citizens: 0.8% of members, 13% of all London. Children under 21 of U.S. citizens: 1.6% of members, 6.5% of all London. Other relatives, who wait in line for a visa number: 1.6% of members, 26% of all London."></div>
+    <p class="note">Other relatives are the family preference categories, F1 to F4: adult sons and daughters, brothers and sisters, and green card holders&#8217; husbands, wives and children.</p>
     <details>
       <summary>Show the numbers</summary>
       <div class="tablewrap"><table id="table-cats">
@@ -315,11 +281,9 @@
   <h2>Where members settle</h2>
   <p>88 members have told the tracker which state they moved to. They spread across the country much like everyone born in the UK who got a green card in 2024. Five states lead both lists: California, New York, Texas, Florida and Massachusetts. Those five took 47% of members and 51% of UK-born green card holders. California is the top state on both lists.</p>
   <div class="card">
-    <div class="sbars" id="state-bars" role="img" aria-label="Paired bars for the 12 states with the most new UK-born green card holders in fiscal year 2024, comparing each state's share of tracker members with its share of UK-born green card holders. California leads both, with 22% of members and 16% of UK-born green card holders."></div>
-    <div class="legend">
-      <span class="key"><i class="sw-bar" style="background:var(--tracker)"></i>Tracker members (88 who gave a state)</span>
-      <span class="key"><i class="sw-bar" style="background:var(--uscis)"></i>UK-born new green card holders, FY2024 (DHS)</span>
-    </div>
+    <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Tracker members (88 who gave a state)</span><span><i class="avd-dot avd-dot--official"></i>UK-born new green card holders, fiscal year 2024 (Department of Homeland Security, DHS)</span></p>
+    <div class="av-chart av-h360 dash-skeleton" data-draw="states" data-source="state_shares" data-aria="Dot plot of the 12 states with the most new UK-born green card holders in fiscal year 2024, largest first, comparing each state's share of tracker members with its share of UK-born green card holders. California leads both, with 21.6% of members and 16.5% of UK-born green card holders."></div>
+    <p class="note">The other states together hold 26.1% of members and 27.4% of UK-born green card holders. They are in the table, not the chart.</p>
     <details>
       <summary>Show the numbers</summary>
       <div class="tablewrap"><table id="table-states">
@@ -335,8 +299,8 @@
   <h2>How to read this</h2>
   <ul>
     <li>Both medians count petitions decided in the quarter, so they measure the same thing. USCIS's covers spouses, parents and children of U.S. citizens; the tracker's covers members whose case goes through London.</li>
-    <li>Tracker members chose to share their timelines. The close match suggests they're typical at the I-130 stage, but it doesn't prove they're typical later, at NVC or the embassy.</li>
-    <li>Waits are measured from the I-130 priority date to the approval date, in months of 30.4 days. A handful of very short waits are likely upgrades or typing mistakes; they're shown but barely move the median.</li>
+    <li>Tracker members chose to share their timelines. The close match suggests they're typical at the I-130 stage, but it doesn't prove they're typical later, at the National Visa Center (NVC) or the embassy.</li>
+    <li>Waits are measured from the I-130 priority date to the approval date, in months of 30.4 days. A handful of very short waits are likely upgrades or typing mistakes; they count in the medians but barely move them.</li>
     <li>USCIS quarters follow the government's fiscal year, so Q1 is October to December. USCIS can revise a past quarter in a later report, so a quarter's figure here may shift slightly when new reports come out. <a href="/data/methodology#reading-hd">How to read official figures</a> explains more.</li>
     <li>The category comparison leaves out members who didn't give a category or gave a work-based one, and one direct consular filing. London's counts cover October 2023 to February 2026, the months the State Department has published; most members' cases were decided in 2025 and 2026.</li>
     <li>The state comparison counts different things. DHS counts people by country of birth and the state they live in, whatever embassy they used; the tracker counts London members by the state they moved to. Most members are spouses, while DHS's UK-born figure also includes people who came for work.</li>
@@ -381,220 +345,55 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<!-- Snapshot the charts and tables draw from. Member I-130 dates read
+     25 November 2026; states and visa categories read 4 December 2026.
+     state_other holds the "All other states" row, shown in the table only. -->
+<script type="application/json" id="av-snapshot">{"as_of":"2026-12-04","data":{"tracker_quarters":[{"quarter_start":"2025-01-01","members":11,"median_months":15.7,"p25_months":15.6,"p75_months":16},{"quarter_start":"2025-04-01","members":31,"median_months":14.5,"p25_months":14.4,"p75_months":14.7},{"quarter_start":"2025-07-01","members":46,"median_months":14.4,"p25_months":14,"p75_months":14.7},{"quarter_start":"2025-10-01","members":49,"median_months":13.3,"p25_months":13.1,"p75_months":13.5},{"quarter_start":"2026-01-01","members":37,"median_months":12.4,"p25_months":12.2,"p75_months":13},{"quarter_start":"2026-04-01","members":4,"median_months":23.5,"p25_months":15,"p75_months":31.4},{"quarter_start":"2026-07-01","members":2,"median_months":23.8,"p25_months":21.1,"p75_months":26.5},{"quarter_start":"2026-10-01","members":4,"median_months":16.7,"p25_months":13.1,"p75_months":21.1}],"uscis_median":[{"fiscal_quarter":"FY25 Q1","quarter_start":"2024-10-01","median_months":14.3},{"fiscal_quarter":"FY25 Q2","quarter_start":"2025-01-01","median_months":15.7},{"fiscal_quarter":"FY25 Q3","quarter_start":"2025-04-01","median_months":14.4},{"fiscal_quarter":"FY25 Q4","quarter_start":"2025-07-01","median_months":13.7},{"fiscal_quarter":"FY26 Q1","quarter_start":"2025-10-01","median_months":13.1},{"fiscal_quarter":"FY26 Q2","quarter_start":"2026-01-01","median_months":12.5},{"fiscal_quarter":"FY26 Q3","quarter_start":"2026-04-01","median_months":13}],"coverage":[{"month":"2023-10","issued":165,"tracker":null,"share_pct":null},{"month":"2023-11","issued":141,"tracker":null,"share_pct":null},{"month":"2023-12","issued":133,"tracker":null,"share_pct":null},{"month":"2024-01","issued":165,"tracker":null,"share_pct":null},{"month":"2024-02","issued":101,"tracker":null,"share_pct":null},{"month":"2024-03","issued":134,"tracker":null,"share_pct":null},{"month":"2024-04","issued":197,"tracker":null,"share_pct":null},{"month":"2024-05","issued":133,"tracker":null,"share_pct":null},{"month":"2024-06","issued":106,"tracker":null,"share_pct":null},{"month":"2024-07","issued":42,"tracker":null,"share_pct":null},{"month":"2024-08","issued":113,"tracker":null,"share_pct":null},{"month":"2024-09","issued":127,"tracker":null,"share_pct":null},{"month":"2024-10","issued":114,"tracker":null,"share_pct":null},{"month":"2024-11","issued":134,"tracker":null,"share_pct":null},{"month":"2024-12","issued":104,"tracker":null,"share_pct":null},{"month":"2025-01","issued":227,"tracker":null,"share_pct":null},{"month":"2025-02","issued":112,"tracker":null,"share_pct":null},{"month":"2025-03","issued":132,"tracker":null,"share_pct":null},{"month":"2025-04","issued":106,"tracker":null,"share_pct":null},{"month":"2025-05","issued":115,"tracker":1,"share_pct":0.9},{"month":"2025-06","issued":128,"tracker":1,"share_pct":0.8},{"month":"2025-07","issued":107,"tracker":0,"share_pct":0},{"month":"2025-08","issued":107,"tracker":2,"share_pct":1.9},{"month":"2025-09","issued":101,"tracker":1,"share_pct":1},{"month":"2025-10","issued":180,"tracker":3,"share_pct":1.7},{"month":"2025-11","issued":115,"tracker":3,"share_pct":2.6},{"month":"2025-12","issued":133,"tracker":1,"share_pct":0.8},{"month":"2026-01","issued":131,"tracker":1,"share_pct":0.8},{"month":"2026-02","issued":129,"tracker":1,"share_pct":0.8},{"month":"2026-03","issued":null,"tracker":5,"share_pct":null},{"month":"2026-04","issued":null,"tracker":7,"share_pct":null},{"month":"2026-05","issued":null,"tracker":14,"share_pct":null},{"month":"2026-06","issued":null,"tracker":7,"share_pct":null},{"month":"2026-07","issued":null,"tracker":20,"share_pct":null},{"month":"2026-08","issued":null,"tracker":5,"share_pct":null},{"month":"2026-09","issued":null,"tracker":0,"share_pct":null},{"month":"2026-10","issued":null,"tracker":6,"share_pct":null},{"month":"2026-11","issued":null,"tracker":1,"share_pct":null}],"category_shares":[{"who_the_visa_is_for":"Husbands and wives of U.S. citizens (CR1, IR1)","codes":"CR1, IR1","members":237,"members_pct":96,"all_london":3732,"all_london_pct":54.6},{"who_the_visa_is_for":"Parents of U.S. citizens (IR5)","codes":"IR5","members":2,"members_pct":0.8,"all_london":858,"all_london_pct":12.6},{"who_the_visa_is_for":"Children under 21 of U.S. citizens (IR2, CR2)","codes":"IR2, CR2","members":4,"members_pct":1.6,"all_london":442,"all_london_pct":6.5},{"who_the_visa_is_for":"Other relatives, who wait in line for a visa number (F1 to F4)","codes":"F1 to F4: adult sons and daughters, brothers and sisters, and green card holders' husbands, wives and children","members":4,"members_pct":1.6,"all_london":1804,"all_london_pct":26.4}],"state_shares":[{"state":"California","members":19,"members_pct":21.6,"uk_born_green_cards":1480,"uk_born_pct":16.5},{"state":"New York","members":5,"members_pct":5.7,"uk_born_green_cards":1050,"uk_born_pct":11.7},{"state":"Texas","members":8,"members_pct":9.1,"uk_born_green_cards":870,"uk_born_pct":9.7},{"state":"Florida","members":4,"members_pct":4.5,"uk_born_green_cards":840,"uk_born_pct":9.3},{"state":"Massachusetts","members":5,"members_pct":5.7,"uk_born_green_cards":340,"uk_born_pct":3.8},{"state":"New Jersey","members":0,"members_pct":0,"uk_born_green_cards":340,"uk_born_pct":3.8},{"state":"Georgia","members":2,"members_pct":2.3,"uk_born_green_cards":310,"uk_born_pct":3.4},{"state":"Illinois","members":3,"members_pct":3.4,"uk_born_green_cards":290,"uk_born_pct":3.2},{"state":"North Carolina","members":5,"members_pct":5.7,"uk_born_green_cards":290,"uk_born_pct":3.2},{"state":"Washington","members":5,"members_pct":5.7,"uk_born_green_cards":250,"uk_born_pct":2.8},{"state":"Virginia","members":5,"members_pct":5.7,"uk_born_green_cards":240,"uk_born_pct":2.7},{"state":"Pennsylvania","members":4,"members_pct":4.5,"uk_born_green_cards":230,"uk_born_pct":2.6}],"state_other":[{"state":"All other states","members":23,"members_pct":26.1,"uk_born_green_cards":2460,"uk_born_pct":27.4}]}}</script>
+<script src="/js/av-charts.js?v=20261210b" defer></script>
 <script>
-const PTS = [["2025-01",15.8],["2025-01",15.8],["2025-02",8.7],["2025-02",16.2],["2025-03",17.4],["2025-03",15.6],["2025-03",15.6],["2025-03",0.5],["2025-03",15.5],["2025-03",15.7],["2025-03",17.1],["2025-04",12.1],["2025-04",14.7],["2025-04",14.7],["2025-04",14.7],["2025-04",14.8],["2025-04",14.6],["2025-04",14.6],["2025-04",11.1],["2025-04",15.2],["2025-04",14.5],["2025-05",14.5],["2025-05",14.5],["2025-05",18.5],["2025-05",14.5],["2025-05",14.4],["2025-05",10.5],["2025-05",14.4],["2025-05",12.3],["2025-05",14.4],["2025-05",14.4],["2025-05",14.4],["2025-05",14.5],["2025-05",14.9],["2025-06",14.5],["2025-06",14.6],["2025-06",14.6],["2025-06",14.6],["2025-06",14.8],["2025-06",14.7],["2025-06",8.9],["2025-06",14.9],["2025-07",14.9],["2025-07",14.9],["2025-07",14.9],["2025-07",15.1],["2025-07",14.8],["2025-07",15.0],["2025-07",14.7],["2025-07",14.8],["2025-07",14.7],["2025-07",14.7],["2025-07",14.5],["2025-07",7.5],["2025-07",14.6],["2025-07",14.8],["2025-07",14.8],["2025-08",14.5],["2025-08",14.5],["2025-08",14.5],["2025-08",14.5],["2025-08",14.4],["2025-08",14.5],["2025-08",14.4],["2025-08",14.3],["2025-08",14.4],["2025-08",14.3],["2025-08",14.3],["2025-08",14.5],["2025-08",14.3],["2025-08",15.5],["2025-08",7.9],["2025-08",14.2],["2025-09",14.2],["2025-09",14.2],["2025-09",14.0],["2025-09",14.0],["2025-09",14.6],["2025-09",14.0],["2025-09",13.9],["2025-09",11.7],["2025-09",13.8],["2025-09",13.8],["2025-09",13.7],["2025-09",13.6],["2025-09",13.2],["2025-09",13.9],["2025-09",13.5],["2025-10",13.6],["2025-10",13.5],["2025-10",13.5],["2025-10",13.4],["2025-10",13.3],["2025-10",13.4],["2025-10",13.4],["2025-10",13.4],["2025-10",13.4],["2025-10",13.4],["2025-10",8.6],["2025-10",13.6],["2025-10",13.4],["2025-10",13.3],["2025-10",13.3],["2025-10",13.5],["2025-10",13.5],["2025-10",20.5],["2025-10",14.0],["2025-10",13.2],["2025-10",13.2],["2025-11",13.2],["2025-11",13.2],["2025-11",13.3],["2025-11",2.8],["2025-11",2.8],["2025-11",13.6],["2025-11",19.6],["2025-11",13.5],["2025-11",13.1],["2025-11",17.3],["2025-11",13.4],["2025-11",13.1],["2025-11",13.1],["2025-11",13.3],["2025-11",13.0],["2025-11",13.1],["2025-12",13.3],["2025-12",13.1],["2025-12",13.1],["2025-12",12.7],["2025-12",13.0],["2025-12",13.5],["2025-12",13.9],["2025-12",13.1],["2025-12",13.1],["2025-12",13.2],["2025-12",13.2],["2025-12",13.1],["2026-01",13.0],["2026-01",13.0],["2026-01",13.0],["2026-01",13.0],["2026-01",13.6],["2026-01",0.2],["2026-01",13.0],["2026-01",26.2],["2026-01",12.8],["2026-01",12.7],["2026-01",12.8],["2026-01",6.3],["2026-01",12.5],["2026-01",12.5],["2026-01",12.5],["2026-01",12.5],["2026-01",12.4],["2026-01",12.4],["2026-01",12.3],["2026-02",12.2],["2026-02",12.4],["2026-02",12.2],["2026-02",12.2],["2026-02",12.3],["2026-02",12.1],["2026-02",12.4],["2026-02",24.4],["2026-02",12.3],["2026-02",12.1],["2026-02",12.1],["2026-02",12.0],["2026-02",12.0],["2026-02",12.0],["2026-02",14.1],["2026-03",12.4],["2026-03",19.4],["2026-03",17.0],["2026-04",15.5],["2026-04",13.6],["2026-06",31.4],["2026-06",31.4],["2026-08",29.2],["2026-09",18.4],["2026-10",13.1],["2026-10",13.1],["2026-11",20.3],["2026-11",23.4]].map(([mo,m]) => ({date: new Date(mo+'-15T00:00:00Z'), m}));
-// Dates are rounded to the month; the chart spreads each month's dots across it so they don't sit on top of each other.
-const jitter = i => ((i * 7919) % 21) - 10; // days, -10 to +10, fixed per dot
-// USCIS quarterly IR I-130 median (months); quarter start dates are federal fiscal quarters
-const USCIS = [['FY25 Q1','2024-10-01',14.3],['FY25 Q2','2025-01-01',15.7],['FY25 Q3','2025-04-01',14.4],['FY25 Q4','2025-07-01',13.7],['FY26 Q1','2025-10-01',13.1],['FY26 Q2','2026-01-01',12.5],['FY26 Q3','2026-04-01',13.0]];
-const QLABEL = {'2024-10-01':'Oct–Dec 2024','2025-01-01':'Jan–Mar 2025','2025-04-01':'Apr–Jun 2025','2025-07-01':'Jul–Sep 2025','2025-10-01':'Oct–Dec 2025','2026-01-01':'Jan–Mar 2026','2026-04-01':'Apr–Jun 2026','2026-07-01':'Jul–Sep 2026','2026-10-01':'Oct–Dec 2026'};
-const QSTARTS = Object.keys(QLABEL).map(s => new Date(s+'T00:00:00Z'));
-const qOf = d => { let q = null; for (const s of QSTARTS) if (d >= s) q = s; return q; };
-const addM = (d,n) => { const x = new Date(d); x.setUTCMonth(x.getUTCMonth()+n); return x; };
-const fyName = s => { const d = new Date(s); const fy = d.getUTCFullYear() + (d.getUTCMonth() >= 9 ? 1 : 0); const q = ({9:1,0:2,3:3,6:4})[d.getUTCMonth()]; return 'FY' + String(fy).slice(2) + ' Q' + q; };
+// The "Show the numbers" tables, from the same snapshot as the charts.
+(function () {
+  const S = JSON.parse(document.getElementById('av-snapshot').textContent).data;
+  const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const quarter = s => { const y = +s.slice(0, 4), m = +s.slice(5, 7) - 1; return MON[m] + '\u2013' + MON[m + 2] + ' ' + y; };
+  const monthName = m => MONTH[+m.slice(5, 7) - 1].slice(0, 3) + ' ' + m.slice(0, 4);
+  // Shares as the charts print them: one decimal under 10%, whole numbers above.
+  const pct = v => (v === 0 ? '0' : v < 10 ? v.toFixed(1) : String(Math.round(v))) + '%';
+  const fill = (id, rows) => { const tb = document.querySelector('#' + id + ' tbody'); for (const cells of rows) { const r = tb.insertRow(); for (const c of cells) r.insertCell().textContent = c; } return tb; };
+  const SMALL = 10;
+  const trk = Object.fromEntries(S.tracker_quarters.map(d => [d.quarter_start, d]));
 
-// Tracker quarterly stats, computed from the points on the page
-const groups = d3.groups(PTS, p => +qOf(p.date)).sort((a,b) => a[0]-b[0]);
-const TRK = groups.map(([s, ps]) => {
-  const v = ps.map(p => p.m).sort(d3.ascending);
-  return {start: new Date(s), n: v.length, med: d3.quantileSorted(v,.5), q1: d3.quantileSorted(v,.25), q3: d3.quantileSorted(v,.75)};
-});
-const SMALL = 10; // quarters with fewer members are drawn dotted
-
-const LONDON = [['2023-10',165],['2023-11',141],['2023-12',133],['2024-01',165],['2024-02',101],['2024-03',134],['2024-04',197],['2024-05',133],['2024-06',106],['2024-07',42],['2024-08',113],['2024-09',127],['2024-10',114],['2024-11',134],['2024-12',104],['2025-01',227],['2025-02',112],['2025-03',132],['2025-04',106],['2025-05',115],['2025-06',128],['2025-07',107],['2025-08',107],['2025-09',101],['2025-10',180],['2025-11',115],['2025-12',133],['2026-01',131],['2026-02',129]];
-const TRACKER_VISAS = {'2025-05':1,'2025-06':1,'2025-08':2,'2025-09':1,'2025-10':3,'2025-11':3,'2025-12':1,'2026-01':1,'2026-02':1,'2026-03':5,'2026-04':7,'2026-05':14,'2026-06':7,'2026-07':20,'2026-08':5,'2026-10':6,'2026-11':1};
-// Earliest visa approval recorded in the tracker (9 May 2025). Months before this have no tracker records, not zero approvals.
-const RECORDS_START = '2025-05';
-const months = [];
-for (let d = new Date('2023-10-01T00:00:00Z'); d <= new Date('2026-11-01T00:00:00Z'); d = addM(d,1)) months.push(d.toISOString().slice(0,7));
-const issued = Object.fromEntries(LONDON);
-const COV = months.map(m => ({m, issued: issued[m] ?? null, trk: m < RECORDS_START ? null : (TRACKER_VISAS[m] ?? 0)}));
-const fmtMonth = m => d3.utcFormat('%b %Y')(new Date(m+'-01T00:00:00Z'));
-const fmtAxis = d3.utcFormat("%b '%y");
-const f1 = d3.format('.1f');
-
-function tipFor(el){ let t = el.querySelector('.tip'); if(!t){ t = document.createElement('div'); t.className='tip'; t.hidden = true; el.appendChild(t);} return t; }
-function place(t, el, ev){ const [x,y] = d3.pointer(ev, el); const w = t.offsetWidth, h = t.offsetHeight; t.style.left = Math.max(0, Math.min(x + 12, el.clientWidth - w)) + 'px'; t.style.top = Math.max(0, y - h - 10) + 'px'; }
-function tipHTML(t, title, lines){ t.replaceChildren(); const s = document.createElement('strong'); s.textContent = title; t.appendChild(s); for (const l of lines){ const d = document.createElement('div'); d.textContent = l; t.appendChild(d);} }
-
-let showDots = true;
-function drawWaits(){
-  const el = document.getElementById('chart-waits');
-  const W = el.clientWidth, H = W < 520 ? 300 : 360, m = {t:12, r:12, b:30, l:40};
-  d3.select(el).select('svg').remove();
-  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
-  const x = d3.scaleUtc().domain([new Date('2024-10-01T00:00:00Z'), new Date('2027-01-01T00:00:00Z')]).range([m.l, W - m.r]);
-  const y = d3.scaleLinear().domain([0, 33]).range([H - m.b, m.t]);
-  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0,6,12,18,24,30]).tickSize(-(W-m.l-m.r)).tickFormat(d => d + ' mo'))
-    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke','var(--line)'));
-  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).ticks(W < 520 ? 4 : 8).tickFormat(fmtAxis).tickSizeOuter(0))
-    .call(g => g.selectAll('line,.domain').style('stroke','var(--axis)'));
-  // quarters with no comparison yet
-  svg.append('rect').attr('x', x(new Date('2026-04-01T00:00:00Z'))).attr('width', x.range()[1] - x(new Date('2026-04-01T00:00:00Z'))).attr('y', m.t).attr('height', H - m.t - m.b).style('fill','var(--surface-alt)').style('opacity', .7);
-  svg.append('text').attr('x', x(new Date('2026-04-01T00:00:00Z')) + 6).attr('y', m.t + 14).text('Few reports yet');
-  if (showDots){
-    svg.append('g').selectAll('circle').data(PTS).join('circle')
-      .attr('cx', (p, i) => x(new Date(+p.date + jitter(i) * 864e5))).attr('cy', p => y(p.m)).attr('r', 3.5)
-      .style('fill','var(--tracker)').style('fill-opacity',.7).style('stroke','var(--surface)').attr('stroke-width', 1);
-  }
-  const seg = (arr, cls, color, dash) => svg.append('g').selectAll('line.'+cls).data(arr).join('line')
-      .attr('x1', d => x(d.start)).attr('x2', d => x(addM(d.start,3)) - 2)
-      .attr('y1', d => y(d.v)).attr('y2', d => y(d.v))
-      .style('stroke', color).attr('stroke-width', 3).attr('stroke-linecap','round')
-      .attr('stroke-dasharray', dash);
-  seg(USCIS.map(([,s,v]) => ({start: new Date(s+'T00:00:00Z'), v})), 'u', 'var(--uscis)', () => '6 4');
-  // quarters with too few members are dotted rather than faded, so the line stays visible
-  seg(TRK.map(t => ({start: t.start, v: t.med, n: t.n})), 't', 'var(--tracker)', d => d.n >= SMALL ? null : '0.1 7');
-  // hover: nearest quarter column
-  const t = tipFor(el);
-  svg.append('g').selectAll('rect.hit').data(QSTARTS).join('rect')
-    .attr('x', s => Math.max(m.l, x(s))).attr('width', s => Math.max(0, Math.min(x.range()[1], x(addM(s,3))) - Math.max(m.l, x(s))))
-    .attr('y', m.t).attr('height', H - m.t - m.b).attr('fill','transparent')
-    .on('pointerenter pointermove', (ev, s) => {
-      const key = s.toISOString().slice(0,10), u = USCIS.find(r => r[1] === key), tr = TRK.find(r => +r.start === +s);
-      const lines = [];
-      lines.push('USCIS median: ' + (u ? f1(u[2]) + ' months' : 'not published yet'));
-      lines.push(tr ? `Tracker median: ${f1(tr.med)} months (${tr.n} member${tr.n === 1 ? '' : 's'})` : 'Tracker: no approvals reported');
-      if (tr && tr.n >= SMALL) lines.push(`Middle half of members: ${f1(tr.q1)}–${f1(tr.q3)} months`);
-      if (tr && tr.n < SMALL) lines.push('Too few members to compare');
-      tipHTML(t, fyName(key) + ' · ' + QLABEL[key], lines); t.hidden = false; place(t, el, ev);
-    })
-    .on('pointerleave', () => { t.hidden = true; });
-  el.appendChild(t);
-}
-
-function drawCov(){
-  const el = document.getElementById('chart-cov');
-  const W = el.clientWidth, H = W < 520 ? 280 : 320, m = {t:12, r:8, b:30, l:40};
-  d3.select(el).select('svg').remove();
-  const svg = d3.select(el).insert('svg', ':first-child').attr('width', W).attr('height', H);
-  const x = d3.scaleBand().domain(months).range([m.l, W - m.r]).paddingInner(.18);
-  const y = d3.scaleLinear().domain([0, 240]).range([H - m.b, m.t]);
-  svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0,50,100,150,200]).tickSize(-(W-m.l-m.r)))
-    .call(g => g.select('.domain').remove()).call(g => g.selectAll('line').style('stroke','var(--line)'));
-  const every = W < 520 ? 9 : 6;
-  svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(months.filter((_,i) => i % every === 0)).tickFormat(m => fmtAxis(new Date(m+'-01T00:00:00Z'))).tickSizeOuter(0))
-    .call(g => g.selectAll('line,.domain').style('stroke','var(--axis)'));
-  const bw = x.bandwidth(), r = Math.min(4, bw/2);
-  const bar = (g, xv, val, color, op) => {
-    if (!val) return;
-    const h = y(0) - y(val), rr = Math.min(r, h);
-    g.append('path').attr('d', `M${xv},${y(0)}V${y(val)+rr}Q${xv},${y(val)} ${xv+rr},${y(val)}H${xv+bw-rr}Q${xv+bw},${y(val)} ${xv+bw},${y(val)+rr}V${y(0)}Z`).style('fill', color).style('opacity', op);
-  };
-  const g = svg.append('g');
-  const firstPending = x('2026-03');
-  g.append('rect').attr('x', firstPending - x.step()*x.paddingInner()/2).attr('width', x.range()[1] - firstPending + x.step()*x.paddingInner()/2).attr('y', m.t).attr('height', H - m.t - m.b).style('fill','var(--pending)').style('opacity', .14);
-  if (W < 520) g.append('text').attr('x', x.range()[1] - 2).attr('y', m.t + 50).attr('text-anchor','end').text('Not published');
-  else g.append('text').attr('x', firstPending + 2).attr('y', m.t + 14).text('State Dept not yet published');
-  // where the tracker's records begin
-  const rx = x(RECORDS_START) - x.step()*x.paddingInner()/2;
-  g.append('line').attr('x1', rx).attr('x2', rx).attr('y1', m.t).attr('y2', H - m.b).style('stroke','var(--tracker)').attr('stroke-width', 1.5).attr('stroke-dasharray','4 3');
-  g.append('text').attr('x', rx + 4).attr('y', m.t + 14).text(W < 520 ? 'Records begin' : 'Tracker records begin');
-  g.append('text').attr('x', rx + 4).attr('y', m.t + 30).text('May 2025');
-  for (const d of COV){
-    bar(g, x(d.m), d.issued, 'var(--uscis)', .85);
-    // tracker bar drawn on top, inset so both stay visible
-    if (d.trk){
-      const h = Math.max(2, y(0) - y(d.trk));
-      g.append('rect').attr('x', x(d.m) + bw*0.2).attr('width', bw*0.6).attr('y', y(0) - h).attr('height', h).attr('rx', Math.min(2, bw*0.3)).style('fill','var(--tracker)').style('stroke','var(--surface)').attr('stroke-width', 1);
-      // small counts are only a few pixels tall, so a white-ringed dot marks each one
-      g.append('circle').attr('cx', x(d.m) + bw/2).attr('cy', y(0) - h).attr('r', 3.5).style('fill','var(--tracker)').style('stroke','var(--surface)').attr('stroke-width', 1.5);
-    }
-  }
-  const t = tipFor(el);
-  svg.append('g').selectAll('rect.hit').data(COV).join('rect')
-    .attr('x', d => x(d.m) - x.step()*x.paddingInner()/2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).attr('fill','transparent')
-    .on('pointerenter pointermove', (ev, d) => {
-      const lines = [d.issued == null ? 'Issued at London: not published yet' : 'Issued at London: ' + d.issued, d.trk == null ? 'Tracker: before its earliest records' : 'Reported to tracker: ' + d.trk];
-      if (d.issued && d.trk != null) lines.push('Share captured: ' + f1(100*d.trk/d.issued) + '%');
-      tipHTML(t, fmtMonth(d.m), lines); t.hidden = false; place(t, el, ev);
-    })
-    .on('pointerleave', () => { t.hidden = true; });
-  el.appendChild(t);
-}
-
-function tables(){
-  const tb = document.querySelector('#table-waits tbody');
-  for (const [label, s, v] of USCIS){
-    const tr = TRK.find(r => r.start.toISOString().slice(0,10) === s), row = tb.insertRow();
-    const cells = [label, QLABEL[s], f1(v), tr ? tr.n : 0, tr ? f1(tr.med) : '—', tr && tr.n >= SMALL ? f1(tr.q1)+'–'+f1(tr.q3) : '—', tr && tr.n >= SMALL ? (tr.med - v >= 0 ? '+' : '') + f1(tr.med - v) : 'too few'];
-    for (const c of cells) row.insertCell().textContent = c;
-  }
-  const tc = document.querySelector('#table-cov tbody');
-  for (const d of COV.filter(d => d.issued != null || d.trk)){
-    const row = tc.insertRow();
-    for (const c of [fmtMonth(d.m), d.issued ?? 'not published', d.trk ?? 'no records yet', d.issued && d.trk != null ? f1(100*d.trk/d.issued)+'%' : '—']) row.insertCell().textContent = c;
-  }
-}
-
-function quarterTable(){
-  const tb = document.querySelector('#table-quarters tbody');
+  // Typical wait, quarter by quarter: quarters with 10 or more members.
   const diff = mo => {
     const d = Math.round(mo * 30.4375), a = Math.abs(d);
     if (a < 1) return 'Same';
-    const size = a >= 14 ? Math.round(a / 7) + ' weeks' : a + (a === 1 ? ' day' : ' days');
-    return size + (d > 0 ? ' longer' : ' shorter');
+    return (a >= 14 ? Math.round(a / 7) + ' weeks' : a + (a === 1 ? ' day' : ' days')) + (d > 0 ? ' longer' : ' shorter');
   };
-  for (const [label, s, v] of USCIS){
-    const tr = TRK.find(r => r.start.toISOString().slice(0,10) === s);
-    if (!tr || tr.n < SMALL) continue;
-    const row = tb.insertRow();
-    const c0 = row.insertCell(); c0.textContent = QLABEL[s];
-    const sub = document.createElement('span'); sub.className = 'qsub'; sub.textContent = label; c0.appendChild(sub);
-    for (const c of [tr.n, f1(tr.med) + ' months', f1(v) + ' months', diff(tr.med - v)]) row.insertCell().textContent = c;
+  const tq = document.querySelector('#table-quarters tbody');
+  for (const u of S.uscis_median) {
+    const t = trk[u.quarter_start];
+    if (!t || t.members < SMALL) continue;
+    const row = tq.insertRow(), c0 = row.insertCell();
+    c0.textContent = quarter(u.quarter_start);
+    const sub = document.createElement('span'); sub.className = 'qsub'; sub.textContent = u.fiscal_quarter; c0.appendChild(sub);
+    for (const c of [t.members, f1(t.median_months) + ' months', f1(u.median_months) + ' months', diff(t.median_months - u.median_months)]) row.insertCell().textContent = c;
   }
-}
 
-// Members by state they moved to (tracker, read 4 Dec 2026) and UK-born new green cards
-// by state of residence (DHS Yearbook 2024). Top 12 UK-born states; the rest are grouped.
-const STATES = [['California',19,1480],['New York',5,1050],['Texas',8,870],['Florida',4,840],['Massachusetts',5,340],['New Jersey',0,340],['Georgia',2,310],['Illinois',3,290],['North Carolina',5,290],['Washington',5,250],['Virginia',5,240],['Pennsylvania',4,230],['All other states',23,2460]];
-// Members by family visa category (tracker, read 4 Dec 2026; London cases with a known
-// family category) and London family immigrant visas issued Oct 2023 to Feb 2026 (State Dept):
-// spouses IR1+CR1, children IR2+CR2+IH3, parents IR5, preference F1, F2A, F2B, F3, F4, FX.
-// A name can be [plain words, visa codes]: the codes show smaller underneath.
-const CATEGORIES = [
-  [['Husbands and wives of U.S. citizens', 'CR1, IR1'], 237, 3732],
-  [['Parents of U.S. citizens', 'IR5'], 2, 858],
-  [['Children under 21 of U.S. citizens', 'IR2, CR2'], 4, 442],
-  [['Other relatives, who wait in line for a visa number', 'F1 to F4: adult sons and daughters, brothers and sisters, and green card holders\' husbands, wives and children'], 4, 1804]];
+  fill('table-waits', S.uscis_median.map(u => {
+    const t = trk[u.quarter_start], big = t && t.members >= SMALL;
+    return [u.fiscal_quarter, quarter(u.quarter_start), f1(u.median_months), t ? t.members : 0, t ? f1(t.median_months) : '\u2014',
+      big ? f1(t.p25_months) + '\u2013' + f1(t.p75_months) : '\u2014', big ? (t.median_months - u.median_months >= 0 ? '+' : '') + f1(t.median_months - u.median_months) : 'too few'];
+  }));
 
-// Paired bars: members (teal) above an official figure (brown), as shares of each total.
-// The first pair names both series so colour isn't the only cue. A grouped last row
-// ("All other ...") shows its shares without bars.
-function drawPairs(rows, barsId, tableId, officialWho, groupedLast){
-  const el = document.getElementById(barsId), tb = document.querySelector('#' + tableId + ' tbody');
-  const M = d3.sum(rows, d => d[1]), U = d3.sum(rows, d => d[2]);
-  const max = d3.max(groupedLast ? rows.slice(0, -1) : rows, d => Math.max(d[1]/M, d[2]/U));
-  const pct = v => Math.round(100 * v) + '%';
-  rows.forEach(([name, m, u], r) => {
-    const grouped = groupedLast && r === rows.length - 1;
-    const [title, codes] = Array.isArray(name) ? name : [name];
-    const n = document.createElement('div'); n.className = 'sname'; n.textContent = title;
-    if (codes){ const c = document.createElement('span'); c.className = 'scodes'; c.textContent = codes; n.appendChild(c); }
-    const pair = document.createElement('div'); pair.className = 'spair';
-    for (const [v, color, who] of [[m/M, 'var(--tracker)', 'Members'], [u/U, 'var(--uscis)', officialWho]]){
-      const b = document.createElement('div'); b.className = 'sbar';
-      const i = document.createElement('i'); i.style.background = color; i.style.width = (grouped ? 0 : 100 * v / max * 0.72) + '%';
-      b.append(i, (r === 0 ? who + ' ' : '') + pct(v)); pair.appendChild(b);
-    }
-    el.append(n, pair);
-    const row = tb.insertRow();
-    for (const c of [codes ? `${title} (${codes.split(':')[0]})` : title, m, pct(m/M), u.toLocaleString('en-US'), pct(u/U)]) row.insertCell().textContent = c;
-  });
-}
-drawPairs(CATEGORIES, 'cat-bars', 'table-cats', 'All London', false);
-drawPairs(STATES, 'state-bars', 'table-states', 'UK-born', true);
+  fill('table-cov', S.coverage.filter(d => d.issued != null || d.tracker).map(d =>
+    [monthName(d.month), d.issued ?? 'not published', d.tracker ?? 'no records yet', d.share_pct != null ? f1(d.share_pct) + '%' : '\u2014']));
 
-function setMode(dots){
-  showDots = dots;
-  document.getElementById('btn-both').setAttribute('aria-pressed', String(dots));
-  document.getElementById('btn-med').setAttribute('aria-pressed', String(!dots));
-  drawWaits();
-}
-document.getElementById('btn-both').addEventListener('click', () => setMode(true));
-document.getElementById('btn-med').addEventListener('click', () => setMode(false));
-tables(); quarterTable(); drawWaits(); drawCov();
-let rt; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { drawWaits(); drawCov(); }, 80); }).observe(document.querySelector('.tvu'));
+  fill('table-cats', S.category_shares.map(d => [d.who_the_visa_is_for, d.members, pct(d.members_pct), d.all_london.toLocaleString('en-US'), pct(d.all_london_pct)]));
+
+  fill('table-states', [...S.state_shares, ...S.state_other].map(d => [d.state, d.members, f1(d.members_pct) + '%', d.uk_born_green_cards.toLocaleString('en-US'), f1(d.uk_born_pct) + '%']));
+})();
 </script>
 </body>
 </html>

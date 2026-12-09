@@ -58,3 +58,26 @@ test('chart variables apply on the dashboard and inside any .av-charts wrapper',
   assert.match(css, /^\.avd, \.av-charts \{/m);
   for (const v of ['--av-members', '--av-official', '--av-warn-mark', '--av-later', '--av-refused']) assert.match(css, new RegExp(v + ':'));
 });
+
+// WCAG 2.2 1.4.11: chart marks need 3:1 against the white card they sit on.
+const lum = (hex) => {
+  const c = hex.match(/[0-9a-f]{2}/gi).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+};
+const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+test('every data-mark colour has 3:1 contrast on white', () => {
+  const ds = read('css/data-section.css');
+  for (const name of ['members', 'official', 'warning', 'approved-later', 'refused']) {
+    const m = ds.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6})'));
+    assert.ok(m, `--${name} is defined`);
+    assert.ok(contrast(m[1], '#FFFFFF') >= 3, `--${name} ${m[1]}: ${contrast(m[1], '#FFFFFF').toFixed(2)}:1`);
+  }
+});
+
+test('Do members’ waits match USCIS? draws every chart with the shared renderers', () => {
+  const html = read('data/tracker-vs-uscis.html');
+  for (const d of ['waits', 'coverage', 'cats', 'states']) assert.match(html, new RegExp(`data-draw="${d}"`), d);
+  assert.doesNotMatch(html, /id="chart-(waits|cov)"|id="(cat|state)-bars"/, 'old hand-drawn charts are gone');
+  assert.doesNotMatch(html, /#[0-9A-Fa-f]{6}/, 'no hard-coded colours: chart marks come from data-section.css');
+});

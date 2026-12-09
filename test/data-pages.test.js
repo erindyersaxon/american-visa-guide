@@ -97,11 +97,13 @@ test('official pages hold the sections moved from /data', () => {
 
 test('/data/tracker-vs-uscis is an official page', () => checkTopicPage('/data/tracker-vs-uscis', 'official'));
 
-test('comparison page shows members only by month and wait', () => {
+test('comparison page shows members only as quarterly counts and medians', () => {
   const html = read('data/tracker-vs-uscis.html');
-  const pts = html.match(/const PTS = (\[\[[\s\S]*?\]\])/)[1];
-  assert.doesNotMatch(pts, /\d{4}-\d{2}-\d{2}/);
-  assert.equal(JSON.parse(pts).length, 184);
+  const snap = JSON.parse(html.match(/<script type="application\/json" id="av-snapshot">([\s\S]*?)<\/script>/)[1]);
+  assert.doesNotMatch(html, /const PTS = /, 'no per-member waits on the page');
+  const q = snap.data.tracker_quarters;
+  for (const r of q) assert.deepEqual(Object.keys(r).sort(), ['median_months', 'members', 'p25_months', 'p75_months', 'quarter_start']);
+  assert.equal(q.reduce((n, r) => n + r.members, 0), 184);
 });
 
 test('comparison page keeps the agreed heading and quarter table', () => {
