@@ -104,7 +104,7 @@
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
-      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November, and held at 74 days on 7 December. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
       "points": [
         {
           "label": "How the F categories work",
@@ -128,15 +128,15 @@
         },
         {
           "label": "What NVC's numbers show",
-          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September. The case creation lag grew from 9 days to 28 days over the same period. NVC has just reached the first weeks of submissions from newly eligible applicants."
+          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September, and by 7 December, 24 September. The case creation lag grew from 9 days to 35 days over the same period. NVC has just reached the first weeks of submissions from newly eligible applicants."
         },
         {
           "label": "USCIS is still sending cases",
-          "text": "On 30 November, NVC was creating cases USCIS sent on 2 November."
+          "text": "On 30 November and again on 7 December, NVC was creating cases USCIS sent on 2 November. Case creation did not move that week, so the lag grew from 28 to 35 days."
         },
         {
           "label": "What to watch",
-          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. NVC updates its timeframes page (linked below) every week."
+          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days in the first week of December, one reading too few to tell. NVC updates its timeframes page (linked below) every week."
         },
         {
           "label": "What it means for you",
