@@ -47,3 +47,20 @@ test('handler never returns member rows or usernames', async () => {
   const text = JSON.stringify(body)
   for (const s of ['SecretUser', 'private note', 'a@example.com']) assert.ok(!text.includes(s), s)
 })
+
+test('end_to_end takes the median of each member\'s own total, not the sum of step medians', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const m = (u, a, b) => row({ username_raw: u, i130_approval: a, passport_in_hand: b, interview_expedited: false })
+  const members = toMembers([
+    m('a', '2025-01-01', '2025-04-11'), // 100 days
+    m('b', '2025-01-01', '2025-07-20'), // 200 days
+    m('c', '2025-01-01', '2025-10-28'), // 300 days
+    m('d', '2025-01-01', '2029-01-01'), // over 3 years: left out
+  ])
+  const { out, errors } = runCalcs({ members, ...officialDatasets([]) })
+  assert.equal(errors.end_to_end, undefined)
+  const [e] = out.end_to_end
+  assert.equal(e.n, 3)
+  assert.equal(e.median_days, 200)
+  assert.equal(typeof e.sum_of_step_medians, 'number')
+})
