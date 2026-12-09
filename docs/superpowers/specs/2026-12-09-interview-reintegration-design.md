@@ -1,7 +1,7 @@
 # Interview reintegration: design
 
 **Date:** 9 December 2026
-**Status:** Decisions settled 9 December 2026 (§8). Phase 1 built 9 December 2026 (§10). Phases 2 to 4 not started.
+**Status:** Decisions settled 9 December 2026 (§8). Phases 1 and 2 built 9 December 2026 (§10, §11). Phases 3 and 4 not started.
 **Scope:** every page a reader uses from the interview letter to the passport coming back: `/interview` and its 13 pages, Stages 4 to 7 of the Guide, the interview tools on `/tools`, and the shared nav (`js/nav.js`, `js/section-nav.js`).
 **Rules applied:** `docs/style-guide.md`, `docs/site-labels.md`, `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `SITE_ARCHITECTURE_REVIEW.md` (F1 to F15), `INTERVIEW_NAVIGATION_REVIEW.md`.
 
@@ -255,3 +255,23 @@ Phase 1 alone fixes the missing statement step, the page length and the stale te
 - **The nav banner needed no change.** It was already switched off (`BANNER_ENABLED = false`). Its stale text goes when Phase 3 removes the Interview nav item.
 
 **Dates.** The moved content keeps "Last reviewed 7 December 2026", because nobody checked it against sources again. "Last updated" moves to 9 December on the pages whose wording changed.
+
+## 11. Phase 2: what shipped (9 December 2026)
+
+| Old address | New address | Notes |
+|---|---|---|
+| `/interview/reinterview` | `/guide/interview/reinterview` | Stage 6 child, after the community accounts in the pager |
+| `/interview/221g` | `/guide/after-interview/221g` ("Handed a 221(g)") | Keeps what a 221(g) is, the green sheet, the public charge box, how to respond, and the comparison table |
+| `/interview/221g/administrative-processing` | `/guide/after-interview/administrative-processing` | Stage 7 child |
+| `/interview/221g/domicile` | `/guide/domicile` | Cross-stage topic, listed under Related in the Guide sidebar beside Public charge |
+
+- **Prevention moved to Prepare for your interview:** "The most common cause: money", "The petitioner's domicile problem", the stage-by-stage list (now "Avoid a 221(g): what to do at each stage"), the "short version" summary and the official sources behind them. Prepare is about 1,700 words; no section passes 1,200.
+- **Old links:** `vercel.json` sends each old address (with and without `.html`) to the new one, and the older pre-November redirects now skip the middle step. `scripts/url-map.json` records the moves. Old 221(g) anchors that moved (`#prevent`, `#financial`, `#domicile`, `#reinterview`, `#security`, `#dualuse`) jump on from the new page via `moved-anchors.js`; the browser keeps the anchor through the server redirect. 39 files link straight to the new addresses. A link that spoke of preventing or avoiding a 221(g) now points at Prepare; the rest point at Handed a 221(g).
+- **Frame:** the four pages use the stage frame (`stage.css`, eyebrow, previous/next pager) like the other guide child pages, in place of the article frame and its "Back to" links. Content, anchors and sources are unchanged apart from the 221(g) page's opening paragraph, which no longer promises the prevention content.
+- **Stage 7** gains an "In this stage" list, and its 221(g) callout now sends readers to Handed a 221(g), with a link to Prepare for avoiding one.
+
+**Where Phase 2 departs from §4:**
+
+- The comparison table ("221(g) vs 212(a)(4) vs administrative processing vs visa refused") stays on Handed a 221(g). Stage 7's Possible outcomes already summarises each outcome, so moving the table there would repeat it.
+- Old `#reinterview` and `#security` links land at the top of their new page, since the content behind those anchors was a summary of that page.
+- Green sheet triage and the 15-year history worksheet stay at `/interview/221g/…` until Phase 3 moves the tools. Their breadcrumbs drop the 221(g) step in the meantime.

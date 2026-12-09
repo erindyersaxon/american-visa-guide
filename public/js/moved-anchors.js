@@ -1,12 +1,15 @@
 /*
-   American Visa Guide: old links into Stages 1, 2 and 6.
+   American Visa Guide: old links into Stages 1, 2, 6 and the 221(g) page.
    On 8 December 2026 /guide/i130 and /guide/nvc became overview pages, and
    their long sections moved to child pages (/guide/i130/filing,
    /guide/nvc/financial and so on). Links from Discord, forums and bookmarks
    still point at the old sections: /guide/nvc#nvc_4. Loaded in the <head>
-   of the three overview pages only, so the jump happens before the page draws.
+   of those pages only, so the jump happens before the page draws.
    On 9 December 2026 /guide/interview (Stage 6) split the same way, into
    prepare, questions, on-the-day and experiences.
+   Also on 9 December 2026 /interview/221g moved to
+   /guide/after-interview/221g (vercel.json redirects it, and the browser
+   keeps the #anchor); its prevention sections went to the Prepare page.
    Links inside the site point straight at the new pages.
  */
 (function () {
@@ -54,6 +57,14 @@
       'matt-ir1': '/guide/interview/experiences',
       'chris-ir1': '/guide/interview/experiences',
       'oct6-reports': '/guide/interview/experiences'
+    },
+    '/guide/after-interview/221g': {
+      'financial': '/guide/interview/prepare',
+      'domicile': '/guide/interview/prepare',
+      'prevent': '/guide/interview/prepare',
+      'reinterview': '/guide/interview/reinterview',
+      'security': '/guide/after-interview/administrative-processing',
+      'dualuse': '/guide/after-interview/administrative-processing'
     }
   };
   function go() {
