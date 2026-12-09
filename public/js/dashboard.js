@@ -284,6 +284,7 @@ dash.draw('steps', (el) => {
 dash.draw('drops', (el) => {
   const r = AV.ready(el, ['il_drops']); if (!r) return;
   const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued,
+    p25: AV.day(d.dq_p25 || d.dq_from), p75: AV.day(d.dq_p75 || d.dq_to),
     gap: d.gap_days === '' || d.gap_days == null ? null : +d.gap_days})).sort((p, q) => p.t - q.t);
   const W = Math.max(260, el.clientWidth || 600), stacked = W < 768, head = 24, axisH = 24;
   // Phones give each DQ row a second line for its date range, under the bar.
@@ -337,8 +338,16 @@ dash.draw('drops', (el) => {
     g.selectAll('text.date').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', -10).attr('y', c).attr('dy', '0.35em')
       .attr('text-anchor', 'end').text(d => fD(d.t));
   }
-  ga.selectAll('rect.span').data(rows).join('rect').attr('x', d => xa(d.a)).attr('y', (d, i) => cyA(d, i) - 5).attr('height', 10)
-    .attr('width', d => Math.max(4, xa(d3.utcDay.offset(d.b, 1)) - xa(d.a))).attr('rx', 3).style('fill', 'var(--av-members)');
+  // Thin whisker from oldest to newest DQ date; solid core over the middle half.
+  const end = d => xa(d3.utcDay.offset(d.b, 1));
+  ga.selectAll('line.whisker').data(rows).join('line').attr('x1', d => xa(d.a)).attr('x2', end).attr('y1', cyA).attr('y2', cyA)
+    .style('stroke', 'var(--av-members)').style('stroke-width', 1.5);
+  for (const k of ['a', 'b']) ga.selectAll('line.cap-' + k).data(rows.filter(d => +d.a !== +d.b)).join('line')
+    .attr('x1', d => k === 'a' ? xa(d.a) : end(d)).attr('x2', d => k === 'a' ? xa(d.a) : end(d))
+    .attr('y1', d => cyA(d, rows.indexOf(d)) - 4).attr('y2', d => cyA(d, rows.indexOf(d)) + 4).style('stroke', 'var(--av-members)').style('stroke-width', 1.5);
+  ga.selectAll('rect.span').data(rows).join('rect').attr('y', (d, i) => cyA(d, i) - 5).attr('height', 10).attr('rx', 3)
+    .attr('x', d => Math.min(xa(d.p25), xa(d3.utcDay.offset(d.p75, 1)) - 4))
+    .attr('width', d => Math.max(4, xa(d3.utcDay.offset(d.p75, 1)) - xa(d.p25))).style('fill', 'var(--av-members)');
   ga.selectAll('text.range').data(rows).join('text').attr('class', 'av-lbl-m av-num').attr('y', cyA).attr('dy', '0.35em').text(range)
     .each(function (d, i) {
       const t = d3.select(this), x1 = Math.max(xa(d.a) + 4, xa(d3.utcDay.offset(d.b, 1))), w = this.getComputedTextLength();
@@ -350,7 +359,7 @@ dash.draw('drops', (el) => {
     .attr('width', d => Math.max(1, xb(d.n))).attr('rx', 2).style('fill', 'var(--av-members)');
   gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
   const tipRows = d => ['Drop on ' + AV.fDay(d.t) + (d.time_london ? ', ' + d.time_london + ' London time' : ''),
-    'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), d.n + (d.n === 1 ? ' letter' : ' letters') + ' reported',
+    'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), ...(+d.a !== +d.b ? ['Middle half ' + AV.fDay(d.p25) + ' to ' + AV.fDay(d.p75)] : []), d.n + (d.n === 1 ? ' letter' : ' letters') + ' reported',
     ...(d.interview_from ? ['Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to))] : []),
     d.gap == null ? 'First drop on record' : d.gap + ' days after the drop before'];
   for (const [P, g] of [[A, ga], [B, gb]])
@@ -397,29 +406,83 @@ dash.draw('awaiting', (el) => {
 });
 
 // ---------- Interviews ----------
+// The six outcomes in three tiers. Each keeps its own mark: the check for
+// 221(g) later approved, stripes for 221(g) not yet approved, an outline for
+// 212(a)(4) refusals, so colour is never the only cue.
+const OUTCOME_TIERS = [
+  {tier: 'Approved', cls: 'approved', items: [['Approved at interview', {fill: 'var(--av-members)'}], ['221(g), later approved', {fill: 'var(--av-later)', mark: 'check'}]]},
+  {tier: 'Pending or paused', cls: 'pending', items: [['221(g), not yet approved', {fill: 'var(--av-warn-mark)', mark: 'hatch'}], ['Held by the visa pause', {fill: 'var(--av-warn-mark)'}]]},
+  {tier: 'Refused', cls: 'refused', items: [['Refused', {fill: 'var(--av-refused)'}], ['Refused under 212(a)(4), public charge', {hollow: 'var(--av-refused)'}]]},
+];
+function outcomeMark(svg, g, sz, s) {
+  if (s.mark === 'hatch') {
+    let id = svg.attr('data-hatch');
+    if (!id) {
+      id = 'avd-hatch-' + Math.random().toString(36).slice(2, 8); svg.attr('data-hatch', id);
+      const p = svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
+      p.append('rect').attr('width', 5).attr('height', 5).style('fill', 'var(--av-warn-mark)');
+      p.append('rect').attr('width', 2).attr('height', 5).style('fill', 'var(--color-card)').style('opacity', 0.6);
+    }
+    // A solid outline keeps the striped square's edge at full contrast.
+    return g.append('rect').attr('x', 0.5).attr('y', 0.5).attr('width', sz - 1).attr('height', sz - 1).attr('rx', 2)
+      .style('fill', `url(#${id})`).style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1);
+  }
+  if (s.hollow) return g.append('rect').attr('x', 1).attr('y', 1).attr('width', sz - 2).attr('height', sz - 2).attr('rx', 2)
+    .style('fill', 'none').style('stroke', s.hollow).style('stroke-width', 2);
+  g.append('rect').attr('width', sz).attr('height', sz).attr('rx', 2).style('fill', s.fill);
+  if (s.mark === 'check') g.append('path').attr('d', `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`)
+    .style('fill', 'none').style('stroke', 'var(--color-card)').style('stroke-width', Math.max(1.5, sz * 0.12)).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
+}
+const outcomeCounts = (rows) => {
+  const by = new Map(rows.map(d => [d.outcome, +d.members])), tot = d3.sum(rows, d => +d.members);
+  const pct = n => tot ? (100 * n / tot).toFixed(1) + '%' : '–';
+  return {tot, pct, tiers: OUTCOME_TIERS.map(t => ({...t, items: t.items.map(([name, s]) => ({name, s, n: by.get(name) || 0})), get n() { return d3.sum(this.items, i => i.n); }}))};
+};
+
+// Columns of 10, filled top to bottom then left to right, with a wider gap
+// every 5 columns (50 members) and a running count under each fifth column.
 dash.draw('waffle', (el) => {
   const r = AV.ready(el, ['outcomes']); if (!r) return;
-  const crit = 'var(--cds-chart-status-critical)';
-  const STYLE = {'Approved at interview': {fill: AV.C(0)}, '221(g), later approved': {fill: 'var(--color-ok)', mark: 'check'}, '221(g), not yet approved': {fill: 'var(--color-warn)', mark: 'hatch'},
-    'Refused under 212(a)(4), public charge': {hollow: crit}, 'Held by the visa pause': {fill: AV.C(3)}, 'Refused': {fill: crit}};
-  const cells = []; r[0].forEach(d => { for (let k = 0; k < +d.members; k++) cells.push({o: d.outcome, n: +d.members, s: STYLE[d.outcome] || {fill: 'var(--cds-chart-muted)'}}); });
-  const W = Math.max(260, el.clientWidth), gap = 2;
-  const per = Math.max(10, Math.min(40, Math.floor((W + gap) / 14)));
-  const sz = Math.floor((W + gap) / per) - gap;
-  const rowsN = Math.ceil(cells.length / per);
-  const tot = d3.sum(r[0], d => +d.members);
-  const f = AV.frame(el, rowsN * (sz + gap), {t: 0, r: 0, b: 0, l: 0}, `${tot} reported interview outcomes, one square each. 221(g) cases later approved carry a check mark; those not yet approved are striped; 212(a)(4) refusals are outlined.`);
-  const id = 'av-wf-hatch-' + Math.random().toString(36).slice(2, 8);
-  const pat = f.svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
-  pat.append('rect').attr('width', 5).attr('height', 5).style('fill', 'var(--color-warn)');
-  pat.append('rect').attr('width', 2).attr('height', 5).style('fill', '#fff').style('opacity', 0.55);
+  const {tot, pct, tiers} = outcomeCounts(r[0]);
+  const cells = tiers.flatMap(t => t.items.flatMap(it => Array.from({length: it.n}, () => ({...it, tier: t.tier}))));
+  const cols = Math.max(1, Math.ceil(cells.length / 10)), gap = 2, block = 6, blocks = Math.floor((cols - 1) / 5);
+  const W = Math.max(240, el.clientWidth || 400);
+  const sz = Math.max(8, Math.min(22, Math.floor((W - (cols - 1) * gap - blocks * block) / cols)));
+  const cx = c => c * (sz + gap) + Math.floor(c / 5) * block;
+  const H = 10 * (sz + gap) + 20;
+  const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
+    `${tot} reported interview outcomes, one square each, in columns of 10. ` + tiers.map(t => `${t.tier}: ${t.n} (${pct(t.n)})`).join('. ') + '.');
   const T = AV.tip(el);
-  const g = f.g.selectAll('g.wf').data(cells).join('g').attr('class', 'wf').attr('transform', (d, i) => `translate(${(i % per) * (sz + gap)},${Math.floor(i / per) * (sz + gap)})`);
-  g.append('rect').attr('x', d => d.s.hollow ? 1 : 0).attr('y', d => d.s.hollow ? 1 : 0).attr('width', d => d.s.hollow ? sz - 2 : sz).attr('height', d => d.s.hollow ? sz - 2 : sz).attr('rx', 2)
-    .style('fill', d => d.s.hollow ? 'none' : d.s.mark === 'hatch' ? `url(#${id})` : d.s.fill).style('stroke', d => d.s.hollow || 'none').style('stroke-width', 2);
-  g.filter(d => d.s.mark === 'check').append('path').attr('d', `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`)
-    .style('fill', 'none').style('stroke', '#fff').style('stroke-width', Math.max(1.5, sz * 0.12)).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
-  AV.hover(g.append('rect').attr('width', sz).attr('height', sz).attr('fill', 'transparent'), T, d => [d.o, d.n + ' of ' + tot + ' members (' + Math.round(100 * d.n / tot) + '%)']);
+  const g = f.g.selectAll('g.wf').data(cells).join('g').attr('class', 'wf')
+    .attr('transform', (d, i) => `translate(${cx(Math.floor(i / 10))},${(i % 10) * (sz + gap)})`);
+  g.each(function (d) { outcomeMark(f.svg, d3.select(this), sz, d.s); });
+  AV.hover(g.append('rect').attr('width', sz).attr('height', sz).attr('fill', 'transparent'), T,
+    d => [d.name, `${d.tier}: ${d.n} of ${tot} members (${pct(d.n)})`]);
+  for (let c = 4; c < cols; c += 5)
+    f.g.append('text').attr('class', 'av-tick av-num').attr('x', cx(c) + sz / 2).attr('y', 10 * (sz + gap) + 13).attr('text-anchor', 'middle').text((c + 1) * 10);
+});
+
+// Three tier cards beside the grid, built from the same marks and counts.
+dash.draw('outcome-tiers', (el) => {
+  const d = dash.data('outcomes');
+  if (d.status !== 'ok') return;
+  const {tot, pct, tiers} = outcomeCounts(d.data);
+  el.replaceChildren();
+  for (const t of tiers) {
+    const card = d3.select(el).append('div').attr('class', `avd-tier avd-tier--${t.cls}`);
+    const hd = card.append('p').attr('class', 'avd-tier__hd');
+    hd.append('span').text(t.tier);
+    const v = hd.append('span'); v.append('b').attr('class', 'av-num').text(t.n); v.append('span').attr('class', 'avd-tier__pct').text(' ' + pct(t.n));
+    const ul = card.append('ul');
+    for (const it of t.items) {
+      const li = ul.append('li');
+      const sv = li.append('svg').attr('width', 12).attr('height', 12).attr('viewBox', '0 0 12 12').attr('aria-hidden', 'true');
+      outcomeMark(sv, sv.append('g'), 12, it.s);
+      li.append('span').text(it.name);
+      li.append('span').attr('class', 'av-num').text(`${it.n} · ${pct(it.n)}`);
+    }
+  }
+  d3.select(el).append('p').attr('class', 'av-muted').text(`Out of ${tot} outcomes members reported.`);
 });
 
 dash.draw('passport', (el) => {

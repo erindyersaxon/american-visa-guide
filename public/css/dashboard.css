@@ -19,9 +19,11 @@
   --av-alert: var(--color-danger);
   --av-alert-bg: var(--color-danger-bg);
   --av-alert-line: var(--color-danger-line);
-  /* Outcome marks: green for 221(g) later approved, orange for not yet. */
-  --color-ok: #2e7d4f;
-  --color-warn: #d9822b;
+  /* Outcome marks, from data-section.css. */
+  --color-ok: var(--approved-later);
+  --color-warn: var(--warning);
+  --av-later: var(--approved-later);
+  --av-refused: var(--refused);
   --cds-font-size-caption: var(--text-meta);
   --cds-font-size-body: var(--text-body);
   --cds-font-size-heading: var(--text-h2);
@@ -45,7 +47,7 @@
   --cds-chart-grid: var(--color-border);
   --cds-chart-muted: #aab2bd;
   --cds-chart-reference: var(--color-ink-soft);
-  --cds-chart-status-critical: #b42318;
+  --cds-chart-status-critical: var(--refused);
   padding-top: var(--cds-gap-lg);
   padding-bottom: var(--cds-gap-xl);
 }
@@ -117,3 +119,21 @@
 .avd-alert { margin-top: var(--cds-gap-sm); padding: var(--cds-pad-sm) var(--cds-pad-md); border: 1px solid var(--color-border-mid); border-left-width: 4px; border-radius: var(--cds-radius); background: var(--color-tint); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
 .avd-alert p + p { margin-top: 2px; }
 .avd-alert--over { border-color: var(--av-alert-line); border-left-color: var(--av-alert); background: var(--av-alert-bg); color: var(--av-alert); }
+
+/* Outcomes: the waffle grid beside three tier cards; stacked under 768 px. */
+.avd-waffle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: var(--cds-gap-lg); align-items: start; margin-top: var(--cds-gap-sm); }
+.avd-waffle > .av-chart { margin-top: 0; }
+.avd-waffle > .av-chart.dash-skeleton { min-height: 230px; }
+@media (max-width: 767px) { .avd-waffle { grid-template-columns: 1fr; } }
+.avd-tiers { display: grid; gap: var(--cds-gap-sm); }
+.avd-tier { border: 1px solid var(--color-border-mid); border-left: 4px solid var(--av-tier, var(--av-members)); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-variant-numeric: tabular-nums; }
+.avd-tier--approved { --av-tier: var(--av-members); }
+.avd-tier--pending { --av-tier: var(--av-warn-mark); }
+.avd-tier--refused { --av-tier: var(--av-refused); }
+.avd-tier__hd { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); font-weight: 600; }
+.avd-tier__hd b { font-family: var(--font-heading); font-size: 1.25rem; }
+.avd-tier__pct { color: var(--color-ink-muted); font-weight: 400; font-size: var(--cds-font-size-caption); }
+.avd-tier ul { list-style: none; margin: var(--cds-gap-xs) 0 0; padding: 0; font-size: var(--cds-font-size-caption); }
+.avd-tier li { display: grid; grid-template-columns: 14px 1fr auto; gap: var(--cds-gap-xs); align-items: start; padding: 2px 0; }
+.avd-tier li svg { margin-top: 2px; }
+.avd-tier li .av-num { white-space: nowrap; }
