@@ -1,7 +1,7 @@
 # Interview reintegration: design
 
 **Date:** 9 December 2026
-**Status:** Decisions settled 9 December 2026 (§8). Ready to build. Nothing built yet.
+**Status:** Decisions settled 9 December 2026 (§8). Phase 1 built 9 December 2026 (§10). Phases 2 to 4 not started.
 **Scope:** every page a reader uses from the interview letter to the passport coming back: `/interview` and its 13 pages, Stages 4 to 7 of the Guide, the interview tools on `/tools`, and the shared nav (`js/nav.js`, `js/section-nav.js`).
 **Rules applied:** `docs/style-guide.md`, `docs/site-labels.md`, `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `SITE_ARCHITECTURE_REVIEW.md` (F1 to F15), `INTERVIEW_NAVIGATION_REVIEW.md`.
 
@@ -23,7 +23,7 @@ The September review built `/interview` as a router for five situations. It did 
 | Problem | Evidence | Rule it breaks |
 |---|---|---|
 | Two sidebars for one task | Stage 6 shows the Guide sidebar, which lists only "Interview: start here" and "Avoiding a 221(g)" under Related. The 13 interview pages show the Interview sidebar, which lists Stages 6 and 7 but not Stage 4 (letter) or Stage 5 (medical), where the binder and date work starts. | Consistency (Nielsen heuristic 4); one local nav per task (F2) |
-| Two action lists that disagree | The hub's "First interview" list has six steps and starts with the public charge statement. Stage 6's action list has five items and leaves the statement out. A reader who follows only Stage 6 misses the step the hub calls most likely to cause a 221(g). | One canonical home per fact (`STAGE_PAGE_RESTRUCTURE.md`, C2) |
+| Two action lists that disagree | The hub's "First interview" list has six steps and starts with the public charge statement. Stage 6's action list has five items and leaves the statement out; Stage 3 carries it, and Stage 6's "Before you move on" confirms it. A reader who lands on Stage 6 cold, as a new reader with a short-notice letter does, never sees the step the hub calls most likely to cause a 221(g). | One canonical home per fact (`STAGE_PAGE_RESTRUCTURE.md`, C2) |
 | Stage 6 is too long | 5,889 words. The style guide splits any page section past five H3s or about 1,200 words (H2). | Page length rule |
 | 221(g) content spans two phases on one page | `/interview/221g` (3,799 words) mixes prevention, which the reader needs weeks before, with resolution, which they need after the window. | Lead with the answer for the reader's stage (style guide §1) |
 | Interview tools sit in three places | `/tools/checklist-binder`, `/tools/checklist-interview` under Tools; `/interview/dates`, `/interview/day-sheet`, `/interview/templates`, `/interview/questions` under Interview; `/public-charge/statement` under Public charge. Breadcrumbs and sidebars change as the reader moves between them. | Pages live under their section's address (site-labels) |
@@ -232,3 +232,26 @@ Phase 1 alone fixes the missing statement step, the page length and the stale te
 - **Page length and splitting.** `EDITORIAL_STANDARDS_REVIEW.md` H2; `docs/style-guide.md` §3.
 - **One canonical home per fact.** `STAGE_PAGE_RESTRUCTURE.md` C2. The merged action list removes the drift in §2.
 - **Address follows hierarchy.** `docs/site-labels.md`; `SITE_ARCHITECTURE_REVIEW.md` F3.
+
+## 10. Phase 1: what shipped (9 December 2026)
+
+| Change | Where |
+|---|---|
+| Stage 6 is an overview (about 1,200 words): situation chooser, one action list in date order, tools, an "In this stage" list, Before you move on | `public/guide/interview.html` |
+| Four child pages, with blocks moved word for word and footnotes renumbered per page | `/guide/interview/prepare`, `/questions`, `/on-the-day`, `/experiences` |
+| Old Stage 6 anchors (`#arrival`, `#community`, `#chris-ir1` and 10 more) jump to the new page | `public/js/moved-anchors.js` |
+| Internal links to those anchors point at the new pages | 8 files, including `js/checklist-data.js` |
+| Rescheduled block and its chooser card deleted from the hub | `public/interview.html` |
+| Homepage Stage 6 shortcuts: "I have an interview date" goes to the action list; "I have been called back after a 221(g)" replaces "My interview was rescheduled" | `public/index.html` |
+| Stage 3's link to the deleted block points at the weekly news roundup | `public/guide/waiting.html` |
+| Guide sidebar, related tools, `/guide` outline and sitemap list the four child pages | `js/section-nav.js`, `guide.html`, `sitemap.xml` |
+| Tests: id snapshots, child-page checks, workbook skip list | `test/` |
+
+**Where Phase 1 departs from §4:**
+
+- **Action list, not a countdown table.** The heading stays "Action list", as on every other stage, and each item leads with its timing ("At least five working days before…"). The master workbook reads stage action lists item by item, so a table would have broken its Tasks tab. Items that repeat earlier stages carry `data-workbook="skip"`.
+- **A fifth page: Community interview accounts.** Moving the accounts onto On the day made that page 4,700 words. On their own page, On the day is about 1,250 words. The accounts page runs to about 3,500 words; it is a collection of separate accounts, so it stays one page.
+- **Question bank not merged yet.** `/guide/interview/questions` holds Stage 6's officer and question sections, and renders the same bank. Moving `/interview/questions` itself waits for Phase 3 with the other address changes.
+- **The nav banner needed no change.** It was already switched off (`BANNER_ENABLED = false`). Its stale text goes when Phase 3 removes the Interview nav item.
+
+**Dates.** The moved content keeps "Last reviewed 7 December 2026", because nobody checked it against sources again. "Last updated" moves to 9 December on the pages whose wording changed.
