@@ -64,3 +64,19 @@ test('end_to_end takes the median of each member\'s own total, not the sum of st
   assert.equal(e.median_days, 200)
   assert.equal(typeof e.sum_of_step_medians, 'number')
 })
+
+test('handler still serves member charts when national_stats fails', async () => {
+  const env = { ...process.env }
+  const realFetch = globalThis.fetch
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon'
+  globalThis.fetch = async (url) => (String(url).includes('national_stats')
+    ? { ok: false, status: 401, text: async () => 'permission denied', json: async () => ({}) }
+    : { ok: true, status: 200, json: async () => [row({ username_raw: 'x' })] })
+  let status, body
+  const res = { setHeader() {}, status(s) { status = s; return this }, json(b) { body = b; return this }, end() { return this } }
+  try { await handler({ method: 'GET' }, res) } finally { globalThis.fetch = realFetch; process.env = env }
+  assert.equal(status, 200)
+  assert.ok('outcomes' in body.data)
+  assert.ok(body.errors.national_stats)
+})

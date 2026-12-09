@@ -237,6 +237,7 @@
         {
           links: [
             { href: '/data', text: 'Data overview' },
+            { href: '/data/dashboard', text: 'Every chart on one page' },
             { href: '/data/how-long', text: 'How long will it take?' },
           ],
         },
@@ -262,7 +263,6 @@
           links: [
             { href: 'https://forms.fillout.com/t/dTRqnkx9uxus', text: 'Share your timeline' },
             { href: '/data/methodology', text: 'How the data works' },
-            { href: '/data/dashboard', text: 'Every chart on one page' },
           ],
         },
       ],
