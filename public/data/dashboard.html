@@ -19,8 +19,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261209warn">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261209c">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261209out">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261209d">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -105,7 +105,7 @@
 
   <section class="av-sec" id="sec-letters">
     <div class="av-sec-head"><h2>Interview letter drops</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/interview-letters">Interview letters page</a></p></div>
-    <p class="av-muted">London sends interview letters in batches, which members call drops. Each row is one drop, oldest at the top. The left panel shows the range of DQ dates the drop reached; the right panel shows how many letters members reported from it.</p>
+    <p class="av-muted">London sends interview letters in batches, which members call drops. Each row is one drop, oldest at the top. The left panel shows the DQ dates the drop reached: the solid bar covers the middle half of them, and thin lines run out to the oldest and newest; the right panel shows how many letters members reported from it.</p>
     <div class="av-grid">
       <div class="av-card av-wide" id="drops-card">
         <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
@@ -114,7 +114,7 @@
           <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days and counting</strong> since the last drop on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
           <p>Latest DQ date reached: <strong class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</strong>. Members DQ&#8217;d and still waiting: <strong class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</strong>.</p>
         </div>
-        <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused, so the left end of a bar can sit far back. Hover or tap a row for interview dates and the gap since the drop before.</p>
+        <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop. Hover or tap a row for interview dates and the gap since the drop before.</p>
       </div>
       <div class="av-card" id="awaiting-card">
         <h3>Members DQ'd and waiting for a letter</h3>
@@ -129,14 +129,10 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="outcomes-card">
         <h3>Every reported interview outcome, one square each</h3>
-        <div class="av-chart av-h120 dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
-        <div class="av-legend">
-          <span><i class="av-sw" data-swatch="0"></i>Approved at interview <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Approved at interview">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect width="11" height="11" rx="2" style="fill:var(--color-ok)"/><path d="M2.6 5.7L4.6 7.7L8.5 3.4" style="fill:none;stroke:var(--color-card);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round"/></svg>221(g), later approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), later approved">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><defs><pattern id="av-lg-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(45)"><rect width="5" height="5" style="fill:var(--color-warn)"/><rect width="2" height="5" style="fill:var(--color-card);opacity:.55"/></pattern></defs><rect width="11" height="11" rx="2" style="fill:url(#av-lg-hatch)"/></svg>221(g), not yet approved <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=221(g), not yet approved">–</b></span>
-          <span><svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true" style="display:inline-block;vertical-align:-1px"><rect x="1" y="1" width="9" height="9" rx="2" style="fill:none;stroke:var(--cds-chart-status-critical);stroke-width:2"/></svg>Refused under 212(a)(4), public charge <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused under 212(a)(4), public charge">–</b></span>
-          <span><i class="av-sw" data-swatch="3"></i>Held by the visa pause <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Held by the visa pause">–</b></span>
-          <span><i class="av-sw" data-swatch="crit"></i>Refused <b class="av-num" data-draw="cell" data-source="outcomes" data-field="members" data-where="outcome=Refused">–</b></span>
+        <p class="av-muted">Each column holds 10 members, so the grid counts in tens. Squares run down each column, then on to the next.</p>
+        <div class="avd-waffle">
+          <div class="av-chart dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
+          <div class="avd-tiers" data-draw="outcome-tiers" data-source="outcomes"></div>
         </div>
       </div>
       <div class="av-card" id="passport-card">
@@ -304,6 +300,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/dashboard.js?v=20261209c" defer></script>
+  <script src="/js/dashboard.js?v=20261209d" defer></script>
 </body>
 </html>
