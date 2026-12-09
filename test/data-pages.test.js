@@ -25,7 +25,10 @@ test('the shared data script uses the status line and marks fallback figures', (
   const js = read('js/data-pages.js');
   assert.match(js, /AVGDataStatus\.statusLine/);
   assert.match(js, /These are the last figures we could load\./);
-  assert.match(js, /Live from timelines members share\. These figures load each time you open the page\./);
+  // Only the landing page's status line is left; the charts draw from av-charts.js.
+  assert.doesNotMatch(js, /function render(Banner|Metrics|Pipeline|DropTable|Awaiting|Outcomes|Passport|Source)\b/, 'no renderers for elements no page has');
+  for (const id of ['il-banner', 'drops-tbody', 'backlog-tbody', 'o-approved', 'pp-pickup', 'data-notice']) assert.ok(!js.includes(`'${id}'`), id);
+  assert.match(read('data.html'), /id="data-status"/, 'the landing page keeps the element the script fills');
 });
 
 const fileFor = (url) => url.slice(1) + '.html';
@@ -213,18 +216,18 @@ test('final review: the topic pages\' skip link shows when focused', () => {
 });
 
 test('final review: member pages count days ago the same way as the status line', () => {
-  const js = read('js/data-pages.js');
-  assert.match(js, /AVGDataStatus\.daysSince\(/);
-  assert.doesNotMatch(js, /Date\.now\(\) - d\.getTime\(\)/);
+  // data-status.js does the counting; the page script leaves it alone.
+  assert.match(read('js/data-status.js'), /function daysSince\(/);
+  assert.doesNotMatch(read('js/data-pages.js'), /Date\.now\(\) - |getTime\(\) - /);
 });
 
 // Design critique, 26 Nov 2026: one name for interview letters, one heading style.
 test('critique: the letters page badge uses the landing status line\'s words', () => {
-  const js = read('js/data-pages.js');
-  for (const chip of ['No new interview letters yet', 'Letters could go out any day', 'Letters may go out soon', 'No letters expected yet']) {
-    assert.match(js, new RegExp(`chip:'${chip}'`), chip);
+  const js = read('js/data-status.js');
+  for (const lead of ['No new interview letters yet.', 'Letters could go out any day.', 'Letters may go out soon.', 'No letters expected yet.']) {
+    assert.match(js, new RegExp(`lead: '${lead.replace('.', '\\.')}'`), lead);
   }
-  assert.doesNotMatch(js, /IL Drop (Delayed|Range)/);
+  assert.doesNotMatch(js + read('js/data-pages.js'), /IL Drop (Delayed|Range)/);
 });
 
 test('critique: interview letters are named the same way across the section', () => {
