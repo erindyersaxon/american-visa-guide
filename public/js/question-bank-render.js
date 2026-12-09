@@ -1,5 +1,5 @@
 /*
-   Static render of the interview question bank for /guide/interview.
+   Static render of the interview question bank for /guide/interview/questions.
 
    Reads window.AVG_INTERVIEW_QB from /js/interview-questions.js (the single
    source of truth: edit questions THERE, never here) and fills every
@@ -9,7 +9,8 @@
    Also fills any <span data-question-count> with the current total, so a
    lead line like "All 53 questions" stays correct as the bank grows.
 
-   The category filter and flashcard mode stay on /interview-questions.
+   The filters and flashcards are in /js/question-bank-tool.js, which hides
+   this list once it runs.
    Load after interview-questions.js, at the end of <body>.
  */
 (function () {

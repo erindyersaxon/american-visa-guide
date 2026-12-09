@@ -5,7 +5,7 @@
 
    Usage, in the page <head>:
      <link rel="stylesheet" href="/css/section-nav.css?v=...">
-     <script src="/js/section-nav.js?v=..." data-section="interview" defer></script>
+     <script src="/js/section-nav.js?v=..." data-section="tools" defer></script>
 
    Renders twice from the same list:
    - wide screens: a fixed rail on the left (same look as the guide sidebar);
@@ -71,7 +71,6 @@
         {
           heading: 'Related',
           links: [
-            { href: '/interview', text: 'Interview: start here' },
             { href: '/guide/domicile', text: 'Petitioner domicile' },
             { href: '/public-charge', text: 'Public charge' },
             { href: '/tools', text: 'Tools' },
@@ -179,18 +178,18 @@
           links: [
             { href: '/tools/checklist-binder', text: 'Interview binder layout' },
             { href: '/tools/checklist-interview', text: 'Interview day checklist' },
-            { href: '/interview/day-sheet', text: 'Interview-day sheet' },
+            { href: '/tools/interview-day-sheet', text: 'Interview-day sheet' },
             { href: '/public-charge/statement', text: 'Public charge statement builder' },
-            { href: '/interview/questions', text: 'Interview question bank' },
-            { href: '/interview/dates', text: 'Interview date checker' },
-            { href: '/interview/templates', text: 'Interview email templates' },
+            { href: '/guide/interview/questions#questions', text: 'Interview question bank' },
+            { href: '/tools/interview-dates', text: 'Interview date checker' },
+            { href: '/tools/interview-emails', text: 'Interview email templates' },
           ],
         },
         {
           heading: 'Stage 7: After the interview',
           links: [
-            { href: '/interview/221g/green-sheet', text: 'Green sheet triage' },
-            { href: '/interview/221g/history-worksheet', text: '15-year history worksheet' },
+            { href: '/tools/green-sheet', text: 'Green sheet triage' },
+            { href: '/tools/history-worksheet', text: '15-year history worksheet' },
           ],
         },
         {
@@ -234,7 +233,6 @@
           links: [
             { href: '/guide/nvc', text: 'Stage 2: NVC (the I-864)' },
             { href: '/guide/interview', text: 'Stage 6: Embassy interview' },
-            { href: '/interview', text: 'Interview: start here' },
           ],
         },
       ],
@@ -275,48 +273,6 @@
         },
       ],
     },
-    interview: {
-      label: 'Interview',
-      groups: [
-        {
-          links: [
-            { href: '/interview', text: 'Start here: your situation' },
-          ],
-        },
-        {
-          heading: 'Prepare',
-          links: [
-            { href: '/guide/interview', text: 'Stage 6: Embassy interview' },
-            { href: '/public-charge', text: 'Public charge' },
-            { href: '/public-charge/statement', text: 'Statement builder', sub: true },
-            { href: '/interview/questions', text: 'Question bank' },
-            { href: '/tools/checklist-interview', text: 'Interview day checklist' },
-            { href: '/interview/day-sheet', text: 'Interview-day sheet' },
-            { href: '/interview/dates', text: 'Date checker' },
-            { href: '/interview/templates', text: 'Email templates' },
-          ],
-        },
-        {
-          heading: '221(g) and called back',
-          links: [
-            { href: '/guide/interview/prepare#prevent', text: 'Avoiding a 221(g)' },
-            { href: '/guide/after-interview/221g', text: 'Handed a 221(g)' },
-            { href: '/interview/221g/green-sheet', text: 'Green sheet triage', sub: true },
-            { href: '/guide/after-interview/administrative-processing', text: 'Administrative processing', sub: true },
-            { href: '/interview/221g/history-worksheet', text: '15-year history worksheet', sub: true },
-            { href: '/guide/domicile', text: 'Petitioner domicile', sub: true },
-            { href: '/guide/interview/reinterview', text: 'Called back: re-interview' },
-          ],
-        },
-        {
-          heading: 'After the interview',
-          links: [
-            { href: '/guide/after-interview', text: 'Stage 7: After the interview' },
-            { href: '/interview/visa-pause', text: 'Visa pause ruling' },
-          ],
-        },
-      ],
-    },
   };
 
   /* Related tools: a short list of tools at the bottom of each page, so you
@@ -338,12 +294,12 @@
     '/tools/checklist-medical': { title: 'Medical day checklist', desc: 'What to bring to VisaMedicals and what happens there.' },
     '/tools/checklist-binder': { title: 'Interview binder layout', desc: 'What goes in each section of your document folder.' },
     '/tools/checklist-interview': { title: 'Interview day checklist', desc: 'Final checks and what to bring in the last week.' },
-    '/interview/day-sheet': { title: 'Interview-day sheet', desc: 'One printable page for the night before.' },
-    '/interview/questions': { title: 'Interview question bank', desc: 'Questions members were asked at London, with flashcards.' },
-    '/interview/dates': { title: 'Interview date checker', desc: 'Your statement deadline and last day to enter the US.' },
-    '/interview/templates': { title: 'Interview email templates', desc: 'Emails for reschedules, CEAC uploads and 221(g) responses.' },
-    '/interview/221g/green-sheet': { title: 'Green sheet triage', desc: 'Tick your 221(g) boxes and get a to-do list and deadline.' },
-    '/interview/221g/history-worksheet': { title: '15-year history worksheet', desc: 'Travel, address, work and education history, checked against your DS-260.' },
+    '/tools/interview-day-sheet': { title: 'Interview-day sheet', desc: 'One printable page for the night before.' },
+    '/guide/interview/questions#questions': { title: 'Interview question bank', desc: 'Questions members were asked at London, with flashcards.' },
+    '/tools/interview-dates': { title: 'Interview date checker', desc: 'Your statement deadline and last day to enter the US.' },
+    '/tools/interview-emails': { title: 'Interview email templates', desc: 'Emails for reschedules, CEAC uploads and 221(g) responses.' },
+    '/tools/green-sheet': { title: 'Green sheet triage', desc: 'Tick your 221(g) boxes and get a to-do list and deadline.' },
+    '/tools/history-worksheet': { title: '15-year history worksheet', desc: 'Travel, address, work and education history, checked against your DS-260.' },
     '/public-charge/statement': { title: 'Public charge statement builder', desc: 'Answer the questions and get the finished statement and email.' },
     '/public-charge/template': { title: 'Public charge statement template', desc: 'The email that sends your statement to the embassy.' },
     '/data/how-long': { title: 'How long will it take?', desc: 'Estimate your timeline from members’ reported waits.' },
@@ -371,40 +327,37 @@
     '/guide/crba': ['/tools/master-checklist', '/tools/checklist-binder', '/tools/workbook'],
     '/guide/nvc': ['/tools/checklist-nvc', '/tools/i864-household', '/tools/worksheet-i864', '/tools/worksheet-ds260', '/public-charge/statement'],
     '/guide/waiting': ['/data/how-long', '/tools/checklist-binder', '/public-charge/statement', '/tools/master-checklist'],
-    '/guide/interview-letter': ['/tools/checklist-medical', '/interview/dates', '/tools/checklist-binder', '/public-charge/statement'],
-    '/guide/medical': ['/tools/checklist-medical', '/interview/dates', '/tools/checklist-binder'],
-    '/guide/interview': ['/tools/checklist-binder', '/tools/checklist-interview', '/interview/day-sheet', '/interview/questions', '/public-charge/statement', '/interview/templates'],
-    '/guide/interview/prepare': ['/interview/dates', '/tools/checklist-binder', '/public-charge/statement', '/interview/221g/history-worksheet'],
-    '/guide/interview/questions': ['/interview/questions', '/public-charge/statement', '/tools/relationship-evidence'],
-    '/guide/interview/on-the-day': ['/interview/day-sheet', '/tools/checklist-interview', '/tools/checklist-binder'],
-    '/guide/interview/experiences': ['/interview/questions', '/interview/day-sheet', '/tools/checklist-interview'],
-    '/guide/after-interview': ['/interview/221g/green-sheet', '/interview/221g/history-worksheet', '/interview/templates', '/interview/dates'],
-    '/guide/before-you-leave': ['/tools/workbook', '/interview/dates', '/tools/master-checklist'],
-    '/guide/us-entry': ['/tools/workbook', '/interview/dates', '/naturalization/when-can-i-apply'],
+    '/guide/interview-letter': ['/tools/checklist-medical', '/tools/interview-dates', '/tools/checklist-binder', '/public-charge/statement'],
+    '/guide/medical': ['/tools/checklist-medical', '/tools/interview-dates', '/tools/checklist-binder'],
+    '/guide/interview': ['/tools/checklist-binder', '/tools/checklist-interview', '/tools/interview-day-sheet', '/guide/interview/questions#questions', '/public-charge/statement', '/tools/interview-emails'],
+    '/guide/interview/prepare': ['/tools/interview-dates', '/tools/checklist-binder', '/public-charge/statement', '/tools/history-worksheet'],
+    '/guide/interview/questions': ['/public-charge/statement', '/tools/checklist-interview', '/tools/interview-day-sheet', '/tools/relationship-evidence'],
+    '/guide/interview/on-the-day': ['/tools/interview-day-sheet', '/tools/checklist-interview', '/tools/checklist-binder'],
+    '/guide/interview/experiences': ['/guide/interview/questions#questions', '/tools/interview-day-sheet', '/tools/checklist-interview'],
+    '/guide/after-interview': ['/tools/green-sheet', '/tools/history-worksheet', '/tools/interview-emails', '/tools/interview-dates'],
+    '/guide/before-you-leave': ['/tools/workbook', '/tools/interview-dates', '/tools/master-checklist'],
+    '/guide/us-entry': ['/tools/workbook', '/tools/interview-dates', '/naturalization/when-can-i-apply'],
 
-    // Interview
-    '/interview': ['/tools/checklist-interview', '/interview/day-sheet', '/interview/questions', '/interview/dates', '/interview/templates', '/public-charge/statement'],
-    '/guide/after-interview/221g': ['/interview/221g/green-sheet', '/interview/templates', '/interview/221g/history-worksheet', '/interview/dates'],
-    '/guide/after-interview/administrative-processing': ['/interview/221g/history-worksheet', '/interview/templates', '/interview/221g/green-sheet'],
-    '/guide/domicile': ['/interview/221g/green-sheet', '/interview/templates', '/tools/worksheet-i864'],
-    '/interview/221g/green-sheet': ['/interview/221g/history-worksheet', '/interview/templates', '/tools/worksheet-i864'],
-    '/interview/221g/history-worksheet': ['/interview/221g/green-sheet', '/tools/worksheet-ds260', '/interview/templates'],
-    '/interview/dates': ['/interview/day-sheet', '/tools/checklist-interview', '/interview/templates'],
-    '/interview/day-sheet': ['/tools/checklist-interview', '/tools/checklist-binder', '/interview/dates'],
-    '/interview/questions': ['/public-charge/statement', '/tools/relationship-evidence', '/tools/checklist-interview', '/interview/day-sheet'],
-    '/guide/interview/reinterview': ['/interview/questions', '/interview/templates', '/tools/checklist-binder', '/public-charge/statement'],
-    '/interview/templates': ['/interview/dates', '/interview/221g/green-sheet', '/tools/checklist-interview'],
-    '/interview/visa-pause': ['/interview/dates', '/interview/templates', '/interview/221g/green-sheet'],
+    // Stage 7, the domicile topic and the interview tools
+    '/guide/after-interview/221g': ['/tools/green-sheet', '/tools/interview-emails', '/tools/history-worksheet', '/tools/interview-dates'],
+    '/guide/after-interview/administrative-processing': ['/tools/history-worksheet', '/tools/interview-emails', '/tools/green-sheet'],
+    '/guide/domicile': ['/tools/green-sheet', '/tools/interview-emails', '/tools/worksheet-i864'],
+    '/tools/green-sheet': ['/tools/history-worksheet', '/tools/interview-emails', '/tools/worksheet-i864'],
+    '/tools/history-worksheet': ['/tools/green-sheet', '/tools/worksheet-ds260', '/tools/interview-emails'],
+    '/tools/interview-dates': ['/tools/interview-day-sheet', '/tools/checklist-interview', '/tools/interview-emails'],
+    '/tools/interview-day-sheet': ['/tools/checklist-interview', '/tools/checklist-binder', '/tools/interview-dates'],
+    '/guide/interview/reinterview': ['/guide/interview/questions#questions', '/tools/interview-emails', '/tools/checklist-binder', '/public-charge/statement'],
+    '/tools/interview-emails': ['/tools/interview-dates', '/tools/green-sheet', '/tools/checklist-interview'],
 
     // Public charge
     '/public-charge': ['/public-charge/statement', '/public-charge/template', '/tools/i864-household', '/tools/worksheet-i864'],
     '/public-charge/statement': ['/public-charge/template', '/tools/worksheet-i864', '/tools/checklist-binder'],
-    '/public-charge/template': ['/public-charge/statement', '/tools/worksheet-i864', '/interview/dates'],
+    '/public-charge/template': ['/public-charge/statement', '/tools/worksheet-i864', '/tools/interview-dates'],
     '/public-charge/evidence': ['/public-charge/statement', '/tools/checklist-binder', '/tools/worksheet-i864'],
-    '/public-charge/questions': ['/interview/questions', '/public-charge/statement', '/interview/day-sheet'],
+    '/public-charge/questions': ['/guide/interview/questions#questions', '/public-charge/statement', '/tools/interview-day-sheet'],
     '/public-charge/sponsors': ['/tools/i864-household', '/tools/worksheet-i864', '/public-charge/statement'],
     '/public-charge/children-and-parents': ['/tools/i864-household', '/tools/worksheet-i864', '/public-charge/statement'],
-    '/public-charge/refused': ['/interview/221g/green-sheet', '/interview/templates', '/public-charge/statement'],
+    '/public-charge/refused': ['/tools/green-sheet', '/tools/interview-emails', '/public-charge/statement'],
     '/public-charge/sources': ['/public-charge/statement', '/tools/i864-household'],
 
     // Naturalization

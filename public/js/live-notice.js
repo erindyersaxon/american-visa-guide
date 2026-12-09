@@ -1,7 +1,7 @@
 /*
    Single source of truth for the live notice: a one-line link to the
    weekly London roundups on /news. Rendered once per page on Stages 3 to 7
-   (where London's status changes what you do) and the /interview hub. Edit the notice HERE only; every page updates.
+   (where London's status changes what you do). Edit the notice HERE only; every page updates.
 
    Mount points (each replaced by the same notice):
      data-live-notice="full"       carries #interview-cancellations (no page uses

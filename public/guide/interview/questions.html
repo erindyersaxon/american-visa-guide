@@ -18,11 +18,12 @@
 <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
 <link rel="stylesheet" href="/css/stage.css?v=20261208foot">
 <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
-<script src="/js/nav.js?v=20261208t17" defer></script>
+<script src="/js/nav.js?v=20261209p3" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261208t3">
-<script src="/js/section-nav.js?v=20261209p2" data-section="guide" defer></script>
+<link rel="stylesheet" href="/css/question-bank.css?v=20261209p3">
+<script src="/js/section-nav.js?v=20261209p3" data-section="guide" defer></script>
 </head>
 <body class="has-snav has-srail">
 
@@ -59,7 +60,70 @@
       <p><strong>What this means in the room.</strong> Expect questions about your own work, savings, health and qualifications, and about the petitioner's age, dependents and debts, not just your sponsor's income. A short interview can still happen, but prepare for a long one. See the <a href="/guide/interview/experiences">community accounts</a>. Bring the printed statement and proof of every asset you name, and know your figures in US dollars. Rehearse with the <a href="/public-charge/questions">questions posts ask</a>.</p>
 
       <h2 id="questions">Common interview questions</h2>
-      <p>All <span data-question-count>76</span> questions in the community question bank, grouped by topic. Members interviewed at London reported almost all of them. A few come from a written public charge questionnaire and an interview at other posts. To practice them as flashcards, or filter by visa category, use the <a href="/interview/questions">interview question bank</a>.</p>
+      <p>All <span data-question-count>76</span> questions in the community question bank, grouped by topic. Members interviewed at London reported almost all of them. A few come from a written public charge questionnaire and an interview at other posts. Most reports come from spouse (CR-1/IR-1) interviews.</p>
+      <p>Filter the bank by visa category or topic, search it, or drill it as flashcards. The flashcards remember which cards you marked “got it” on this device. Answer in your own words; this is a study aid, not a script.</p>
+      <div class="qb-tool" id="qb-tool" hidden>
+        <div class="qb-modes" role="tablist" aria-label="View mode">
+          <button type="button" class="qb-mode-btn" id="tab-bank" role="tab" aria-selected="true" aria-controls="qb-mode-bank">Question list</button>
+          <button type="button" class="qb-mode-btn" id="tab-flash" role="tab" aria-selected="false" aria-controls="qb-mode-flashcards">Flashcards</button>
+        </div>
+        <div class="qb-controls">
+          <div class="qb-field">
+            <label for="qb-category">Visa category</label>
+            <select id="qb-category"></select>
+          </div>
+          <div class="qb-field">
+            <label for="qb-theme">Topic</label>
+            <select id="qb-theme"><option value="all">All topics</option></select>
+          </div>
+          <div class="qb-field qb-field--grow" id="qb-search-field">
+            <label for="qb-search">Search questions</label>
+            <input type="search" id="qb-search" placeholder="e.g. savings, wedding, work" autocomplete="off">
+          </div>
+        </div>
+        <div id="qb-mode-bank" role="tabpanel" aria-labelledby="tab-bank">
+          <p class="qb-total" id="qb-count" aria-live="polite"></p>
+          <div id="qb-themes"></div>
+          <p class="qb-empty" id="qb-empty" hidden>No questions match that search. Try a different word, or clear the filter.</p>
+        </div>
+        <div id="qb-mode-flashcards" role="tabpanel" aria-labelledby="tab-flash" hidden>
+          <div class="fc-wrap" id="fc-wrap">
+            <label class="fc-focus"><input type="checkbox" id="fc-focus"> Only cards I still need to review <span class="fc-focus-count" id="fc-focus-count"></span></label>
+            <div class="fc-progress">
+              <span id="fc-position">Card 1 of 1</span>
+              <span class="fc-theme-label" id="fc-theme"></span>
+            </div>
+            <button type="button" class="fc-card" id="fc-card" aria-live="polite">
+              <span class="fc-inner">
+                <span class="fc-face fc-front">
+                  <span class="fc-eyebrow">The officer asks</span>
+                  <span class="fc-question" id="fc-question"></span>
+                  <span class="fc-hint">Tap the card or press Space to see a prep note</span>
+                </span>
+                <span class="fc-face fc-back">
+                  <span class="fc-eyebrow">Prep note</span>
+                  <span class="fc-tip" id="fc-tip"></span>
+                </span>
+              </span>
+            </button>
+            <div class="fc-mark">
+              <button type="button" class="qb-btn qb-btn-review" id="fc-review">Review again</button>
+              <button type="button" class="qb-btn qb-btn-known" id="fc-known">Got it</button>
+            </div>
+            <div class="fc-controls">
+              <button type="button" class="qb-btn" id="fc-prev">Previous</button>
+              <button type="button" class="qb-btn" id="fc-flip">Flip</button>
+              <button type="button" class="qb-btn" id="fc-next">Next</button>
+              <button type="button" class="qb-btn" id="fc-shuffle">Shuffle</button>
+              <button type="button" class="qb-btn" id="fc-reset">Reset progress</button>
+            </div>
+            <p class="fc-status" id="fc-status"></p>
+          </div>
+          <div class="fc-done" id="fc-empty" hidden>
+            <p>No cards in this category yet. Pick another visa category.</p>
+          </div>
+        </div>
+      </div>
       <div data-question-bank></div>
       <p class="text-muted">Your answers must match your DS-260 and CEAC documents exactly. The interview is not a formality. The officer decides for themselves whether you qualify, and looks for answers that do not match.</p>
 
@@ -85,9 +149,10 @@
   class="back-top">↑</button>
 <!-- Stage page behaviour: accordions, sidebar, mobile drawer, back to top -->
 <script src="/js/stage.js?v=20261116x"></script>
-<!-- Question bank: single source, rendered statically into [data-question-bank] -->
+<!-- Question bank: single source; a static list for readers without JavaScript, and the filters and flashcards -->
 <script src="/js/interview-questions.js?v=20261202i"></script>
-<script src="/js/question-bank-render.js?v=20260918"></script>
+<script src="/js/question-bank-render.js?v=20261209p3"></script>
+<script src="/js/question-bank-tool.js?v=20261209p3"></script>
 <script src="/js/glossary.js?v=20261209p2"></script>
 <script src="/js/page-contents.js?v=20261202d"></script>
 </body>

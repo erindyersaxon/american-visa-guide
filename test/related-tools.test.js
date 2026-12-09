@@ -1,6 +1,6 @@
 // Guard for the "Related tools" block at the bottom of section pages
 // (public/js/section-nav.js: TOOLS and RELATED_TOOLS). Every guide,
-// interview, public charge and naturalization page lists tools, and every
+// public charge and naturalization page lists tools, and every
 // tool link reaches a real page.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -9,7 +9,7 @@ const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const { TOOLS, RELATED_TOOLS } = require('../public/js/section-nav.js');
-const SECTIONS = ['guide', 'interview', 'public-charge', 'naturalization'];
+const SECTIONS = ['guide', 'public-charge', 'naturalization']; // /interview closed 9 December 2026
 
 function pages(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {

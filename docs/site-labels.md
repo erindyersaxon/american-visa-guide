@@ -2,12 +2,12 @@
 
 The rest of the house style (layout, headings, text, callouts, notices, dates and sources) is in [style-guide.md](style-guide.md).
 
-One name per section, used the same way in the top nav (`public/js/nav.js`), breadcrumbs, homepage cards and in-text links. Page `<title>`s and H1s can say more ("Your interview: start here"), but link text that points at a section uses the label below.
+One name per section, used the same way in the top nav (`public/js/nav.js`), breadcrumbs, homepage cards and in-text links. Page `<title>`s and H1s can say more ("Interview questions"), but link text that points at a section uses the label below.
 
 | Section | Label | URL | Not |
 |---|---|---|---|
 | Stage-by-stage guide | **Guide** (the menu item inside the Guide dropdown is "Visa guide") | `/guide` | The Guide, Visa Guide |
-| Interview hub and its pages | **Interview** | `/interview` | Your interview |
+| Stage 6 of the guide, in the Guide dropdown | **Embassy interview** | `/guide/interview` | Interview hub, Your interview, Interview: start here |
 | Community timelines | **Data** | `/data` | Data Tracker |
 | News | **News** | `/news` | Embassy news, Updates |
 | Checklists, worksheets, templates | **Tools** | `/tools` | Checklists & Tools, Checklists and tools, Checklists & Templates |
@@ -18,8 +18,8 @@ One name per section, used the same way in the top nav (`public/js/nav.js`), bre
 
 ## Where each section sits
 
-- **Top nav:** Guide ▾ (Visa guide · How long will it take? · Life in the USA · Naturalization), Interview, Data, News, Tools, and the "Submit your timeline" button.
+- **Top nav:** Guide ▾ (Visa guide · Embassy interview · Life in the USA · Naturalization), Data, News, Tools, and the "Submit your timeline" button. The Interview item and its `/interview` hub closed on 9 December 2026; Stages 6 and 7 light Embassy interview in the dropdown.
 - **Footer only:** About this site, Glossary, Privacy policy, Cookie settings, Buy me a coffee.
 - **Home:** the brand mark. There is no "Home" menu item.
 
-Every page lives under its section's address (`/interview/221g/green-sheet`, `/tools/workbook`), and the menu lights up the section from the first part of the address. A new top-level section needs one `ACTIVE_MAP` entry in `nav.js`. Breadcrumbs must follow the address too, and `npm test` (test/breadcrumbs.test.js) fails if they drift.
+Every page lives under its section's address (`/tools/green-sheet`, `/guide/interview/questions`), and the menu lights up the section from the first part of the address. A new top-level section needs one `ACTIVE_MAP` entry in `nav.js`. Breadcrumbs must follow the address too, and `npm test` (test/breadcrumbs.test.js) fails if they drift.

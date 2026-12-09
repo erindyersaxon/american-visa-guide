@@ -230,12 +230,12 @@
     },
     {
       "source": "/221g-sheet",
-      "destination": "/interview/221g/green-sheet",
+      "destination": "/tools/green-sheet",
       "permanent": true
     },
     {
       "source": "/221g-sheet.html",
-      "destination": "/interview/221g/green-sheet",
+      "destination": "/tools/green-sheet",
       "permanent": true
     },
     {
@@ -250,12 +250,12 @@
     },
     {
       "source": "/history-worksheet",
-      "destination": "/interview/221g/history-worksheet",
+      "destination": "/tools/history-worksheet",
       "permanent": true
     },
     {
       "source": "/history-worksheet.html",
-      "destination": "/interview/221g/history-worksheet",
+      "destination": "/tools/history-worksheet",
       "permanent": true
     },
     {
@@ -320,52 +320,52 @@
     },
     {
       "source": "/interview-dates",
-      "destination": "/interview/dates",
+      "destination": "/tools/interview-dates",
       "permanent": true
     },
     {
       "source": "/interview-dates.html",
-      "destination": "/interview/dates",
+      "destination": "/tools/interview-dates",
       "permanent": true
     },
     {
       "source": "/interview-templates",
-      "destination": "/interview/templates",
+      "destination": "/tools/interview-emails",
       "permanent": true
     },
     {
       "source": "/interview-templates.html",
-      "destination": "/interview/templates",
+      "destination": "/tools/interview-emails",
       "permanent": true
     },
     {
       "source": "/interview-day-sheet",
-      "destination": "/interview/day-sheet",
+      "destination": "/tools/interview-day-sheet",
       "permanent": true
     },
     {
       "source": "/interview-day-sheet.html",
-      "destination": "/interview/day-sheet",
+      "destination": "/tools/interview-day-sheet",
       "permanent": true
     },
     {
       "source": "/interview-questions",
-      "destination": "/interview/questions",
+      "destination": "/guide/interview/questions",
       "permanent": true
     },
     {
       "source": "/interview-questions.html",
-      "destination": "/interview/questions",
+      "destination": "/guide/interview/questions",
       "permanent": true
     },
     {
       "source": "/visa-pause",
-      "destination": "/interview/visa-pause",
+      "destination": "/guide/interview/reinterview#pause-only",
       "permanent": true
     },
     {
       "source": "/visa-pause.html",
-      "destination": "/interview/visa-pause",
+      "destination": "/guide/interview/reinterview#pause-only",
       "permanent": true
     },
     {
@@ -551,6 +551,86 @@
     {
       "source": "/mandamus-pro-se.html",
       "destination": "/guide/delayed-i130/mandamus",
+      "permanent": true
+    },
+    {
+      "source": "/interview/dates",
+      "destination": "/tools/interview-dates",
+      "permanent": true
+    },
+    {
+      "source": "/interview/dates.html",
+      "destination": "/tools/interview-dates",
+      "permanent": true
+    },
+    {
+      "source": "/interview/day-sheet",
+      "destination": "/tools/interview-day-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/day-sheet.html",
+      "destination": "/tools/interview-day-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/templates",
+      "destination": "/tools/interview-emails",
+      "permanent": true
+    },
+    {
+      "source": "/interview/templates.html",
+      "destination": "/tools/interview-emails",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/green-sheet",
+      "destination": "/tools/green-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/green-sheet.html",
+      "destination": "/tools/green-sheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/history-worksheet",
+      "destination": "/tools/history-worksheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/221g/history-worksheet.html",
+      "destination": "/tools/history-worksheet",
+      "permanent": true
+    },
+    {
+      "source": "/interview/questions",
+      "destination": "/guide/interview/questions",
+      "permanent": true
+    },
+    {
+      "source": "/interview/questions.html",
+      "destination": "/guide/interview/questions",
+      "permanent": true
+    },
+    {
+      "source": "/interview/visa-pause",
+      "destination": "/guide/interview/reinterview#pause-only",
+      "permanent": true
+    },
+    {
+      "source": "/interview/visa-pause.html",
+      "destination": "/guide/interview/reinterview#pause-only",
+      "permanent": true
+    },
+    {
+      "source": "/interview",
+      "destination": "/guide/interview",
+      "permanent": true
+    },
+    {
+      "source": "/interview.html",
+      "destination": "/guide/interview",
       "permanent": true
     }
   ]

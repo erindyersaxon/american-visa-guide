@@ -275,3 +275,24 @@ Phase 1 alone fixes the missing statement step, the page length and the stale te
 - The comparison table ("221(g) vs 212(a)(4) vs administrative processing vs visa refused") stays on Handed a 221(g). Stage 7's Possible outcomes already summarises each outcome, so moving the table there would repeat it.
 - Old `#reinterview` and `#security` links land at the top of their new page, since the content behind those anchors was a summary of that page.
 - Green sheet triage and the 15-year history worksheet stay at `/interview/221g/…` until Phase 3 moves the tools. Their breadcrumbs drop the 221(g) step in the meantime.
+
+## 12. Phase 3, with Phase 4 folded in: what shipped (9 December 2026)
+
+Closing `/interview` would have left `/interview/visa-pause` without a section, so the visa pause addendum (Phase 4) shipped in the same change.
+
+| Old address | New address | Notes |
+|---|---|---|
+| `/interview` | `/guide/interview` | The hub is deleted. Its anchors jump on through `moved-anchors.js`: `#first` → Stage 6 `#situation`, `#reinterview` → the re-interview page, `#handed` → Handed a 221(g), `#waiting` → Stage 7 |
+| `/interview/dates` | `/tools/interview-dates` | |
+| `/interview/day-sheet` | `/tools/interview-day-sheet` | |
+| `/interview/templates` | `/tools/interview-emails` | |
+| `/interview/221g/green-sheet` | `/tools/green-sheet` | |
+| `/interview/221g/history-worksheet` | `/tools/history-worksheet` | |
+| `/interview/questions` | `/guide/interview/questions` | Vercel keeps `?theme=` and `?cat=`; links inside the site add `#questions` |
+| `/interview/visa-pause` | `/guide/interview/reinterview#pause-only` | Condensed into the re-interview page |
+
+- **Navigation:** the top-nav Interview item is gone. Guide ▾ lists Visa guide, Embassy interview, Life in the USA and Naturalization. Stages 6 and 7 and the public charge pages light Embassy interview. The `interview` sidebar is deleted; the tools use the Tools sidebar and breadcrumbs (Home › Tools), and their "Back to your interview hub" links go to All tools. The Guide and Public charge sidebars drop "Interview: start here".
+- **Question bank:** the filters, search and flashcards moved into `js/question-bank-tool.js` and `css/question-bank.css` (every rule under `.qb-tool`). The static list stays for readers without JavaScript; the tool hides it once it runs. Flashcard progress keeps the old `avg-qb-known` key, so returning readers keep their "got it" marks.
+- **Visa pause:** the re-interview page's pause-only section now opens with what the pause was and what the court decided, then the existing guidance, a progress box (`#pause-progress`, figures as of 3 December 2026 and the 19 March 2027 deadline), an H3 "If you interviewed in London and are not a UK national" (`#london`), and an H3 "Follow the case on News" (`#follow-pause`) linking eight News entries. The CourtListener docket, the opinion PDF, the appeal, the *Medani* docket, the queue cables and Proclamation 10998 joined the page's sources. Links elsewhere now say "a pause-only 221(g)". The section is about 900 words.
+- **Pause glossary:** the "Interview cancellations" row now reads "Mostly rebooked" rather than ended. The 26 November News roundup says London was still working through the canceled interviews, and the first new interview letter since July was reported on 7 December, so "ended" would overstate it. It links to News; the old `/guide#interview-cancellations` target no longer existed.
+- **Elsewhere:** homepage card and chips, the /guide outline, the tools page, 404 and search pages, `sitemap.xml`, `llms.txt` (and `scripts/fair/build-fair.mjs`), `docs/site-labels.md` and the style guide's D3 rule. `nav.js`, `section-nav.js`, `moved-anchors.js`, `news.js` and `pause-glossary.js` carry `?v=20261209p3`.

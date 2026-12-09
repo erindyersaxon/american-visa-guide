@@ -74,7 +74,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 ## 6. Notices
 
 - One notice above the H1 at most, the cookie dialog included (H1).
-- The London live notice (`<div data-live-notice>`) mounts once, on `/interview` and on Stages 3 to 7: `/guide/waiting`, `/guide/interview-letter`, `/guide/medical`, `/guide/interview`, `/guide/after-interview` (D3). **(test)**
+- The London live notice (`<div data-live-notice>`) mounts once, on Stages 3 to 7: `/guide/waiting`, `/guide/interview-letter`, `/guide/medical`, `/guide/interview`, `/guide/after-interview` (D3). **(test)**
 - The survey banner shows on `/` and `/news` only (D4). **(test)**
 
 ## 7. Dates and review

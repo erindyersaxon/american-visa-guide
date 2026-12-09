@@ -19,7 +19,7 @@
 <div class="site-banner" role="region" aria-label="Site policy notice">
   <div class="site-banner-inner">
     <span class="site-banner-label">Interviews rescheduled</span>
-    <p>Canceled September interviews are being rescheduled by email, sometimes for the next day. First interview, new date, or called back after a 221(g)? <a href="/interview">Start here &rarr;</a></p>
+    <p>Canceled September interviews are being rescheduled by email, sometimes for the next day. First interview, new date, or called back after a 221(g)? <a href="/guide/interview">Start here &rarr;</a></p>
   </div>
 </div>
 `;
@@ -75,6 +75,12 @@
             </a>
           </li>
           <li>
+            <a href="/guide/interview" class="nav-sublink" data-navsub="interview">
+              <span class="nav-sublink-title">Embassy interview</span>
+              <span class="nav-sublink-desc">Prepare, the questions, the day, and after</span>
+            </a>
+          </li>
+          <li>
             <a href="/life" class="nav-sublink" data-navsub="life">
               <span class="nav-sublink-title">Life in the USA</span>
               <span class="nav-sublink-desc">Your first weeks and first year after landing</span>
@@ -87,14 +93,6 @@
             </a>
           </li>
         </ul>
-      </li>
-      <li>
-        <a href="/interview" class="nav-link" data-navpage="interview">
-          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/>
-          </svg>
-          Interview
-        </a>
       </li>
       <li>
         <a href="/data" class="nav-link" data-navpage="data">
@@ -177,16 +175,16 @@
 </footer>`;
 
   /* Which nav item lights up, by the first part of the address: every page
-     lives under its section (/interview/221g/green-sheet, /tools/workbook,
+     lives under its section (/tools/green-sheet, /tools/workbook,
      /naturalization/oath). Addresses not listed (home, about, privacy) light
      nothing. 'life' and 'naturalization' light the Guide button and the
-     matching item in its menu. */
+     matching item in its menu, and so do 'interview' (Stages 6 and 7)
+     and 'public-charge', which light Embassy interview. */
   const ACTIVE_MAP = {
     'guide': 'guide',
     'glossary': 'guide',
     'life': 'life',
     'naturalization': 'naturalization',
-    'interview': 'interview',
     'public-charge': 'interview',
     'data': 'data',
     'news': 'news',
@@ -194,7 +192,10 @@
     'search': 'search',
   };
 
-  const GUIDE_SECTIONS = { guide: 1, life: 1, naturalization: 1 };
+  const GUIDE_SECTIONS = { guide: 1, life: 1, naturalization: 1, interview: 1 };
+
+  // Stages 6 and 7 light Embassy interview in the Guide menu, not Visa guide.
+  const INTERVIEW_PATH = /^\/guide\/(interview|after-interview)(\/|\.html|$)/;
 
   function mount() {
     const target = document.getElementById('nav-placeholder') || document.querySelector('nav');
@@ -253,7 +254,7 @@
 
   function markActive(nav) {
     const first = window.location.pathname.split('/')[1] || '';
-    const active = ACTIVE_MAP[first.replace(/\.html$/, '')];
+    const active = INTERVIEW_PATH.test(window.location.pathname) ? 'interview' : ACTIVE_MAP[first.replace(/\.html$/, '')];
     if (!active) return;
 
     if (GUIDE_SECTIONS[active]) {

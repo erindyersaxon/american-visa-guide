@@ -1,7 +1,7 @@
 // Breadcrumbs must match the URL hierarchy (SITE_ARCHITECTURE_REVIEW.md
 // step 6). Every link in a page's breadcrumb trail must point at an address
-// above the page, in order: /interview/221g/green-sheet may show Home ›
-// Interview › 221(g), because /interview and /interview/221g sit above it.
+// above the page, in order: /guide/interview/questions may show Home ›
+// Guide › Stage 6, because /guide and /guide/interview sit above it.
 // This replaces generating crumbs at runtime: they stay static HTML (works
 // without JavaScript, readable by search engines) and this test catches drift.
 const test = require('node:test');

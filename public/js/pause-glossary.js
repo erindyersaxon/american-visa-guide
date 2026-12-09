@@ -12,18 +12,18 @@
     {
       term: 'Interview cancellations',
       what: 'London immigrant visa interviews booked for September 2026 were canceled so officers could take the new public charge training. Same-day document checks were canceled with them.',
-      status: 'Being rescheduled by email. Not a refusal. New interviews wait until each post finishes in-person public charge training; pause cases are exempt.',
+      status: 'Mostly rebooked. London has emailed new dates since October 2026, and members reported it still working through them on 26 November 2026. Not a refusal. On 7 December 2026, a member reported the first new interview letter since July.',
       uk: 'Yes: every London immigrant visa applicant, whatever their nationality.',
-      link: '/guide#interview-cancellations',
-      linkText: 'Live notice',
+      link: '/news',
+      linkText: 'Embassy and visa news',
     },
     {
       term: 'Nationality visa pause (75 countries)',
       what: 'From 21 January 2026, a 221(g) refusal for every immigrant visa applicant holding the nationality of one of 75 listed countries.',
       status: 'Vacated by a court on 21 August 2026, and the guidance behind it rescinded on 10 September 2026. Refusals made only because of it are being reconsidered. On 19 October 2026, the Second Circuit temporarily stayed the order on those refusals; the Department says its review continues.',
       uk: 'No. The UK was not on the list. It applied at London only to applicants interviewing on a listed passport.',
-      link: '/interview/visa-pause',
-      linkText: 'The nationality visa pause, struck down',
+      link: '/guide/interview/reinterview#pause-only',
+      linkText: 'A pause-only 221(g)',
     },
     {
       key: 'dv',

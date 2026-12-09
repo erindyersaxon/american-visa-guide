@@ -87,7 +87,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the State Department to decide pause refusals by 19 March 2027",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf",
-      "note": "On 9 December Judge Vargas ordered the State Department to take all reasonable steps to re-adjudicate every immigrant visa application refused only because of the 75-country pause by 19 March 2027 (ECF 150). The Department must file weekly reports, starting 21 December, counting cases reconsidered, approved and refused since the last report. If your only refusal reason was the pause, your post now has a court deadline to decide your case. The court did not order any outcome, and the officer will still assess public charge with the new worksheet. See [the nationality visa pause, struck down](/interview/visa-pause#progress).",
+      "note": "On 9 December Judge Vargas ordered the State Department to take all reasonable steps to re-adjudicate every immigrant visa application refused only because of the 75-country pause by 19 March 2027 (ECF 150). The Department must file weekly reports, starting 21 December, counting cases reconsidered, approved and refused since the last report. If your only refusal reason was the pause, your post now has a court deadline to decide your case. The court did not order any outcome, and the officer will still assess public charge with the new worksheet. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
       "points": [
         {
           "label": "Why the judge set a deadline",
@@ -173,7 +173,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Government tells the court how far reconsideration of pause refusals has got",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-147",
-      "note": "Answering the judge’s six questions (ECF 147, sworn declaration of John Armstrong of the Bureau of Consular Affairs), the government says posts were told of the ruling verbally on 22–23 August and in writing only on 10 September (cable 26 STATE 88862), and now puts pause refusals at about 44,274, up from its earlier estimate of 43,000. As of 3 December, 6,106 had a new decision: 3,932 approved and 2,174 refused again, including 221(g) refusals for documents, medicals or extra vetting; it could not give reliable interview figures and could not say what individual applicants were told. See [the nationality visa pause, struck down](/interview/visa-pause#since)."
+      "note": "Answering the judge’s six questions (ECF 147, sworn declaration of John Armstrong of the Bureau of Consular Affairs), the government says posts were told of the ruling verbally on 22–23 August and in writing only on 10 September (cable 26 STATE 88862), and now puts pause refusals at about 44,274, up from its earlier estimate of 43,000. As of 3 December, 6,106 had a new decision: 3,932 approved and 2,174 refused again, including 221(g) refusals for documents, medicals or extra vetting; it could not give reliable interview figures and could not say what individual applicants were told. See [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "nvc-slowdown-2026-12",
@@ -270,7 +270,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the government to report under oath on reconsidered pause refusals",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.146.0.pdf",
-      "note": "On 30 November Judge Vargas gave the government until 4 December to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between 14 January and 21 August, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's 23 October letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [the nationality visa pause, struck down](/interview/visa-pause)."
+      "note": "On 30 November Judge Vargas gave the government until 4 December to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between 14 January and 21 August, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's 23 October letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "cis-ombudsman-settlement-2026-11",
@@ -558,7 +558,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC lawsuit now challenges the public charge cables behind interview delays",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.134.0.pdf",
-      "note": "On 6 November the plaintiffs filed an amended complaint (ECF 134), which the court allowed on 21 October. Beyond the 75-country pause, it now challenges the November 2025 cable that set the State Department's public charge standards, the August and September 2026 cables requiring the public charge worksheet and the in-person training (26 STATE 80666, 86164, 88862 and 89798), and the extra manager review of approvals. It asks the court to set these aside and order posts to resume case-by-case decisions. Eleven plaintiffs joined and three withdrew. Nothing changes for applicants yet: the court has not ruled on the new claims. See [public charge](/public-charge) and [why new interviews are waiting](/interview/visa-pause#training)."
+      "note": "On 6 November the plaintiffs filed an amended complaint (ECF 134), which the court allowed on 21 October. Beyond the 75-country pause, it now challenges the November 2025 cable that set the State Department's public charge standards, the August and September 2026 cables requiring the public charge worksheet and the in-person training (26 STATE 80666, 86164, 88862 and 89798), and the extra manager review of approvals. It asks the court to set these aside and order posts to resume case-by-case decisions. Eleven plaintiffs joined and three withdrew. Nothing changes for applicants yet: the court has not ruled on the new claims. See [public charge](/public-charge) and [why new interviews are waiting](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "reddit-2026-10-23-reschedules",
@@ -657,7 +657,7 @@
       "source": "Visa Office",
       "title": "Queue order set for pause cases",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "Cable 26 STATE 89798 (14 September) expanded daily manager review, and a Visa Office message of 21 September set the order: named plaintiffs and Chief of Mission exception cases first, then everyone else by refusal date. Approved cases get a further review (IVAR) before the visa prints. Both were filed in CLINIC (ECF 114-2, 114-3). See [who goes first](/interview/visa-pause#later)."
+      "note": "Cable 26 STATE 89798 (14 September) expanded daily manager review, and a Visa Office message of 21 September set the order: named plaintiffs and Chief of Mission exception cases first, then everyone else by refusal date. Approved cases get a further review (IVAR) before the visa prints. Both were filed in CLINIC (ECF 114-2, 114-3). See [who goes first](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "uscis-processing-times-gap-2026-09",
@@ -703,7 +703,7 @@
       "source": "Cable 26 STATE 86164",
       "title": "Every consular section must finish in-person public charge training",
       "url": "https://www.courtlistener.com/docket/73529774/medani-v-trump/",
-      "note": "Cable 26 STATE 86164 sets four public charge training requirements, and each consular section must finish in-person training before it processes immigrant visas. This is why new interviews are waiting. The cable was filed in Medani v. Trump (ECF 115-2). See [why pause cases move and new interviews do not](/interview/visa-pause#training)."
+      "note": "Cable 26 STATE 86164 sets four public charge training requirements, and each consular section must finish in-person training before it processes immigrant visas. This is why new interviews are waiting. The cable was filed in Medani v. Trump (ECF 115-2). See [why pause cases move and new interviews do not](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "clinic-aug31",
@@ -739,7 +739,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court strikes down the 75-country immigrant visa pause",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.83.0.pdf",
-      "note": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Vacatur removes the policy for everyone, not only the plaintiffs, and sets aside refusals made only because of it. Final judgment followed on 24 August. A separate pause on diversity visas was also struck down; it does not affect family immigrant visas. Full explanation: [the nationality visa pause, struck down](/interview/visa-pause)."
+      "note": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Vacatur removes the policy for everyone, not only the plaintiffs, and sets aside refusals made only because of it. Final judgment followed on 24 August. A separate pause on diversity visas was also struck down; it does not affect family immigrant visas. Full explanation: [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
     },
     {
       "id": "pc-worksheet",
@@ -870,7 +870,7 @@
       "type": "official",
       "source": "Department of State",
       "title": "State Department announces a 75-country immigrant visa pause",
-      "url": "/interview/visa-pause#what",
+      "url": "/guide/interview/reinterview#pause-only",
       "note": "From 21 January 2026, officers were told to refuse under 221(g) every immigrant visa applicant from 75 countries the Department rated high risk for public charge. Nationality triggered it, not the embassy, so a non-UK passport holder interviewing in London could be caught."
     },
     {
@@ -880,7 +880,7 @@
       "source": "The White House",
       "title": "Travel ban grows to 39 countries and drops the spouse exception",
       "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
-      "note": "Proclamation 10998, signed 16 December 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals traveling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/interview/visa-pause).",
+      "note": "Proclamation 10998, signed 16 December 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals traveling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/guide/interview/reinterview#pause-only).",
       "sources": [
         {
           "label": "State Department notice on Proclamation 10998",
