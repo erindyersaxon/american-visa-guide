@@ -157,25 +157,71 @@ window.AV = (() => {
   }
 
   // Paired horizontal bars of shares: rows [{label, a, b}]
-  function pairs(el, rows, o) {
-    const narrow = el.clientWidth < 520;
-    const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-    const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(r => r.label), 'av-lbl') + 12, probe.W * 0.42);
-    const rh = narrow ? 50 : 34, top = narrow ? 16 : 0;
-    const f = frame(el, rows.length * rh + 8, {t: 4, r: 44, b: 4, l: lw}, o.aria);
-    const x = d3.scaleLinear([0, d3.max(rows, r => Math.max(r.a, r.b))], [0, f.iw]);
-    const T = tip(el);
-    const g = f.g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
-    g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -8).attr('y', narrow ? 10 : 14).attr('text-anchor', narrow ? 'start' : 'end').text(d => d.label)
-      .each(function () { const max = narrow ? f.iw + 40 : lw - 10; let s = this.textContent; while (this.getComputedTextLength() > max && s.length > 4) { s = s.slice(0, -2); this.textContent = s + '…'; } });
-    for (const [k, i, dy] of [['a', 0, 0], ['b', 1, 12]]) {
-      g.append('rect').attr('y', top + dy).attr('height', 10).attr('width', d => Math.max(1, x(d[k]))).attr('rx', 2).style('fill', C(i));
-      g.append('text').attr('class', 'av-lbl-m').attr('x', d => x(d[k]) + 5).attr('y', top + dy + 9).text(d => o.fmt(d[k]));
+  // Wrap an SVG label onto as many lines as it needs; never cut it short.
+  function wrap(t, max, lh) {
+    const words = t.text().split(' '), x = t.attr('x'); t.text(null);
+    let line = [], ts = t.append('tspan').attr('x', x), n = 1;
+    for (const w of words) {
+      line.push(w); ts.text(line.join(' '));
+      if (ts.node().getComputedTextLength() > max && line.length > 1) {
+        line.pop(); ts.text(line.join(' ')); line = [w]; n++;
+        ts = t.append('tspan').attr('x', x).attr('dy', lh).text(w);
+      }
     }
-    hover(g.append('rect').attr('x', -lw).attr('width', f.iw + lw).attr('height', rh - 4).attr('fill', 'transparent'), T, o.tip);
+    return n;
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, ygrid, hbars, lines, stack, pairs};
+  // Connected dot plot: members (a, teal) and the official figure (b, brown)
+  // on one row, joined by a bridge. The smaller value's label sits left of
+  // its dot and the larger value's right of its dot, so labels never meet,
+  // and the plot keeps room for them at both ends. Labels take the dot's
+  // colour. Under 520 px the category label sits above its row.
+  function dumbbell(el, rows, o) {
+    const narrow = el.clientWidth < 520, lh = 15, r = 6;
+    const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+    const W = probe.W;
+    const valW = measure(probe.svg, rows.flatMap(d => [o.fmt(d.a), o.fmt(d.b)]), 'av-lbl') + r + 8;
+    const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(d => d.label), 'av-lbl') + 14, W * 0.38);
+    for (const d of rows) {
+      const t = probe.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
+      d.lines = wrap(t, narrow ? W : lw - 14, lh); t.remove();
+      const lab = (d.lines - 1) * lh;
+      d.h = narrow ? 30 + lab + 14 : Math.max(30, lab + 18);
+    }
+    let y = 0; for (const d of rows) { d.y = y; d.cy = narrow ? y + 16 + lab(d) + 13 : y + d.h / 2; y += d.h; }
+    function lab(d) { return (d.lines - 1) * lh; }
+    probe.svg.remove();
+    const H = y;
+    const f = frame(el, H + 22, {t: 2, r: 0, b: 20, l: lw}, o.aria);
+    const x = d3.scaleLinear([0, d3.max(rows, d => Math.max(d.a, d.b)) * 1.02], [valW, f.iw - valW]);
+    const T = tip(el);
+    // Fewer ticks until each label has about 44 px.
+    let ticks = x.ticks(narrow ? 3 : 5);
+    for (let n = narrow ? 3 : 5; n > 1 && ticks.length > 1 && x(ticks[1]) - x(ticks[0]) < 44; n--) ticks = x.ticks(n - 1);
+    f.g.selectAll('line.grid').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', H)
+      .style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', d => d === 0 ? null : '3 3');
+    f.g.selectAll('text.tick').data(ticks).join('text').attr('class', 'av-tick av-num').attr('x', x).attr('y', H + 14).attr('text-anchor', 'middle').text(d => d + '%');
+    const g = f.g.selectAll('g.r').data(rows).join('g');
+    g.filter((d, i) => i % 2 === 0).append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).style('fill', 'var(--color-tint)').lower();
+    g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -lw)
+      .attr('y', d => narrow ? d.y + 15 : d.cy - lab(d) / 2).attr('dy', narrow ? 0 : '0.35em').text(d => d.label)
+      .each(function (d) { wrap(d3.select(this), narrow ? f.iw : lw - 14, lh); });
+    g.append('line').attr('x1', d => x(Math.min(d.a, d.b))).attr('x2', d => x(Math.max(d.a, d.b))).attr('y1', d => d.cy).attr('y2', d => d.cy)
+      .style('stroke', 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'round');
+    const S = [['a', 'var(--av-members)'], ['b', 'var(--av-official)']];
+    for (const [k, c] of S) {
+      g.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', r).style('fill', c).style('stroke', 'var(--color-card)').style('stroke-width', 1.5);
+      const other = k === 'a' ? 'b' : 'a';
+      // The member label goes left when the two are equal, so they still part.
+      const left = d => d[k] < d[other] || (d[k] === d[other] && k === 'a');
+      g.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
+        .attr('x', d => x(d[k]) + (left(d) ? -(r + 4) : r + 4)).attr('text-anchor', d => left(d) ? 'end' : 'start')
+        .attr('y', d => d.cy).attr('dy', '0.35em').text(d => o.fmt(d[k]));
+    }
+    hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T, o.tip);
+  }
+
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, ygrid, hbars, lines, stack, dumbbell, wrap};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -673,9 +719,16 @@ dash.draw('coverage', (el) => {
     d => [AV.fMon(AV.mon(d.month)), 'Issued at London: ' + (d.issued == null ? 'not published yet' : d.issued), 'Tracker approvals: ' + (d.tracker == null ? 'before tracker records' : d.tracker), ...(d.share_pct != null ? ['Share captured: ' + d.share_pct + '%'] : [])]);
 });
 
+// Percent labels: one decimal under 10%, whole numbers above.
+const pct = v => (+v === 0 ? '0' : v < 10 ? (+v).toFixed(1) : String(Math.round(v))) + '%';
+// State shares keep one decimal throughout: they sit close together.
+const pct1 = v => (+v === 0 ? '0' : (+v).toFixed(1)) + '%';
+// DHS route shares print as published.
+const pctAsIs = v => v + '%';
+
 dash.draw('cats', (el) => {
   const r = AV.ready(el, ['category_shares']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: d.members_pct, b: d.all_london_pct})), {fmt: v => Math.round(v) + '%',
+  AV.dumbbell(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: +d.members_pct, b: +d.all_london_pct})), {fmt: pct,
     aria: 'Share of members and of all London family visas by who the visa is for', tip: d => [d.label, 'Members: ' + d.a + '%', 'All London: ' + d.b + '%']});
 });
 
@@ -689,13 +742,16 @@ dash.draw('uk-years', (el) => {
 
 dash.draw('uk-cats', (el) => {
   const r = AV.ready(el, ['uk_categories']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: v => v + '%',
+  AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs,
     aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
 });
 
 dash.draw('states', (el) => {
   const r = AV.ready(el, ['state_shares']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.state, a: d.members_pct, b: d.uk_born_pct, m: d.members, u: d.uk_born_green_cards})), {fmt: v => v + '%',
+  // Rank by the official share, largest first; ties by member share, then name.
+  const rows = r[0].map(d => ({label: d.state, a: +d.members_pct, b: +d.uk_born_pct, m: d.members, u: d.uk_born_green_cards}))
+    .sort((p, q) => q.b - p.b || q.u - p.u || q.a - p.a || p.label.localeCompare(q.label));
+  AV.dumbbell(el, rows, {fmt: pct1,
     aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
 });
 

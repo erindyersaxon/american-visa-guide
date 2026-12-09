@@ -371,7 +371,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('state_shares', {
     inputs: ['member_states', 'uk_born_states', 'uk_yearly'],
     title: 'State shares: tracker members vs UK-born green cards',
-    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state.',
+    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state, largest UK-born count first.',
     fn: (member_states, uk_born_states, uk_yearly) => {
       const mTot = d3.sum(member_states, r => +r.members);
       const uTot = +uk_yearly.find(r => r.fiscal_year === '2024').uk_born_green_cards;
@@ -379,7 +379,7 @@ export function registerCalcs(dash, d3) {
         const m = member_states.find(x => x.state === r.state);
         return {state: r.state, members: m ? +m.members : 0, members_pct: Math.round(1000 * (m ? +m.members : 0) / mTot) / 10,
           uk_born_green_cards: +r.uk_born_green_cards, uk_born_pct: Math.round(1000 * r.uk_born_green_cards / uTot) / 10};
-      });
+      }).sort((a, b) => b.uk_born_green_cards - a.uk_born_green_cards || b.members_pct - a.members_pct || a.state.localeCompare(b.state));
     }
   });
 }

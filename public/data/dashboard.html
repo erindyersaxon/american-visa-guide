@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/data-section.css?v=20261209out">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261209d">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261209e">
   <link rel="stylesheet" href="/css/nav.css?v=20261208visa">
   <script src="/js/nav.js?v=20261208t17" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -243,8 +243,8 @@
       <div class="av-card" id="cats-card">
         <h3>Who the visa is for: members vs all of London</h3>
         <p class="av-muted">Share of each group. London counts run <span data-draw="cell" data-source="london_visa_categories" data-field="from_month" data-row="0">–</span> to <span data-draw="cell" data-source="london_visa_categories" data-field="to_month" data-row="0">–</span>.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Members</span><span><i class="avd-dot avd-dot--official"></i>All London family visas</span></p>
         <div class="av-chart av-h180 dash-skeleton" data-draw="cats" data-source="category_shares"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Members</span><span><i class="av-sw" data-swatch="1"></i>All London family visas</span></div>
       </div>
     </div>
   </section>
@@ -261,14 +261,14 @@
       <div class="av-card" id="uk-cats-card">
         <h3>How they qualified, fiscal year 2024</h3>
         <p class="av-muted">Share of new green cards by route: UK-born against everyone.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>UK-born</span><span><i class="avd-dot avd-dot--official"></i>Everyone</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>UK-born</span><span><i class="av-sw" data-swatch="1"></i>Everyone</span></div>
       </div>
       <div class="av-card av-wide" id="states-card">
         <h3>Where they settle: share by state</h3>
-        <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards.</p>
+        <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards, largest first.</p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Tracker members</span><span><i class="avd-dot avd-dot--official"></i>UK-born new green cards</span></p>
         <div class="av-chart av-h360 dash-skeleton" data-draw="states" data-source="state_shares"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="0"></i>Tracker members</span><span><i class="av-sw" data-swatch="1"></i>UK-born new green cards</span></div>
       </div>
     </div>
   </section>
@@ -300,6 +300,6 @@
   <script src="/js/env.js?v=20260609"></script>
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/dashboard.js?v=20261209d" defer></script>
+  <script src="/js/dashboard.js?v=20261209e" defer></script>
 </body>
 </html>
