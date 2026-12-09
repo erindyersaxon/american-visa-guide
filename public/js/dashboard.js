@@ -157,25 +157,71 @@ window.AV = (() => {
   }
 
   // Paired horizontal bars of shares: rows [{label, a, b}]
-  function pairs(el, rows, o) {
-    const narrow = el.clientWidth < 520;
-    const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-    const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(r => r.label), 'av-lbl') + 12, probe.W * 0.42);
-    const rh = narrow ? 50 : 34, top = narrow ? 16 : 0;
-    const f = frame(el, rows.length * rh + 8, {t: 4, r: 44, b: 4, l: lw}, o.aria);
-    const x = d3.scaleLinear([0, d3.max(rows, r => Math.max(r.a, r.b))], [0, f.iw]);
-    const T = tip(el);
-    const g = f.g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
-    g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -8).attr('y', narrow ? 10 : 14).attr('text-anchor', narrow ? 'start' : 'end').text(d => d.label)
-      .each(function () { const max = narrow ? f.iw + 40 : lw - 10; let s = this.textContent; while (this.getComputedTextLength() > max && s.length > 4) { s = s.slice(0, -2); this.textContent = s + '…'; } });
-    for (const [k, i, dy] of [['a', 0, 0], ['b', 1, 12]]) {
-      g.append('rect').attr('y', top + dy).attr('height', 10).attr('width', d => Math.max(1, x(d[k]))).attr('rx', 2).style('fill', C(i));
-      g.append('text').attr('class', 'av-lbl-m').attr('x', d => x(d[k]) + 5).attr('y', top + dy + 9).text(d => o.fmt(d[k]));
+  // Wrap an SVG label onto as many lines as it needs; never cut it short.
+  function wrap(t, max, lh) {
+    const words = t.text().split(' '), x = t.attr('x'); t.text(null);
+    let line = [], ts = t.append('tspan').attr('x', x), n = 1;
+    for (const w of words) {
+      line.push(w); ts.text(line.join(' '));
+      if (ts.node().getComputedTextLength() > max && line.length > 1) {
+        line.pop(); ts.text(line.join(' ')); line = [w]; n++;
+        ts = t.append('tspan').attr('x', x).attr('dy', lh).text(w);
+      }
     }
-    hover(g.append('rect').attr('x', -lw).attr('width', f.iw + lw).attr('height', rh - 4).attr('fill', 'transparent'), T, o.tip);
+    return n;
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, ygrid, hbars, lines, stack, pairs};
+  // Connected dot plot: members (a, teal) and the official figure (b, brown)
+  // on one row, joined by a bridge. The smaller value's label sits left of
+  // its dot and the larger value's right of its dot, so labels never meet,
+  // and the plot keeps room for them at both ends. Labels take the dot's
+  // colour. Under 520 px the category label sits above its row.
+  function dumbbell(el, rows, o) {
+    const narrow = el.clientWidth < 520, lh = 15, r = 6;
+    const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+    const W = probe.W;
+    const valW = measure(probe.svg, rows.flatMap(d => [o.fmt(d.a), o.fmt(d.b)]), 'av-lbl') + r + 8;
+    const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(d => d.label), 'av-lbl') + 14, W * 0.38);
+    for (const d of rows) {
+      const t = probe.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
+      d.lines = wrap(t, narrow ? W : lw - 14, lh); t.remove();
+      const lab = (d.lines - 1) * lh;
+      d.h = narrow ? 30 + lab + 14 : Math.max(30, lab + 18);
+    }
+    let y = 0; for (const d of rows) { d.y = y; d.cy = narrow ? y + 16 + lab(d) + 13 : y + d.h / 2; y += d.h; }
+    function lab(d) { return (d.lines - 1) * lh; }
+    probe.svg.remove();
+    const H = y;
+    const f = frame(el, H + 22, {t: 2, r: 0, b: 20, l: lw}, o.aria);
+    const x = d3.scaleLinear([0, d3.max(rows, d => Math.max(d.a, d.b)) * 1.02], [valW, f.iw - valW]);
+    const T = tip(el);
+    // Fewer ticks until each label has about 44 px.
+    let ticks = x.ticks(narrow ? 3 : 5);
+    for (let n = narrow ? 3 : 5; n > 1 && ticks.length > 1 && x(ticks[1]) - x(ticks[0]) < 44; n--) ticks = x.ticks(n - 1);
+    f.g.selectAll('line.grid').data(ticks).join('line').attr('x1', x).attr('x2', x).attr('y1', 0).attr('y2', H)
+      .style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', d => d === 0 ? null : '3 3');
+    f.g.selectAll('text.tick').data(ticks).join('text').attr('class', 'av-tick av-num').attr('x', x).attr('y', H + 14).attr('text-anchor', 'middle').text(d => d + '%');
+    const g = f.g.selectAll('g.r').data(rows).join('g');
+    g.filter((d, i) => i % 2 === 0).append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).style('fill', 'var(--color-tint)').lower();
+    g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -lw)
+      .attr('y', d => narrow ? d.y + 15 : d.cy - lab(d) / 2).attr('dy', narrow ? 0 : '0.35em').text(d => d.label)
+      .each(function (d) { wrap(d3.select(this), narrow ? f.iw : lw - 14, lh); });
+    g.append('line').attr('x1', d => x(Math.min(d.a, d.b))).attr('x2', d => x(Math.max(d.a, d.b))).attr('y1', d => d.cy).attr('y2', d => d.cy)
+      .style('stroke', 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'round');
+    const S = [['a', 'var(--av-members)'], ['b', 'var(--av-official)']];
+    for (const [k, c] of S) {
+      g.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', r).style('fill', c).style('stroke', 'var(--color-card)').style('stroke-width', 1.5);
+      const other = k === 'a' ? 'b' : 'a';
+      // The member label goes left when the two are equal, so they still part.
+      const left = d => d[k] < d[other] || (d[k] === d[other] && k === 'a');
+      g.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
+        .attr('x', d => x(d[k]) + (left(d) ? -(r + 4) : r + 4)).attr('text-anchor', d => left(d) ? 'end' : 'start')
+        .attr('y', d => d.cy).attr('dy', '0.35em').text(d => o.fmt(d[k]));
+    }
+    hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T, o.tip);
+  }
+
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, ygrid, hbars, lines, stack, dumbbell, wrap};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -278,49 +324,105 @@ dash.draw('steps', (el) => {
 });
 
 // ---------- Interview letters ----------
+// One row per drop, oldest at the top. Left: the DQ dates the drop reached,
+// on a quarterly axis. Right: letters members reported, from 0. Under 768 px
+// the panels stack, each with its own row labels.
 dash.draw('drops', (el) => {
   const r = AV.ready(el, ['il_drops']); if (!r) return;
-  const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued}));
-  const now = new Date();
+  const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued,
+    p25: AV.day(d.dq_p25 || d.dq_from), p75: AV.day(d.dq_p75 || d.dq_to),
+    gap: d.gap_days === '' || d.gap_days == null ? null : +d.gap_days})).sort((p, q) => p.t - q.t);
+  const W = Math.max(260, el.clientWidth || 600), stacked = W < 768, head = 24, axisH = 24;
+  // Phones give each DQ row a second line for its date range, under the bar.
+  const rhB = 26, rhA = stacked ? 40 : 26;
+  const fD = d3.utcFormat("%-d %b '%y"), fDM = d3.utcFormat('%-d %b');
+  const range = d => +d.a === +d.b ? fD(d.a) : (d.a.getUTCFullYear() === d.b.getUTCFullYear() ? `${fDM(d.a)}–${fD(d.b)}` : `${fD(d.a)}–${fD(d.b)}`);
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = AV.measure(probe.svg, ["Sep '25"]) + 12;
-  const f = AV.frame(el, 300, {t: 12, r: 16, b: 28, l: lw}, 'Interview letter drops: each drop date against the range of DQ dates it covered');
-  const x = d3.scaleUtc([d3.utcDay.offset(d3.min(rows, d => d.t), -12), now], [0, f.iw]);
-  const y = d3.scaleUtc([d3.utcDay.offset(d3.min(rows, d => d.a), -10), d3.utcDay.offset(d3.max(rows, d => d.b), 20)], [f.ih, 0]);
-  AV.ygrid(f.g, y, f.iw, AV.fMonS, 6);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 80))).tickFormat(AV.fMonS).tickSize(4));
-  const last = d3.max(rows, d => d.t);
-  f.g.append('rect').attr('x', x(last)).attr('width', Math.max(0, x(now) - x(last))).attr('y', 0).attr('height', f.ih).style('fill', 'var(--cds-chart-muted)').style('opacity', 0.25);
-  const lbl = f.g.append('text').attr('class', 'av-lbl-m').attr('y', 14).text('No drops since');
-  const lwid = lbl.node().getComputedTextLength();
-  if (x(now) - x(last) > lwid + 12) lbl.attr('x', x(last) + 6); else lbl.remove();
-  const rs = d3.scaleSqrt([0, d3.max(rows, d => d.n)], [2, 9]);
+  const dateW = AV.measure(probe.svg, rows.map(d => fD(d.t)), 'av-lbl') + 14;
+  const nW = AV.measure(probe.svg, rows.map(d => String(d.n)), 'av-lbl') + 8;
+  const bodyA = rows.length * rhA, bodyB = rows.length * rhB;
+  const panelA = head + bodyA + axisH, panelB = head + bodyB + axisH;
+  const H = stacked ? panelA + 16 + panelB : panelA;
+  const last = rows[rows.length - 1];
+  const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
+    `Interview letter drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.`);
+  // Panel boxes: [x, y, width] of each plot area, after the date column.
+  const gapW = 44;
+  const barW = stacked ? W - dateW - nW : Math.max(140, Math.min(220, W * 0.22));
+  const spanW = stacked ? W - dateW : W - dateW - barW - nW - gapW;
+  const A = {x: dateW, y: head, w: spanW}, B = stacked ? {x: dateW, y: panelA + 16 + head, w: barW} : {x: dateW + spanW + gapW, y: head, w: barW};
+  // Quarterly x-axis for DQ dates; every other quarter when space is tight.
+  const q0 = d3.utcMonth.every(3).floor(d3.min(rows, d => d.a)), q1 = d3.utcMonth.every(3).ceil(d3.utcDay.offset(d3.max(rows, d => d.b), 1));
+  const xa = d3.scaleUtc([q0, q1], [0, A.w]);
+  const quarters = d3.utcMonth.every(3).range(q0, d3.utcDay.offset(q1, 1));
+  const step = Math.ceil(quarters.length / Math.max(2, Math.floor(A.w / 62)));
+  const ticks = quarters.filter((q, i) => i % step === 0);
+  const xb = d3.scaleLinear([0, d3.max(rows, d => d.n)], [0, B.w]).nice();
   const T = AV.tip(el);
-  const g = f.g.selectAll('g.d').data(rows).join('g');
-  g.append('line').attr('x1', d => x(d.t)).attr('x2', d => x(d.t)).attr('y1', d => y(d.a)).attr('y2', d => y(d.b)).style('stroke', AV.C(0)).attr('stroke-width', 3).attr('stroke-linecap', 'round');
-  g.append('circle').attr('cx', d => x(d.t)).attr('cy', d => y(d.b)).attr('r', d => rs(d.n)).style('fill', AV.C(0)).style('stroke', 'var(--color-bg)');
-  AV.hover(g.append('rect').attr('x', d => x(d.t) - 7).attr('width', 14).attr('y', 0).attr('height', f.ih).attr('fill', 'transparent'), T,
-    d => ['Drop on ' + AV.fDay(d.t) + ', ' + d.time_london, 'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), d.n + ' letters reported', 'Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to)), d.gap_days ? d.gap_days + ' days after the previous drop' : 'First recorded drop']);
+  const panel = (P, title) => {
+    const g = f.g.append('g').attr('transform', `translate(${P.x},${P.y})`);
+    g.append('text').attr('class', 'av-lbl').style('font-weight', 600).attr('x', stacked ? -dateW : 0).attr('y', -9).text(title);
+    return g;
+  };
+  // Left panel: DQ spans.
+  const ga = panel(A, 'DQ dates covered');
+  ga.selectAll('line.grid').data(ticks).join('line').attr('x1', xa).attr('x2', xa).attr('y1', 0).attr('y2', bodyA)
+    .style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', '3 3');
+  const axA = AV.axis(ga.append('g').attr('transform', `translate(0,${bodyA})`), d3.axisBottom(xa).tickValues(ticks).tickFormat(AV.fMonS).tickSize(4));
+  axA.select('.domain').remove();
+  axA.selectAll('.tick text').filter(q => xa(q) > A.w - 24).attr('text-anchor', 'end');
+  // Right panel: letters reported.
+  const gb = panel(B, 'Letters reported to the tracker');
+  AV.axis(gb.append('g').attr('transform', `translate(0,${bodyB})`), d3.axisBottom(xb).ticks(Math.max(2, Math.floor(B.w / 60))).tickSize(-bodyB)).select('.domain').remove();
+  gb.append('line').attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', bodyB).style('stroke', 'var(--cds-chart-axis)');
+  // Row stripes and date labels, once per panel when stacked, once overall otherwise.
+  // Bar centre in each panel; on phones the DQ bar sits in the top half of its row.
+  const cyA = (d, i) => i * rhA + (stacked ? 13 : rhA / 2), cy = (d, i) => i * rhB + rhB / 2;
+  for (const [g, rh, c] of stacked ? [[ga, rhA, cyA], [gb, rhB, cy]] : [[ga, rhA, cyA]]) {
+    g.selectAll('rect.stripe').data(rows).join('rect').attr('x', -dateW).attr('y', (d, i) => i * rh).attr('height', rh)
+      .attr('width', W).style('fill', (d, i) => i % 2 ? 'transparent' : 'var(--color-tint)').lower();
+    g.selectAll('text.date').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', -10).attr('y', c).attr('dy', '0.35em')
+      .attr('text-anchor', 'end').text(d => fD(d.t));
+  }
+  // Thin whisker from oldest to newest DQ date; solid core over the middle half.
+  const end = d => xa(d3.utcDay.offset(d.b, 1));
+  ga.selectAll('line.whisker').data(rows).join('line').attr('x1', d => xa(d.a)).attr('x2', end).attr('y1', cyA).attr('y2', cyA)
+    .style('stroke', 'var(--av-members)').style('stroke-width', 1.5);
+  for (const k of ['a', 'b']) ga.selectAll('line.cap-' + k).data(rows.filter(d => +d.a !== +d.b)).join('line')
+    .attr('x1', d => k === 'a' ? xa(d.a) : end(d)).attr('x2', d => k === 'a' ? xa(d.a) : end(d))
+    .attr('y1', d => cyA(d, rows.indexOf(d)) - 4).attr('y2', d => cyA(d, rows.indexOf(d)) + 4).style('stroke', 'var(--av-members)').style('stroke-width', 1.5);
+  ga.selectAll('rect.span').data(rows).join('rect').attr('y', (d, i) => cyA(d, i) - 5).attr('height', 10).attr('rx', 3)
+    .attr('x', d => Math.min(xa(d.p25), xa(d3.utcDay.offset(d.p75, 1)) - 4))
+    .attr('width', d => Math.max(4, xa(d3.utcDay.offset(d.p75, 1)) - xa(d.p25))).style('fill', 'var(--av-members)');
+  ga.selectAll('text.range').data(rows).join('text').attr('class', 'av-lbl-m av-num').attr('y', cyA).attr('dy', '0.35em').text(range)
+    .each(function (d, i) {
+      const t = d3.select(this), x1 = Math.max(xa(d.a) + 4, xa(d3.utcDay.offset(d.b, 1))), w = this.getComputedTextLength();
+      if (stacked) t.attr('x', Math.max(0, Math.min(xa(d.a), A.w - w))).attr('y', i * rhA + 30);
+      else if (x1 + 6 + w <= A.w + gapW - 10) t.attr('x', x1 + 6);
+      else t.attr('x', xa(d.a) - 6).attr('text-anchor', 'end');
+    });
+  gb.selectAll('rect.n').data(rows).join('rect').attr('x', 0).attr('y', (d, i) => cy(d, i) - 6).attr('height', 12)
+    .attr('width', d => Math.max(1, xb(d.n))).attr('rx', 2).style('fill', 'var(--av-members)');
+  gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
+  const tipRows = d => ['Drop on ' + AV.fDay(d.t) + (d.time_london ? ', ' + d.time_london + ' London time' : ''),
+    'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), ...(+d.a !== +d.b ? ['Middle half ' + AV.fDay(d.p25) + ' to ' + AV.fDay(d.p75)] : []), d.n + (d.n === 1 ? ' letter' : ' letters') + ' reported',
+    ...(d.interview_from ? ['Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to))] : []),
+    d.gap == null ? 'First drop on record' : d.gap + ' days after the drop before'];
+  for (const [P, g] of [[A, ga], [B, gb]])
+    AV.hover(g.selectAll('rect.hit').data(rows).join('rect').attr('x', stacked || P === A ? -dateW : -gapW).attr('y', (d, i) => i * (P === A ? rhA : rhB))
+      .attr('width', stacked ? W : (P === A ? dateW + A.w + gapW : B.w + nW + gapW)).attr('height', P === A ? rhA : rhB).attr('fill', 'transparent'), T, tipRows);
 });
 
-dash.draw('gaps', (el) => {
-  const r = AV.ready(el, ['il_drops', 'il_since']); if (!r) return;
-  const rows = r[0].filter(d => d.gap_days !== '').map(d => ({k: d.drop_date, v: +d.gap_days, open: false})).sort((a, b) => a.k < b.k ? -1 : 1);
-  const s = r[1][0]; rows.push({k: 'now', v: s.days_since, open: true});
-  const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = AV.measure(probe.svg, ['100']) + 10;
-  const f = AV.frame(el, 240, {t: 16, r: 8, b: 26, l: lw}, 'Days between interview letter drops, with the open gap since the last drop');
-  const x = d3.scaleBand(rows.map(d => d.k), [0, f.iw]).padding(0.2);
-  const y = d3.scaleLinear([0, d3.max(rows, d => d.v)], [f.ih, 0]).nice();
-  AV.ygrid(f.g, y, f.iw, d => d, 4);
-  const ticks = rows.filter((d, i) => i % Math.max(1, Math.ceil(rows.length / Math.floor(f.iw / 60))) === 0 && !d.open).map(d => d.k);
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(ticks).tickFormat(k => AV.fMonS(AV.day(k))).tickSize(4));
-  const T = AV.tip(el);
-  const b = f.g.selectAll('rect.b').data(rows).join('rect').attr('x', d => x(d.k)).attr('width', x.bandwidth()).attr('y', d => y(d.v)).attr('height', d => y(0) - y(d.v)).attr('rx', 1)
-    .style('fill', d => d.open ? 'var(--cds-chart-status-critical)' : AV.C(0));
-  const o = rows[rows.length - 1];
-  f.g.append('text').attr('class', 'av-lbl').attr('text-anchor', 'end').attr('x', x(o.k) + x.bandwidth()).attr('y', y(o.v) - 4).text(o.v + ' days and counting');
-  AV.hover(b, T, d => d.open ? ['Since the last drop on ' + AV.fDay(AV.day(s.last_drop)), d.v + ' days so far'] : ['Drop on ' + AV.fDay(AV.day(d.k)), d.v + ' days after the previous drop']);
+// The alert under the drops chart turns red once the current wait is longer
+// than any gap between drops on record, and says how it compares.
+dash.draw('il-alert', (el) => {
+  const drops = dash.data('il_drops'), since = dash.data('il_since');
+  if (drops.status !== 'ok' || since.status !== 'ok' || !since.data[0]) return;
+  const gaps = drops.data.map(d => +d.gap_days).filter(n => n > 0), longest = gaps.length ? Math.max(...gaps) : null;
+  const days = +since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
+  const over = longest != null && days > longest;
+  el.classList.toggle('avd-alert--over', over);
+  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between drops on record (${longest} days)` : `. The longest gap on record is ${longest} days`;
 });
 
 dash.draw('awaiting', (el) => {
@@ -350,29 +452,83 @@ dash.draw('awaiting', (el) => {
 });
 
 // ---------- Interviews ----------
+// The six outcomes in three tiers. Each keeps its own mark: the check for
+// 221(g) later approved, stripes for 221(g) not yet approved, an outline for
+// 212(a)(4) refusals, so colour is never the only cue.
+const OUTCOME_TIERS = [
+  {tier: 'Approved', cls: 'approved', items: [['Approved at interview', {fill: 'var(--av-members)'}], ['221(g), later approved', {fill: 'var(--av-later)', mark: 'check'}]]},
+  {tier: 'Pending or paused', cls: 'pending', items: [['221(g), not yet approved', {fill: 'var(--av-warn-mark)', mark: 'hatch'}], ['Held by the visa pause', {fill: 'var(--av-warn-mark)'}]]},
+  {tier: 'Refused', cls: 'refused', items: [['Refused', {fill: 'var(--av-refused)'}], ['Refused under 212(a)(4), public charge', {hollow: 'var(--av-refused)'}]]},
+];
+function outcomeMark(svg, g, sz, s) {
+  if (s.mark === 'hatch') {
+    let id = svg.attr('data-hatch');
+    if (!id) {
+      id = 'avd-hatch-' + Math.random().toString(36).slice(2, 8); svg.attr('data-hatch', id);
+      const p = svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
+      p.append('rect').attr('width', 5).attr('height', 5).style('fill', 'var(--av-warn-mark)');
+      p.append('rect').attr('width', 2).attr('height', 5).style('fill', 'var(--color-card)').style('opacity', 0.6);
+    }
+    // A solid outline keeps the striped square's edge at full contrast.
+    return g.append('rect').attr('x', 0.5).attr('y', 0.5).attr('width', sz - 1).attr('height', sz - 1).attr('rx', 2)
+      .style('fill', `url(#${id})`).style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1);
+  }
+  if (s.hollow) return g.append('rect').attr('x', 1).attr('y', 1).attr('width', sz - 2).attr('height', sz - 2).attr('rx', 2)
+    .style('fill', 'none').style('stroke', s.hollow).style('stroke-width', 2);
+  g.append('rect').attr('width', sz).attr('height', sz).attr('rx', 2).style('fill', s.fill);
+  if (s.mark === 'check') g.append('path').attr('d', `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`)
+    .style('fill', 'none').style('stroke', 'var(--color-card)').style('stroke-width', Math.max(1.5, sz * 0.12)).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
+}
+const outcomeCounts = (rows) => {
+  const by = new Map(rows.map(d => [d.outcome, +d.members])), tot = d3.sum(rows, d => +d.members);
+  const pct = n => tot ? (100 * n / tot).toFixed(1) + '%' : '–';
+  return {tot, pct, tiers: OUTCOME_TIERS.map(t => ({...t, items: t.items.map(([name, s]) => ({name, s, n: by.get(name) || 0})), get n() { return d3.sum(this.items, i => i.n); }}))};
+};
+
+// Columns of 10, filled top to bottom then left to right, with a wider gap
+// every 5 columns (50 members) and a running count under each fifth column.
 dash.draw('waffle', (el) => {
   const r = AV.ready(el, ['outcomes']); if (!r) return;
-  const crit = 'var(--cds-chart-status-critical)';
-  const STYLE = {'Approved at interview': {fill: AV.C(0)}, '221(g), later approved': {fill: 'var(--color-ok)', mark: 'check'}, '221(g), not yet approved': {fill: 'var(--color-warn)', mark: 'hatch'},
-    'Refused under 212(a)(4), public charge': {hollow: crit}, 'Held by the visa pause': {fill: AV.C(3)}, 'Refused': {fill: crit}};
-  const cells = []; r[0].forEach(d => { for (let k = 0; k < +d.members; k++) cells.push({o: d.outcome, n: +d.members, s: STYLE[d.outcome] || {fill: 'var(--cds-chart-muted)'}}); });
-  const W = Math.max(260, el.clientWidth), gap = 2;
-  const per = Math.max(10, Math.min(40, Math.floor((W + gap) / 14)));
-  const sz = Math.floor((W + gap) / per) - gap;
-  const rowsN = Math.ceil(cells.length / per);
-  const tot = d3.sum(r[0], d => +d.members);
-  const f = AV.frame(el, rowsN * (sz + gap), {t: 0, r: 0, b: 0, l: 0}, `${tot} reported interview outcomes, one square each. 221(g) cases later approved carry a check mark; those not yet approved are striped; 212(a)(4) refusals are outlined.`);
-  const id = 'av-wf-hatch-' + Math.random().toString(36).slice(2, 8);
-  const pat = f.svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 5).attr('height', 5).attr('patternTransform', 'rotate(45)');
-  pat.append('rect').attr('width', 5).attr('height', 5).style('fill', 'var(--color-warn)');
-  pat.append('rect').attr('width', 2).attr('height', 5).style('fill', '#fff').style('opacity', 0.55);
+  const {tot, pct, tiers} = outcomeCounts(r[0]);
+  const cells = tiers.flatMap(t => t.items.flatMap(it => Array.from({length: it.n}, () => ({...it, tier: t.tier}))));
+  const cols = Math.max(1, Math.ceil(cells.length / 10)), gap = 2, block = 6, blocks = Math.floor((cols - 1) / 5);
+  const W = Math.max(240, el.clientWidth || 400);
+  const sz = Math.max(8, Math.min(22, Math.floor((W - (cols - 1) * gap - blocks * block) / cols)));
+  const cx = c => c * (sz + gap) + Math.floor(c / 5) * block;
+  const H = 10 * (sz + gap) + 20;
+  const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
+    `${tot} reported interview outcomes, one square each, in columns of 10. ` + tiers.map(t => `${t.tier}: ${t.n} (${pct(t.n)})`).join('. ') + '.');
   const T = AV.tip(el);
-  const g = f.g.selectAll('g.wf').data(cells).join('g').attr('class', 'wf').attr('transform', (d, i) => `translate(${(i % per) * (sz + gap)},${Math.floor(i / per) * (sz + gap)})`);
-  g.append('rect').attr('x', d => d.s.hollow ? 1 : 0).attr('y', d => d.s.hollow ? 1 : 0).attr('width', d => d.s.hollow ? sz - 2 : sz).attr('height', d => d.s.hollow ? sz - 2 : sz).attr('rx', 2)
-    .style('fill', d => d.s.hollow ? 'none' : d.s.mark === 'hatch' ? `url(#${id})` : d.s.fill).style('stroke', d => d.s.hollow || 'none').style('stroke-width', 2);
-  g.filter(d => d.s.mark === 'check').append('path').attr('d', `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`)
-    .style('fill', 'none').style('stroke', '#fff').style('stroke-width', Math.max(1.5, sz * 0.12)).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
-  AV.hover(g.append('rect').attr('width', sz).attr('height', sz).attr('fill', 'transparent'), T, d => [d.o, d.n + ' of ' + tot + ' members (' + Math.round(100 * d.n / tot) + '%)']);
+  const g = f.g.selectAll('g.wf').data(cells).join('g').attr('class', 'wf')
+    .attr('transform', (d, i) => `translate(${cx(Math.floor(i / 10))},${(i % 10) * (sz + gap)})`);
+  g.each(function (d) { outcomeMark(f.svg, d3.select(this), sz, d.s); });
+  AV.hover(g.append('rect').attr('width', sz).attr('height', sz).attr('fill', 'transparent'), T,
+    d => [d.name, `${d.tier}: ${d.n} of ${tot} members (${pct(d.n)})`]);
+  for (let c = 4; c < cols; c += 5)
+    f.g.append('text').attr('class', 'av-tick av-num').attr('x', cx(c) + sz / 2).attr('y', 10 * (sz + gap) + 13).attr('text-anchor', 'middle').text((c + 1) * 10);
+});
+
+// Three tier cards beside the grid, built from the same marks and counts.
+dash.draw('outcome-tiers', (el) => {
+  const d = dash.data('outcomes');
+  if (d.status !== 'ok') return;
+  const {tot, pct, tiers} = outcomeCounts(d.data);
+  el.replaceChildren();
+  for (const t of tiers) {
+    const card = d3.select(el).append('div').attr('class', `avd-tier avd-tier--${t.cls}`);
+    const hd = card.append('p').attr('class', 'avd-tier__hd');
+    hd.append('span').text(t.tier);
+    const v = hd.append('span'); v.append('b').attr('class', 'av-num').text(t.n); v.append('span').attr('class', 'avd-tier__pct').text(' ' + pct(t.n));
+    const ul = card.append('ul');
+    for (const it of t.items) {
+      const li = ul.append('li');
+      const sv = li.append('svg').attr('width', 12).attr('height', 12).attr('viewBox', '0 0 12 12').attr('aria-hidden', 'true');
+      outcomeMark(sv, sv.append('g'), 12, it.s);
+      li.append('span').text(it.name);
+      li.append('span').attr('class', 'av-num').text(`${it.n} · ${pct(it.n)}`);
+    }
+  }
+  d3.select(el).append('p').attr('class', 'av-muted').text(`Out of ${tot} outcomes members reported.`);
 });
 
 dash.draw('passport', (el) => {
@@ -563,9 +719,16 @@ dash.draw('coverage', (el) => {
     d => [AV.fMon(AV.mon(d.month)), 'Issued at London: ' + (d.issued == null ? 'not published yet' : d.issued), 'Tracker approvals: ' + (d.tracker == null ? 'before tracker records' : d.tracker), ...(d.share_pct != null ? ['Share captured: ' + d.share_pct + '%'] : [])]);
 });
 
+// Percent labels: one decimal under 10%, whole numbers above.
+const pct = v => (+v === 0 ? '0' : v < 10 ? (+v).toFixed(1) : String(Math.round(v))) + '%';
+// State shares keep one decimal throughout: they sit close together.
+const pct1 = v => (+v === 0 ? '0' : (+v).toFixed(1)) + '%';
+// DHS route shares print as published.
+const pctAsIs = v => v + '%';
+
 dash.draw('cats', (el) => {
   const r = AV.ready(el, ['category_shares']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: d.members_pct, b: d.all_london_pct})), {fmt: v => Math.round(v) + '%',
+  AV.dumbbell(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: +d.members_pct, b: +d.all_london_pct})), {fmt: pct,
     aria: 'Share of members and of all London family visas by who the visa is for', tip: d => [d.label, 'Members: ' + d.a + '%', 'All London: ' + d.b + '%']});
 });
 
@@ -579,13 +742,16 @@ dash.draw('uk-years', (el) => {
 
 dash.draw('uk-cats', (el) => {
   const r = AV.ready(el, ['uk_categories']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: v => v + '%',
+  AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs,
     aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
 });
 
 dash.draw('states', (el) => {
   const r = AV.ready(el, ['state_shares']); if (!r) return;
-  AV.pairs(el, r[0].map(d => ({label: d.state, a: d.members_pct, b: d.uk_born_pct, m: d.members, u: d.uk_born_green_cards})), {fmt: v => v + '%',
+  // Rank by the official share, largest first; ties by member share, then name.
+  const rows = r[0].map(d => ({label: d.state, a: +d.members_pct, b: +d.uk_born_pct, m: d.members, u: d.uk_born_green_cards}))
+    .sort((p, q) => q.b - p.b || q.u - p.u || q.a - p.a || p.label.localeCompare(q.label));
+  AV.dumbbell(el, rows, {fmt: pct1,
     aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
 });
 

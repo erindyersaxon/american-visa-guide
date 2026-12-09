@@ -107,7 +107,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('il_drops', {
     inputs: ['member_rows'],
     title: 'Interview letter drops',
-    description: 'Standard (not expedited) members\' letter times, grouped into one drop wherever letters came within 2 days of the last. Each drop gets its first letter\'s date, the London time the community observed (or else the first letter\'s), the DQ dates and interview dates its members reported, and the days since the previous drop.',
+    description: 'Standard (not expedited) members\' letter times, grouped into one drop wherever letters came within 2 days of the last. Each drop gets its first letter\'s date, the London time the community observed (or else the first letter\'s), the DQ dates its members reported (oldest, middle half and newest), the interview dates they reported, and the days since the previous drop.',
     fn: (member_rows) => {
       const day = 864e5, daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / day);
       const observed = {'2026-07-14': '14:53', '2026-06-29': '15:02', '2026-05-29': '14:52', '2026-05-28': '14:52', '2026-04-17': '16:02', '2026-03-31': '15:16', '2026-03-04': '14:08', '2026-02-13': '13:51', '2026-01-15': '13:53', '2026-01-01': '13:59', '2025-12-11': '13:55', '2025-11-26': '15:03', '2025-11-11': '14:02', '2025-10-10': '15:03', '2025-09-11': '15:38', '2025-09-10': '15:03', '2025-08-11': '15:09', '2025-07-21': '15:00', '2025-06-06': '15:31'};
@@ -122,9 +122,11 @@ export function registerCalcs(dash, d3) {
       return clusters.map((c, i) => {
         const first = new Date(Math.min(...c.members.map(r => new Date(r.interview_letter))));
         const dq = c.members.map(r => String(r.dq_date).slice(0, 10)).sort();
+        // Middle half of the drop's DQ dates, so one stalled case can't widen the core.
+        const t = dq.map(s => Date.parse(s + 'T00:00:00Z')), q = (p) => { const i = (t.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return new Date(Math.round(t[lo] + (t[hi] - t[lo]) * (i - lo))).toISOString().slice(0, 10); };
         const iv = c.members.filter(r => r.interview && String(r.interview).slice(0, 10) > String(r.interview_letter).slice(0, 10)).map(r => String(r.interview).slice(0, 10)).sort();
         return {drop_date: dates[i], time_london: observed[dates[i]] || ukTime(first), gap_days: i ? daysBetween(dates[i - 1], dates[i]) : null,
-          dq_from: dq[0], dq_to: dq[dq.length - 1], ils_issued: c.members.length, interview_from: iv[0] || null, interview_to: iv[iv.length - 1] || null};
+          dq_from: dq[0], dq_p25: q(0.25), dq_p75: q(0.75), dq_to: dq[dq.length - 1], ils_issued: c.members.length, interview_from: iv[0] || null, interview_to: iv[iv.length - 1] || null};
       }).reverse();
     }
   });
@@ -369,7 +371,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('state_shares', {
     inputs: ['member_states', 'uk_born_states', 'uk_yearly'],
     title: 'State shares: tracker members vs UK-born green cards',
-    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state.',
+    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state, largest UK-born count first.',
     fn: (member_states, uk_born_states, uk_yearly) => {
       const mTot = d3.sum(member_states, r => +r.members);
       const uTot = +uk_yearly.find(r => r.fiscal_year === '2024').uk_born_green_cards;
@@ -377,7 +379,7 @@ export function registerCalcs(dash, d3) {
         const m = member_states.find(x => x.state === r.state);
         return {state: r.state, members: m ? +m.members : 0, members_pct: Math.round(1000 * (m ? +m.members : 0) / mTot) / 10,
           uk_born_green_cards: +r.uk_born_green_cards, uk_born_pct: Math.round(1000 * r.uk_born_green_cards / uTot) / 10};
-      });
+      }).sort((a, b) => b.uk_born_green_cards - a.uk_born_green_cards || b.members_pct - a.members_pct || a.state.localeCompare(b.state));
     }
   });
 }
