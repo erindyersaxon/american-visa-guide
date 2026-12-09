@@ -60,6 +60,7 @@ function jsonLdBlock(urlPath, dateModified) {
 function citeBlock(urlPath, wrapInContainer) {
   const doi = META.concept_doi || META.doi
   const cite = citationText(META)
+  // <wbr> after each slash lets a narrow screen break the DOI there, not mid-number.
   const download = doi
     ? `<a href="https://doi.org/${esc(doi)}">Download the CSV files and data dictionary on Zenodo</a>.` +
       (META.dataverse_doi ? ` Also on <a href="https://doi.org/${esc(META.dataverse_doi)}">Harvard Dataverse</a>.` : '')
@@ -68,7 +69,7 @@ function citeBlock(urlPath, wrapInContainer) {
     ? ''
     : ` <a href="/data/methodology">How we collect and calculate the data</a>.`
   const note = `<div class="dsx-how">
-  <p><strong>Cite and reuse this data.</strong> ${esc(cite)}</p>
+  <p><strong>Cite and reuse this data.</strong> ${esc(cite).replace(/(doi\.org\/|\d\/)/g, '$1<wbr>')}</p>
   <p>License: <a href="${esc(META.license.url)}" rel="license">${esc(META.license.name)}</a>. You can reuse it with credit. ${download}${method}</p>
 </div>`
   return wrapInContainer ? `<div class="container">\n${note}\n</div>` : note
