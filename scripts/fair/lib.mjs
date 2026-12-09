@@ -70,7 +70,7 @@ export const TABLES = {
   'outcomes.csv': {
     title: 'Interview outcomes members report',
     columns: [
-      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied; total.'),
+      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied (other than public charge); public_charge (refused under INA 212(a)(4), counted here and not under not_approved or denied); total.'),
       col('count', 'integer', 'Members reporting this outcome.', 'members'),
     ],
   },
@@ -184,7 +184,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     })))
 
   const o = api.outcomes || {}
-  t['outcomes.csv'] = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'total']
+  t['outcomes.csv'] = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge', 'total']
     .filter(k => k in o).map(k => ({ outcome: k, count: o[k] }))
 
   t['stage_counts.csv'] = Object.entries(api.stage_counts || {})
