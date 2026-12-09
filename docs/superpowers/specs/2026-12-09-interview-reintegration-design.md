@@ -1,15 +1,20 @@
 # Interview reintegration: design
 
 **Date:** 9 December 2026
-**Status:** Draft for Erin's review. Nothing built.
+**Status:** Decisions settled 9 December 2026 (§8). Ready to build. Nothing built yet.
 **Scope:** every page a reader uses from the interview letter to the passport coming back: `/interview` and its 13 pages, Stages 4 to 7 of the Guide, the interview tools on `/tools`, and the shared nav (`js/nav.js`, `js/section-nav.js`).
 **Rules applied:** `docs/style-guide.md`, `docs/site-labels.md`, `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `SITE_ARCHITECTURE_REVIEW.md` (F1 to F15), `INTERVIEW_NAVIGATION_REVIEW.md`.
 
 ## 1. Recommendation
 
-Fold the interview hub back into the Guide. Stage 6 becomes the interview's home page and gains child pages, the way Stage 1 and Stage 2 already work. Stage 7 gains the 221(g) and administrative processing pages as its children. `/interview` redirects to Stage 6. The top-nav item "Interview" stays and points at Stage 6.
+Fold the interview hub back into the Guide. Stage 6 becomes the interview's home page and gains child pages, the way Stage 1 and Stage 2 already work. Stage 7 gains the 221(g) and administrative processing pages as its children. `/interview` redirects to Stage 6. The top-nav item "Interview" goes; readers reach Stage 6 from the Guide menu.
 
 The reader then gets one sidebar, one action list and one order to read things in: prepare, the day, after.
+
+Erin expects a new wave of first interviews. The design serves two readers:
+
+- **New readers** have an interview letter and no history with the site. They open Guide ▾ › Embassy interview, or the homepage stage picker, and land on the countdown.
+- **Returning readers** have a case with history: a 221(g), a re-interview, a result to act on. They use the "Which of these is you?" chooser on Stage 6, or a bookmarked address that keeps working through redirects.
 
 ## 2. What goes wrong today
 
@@ -70,7 +75,6 @@ Do this first    Send your public charge statement 5 working days before.
 H2  Which of these is you?
     I have my first interview date          → Your interview countdown (#countdown)
     I've been called back after a 221(g)    → Called back to interview
-    My date moved                           → Prepare › If your date moves
     I was just handed a 221(g)              → Stage 7 › Handed a 221(g)
     I'm waiting after my interview          → Stage 7
 
@@ -105,13 +109,14 @@ Each child gets the article layout, a breadcrumb `Home › Guide › Embassy int
 4. Put every financial document in CEAC (from `/interview/221g` "The most common cause: money" and "Prevent it")
 5. If you had no document check (from hub and Stage 5)
 6. If your work is technical or scientific (from the hub; links the history worksheet)
-7. If your date moves (from the hub's rescheduled block, cut to the rules that outlast the 2026 cancellations: confirm by reply, never move earlier in AIS, the GDIT address, medical validity)
+
+The hub's "Rescheduled interview" block is deleted, not moved. The rules in it that apply to any interview already live elsewhere: "You can only move your interview later" is on Stage 6 (moves to On the day with the appointment pack), the GDIT address for AIS errors is on Stage 4, and medical validity is on Stage 5 (`#medical-validity`). The "Submit your timeline" prompt for rebooked dates goes too.
 
 **Interview questions** (`/guide/interview/questions`). Today's question bank, plus Stage 6's "What officers assess" and "Common interview questions" sections. The bank keeps its filters, flashcards and `?theme=` / `?cat=` deep links.
 
 **On the day** (`/guide/interview/on-the-day`). Stage 6's Arrival, What to bring and Interview structure, then Community interview experiences with the post-worksheet accounts first. Links the day sheet and the interview checklist at the top.
 
-**Called back to interview** (`/guide/interview/reinterview`). Today's `/interview/reinterview`, unchanged in content.
+**Called back to interview** (`/guide/interview/reinterview`). Today's `/interview/reinterview`, plus the nationality visa pause addendum (§4.5).
 
 ### 4.4 Stage 7 and its children
 
@@ -129,7 +134,23 @@ Each child gets the article layout, a breadcrumb `Home › Guide › Embassy int
 |---|---|---|---|
 | Public charge and its 8 children | `/public-charge/*` | No change | Already a cross-stage topic with its own sidebar (architecture step 7) |
 | Petitioner domicile | `/interview/221g/domicile` | `/guide/domicile` | Its "When to do what" table runs from Stage 1 to Stage 9, so it belongs to no single stage |
-| Visa pause ruling | `/interview/visa-pause` | Decision needed (§8) | A record of the 21 August 2026 ruling, not a step |
+| Visa pause ruling | `/interview/visa-pause` | Addendum on Called back to interview (`#pause-only`) | A record of the 21 August 2026 ruling, not a step. Only readers with a pause-only 221(g) still need it, and their next step is the re-interview |
+
+#### The visa pause addendum
+
+The re-interview page already has a section, "A pause-only 221(g): sent back, not to the start" (`#pause-only`). That section becomes the pause's only home on the site:
+
+1. Two or three sentences on what the pause was and what the court decided on 21 August 2026, condensed from `/interview/visa-pause` `#what` and `#decided`.
+2. What that means for your re-interview (the section's current text).
+3. "If you interviewed in London and are not a UK national": kept as an H3, because it is the one group the ruling still affects directly.
+4. **Follow the case on News:** links to the existing dated entries on `/news` (the reconsideration reports, the queue order, "London approves a pause case refused in May", the rescission and appeal). News keeps the running record; the guide keeps one stable explainer.
+5. "Read the decision yourself" and the page's sources move into the re-interview page's Notes.
+
+The other `/interview/visa-pause` sections ("What has happened since", "What embassies have been told") duplicate news entries, so the addendum links to those entries instead of copying them. `/interview/visa-pause` redirects to `/guide/interview/reinterview#pause-only`.
+
+The pause glossary (`js/pause-glossary.js`) stays on the re-interview page only. Its "Interview cancellations" row describes the August to October 2026 cancellations; mark it ended, or drop it if Erin prefers.
+
+A news item alone would scatter the explainer across ten dated entries with no single page to link a reader to. That is why the design uses the addendum.
 
 ### 4.6 Tools
 
@@ -154,13 +175,15 @@ The `/tools` page keeps its "use this first / in the last week / the night befor
 
 | Place | Change |
 |---|---|
-| Top nav | "Interview" stays and points at `/guide/interview`. `ACTIVE_MAP` lights it for `/guide/interview*` and `/guide/after-interview*`; the rest of `/guide` lights "Guide". |
-| `site-labels.md` | Interview row: URL becomes `/guide/interview`. Drop the "Interview hub and its pages" wording. |
+| Top nav | Remove "Interview". The nav becomes Guide ▾ · Data · News · Tools · Search, plus "Submit your timeline". `ACTIVE_MAP` lights "Guide" for every `/guide` page; drop the `interview` and `public-charge` → interview entries. Public charge lights "Guide". |
+| Guide ▾ menu | Add "Embassy interview" after "Visa guide", pointing at `/guide/interview`. It is the one stage with its own menu entry, because it is the one new readers search for by name. |
+| `site-labels.md` | Delete the Interview row. Update "Where each section sits" to the new Guide ▾ list. |
 | Guide sidebar | Children as in §4.1. Remove "Interview: start here" and "Avoiding a 221(g)" from Related. |
 | Interview sidebar | Delete the `interview` entry in `SECTIONS`. |
 | `RELATED_TOOLS` | Re-key the moved pages. The Stage 6 overview lists the tools in countdown order. |
 | Homepage stage picker | Its interview shortcuts point at Stage 6 situation anchors. |
-| Nav banner (`nav.js:22`) | Retire, or rewrite without "September". The live notice on Stages 3 to 7 already covers London changes. |
+| Nav banner (`nav.js:22`) | Retire. It describes the September rescheduling and points at `/interview`. The live notice on Stages 3 to 7 covers London changes. |
+| Live notice text | Review its wording for rescheduling content once the block on the hub is gone. |
 | Live notice (D3) | Mounts on Stages 3 to 7 only; drop `/interview` from the list and from `style-decisions.test.js`. |
 
 ## 6. Redirects
@@ -169,12 +192,13 @@ Every move gets a permanent redirect in `vercel.json`, with and without `.html`,
 
 | Old | New | Internal links today |
 |---|---|---|
-| `/interview` | `/guide/interview` (hub anchors mapped by script) | 32 |
+| `/interview` | `/guide/interview` (hub anchors mapped by script; `#rescheduled` maps to the countdown) | 32 |
 | `/interview/221g` | `/guide/after-interview/221g`, with an anchor map for prevention anchors to `/guide/interview/prepare` | 48 |
 | `/interview/221g/domicile` | `/guide/domicile` | 23 |
 | `/interview/reinterview` | `/guide/interview/reinterview` | 19 |
 | `/interview/221g/administrative-processing` | `/guide/after-interview/administrative-processing` | 16 |
 | `/interview/questions` | `/guide/interview/questions` (query string kept) | 14 |
+| `/interview/visa-pause` | `/guide/interview/reinterview#pause-only` | 14 |
 | `/interview/dates`, `/day-sheet`, `/templates`, `/221g/green-sheet`, `/221g/history-worksheet` | `/tools/…` per §4.6 | 67 |
 
 Anchors on today's Stage 6 (`#arrival`, `#what-to-bring`, `#structure`, `#questions`, `#community`, `#officers`) redirect to the matching child page by script, as `public-charge-anchors.js` does.
@@ -185,19 +209,21 @@ Each phase ships on its own, passes `npm test`, and leaves no broken link.
 
 | Phase | Work | Readers notice |
 |---|---|---|
-| 1 | Split Stage 6 into overview plus Prepare, Questions, On the day. Merge the two action lists into the countdown. Anchor map for old Stage 6 anchors. | Shorter Stage 6; one action list |
+| 1 | Split Stage 6 into overview plus Prepare, Questions, On the day. Merge the two action lists into the countdown. Anchor map for old Stage 6 anchors. Delete the hub's rescheduled block and the nav banner. | Shorter Stage 6; one action list; no stale rescheduling text |
 | 2 | Move re-interview, 221(g) and administrative processing into the Guide. Retire `/interview/221g`. Domicile to `/guide/domicile`. | Before and after content separated |
-| 3 | Move tools under `/tools`. Redirect `/interview`. Update nav, labels, sidebars, `RELATED_TOOLS`, sitemap, homepage, tests (`breadcrumbs`, `section-nav`, `style-decisions`, `homepage`). | One sidebar throughout |
-| 4 | Retire or rewrite time-bound reschedule content and the nav banner. Settle the visa pause page. | Less stale text |
+| 3 | Move tools under `/tools`. Redirect `/interview`. Remove "Interview" from the top nav and add "Embassy interview" to Guide ▾. Update labels, sidebars, `RELATED_TOOLS`, sitemap, homepage, tests (`breadcrumbs`, `section-nav`, `style-decisions`, `homepage`). | One sidebar throughout |
+| 4 | Visa pause addendum; retire `/interview/visa-pause`. | One page to send a pause-case reader to |
 
-Phase 1 alone fixes the missing statement step and the page length. Phases 2 and 3 carry the redirect risk, so they go after Erin has seen Phase 1 live.
+Phase 1 alone fixes the missing statement step, the page length and the stale text, so it should ship before new interview letters arrive. Phases 2 and 3 carry the redirect risk; they can follow straight after, since Erin has cleared the traffic for redirects.
 
-## 8. Decisions for Erin
+## 8. Decisions (settled 9 December 2026)
 
-1. **Top-nav label.** Keep "Interview" as a shortcut into the Guide (recommended: it keeps a one-tap route to the stage with the highest stakes), or remove it and rely on Guide ▾.
-2. **Rescheduled-interview content.** Cut it to the lasting rules in Prepare (recommended), or keep the full 2026 block until London confirms rebooking has finished.
-3. **Visa pause ruling page.** Move it under Called back to interview as a child, move it to News as a dated record, or leave it at its current address with a breadcrumb into the Guide.
-4. **Analytics check.** If Vercel Analytics shows heavy direct traffic to `/interview`, keep the address as a redirect indefinitely and say so in `url-map.json`.
+| Question | Decision |
+|---|---|
+| Top-nav label | Remove "Interview". Readers reach the interview through Guide ▾, which gains an "Embassy interview" entry. |
+| Rescheduled-interview content | Delete the block. Its lasting rules already sit on Stages 4, 5 and 6. |
+| Visa pause ruling page | Addendum on Called back to interview, linking to the dated news entries. The page redirects there. |
+| Redirect traffic | Redirect all old addresses; no address needs to stay live. |
 
 ## 9. Principles behind the choices
 
