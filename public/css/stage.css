@@ -760,6 +760,16 @@
   /* Body size, so the 16px role tags sit level with the text */
   .stage-verify .checklist li,
   .stage-verify .checklist li::before { font-size: 16px; }
+  /* Compact lists: the action list sits at the same 16px as the checks,
+     with tighter rows, so both fit on a phone screen or two. */
+  .guide-article .article-actions-section .article-actions { margin-bottom: 16px; }
+  .guide-article .article-actions-section .article-actions li {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .guide-article .article-actions-section .article-actions li + li { margin-top: 8px; }
+  .guide-article .stage-verify .checklist li { padding: 6px 0 6px 28px; line-height: 1.5; }
+  .guide-article .stage-verify .checklist li::before { top: 6px; }
 
   .stage-prevnext {
     display: grid;
