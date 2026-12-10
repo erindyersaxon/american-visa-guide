@@ -250,3 +250,20 @@ Pages: `/naturalization` and 12 of its pages. `/naturalization/biometrics` alrea
 - Replaced five "below" or "above" pointers with links or names: the vocabulary lists (English test), the "Find your path" table (paths), the penalty tests (good moral character), and two "on this page" rewordings (eligibility, filing date calculator).
 - On `/naturalization/good-moral-character`, the opening box no longer says "This page covers" and the tax disclaimer no longer says "This page explains". A stray comma after "4 November 2026" is gone.
 - History: six pages gained an entry. Seven pages with no history line (delays and denials, eligibility, good moral character, interview, oath, paths, test) gained one, with a "What changed" link and "Last updated 10 December 2026". Their "Last reviewed" dates stay as they were, since this pass did not re-check sources.
+
+### Batch 9: data, privacy and editorial policy (10 December 2026)
+
+Pages: `/about/editorial-policy`, `/privacy` and ten data pages (dashboard, escalations, family visas, how long, I-130s across the US, interview letters, methodology, tracker vs USCIS, UK-born, wait times).
+
+- Split 34 paragraphs over 60 words. The official sources on `/about/editorial-policy` are now a bulleted list.
+- The note on the 7 December interview letters appears on three pages (dashboard, interview letters, wait times). It splits at the same points on all three.
+- On `/data/wait-times`, each stage summary sits in one grid cell. A split summary is now a `div.pipeline-row__summary` holding its paragraphs, with the id kept on the div; separate `p` elements would overlap in the same cell. The "Historical data, not a forecast" box is a `div.trend-note` holding two paragraphs. Checked in a browser.
+- Replaced five "below" or "above" pointers with links or names: the USCIS chart (I-130s across the US), the other 12 states in the table (UK-born), the NVC row and the median waits (wait times), and Contact us (privacy). On tracker vs USCIS, "above and below the teal line" describes the chart and now reads "on either side of".
+- `/about/editorial-policy` no longer opens with "This page explains"; `/data/uk-born` says "the route The Guide covers".
+- `/privacy` drops "Please" from the request about the notes field, so the page keeps one.
+- Each page has a history entry dated 10 December 2026. `/about/editorial-policy` gains a "What changed" link.
+- The dashboard's figures come from `/api/dashboard`, which a local static server does not serve, so its cells stay empty in a local check on main as well as on this branch.
+
+## Result
+
+All nine batches are merged or ready. Test (h) has no pending list: it now holds on every content page, so a new page or edit that breaks a copy rule fails `npm test`.
