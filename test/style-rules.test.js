@@ -118,15 +118,17 @@ test('(g) no bold label on its own line introduces a list', () => {
 // or "Note:" once per page at most, and one bold first sentence per section at
 // most; a callout box counts as its own section. A bold label ending in a colon
 // or a question mark (a Q&A) is a label, not a sentence. Templates, block
-// quotes, quoted emails (.email-mock) and history lines are left out. T20
-// works through the list in nine batches; batches 1 to 4 cleared the guide.
+// quotes, quoted emails (.email-mock), template folds, history lines and
+// history folds are left out. T20 works through the list in nine batches;
+// batches 1 to 4 cleared the guide and batch 5 the public charge pages.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
 const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|explains|shows|lists|walks|sets out|gives|is about|describes)\b/i;
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
-    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>/g, '');
+    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>/g, '')
+    .replace(/<details\b[^>]*id="(?:page-history|overview-history|template-[a-z]+)"[\s\S]*?<\/details>/g, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);
@@ -180,15 +182,6 @@ const COPY_PASS_YET = [
   'naturalization/test.html',
   'naturalization/when-can-i-apply.html',
   'privacy.html',
-  'public-charge.html',
-  'public-charge/children-and-parents.html',
-  'public-charge/evidence.html',
-  'public-charge/questions.html',
-  'public-charge/refused.html',
-  'public-charge/sources.html',
-  'public-charge/sponsors.html',
-  'public-charge/statement.html',
-  'public-charge/template.html',
   'tools/case-data-reader.html',
   'tools/checklist-binder.html',
   'tools/checklist-i130.html',
