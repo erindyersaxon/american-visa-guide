@@ -192,3 +192,14 @@ Pages: `/guide/waiting`, `/guide/nvc`, `/guide/nvc/documents`, `/guide/nvc/dq`, 
 - Each page has a history line and "Last updated 10 December 2026". `/guide/nvc/documents`, `/guide/nvc/dq` and `/guide/interview/prepare` had none; they now have one with the "What changed" link.
 
 Held back for you: on `/guide/waiting`, the red warning under "How IL drops work" still says "No batch has been reported since 14 July 2026", while the card it links to reports letters on 7 December. That is a factual update, outside a wording pass.
+
+### Batch 4: the rest of the guide (10 December 2026)
+
+Pages: `/guide/us-entry`, `/guide/before-you-leave`, `/guide/domicile`. `/guide`, `/guide/after-interview` and its pages, and `/guide/crba` already met the rules.
+
+- Split 13 paragraphs over 60 words.
+- Replaced "This page lists them with the costliest first" on `/guide/before-you-leave` with "The costliest come first."
+- On `/guide/domicile`, replaced three "below" or "above" pointers with links. The "Check this before you assume you have a problem" box gains the id `qualifying-employment` so the table can link to it.
+- Bold: on `/guide/before-you-leave`, the shipping box keeps "Make the inventory specific." and the "Used household goods" sentence loses its bold; "Dogs" and "Cats" lose theirs.
+- Rule change in test (h): a callout box counts as its own section. Each warning box on `/guide/before-you-leave` (ISAs, student loans) keeps its one bold sentence.
+- Each page has a history line and "Last updated 10 December 2026".
