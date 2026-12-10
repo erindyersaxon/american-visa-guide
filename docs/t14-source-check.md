@@ -186,6 +186,15 @@ Erin uploaded ECF 148 to 157 from No. 1:26-cv-00858 (S.D.N.Y.), filed 8 and 9 De
 
 **Possible news lead (not acted on):** ECF 154 to 157 are a motion for a temporary restraining order. They say the State Department returned approved petitions to USCIS for possible revocation after the 9 December ruling, including one where Bogotá had issued the visa and then told the holder not to travel. Both are employment-based national interest waiver cases. The motion calls the post-approval review the "Review and Override Policy". Erin decides whether this belongs on News; the court has not ruled.
 
+
+### State Department page (uploaded 10 December 2026)
+
+"Immigrant Visa Processing Updates for Nationalities at High Risk of U.S. Public Benefits Reliance", published and last updated 28 August 2026. It says the 75-country pause, effective 21 January 2026, ended on 21 August 2026 under the court's order in *CLINIC v. Rubio*. The printout carries no URL, so it does not show whether this is the page `/public-charge/sources` cites as "Preventing Public Benefits Reliance, 26 February 2026". The citation stays as it is until someone opens the link.
+
+### Applied 10 December 2026
+
+Erin approved R1, S1, S2, S3, CP1, E1, Q1 (generalize the condition and job field) and PC5. S1 also covers the two "supervisor review" mentions on `/public-charge/questions`; the existing corrections entry `c-2026-12-10-manager-review` now names all three pages. The eight child pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. The style test needs the reviewed date on or before the updated date, so sponsors, statement and template also show "Last updated 10 December 2026". `/guide/interview/reinterview` adds the court's refusal to order the pre-training procedures (ECF 150).
+
 ### Batch 2 summary
 
 | ID | Page | Type | Change |
