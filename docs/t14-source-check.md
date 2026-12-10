@@ -251,3 +251,7 @@ The pages get "Last reviewed" once Erin signs off. Claims on uscis.gov, ssa.gov,
 1. I apply the approved fixes.
 2. I stamp "Last reviewed" with the sign-off date on the hub, and take it off `NO_REVIEW_DATE_YET`.
 3. Batch 2 is the eight public charge child pages.
+
+### Batch 3 applied 10 December 2026
+
+Erin approved P1, P2, EP1 and AB1, and confirmed Nikki agreed to be named (AB2: no change). The preclearance entry reads "Airports in Ireland, Canada, Abu Dhabi and elsewhere". The five pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. About and the editorial policy gain a one-line page history; the privacy page records the change under "Changes to this policy", which now carries `id="page-history"`. Funding moves its "Last updated" date to 10 December so the reviewed date does not follow it.
