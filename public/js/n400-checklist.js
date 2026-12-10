@@ -29,7 +29,7 @@
       ['b10', 'Men: check Selective Service registration', 'Required if you lived in the US as a permanent resident at any time between ages 18 and 25. Check at ' + link('https://www.sss.gov/verify/', 'sss.gov/verify') + '.'],
       ['b11', 'Get certified court records for any arrest, citation or charge', 'From the court and police in every place it happened, even if the record was sealed or expunged.'],
       ['b12', 'Copy your green card, front and back', 'Required with every N-400.'],
-      ['b13', 'Decide between online and paper filing', 'Online costs $710 and gives you live case updates. The $380 reduced fee and the I-912 fee waiver need a paper filing. A proposed rule would raise the fee and end both: see <a href="/naturalization#fee">fee changes</a>.'],
+      ['b13', 'Decide between online and paper filing', 'Online costs $710 and gives you live case updates. The $380 reduced fee and the I-912 fee waiver need a paper filing. A proposed rule would raise the fee and end both: see <a href="/naturalization/file-n400#fee">fee changes</a>.'],
       ['b15', 'Arrange English translations of any document not in English', 'Each needs a full translation and the translator\'s signed statement that it is complete and accurate. Anyone fluent except you can translate.'],
       ['b16', 'If you pay child support, or have children who do not live with you, gather proof of support', 'The support order and records of payment: canceled checks, receipts, court or agency payment records, or wage garnishment. Failing to support dependents can count against good moral character.'],
       ['b14', 'Create a USCIS online account', 'At ' + link('https://my.uscis.gov/', 'my.uscis.gov') + '. You also need it for address changes and notices.'],

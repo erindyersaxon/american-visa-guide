@@ -79,9 +79,9 @@ Erin accepted every recommendation on 8 December 2026. `test/style-decisions.tes
 
 | ID | Status | Task | Evidence | Size |
 |---|---|---|---|---|
-| T11 | todo | Apply the `/guide` hub review to `/interview`, `/public-charge`, `/naturalization`, `/tools` and `/data`: each lists its pages in order with one line each, and drops figures kept on another page. | `/guide` done in #314 | M |
+| T11 | done | Hubs against the `/guide` pattern, audited in `docs/t11-hub-review.md`. `/interview` closed in #351. `/data` lists `/data/how-long`; `/tools` cards are one sentence each; `/naturalization` drops the UK-born figures and moves the fee details to `/naturalization/file-n400#fee`. | `/guide` done in #314 | M |
 | T12 | done | The interview-letter status stays on `/data`, where `public/js/data-status.js` builds it from the snapshot. The homepage Stage 3 line keeps "DQ to letter averaged 77 days" and links to it (`/data#data-status`) in place of its own hand-written sentence. | `public/data.html`, `public/index.html` | S |
-| T13 | todo | `/public-charge` hub runs 2,829 words with 20 inline styles; check it against the hub pattern once T4 lands. | Audit | S |
+| T13 | done | `/public-charge` kept as an article hub (option a in `docs/t11-hub-review.md`): its factors, risks, benefits and submission sections appear on no other page. The "Then do these four things" list is gone. Revisit a split with T8. | Audit | S |
 
 ### Phase 5: dates and review
 
