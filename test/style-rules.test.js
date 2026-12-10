@@ -119,9 +119,8 @@ test('(g) no bold label on its own line introduces a list', () => {
 // most; a callout box counts as its own section. A bold label ending in a colon
 // or a question mark (a Q&A) is a label, not a sentence. Templates, block
 // quotes, quoted emails (.email-mock), email templates (pre[data-template]),
-// template folds, history lines and history folds are left out. T20 works
-// through the list in nine batches; batches 1 to 4 cleared the guide, batch 5
-// public charge, batch 6 /life, batch 7 the tools and batch 8 naturalization.
+// template folds, history lines and history folds are left out. T20 brought
+// every page into line in nine batches, so the rule now holds on every page.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
@@ -149,23 +148,8 @@ function copyBreak(p) {
   }
   return null;
 }
-const COPY_PASS_YET = [
-  'about/editorial-policy.html',
-  'data/dashboard.html',
-  'data/escalations.html',
-  'data/family-visas.html',
-  'data/how-long.html',
-  'data/i130-us.html',
-  'data/interview-letters.html',
-  'data/methodology.html',
-  'data/tracker-vs-uscis.html',
-  'data/uk-born.html',
-  'data/wait-times.html',
-  'privacy.html',
-];
-
 holdsRule('(h) copy rules: paragraph length, pointers, openers, Please, bold', content,
-  copyBreak, COPY_PASS_YET);
+  copyBreak, []);
 
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
