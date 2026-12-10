@@ -117,7 +117,7 @@ test('(g) no bold label on its own line introduces a list', () => {
 // links instead of "below" or "above", no "This page covers" openers, "Please"
 // or "Note:" once per page at most, and one bold first sentence per section at
 // most. Templates, block quotes and history lines are left out. T20 works
-// through the list in nine batches; batch 1 cleared the delay pages.
+// through the list in nine batches; batches 1 and 2 cleared the delay and Stage 1 pages.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
@@ -160,13 +160,6 @@ const COPY_PASS_YET = [
   'guide/after-interview.html',
   'guide/before-you-leave.html',
   'guide/domicile.html',
-  'guide/i130.html',
-  'guide/i130/evidence.html',
-  'guide/i130/filing.html',
-  'guide/i130/mistakes-and-denials.html',
-  'guide/i130/petitioner-interview.html',
-  'guide/i130/rfe.html',
-  'guide/i130/while-you-wait.html',
   'guide/interview-letter.html',
   'guide/interview/on-the-day.html',
   'guide/interview/prepare.html',
