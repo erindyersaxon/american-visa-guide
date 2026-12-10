@@ -168,3 +168,14 @@ Pages: `/guide/delayed-i130`, `/guide/delayed-i130/mandamus`, `/guide/after-inte
 - Test (h) in `test/style-rules.test.js` holds finished pages to the rules. `COPY_PASS_YET` lists the 81 pages still to do and only shrinks.
 
 Held back for you: "Delay complaints still routinely include it as background" keeps "routinely", because the word carries the frequency claim.
+
+### Batch 2: Stage 1 (10 December 2026)
+
+Pages: `/guide/i130`, `/guide/i130/evidence`, `/guide/i130/filing`, `/guide/i130/while-you-wait`, `/guide/i130/rfe`, `/guide/i130/petitioner-interview`, `/guide/i130/mistakes-and-denials`.
+
+- Split 34 paragraphs over 60 words. On `/guide/i130`, "You may travel with the beneficiary" became "You may travel together" to bring the lapsed-domicile note under 60 words.
+- Replaced 11 uses of "below" or "above" with links, step numbers or names. On `/guide/i130/while-you-wait`, "use the other checks below" pointed at checks that sit higher on the page; the sentence now names them (the field office locator and Emma). The image alt text "circled below the submission date" on `/guide/i130/filing` describes the screenshot and stays.
+- Replaced the "This page explains" opener on `/guide/i130/rfe` with links to the two sections, and "This section covers British citizens" on `/guide/i130/while-you-wait` with a plain sentence.
+- Bold: on `/guide/i130/petitioner-interview`, six lead-in sentences lost their bold and "Do not miss it." keeps it. On `/guide/i130/while-you-wait`, four lost their bold and "Do not work while you visit, even informally." keeps it. On `/guide/i130/rfe`, "If you filed online," and "If you filed on paper," lost their bold.
+- Kept: the "Please try again" USCIS error message on `/guide/i130/rfe` and the "PLEASE ATTACH" file label on `/guide/i130/filing`, which are quoted text.
+- Each page has a history line and "Last updated 10 December 2026". Four pages had no history line; they now have one with the "What changed" link.
