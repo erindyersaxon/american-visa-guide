@@ -357,6 +357,11 @@ Pages: `/tools/relationship-evidence` and its nine example pages, `/tools/i864-h
 ### Not checked
 
 - 9 FAM 601.14 and 601.14-2, 1 USCIS-PM E.6(B), 6 USCIS-PM B.6, 7 USCIS-PM A.4(B)(3) quotes.
-- The I-864P 125% figures for Alaska and Hawaii, which the page says USCIS rounds.
 - CBP I-94 history covering 10 years.
 - The "12 months of business bank statements, commonly requested by NVC" line, which the tool already labels as practice, not a rule.
+
+### Sources Erin supplied, 10 December 2026
+
+- **USCIS I-864P page** (effective 1 March 2026, last reviewed 27 February 2026): every 100% and 125% figure in the household tool matches, including the rounded 125% figures for Alaska ($33,813 for 2, +$8,875 each) and Hawaii ($31,113 for 2, +$8,163 each). The I-864 worksheet's table for the 48 states matches too.
+- **9 FAM 302.8** (CT:VISA-2079, 25 September 2024): it says an I-864 that is properly filed and not fraudulent is "normally sufficient", and it sends officers to 9 FAM 601.14 for how to review one. It does not give the asset multiple.
+- **AS1 stays open.** Neither source says whether the asset shortfall is measured against 100% or 125% of the guidelines. 9 FAM 601.14 covers assets; I have not seen it.
