@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210t6">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -115,7 +115,7 @@
 <!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
-  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
 
@@ -179,7 +179,7 @@
 
         </div>
 
-        <p class="metrics-note" style="margin-top: var(--space-4);">
+        <p class="metrics-note dsx-mt-4">
           <strong>Updated 7 December 2026. NVC figures as of 7 December 2026.</strong>
         </p>
       </div>
@@ -220,54 +220,54 @@
           <p class="section-hd__sub">Pick a date to estimate the next milestone from median community timelines.</p>
         </div>
 
-        <div style="background: rgba(127,29,29, 0.08); border: 1px solid rgba(127,29,29, 0.25); border-radius: 8px; padding: var(--space-4); margin-bottom: var(--space-6); font-size: var(--text-sm); color: color-mix(in srgb, var(--color-ink) 75%, transparent);">
-          <strong style="color: var(--color-text);">Predictions, not guarantees!</strong> Your case may differ. Use these for ballpark planning only.
+        <div class="calc-warning">
+          <strong>Predictions, not guarantees!</strong> Your case may differ. Use these for ballpark planning only.
         </div>
 
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-6);">
+        <div class="calc-grid">
 
           <!-- DQ to Interview Calculator: out of order while Interview Letters are paused -->
-          <div aria-disabled="true" style="background: var(--color-bg-alt); border: 1px dashed var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); opacity: 0.6; filter: grayscale(1);">
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4);">
-              <h3 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0;">DQ to interview</h3>
-              <span style="font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm, 0.25rem); color: var(--color-text-secondary);">Out of order</span>
+          <div class="calc-card calc-card--off" aria-disabled="true">
+            <div class="calc-card__head">
+              <h3 class="calc-card__title">DQ to interview</h3>
+              <span class="calc-card__badge">Out of order</span>
             </div>
-            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">This calculator projected interview dates from historical Interview Letter drops. The embassy has stopped issuing ILs, so those patterns no longer predict anything. It returns once ILs resume and a new pattern emerges.</p>
+            <p class="calc-card__desc">This calculator projected interview dates from historical Interview Letter drops. The embassy has stopped issuing ILs, so those patterns no longer predict anything. It returns once ILs resume and a new pattern emerges.</p>
 
-            <label for="dq-date" style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Documentarily Qualified (DQ) date</label>
-            <input type="date" id="dq-date" data-clarity-mask="True" disabled style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4); cursor: not-allowed;">
+            <label class="calc-label" for="dq-date">Documentarily Qualified (DQ) date</label>
+            <input class="calc-field" type="date" id="dq-date" data-clarity-mask="True" disabled>
 
-            <button type="button" disabled style="width: 100%; padding: 10px; background: var(--color-text-secondary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: not-allowed;">Out of order</button>
+            <button class="calc-btn calc-btn--off" type="button" disabled>Out of order</button>
           </div>
 
           <!-- Interview to Passport Calculator -->
-          <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6);">
-            <h3 style="font-family: var(--font-display); font-size: 16px; font-weight: 700; margin-bottom: var(--space-4);">Interview to passport</h3>
-            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4);">When will I get my passport? Uses the passport return times in the snapshot.</p>
+          <div class="calc-card">
+            <h3 class="calc-card__title calc-card__title--gap">Interview to passport</h3>
+            <p class="calc-card__desc">When will I get my passport? Uses the passport return times in the snapshot.</p>
 
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Interview date</label>
-            <input type="date" id="interview-date" data-clarity-mask="True" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
+            <label class="calc-label" for="interview-date">Interview date</label>
+            <input class="calc-field" type="date" id="interview-date" data-clarity-mask="True">
 
-            <label style="display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2);">Delivery method</label>
-            <select id="delivery-method" style="width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size:16px; margin-bottom: var(--space-4);">
+            <label class="calc-label" for="delivery-method">Delivery method</label>
+            <select class="calc-field" id="delivery-method">
               <option value="">Select method…</option>
               <option value="Pickup">Mail Boxes Etc (MBE) pickup</option>
               <option value="Mail">Home delivery (mail)</option>
             </select>
 
-            <button onclick="calculateInterviewToPassport()" style="width: 100%; padding: 10px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: var(--space-4);">Calculate</button>
+            <button class="calc-btn" onclick="calculateInterviewToPassport()">Calculate</button>
 
-            <div id="passport-result" data-clarity-mask="True" style="display: none; padding: var(--space-4); background: rgba(79, 133, 115, 0.08); border-radius: 6px; border-left: 3px solid var(--color-primary);">
-              <div style="font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: 6px;">Expected passport arrival</div>
-              <div style="font-size: 18px; font-weight: 700; color: var(--color-text); margin-bottom: var(--space-3);" id="passport-date"></div>
-              <div style="color: var(--color-text-secondary);" id="passport-range"></div>
-              <div style="color: var(--color-text-secondary); margin-top: 8px;" id="passport-confidence"></div>
+            <div class="calc-result" id="passport-result" data-clarity-mask="True">
+              <div class="calc-result__label">Expected passport arrival</div>
+              <div class="calc-result__date" id="passport-date"></div>
+              <div class="calc-result__sub" id="passport-range"></div>
+              <div class="calc-result__sub calc-result__sub--gap" id="passport-confidence"></div>
             </div>
           </div>
 
         </div>
 
-        <p style="margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-secondary); font-style: italic; text-align: center;">Please don't sue Erin. This is about numbers, not magic balls, and I am too poor to be held liable for playing with data and having you take it as a promise </p>
+        <p class="calc-disclaimer">Please don't sue Erin. This is about numbers, not magic balls, and I am too poor to be held liable for playing with data and having you take it as a promise </p>
       </div>
     </section>
 

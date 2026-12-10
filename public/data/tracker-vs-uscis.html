@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210t6">
   <link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
@@ -27,45 +27,6 @@
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">
 <script src="/js/section-nav.js?v=20261210noid" data-section="data" defer></script>
-  <style>
-  /* Tracker vs USCIS comparison, scoped to .tvu so it can't restyle the site.
-     The charts are drawn by js/av-charts.js, the dashboard's renderers, from
-     the snapshot at the foot of the page; their styles are in av-charts.css. */
-  .tvu{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
-    --tracker:var(--members);--font-display:var(--font-heading);
-    color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
-  .tvu-header{display:flex;flex-direction:column;gap:12px}
-  .dsx-h1 em{color:var(--members);font-style:italic;font-weight:500}
-  .tvu h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
-  .tvu p{margin:0;max-width:80ch}
-  .tvu .lede{font-size:18px;color:var(--ink-2)}
-  .tvu .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-  .tvu .stat{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
-  .tvu .stat b{font-family:var(--font-display);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
-  .tvu .stat .label{font-size:15px;font-weight:500;color:var(--ink)}
-  .tvu .stat .help{font-size:14px;color:var(--muted);line-height:1.5}
-  .tvu #quarter-table h2{font-family:var(--font-display)}
-  .tvu #table-quarters td:nth-child(2),.tvu #table-quarters th:nth-child(2){text-align:right}
-  .tvu .qsub{display:block;font-size:12px;color:var(--muted)}
-  .tvu section{display:flex;flex-direction:column;gap:16px}
-  .tvu .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-  .tvu .note{font-size:14px;color:var(--muted)}
-  .tvu .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
-  .tvu .callout strong{color:var(--ink)}
-  .tvu details{font-size:14px}
-  .tvu summary{cursor:pointer;color:var(--ink-2);font-weight:500}
-  .tvu .tablewrap{overflow-x:auto;margin-top:8px}
-  .tvu table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
-  .tvu th,.tvu td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  .tvu th:first-child,.tvu td:first-child{text-align:left}
-  .tvu th{color:var(--muted);font-weight:500;font-size:13px}
-  .tvu ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
-  .tvu a{color:var(--tracker)}
-  .tvu .av-chart{margin-top:0}
-  .tvu .sources li{font-size:14px;color:var(--ink-2)}
-  .tvu footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  </style>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
 {
@@ -187,7 +148,7 @@
 <!-- /fair:jsonld -->
 </head>
 <body class="has-snav">
-  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
 
@@ -217,7 +178,7 @@
     <div class="stat"><b>Under 3%</b><span class="label">of London spouse visas reported to the tracker</span><span class="help">In any month through February 2026. The tracker is a small sample, but a small sample can still be typical.</span></div>
   </div>
   <div class="card" id="quarter-table">
-    <h2 style="font-size:20px">Typical wait, quarter by quarter</h2>
+    <h2>Typical wait, quarter by quarter</h2>
     <div class="tablewrap"><table id="table-quarters">
       <thead><tr><th>Approved in</th><th>Members</th><th>Our members' typical wait</th><th>USCIS typical wait</th><th>Difference</th></tr></thead>
       <tbody></tbody>

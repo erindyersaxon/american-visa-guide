@@ -56,13 +56,6 @@
 .dsx-source { font: 400 15px/1.5 var(--font-ui); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }
 
 /* ---------- Part 2: data page styles (moved from data.html) ---------- */
-    /* Accessibility: Skip link */
-    .skip-to-main:focus {
-      top: 0 !important;
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-
     /* Accessibility: Focus indicators */
     *:focus-visible {
       outline: 2px solid var(--color-primary);
@@ -99,7 +92,7 @@
     .skel--narrow { width: 30%; }
     .skel--val    { height: 2.25rem; width: 5.5rem; }
     .skel--chip   { height: 1.5rem; width: 5rem; border-radius: var(--radius-sm, 0.25rem); }
-    .skel--row    { height: 2.25rem; width: 100%; }
+    .skel--row    { display: block; height: 2.25rem; width: 100%; }
 
     /* Status banner */
     .il-banner {
@@ -419,3 +412,133 @@ body main li,
 body main dd {
   max-width: 80ch;
 }
+
+/* ---------- Part 3: page styles moved from the pages (T6) ---------- */
+/* /data/tracker-vs-uscis */
+/* Tracker vs USCIS comparison, scoped to .tvu so it can't restyle the site.
+   The charts are drawn by js/av-charts.js, the dashboard's renderers, from
+   the snapshot at the foot of the page; their styles are in av-charts.css. */
+.tvu{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
+  --tracker:var(--members);--font-display:var(--font-heading);
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
+.tvu-header{display:flex;flex-direction:column;gap:12px}
+.dsx-h1 em{color:var(--members);font-style:italic;font-weight:500}
+.tvu h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
+.tvu p{margin:0;max-width:80ch}
+.tvu .lede{font-size:18px;color:var(--ink-2)}
+.tvu .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.tvu .stat{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.tvu .stat b{font-family:var(--font-display);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.tvu .stat .label{font-size:15px;font-weight:500;color:var(--ink)}
+.tvu .stat .help{font-size:14px;color:var(--muted);line-height:1.5}
+.tvu #quarter-table h2{font-family:var(--font-display)}
+.tvu #table-quarters td:nth-child(2),.tvu #table-quarters th:nth-child(2){text-align:right}
+.tvu .qsub{display:block;font-size:12px;color:var(--muted)}
+.tvu section{display:flex;flex-direction:column;gap:16px}
+.tvu .card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 16px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.tvu .note{font-size:14px;color:var(--muted)}
+.tvu .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+.tvu .callout strong{color:var(--ink)}
+.tvu details{font-size:14px}
+.tvu summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+.tvu .tablewrap{overflow-x:auto;margin-top:8px}
+.tvu table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.tvu th,.tvu td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.tvu th:first-child,.tvu td:first-child{text-align:left}
+.tvu th{color:var(--muted);font-weight:500;font-size:13px}
+.tvu ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.tvu a{color:var(--tracker)}
+.tvu .av-chart{margin-top:0}
+.tvu .sources li{font-size:14px;color:var(--ink-2)}
+.tvu footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+@media (prefers-reduced-motion:reduce){.tvu *,.esc *{transition:none!important}}
+
+/* /data/escalations */
+/* Escalations page, scoped to .esc. Charts come from the shared chart script; the steps are
+   ordinal (none to lawsuit), so they use the --members-1 to -4 teal scale. */
+.esc{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
+  --accent:var(--members);--font-display:var(--font-heading);
+  color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
+.esc h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
+.esc h3{font-size:16px;font-weight:600;margin:0}
+.esc p{margin:0;max-width:80ch}
+.esc .lede{font-size:18px;color:var(--ink-2)}
+.esc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.esc .stat{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
+.esc .stat b{font-family:var(--font-display);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
+.esc .stat .label{font-size:15px;font-weight:500}
+.esc .stat .help{font-size:14px;color:var(--muted);line-height:1.5}
+.esc section{display:flex;flex-direction:column;gap:16px}
+.esc .note{font-size:14px;color:var(--muted)}
+.esc .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
+.esc .callout strong{color:var(--ink)}
+.esc details{font-size:14px}
+.esc summary{cursor:pointer;color:var(--ink-2);font-weight:500}
+.esc .tablewrap{overflow-x:auto;margin-top:8px}
+.esc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+.esc th,.esc td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.esc th:first-child,.esc td:first-child{text-align:left}
+.esc th{color:var(--muted);font-weight:500;font-size:13px}
+.esc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
+.esc a{color:var(--accent)}
+.esc .sources li{font-size:14px;color:var(--ink-2)}
+.esc dl.terms{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;font-size:15px;max-width:80ch}
+.esc dl.terms dt{font-weight:600}
+.esc dl.terms dd{margin:0;color:var(--ink-2)}
+@media (max-width:560px){.esc dl.terms{grid-template-columns:1fr}.esc dl.terms dd{margin-bottom:6px}}
+
+/* /data/methodology */
+/* Readable measure and spacing for the methods text */
+.dmeth .content-section h2 { margin: 0 0 12px; }
+.dmeth .content-section p, .dmeth .content-section li { max-width: 80ch; line-height: 1.6; overflow-wrap: anywhere; }
+.dmeth .content-section p { margin: 0 0 16px; }
+/* The site resets list-style to none. Put bullets and numbers back here:
+   they show the reader where each point starts, and Safari/VoiceOver only
+   announces "list, 5 items" when a list keeps its markers. */
+.dmeth .content-section ul, .dmeth .content-section ol { padding-left: 1.5rem; margin: 0 0 20px; }
+.dmeth .content-section ul { list-style: disc outside; }
+.dmeth .content-section ol { list-style: decimal outside; }
+.dmeth .content-section li { display: list-item; margin-bottom: 10px; padding-left: 4px; }
+.dmeth .content-section li::marker { color: #0F5E66; font-weight: 700; }
+.dmeth .in-short { background: #EEF1F5; border-radius: 10px; padding: 16px 20px 4px; margin-bottom: 8px; }
+.dmeth .in-short h2 { font-size: 20px; }
+/* The sources table scrolls inside its own box on small screens instead of
+   widening the page (WCAG 1.4.10 Reflow). */
+.dmeth .table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; margin: 0 0 16px; }
+.dmeth .table-wrap:focus-visible { outline: 3px solid #0F5E66; outline-offset: 2px; }
+.dmeth table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 16px; }
+.dmeth caption { text-align: left; font-weight: 600; padding: 0 0 8px; }
+.dmeth th, .dmeth td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--color-border-mid); }
+
+/* Spacing that was inline on the topic pages */
+.dsx-mt-4 { margin-top: var(--space-4); }
+.dsx-mt-5 { margin-top: var(--space-5); }
+.dsx-mb-3 { margin-bottom: var(--space-3); }
+.dsx-mb-5 { margin-bottom: var(--space-5); }
+.dsx-m-0 { margin: 0; }
+.trend-note--lead { margin-top: 0; margin-bottom: var(--space-6); }
+.tvu #quarter-table h2 { font-size: 20px; }
+#steps-card { margin-top: var(--cds-gap-md); }
+
+/* /data/wait-times calculators (were inline styles) */
+.calc-warning { background: rgba(127,29,29, 0.08); border: 1px solid rgba(127,29,29, 0.25); border-radius: 8px; padding: var(--space-4); margin-bottom: var(--space-6); font-size: var(--text-sm); color: color-mix(in srgb, var(--color-ink) 75%, transparent); }
+.calc-warning strong { color: var(--color-text); }
+.calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: var(--space-6); }
+.calc-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: var(--space-6); }
+.calc-card--off { background: var(--color-bg-alt); border-style: dashed; opacity: 0.6; filter: grayscale(1); }
+.calc-card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.calc-card__title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0; }
+.calc-card__title--gap { margin-bottom: var(--space-4); }
+.calc-card__badge { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 8px; border: 1px solid var(--color-border); border-radius: var(--radius-sm, 0.25rem); color: var(--color-text-secondary); }
+.calc-card__desc { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+.calc-label { display: block; font-size: var(--text-sm); font-weight: 500; margin-bottom: var(--space-2); }
+.calc-field { width: 100%; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 6px; font-size: 16px; margin-bottom: var(--space-4); }
+.calc-field:disabled { cursor: not-allowed; }
+.calc-btn { width: 100%; padding: 10px; background: var(--color-primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; margin-bottom: var(--space-4); }
+.calc-btn--off { background: var(--color-text-secondary); cursor: not-allowed; margin-bottom: 0; }
+.calc-result { display: none; padding: var(--space-4); background: rgba(79, 133, 115, 0.08); border-radius: 6px; border-left: 3px solid var(--color-primary); }
+.calc-result__label { font-size: var(--text-sm); color: var(--color-text-secondary); margin-bottom: 6px; }
+.calc-result__date { font-size: 18px; font-weight: 700; color: var(--color-text); margin-bottom: var(--space-3); }
+.calc-result__sub { color: var(--color-text-secondary); }
+.calc-result__sub--gap { margin-top: 8px; }
+.calc-disclaimer { margin-top: var(--space-6); font-size: var(--text-sm); color: var(--color-text-secondary); font-style: italic; text-align: center; }

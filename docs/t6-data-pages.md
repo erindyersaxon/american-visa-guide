@@ -17,3 +17,11 @@ The task as written: move the data pages onto the `guide-article` header and dat
 ## Recommendation
 
 (b). The reader-facing goal of T6 (one look, dates under the H1, left sidebar) is already met; (a) changes markup for no visible gain and undoes a heading size you settled in the data critique. (b) clears the inline styles, which is the part that still costs maintenance.
+
+## Applied 10 December 2026 (option b)
+
+- Skip link: the 10 topic pages use the shared `skip-link` class from `nav.css` in place of an inline-styled `skip-to-main`. The old focus rule left `data-section.css`. The test that checked it now checks every data page uses `skip-link` and that `nav.css` shows it on focus.
+- Inline styles: 0 left on the data pages (57 before). Spacing uses `dsx-mt-4`, `dsx-mt-5`, `dsx-mb-3`, `dsx-mb-5`, `dsx-m-0` and `trend-note--lead`; the skeleton rows take `display: block` from `.skel--row`; the wait-times calculators use `calc-*` classes. The two passport calculator labels gain `for` attributes.
+- Style blocks: the escalations, methodology and tracker-vs-uscis blocks moved to `data-section.css` (Part 3), still scoped to `.esc`, `.dmeth` and `.tvu`. The duplicate `.dsx-h1 em` rule went, and the reduced-motion rule now covers `.tvu` and `.esc` only, not the whole page.
+- `data-section.css?v=20261210t6` on all 11 pages that load it.
+- Checks: full-page screenshots of all 12 data pages at 1280px and 390px match `main` pixel for pixel. The passport calculator returns a result; the skip link appears on the first Tab.
