@@ -50,3 +50,13 @@ How:
 ## Also found
 
 `test/homepage.test.js` "stage lines carry the agreed wording" (#273) has failed since the 7 December data update. The test expects "74 days (as of 30 November 2026)"; the home page now says "as of 7 December 2026", and the figure is still 74 days. The test could check for the wording with any as-of date. That fix would clear one of the two baseline failures; the other (`workbook-build`) fails because `exceljs` is not installed here.
+
+## Applied (10 December 2026)
+
+Erin approved the 12, kept both method notes folded, and asked for the test fix.
+
+- **Guide:** the 5 domicile notes are now `<p class="topic-more">` paragraphs led by the condition in bold. `stage.css` drops the `summary` rules (`?v=20261210t10` on 44 pages). The workbook text for these rows is unchanged, because the extractor already joined summary and detail with a colon.
+- **Public charge:** the 7 blocks are headings that keep their ids. Heading levels follow the page outline, so "Who counts as a dependent" is an H3 under "The five factors" and the other six are H2s: evidence and questions have no H2 to sit under, and the sponsor summaries were H2s already. An H3 there would skip a level and fail test (b). The six H2s now appear in the "On this page" rail.
+- **History:** a line on guide i130, nvc, interview-letter and after-interview, which also adds "What changed" to their date lines; a sentence on guide waiting; one entry on the public charge overview, whose history covers the section.
+- **Tests:** (f) in `test/style-rules.test.js` fails on a fold of any other kind (checked by restoring the old `guide/nvc.html`). `test/homepage.test.js` #273 accepts any figure and as-of date. `test/fixtures/stage-ids.json` adds the 4 new `page-history` ids.
+- `npm test`: 579 pass, 1 skipped, 1 fails. The failure is `workbook-build`, which needs `exceljs` and failed before this change.

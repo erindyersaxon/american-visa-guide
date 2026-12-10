@@ -746,14 +746,8 @@
   /* In the key sentence the labels sit inline, in the same style */
   .topic-key { font-size: 16px; margin: 0 0 12px; }
   .topic-key .topic { display: inline; margin: 0; }
-  .topic-more { margin-top: 6px; }
-  .topic-more summary {
-    cursor: pointer;
-    font-weight: 600;
-    color: var(--accent);
-  }
-  .topic-more summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .topic-more p { margin: 6px 0 0; }
+  /* A condition that applies to some readers, led by the condition in bold */
+  .topic-more { margin: 6px 0 0; }
 
   .stage-verify { margin: 8px 0 32px; }
   .stage-verify .checklist { margin-top: 0; }
