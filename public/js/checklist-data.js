@@ -1778,7 +1778,7 @@ var AVG_DOCS = {
    "need": {
     "move": "cond"
    },
-   "note": "Your DVLA driving record and a no-claims letter from your insurer, gathered before you leave. Both can lower US car insurance. See <a href=\"/life#life_2a\">your UK driving record</a>.",
+   "note": "Your DVLA driving record and a no-claims letter from your insurer, gathered before you leave. Both can lower US car insurance. See <a href=\"/life/first-year#life_2a\">your UK driving record</a>.",
    "items": []
   },
   {

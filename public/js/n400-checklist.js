@@ -64,7 +64,7 @@
       ['o3', 'Apply for a US passport', 'Using Form DS-11 and your original naturalization certificate. See ' + link('https://travel.state.gov/content/travel/en/passports.html', 'travel.state.gov') + '.'],
       ['o4', 'Update your Social Security record', 'So employers can verify your citizenship. See ' + link('https://www.ssa.gov/', 'ssa.gov') + '.'],
       ['o5', 'Register to vote', 'At ' + link('https://vote.gov/', 'vote.gov') + '.'],
-      ['o6', 'Check your children\'s status', 'Your biological or adopted children under 18 who are permanent residents living with you may become citizens automatically. Stepchildren do not. See <a href="/life#life-cca">Child Citizenship Act</a>.'],
+      ['o6', 'Check your children\'s status', 'Your biological or adopted children under 18 who are permanent residents living with you may become citizens automatically. Stepchildren do not. See <a href="/life/citizenship#life-cca">Child Citizenship Act</a>.'],
       ['o7', 'Check whether your other country allows dual nationality', 'The UK does. ' + link('https://www.gov.uk/dual-citizenship', '[GOV.UK: Dual citizenship]')],
     ]},
   ];

@@ -50,7 +50,7 @@
       "source": "USCIS Policy Alert PA-2026-19",
       "title": "USCIS restates the 10-day change of address rule and drops the blanket ESTA exemption",
       "url": "https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20261209-ChangeOfAddress.pdf",
-      "note": "On 9 December USCIS rewrote the Policy Manual chapter on changes of address, effective 8 January 2027. The 10-day rule has not changed for green card holders: report every move, online or on Form AR-11. USCIS now spells out the penalties and says it ignores addresses that reach it through USPS mail forwarding. See [report every move to USCIS](/life#life-address).",
+      "note": "On 9 December USCIS rewrote the Policy Manual chapter on changes of address, effective 8 January 2027. The 10-day rule has not changed for green card holders: report every move, online or on Form AR-11. USCIS now spells out the penalties and says it ignores addresses that reach it through USPS mail forwarding. See [report every move to USCIS](/life/first-30-days#life-address).",
       "points": [
         {
           "label": "Penalties",

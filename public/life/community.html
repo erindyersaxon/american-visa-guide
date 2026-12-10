@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script src="/js/consent.js?v=20261202d" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
+    <title>Find your people | American Visa Guide</title>
+    <meta name="description" content="Regional Signal groups for London members who have moved to the US, with community data: where members settled, where they entered the US, and how long their green cards and SSN cards took." />
+    <link rel="canonical" href="https://www.americanvisaguide.com/life/community" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
+    <link rel="stylesheet" href="/css/article-base.css?v=20261202d" />
+    <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
+    <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
+  <script src="/js/nav.js?v=20261210noid" defer></script>
+  <link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">
+  <script src="/js/section-nav.js?v=20261210t8" data-section="life" defer></script>
+<link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
+<link rel="stylesheet" href="/css/life.css?v=20261210t8">
+<link rel="stylesheet" href="/css/readability.css?v=20261208white2">
+</head>
+  <body class="has-snav has-srail">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <nav role="navigation" aria-label="Main navigation"></nav>
+
+<div id="tooltip">
+  <div class="tt-name" id="tt-name"></div>
+  <div class="tt-count" id="tt-count"></div>
+  <div class="tt-label" id="tt-label"></div>
+</div>
+
+    <main data-pagefind-body class="page-wrap guide-article" id="main">
+          <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/life">Life in the USA</a></li><li aria-current="page">Find your people</li></ol></nav>
+          <header class="article-header">
+            <h1 id="community">Find your people</h1>
+            <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+          </header>
+
+          <div class="people-card">
+          <p>London members have set up regional Signal groups for support after you arrive. These are independent community groups, not run by American Visa Guide or any official organization. Signal means you do not share your phone number until you choose to.</p>
+          <ul class="chat-grid" data-no-glossary>
+          <li data-states="California"><a href="https://signal.group/#CjQKIMD2fQH9iv1HR2L57E2sclJ7498TcZ6Q2ZObsYL6ymjOEhBGFKb1VkTZxsge0bF-MJhJ" target="_blank" rel="noopener noreferrer"><span class="chat-region">California</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="North Carolina|South Carolina|Georgia|Florida"><a href="https://signal.group/#CjQKIBXiKQ7zWgazmTdn3b33-w0ya-3KAHgiFS8scmVa7V05EhABwIKm4syq28-6gELecrWt" target="_blank" rel="noopener noreferrer"><span class="chat-region">Coastal Southeast (NC, SC, GA, FL)</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="District of Columbia|Maryland|Virginia|West Virginia|Delaware"><a href="https://signal.group/#CjQKIEj1_o5mzvCgWCHgFECzQ7LBqilYEWkTa3rw_jzyAHKkEhDQJEoEF6xdRxwYGN1WOXW-" target="_blank" rel="noopener noreferrer"><span class="chat-region">In &amp; Around DC (DC, MD, VA, WV, DE)</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="Massachusetts|Maine|New Hampshire|Vermont|Rhode Island"><a href="https://signal.group/#CjQKIAeyhYHSb9I170b611Yq0FNRgtnKc3Bfupk6UKoCUYlTEhAfGAxB1xjklQvxOhlhUCeM" target="_blank" rel="noopener noreferrer"><span class="chat-region">Massachusetts &amp; New England</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="Illinois|Indiana|Iowa|Kansas|Michigan|Minnesota|Missouri|Nebraska|North Dakota|Ohio|South Dakota|Wisconsin"><a href="https://signal.group/#CjQKIG8DSOU6jVKRi2sbgJaumVuscU3jF9Zvbv8t3lRLvRYnEhB-p5dC27cp_iDcSESkbiku" target="_blank" rel="noopener noreferrer"><span class="chat-region">Midwest (IL, IN, IA, KS, MI, MN, MO, NE, ND, OH, SD, WI)</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="Arizona|Colorado|Idaho|Montana|Nevada|New Mexico|Utah|Wyoming"><a href="https://signal.group/#CjQKIGw6mz_5Tc0oSBuvXRbBYNyn4HUwRfzImBcrgUDTKnpmEhBqxDIqZX38q-MbZkj-BM8q" target="_blank" rel="noopener noreferrer"><span class="chat-region">Mountain West (AZ, CO, ID, MT, NV, NM, UT, WY)</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="Washington|Oregon|Alaska"><a href="https://signal.group/#CjQKICsxtyRWAttZ_jnM2DEKo0TEDli5qCJGi4D403ZljAPsEhCCgzUp_zfpRNVmva_Cfh4P" target="_blank" rel="noopener noreferrer"><span class="chat-region">Pacific Northwest (WA, OR, AK)</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="Texas"><a href="https://signal.group/#CjQKINusxf6JUKFPuHs96JlpArzAuiWk4OFb7NUKlc5xxqJWEhBKrPyOLRdvY_EplNmJwj-L" target="_blank" rel="noopener noreferrer"><span class="chat-region">Texas</span><span class="chat-join">Join on Signal</span></a></li>
+          <li data-states="New York|New Jersey|Connecticut"><a href="https://signal.group/#CjQKID-1DdoWYLsOjrevKwlG8lBX2J8mW7sayAawldSNXZNoEhB_tiPQluoghIABivGa9HJO" target="_blank" rel="noopener noreferrer"><span class="chat-region">Tri-State Area (NY, NJ, CT)</span><span class="chat-join">Join on Signal</span></a></li>
+          </ul>
+          <div class="snap" aria-label="Community snapshot">
+          <div><div class="snap-n" id="snap-members">n/a</div><div class="snap-l">members settled in</div></div>
+          <div><div class="snap-n" id="snap-states">n/a</div><div class="snap-l">states and territories</div></div>
+          <div><div class="snap-n" id="snap-ssn">n/a</div><div class="snap-l" id="snap-ssn-l">median days to SSN card</div></div>
+          <div><div class="snap-n" id="snap-gc">n/a</div><div class="snap-l" id="snap-gc-l">median days to green card</div></div>
+          </div>
+          <div class="people-actions">
+          <a class="people-cta" href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Add your timeline to the community tracker</a>
+          <a href="#community-data">See the map and timelines &darr;</a>
+          </div>
+          </div>
+          <h2 id="community-data">Community data</h2>
+          <p>Where members have settled, where they entered the US, and how long their cards took. Members submit this data themselves.</p>
+          <div class="map-section">
+          <div class="map-header">
+          <div class="map-header-left">
+          <h3 id="settled">Where the community has settled</h3>
+          <p class="data-take" id="map-take">Loading community data&hellip;</p>
+          </div>
+          </div>
+
+          <div class="map-wrap">
+          <svg id="us-map" viewBox="0 0 960 500" role="img" aria-labelledby="map-take"></svg>
+          </div>
+
+          <div class="map-legend" aria-hidden="true">
+          <span class="legend-none"></span><span class="map-legend-label">No members yet</span>
+          <span class="lf-d-inline-flex lf-ai-center lf-gap-6px lf-ws-nowrap lf-ml-12px"><span class="map-legend-label">1</span>
+          <svg class="lf-br-3px lf-ov-hidden" width="160" height="10" id="legend-svg"></svg>
+          <span class="map-legend-label" id="legend-max">n/a</span></span>
+          </div>
+
+          <div class="state-pick">
+          <label for="state-select">Your state</label>
+          <select id="state-select"><option value="">Choose a state</option></select>
+          <div class="state-panel" id="state-panel" aria-live="polite">Tap a state on the map, or choose one here, to see how many members live there and which regional group covers it.</div>
+          </div>
+          <p class="map-source">&ldquo;Did you know?&rdquo; facts use the <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024" target="_blank" rel="noopener noreferrer">Department of Homeland Security yearbook</a> for fiscal year 2024, rounded to the nearest 10. <a href="/data/uk-born">More UK-born figures</a></p>
+
+          <h4 class="rank-h">Members by state</h4>
+          <ol class="rank-bars" id="state-board" data-no-glossary>
+          <li class="rank-empty">Loading&hellip;</li>
+          </ol>
+          <button type="button" class="rank-more" id="state-more" aria-controls="state-board" aria-expanded="false" hidden></button>
+          </div>
+          <div class="map-section lf-mb-40px">
+          <div class="map-header">
+          <div class="map-header-left">
+          <h3 id="airports">Entry airports</h3>
+          <p class="data-take" id="airport-take">Loading community data&hellip;</p>
+          <p>Where members first entered the US and activated their green cards. At a <span class="pc-tag">pre-clearance</span> airport, such as Dublin or Shannon, CBP inspects you before you board, so that airport counts as your port of entry.</p>
+          </div>
+          </div>
+          <ol class="rank-bars" id="airport-board" data-no-glossary>
+          <li class="rank-empty">Loading&hellip;</li>
+          </ol>
+          <button type="button" class="rank-more" id="airport-more" aria-controls="airport-board" aria-expanded="false" hidden></button>
+          </div>
+          <div class="tracker-memo">
+          <span></span>
+          <p>Settled in the US? <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Add your green card and SSN received dates to the community tracker →</a></p>
+          </div>
+          <div class="map-section lf-mb-40px" id="gc-ssn-section">
+          <div class="map-header">
+          <div class="map-header-left">
+          <h3 id="timelines">Green card &amp; SSN timelines: community data</h3>
+          <p>Days from your US entry date until each card arrived. Each figure shows the median, the middle half of reports (the interquartile range, or IQR) and how many members reported it (n). Below 10 reports there is no summary.</p>
+          </div>
+          </div>
+          <div class="lf-d-flex lf-gap-8px lf-mb-20px lf-fw2-wrap lf-ai-center">
+          <span class="lf-fs-14px lf-fw-700 lf-c-muted lf-mr-4px">Filter</span>
+          <button class="tl-btn active" data-f="all" onclick="tlFilter('all',this)">All</button>
+          <button class="tl-btn" data-f="ssn-int" onclick="tlFilter('ssn-int',this)">SSN intervention</button>
+          <button class="tl-btn" data-f="gc-int" onclick="tlFilter('gc-int',this)">GC intervention</button>
+          <button class="tl-btn" data-f="any-int" onclick="tlFilter('any-int',this)">Any intervention</button>
+          <button class="tl-btn" data-f="no-int" onclick="tlFilter('no-int',this)">No intervention</button>
+          </div>
+          <p class="tl-shown" id="tl-shown" aria-live="polite"></p>
+          <div class="lf-d-grid lf-gtc-repeat-auto-fill-minmax-min-200px-100pc- lf-gap-8px lf-mb-24px" id="tl-stats"></div>
+
+          <p class="lf-fs-14px lf-c-muted lf-mt-16px">An intervention is any action beyond waiting: an SSA office visit, a USCIS call, filing Form I-90, a live agent request to trace the card, or a congressional inquiry. Community experience, not official processing times.</p>
+          </div>
+
+          <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: this page was part of the single <a href="/life">Life in the USA</a> page until 10 December 2026, when its text moved here unchanged. The sections that sat in closed accordions are now open. Earlier changes are in the overview page&rsquo;s history. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
+
+          <nav class="stage-prevnext" aria-label="Previous and next page">
+            <a class="prev" href="/life/citizenship" rel="prev"><small>← Previous</small> Getting ready for citizenship</a>
+          </nav>
+    </main>
+
+    <footer></footer>
+    <script src="/js/glossary.js?v=20261209p2"></script>
+<script>
+const INSETS = new Set(['Alaska','Hawaii','Puerto Rico','US Virgin Islands','Guam','American Samoa','Northern Mariana Islands']);
+const INSET_ABBR = {'Alaska':'AK','Hawaii':'HI','Puerto Rico':'PR','US Virgin Islands':'VI','Guam':'GU','American Samoa':'AS','Northern Mariana Islands':'MP'};
+
+// Sequential steel-blue scale (sqrt for perceptual balance); empty states stay neutral
+const MAP_EMPTY = 'rgba(15,23,42,0.07)';
+const colorScale = (count, max) => {
+  if (!count) return MAP_EMPTY;
+  return d3.interpolateRgb('#DCE8EE', '#2A5568')(Math.sqrt(count / max));
+};
+
+const RANK_LIMIT = 8;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+// Ranked bar list with a "show all" toggle
+function renderBars(listId, btnId, rows, noun, labelFn) {
+  const list = document.getElementById(listId), btn = document.getElementById(btnId);
+  if (!rows.length) { list.innerHTML = '<li class="rank-empty">No ' + noun + ' data yet: be the first to submit yours.</li>'; btn.hidden = true; return; }
+  const max = rows[0][1];
+  list.innerHTML = rows.map(([name, count], i) => `
+    <li class="rank-row"${i >= RANK_LIMIT ? ' data-extra hidden' : ''}>
+      <span class="rank-name">${labelFn ? labelFn(name) : esc(name)}</span>
+      <span class="rank-track" aria-hidden="true"><span class="rank-bar" style="width:${Math.max(2, Math.round(count / max * 100))}%"></span></span>
+      <span class="rank-n">${count}</span>
+    </li>`).join('');
+  btn.hidden = rows.length <= RANK_LIMIT;
+  const label = open => open ? 'Show top ' + RANK_LIMIT : 'Show all ' + rows.length + ' ' + noun + 's';
+  btn.textContent = label(false);
+  btn.onclick = () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    list.querySelectorAll('[data-extra]').forEach(li => { li.hidden = !open; });
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = label(open);
+  };
+}
+
+const isPreclear = name => /pre-?clearance/i.test(name);
+const airportName = name => name.replace(/\s*pre-?clearance\s*/i, ' ').replace(/\s+/g, ' ').trim();
+function airportLabel(name) {
+  return isPreclear(name) ? esc(airportName(name)) + ' <span class="pc-tag">pre-clearance</span>' : esc(name);
+}
+const airportShort = name => isPreclear(name) ? airportName(name).replace(/\s*\(.*\)$/, '') + ' pre-clearance' : name.replace(/\s*\(.*\)$/, '');
+
+function renderAirports(airports) {
+  const sorted = Object.entries(airports).filter(([,c]) => c > 0).sort(([,a],[,b]) => b - a);
+  // "Other" always sits last, whatever its count
+  const other = sorted.filter(([n]) => /^other$/i.test(n));
+  const rows = sorted.filter(([n]) => !/^other$/i.test(n)).concat(other);
+  const total = rows.reduce((sum, [,c]) => sum + c, 0);
+  const named = rows.filter(([n]) => !/^other$/i.test(n));
+  const take = document.getElementById('airport-take');
+  if (named.length) {
+    let t = `<strong>${esc(airportShort(named[0][0]))} is the most common entry point (${named[0][1]} of ${total}).</strong>`;
+    if (named.length >= 3) t += ` ${esc(airportShort(named[1][0]))} and ${esc(airportShort(named[2][0]))} come next.`;
+    take.innerHTML = t;
+  } else take.textContent = 'No entry airport data yet.';
+  renderBars('airport-board', 'airport-more', rows, 'entry point', airportLabel);
+}
+
+// Regional Signal groups, read from the "Find your people" card
+const REGIONS = [...document.querySelectorAll('.chat-grid li[data-states]')].map(li => ({
+  name: li.querySelector('.chat-region').textContent.replace(/\s*\(.*\)$/, ''),
+  url: li.querySelector('a').href,
+  states: li.dataset.states.split('|'),
+}));
+const regionFor = state => REGIONS.find(r => r.states.includes(state));
+
+let mapCounts = {};
+let official = null;
+const fmt = n => Number(n).toLocaleString('en-US');
+const ordinal = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+// FUN-FACT START
+// One fact per state from the DHS 2024 figures, most striking first:
+// a top-5 UK-born state; an unusually large UK-born share of new green cards;
+// more UK-born new citizens than new green cards; then how many new green
+// card holders arrived from abroad on an immigrant visa, as most members do.
+// DHS rounds to the nearest 10, so shares and comparisons use counts of 40+.
+function factFor(name, off) {
+  const o = off && off.states[name];
+  if (!o) return '';
+  const place = name === 'District of Columbia' ? 'Washington, DC' : name;
+  const P = esc(place);
+  const all = Object.values(off.states);
+  const sum = k => all.reduce((a, x) => a + (x[k] || 0), 0);
+  const rank = key => {
+    const v = o[key] || 0, above = all.filter(x => (x[key] || 0) > v).length;
+    const tied = all.filter(x => (x[key] || 0) === v).length > 1;
+    return { r: above + 1, joint: tied };
+  };
+  const most = ({ r, joint }) => (joint ? 'the joint ' : 'the ') + (r === 1 ? 'most' : ordinal(r) + ' most');
+  const g = o.uk_born_new_green_cards || 0, c = o.uk_born_naturalized || 0;
+  const gr = rank('uk_born_new_green_cards'), cr = rank('uk_born_naturalized');
+  if (gr.r <= 5 && g) return `${P} had ${most(gr)} UK-born new green card holders of any state in 2024: ${fmt(g)}.`;
+  if (cr.r <= 5 && c) return `${P} had ${most(cr)} UK-born new US citizens of any state in 2024: ${fmt(c)}.`;
+  const usOneIn = Math.round(sum('new_green_cards') / sum('uk_born_new_green_cards'));
+  const oneIn = g >= 40 ? Math.round(o.new_green_cards / g) : 0;
+  if (oneIn && oneIn <= usOneIn * 2 / 3) return `About 1 in ${oneIn} new green cards in ${P} went to someone born in the UK in 2024, against 1 in ${usOneIn} across the US.`;
+  if (g >= 40 && c >= g * 1.5) return `In 2024, ${fmt(c)} people born in the UK became US citizens in ${P}, nearly twice the ${fmt(g)} who got a green card there.`.replace('nearly twice', c >= g * 1.9 ? 'about twice' : 'well over');
+  const arr = o.new_arrivals / o.new_green_cards, usArr = sum('new_arrivals') / sum('new_green_cards');
+  const pct = x => Math.round(x * 100);
+  if (Math.abs(pct(arr) - pct(usArr)) >= 8) return `${pct(arr)}% of new green card holders in ${P} in 2024 arrived from abroad on an immigrant visa, the route most members take. Across the US it was ${pct(usArr)}%.`;
+  const few = n => n ? fmt(n) : 'fewer than 5';
+  return `In 2024, ${few(g)} people born in the UK got a green card in ${P}, and ${few(c)} became US citizens.`;
+}
+// FUN-FACT END
+const officialLine = name => {
+  const f = factFor(name, official);
+  return f ? `<p class="state-official"><span class="so-k">Did you know?</span> ${f}</p>` : '';
+};
+function selectState(name) {
+  const panel = document.getElementById('state-panel');
+  const sel = document.getElementById('state-select');
+  if (sel.value !== name) sel.value = name;
+  d3.selectAll('#us-map .state').classed('selected', d => d.properties.name === name)
+    .filter(d => d.properties.name === name).raise();
+  if (!name) { panel.textContent = 'Tap a state on the map, or choose one here, to see how many members live there and which regional group covers it.'; return; }
+  const n = mapCounts[name] || 0;
+  const region = regionFor(name);
+  const who = `<span><strong>${esc(name)}</strong>: ${n ? plural(n, 'member') : 'no members yet'}</span>`;
+  panel.innerHTML = who + (region
+    ? `<a class="state-join" href="${esc(region.url)}" target="_blank" rel="noopener noreferrer">Join the ${esc(region.name)} group on Signal</a>`
+    : `<span class="state-none">No regional group covers ${esc(name)} yet. <a href="#community">See the nearest groups</a>.</span>`) + officialLine(name);
+}
+
+async function buildMap() {
+  // Load community data first: airport stats render even if the map CDN fails
+  let dist = {};
+  const officialReq = fetch('/data/official-states.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  try {
+    const res = await fetch('/api/data');
+    const data = await res.json();
+    dist = data.state_distribution || {};
+    renderAirports(data.entry_airports || {});
+  } catch(e) { console.warn('API error', e); renderAirports({}); }
+
+  official = await officialReq;
+  const counts = {};
+  for (const [k, v] of Object.entries(dist)) counts[k] = (counts[k] || 0) + v;
+  mapCounts = counts;
+
+  const sorted = Object.entries(counts).filter(([,c]) => c > 0).sort(([,a],[,b]) => b - a);
+  const total = sorted.reduce((a, [,c]) => a + c, 0);
+  document.getElementById('snap-members').textContent = total || 'n/a';
+  document.getElementById('snap-states').textContent = sorted.length || 'n/a';
+
+  const take = document.getElementById('map-take');
+  if (sorted.length) {
+    let t = `<strong>${plural(total, 'member')} in ${sorted.length} states and territories.</strong>`;
+    t += ` ${esc(sorted[0][0])} leads with ${sorted[0][1]}`;
+    t += sorted.length > 1 && sorted[1][1] < sorted[0][1] ? `, then ${esc(sorted[1][0])} with ${sorted[1][1]}.` : '.';
+    take.innerHTML = t;
+  } else take.textContent = 'No state data yet: be the first to submit yours.';
+  renderBars('state-board', 'state-more', sorted, 'state', null);
+
+  // Map
+  const us = await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
+  const stateFeatures = topojson.feature(us, us.objects.states).features;
+  const stateMesh = topojson.mesh(us, us.objects.states, (a, b) => a !== b);
+  const max = Math.max(1, ...Object.values(counts));
+  document.getElementById('legend-max').textContent = max;
+
+  const sel = document.getElementById('state-select');
+  stateFeatures.map(f => f.properties.name).sort().forEach(n => sel.add(new Option(n, n)));
+  sel.addEventListener('change', () => selectState(sel.value));
+
+  const svg = d3.select('#us-map');
+  const width = 960, height = 500;
+  const projection = d3.geoAlbersUsa().scale(1300).translate([width/2, height/2]);
+  const path = d3.geoPath().projection(projection);
+  const tt = document.getElementById('tooltip');
+
+  svg.selectAll('.state')
+    .data(stateFeatures.filter(f => path(f)))
+    .join('path')
+    .attr('class', d => `state${(counts[d.properties.name]||0) > 0 ? ' has-data' : ''}`)
+    .attr('d', path)
+    .style('fill', d => colorScale(counts[d.properties.name] || 0, max))
+    .on('mousemove', (event, d) => {
+      const c = counts[d.properties.name] || 0;
+      document.getElementById('tt-name').textContent = d.properties.name;
+      document.getElementById('tt-count').textContent = c || '0';
+      document.getElementById('tt-label').textContent = c === 1 ? 'member' : c > 1 ? 'members' : 'no members yet';
+      tt.style.display = 'block';
+      tt.style.left = (event.clientX + 14) + 'px';
+      tt.style.top  = (event.clientY - 10) + 'px';
+    })
+    .on('mouseleave', () => { tt.style.display = 'none'; })
+    .on('click', (event, d) => { tt.style.display = 'none'; selectState(d.properties.name); });
+
+  svg.append('path')
+    .datum(stateMesh)
+    .attr('fill', 'none')
+    .attr('stroke', 'rgba(15,23,42,0.25)')
+    .attr('stroke-width', 0.5)
+    .attr('pointer-events', 'none')
+    .attr('d', path);
+
+  // Legend gradient
+  const lsvg = d3.select('#legend-svg');
+  const grad = lsvg.append('defs').append('linearGradient').attr('id','map-grad');
+  for (let i = 1; i <= 10; i++) {
+    grad.append('stop').attr('offset', `${(i-1)*100/9}%`).attr('stop-color', colorScale(i/10 * max, max));
+  }
+  lsvg.append('rect').attr('width',160).attr('height',10).attr('rx',3).style('fill','url(#map-grad)');
+
+  // Open on the largest community so the panel shows what it does
+  if (sorted.length) selectState(sorted[0][0]);
+}
+
+
+// GC & SSN Timeline Data
+const TL_DATA = [
+  {state:"Arkansas",entry:"2025-09-19",ssn:"2025-09-30",gc:"2025-10-29",ssn_int:false,gc_int:false},
+  {state:"Arizona",entry:"2025-10-06",ssn:"2025-10-17",gc:"2025-10-23",ssn_int:false,gc_int:false},
+  {state:"Florida",entry:"2025-08-12",ssn:"2025-10-15",gc:"2025-10-27",ssn_int:true,gc_int:true},
+  {state:"California",entry:"2025-11-01",ssn:null,gc:"2025-11-24",ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2025-10-16",ssn:"2025-10-24",gc:"2025-11-17",ssn_int:true,gc_int:false},
+  {state:"California",entry:"2025-09-26",ssn:"2025-10-31",gc:"2025-11-03",ssn_int:true,gc_int:false},
+  {state:"Virginia",entry:"2025-06-11",ssn:"2025-06-20",gc:"2025-07-21",ssn_int:false,gc_int:false},
+  {state:"Idaho",entry:"2025-09-26",ssn:"2025-12-01",gc:"2025-10-10",ssn_int:true,gc_int:false},
+  {state:"Washington",entry:"2025-06-28",ssn:"2025-07-09",gc:"2025-08-07",ssn_int:false,gc_int:false},
+  {state:"California",entry:"2025-11-19",ssn:"2025-12-04",gc:"2025-12-08",ssn_int:false,gc_int:false},
+  {state:"Washington",entry:"2025-10-20",ssn:"2025-12-08",gc:"2025-11-14",ssn_int:true,gc_int:false},
+  {state:"Illinois",entry:"2025-06-03",ssn:"2025-06-12",gc:"2025-12-11",ssn_int:false,gc_int:true},
+  {state:"Texas",entry:"2025-11-05",ssn:"2025-11-15",gc:"2025-12-15",ssn_int:false,gc_int:false},
+  {state:"Michigan",entry:"2025-11-25",ssn:"2025-12-05",gc:"2025-12-17",ssn_int:false,gc_int:false},
+  {state:"Oregon",entry:"2025-11-07",ssn:"2025-11-17",gc:"2025-12-19",ssn_int:false,gc_int:false},
+  {state:"Alaska",entry:"2025-10-30",ssn:null,gc:"2025-12-16",ssn_int:true,gc_int:true},
+  {state:"Arizona",entry:"2025-12-12",ssn:"2025-12-22",gc:"2026-01-09",ssn_int:false,gc_int:false},
+  {state:"Kentucky",entry:"2025-12-26",ssn:"2026-01-05",gc:"2026-02-17",ssn_int:false,gc_int:false},
+  {state:"Wyoming",entry:"2025-11-22",ssn:"2025-12-01",gc:"2026-01-05",ssn_int:false,gc_int:false},
+  {state:"Delaware",entry:"2025-12-30",ssn:"2026-01-10",gc:"2026-01-28",ssn_int:false,gc_int:false},
+  {state:"Virginia",entry:"2026-01-07",ssn:"2026-01-19",gc:"2026-01-24",ssn_int:false,gc_int:false},
+  {state:"Texas",entry:"2025-12-12",ssn:"2026-02-03",gc:"2026-01-17",ssn_int:true,gc_int:true},
+  {state:"Washington",entry:"2026-01-07",ssn:"2026-01-17",gc:"2026-01-22",ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2026-01-31",ssn:"2026-02-06",gc:"2026-02-26",ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2025-12-30",ssn:"2026-01-12",gc:"2026-02-27",ssn_int:false,gc_int:false},
+  {state:"Virginia",entry:"2026-01-31",ssn:"2026-02-10",gc:"2026-02-25",ssn_int:false,gc_int:true},
+  {state:"Massachusetts",entry:"2025-12-17",ssn:"2026-03-10",gc:"2026-01-26",ssn_int:true,gc_int:false},
+  {state:"Wisconsin",entry:"2026-01-02",ssn:"2026-01-12",gc:"2026-03-03",ssn_int:false,gc_int:false},
+  {state:"Michigan",entry:"2026-01-17",ssn:"2026-02-04",gc:"2026-03-09",ssn_int:false,gc_int:false},
+  {state:"Illinois",entry:"2026-03-03",ssn:"2026-03-10",gc:null,ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2026-02-16",ssn:"2026-03-12",gc:"2026-03-12",ssn_int:false,gc_int:true},
+  {state:"New Jersey",entry:"2026-01-11",ssn:null,gc:"2026-02-26",ssn_int:true,gc_int:false},
+  {state:"South Carolina",entry:"2026-02-23",ssn:"2026-03-03",gc:"2026-03-21",ssn_int:true,gc_int:false},
+  {state:"Alabama",entry:"2026-02-05",ssn:"2026-02-18",gc:"2026-03-23",ssn_int:false,gc_int:false},
+  {state:"Illinois",entry:"2026-02-04",ssn:"2026-02-14",gc:"2026-03-24",ssn_int:false,gc_int:false},
+  {state:"West Virginia",entry:"2026-02-21",ssn:"2026-03-30",gc:"2026-04-04",ssn_int:true,gc_int:false},
+  {state:"Florida",entry:"2026-03-08",ssn:"2026-03-16",gc:"2026-04-02",ssn_int:false,gc_int:false},
+  {state:"Texas",entry:"2026-02-17",ssn:"2026-02-25",gc:"2026-04-02",ssn_int:false,gc_int:false},
+  {state:"Maryland",entry:"2026-02-22",ssn:null,gc:"2026-04-04",ssn_int:false,gc_int:false},
+  {state:"Texas",entry:"2026-02-19",ssn:"2026-04-06",gc:"2026-03-18",ssn_int:true,gc_int:false},
+  {state:"California",entry:"2026-02-27",ssn:"2026-03-11",gc:"2026-04-10",ssn_int:false,gc_int:false},
+  {state:"Pennsylvania",entry:"2026-01-10",ssn:"2026-03-03",gc:"2026-02-26",ssn_int:true,gc_int:false},
+  {state:"New York",entry:"2025-12-19",ssn:"2026-01-03",gc:"2026-01-24",ssn_int:false,gc_int:false},
+  {state:"Arizona",entry:"2025-12-19",ssn:"2026-01-04",gc:"2026-01-24",ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2025-12-16",ssn:"2025-12-26",gc:"2026-01-31",ssn_int:false,gc_int:false},
+  {state:"California",entry:"2025-12-19",ssn:"2025-12-29",gc:"2026-02-19",ssn_int:false,gc_int:false},
+  {state:"Texas",entry:"2026-01-30",ssn:"2026-02-09",gc:"2026-02-23",ssn_int:false,gc_int:false},
+  {state:"Michigan",entry:"2026-02-04",ssn:"2026-02-19",gc:"2026-03-21",ssn_int:false,gc_int:false},
+  {state:"Idaho",entry:"2026-01-08",ssn:"2026-01-20",gc:"2026-02-25",ssn_int:false,gc_int:false},
+  {state:"Virginia",entry:"2026-02-04",ssn:"2026-02-15",gc:"2026-02-28",ssn_int:false,gc_int:false},
+  {state:"Georgia",entry:"2026-01-24",ssn:"2026-02-04",gc:"2026-02-23",ssn_int:false,gc_int:false},
+  {state:"Mississippi",entry:"2025-12-30",ssn:"2026-01-19",gc:"2026-02-24",ssn_int:false,gc_int:false},
+  {state:"New Hampshire",entry:"2026-01-22",ssn:"2026-03-01",gc:"2026-03-09",ssn_int:true,gc_int:false},
+  {state:"New York",entry:"2026-01-01",ssn:"2026-01-21",gc:"2026-02-17",ssn_int:true,gc_int:false},
+  {state:"Arizona",entry:"2026-01-10",ssn:"2026-01-26",gc:"2026-01-31",ssn_int:false,gc_int:false},
+  {state:"Indiana",entry:"2026-01-21",ssn:"2026-02-04",gc:"2026-03-11",ssn_int:false,gc_int:false},
+  {state:"Virginia",entry:"2026-01-01",ssn:"2026-01-09",gc:"2026-01-24",ssn_int:false,gc_int:false},
+  {state:"New York",entry:"2026-02-07",ssn:null,gc:"2026-03-07",ssn_int:false,gc_int:false},
+];
+
+(function(){
+  function daysBetween(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/86400000);}
+  // Quartile with linear interpolation; same method as the "Find your people" snapshot
+  function q(s,p){const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return Math.round(s[lo]+(s[hi]-s[lo])*(i-lo));}
+  const MIN_N = 10, SMALL_N = 30;
+  function statCard(days, label){
+    const s = days.filter(d=>d!==null&&d>=0).sort((a,b)=>a-b), n = s.length;
+    if(n < MIN_N) return `<div class="tl-stat-card"><div class="tl-stat-val">n/a</div><div class="tl-stat-label">${label}</div><div class="tl-stat-meta">Too few reports for a summary (n=${n})</div></div>`;
+    return `<div class="tl-stat-card"><div class="tl-stat-val">${q(s,0.5)} days</div><div class="tl-stat-label">${label}</div>
+      <div class="tl-stat-meta">Middle half: ${q(s,0.25)}&ndash;${q(s,0.75)} days &middot; n=${n}${n<=SMALL_N?' &middot; small sample':''}</div></div>`;
+  }
+
+  const processed = TL_DATA.map(r=>({
+    ...r,
+    ssn_days: daysBetween(r.entry, r.ssn),
+    gc_days:  daysBetween(r.entry, r.gc),
+  }));
+
+  let currentFilter = 'all';
+
+  function getFiltered(){
+    return processed.filter(r=>{
+      if(currentFilter==='ssn-int') return r.ssn_int;
+      if(currentFilter==='gc-int')  return r.gc_int;
+      if(currentFilter==='any-int') return r.ssn_int||r.gc_int;
+      if(currentFilter==='no-int')  return !r.ssn_int&&!r.gc_int;
+      return true;
+    });
+  }
+
+  window.tlFilter = function(f,el){
+    currentFilter=f;
+    document.querySelectorAll('.tl-btn').forEach(b=>b.classList.remove('active'));
+    el.classList.add('active');
+    renderTL();
+  };
+
+  function renderTL(){
+    const rows = getFiltered();
+
+    const intCount = rows.filter(r=>r.ssn_int||r.gc_int).length;
+    const cards = [
+      statCard(rows.map(r=>r.ssn_days), 'median to SSN card'),
+      statCard(rows.map(r=>r.gc_days), 'median to green card'),
+    ];
+    // Intervention share only means something across all reports
+    if(currentFilter==='all' && rows.length) cards.push(`<div class="tl-stat-card"><div class="tl-stat-val">${Math.round(intCount/rows.length*100)}%</div><div class="tl-stat-label">needed an intervention</div><div class="tl-stat-meta">${intCount} of ${rows.length} members</div></div>`);
+    document.getElementById('tl-stats').innerHTML = cards.join('');
+    document.getElementById('tl-shown').textContent = rows.length===TL_DATA.length ? `Showing all ${rows.length} reports.` : `Showing ${rows.length} of ${TL_DATA.length} reports.`;
+  }
+
+  renderTL();
+})();
+
+
+// Snapshot in "Find your people": median and IQR, n stated, nothing below n=10
+(function(){
+  function days(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/86400000);}
+  function q(s,p){const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return Math.round(s[lo]+(s[hi]-s[lo])*(i-lo));}
+  function fill(key,label){
+    const s=TL_DATA.map(r=>days(r.entry,r[key])).filter(d=>d!==null&&d>=0).sort((a,b)=>a-b);
+    const n=s.length;
+    const val=document.getElementById('snap-'+key), lab=document.getElementById('snap-'+key+'-l');
+    if(n<10){val.textContent='n/a';lab.textContent=label+' (too few reports)';return;}
+    val.textContent=q(s,0.5)+' days';
+    lab.textContent=label+' (middle half '+q(s,0.25)+'\u2013'+q(s,0.75)+' days, n='+n+(n<=30?', small sample':'')+')';
+  }
+  fill('ssn','median to SSN card');
+  fill('gc','median to green card');
+})();
+
+buildMap();
+</script>
+  </body>
+</html>

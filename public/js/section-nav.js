@@ -202,6 +202,40 @@
         },
       ],
     },
+    'life': {
+      label: 'Life in the USA',
+      groups: [
+        {
+          links: [
+            { href: '/life', text: 'Overview' },
+          ],
+        },
+        {
+          heading: 'After you arrive',
+          links: [
+            { href: '/life/first-30-days', text: 'Your first 30 days' },
+            { href: '/life/first-year', text: 'Your first year' },
+            { href: '/life/tax', text: 'Tax after you move' },
+            { href: '/life/keeping-your-green-card', text: 'Keeping your green card' },
+            { href: '/life/visiting-the-uk', text: 'Visiting the UK' },
+            { href: '/life/citizenship', text: 'Getting ready for citizenship' },
+          ],
+        },
+        {
+          heading: 'Community',
+          links: [
+            { href: '/life/community', text: 'Find your people' },
+          ],
+        },
+        {
+          heading: 'Where it fits',
+          links: [
+            { href: '/guide/us-entry', text: 'Stage 9: US entry' },
+            { href: '/naturalization', text: 'Naturalization' },
+          ],
+        },
+      ],
+    },
     'public-charge': {
       label: 'Public charge',
       groups: [
@@ -310,6 +344,15 @@
   };
 
   const RELATED_TOOLS = {
+    // Life in the USA
+    '/life': ['/tools/master-checklist', '/naturalization/when-can-i-apply'],
+    '/life/first-30-days': ['/tools/master-checklist'],
+    '/life/first-year': ['/tools/master-checklist'],
+    '/life/tax': ['/naturalization/checklist'],
+    '/life/keeping-your-green-card': ['/naturalization/when-can-i-apply', '/data/how-long'],
+    '/life/visiting-the-uk': ['/naturalization/when-can-i-apply'],
+    '/life/citizenship': ['/naturalization/when-can-i-apply', '/naturalization/checklist', '/naturalization/test#flashcards'],
+    '/life/community': ['/data/how-long'],
     // Guide
     '/guide': ['/tools/master-checklist', '/tools/workbook', '/data/how-long', '/tools/checklist-binder'],
     '/guide/i130': ['/tools/checklist-i130', '/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/case-data-reader'],

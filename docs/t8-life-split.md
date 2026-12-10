@@ -55,3 +55,26 @@ How the move works:
 - Every old anchor reaches its new page through `moved-anchors.js` (Playwright, each id).
 - The map, the airports chart and the timeline table render on their new page, at 1280px and 390px.
 - `npm test`, with the new pages added to the article-page and id snapshot tests.
+
+## Erin's decisions, 10 December 2026
+
+1 to 4 as recommended: tax gets its own page, citizenship stays as a `/life` child page, community data gets its own page, and the first 30 days stays one page.
+
+## Applied 10 December 2026
+
+One change from the plan: "Find your people" moved to `/life/community` with the map instead of staying on the overview. The map script reads the regional Signal groups from that list to match each state to its group, and fills the snapshot numbers under it. Keeping the list and the map on one page keeps all the d3 code on one page.
+
+What changed:
+
+- `/life` is an overview: the intro, "Just approved? What to do before you fly" as an open section, and a `stage-pages` list of the seven pages with their timing. It loads `moved-anchors.js` in the `<head>`.
+- Seven child pages under `/life/`, each with `guide-article`, the left section nav, the right rail, `page-dates` and a history line. The 29 accordions are open H2 sections that keep their ids. The deadline tags sit under each heading, so the rail lists clean titles.
+- `info-card` boxes became the shared callouts: plain and accent to `callout-info`, tip and handoff to `callout-good`, warning to `callout-warn`.
+- The `<style>` block moved to `css/life.css`, without the page chrome that `guide-article.css` now supplies (body, wrap, hero, footer, accordions, contents box). The 274 inline styles became 46 `lf-*` classes; link colours that matched the default were dropped.
+- `section-nav.js` has a `life` section and related tools for each page. `moved-anchors.js` sends 42 old `/life#id` links to their new pages. Twelve links on other pages and in `news.js`, `checklist-data.js`, `n400-checklist.js` and `n400-calculator.js` now point straight at the new pages. The sitemap lists the seven pages.
+
+Checks:
+
+- Text: every paragraph, list item and table cell of the old page appears once across the new pages. The only text that left is the accordion chrome ("Expand all", "Collapse all", the chevrons) and the old "On this page" box.
+- Anchors: all 42 old anchors, loaded as `/life#id`, land on the right page with the section in place (Playwright).
+- Rendering at 1280px and 390px: no console errors and no sideways scrolling. The map draws 52 shapes, and the snapshot and timeline cards fill from the data.
+- Tests: `/life` joins the split checks in `test/guide-split.test.js` (redirects, sitemap, section menu, related tools, child list). `test/style-rules.test.js` no longer exempts `life.html` from the no-accordion rule.

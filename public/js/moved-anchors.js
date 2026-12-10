@@ -14,11 +14,56 @@
    to /guide/interview, so its old anchors (#handed, #waiting and so on)
    arrive here. A target with its own #anchor is used as it stands; any
    other target gets the old anchor added.
+   On 10 December 2026 /life split the same way, into /life/first-30-days,
+   /life/tax and five more pages.
    Links inside the site point straight at the new pages.
  */
 (function () {
   'use strict';
   var MOVED = {
+    '/life': {
+      'first-weeks': '/life/first-30-days',
+      'life-address': '/life/first-30-days',
+      'life-carry': '/life/first-30-days',
+      'life-biometrics': '/life/first-30-days',
+      'life_9': '/life/first-30-days',
+      'life-health': '/life/first-30-days',
+      'life_1': '/life/first-30-days',
+      'life_2': '/life/first-30-days',
+      'life_aaa': '/life/first-30-days',
+      'life_library': '/life/first-30-days',
+      'life_3': '/life/first-30-days',
+      'first-year': '/life/first-year',
+      'life_2a': '/life/first-year',
+      'life_3a': '/life/first-year',
+      'life_3b': '/life/first-year',
+      'tax': '/life/tax',
+      'life_4': '/life/tax',
+      'life_5': '/life/tax',
+      'life_6': '/life/tax',
+      'life_7': '/life/tax',
+      'life_7a': '/life/tax',
+      'life_8': '/life/tax',
+      'keeping': '/life/keeping-your-green-card',
+      'life-i751': '/life/keeping-your-green-card',
+      'life-pending': '/life/keeping-your-green-card',
+      'life-perm-res': '/life/keeping-your-green-card',
+      'visiting-uk': '/life/visiting-the-uk',
+      'life-dual-travel': '/life/visiting-the-uk',
+      'life-uk-passport': '/life/visiting-the-uk',
+      'life-uk-child': '/life/visiting-the-uk',
+      'life-nhs': '/life/visiting-the-uk',
+      'life_10': '/life/visiting-the-uk',
+      'citizenship': '/life/citizenship',
+      'life-n400-prep': '/life/citizenship',
+      'life-cca': '/life/citizenship',
+      'community': '/life/community',
+      'community-data': '/life/community',
+      'settled': '/life/community',
+      'airports': '/life/community',
+      'timelines': '/life/community',
+      'gc-ssn-section': '/life/community'
+    },
     '/guide/i130': {
       'evidence-ranking': '/guide/i130/evidence',
       'proxy-marriage': '/guide/i130/evidence',
