@@ -28,19 +28,11 @@ const NOT_CONTENT = ['404.html', 'search.html'];
 // (H6). Left to do: T14.
 const NO_REVIEW_DATE_YET = [
   'glossary.html', 'index.html',
-  'life.html', 'news.html', 'tools.html', 'data.html',
-  'data/escalations.html', 'data/family-visas.html', 'data/how-long.html', 'data/i130-us.html',
-  'data/interview-letters.html', 'data/interviews.html', 'data/methodology.html', 'data/tracker-vs-uscis.html',
-  'data/uk-born.html', 'data/wait-times.html',
+  'life.html', 'news.html', 'tools.html',
+  'data/escalations.html', 'data/family-visas.html', 'data/i130-us.html',
+  'data/tracker-vs-uscis.html',
+  'data/uk-born.html',
   'naturalization/english-test.html',
- 
- 
- 
- 
- 
- 
- 
- 
 ];
 
 // (b) No heading skips a level (H5; W3C WAI headings tutorial). T16 cleared the list.

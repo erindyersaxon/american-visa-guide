@@ -430,3 +430,15 @@ Pages: `/data`, `/data/methodology`, `/data/how-long`, `/data/interviews`, `/dat
   - how-long, sources: "Track My Visa, 16 November 2026; a member post in the Track My Visa Discord, 19 November 2026".
   - wait-times: "In November, members in the Track My Visa Discord reported the front of the line at priority dates around 6 March 2025."
 - **January 2027 (LJ1):** Erin's sources are a Reddit post (DQ May 2026, interview in the last week of January 2027) and a member who was DQ in February 2025, transferred to London and was scheduled for 13 January 2027. Neither is a canceled interview being rebooked: both are new appointments. A May 2026 DQ with a London interview would also mean London scheduled a case past the 14 April 2026 DQ cut-off of the last drop, which the site says has not happened since 14 July. Reddit is a lead under CLAUDE.md, not a source. Open question for Erin before any change.
+
+### Batch 5a applied 10 December 2026
+
+Erin approved WT1, ME1, DL1, US1 and HL1.
+
+- `/data/how-long`: the 6 March 2025 date reads as a member post in the Track My Visa Discord in all three places; the USCIS figure reads "on 10 December 2026" with a link to USCIS processing times; the "Reviewed" span becomes the standard date line.
+- `/data/wait-times`: "NVC figures as of 7 December 2026"; the front-of-line sentence credits members in the Track My Visa Discord.
+- `/data/methodology`: the small-samples rule says NCHS hides estimates below 30 and the site flags them; the plain "Last reviewed 3 December 2026" becomes the standard date line.
+- The six pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. The three edited pages have a page history line.
+- No corrections entries: these changes relabel a source, update dates and narrow a description.
+
+**Still open (LJ1 and the 7 December letter):** Erin confirmed a London applicant received a new interview letter on 7 December 2026 (DQ May 2026, interview in late January 2027), reported on Reddit. Several pages say London has sent no letters since 14 July 2026. That update goes in its own data PR.
