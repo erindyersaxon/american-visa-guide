@@ -364,4 +364,10 @@ Pages: `/tools/relationship-evidence` and its nine example pages, `/tools/i864-h
 
 - **USCIS I-864P page** (effective 1 March 2026, last reviewed 27 February 2026): every 100% and 125% figure in the household tool matches, including the rounded 125% figures for Alaska ($33,813 for 2, +$8,875 each) and Hawaii ($31,113 for 2, +$8,163 each). The I-864 worksheet's table for the 48 states matches too.
 - **9 FAM 302.8** (CT:VISA-2079, 25 September 2024): it says an I-864 that is properly filed and not fraudulent is "normally sufficient", and it sends officers to 9 FAM 601.14 for how to review one. It does not give the asset multiple.
-- **AS1 stays open.** Neither source says whether the asset shortfall is measured against 100% or 125% of the guidelines. 9 FAM 601.14 covers assets; I have not seen it.
+- **9 FAM 601.14** (CT:VISA-2149, 22 April 2025), uploaded by Erin:
+  - **AS1 settled.** 601.14-6(d)(2) and (3) measure the asset shortfall against "the minimum Federal poverty income requirement", the 125% test that 601.14-6(a)(2) and 601.14-13(e)(1) set. Five times the gap; three times for immediate relative spouses and children of US citizens. Both tools are right to use 125%. 8 CFR 213a.2 and the I-864 instructions say "Federal poverty line", so the tools should cite 9 FAM for the 125% base.
+  - 601.14-6(a)(2): income is "total unadjusted income as shown on the tax return". This backs WI1.
+  - 601.14-6(d)(2): assets must be "available in the United States for the applicant's support and must be readily convertible to cash within one year". The household tool gives the one-year rule but not the US-availability rule (AS2 below).
+  - 601.14-12(a)(1): officers should not require an ink signature; a photocopy of the signed I-864 is enough, and a typed name is not. This fits "wet-signed" on the NVC checklist.
+
+**AS2 (incomplete, update):** the household tool and the I-864 worksheet give the 3× and 5× asset rule with 8 CFR 213a.2 as the source. Proposed: add "measured against the 125% figure (9 FAM 601.14-6(d)(2)–(3))", and in the household tool add that the sponsor's assets must be available in the United States for the immigrant's support (same paragraph).
