@@ -62,3 +62,28 @@ A new check in `test/style-rules.test.js` fails on a paragraph whose only conten
 ## Also found
 
 `/guide/nvc/financial` and `/guide/medical` load `stage.css`. If any heading inside a callout needs a style there, the unused `.section-top-link` rule from T21 can go in the same change.
+
+## Applied (10 December 2026)
+
+Erin approved all three decisions.
+
+- **25 labels are now headings with ids** (the trailing colon dropped):
+  - `/guide/nvc/financial`: 10 H3s.
+  - `/guide/medical`: 2 H3s.
+  - `/public-charge/questions`: 5 H2s, out of the callout box. They now fill the "On this page" rail with six entries.
+  - `/public-charge/refused`: 1 H2.
+  - `/guide/i130/evidence`: 1 H3; its sentence became a plain paragraph.
+  - `/life/first-30-days`: 1 H3.
+  - `/tools/checklist-binder` and `/tools/checklist-nvc`: 1 H3 each, inside their info boxes.
+- **`/life/visiting-the-uk`:** "You can apply if all of these apply:" is no longer bold.
+- **Not converted: the two labels on `/public-charge/sources`.** They sit inside the folded "Published authorities" source list, in small muted text. The page has no H2s, so a heading there would be an H2. The rail would then list it and point into a closed fold. They stay bold, and test (g) allows exactly these two.
+- **Styles:** no CSS change. The new H3s take each page's existing H3 style. On article pages (`/life`, public charge) that style is the small accent-coloured label in `article-base.css` (0.9rem), the same as the H3s added in T10.
+- **History:**
+  - New lines on `/guide/medical` and `/guide/i130/evidence`.
+  - Added sentences on `/guide/nvc/financial` and four `/life` and tool pages.
+  - One entry on the public charge overview for the questions and refusal pages.
+- **Tests:**
+  - New test (g) in `test/style-rules.test.js`: no bold label on its own line introduces a list, apart from the two allowed. It fails on the old `/guide/medical`.
+  - `test/fixtures/stage-ids.json` adds the 15 new ids on three guide pages.
+- `npm test`: 580 pass, 1 skipped, 1 fails (`workbook-build`, which needs `exceljs`, as on main).
+- **Left for T20:** the 135 bold first sentences on 57 pages.

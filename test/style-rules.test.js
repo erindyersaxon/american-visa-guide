@@ -95,6 +95,24 @@ test('(f) folds outside tools are sources, history, templates, examples, tables 
   assert.deepEqual(bad, []);
 });
 
+// (g) A bold label on its own line that introduces a list is a heading:
+// make it an H2 to H4 with an id (style guide, Bold; H4). T19 converted 25.
+// The two left are group labels inside the folded source list on
+// /public-charge/sources, where a heading would point the rail into a closed fold.
+const BOLD_LABEL_LISTS_ALLOWED = [
+  'public-charge/sources.html: Not published. Weigh claims that rest on these with care.',
+  'public-charge/sources.html: Practitioner analysis of the cable.',
+];
+test('(g) no bold label on its own line introduces a list', () => {
+  const found = [];
+  for (const p of content) {
+    for (const m of p.main.matchAll(/<p\b[^>]*>\s*<(strong|b)>([^<]+)<\/\1>\s*<\/p>\s*<(?:ul|ol)\b/g)) {
+      found.push(`${p.rel}: ${m[2].trim()}`);
+    }
+  }
+  assert.deepEqual(found, BOLD_LABEL_LISTS_ALLOWED);
+});
+
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
     assert.ok(p.main, `${p.rel}: no <main>`);
