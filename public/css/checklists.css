@@ -1,0 +1,622 @@
+/* checklists.css: page styles moved from <style> blocks on 10 December 2026 (T7).
+   Rules for one page only are scoped with :where(html[data-tool="..."]), which adds no specificity. */
+/* Accessibility: Skip link and focus */
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .worksheet {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-header {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-title {
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-subtitle {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .privacy-warning {
+  background: var(--color-destructive-subtle);
+  border: 2px solid var(--color-destructive-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-destructive);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .save-buttons {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .btn {
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md, 0.375rem);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .btn:hover {
+  background: var(--color-bg);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .warning-banner {
+  background: var(--color-warning-subtle);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4) var(--space-5);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-warning);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-section {
+  margin-bottom: var(--space-8);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-section-title {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  color: var(--color-text);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-field-group {
+  margin-bottom: var(--space-4);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--space-2);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-hint {
+  display: block;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-input, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-textarea, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-select {
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  background: var(--color-surface);
+  box-sizing: border-box;
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-input:focus, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-textarea:focus, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-select:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-color: var(--color-primary);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-checkbox-group {
+  margin-bottom: var(--space-3);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-4);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-checkbox-label input {
+  cursor: pointer;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-radio-group {
+  margin-bottom: var(--space-3);
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-radio-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-right: var(--space-4);
+  margin-bottom: var(--space-2);
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-radio-label input {
+  cursor: pointer;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-conditional {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-md);
+  display: none;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-conditional.show {
+  display: block;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-repeatable-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-3);
+  position: relative;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-repeatable-add {
+  display: inline-block;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-primary);
+  color: var(--color-on-ink);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+  margin-bottom: var(--space-4);
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-repeatable-add:hover {
+  opacity: 0.9;
+}
+:where(html[data-tool="worksheet-ds260"]) .ws-repeatable-remove {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-destructive-subtle);
+  color: var(--color-destructive);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+:where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-inline-calc {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-calc-yes {
+  color: var(--color-success);
+}
+:where(html[data-tool="worksheet-i864"]) .ws-calc-no {
+  color: var(--color-destructive);
+}
+:where(html[data-tool="worksheet-i864"]) .table-wrapper {
+  overflow-x: auto;
+  margin-bottom: var(--space-4);
+}
+:where(html[data-tool="worksheet-i864"]) .poverty-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+:where(html[data-tool="worksheet-i864"]) .poverty-table th {
+  padding: var(--space-3);
+  text-align: left;
+  font-weight: var(--font-semibold);
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+:where(html[data-tool="worksheet-i864"]) .poverty-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+:where(html[data-tool="worksheet-i864"]) .poverty-table tr:last-child td {
+  border-bottom: none;
+}
+@media print {
+  :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) body {
+    background: var(--color-card);
+  }
+}
+@media print {
+  :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .save-buttons, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .warning-banner {
+    display: none;
+  }
+}
+@media print {
+  :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .privacy-warning {
+    border: 1px solid #000;
+    background: var(--color-card);
+    color: #000;
+  }
+}
+@media print {
+  :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-input, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-textarea, :where(html[data-tool="worksheet-ds260"], html[data-tool="worksheet-i864"]) .ws-select {
+    border: 1px solid #000;
+    background: var(--color-card);
+    color: #000;
+  }
+}
+@media print {
+  :where(html[data-tool="worksheet-ds260"]) .ws-conditional.show {
+    display: block !important;
+  }
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"], html[data-tool="checklist-binder"]) .checklist-container {
+  max-width: var(--max-width-prose);
+  margin: 0 auto;
+}
+:where(html[data-tool="checklist-binder"]) .progress-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-lg);
+  margin: var(--space-8) 0;
+  flex-wrap: wrap;
+}
+:where(html[data-tool="checklist-i130"]) .checklist-controls {
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-8) 0;
+  flex-wrap: wrap;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .progress-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-lg);
+  margin: var(--space-8) 0;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"], html[data-tool="checklist-binder"]) .progress-text {
+  font-weight: var(--weight-medium);
+  color: var(--color-navy);
+}
+:where(html[data-tool="checklist-binder"]) .binder-section {
+  margin: var(--space-12) 0;
+}
+:where(html[data-tool="checklist-binder"]) .binder-section h2 {
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-gold);
+}
+:where(html[data-tool="checklist-binder"]) .sec-tag {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--size-sm);
+  font-weight: var(--weight-medium);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+  text-transform: none;
+  letter-spacing: normal;
+}
+:where(html[data-tool="checklist-binder"]) .tab-contents {
+  padding: var(--space-6);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+:where(html[data-tool="checklist-binder"]) .content-item {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+  align-items: flex-start;
+}
+:where(html[data-tool="checklist-binder"]) .content-item input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--color-gold);
+}
+:where(html[data-tool="checklist-binder"]) .content-item label {
+  flex: 1;
+  cursor: pointer;
+  font-size: var(--size-sm);
+}
+:where(html[data-tool="checklist-binder"]) .content-item label strong {
+  color: var(--color-navy);
+}
+:where(html[data-tool="checklist-binder"]) .section-note {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-gold-xlight);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  font-size: var(--size-sm);
+}
+:where(html[data-tool="checklist-binder"]) .info-box {
+  padding: var(--space-6);
+  background: var(--color-gold-xlight);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+  font-size: var(--size-sm);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .checklist-section {
+  margin: var(--space-12) 0;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .checklist-section h2 {
+  margin-bottom: var(--space-6);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .checklist-item {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .checklist-item input[type="checkbox"] {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  cursor: pointer;
+  accent-color: var(--color-gold);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .checklist-item label {
+  flex: 1;
+  cursor: pointer;
+}
+:where(html[data-tool="checklist-i130"]) .checklist-item input[type="checkbox"]:checked ~ label {
+  color: var(--color-text-muted);
+}
+:where(html[data-tool="checklist-i130"]) .checklist-item input[type="checkbox"]:focus-visible {
+  outline: var(--focus-outline);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .warning-box {
+  padding: var(--space-6);
+  background: #fee2e2;
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .warning-box strong {
+  color: var(--color-error);
+}
+:where(html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .info-box {
+  padding: var(--space-6);
+  background: var(--color-gold-xlight);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+}
+:where(html[data-tool="checklist-interview"]) .interview-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  margin: var(--space-6) 0;
+  background: var(--color-surface);
+}
+:where(html[data-tool="checklist-interview"]) .interview-header {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+:where(html[data-tool="checklist-interview"]) .badge {
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-navy-xlight);
+  color: var(--color-navy);
+  border-radius: var(--radius-sm, 0.25rem);
+  font-size: var(--size-xs);
+  font-weight: var(--weight-semibold);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"], html[data-tool="checklist-binder"]) .disclaimer {
+  padding: var(--space-6);
+  background: var(--color-gold-xlight);
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-lg);
+  margin: var(--space-12) 0;
+  font-size: var(--size-sm);
+}
+:where(html[data-tool="checklist-binder"]) .appt-map {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--size-sm);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+:where(html[data-tool="checklist-binder"]) .appt-map th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-navy);
+  color: white;
+  font-family: var(--font-display);
+  font-size: var(--size-sm);
+}
+:where(html[data-tool="checklist-binder"]) .appt-map td {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  vertical-align: top;
+}
+:where(html[data-tool="checklist-binder"]) .appt-map td:first-child {
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  white-space: nowrap;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"], html[data-tool="checklist-binder"]) .back-link {
+  display: inline-block;
+  margin-top: var(--space-12);
+  color: var(--color-gold);
+  text-decoration: none;
+  font-weight: var(--weight-medium);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .back-link:hover {
+  text-decoration: underline;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--space-6) 0;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-summary-table thead {
+  background: var(--color-navy-xlight);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-summary-table th {
+  padding: var(--space-4);
+  text-align: left;
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+  border: 1px solid var(--color-border);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-summary-table td {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-summary-table tbody tr:nth-child(even) {
+  background: var(--color-surface-alt);
+}
+/* Phones: each row stacks as a card (category and mark on one line, notes below). */
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table, :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table tbody {
+    display: block;
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-top: none;
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table tr:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table td {
+    display: block;
+    padding: 0;
+    border: none;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table td:first-child {
+    font-weight: var(--weight-semibold);
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table td:nth-child(2):not(:empty)::before {
+    content: "Required: ";
+    color: var(--color-text-secondary);
+    font-weight: normal;
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table td.doc-conditional:nth-child(2):not(:empty)::before {
+    content: "If applicable ";
+  }
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"]) .doc-summary-table td:last-child {
+    grid-column: 1 / -1;
+  }
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-required {
+  color: var(--color-navy);
+  font-weight: var(--weight-medium);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-conditional {
+  color: var(--color-warning);
+  font-weight: var(--weight-medium);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .doc-not-needed {
+  color: var(--color-text-muted);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .reference-box {
+  padding: var(--space-6);
+  background: var(--color-navy-xlight);
+  border: 1px solid var(--color-navy);
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+}
+:where(html[data-tool="checklist-i130"]) .rfe-group {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--size-base);
+  color: var(--color-navy);
+}
+:where(html[data-tool="checklist-i130"]) .family-cat {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+:where(html[data-tool="checklist-i130"]) .family-cat summary {
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  color: var(--color-navy);
+}
+:where(html[data-tool="checklist-i130"]) .family-cat ul {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-6);
+}
+:where(html[data-tool="checklist-i130"]) .family-cat li {
+  margin-bottom: var(--space-2);
+}
+:where(html[data-tool="checklist-i130"]) .family-cat + .checklist-item {
+  margin-top: var(--space-6);
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .reference-box a {
+  color: var(--color-gold);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+:where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .reference-box a:hover {
+  text-decoration: underline;
+}

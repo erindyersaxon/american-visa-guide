@@ -11,97 +11,10 @@
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
-  <link rel="stylesheet" href="/css/tools.css?v=20261202b">
+  <link rel="stylesheet" href="/css/tools.css?v=20261210t7b">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
-  <style>
-    .ev-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; table-layout: fixed; }
-    .ev-table th, .ev-table td { border: 1px solid var(--line); padding: 0.6rem; vertical-align: top; text-align: left; }
-    .ev-table th { font-family: var(--font-ui); font-size: 0.85rem; background: var(--surface-alt); color: var(--ink); }
-    .ev-table col.c-media { width: 55%; }
-    .ev-table tr { break-inside: avoid; page-break-inside: avoid; }
-    .media[style*="--n:1"] { max-width: 18rem; }
-    .media[style*="--n:3"] { grid-template-columns: 1fr 1fr; }
-    .media[style*="--n:3"] > :first-child { grid-column: 1 / -1; }
-    .ev-num { font-family: var(--font-ui); font-weight: 700; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.35rem; }
-
-    .media { display: grid; gap: 0.4rem; grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr)); }
-    .media img { width: 100%; height: auto; max-height: 15rem; object-fit: contain; background: var(--surface-alt); border-radius: 0.25rem; display: block; }
-    .media-empty { border: 2px dashed var(--line); border-radius: 0.25rem; min-height: 8rem; display: grid; place-items: center; color: var(--muted); font-size: 0.85rem; text-align: center; padding: 0.5rem; }
-    .media-tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; font-size: 0.85rem; }
-    .media-tools label.btn { cursor: pointer; }
-    .media-tools input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
-
-    .ev-table .field { margin-bottom: 0.5rem; }
-    .ev-table .field textarea { min-height: 4.5rem; }
-    .row-tools { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.25rem; }
-    .btn--sm { padding: 0.25rem 0.6rem; font-size: 0.8rem; }
-    .count { font-size: 0.8rem; color: var(--muted); }
-    .count.over { color: var(--danger); font-weight: 600; }
-
-    .sample { border: 1px solid var(--line); border-radius: var(--radius-md, 0.375rem); background: var(--surface); padding: 0.75rem; margin: 0.75rem 0 1.5rem; }
-    .sample .ph { background: var(--surface-alt); border-radius: 0.25rem; aspect-ratio: 4 / 3; display: grid; place-items: center; color: var(--muted); font-size: 0.8rem; }
-    .sample dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; font-size: 0.9rem; }
-    .sample dt { font-weight: 600; font-family: var(--font-ui); }
-    .sample dd { margin: 0; }
-
-    .calls td input { width: 100%; border: 1px solid var(--line); border-radius: 0.25rem; padding: 0.3rem 0.4rem; font: inherit; }
-    .calls-wrap { overflow-x: auto; }
-    .calls { min-width: 34rem; table-layout: auto; }
-    .ev-table th, .ev-table td { overflow-wrap: anywhere; }
-    @media (max-width: 640px) {
-      .ev-table:not(.calls), .ev-table:not(.calls) tbody, .ev-table:not(.calls) tr, .ev-table:not(.calls) td { display: block; width: auto; }
-      .ev-table:not(.calls) thead { display: none; }
-      .ev-table:not(.calls) tr { border: 1px solid var(--line); margin-bottom: 0.75rem; }
-      .ev-table:not(.calls) td { border: none; }
-      .sample dl { grid-template-columns: 1fr; }
-      .sample dd { margin-bottom: 0.35rem; }
-    }
-    .aff-card { border: 1px solid var(--line); border-radius: var(--radius-md, 0.375rem); padding: 0.9rem 1rem; margin: 0.75rem 0; }
-    .aff-card h3 { margin: 0 0 0.6rem; font-size: 1rem; }
-    .aff-print { display: none; }
-    .aff-print p { margin: 0 0 0.8rem; white-space: pre-wrap; }
-    .aff-print .sig { margin-top: 2.5rem; }
-    .aff-print .notary { margin-top: 1.5rem; border: 1px solid #000; padding: 0.75rem; min-height: 9rem; }
-    .opt-tag { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.5rem; vertical-align: middle; margin-left: 0.4rem; }
-    .pv { display: none; white-space: pre-wrap; }
-    #story-table col.c-chapter, #story-table-parent col.c-chapter { width: 30%; }
-    body:not([data-ev-kind="parent"]) [data-kind="parent"], body:not([data-ev-kind="sibling"]) [data-kind="sibling"],
-    body[data-ev-kind="parent"] [data-kind="spouse"], body[data-ev-kind="sibling"] [data-kind="spouse"] { display: none !important; }
-    #story-table-sibling col.c-chapter { width: 30%; }
-    .ev-kind { border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.75rem 1rem; margin: 0 0 1.5rem; }
-    .ev-kind legend { font-family: var(--font-ui); font-weight: 700; padding: 0 0.25rem; }
-    .ev-kind label { display: block; margin: 0.35rem 0; cursor: pointer; }
-    .ev-kind .hint { margin: 0.5rem 0 0; }
-    .ev-table select { width: 100%; font: inherit; padding: 0.3rem 0.4rem; border: 1px solid var(--line); border-radius: 0.25rem; }
-    #timeline h3 { font-size: 1rem; margin: 1rem 0 0.35rem; }
-    .tl-list { margin: 0 0 0.5rem; padding-left: 1.25rem; }
-    .tl-list li { margin-bottom: 0.35rem; }
-    .tl-backup { display: block; color: var(--muted); font-size: 0.9rem; }
-    .print-head { display: none; }
-
-    @media print {
-      nav, footer, .avg-crumbs, .article-header, .callout, .sample, .no-print, .row-tools, .media-tools, .media-empty, .count, .article-return, #nav-placeholder, #footer-placeholder { display: none !important; }
-      .tool { border: none; padding: 0; margin: 0; }
-      .ev-table input, .ev-table textarea, .ev-table select, .calls input { display: none !important; }
-      .ev-table .field label { font-size: 0.75rem; color: #444; }
-      .pv { display: block; }
-      .print-head { display: block; margin-bottom: 0.5rem; }
-      .print-head h2 { margin: 0 0 0.25rem; font-size: 1.15rem; }
-      .ev-section { break-before: page; }
-      .ev-section:first-of-type { break-before: auto; }
-      .media img { max-height: 9cm; }
-      .calls tr.empty, .ev-table tr.empty, .ev-section.empty { display: none !important; }
-      .ev-table th { color: #000 !important; background: #eee !important; }
-      .page-wrap { max-width: none !important; padding: 0 !important; }
-      .calls { min-width: 0; }
-      .aff-card { border: none; padding: 0; margin: 0; break-before: page; }
-      .aff-card:first-of-type { break-before: auto; }
-      .aff-card > *:not(.aff-print) { display: none !important; }
-      .aff-print { display: block; }
-      #aff-section .print-head { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="/css/relationship-evidence.css?v=20261210t7b">
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">

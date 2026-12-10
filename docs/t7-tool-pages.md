@@ -67,3 +67,37 @@ Eight selectors differ between pages (`.progress-bar`, `.info-box`, `.disclaimer
 4. interview-day-sheet and history-worksheet (18 rules) into `tools.css`, scoped, since both already load it.
 
 Each step is checked against `main` with full-page screenshots at 1280px and 390px, as in PR 1. Print styles are checked with print-media screenshots.
+
+## Erin's decision, 10 December 2026
+
+Start PR 2 as amended.
+
+## PR 2 applied 10 December 2026
+
+Two changes from the amended plan, both found while converting:
+
+- The relationship-evidence hub got its own `relationship-evidence.css`. It shares 17 of its 76 rules with the examples, in a different order. In one shared file, the examples' common rules would also reach the hub unless each was scoped. The 9 examples share `relationship-evidence-examples.css`.
+- The interview day sheet got its own `interview-day-sheet.css`. Its print block sets `@page { margin: 12mm; }`, and `@page` cannot be scoped to one page. In `tools.css` it would change the print margins of all 16 pages that load `tools.css`.
+
+What moved:
+
+| File | Rules | Pages |
+|---|---|---|
+| `relationship-evidence-examples.css` | 40, from 334; 7 scoped (`.chain`, `.petitions`) | 9 examples |
+| `checklists.css` | 106, from 223; all scoped, since no rule sits on all 7 pages | 4 checklists, binder, 2 worksheets |
+| `relationship-evidence.css` | 76 | hub |
+| `i864-household.css` | 130 | 1 |
+| `master-checklist.css` | 45 | 1 |
+| `case-data-reader.css` | 39 | 1 |
+| `workbook.css` | 19 | 1 |
+| `interview-day-sheet.css` | 15 | 1 |
+| `tools.css` (end of file) | 3, scoped | history worksheet |
+
+Scoped rules use `:where(html[data-tool="page"])`, which adds no specificity, so the cascade matches the old `<style>` blocks. The pages with scoped rules carry `data-tool` on `<html>`. Each `<link>` sits where the `<style>` block sat, so the load order is unchanged. Single-page files hold the old block verbatim, comments included.
+
+Checks against `main`:
+
+- Full-page screenshots of all 23 pages at 1280px and 390px, and print media at 1280px: 69 of 69 identical.
+- The same pages after ticking the first four boxes and opening the first three closed sections: 22 of 23 identical. On the master checklist, `main` differs from itself by the same 8 by 6 pixels in the header between runs, and the branch differs from `main` only there.
+
+Tests: `test/tool-styles.test.js` checks that no tool page has a `<style>` block and that every stylesheet a tool page links exists. `article-pages.test.js` no longer allows style blocks on the history worksheet and day sheet. Two tests that read rules from the page HTML now read the new stylesheets. `tools.css` is `?v=20261210t7b` on all 16 pages that load it.
