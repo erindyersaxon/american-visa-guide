@@ -128,7 +128,7 @@ test('comparison page keeps the agreed heading and quarter table', () => {
 
 // Old links like /data#calculator are forwarded by js/data-anchors.js.
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice', 'av-snapshot']);
+const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice', 'av-snapshot', 'page-history']);
 const anchorsJs = read('js/data-anchors.js');
 const MOVED = Object.fromEntries([...anchorsJs.matchAll(/'([a-z0-9-]+)': '(\/data\/[a-z0-9-]+)(#[a-z0-9-]+)?'/g)].map((m) => [m[1], m[2]]));
 // Where each old id lands: the same id, or the heading that replaced a retired card.
@@ -237,7 +237,7 @@ test('critique: interview letters are named the same way across the section', ()
   const letters = read('data/interview-letters.html');
   assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
   // The alert in the hero replaced the metric cards; it spells out DQ before the charts use it.
-  assert.match(letters, /days and counting<\/strong> since London&#8217;s last drop of interview letters/);
+  assert.match(letters, /days<\/strong> without a drop in this snapshot, since London&#8217;s last drop of interview letters/);
   assert.match(letters, /Latest Documentarily Qualified \(DQ\) date the letters reached/);
   assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });

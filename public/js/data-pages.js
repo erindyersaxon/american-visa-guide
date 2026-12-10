@@ -35,7 +35,7 @@
     const textEl = host.querySelector('.dsx-status__text');
     if (!textEl) return;
     const today = new Date(); today.setUTCHours(0, 0, 0, 0);
-    const line = window.AVGDataStatus.statusLine(drops, stats, today);
+    const line = window.AVGDataStatus.statusLine(drops, stats, today, window.AVGDataStatus.HOLD);
     const lead = document.createElement('strong');
     lead.textContent = line.lead;
     const rest = (line.rest ? ' ' + line.rest : '') +
