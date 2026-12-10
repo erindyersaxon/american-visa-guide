@@ -39,7 +39,9 @@ test('blank rows and empty input give no groups', () => {
   assert.deepEqual(buildTimeline([], []), []);
 });
 
-const tpl = fs.readFileSync(path.join(PUBLIC, 'tools/relationship-evidence.html'), 'utf8');
+const tpl = [fs.readFileSync(path.join(PUBLIC, 'tools/relationship-evidence.html'), 'utf8'),
+  // The page's styles moved to css/relationship-evidence.css on 10 December 2026 (T7).
+  fs.readFileSync(path.join(PUBLIC, 'css/relationship-evidence.css'), 'utf8')].join('\n');
 
 test('template shows every chapter in the story table', () => {
   const table = (tpl.match(/<table[^>]*id="story-table"[\s\S]*?<\/table>/) || [''])[0];

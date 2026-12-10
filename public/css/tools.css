@@ -84,3 +84,17 @@
 
 /* Note under a tool's buttons ("Your dates stay on this device") */
 .btn-row + .hint { margin-top: 0.75rem; }
+
+/* history-worksheet: moved from the page's <style> block on 10 December 2026 (T7) */
+:where(html[data-tool="history-worksheet"]) .tool fieldset {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+:where(html[data-tool="history-worksheet"]) .tool fieldset:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+:where(html[data-tool="history-worksheet"]) .ds {
+  font-size: 0.875rem;
+  color: var(--muted);
+}

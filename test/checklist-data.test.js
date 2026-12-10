@@ -27,7 +27,8 @@ test("every doc's need uses known stages and values", () => {
 });
 
 test('the master checklist labels every stage on phones', () => {
-  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public/tools/master-checklist.html'), 'utf8');
+  // The rules moved from the page into css/master-checklist.css on 10 December 2026 (T7).
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public/css/master-checklist.css'), 'utf8');
   AVG_DOCS.stages.forEach(([, label], i) => {
     assert.match(html, new RegExp(`td:nth-child\\(${i + 2}\\)::before \\{ content: "${label}"; \\}`), label);
   });

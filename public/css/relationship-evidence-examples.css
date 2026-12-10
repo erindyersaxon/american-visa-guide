@@ -1,0 +1,196 @@
+/* relationship-evidence-examples.css: page styles moved from <style> blocks on 10 December 2026 (T7).
+   Rules for one page only are scoped with :where(html[data-tool="..."]), which adds no specificity. */
+.ev-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1rem;
+  table-layout: fixed;
+}
+.ev-table th, .ev-table td {
+  border: 1px solid var(--line);
+  padding: 0.6rem;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.ev-table th {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.ev-table col.c-media {
+  width: 55%;
+}
+.ev-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.media[style*="--n:1"] {
+  max-width: 18rem;
+}
+.media[style*="--n:3"] {
+  grid-template-columns: 1fr 1fr;
+}
+.media[style*="--n:3"] > :first-child {
+  grid-column: 1 / -1;
+}
+.ev-num {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+.media {
+  display: grid;
+  gap: 0.4rem;
+  grid-template-columns: repeat(var(--n, 1), minmax(0, 1fr));
+}
+.media figure {
+  margin: 0;
+}
+.media svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 0.25rem;
+  border: 1px solid var(--line);
+}
+.ev-table dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.92rem;
+}
+.ev-table dt {
+  font-weight: 600;
+  font-family: var(--font-ui);
+}
+.ev-table dd {
+  margin: 0;
+}
+.print-head {
+  display: none;
+}
+#example-timeline h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.35rem;
+}
+.tl-list {
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
+}
+.tl-list li {
+  margin-bottom: 0.35rem;
+}
+.tl-backup {
+  display: block;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .ev-table, .ev-table tbody, .ev-table tr, .ev-table td {
+    display: block;
+    width: auto;
+  }
+}
+@media (max-width: 640px) {
+  .ev-table thead {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .ev-table tr {
+    border: 1px solid var(--line);
+    margin-bottom: 0.75rem;
+  }
+}
+@media (max-width: 640px) {
+  .ev-table td {
+    border: none;
+  }
+}
+@media (max-width: 640px) {
+  .ev-table dl {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .ev-table dd {
+    margin-bottom: 0.35rem;
+  }
+}
+@media print {
+  nav, footer, .avg-crumbs, .article-header, .callout, .no-print, .article-return, #nav-placeholder, #footer-placeholder {
+    display: none !important;
+  }
+}
+@media print {
+  .print-head {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+}
+@media print {
+  .print-head h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.15rem;
+  }
+}
+@media print {
+  .page-wrap {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+}
+@media print {
+  .ev-table th {
+    color: #000 !important;
+    background: #eee !important;
+  }
+}
+@media print {
+  #example-timeline > h2 {
+    display: none;
+  }
+}
+@media print {
+  .ev-docs, .ev-photos {
+    break-before: page;
+  }
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"], html[data-tool="adopted-child-example"], html[data-tool="sibling-example"], html[data-tool="stepchild-example"]) .chain td:first-child {
+  width: 55%;
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"], html[data-tool="adopted-child-example"], html[data-tool="sibling-example"], html[data-tool="stepchild-example"]) .chain .doc-ref {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  :where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"], html[data-tool="adopted-child-example"], html[data-tool="sibling-example"], html[data-tool="stepchild-example"]) .chain td:first-child {
+    width: auto;
+  }
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0 1rem;
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions th, :where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions td {
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions th {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+:where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions td.yes {
+  font-weight: 700;
+}
