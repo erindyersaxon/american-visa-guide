@@ -7,7 +7,7 @@ One name per section, used the same way in the top nav (`public/js/nav.js`), bre
 | Section | Label | URL | Not |
 |---|---|---|---|
 | Stage-by-stage guide | **Guide** (the menu item inside the Guide dropdown is "Visa guide") | `/guide` | The Guide, Visa Guide |
-| Stage 6 of the guide, in the Guide dropdown | **Embassy interview** | `/guide/interview` | Interview hub, Your interview, Interview: start here |
+| Stage 6 of the guide | **Embassy interview** | `/guide/interview` | Interview hub, Your interview, Interview: start here |
 | Community timelines | **Data** | `/data` | Data Tracker |
 | News | **News** | `/news` | Embassy news, Updates |
 | Checklists, worksheets, templates | **Tools** | `/tools` | Checklists & Tools, Checklists and tools, Checklists & Templates |
@@ -18,7 +18,7 @@ One name per section, used the same way in the top nav (`public/js/nav.js`), bre
 
 ## Where each section sits
 
-- **Top nav:** Guide ▾ (Visa guide · Embassy interview · Life in the USA · Naturalization), Data, News, Tools, and the "Submit your timeline" button. The Interview item and its `/interview` hub closed on 9 December 2026; Stages 6 and 7 light Embassy interview in the dropdown.
+- **Top nav:** Guide ▾ (Visa guide · Life in the USA · Naturalization), Data, News, Tools, and the "Submit your timeline" button. The Interview item and its `/interview` hub closed on 9 December 2026. On 10 December 2026 the Embassy interview entry left the dropdown: the interview is Stage 6 of the guide, so Stages 6 and 7 and `/public-charge` light Visa guide. Every stage on `/guide` lists its tools, and each stage page's "Tools for this stage" box carries the same set.
 - **Footer only:** About this site, Glossary, Privacy policy, Cookie settings, Buy me a coffee.
 - **Home:** the brand mark. There is no "Home" menu item.
 
