@@ -1,0 +1,56 @@
+/* One class per declaration that was an inline style on a tool page (T7).
+   !important keeps the precedence the inline style had; display stays plain
+   because the page scripts show and hide those elements. */
+.tu-bd-1px-solid-border { border: 1px solid var(--color-border) !important; }
+.tu-bg-surface-alt { background: var(--color-surface-alt) !important; }
+.tu-br-lg { border-radius: var(--radius-lg) !important; }
+.tu-br-md { border-radius: var(--radius-md) !important; }
+.tu-c-gold { color: var(--color-gold) !important; }
+.tu-c-navy { color: var(--color-navy) !important; }
+.tu-c-slate { color: var(--slate) !important; }
+.tu-c-text-muted { color: var(--color-text-muted) !important; }
+.tu-c-text-secondary { color: var(--color-text-secondary) !important; }
+.tu-d-grid { display: grid; }
+.tu-d-none { display: none; }
+.tu-fs-14px { font-size: 14px !important; }
+.tu-fs-base { font-size: var(--size-base) !important; }
+.tu-fs-sm { font-size: var(--size-sm) !important; }
+.tu-fw-600 { font-weight: 600 !important; }
+.tu-fw-medium { font-weight: var(--weight-medium) !important; }
+.tu-fw-semibold { font-weight: var(--weight-semibold) !important; }
+.tu-gap-20px { gap: 20px !important; }
+.tu-gtc-auto220 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)) !important; }
+.tu-h-200px { height: 200px !important; }
+.tu-lh-1_6 { line-height: 1.6 !important; }
+.tu-lh-1_75 { line-height: 1.75 !important; }
+.tu-m-0 { margin: 0 !important; }
+.tu-m-0-0-0_6rem-0 { margin: 0 0 0.6rem 0 !important; }
+.tu-m-0-0-3-0 { margin: 0 0 var(--space-3) 0 !important; }
+.tu-m-0_6rem-0-0_6rem-1_2rem { margin: 0.6rem 0 0.6rem 1.2rem !important; }
+.tu-m-4-0 { margin: var(--space-4) 0 !important; }
+.tu-m-4-0-0 { margin: var(--space-4) 0 0 !important; }
+.tu-m-6-0 { margin: var(--space-6) 0 !important; }
+.tu-mb-0_75rem { margin-bottom: 0.75rem !important; }
+.tu-mb-2 { margin-bottom: var(--space-2) !important; }
+.tu-mb-4 { margin-bottom: var(--space-4) !important; }
+.tu-mb-6 { margin-bottom: var(--space-6) !important; }
+.tu-minw-4rem { min-width: 4rem !important; }
+.tu-minw-6rem { min-width: 6rem !important; }
+.tu-mt-0_5rem { margin-top: 0.5rem !important; }
+.tu-mt-0_6rem { margin-top: 0.6rem !important; }
+.tu-mt-0_75rem { margin-top: 0.75rem !important; }
+.tu-mt-0_85rem { margin-top: 0.85rem !important; }
+.tu-mt-1_5rem { margin-top: 1.5rem !important; }
+.tu-mt-1rem { margin-top: 1rem !important; }
+.tu-mt-2 { margin-top: var(--space-2) !important; }
+.tu-mt-3 { margin-top: var(--space-3) !important; }
+.tu-mt-4 { margin-top: var(--space-4) !important; }
+.tu-of-cover { object-fit: cover !important; }
+.tu-op-center-40pc { object-position: center 40% !important; }
+.tu-op-center-top { object-position: center top !important; }
+.tu-op-left-center { object-position: left center !important; }
+.tu-ov-hidden { overflow: hidden !important; }
+.tu-p-4 { padding: var(--space-4) !important; }
+.tu-p-6 { padding: var(--space-6) !important; }
+.tu-pl-6 { padding-left: var(--space-6) !important; }
+.tu-w-100pc { width: 100% !important; }

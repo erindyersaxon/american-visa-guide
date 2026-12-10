@@ -15,11 +15,6 @@
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <style>
     /* Accessibility: Skip link and focus */
-    .skip-to-main:focus {
-      top: 0;
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
     @media (prefers-reduced-motion: reduce) {
       * {
         animation-duration: 0.01ms !important;
@@ -63,11 +58,12 @@
   <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">
+<link rel="stylesheet" href="/css/tool-utils.css?v=20261210t7">
 <script src="/js/section-nav.js?v=20261210noid" data-section="tools" defer></script>
 </head>
 <body class="has-snav">
   <!-- Skip to main content link -->
-  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
   <main data-pagefind-body id="main-content">
@@ -86,7 +82,7 @@
       <form id="worksheetForm" data-clarity-mask="True">
         <section class="ws-section">
           <h2 class="ws-section-title">Part 0: EZ eligibility check</h2>
-          <p class="ws-note" style="margin-bottom: var(--space-4);">You may only use the I-864EZ if all three apply. Recommendation: use standard I-864 regardless. The I-864EZ carries the same credit report authorization as the full form, so it does not avoid the check in Part 7.</p>
+          <p class="ws-note tu-mb-4">You may only use the I-864EZ if all three apply. Recommendation: use standard I-864 regardless. The I-864EZ carries the same credit report authorization as the full form, so it does not avoid the check in Part 7.</p>
           <div class="ws-checkbox-group">
             <label class="ws-checkbox-label"><input type="checkbox" name="ez1"> I am the petitioner who filed the I-130</label>
           </div>
@@ -101,7 +97,7 @@
           <h2 class="ws-section-title">Part 1: About the sponsor</h2>
           <div class="ws-field-group"><label class="ws-label">Full legal name *</label><input type="text" class="ws-input" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Mailing address *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Is physical address the same?</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="physicalSame"> Yes</label></div><div style="margin-top: var(--space-2); display: none;" id="physicalAddr"><input type="text" class="ws-input" placeholder="Physical address" autocomplete="off"></div></div>
+          <div class="ws-field-group"><label class="ws-label">Is physical address the same?</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="physicalSame"> Yes</label></div><div class="tu-mt-2 tu-d-none" id="physicalAddr"><input type="text" class="ws-input" placeholder="Physical address" autocomplete="off"></div></div>
           <div class="ws-field-group"><label class="ws-label">Date of birth MM/DD/YYYY *</label><input type="text" class="ws-input" placeholder="01/15/1960" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Place of birth (country) *</label><input type="text" class="ws-input" autocomplete="off" required></div>
           <div class="ws-field-group"><label class="ws-label">Country of domicile *</label><input type="text" class="ws-input" value="United States" autocomplete="off" required><span class="ws-hint">Usually United States</span></div>
@@ -153,7 +149,7 @@
               </tbody>
             </table>
           </div>
-          <p class="ws-note" style="margin-top: var(--space-2);">2026 I-864P guidelines (effective 1 March 2026), contiguous 48 states and DC. For households larger than 8, add <strong>$7,100</strong> (125%) or <strong>$5,680</strong> (100%) per additional person. <strong>Alaska and Hawaii use higher figures</strong>: see the <a href="/tools/i864-household">household decision tree</a>, which also covers the 100% active-duty military threshold. Always confirm against the official <a href="https://www.uscis.gov/i-864p" target="_blank" rel="noopener noreferrer">uscis.gov/i-864p</a> table before filing.</p>
+          <p class="ws-note tu-mt-2">2026 I-864P guidelines (effective 1 March 2026), contiguous 48 states and DC. For households larger than 8, add <strong>$7,100</strong> (125%) or <strong>$5,680</strong> (100%) per additional person. <strong>Alaska and Hawaii use higher figures</strong>: see the <a href="/tools/i864-household">household decision tree</a>, which also covers the 100% active-duty military threshold. Always confirm against the official <a href="https://www.uscis.gov/i-864p" target="_blank" rel="noopener noreferrer">uscis.gov/i-864p</a> table before filing.</p>
           <div class="ws-field-group"><label class="ws-label"><strong>125% Threshold for Your Size:</strong> <span class="ws-inline-calc" id="threshold">$27,050</span></label></div>
           <div class="ws-field-group"><label class="ws-label"><strong>Do you meet requirement?</strong> <span class="ws-inline-calc" id="meetsReq">n/a</span></label></div>
         </section>
@@ -180,8 +176,8 @@
         </section>
         <section class="ws-section">
           <h2 class="ws-section-title">Part 7: Credit file check</h2>
-          <p class="ws-note" style="margin-bottom: var(--space-4);">Signing the 08/24/26 edition authorizes USCIS and the State Department to obtain your credit reports and scores for the sufficiency decision. The authorization sits in the sponsor's declaration (Part 8 of the I-864), so you cannot sign the form and decline it. It covers the petitioner, every joint sponsor and every household member who signs an I-864A. Complete this part once for each of them.</p>
-          <p class="ws-note" style="margin-bottom: var(--space-4);">You may keep a credit or security freeze. The form warns that it may stop the government reading your file, and asks you to respond quickly to any request to lift it. Lift any freeze before signing, or be ready to lift it quickly when asked. The authorization lasts for the life of the case, including any 221(g) administrative processing. For how long it runs and what happens to adverse information, see <a href="/public-charge/sponsors#credit-check">what the I-864 does and does not settle</a>.</p>
+          <p class="ws-note tu-mb-4">Signing the 08/24/26 edition authorizes USCIS and the State Department to obtain your credit reports and scores for the sufficiency decision. The authorization sits in the sponsor's declaration (Part 8 of the I-864), so you cannot sign the form and decline it. It covers the petitioner, every joint sponsor and every household member who signs an I-864A. Complete this part once for each of them.</p>
+          <p class="ws-note tu-mb-4">You may keep a credit or security freeze. The form warns that it may stop the government reading your file, and asks you to respond quickly to any request to lift it. Lift any freeze before signing, or be ready to lift it quickly when asked. The authorization lasts for the life of the case, including any 221(g) administrative processing. For how long it runs and what happens to adverse information, see <a href="/public-charge/sponsors#credit-check">what the I-864 does and does not settle</a>.</p>
           <div class="ws-field-group"><label class="ws-label">Who is this check for?</label><input type="text" class="ws-input" placeholder="e.g. petitioner, or joint sponsor's name" autocomplete="off"></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr1"> Checked for a freeze or lock at <strong>Equifax</strong></label></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr2"> Checked for a freeze or lock at <strong>Experian</strong></label></div>
