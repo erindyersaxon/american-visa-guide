@@ -116,15 +116,18 @@ test('(g) no bold label on its own line introduces a list', () => {
 // (h) Copy rules (style guide; H8, H10, H11, H13): paragraphs of 60 words at most,
 // links instead of "below" or "above", no "This page covers" openers, "Please"
 // or "Note:" once per page at most, and one bold first sentence per section at
-// most. Templates, block quotes and history lines are left out. T20 works
-// through the list in nine batches; batches 1 and 2 cleared the delay and Stage 1 pages.
+// most. A bold label ending in a colon or a question mark (a Q&A) is a label,
+// not a sentence. Templates, block quotes, quoted emails (.email-mock) and
+// history lines are left out. T20
+// works through the list in nine batches; batches 1 to 3 cleared the delay
+// pages and Stages 1 to 6.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
 const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|explains|shows|lists|walks|sets out|gives|is about|describes)\b/i;
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
-    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>/g, '');
+    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>/g, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);
@@ -139,7 +142,7 @@ function copyBreak(p) {
   const please = (plain(main).match(/\bplease\b|\bnote:/gi) || []).length;
   if (please > 1) return `"Please" or "Note:" ${please} times`;
   for (const sec of main.split(/<h[1-4]\b/)) {
-    const bold = [...sec.matchAll(/<p\b[^>]*>\s*<(strong|b)>([^<]*)<\/\1>(?!\s*<\/p>)/g)].filter((m) => !/:\s*$/.test(m[2]));
+    const bold = [...sec.matchAll(/<p\b[^>]*>\s*<(strong|b)>([^<]*)<\/\1>(?!\s*<\/p>)/g)].filter((m) => !/[:?]\s*$/.test(m[2]));
     if (bold.length > 1) return `${bold.length} bold first sentences in one section: ${bold.map((m) => m[2]).join(' / ')}`;
   }
   return null;
@@ -160,17 +163,7 @@ const COPY_PASS_YET = [
   'guide/after-interview.html',
   'guide/before-you-leave.html',
   'guide/domicile.html',
-  'guide/interview-letter.html',
-  'guide/interview/on-the-day.html',
-  'guide/interview/prepare.html',
-  'guide/interview/questions.html',
-  'guide/medical.html',
-  'guide/nvc.html',
-  'guide/nvc/documents.html',
-  'guide/nvc/dq.html',
-  'guide/nvc/financial.html',
   'guide/us-entry.html',
-  'guide/waiting.html',
   'life/citizenship.html',
   'life/first-30-days.html',
   'life/first-year.html',

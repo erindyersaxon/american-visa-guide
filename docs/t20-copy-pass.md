@@ -179,3 +179,16 @@ Pages: `/guide/i130`, `/guide/i130/evidence`, `/guide/i130/filing`, `/guide/i130
 - Bold: on `/guide/i130/petitioner-interview`, six lead-in sentences lost their bold and "Do not miss it." keeps it. On `/guide/i130/while-you-wait`, four lost their bold and "Do not work while you visit, even informally." keeps it. On `/guide/i130/rfe`, "If you filed online," and "If you filed on paper," lost their bold.
 - Kept: the "Please try again" USCIS error message on `/guide/i130/rfe` and the "PLEASE ATTACH" file label on `/guide/i130/filing`, which are quoted text.
 - Each page has a history line and "Last updated 10 December 2026". Four pages had no history line; they now have one with the "What changed" link.
+
+### Batch 3: Stages 2 to 6 (10 December 2026)
+
+Pages: `/guide/waiting`, `/guide/nvc`, `/guide/nvc/documents`, `/guide/nvc/dq`, `/guide/nvc/financial`, `/guide/medical`, `/guide/interview-letter`, `/guide/interview/on-the-day`, `/guide/interview/prepare`, `/guide/interview/questions`. `/guide/interview` and `/guide/interview/experiences` already met the rules.
+
+- Split 39 paragraphs over 60 words.
+- Turned two runs of items into lists: the six public charge links on `/guide/waiting` and the common vaccines on `/guide/medical`.
+- Replaced seven uses of "below" or "above" with links or plain words. "Above all" (meaning "most of all") and "well above Item 7" (a comparison) stay.
+- Bold: on `/guide/waiting`, removed the labels "Before you arrive." and "After you arrive."; each paragraph already says when it applies.
+- Rule change in test (h): a bold label that ends in a question mark counts as a label, like one that ends in a colon. The "Common questions" box on `/guide/waiting` keeps its bold questions. Quoted emails in `.email-mock` boxes are left out, so the NVC email on `/guide/nvc/dq` stays word for word with its "Please" and "NOTE" lines.
+- Each page has a history line and "Last updated 10 December 2026". `/guide/nvc/documents`, `/guide/nvc/dq` and `/guide/interview/prepare` had none; they now have one with the "What changed" link.
+
+Held back for you: on `/guide/waiting`, the red warning under "How IL drops work" still says "No batch has been reported since 14 July 2026", while the card it links to reports letters on 7 December. That is a factual update, outside a wording pass.
