@@ -555,3 +555,18 @@ The last six pages in `NO_REVIEW_DATE_YET`. Three are hubs (home, news, tools) t
 - REAL ID enforcement from 7 May 2025; Selective Service rules; UK ETA rule from 25 February 2026.
 - Glossary: ACRO certificates valid 12 months for the embassy, and the interview letter coming from National_Visa_Center@state.gov.
 - Tools: "Updated for the 08/24/26 form edition" of the I-864 (uscis.gov refuses).
+
+### Erin's answers, 10 December 2026
+
+- TSA start date: say "TSA now charges".
+- Nikki credit: correct as it stands.
+
+### Batch 6 applied 10 December 2026
+
+Erin approved LF1 to LF7 and ET1.
+
+- `/life`: the credit cards no longer name members (LF1). The GC and SSN timeline rows keep only state, dates and the two flags; the 58 names and the notes are gone from the page source (LF2). Earlier versions remain in the git history. FBAR cites Pub. L. 114-41, §2006(b)(11) (LF3); Form 8621 adds 26 CFR 1.1298-1(c)(2) (LF4); the two fines cite 8 USC 1306(b) or 1304(e) with 18 USC 3571(b)(6) (LF5); the TSA fee says "TSA now charges" and cites Federal Register 2025-21830 (LF6); "misdemeanor" in both items (LF7). The page history line lists the changes.
+- `/naturalization/english-test`: retest timing cites 8 CFR 312.5(a) and 335.3(b) (ET1), with a page history line.
+- Date lines on all six pages. Last updated is 10 December 2026 for /life, english-test, news and home, and 9 December 2026 (the last content change in git) for glossary and tools. `home.css` gives the line light text on the blue band (`?v=20261210t14`).
+- Corrections: one entry for the two tax citations (`c-2026-12-10-life-tax-citations`). The dates and amounts were right; the cited sources didn't support them.
+- `NO_REVIEW_DATE_YET` is empty. T14 is done.
