@@ -33,18 +33,14 @@ const NO_REVIEW_DATE_YET = [
   'data/interview-letters.html', 'data/interviews.html', 'data/methodology.html', 'data/tracker-vs-uscis.html',
   'data/uk-born.html', 'data/wait-times.html',
   'naturalization/english-test.html',
-  'tools/case-data-reader.html', 'tools/checklist-binder.html', 'tools/checklist-i130.html',
-  'tools/checklist-interview.html', 'tools/checklist-medical.html', 'tools/checklist-nvc.html',
-  'tools/green-sheet.html', 'tools/history-worksheet.html', 'tools/interview-dates.html',
-  'tools/interview-day-sheet.html', 'tools/interview-emails.html',
-  'tools/i864-household.html', 'tools/master-checklist.html', 'tools/relationship-evidence.html',
+  'tools/i864-household.html', 'tools/relationship-evidence.html',
   'tools/relationship-evidence/adopted-child-example.html', 'tools/relationship-evidence/example.html',
   'tools/relationship-evidence/married-son-daughter-example.html',
   'tools/relationship-evidence/parent-child-example.html', 'tools/relationship-evidence/parent-example.html',
   'tools/relationship-evidence/permanent-resident-spouse-example.html',
   'tools/relationship-evidence/sibling-example.html', 'tools/relationship-evidence/stepchild-example.html',
   'tools/relationship-evidence/unmarried-son-daughter-example.html',
-  'tools/workbook.html', 'tools/worksheet-ds260.html', 'tools/worksheet-i864.html',
+  'tools/worksheet-ds260.html', 'tools/worksheet-i864.html',
 ];
 
 // (b) No heading skips a level (H5; W3C WAI headings tutorial). T16 cleared the list.

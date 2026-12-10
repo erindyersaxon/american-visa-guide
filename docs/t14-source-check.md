@@ -255,3 +255,60 @@ The pages get "Last reviewed" once Erin signs off. Claims on uscis.gov, ssa.gov,
 ### Batch 3 applied 10 December 2026
 
 Erin approved P1, P2, EP1 and AB1, and confirmed Nikki agreed to be named (AB2: no change). The preclearance entry reads "Airports in Ireland, Canada, Abu Dhabi and elsewhere". The five pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. About and the editorial policy gain a one-line page history; the privacy page records the change under "Changes to this policy", which now carries `id="page-history"`. Funding moves its "Last updated" date to 10 December so the reviewed date does not follow it.
+
+## Batch 4a: the checklists and small tools (checked 10 December 2026)
+
+Pages: `/tools/case-data-reader`, `checklist-binder`, `checklist-i130`, `checklist-interview`, `checklist-medical`, `checklist-nvc`, `green-sheet`, `history-worksheet`, `interview-dates`, `interview-day-sheet`, `interview-emails`, `master-checklist`, `workbook`.
+
+### Confirmed
+
+- **Green sheet:** 22 CFR 42.81(e) (reconsideration within a year, no new fee), 42.83(b) and 42.43(a) (suspending action and returning a petition to USCIS) say what the page says. eCFR, 1 December 2026.
+- **I-130 checklist:** 8 CFR 204.2(a)(1), (a)(2), (d)(2)(i) to (v) and (vii), (f)(1), (f)(2)(i) to (v), (f)(4), (g)(1), (g)(2)(i) to (iv), (g)(4), (g)(5) and (i)(1) each hold the rule the page gives them: legitimation before 18, adoption before 16 with 2 years of legal custody and residence by court or agency order, no derivatives for an immediate relative's spouse or child, derivatives for F4 spouses and children, automatic conversion to F3 on marriage. 8 CFR 103.2(b)(3) (certified translations) and (b)(5) (USCIS "may, at any time, request submission of an original document") match the quotes. eCFR, 1 December 2026.
+- **NVC checklist:** "I-864 (wet-signed by sponsor)". The I-864 instructions (edition 08/24/26, p. 4) reject a stamped or typed name and accept a scan of the original handwritten ink signature.
+- **Interview checklist:** "the State Department rescinded the guidance behind them on 10 September 2026". The court's Opinion and Order of 9 December (CLINIC v. Rubio, ECF 150, pp. 8 to 9 and 19) says posts got their first written guidance by cable on 10 September 2026. This matches `/news#pause-rescinded`.
+- **Interview day sheet:** police certificates from a country of nationality lived in for 6 months or more and any other country lived in for a year or more. This matches 22 CFR 42.65(c)(1).
+- **Interview date checker:** "INA 203(g): one year" matches `/guide/after-interview/221g`.
+- **Medical checklist:** VisaMedicals' US page (fees "as of 1st December 2025") charges £400 for adults 45 and over (medical and X-ray), £430 for 25 to 44 (adds blood tests) and £450 for 18 to 24 (adds blood and urine tests). The page's "base £400 for adults 45+, £430–£450 for younger adults" is right.
+- **Workbook:** names Nikki, who agreed to be named (batch 3). The Track My Visa mention links to trackmyvisa.com.
+- **History worksheet, interview emails, master checklist, case data reader, binder:** no figures or legal claims beyond those confirmed elsewhere on the site.
+
+### Fixes to approve
+
+**MD1 (privacy):** `/tools/checklist-medical` quotes three members under their Discord names ("Nikki", "Aqua", "Jeffnar") with personal details: travelling with a baby and a husband, being over 40, a fear of needles. CLAUDE.md allows "Erin" only. Nikki agreed to be named on /about; nobody has recorded consent from the other two. Proposed: label each account "Member, July 2026" and so on, and cut the baby, husband, age and needles details. Keep arrival times, order of tests, cost and time taken.
+
+**MD2 (wrong, correction):** the same page says "Over 40? Expect extra blood test fee (~£30)", and the June account says "£430 (over 40 = extra blood test fee)". The clinic's schedule runs the other way: blood tests come in under 45 and cost more, not over 40. Proposed: replace the bullet with "The clinic charges by age: £400 at 45 and over, £430 at 25 to 44, £450 at 18 to 24 (VisaMedicals, fees from 1 December 2025)", and drop the bracket from the account.
+
+**MD3 (wrong, correction):** "vaccines £20–80 each". The clinic lists vaccines at £25 (influenza) to £100 (pneumococcal). Proposed: "vaccines £25 to £100 each".
+
+**MD4 (contradiction):** the page opens with a "Critical" box ("You must attend the US Embassy for document check on the same day as your medical… window 11:45 AM to 2:30 PM") and repeats the window in three more places. The next box says that since 3 December 2026 London checks documents only on interview day. Proposed: remove the "Critical" box, and put the doc-check window, the coffee-break tip and "staff notify embassy if late" under one heading, "If London restarts the same-day document check", linking to `/guide/medical#doc-check-cancelled`. This is an update, not a correction: the box was right when written.
+
+**MD5 (case count):** "Based on 15+ real experiences at VisaMedicals London (October 2025 – July 2026)" with three accounts shown. The methodology page asks for an exact count. Proposed: "Member-reported: 3 accounts shown, from about 15 shared in the TMV Discord between October 2025 and July 2026", unless you have the exact number.
+
+**NVC1 (wording, correction):** the NVC checklist says a police certificate is needed from the country of residence or nationality "if they have lived there more than 6 months" and from any other country "where they lived more than 12 months". 22 CFR 42.65(c)(1) says "at least six months" and "at least one year". Someone with exactly 6 months or 12 months would read the page as exempt. Proposed: "6 months or more" and "a year or more", matching the interview day sheet.
+
+**I130-1 (citation, correction):** the name-change line cites "8 CFR 204.2(d)(2)(i), (f)(2)(v), (g)(5)". For a child petition the name-change rule is (d)(5); (d)(2)(i) covers a child born to married parents. Proposed: "(d)(5), (f)(2)(v), (g)(5)".
+
+### Not checked
+
+- Police certificates "every applicant aged 16 or over" and "any country where they were arrested" (NVC checklist and day sheet). 22 CFR 42.65 sets no age and lets an officer ask for a certificate wherever a record may exist. The age and arrest rules sit in 9 FAM 504.4 and the State Department reciprocity pages, which refuse this session.
+- ACRO "£70 / up to 20 working days" and "12 months for embassy purposes". ACRO's page builds its text with script, so I could not read it.
+- Medical results "valid for 6 months" and entry within the same 6 months (date checker, day sheet, emails).
+- "USCIS accepts only the 08/24/26 edition from 1 October 2026" (listed as unchecked in PR #367).
+- The embassy phone number on the day sheet.
+
+### For Erin
+
+1. Apply MD1 to MD5, NVC1 and I130-1?
+2. MD5: do you have the exact number of medical accounts behind "15+"?
+
+### Batch 4a applied 10 December 2026
+
+Erin approved MD1, MD2, MD3, MD5, NVC1 and I130-1, and asked to leave the document-check content as it is (MD4: no change). She has no exact count for the medical accounts, so the page says "3 accounts shown, from about 15 shared".
+
+- **Medical checklist:** the accounts read "Member, July 2026" and so on, without names, the baby and husband, age or needles. The fee by age and vaccine prices cite VisaMedicals (fees from 1 December 2025).
+- **NVC checklist:** "6 months or more" and "a year or more", with a link to 22 CFR 42.65(c)(1). The shared ACRO item in `checklist-data.js` says "6 months or more" too, so `?v=` moved to `20261210t14` on the six pages that load it.
+- **I-130 checklist:** the name-change cite reads 8 CFR 204.2(d)(5).
+- Three corrections entries: `c-2026-12-10-medical-fees`, `c-2026-12-10-police-thresholds`, `c-2026-12-10-i130-name-change`. Each edited page has a page history line.
+- The 13 pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. Eight had no date line before; the other five move "Last updated" to 10 December so the reviewed date does not follow it. The day sheet's print footer says "Reviewed 10 December 2026".
+
+**Same wording elsewhere, not changed:** `/guide/nvc/documents` ("more than 6 months", twice) and `/guide/interview/on-the-day` ("more than 12 months") repeat the NVC1 thresholds. They are guide pages outside this batch.
