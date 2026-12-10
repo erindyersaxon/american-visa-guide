@@ -29,9 +29,6 @@ const NOT_CONTENT = ['404.html', 'search.html'];
 const NO_REVIEW_DATE_YET = [
   'glossary.html', 'index.html',
   'life.html', 'news.html', 'tools.html',
-  'data/escalations.html', 'data/family-visas.html', 'data/i130-us.html',
-  'data/tracker-vs-uscis.html',
-  'data/uk-born.html',
   'naturalization/english-test.html',
 ];
 

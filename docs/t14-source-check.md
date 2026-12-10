@@ -494,3 +494,15 @@ Erin uploaded the fiscal year 2020 to 2024 Q4 reports. Tables 1A (green cards) a
 - 57% already in the US: the 2024 report gives 782,770 adjustments of 1,356,760 (57.7%); the page's figure comes from the Yearbook state table (57.4%). Both round to 57% or 58%; no change proposed.
 
 No fixes come from these files.
+
+### Batch 5b applied 10 December 2026
+
+Erin approved ES1, TV1, TV2, FV1 and I1 to I3. I4 and FV2 stay open: both dates stand until Erin rechecks.
+
+- `/data/escalations`: the December row, the same-queue table and the days-to-approval table now match the 9 December snapshot. The days table gains a 113–126 row for the one demand letter approved at 124 days. The escalations snapshot test passes.
+- `/data/tracker-vs-uscis`: TV1 wording; TV2 sets children to 432 and London to 6,826 in the snapshot, the key and the chart description. `api/dashboard.js` no longer maps IH3 into children's visas, so the next snapshot refresh keeps 432.
+- `/data/family-visas`: FV1 wording.
+- `/data/i130-us`: USCIS figure dated 10 December 2026; "the other 10 quarters"; the inline "Reviewed 9 December 2026" removed.
+- All five pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. The four edited pages have a page history line. `/data/uk-born` has no changes.
+- Corrections: four entries (escalations tables, tracker states, tracker children, London before Covid).
+- `test/data-pages.test.js`: `page-history` may appear on more than one data page (the same change is in PR #373).

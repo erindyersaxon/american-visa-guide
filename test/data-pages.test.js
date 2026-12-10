@@ -128,7 +128,7 @@ test('comparison page keeps the agreed heading and quarter table', () => {
 
 // Old links like /data#calculator are forwarded by js/data-anchors.js.
 const ids = (html) => new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
-const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice', 'av-snapshot']);
+const SHELL = new Set(['nav-placeholder', 'main-content', 'page-title', 'footer-placeholder', 'data-notice', 'av-snapshot', 'page-history']);
 const anchorsJs = read('js/data-anchors.js');
 const MOVED = Object.fromEntries([...anchorsJs.matchAll(/'([a-z0-9-]+)': '(\/data\/[a-z0-9-]+)(#[a-z0-9-]+)?'/g)].map((m) => [m[1], m[2]]));
 // Where each old id lands: the same id, or the heading that replaced a retired card.

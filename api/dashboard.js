@@ -79,7 +79,6 @@ const CATEGORY_OF = {
   london_ir1: [1, 'Husbands and wives of U.S. citizens (CR1, IR1)'], london_cr1: [1, 'Husbands and wives of U.S. citizens (CR1, IR1)'],
   london_ir5: [2, 'Parents of U.S. citizens (IR5)'],
   london_ir2: [3, 'Children under 21 of U.S. citizens (IR2, CR2)'], london_cr2: [3, 'Children under 21 of U.S. citizens (IR2, CR2)'],
-  london_ih3: [3, 'Children under 21 of U.S. citizens (IR2, CR2)'],
   london_f1: [4, 'Other relatives in the F1 to F4 queues'], london_f2a: [4, 'Other relatives in the F1 to F4 queues'],
   london_fx: [4, 'Other relatives in the F1 to F4 queues'], london_f2b: [4, 'Other relatives in the F1 to F4 queues'],
   london_f3: [4, 'Other relatives in the F1 to F4 queues'], london_f4: [4, 'Other relatives in the F1 to F4 queues'],
