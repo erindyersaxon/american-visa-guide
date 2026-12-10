@@ -80,7 +80,7 @@ Erin accepted every recommendation on 8 December 2026. `test/style-decisions.tes
 | ID | Status | Task | Evidence | Size |
 |---|---|---|---|---|
 | T11 | todo | Apply the `/guide` hub review to `/interview`, `/public-charge`, `/naturalization`, `/tools` and `/data`: each lists its pages in order with one line each, and drops figures kept on another page. | `/guide` done in #314 | M |
-| T12 | todo | `/data` opens with "No new interview letters yet. London last sent letters on 14 July 2026…", which the homepage's Stage 3 line also states. Keep it on one, link from the other. | `public/data.html`, `public/index.html` | S |
+| T12 | done | The interview-letter status stays on `/data`, where `public/js/data-status.js` builds it from the snapshot. The homepage Stage 3 line keeps "DQ to letter averaged 77 days" and links to it (`/data#data-status`) in place of its own hand-written sentence. | `public/data.html`, `public/index.html` | S |
 | T13 | todo | `/public-charge` hub runs 2,829 words with 20 inline styles; check it against the hub pattern once T4 lands. | Audit | S |
 
 ### Phase 5: dates and review
