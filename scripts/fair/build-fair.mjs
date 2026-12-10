@@ -67,7 +67,9 @@ function citeBlock(urlPath, wrapInContainer) {
   const method = urlPath === '/data/methodology'
     ? ''
     : ` <a href="/data/methodology">How we collect and calculate the data</a>.`
-  const note = `<div class="dsx-how">
+  // The methodology page links to its own cite note; ids must stay unique across data pages.
+  const id = urlPath === '/data/methodology' ? ' id="cite"' : ''
+  const note = `<div class="dsx-how"${id}>
   <p><strong>Cite and reuse this data.</strong> ${esc(cite).replace(/(doi\.org\/|\d\/)/g, '$1<wbr>')}</p>
   <p>License: <a href="${esc(META.license.url)}" rel="license">${esc(META.license.name)}</a>. You can reuse it with credit. ${download}${method}</p>
 </div>`
