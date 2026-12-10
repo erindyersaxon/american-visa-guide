@@ -442,3 +442,7 @@ Erin approved WT1, ME1, DL1, US1 and HL1.
 - No corrections entries: these changes relabel a source, update dates and narrow a description.
 
 **Still open (LJ1 and the 7 December letter):** Erin confirmed a London applicant received a new interview letter on 7 December 2026 (DQ May 2026, interview in late January 2027), reported on Reddit. Several pages say London has sent no letters since 14 July 2026. That update goes in its own data PR.
+
+### HL1 follow-up, 10 December 2026
+
+Erin confirmed that Track My Visa itself posted the 19 November front-of-line update in its Discord. No member posted it. The how-long and wait-times wording now credits Track My Visa's Discord post. This is an exception to the CLAUDE.md rule that treats Discord posts as member posts: that rule covers posts by members, and this post came from Track My Visa.
