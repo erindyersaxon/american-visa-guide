@@ -413,7 +413,7 @@ Pages: `/data`, `/data/methodology`, `/data/how-long`, `/data/interviews`, `/dat
 
 ### For Erin
 
-**HL1 (Track My Visa source):** `/data/how-long` and `/data/wait-times` say USCIS reached priority dates around 6 March 2025 "according to Track My Visa", citing "its front-of-line report of 19 November 2026" and linking to the trackmyvisa.com homepage. Track My Visa's blog post of 16 November puts the front of the line at 25 February 2025, and I can't find a 19 November report on the site. If the 6 March date came from a post in the Track My Visa Discord, CLAUDE.md asks for it to read as a member post, for example "members in the Track My Visa Discord reported approvals for petitions filed around 6 March 2025 (19 November 2026)". Where did it come from?
+**HL1 (Track My Visa source):** `/data/how-long` says USCIS reached priority dates around 6 March 2025 "according to Track My Visa", citing "its front-of-line report of 19 November 2026" and linking to the trackmyvisa.com homepage. Track My Visa's blog post of 16 November puts the front of the line at 25 February 2025, and I can't find a 19 November report on the site. `/data/wait-times` gives the same 6 March date without a source. If the 6 March date came from a post in the Track My Visa Discord, CLAUDE.md asks for it to read as a member post, for example "members in the Track My Visa Discord reported approvals for petitions filed around 6 March 2025 (19 November 2026)". Where did it come from?
 
 ### Not checked
 
