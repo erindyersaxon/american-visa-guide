@@ -113,6 +113,124 @@ test('(g) no bold label on its own line introduces a list', () => {
   assert.deepEqual(found, BOLD_LABEL_LISTS_ALLOWED);
 });
 
+// (h) Copy rules (style guide; H8, H10, H11, H13): paragraphs of 60 words at most,
+// links instead of "below" or "above", no "This page covers" openers, "Please"
+// or "Note:" once per page at most, and one bold first sentence per section at
+// most. Templates, block quotes and history lines are left out. T20 works
+// through the list in nine batches; batch 1 cleared the delay pages.
+const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
+  .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
+const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
+const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|explains|shows|lists|walks|sets out|gives|is about|describes)\b/i;
+function copyBreak(p) {
+  const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
+    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>/g, '');
+  for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
+    if (/id="page-history"/.test(m[1])) continue;
+    const t = plain(m[2]);
+    const n = t.split(' ').length;
+    if (n > 60) return `paragraph of ${n} words: "${t.slice(0, 60)}…"`;
+  }
+  const sentences = plain(main.replace(/id="page-history"[\s\S]*?<\/p>/, '>')).split(/(?<=[.!?])\s+/);
+  const dir = sentences.find((s) => POINTER.test(s));
+  if (dir) return `points "below" or "above": "${dir.slice(0, 80)}"`;
+  const self = sentences.find((s) => SELF_REF.test(s));
+  if (self) return `self-referential opener: "${self.slice(0, 80)}"`;
+  const please = (plain(main).match(/\bplease\b|\bnote:/gi) || []).length;
+  if (please > 1) return `"Please" or "Note:" ${please} times`;
+  for (const sec of main.split(/<h[1-4]\b/)) {
+    const bold = [...sec.matchAll(/<p\b[^>]*>\s*<(strong|b)>([^<]*)<\/\1>(?!\s*<\/p>)/g)].filter((m) => !/:\s*$/.test(m[2]));
+    if (bold.length > 1) return `${bold.length} bold first sentences in one section: ${bold.map((m) => m[2]).join(' / ')}`;
+  }
+  return null;
+}
+const COPY_PASS_YET = [
+  'about/editorial-policy.html',
+  'data/dashboard.html',
+  'data/escalations.html',
+  'data/family-visas.html',
+  'data/how-long.html',
+  'data/i130-us.html',
+  'data/interview-letters.html',
+  'data/methodology.html',
+  'data/tracker-vs-uscis.html',
+  'data/uk-born.html',
+  'data/wait-times.html',
+  'guide.html',
+  'guide/after-interview.html',
+  'guide/before-you-leave.html',
+  'guide/domicile.html',
+  'guide/i130.html',
+  'guide/i130/evidence.html',
+  'guide/i130/filing.html',
+  'guide/i130/mistakes-and-denials.html',
+  'guide/i130/petitioner-interview.html',
+  'guide/i130/rfe.html',
+  'guide/i130/while-you-wait.html',
+  'guide/interview-letter.html',
+  'guide/interview/on-the-day.html',
+  'guide/interview/prepare.html',
+  'guide/interview/questions.html',
+  'guide/medical.html',
+  'guide/nvc.html',
+  'guide/nvc/documents.html',
+  'guide/nvc/dq.html',
+  'guide/nvc/financial.html',
+  'guide/us-entry.html',
+  'guide/waiting.html',
+  'life/citizenship.html',
+  'life/first-30-days.html',
+  'life/first-year.html',
+  'life/keeping-your-green-card.html',
+  'life/tax.html',
+  'life/visiting-the-uk.html',
+  'naturalization.html',
+  'naturalization/after-citizenship.html',
+  'naturalization/checklist.html',
+  'naturalization/delays-and-denials.html',
+  'naturalization/eligibility.html',
+  'naturalization/english-test.html',
+  'naturalization/file-n400.html',
+  'naturalization/good-moral-character.html',
+  'naturalization/interview.html',
+  'naturalization/oath.html',
+  'naturalization/paths.html',
+  'naturalization/test.html',
+  'naturalization/when-can-i-apply.html',
+  'privacy.html',
+  'public-charge.html',
+  'public-charge/children-and-parents.html',
+  'public-charge/evidence.html',
+  'public-charge/questions.html',
+  'public-charge/refused.html',
+  'public-charge/sources.html',
+  'public-charge/sponsors.html',
+  'public-charge/statement.html',
+  'public-charge/template.html',
+  'tools/case-data-reader.html',
+  'tools/checklist-binder.html',
+  'tools/checklist-i130.html',
+  'tools/checklist-interview.html',
+  'tools/checklist-medical.html',
+  'tools/checklist-nvc.html',
+  'tools/green-sheet.html',
+  'tools/history-worksheet.html',
+  'tools/i864-household.html',
+  'tools/interview-emails.html',
+  'tools/relationship-evidence.html',
+  'tools/relationship-evidence/adopted-child-example.html',
+  'tools/relationship-evidence/married-son-daughter-example.html',
+  'tools/relationship-evidence/parent-child-example.html',
+  'tools/relationship-evidence/permanent-resident-spouse-example.html',
+  'tools/relationship-evidence/sibling-example.html',
+  'tools/relationship-evidence/stepchild-example.html',
+  'tools/relationship-evidence/unmarried-son-daughter-example.html',
+  'tools/worksheet-i864.html',
+];
+
+holdsRule('(h) copy rules: paragraph length, pointers, openers, Please, bold', content,
+  copyBreak, COPY_PASS_YET);
+
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
     assert.ok(p.main, `${p.rel}: no <main>`);

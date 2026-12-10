@@ -1,0 +1,170 @@
+# T20: copy pass
+
+Audit of 10 December 2026, from `origin/main` after #388. T20 applies the copy rules in `docs/style-guide.md` (from H8, H10, H11 and H13 in `EDITORIAL_STANDARDS_REVIEW.md`) and the bold rule T19 handed on.
+
+## The rules
+
+- **Paragraphs:** 60 words at most. A sentence that lists three or more items becomes a list (H8).
+- **No "below" or "above"** to point at content. Link to the anchor instead (H10). "Above 125% of the guidelines" is a comparison and stays.
+- **Start with the answer.** No "This page covers…" openers (H11).
+- **"Please" and "Note:"** once per page at most, for something critical and easy to miss (H13).
+- **Bold:** one warning per section at most. Other bold first sentences lose their bold; the sentence stays.
+
+## Totals
+
+Measured on 110 pages from the page source, in `<main>`, with scripts and templates left out. Folded sections count.
+
+| Check | Count |
+|---|---|
+| Paragraphs over 60 words | 319 (56 over 100) |
+| "below" or "above" | 135, of which about 60 point at content; the rest compare figures |
+| Self-referential openers | 18 |
+| "Please" or "Note:" | 21 (7 of them in the NVC email quoted on `/guide/nvc/dq`, which stays word for word) |
+| Bold first sentences | 135 on 57 pages |
+
+92 pages fail at least one check. By section: guide 28 pages, tools 19, naturalization 13, data 12, public charge 9, `/life` 8, then `/privacy`, `/about` and `/news`.
+
+## How each batch works
+
+1. I edit one batch of pages. Wording changes only. Facts, figures, dates, sources and links stay as they are. A split paragraph keeps its sentences; a list keeps its items.
+2. Any sentence where a shorter version could change the meaning stays as it is, and I list it for you.
+3. Each page gets a history line ("Wording: split long paragraphs…").
+4. Before each PR, a script compares the old and new text of each page and lists every sentence that changed, so you can review the diff as text.
+5. A test then holds each finished page to the rules, the way `NO_REVIEW_DATE_YET` did in T14: a list of pages not yet done that only shrinks.
+
+## Proposed batches
+
+| Batch | Pages | Why first |
+|---|---|---|
+| 1 | `/guide/delayed-i130`, `/guide/delayed-i130/mandamus`, `/guide/after-interview/221g`, `/guide/after-interview/administrative-processing`, `/guide/interview/reinterview` | The highest scores. Readers reach them under stress, mid-delay. 53 long paragraphs. |
+| 2 | `/guide/i130/while-you-wait`, `/guide/i130/rfe`, `/guide/i130/petitioner-interview`, `/guide/i130`, `/guide/i130/evidence`, the other Stage 1 pages | Stage 1. |
+| 3 | `/guide/waiting`, `/guide/nvc` and its 3 child pages, `/guide/medical`, `/guide/interview` and its other child pages | Stages 2 to 6. |
+| 4 | `/guide/after-interview`, `/guide/before-you-leave`, `/guide/us-entry`, `/guide/domicile`, `/guide/crba`, `/guide` | The rest of the guide. |
+| 5 | Public charge, 9 pages | `/public-charge/sources` scores highest in the section. |
+| 6 | `/life`, 8 pages | |
+| 7 | Tools, 19 pages | `/tools/relationship-evidence` first. |
+| 8 | Naturalization, 13 pages | |
+| 9 | Data (12), `/privacy`, `/about`, `/news` | |
+
+## Decisions for Erin
+
+1. Work in these nine batches, one PR each, in this order. Recommendation: yes.
+2. Bold first sentences: keep at most one bold warning per section, and take the bold off the rest. Recommendation: yes.
+3. Long paragraphs in quoted text (the NVC email, member accounts in quotation marks) stay word for word. Recommendation: yes.
+
+## Per-page counts
+
+"Directional" counts uses of "below" or "above" that look like pointers ("see below", "the table above"). I check each one by hand when editing.
+
+| Page | Words | Paragraphs over 60 (over 100) | below/above, directional of all | Self-referential openers | Please / Note: | Bold first sentences |
+|---|---|---|---|---|---|---|
+| `/guide/delayed-i130` | 6,967 | 14 (3) | 2 of 7 | 1 | 0 | 0 |
+| `/guide/i130/while-you-wait` | 2,453 | 12 (2) | 2 of 3 | 1 | 0 | 5 |
+| `/tools/relationship-evidence` | 4,344 | 13 (2) | 2 of 3 | 0 | 0 | 6 |
+| `/guide/after-interview/221g` | 2,478 | 9 (2) | 2 of 4 | 1 | 0 | 6 |
+| `/public-charge/sources` | 1,957 | 5 (3) | 2 of 5 | 2 | 0 | 9 |
+| `/guide/interview/reinterview` | 3,523 | 11 (3) | 0 of 2 | 1 | 1 | 1 |
+| `/life/first-30-days` | 3,549 | 11 (1) | 1 of 1 | 0 | 0 | 6 |
+| `/guide/after-interview/administrative-processing` | 3,011 | 10 (3) | 1 of 3 | 1 | 0 | 0 |
+| `/privacy` | 1,744 | 9 (3) | 1 of 2 | 0 | 2 | 1 |
+| `/guide/waiting` | 2,800 | 8 (2) | 1 of 1 | 0 | 0 | 7 |
+| `/guide/i130/rfe` | 4,040 | 9 (0) | 1 of 1 | 1 | 1 | 3 |
+| `/life/visiting-the-uk` | 2,917 | 7 (1) | 2 of 2 | 0 | 0 | 7 |
+| `/guide/delayed-i130/mandamus` | 2,305 | 9 (2) | 0 of 1 | 1 | 0 | 0 |
+| `/guide/us-entry` | 2,335 | 11 (1) | 0 of 1 | 0 | 0 | 1 |
+| `/guide/nvc/dq` | 1,125 | 4 (0) | 0 of 3 | 0 | 7 | 2 |
+| `/public-charge` | 2,802 | 7 (2) | 0 of 2 | 1 | 0 | 1 |
+| `/tools/worksheet-i864` | 1,675 | 8 (2) | 0 of 1 | 0 | 0 | 2 |
+| `/public-charge/refused` | 1,542 | 6 (2) | 0 of 0 | 1 | 0 | 2 |
+| `/naturalization/good-moral-character` | 2,197 | 5 (1) | 1 of 1 | 2 | 0 | 0 |
+| `/guide/i130/petitioner-interview` | 1,009 | 4 (1) | 1 of 1 | 0 | 0 | 7 |
+| `/naturalization/paths` | 1,633 | 7 (1) | 1 of 1 | 0 | 0 | 1 |
+| `/guide/after-interview` | 2,437 | 3 (0) | 5 of 5 | 0 | 0 | 2 |
+| `/guide/nvc/financial` | 2,934 | 7 (0) | 2 of 5 | 0 | 0 | 0 |
+| `/data/wait-times` | 1,080 | 6 (1) | 0 of 3 | 0 | 1 | 1 |
+| `/guide/nvc/documents` | 1,121 | 5 (1) | 0 of 1 | 0 | 1 | 1 |
+| `/life/tax` | 1,254 | 5 (0) | 0 of 0 | 1 | 0 | 2 |
+| `/guide/interview/on-the-day` | 1,268 | 5 (1) | 0 of 1 | 0 | 0 | 2 |
+| `/public-charge/template` | 3,248 | 1 (0) | 6 of 10 | 0 | 0 | 0 |
+| `/tools/checklist-nvc` | 1,006 | 4 (2) | 0 of 0 | 0 | 0 | 2 |
+| `/tools/i864-household` | 2,442 | 1 (0) | 4 of 9 | 0 | 2 | 0 |
+| `/guide/medical` | 3,176 | 4 (2) | 0 of 0 | 0 | 0 | 1 |
+| `/life/first-year` | 1,979 | 5 (1) | 0 of 0 | 0 | 0 | 1 |
+| `/naturalization/eligibility` | 1,285 | 3 (2) | 1 of 1 | 0 | 0 | 1 |
+| `/public-charge/children-and-parents` | 2,150 | 5 (0) | 0 of 1 | 0 | 0 | 2 |
+| `/tools/checklist-i130` | 2,731 | 3 (0) | 0 of 0 | 0 | 1 | 4 |
+| `/data/tracker-vs-uscis` | 1,466 | 4 (0) | 1 of 2 | 0 | 0 | 1 |
+| `/guide/before-you-leave` | 2,075 | 1 (0) | 0 of 0 | 1 | 0 | 6 |
+| `/guide/domicile` | 1,230 | 2 (0) | 3 of 3 | 0 | 0 | 1 |
+| `/public-charge/questions` | 1,600 | 3 (0) | 1 of 2 | 0 | 0 | 3 |
+| `/data/dashboard` | 1,568 | 3 (1) | 0 of 1 | 0 | 0 | 2 |
+| `/data/escalations` | 2,291 | 5 (0) | 0 of 2 | 0 | 0 | 0 |
+| `/data/interview-letters` | 693 | 3 (1) | 0 of 0 | 0 | 0 | 2 |
+| `/guide/i130` | 1,467 | 4 (0) | 1 of 4 | 0 | 0 | 0 |
+| `/guide/nvc` | 1,521 | 4 (1) | 0 of 0 | 0 | 0 | 0 |
+| `/guide/interview-letter` | 1,425 | 1 (1) | 1 of 2 | 0 | 0 | 3 |
+| `/data/how-long` | 1,182 | 3 (1) | 0 of 2 | 0 | 0 | 0 |
+| `/guide/i130/filing` | 1,494 | 0 (0) | 3 of 4 | 0 | 1 | 0 |
+| `/naturalization/after-citizenship` | 1,729 | 3 (1) | 0 of 0 | 0 | 0 | 0 |
+| `/naturalization/oath` | 1,923 | 3 (0) | 0 of 0 | 0 | 0 | 2 |
+| `/public-charge/sponsors` | 1,250 | 2 (1) | 1 of 1 | 0 | 0 | 0 |
+| `/tools/case-data-reader` | 892 | 2 (0) | 1 of 1 | 0 | 0 | 2 |
+| `/guide/i130/evidence` | 967 | 3 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/tools/checklist-medical` | 1,279 | 1 (0) | 0 of 0 | 0 | 0 | 5 |
+| `/tools/relationship-evidence/permanent-resident-spouse-example` | 1,216 | 2 (0) | 0 of 0 | 1 | 0 | 0 |
+| `/data/i130-us` | 1,762 | 1 (0) | 1 of 2 | 0 | 0 | 2 |
+| `/data/uk-born` | 1,160 | 0 (0) | 1 of 1 | 1 | 0 | 1 |
+| `/guide/i130/mistakes-and-denials` | 795 | 2 (0) | 0 of 0 | 0 | 0 | 2 |
+| `/naturalization/english-test` | 668 | 2 (0) | 1 of 1 | 0 | 0 | 0 |
+| `/public-charge/evidence` | 1,956 | 2 (1) | 0 of 0 | 0 | 0 | 0 |
+| `/about/editorial-policy` | 491 | 1 (0) | 0 of 0 | 1 | 0 | 0 |
+| `/life/keeping-your-green-card` | 1,370 | 1 (0) | 1 of 1 | 0 | 0 | 1 |
+| `/naturalization/file-n400` | 2,232 | 2 (0) | 0 of 2 | 0 | 0 | 1 |
+| `/naturalization/interview` | 1,811 | 2 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/life/citizenship` | 1,312 | 2 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/life` | 532 | 1 (1) | 0 of 0 | 0 | 0 | 0 |
+| `/naturalization/checklist` | 467 | 2 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/naturalization/test` | 1,280 | 2 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/checklist-binder` | 743 | 1 (0) | 0 of 0 | 0 | 0 | 2 |
+| `/tools/checklist-interview` | 1,086 | 0 (0) | 1 of 1 | 0 | 1 | 0 |
+| `/tools/interview-emails` | 649 | 0 (0) | 1 of 1 | 0 | 1 | 0 |
+| `/data/family-visas` | 1,153 | 1 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/data/methodology` | 1,391 | 1 (0) | 0 of 3 | 0 | 0 | 1 |
+| `/data` | 539 | 1 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/guide/interview/questions` | 524 | 1 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/naturalization/delays-and-denials` | 544 | 1 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/naturalization/when-can-i-apply` | 656 | 0 (0) | 1 of 1 | 0 | 0 | 1 |
+| `/news` | 186 | 0 (0) | 0 of 0 | 0 | 1 | 1 |
+| `/public-charge/statement` | 1,623 | 0 (0) | 1 of 3 | 0 | 0 | 1 |
+| `/guide/interview/experiences` | 3,516 | 0 (0) | 0 of 1 | 0 | 1 | 0 |
+| `/guide/interview/prepare` | 1,801 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/guide` | 857 | 0 (0) | 1 of 1 | 0 | 0 | 0 |
+| `/naturalization` | 1,199 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/green-sheet` | 324 | 0 (0) | 1 of 2 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/adopted-child-example` | 1,541 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/married-son-daughter-example` | 1,003 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/parent-child-example` | 1,405 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/sibling-example` | 1,204 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/stepchild-example` | 1,058 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/tools/relationship-evidence/unmarried-son-daughter-example` | 959 | 1 (0) | 0 of 0 | 0 | 0 | 0 |
+| `/data/interviews` | 362 | 0 (0) | 0 of 0 | 0 | 0 | 1 |
+| `/life/community` | 482 | 0 (0) | 0 of 1 | 0 | 0 | 1 |
+| `/tools/interview-day-sheet` | 449 | 0 (0) | 0 of 1 | 0 | 0 | 1 |
+
+## Applied
+
+### Batch 1: delay pages (10 December 2026)
+
+Pages: `/guide/delayed-i130`, `/guide/delayed-i130/mandamus`, `/guide/after-interview/221g`, `/guide/after-interview/administrative-processing`, `/guide/interview/reinterview`.
+
+- Split every paragraph over 60 words at sentence breaks. History lines are left out of the rule.
+- Turned the six TRAC factors on `/guide/delayed-i130` into a numbered list.
+- Replaced "below" and "above" with links to the section (`#steps`, `#trac`, `#which`, `#outcomes`, `#sheet`, `#history`) or with "this table". "The above I-130 petition" in the demand letter template stays: it is template text.
+- Replaced three "This page covers/explains/describes" openers and one "This page lists" sentence with links or a direct statement.
+- 221(g), "What happens next": dropped four bold lead-in labels ("Your passport.", "A mailing confirmation." and two others); each paragraph already names its subject. Unbolded "Know what each box asks for." Kept "Have all of it before the interview." (the one warning in its section) and, on `/guide/delayed-i130`, "The petitioner should make the inquiry." and "Pregnancy is not a qualifying reason." (one per section).
+- Reinterview: dropped the bold label "Who goes first, and what can slow it.", removed one "please", fixed a stray comma after "31 August 2026".
+- Fixed a capital after a semicolon ("; Courts disagree").
+- Each page has a history line and "Last updated 10 December 2026". `/guide/delayed-i130` had no history line; it now has one with the "What changed" link.
+- Test (h) in `test/style-rules.test.js` holds finished pages to the rules. `COPY_PASS_YET` lists the 81 pages still to do and only shrinks.
+
+Held back for you: "Delay complaints still routinely include it as background" keeps "routinely", because the word carries the frequency claim.
