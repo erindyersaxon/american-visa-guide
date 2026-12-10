@@ -33,7 +33,7 @@ const NO_REVIEW_DATE_YET = [
   'data/interview-letters.html', 'data/interviews.html', 'data/methodology.html', 'data/tracker-vs-uscis.html',
   'data/uk-born.html', 'data/wait-times.html',
   'naturalization/english-test.html',
-  'public-charge.html', 'public-charge/children-and-parents.html', 'public-charge/evidence.html',
+  'public-charge/children-and-parents.html', 'public-charge/evidence.html',
   'public-charge/questions.html', 'public-charge/refused.html', 'public-charge/sources.html',
   'public-charge/sponsors.html', 'public-charge/statement.html', 'public-charge/template.html',
   'tools/case-data-reader.html', 'tools/checklist-binder.html', 'tools/checklist-i130.html',
