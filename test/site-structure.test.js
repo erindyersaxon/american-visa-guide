@@ -33,15 +33,14 @@ test('a page offers one skip link at most', () => {
   }
 });
 
-test('the identity strip names the author, the non-affiliation and the official source', () => {
+test('the footer names the author, the non-affiliation and the official source', () => {
   const nav = fs.readFileSync(path.join(ROOT, 'public/js/nav.js'), 'utf8');
-  const strip = nav.slice(nav.indexOf('IDENTITY_HTML'), nav.indexOf('`;', nav.indexOf('IDENTITY_HTML')));
-  const text = strip.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
-  for (const s of ['Independent guide by Erin (informed by applicants).',
-    'Not affiliated with the US Embassy, State Department or USCIS.',
-    'General information, not legal advice.', 'Official source: travel.state.gov'])
+  const foot = nav.slice(nav.indexOf('FOOTER_HTML'), nav.indexOf('`;', nav.indexOf('FOOTER_HTML')));
+  const text = foot.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  for (const s of ['independent guide by Erin', 'not affiliated with the US Embassy London',
+    'does not constitute legal advice', 'The official source is travel.state.gov'])
     assert.ok(text.includes(s), s);
-  assert.match(strip, /href="https:\/\/travel\.state\.gov\//);
+  assert.match(foot, /href="https:\/\/travel\.state\.gov\//);
 });
 
 test('the dormant dark mode is gone', () => {

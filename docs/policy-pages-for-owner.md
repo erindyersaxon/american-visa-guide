@@ -22,7 +22,7 @@ The redesign plan calls for three pages: a corrections log, an editorial policy 
 - AI: Claude helps write and check pages; Erin checks what it produces. Readers can flag misses.
 - Nobody else reviews pages before they go live.
 
-**Built:** linked from the footer, the identity strip ("How pages are checked"), the About page and the sitemap.
+**Built:** linked from the footer, the About page and the sitemap.
 
 ## 3. Funding statement (`/about/funding`): drafted Dec. 2, 2026
 
@@ -40,4 +40,4 @@ Drafted from Erin's answers below and linked from the footer, the About page and
 
 ## Done since
 
-- Dec. 3, 2026: `test/chrome-links.test.js` checks that every internal link in the nav, identity strip and footer reaches a page in `public/`, and that any `#anchor` exists on that page.
+- Dec. 3, 2026: `test/chrome-links.test.js` checks that every internal link in the nav and footer reaches a page in `public/`, and that any `#anchor` exists on that page.
