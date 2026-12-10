@@ -40,10 +40,27 @@ A reader with a January 2027 interview needs the latest three months. **Proposed
 - The written questionnaire's dependents question ("minor children, spouse, parents, or extended family and friends") matches the 20-question questionnaire reproduced on `/public-charge/questions`. CLINIC's account of NVC's 21 questions (Erin's copy of "New State Department Public Charge Questions: How to Prepare Immigrant Visa Applicants") lists the same groups without "spouse", and names food banks and institutionalization at government expense.
 - 125% of the poverty guidelines: [8 U.S.C. § 1183a](https://www.law.cornell.edu/uscode/text/8/1183a).
 
-### Unchecked
+### Checked against the uploads (10 December 2026)
 
-- The health, age and education claims that rest on the November 2025 cable: "visible risk factors such as obesity", "under 16 or of advanced age", "English proficiency carries particular weight". The page cites CLINIC's "State Department Redefines Public Charge Standard", which returns 403 to this session. A saved copy would settle them.
-- [9 FAM 302.8](https://fam.state.gov/fam/09FAM/09FAM030208.html) (fam.state.gov fails TLS checks here).
+Erin uploaded five files: 9 FAM 302.8 (CT:VISA-2079, 25 September 2024), two copies of CLINIC's "USCIS Expands Public Charge Discretion" (last updated 21 August 2026), CLINIC's "New State Department Public Charge Questions" (September 2026), and "Health Insurance and Public Charge".
+
+| Hub claim | What the source says | Result |
+| --- | --- | --- |
+| Five factors, 9 FAM 302.8 citation | 9 FAM 302.8-2(B)(3)(a)(1) lists age, health, family status, assets and financial status, and education or skills. CLINIC says the State Department has not amended the FAM since. | Confirmed. |
+| "Applicants under 16 or of advanced age draw closer scrutiny" | CLINIC on the November 2025 cable: "Applicants at advanced age or under 16 must demonstrate credible plans for support." 9 FAM 302.8-2(B)(3)(e): an applicant under 16 "will need the support of a sponsor". | Supported. Proposed wording (PC4): "Applicants under 16 or of advanced age must show a credible plan for support." |
+| "Officers may also note visible risk factors such as obesity" | CLINIC: officers "can also look at health conditions beyond those listed, such as whether the applicant appears to be obese, which is identified as a potential risk to public charge." | Supported by CLINIC's account of the cable. |
+| "English proficiency carries particular weight" | CLINIC: "English proficiency becomes a central factor with instructions to conduct interviews in English whenever possible." | Supported by CLINIC's account of the cable. |
+
+**The gap:** the obesity, age and English points rest on CLINIC's description of a cable the State Department has not published. CLAUDE.md treats that as a lead. The hub already labels the source as "CLINIC's analysis of the unpublished November 2025 cable", which tells the reader where the claim comes from. Erin decides whether that label is enough or whether the three points come out.
+
+**Not used:** "Health Insurance and Public Charge" describes the 2019 DHS rule and the 2019 State Department rule (insurance as a "heavily weighted positive factor", coverage within 30 days). Both rules are gone. It supports nothing on the current hub.
+
+### New lead from the uploads
+
+- **PC5 (question count):** `/public-charge/questions` reproduces a written questionnaire of 20 questions that "some posts send". CLINIC describes an NVC list of 21 questions in five sections plus a sixth on joint sponsors, sent before the interview is scheduled. The two may be different versions. This is a lead, not a correction: the site reproduces the copy it holds. Check when batch 2 reaches the questions page.
+
+### Still unchecked
+
 - Community reports: London refusing asset-based cases, the London DCF 221(g), CEAC's red SUBMIT DOCUMENTS button and the 2 MB file size.
 
 ### T13: the hub against the hub pattern
