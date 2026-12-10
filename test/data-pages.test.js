@@ -212,7 +212,12 @@ test('final review: each official chart container has a text summary', () => {
 });
 
 test('final review: the topic pages\' skip link shows when focused', () => {
-  assert.match(read('css/data-section.css'), /\.skip-to-main:focus\s*\{[^}]*top:\s*0\s*!important/);
+  // T6: the topic pages use the site's shared skip link, which nav.css slides into view on focus.
+  const dir = path.join(PUBLIC, 'data');
+  for (const f of fs.readdirSync(dir).filter((n) => n.endsWith('.html'))) {
+    assert.match(read(`data/${f}`), /<a href="#main-content" class="skip-link">/, f);
+  }
+  assert.match(read('css/nav.css'), /\.skip-link:focus\s*\{[^}]*transform:\s*translateY\(0\)/);
 });
 
 test('final review: member pages count days ago the same way as the status line', () => {

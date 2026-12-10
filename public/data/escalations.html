@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210b">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261210t6">
   <link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
@@ -27,45 +27,9 @@
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">
 <script src="/js/section-nav.js?v=20261210noid" data-section="data" defer></script>
-  <style>
-  /* Escalations page, scoped to .esc. Charts come from the shared chart script; the steps are
-     ordinal (none to lawsuit), so they use the --members-1 to -4 teal scale. */
-  .esc{--surface:var(--color-card);--surface-alt:var(--color-tint);--ink:var(--color-ink);--ink-2:var(--color-ink-soft);--muted:var(--color-border-strong);--line:var(--color-border);--axis:var(--color-border-mid);
-    --accent:var(--members);--font-display:var(--font-heading);
-    color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;display:flex;flex-direction:column;gap:40px;padding-block:8px 24px}
-  .dsx-h1 em{color:var(--members);font-style:italic;font-weight:500}
-  .esc h2{font-family:var(--font-display);font-weight:400;font-size:clamp(22px,3.4vw,28px);line-height:1.25;margin:0;text-wrap:balance}
-  .esc h3{font-size:16px;font-weight:600;margin:0}
-  .esc p{margin:0;max-width:80ch}
-  .esc .lede{font-size:18px;color:var(--ink-2)}
-  .esc .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-  .esc .stat{border-top:2px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:4px}
-  .esc .stat b{font-family:var(--font-display);font-weight:400;font-size:30px;font-variant-numeric:tabular-nums}
-  .esc .stat .label{font-size:15px;font-weight:500}
-  .esc .stat .help{font-size:14px;color:var(--muted);line-height:1.5}
-  .esc section{display:flex;flex-direction:column;gap:16px}
-  .esc .note{font-size:14px;color:var(--muted)}
-  .esc .callout{background:var(--surface-alt);border-radius:10px;padding:14px 16px;font-size:15px;color:var(--ink-2)}
-  .esc .callout strong{color:var(--ink)}
-  .esc details{font-size:14px}
-  .esc summary{cursor:pointer;color:var(--ink-2);font-weight:500}
-  .esc .tablewrap{overflow-x:auto;margin-top:8px}
-  .esc table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
-  .esc th,.esc td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  .esc th:first-child,.esc td:first-child{text-align:left}
-  .esc th{color:var(--muted);font-weight:500;font-size:13px}
-  .esc ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;max-width:80ch}
-  .esc a{color:var(--accent)}
-  .esc .sources li{font-size:14px;color:var(--ink-2)}
-  .esc dl.terms{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0;font-size:15px;max-width:80ch}
-  .esc dl.terms dt{font-weight:600}
-  .esc dl.terms dd{margin:0;color:var(--ink-2)}
-  @media (max-width:560px){.esc dl.terms{grid-template-columns:1fr}.esc dl.terms dd{margin-bottom:6px}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  </style>
 </head>
 <body class="has-snav">
-  <a href="#main-content" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: var(--color-primary); color: white; padding: 8px 16px; text-decoration: none; z-index: 100;">Skip to main content</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
 
