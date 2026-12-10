@@ -24,14 +24,6 @@
 </div>
 `;
 
-  /* Identity strip: who runs the site, what it is not, and where the
-     official answer lives. Sits above the nav on every page. */
-  const IDENTITY_HTML = `
-<div class="site-identity">
-  <p class="site-identity__inner"><a href="/about">Independent guide by Erin</a> (informed by applicants). Not affiliated with the US Embassy, State Department or USCIS. General information, not legal advice. <a href="/about/editorial-policy">How pages are checked</a>. Official source: <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a></p>
-</div>
-`;
-
   /* Top nav: five sections plus one call to action. Labels follow
      docs/site-labels.md. About, Glossary, Privacy and Support live in the
      footer; the brand mark is the home link. */
@@ -139,6 +131,7 @@
   <div class="avg-footer__container">
     <div class="avg-footer__note">
       <p class="avg-footer__note-hd"><strong>Disclaimer</strong></p>
+      <p>American Visa Guide is an independent guide by Erin, informed by applicants. It is not affiliated with the US Embassy London, the US Department of State or USCIS. The official source is <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a>.</p>
       <p>The information provided on this website is for general educational and informational purposes only and does not constitute legal advice. Immigration policies, fees, and USCIS processing times change frequently and may not reflect the most current developments. Reading this content does not create an attorney-client relationship... because I am not an attorney. You should consult a qualified immigration attorney or <a href="https://www.justice.gov/eoir/recognition-accreditation-roster-reports" target="_blank" rel="noopener noreferrer">accredited representative</a> regarding your specific immigration situation before taking action. You can find an immigration attorney through the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a>.</p>
     </div>
     <div class="avg-footer__cols">
@@ -209,19 +202,11 @@
       }
     }
 
-    mountIdentity(nav);
     mountBanner(nav);
     markActive(nav);
     wireToggle(nav);
     wireGroup(nav);
     mountFooter();
-  }
-
-  function mountIdentity(nav) {
-    if (document.querySelector('.site-identity') || !nav.parentNode) return;
-    const tpl = document.createElement('template');
-    tpl.innerHTML = IDENTITY_HTML.trim();
-    nav.parentNode.insertBefore(tpl.content.firstElementChild, nav);
   }
 
   function mountBanner(nav) {
