@@ -263,7 +263,7 @@ Pages: `/tools/case-data-reader`, `checklist-binder`, `checklist-i130`, `checkli
 ### Confirmed
 
 - **Green sheet:** 22 CFR 42.81(e) (reconsideration within a year, no new fee), 42.83(b) and 42.43(a) (suspending action and returning a petition to USCIS) say what the page says. eCFR, 1 December 2026.
-- **I-130 checklist:** 8 CFR 204.2(a)(1), (a)(2), (d)(2)(i) to (v) and (vii), (f)(1), (f)(2)(i) to (v), (f)(4), (g)(1), (g)(2)(i) to (iv), (g)(4), (g)(5) and (i)(1) each hold the rule the page gives them: legitimation before 18, adoption before 16 with 2 years of legal custody and residence by court or agency order, no derivatives for an immediate relative's spouse or child, derivatives for F4 spouses and children, automatic conversion to F3 on marriage. eCFR, 1 December 2026.
+- **I-130 checklist:** 8 CFR 204.2(a)(1), (a)(2), (d)(2)(i) to (v) and (vii), (f)(1), (f)(2)(i) to (v), (f)(4), (g)(1), (g)(2)(i) to (iv), (g)(4), (g)(5) and (i)(1) each hold the rule the page gives them: legitimation before 18, adoption before 16 with 2 years of legal custody and residence by court or agency order, no derivatives for an immediate relative's spouse or child, derivatives for F4 spouses and children, automatic conversion to F3 on marriage. 8 CFR 103.2(b)(3) (certified translations) and (b)(5) (USCIS "may, at any time, request submission of an original document") match the quotes. eCFR, 1 December 2026.
 - **NVC checklist:** "I-864 (wet-signed by sponsor)". The I-864 instructions (edition 08/24/26, p. 4) reject a stamped or typed name and accept a scan of the original handwritten ink signature.
 - **Interview checklist:** "the State Department rescinded the guidance behind them on 10 September 2026". The court's Opinion and Order of 9 December (CLINIC v. Rubio, ECF 150, pp. 8 to 9 and 19) says posts got their first written guidance by cable on 10 September 2026. This matches `/news#pause-rescinded`.
 - **Interview day sheet:** police certificates from a country of nationality lived in for 6 months or more and any other country lived in for a year or more. This matches 22 CFR 42.65(c)(1).
@@ -294,7 +294,6 @@ Pages: `/tools/case-data-reader`, `checklist-binder`, `checklist-i130`, `checkli
 - ACRO "£70 / up to 20 working days" and "12 months for embassy purposes". ACRO's page builds its text with script, so I could not read it.
 - Medical results "valid for 6 months" and entry within the same 6 months (date checker, day sheet, emails).
 - "USCIS accepts only the 08/24/26 edition from 1 October 2026" (listed as unchecked in PR #367).
-- 8 CFR 103.2(b)(3) and (b)(5) on the I-130 checklist. I have not pulled 8 CFR 103.2 yet; I can before applying.
 - The embassy phone number on the day sheet.
 
 ### For Erin
