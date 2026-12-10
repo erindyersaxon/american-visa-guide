@@ -205,7 +205,7 @@
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cl11"> If self-employed: professional/trade license included (if applicable)</label></div>
         </section>
       </form>
-      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, later: the physical address field now shows unless you tick that it is the same as your mailing address; before, it stayed hidden. 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
     </div>
   </main>
   <div id="footer-placeholder"></div>
@@ -272,6 +272,7 @@
             if (choice.querySelector('input').checked) answers.push(clean(choice));
           });
           group.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]), textarea, select').forEach(field => {
+            if (field.closest('#physicalAddr') && document.getElementById('physicalAddr').style.display === 'none') return;
             const value = field.tagName === 'SELECT' ? (field.value ? field.selectedOptions[0].textContent : '') : field.value.trim();
             if (value) answers.push(value);
           });
@@ -284,6 +285,16 @@
       navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!')).catch(() => alert('Copy failed. Use Print instead.'));
     }
     document.addEventListener('DOMContentLoaded', updateHouseholdSize);
+    // The physical address field shows until you tick "Yes, it is the same".
+    // Set display explicitly: the field starts hidden in the markup.
+    function updatePhysicalAddr() {
+      const same = document.querySelector('input[name="physicalSame"]');
+      document.getElementById('physicalAddr').style.display = same.checked ? 'none' : 'block';
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      updatePhysicalAddr();
+      document.querySelector('input[name="physicalSame"]').addEventListener('change', updatePhysicalAddr);
+    });
   </script>
   <script src="/js/main.js?v=20261202a"></script>
   <!-- WCAG 2.1 AA, audited 2026-05-30, accessibility improvements: skip link, focus indicators (2px outline), reduced motion support, semantic form labels, auto-calculated fields with aria-live, poverty threshold table with proper markup -->
