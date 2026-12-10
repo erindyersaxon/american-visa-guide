@@ -371,3 +371,11 @@ Pages: `/tools/relationship-evidence` and its nine example pages, `/tools/i864-h
   - 601.14-12(a)(1): officers should not require an ink signature; a photocopy of the signed I-864 is enough, and a typed name is not. This fits "wet-signed" on the NVC checklist.
 
 **AS2 (incomplete, update):** the household tool and the I-864 worksheet give the 3× and 5× asset rule with 8 CFR 213a.2 as the source. Proposed: add "measured against the 125% figure (9 FAM 601.14-6(d)(2)–(3))", and in the household tool add that the sponsor's assets must be available in the United States for the immigrant's support (same paragraph).
+
+### Batch 4b applied 10 December 2026
+
+Erin approved IH1, RE1, RE2, RE3 and AS2. For WI1 she kept the practical point: the worksheet now says "In practice, non-US-sourced income counts as $0" and cites 9 FAM 601.14-6(a)(2) (income is what the US tax return shows). For RE2 the label reads "RFEs and NOIDs members shared in 2026", with no count.
+
+- No corrections entries: every change narrows, labels or adds a source; none fixes a wrong fact.
+- The five edited pages have a page history line and a "What changed" link.
+- The 13 pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. None had a date line before.

@@ -76,6 +76,7 @@
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">I-864 worksheet</li></ol></nav>
         <p class="avg-partof">Part of <a href="/guide/nvc">Stage 2: NVC</a></p>
         <h1 class="ws-title">I-864 Affidavit of Support worksheet</h1>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
         <p class="ws-subtitle">For petitioner and joint sponsor</p>
       </header>
       <div class="privacy-warning"><strong>Privacy Notice (cannot be dismissed):</strong> This is a personal planning tool. It is not connected to USCIS, NVC, or any official system. Do not submit it, share it, or send it to anyone. Your answers are only stored in your current browser tab: if you close or refresh this tab, your answers are gone. Save your work using the Print or Copy buttons below before closing.</div>
@@ -134,7 +135,7 @@
           <div class="ws-field-group"><label class="ws-label" for="incSponsor">Current individual annual income *</label><input type="text" class="ws-input" id="incSponsor" placeholder="$" autocomplete="off" oninput="updateIncome()" required></div>
           <div class="ws-field-group"><label class="ws-label" for="incHousehold">Household income (if using)</label><input type="text" class="ws-input" id="incHousehold" placeholder="$" autocomplete="off" oninput="updateIncome()"></div>
           <p class="ws-note">Must be at least 125% of Federal Poverty Guidelines. If uncertain or borderline, a joint sponsor is strongly recommended.</p>
-          <p class="ws-note"><strong>Non-US-sourced income counts as $0.</strong> If the petitioner has been living and working abroad, their IRS Tax Return Transcripts will usually show $0 (for example after the Foreign Earned Income Exclusion), and the officer works from that. A new US job or large savings may not make up for it: London has asked for a joint sponsor in exactly this case. If the petitioner's recent US income is low or nil, line up a joint sponsor before the interview.</p>
+          <p class="ws-note"><strong>In practice, non-US-sourced income counts as $0.</strong> The officer works from the total income on your US tax return (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(a)(2)</a>). If the petitioner has been living and working abroad, their IRS Tax Return Transcripts will usually show $0 (for example after the Foreign Earned Income Exclusion), and the officer works from that. A new US job or large savings may not make up for it: London has asked for a joint sponsor in exactly this case. If the petitioner's recent US income is low or nil, line up a joint sponsor before the interview.</p>
           <div class="table-wrapper">
             <table class="poverty-table">
               <thead>
@@ -170,7 +171,7 @@
         </section>
         <section class="ws-section">
           <h2 class="ws-section-title">Part 6: Assets (if income alone insufficient)</h2>
-          <p class="ws-note">Assets can be used to supplement income. Assets must be worth <strong>3×</strong> the gap between your income and the 125% threshold if the immigrant is the spouse of a US citizen (the usual IR-1/CR-1 case), or a US citizen's unmarried child aged 18 to 20 (IR2). In most other cases, including a son or daughter aged 21 or over (F1), they must be worth <strong>5×</strong> the gap. Liquid assets most useful; property equity harder to document. See the <a href="/tools/i864-household">household decision tree</a> for the full rules, and note London’s reluctance to accept assets in place of income.</p>
+          <p class="ws-note">Assets can be used to supplement income. Assets must be worth <strong>3×</strong> the gap between your income and the 125% threshold (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(d)(2)–(3)</a>) if the immigrant is the spouse of a US citizen (the usual IR-1/CR-1 case), or a US citizen's unmarried child aged 18 to 20 (IR2). In most other cases, including a son or daughter aged 21 or over (F1), they must be worth <strong>5×</strong> the gap. Liquid assets most useful; property equity harder to document. See the <a href="/tools/i864-household">household decision tree</a> for the full rules, and note London’s reluctance to accept assets in place of income.</p>
           <div class="ws-field-group"><label class="ws-label" for="assetCash">Cash and bank accounts</label><input type="text" class="ws-input asset-input" id="assetCash" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
           <div class="ws-field-group"><label class="ws-label" for="assetStocks">Stocks and bonds</label><input type="text" class="ws-input asset-input" id="assetStocks" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
           <div class="ws-field-group"><label class="ws-label" for="assetProperty">Property equity</label><input type="text" class="ws-input asset-input" id="assetProperty" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
@@ -208,6 +209,7 @@
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cl11"> If self-employed: professional/trade license included (if applicable)</label></div>
         </section>
       </form>
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
     </div>
   </main>
   <div id="footer-placeholder"></div>
