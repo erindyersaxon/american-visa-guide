@@ -560,3 +560,23 @@ body.has-snav .wrap {
 
 @media print { .srail { display: none !important; } }
 @media (prefers-reduced-motion: reduce) { .srail { transition: none; } }
+
+/* ------------------------------------------------------------------
+   "On this page" box on long tool and data pages (T18). They keep the
+   left sidebar (D1), so the list sits in the page under the intro and
+   shows at every width.
+   ------------------------------------------------------------------ */
+.toc.otp {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 0 0 40px;
+}
+.otp__hd { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--color-ink); }
+.otp ol { margin: 0; padding-left: 1.2rem; columns: 2 15rem; column-gap: 2rem; }
+.otp li { margin: 0 0 6px; font-size: 15px; line-height: 1.4; break-inside: avoid; }
+.otp.otp a { color: var(--color-ink); text-decoration: underline; text-underline-offset: 2px; }
+/* Headings that carry their own numbers ("1.", "Part 0:") drop the list's */
+.otp--plain ol { list-style: none; padding-left: 0; }
+@media print { .toc.otp { display: none; } }
