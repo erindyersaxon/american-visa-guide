@@ -134,13 +134,7 @@
       padding-block: var(--space-8);
       border-top: 1px solid var(--color-border);
     }
-    .home-intro__inner {
-      display: grid;
-      gap: var(--space-6);
-    }
-    @media (min-width: 768px) {
-      .home-intro__inner { grid-template-columns: 1fr 1fr; gap: var(--space-10); }
-    }
+    .home-intro__inner { max-width: 42rem; }
     .home-intro__title {
       font-family: var(--font-display);
       font-size: var(--text-xl);
@@ -153,11 +147,12 @@
       line-height: var(--leading-relaxed);
     }
     .home-intro__body p + p { margin-top: var(--space-3); }
-    .home-intro__cta {
-      margin-top: var(--space-5);
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-3);
+    .home-intro__more {
+      display: inline-block;
+      margin-top: var(--space-4);
+      font-size: var(--text-sm);
+      font-weight: var(--font-semibold);
+      color: var(--color-primary);
     }
 
   </style>
@@ -542,28 +537,16 @@
       </div>
     </section>
 
-    <!-- INTRO STRIP -->
+    <!-- ABOUT STRIP -->
     <section class="home-intro" aria-labelledby="intro-label">
       <div class="container">
         <div class="home-intro__inner">
-          <div>
-            <h2 class="home-intro__title" id="intro-label">What this site is</h2>
-            <div class="home-intro__body">
-              <p>American Visa Guide fills the gap between official USCIS guidance, which is thorough but dense, and forum posts, which are specific but hard to trust. It's focused entirely on the <strong>US Embassy London</strong> consular process for family-based immigrant visas.</p>
-              <p>Two things: a <strong>community data tracker</strong> showing real timelines from real applicants, and a <strong>plain-language guide</strong> to every stage of the process. Both are built on what people in the community have experienced.</p>
-            </div>
-            <div class="home-intro__cta">
-              <a href="/guide" class="btn btn--primary btn--sm">Read the guide</a>
-              <a href="/data" class="btn btn--secondary btn--sm">View the data</a>
-            </div>
+          <h2 class="home-intro__title" id="intro-label">About this site</h2>
+          <div class="home-intro__body">
+            <p>American Visa Guide covers one route: family-based immigrant visas processed at the <strong>US Embassy London</strong>. You get a plain-language guide to each stage and timelines that community members report from their own cases.</p>
+            <p>Volunteers run the site. It has <strong>no affiliation</strong> with USCIS, the US Department of State or the US Embassy London. The guide fits a straightforward family case filed through London.</p>
           </div>
-          <div>
-            <h2 class="home-intro__title">Independent</h2>
-            <div class="home-intro__body">
-              <p>This site is independent and volunteer-run. It is <strong>not affiliated</strong> with USCIS, the US Department of State, or the US Embassy London.</p>
-              <p>This site is most useful to people in a relatively straightforward family-based immigrant visa case applying through London.</p>
-            </div>
-          </div>
+          <a class="home-intro__more" href="/about">More about the site <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
