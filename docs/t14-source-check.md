@@ -81,6 +81,95 @@ The hub pattern (`GUIDE_HUB_REVIEW.md`): list the pages in order, one line each,
 
 **Recommendation (T13-1):** the change log is 26% of the hub and runs back to 15 September 2026, through section numbers the 15 November split retired. Keep the last three entries on the hub, and move the rest to a "Page history" section on `/public-charge/sources`, which already holds the timeline. The hub would drop to about 2,500 words. The page has no inline styles left (T4 removed them).
 
+
+## Batch 2: the eight public charge child pages (started 10 December 2026)
+
+### `/public-charge/refused`
+
+**Confirmed:**
+- 22 CFR 42.81(e) (eCFR, 1 December 2026): within one year of the refusal, new evidence gets the case reconsidered with no new application fee.
+- INA 213, 8 USC 1183: admission on a bond "in the discretion of the Attorney General".
+- *Muñoz*, 602 U.S. 899, *Karimova*, No. 23-5178, and INA 291 (all confirmed in T15).
+- INA 212(a)(4) has no waiver for an immigrant visa.
+
+**R1 (wording):** "emotional support binder" appears twice. Change both to "interview binder", as T15 did on the 221(g) page.
+
+**Unchecked:** the State Department bond pilot and the USCIS rule that it rejects an uninvited I-945 (travel.state.gov and uscis.gov refuse this session). A saved copy of either page would settle it. The CLINIC "USCIS Expands" PDF confirms only that the State Department "has piloted its own immigrant visa public charge bond program at select consular posts".
+
+### `/public-charge/sources`
+
+**Confirmed:**
+- DHS final rule, Public Charge Ground of Inadmissibility: published 20 July 2026, effective 18 September 2026, 91 FR 45324 (Federal Register API).
+- Proclamation 10209, "Revoking Proclamation 9945", signed 14 May 2021, 86 FR 27015 (Federal Register API).
+- The 9 FAM 302.8 sentence on the I-864 matches 9 FAM 302.8-2(B)(3)(a)(2) in Erin's upload.
+- Cable 26 STATE 88862, 10 September 2026 (AILA copy uploaded in T15).
+- The count "Published authorities (14)" matches the list.
+
+**S1 (inconsistent):** the page says "the 1 September training and supervisor review" and "a supervisor may review the decision". Its own timeline says a manager reviews each approval every day, plus 10% of issuances and 10% of refusals. Proposed: "the 1 September training and manager review" and "a manager may review the decision". This matches the hub fix in PC2.
+
+**S2 (grammar):** "No London applicant has reported receiving either" follows a list of three documents. Proposed: "No London applicant has reported receiving any of them."
+
+**S3 (citation):** "91 FR, 20 July 2026" lacks the page. Proposed: "91 FR 45324, 20 July 2026".
+
+**Unchecked:**
+- Cables 86164 and 89798, the 21 September IVAR message, the 15 August worksheet date, and the ECF numbers in *Medani* and *CLINIC*: CourtListener returns empty pages here.
+- *State of New York v. DHS*: the docket status "as of 3 December 2026" and the briefing dates. The states' first brief is due 11 December 2026, so recheck after that date.
+- "Preventing Public Benefits Reliance", 26 February 2026 (travel.state.gov).
+
+
+### `/public-charge/children-and-parents`
+
+**Confirmed:**
+- INA 320, 8 USC 1431(a): under 18, residing in the US in the legal and physical custody of the citizen parent after admission as a permanent resident.
+- INA 201(f)(1), 8 USC 1151(f)(1): age fixed on the petition filing date.
+- 8 CFR 213a.2(c)(2)(iii): assets of three times the shortfall for the spouse or child (aged 18 or over) of a citizen, five times otherwise.
+- $565 a month Part A premium in 2026 for fewer than 30 quarters (CMS notice, 85 FR, 19 November 2025, doc. 2025-20250).
+- Pub. L. 119-21, section 71302(a), repealed 26 USC 36B(c)(1)(B), the premium tax credit for lawfully present people below the poverty line who are barred from Medicaid (Cornell LII, 26 USC 36B).
+
+**CP1 (dated figure):** CMS has set the 2027 Part A premium at $597 a month from 1 January 2027 (Federal Register, 19 November 2026, doc. 2026-23604). Proposed: "Part A then costs $565 a month in 2026 and $597 from January 2027", citing both Federal Register notices.
+
+**Unchecked:** the I-864 instruction page numbers, the I-864W removal in February 2025, and the Policy Manual chapter (uscis.gov refuses this session).
+
+### `/public-charge/evidence`
+
+**Confirmed:** 29 CFR 2590.701-6(b): a plan must allow "a period of at least 30 days after the date of the marriage" to request enrollment.
+
+**E1 (imprecise):** "The window to add a spouse after the wedding is 30 days from the marriage date." The rule sets a minimum; some plans allow longer. Proposed: "The plan must give you at least 30 days from the marriage date to add a spouse; ask HR for its own deadline."
+
+**Unchecked:** SSA's 40 credits and the US-UK agreement's 6-credit minimum (ssa.gov refuses this session). The Warsaw and London reports are member reports and are labeled.
+
+### `/public-charge/sponsors`
+
+**Unchecked:** the 08/24/26 edition of Form I-864, its Part 6 tax-year note, its Part 8 credit authorization, the 1 October 2026 date, and memo PM-602-0201 of 4 November 2026. All are on uscis.gov, which refuses this session. A saved copy of the form instructions and the memo would settle them.
+
+
+### `/public-charge/questions`, `/public-charge/statement`, `/public-charge/template`
+
+These pages hold member accounts, the builder and the template. Their official claims repeat ones checked above.
+
+**Confirmed:** Medicare Part B for a permanent resident after 5 years of continuous residence (42 USC 1395o(2)(B)), as the template and the parents section say.
+
+**Q1 (privacy, for Erin):** the London account on `/public-charge/questions` gives the member's Type 1 diabetes, her "niche digital finance field", her husband's new business and union question, and a family business paid in cash. The sources page says she gave permission to reproduce her account. CLAUDE.md says never to put personal details on a public page. Erin decides whether her permission covers the health condition and job field, or whether to generalize them ("a chronic condition", "a specialist field").
+
+**PC5 (from batch 1):** the page reproduces a 20-question questionnaire "issued by a post outside London". CLINIC describes a 21-question list that NVC sent. The site labels its copy as one post's document, which is accurate. No change proposed; the hub and this page could add one line: "Other versions exist; CLINIC reports a 21-question list from NVC."
+
+### Batch 2 summary
+
+| ID | Page | Type | Change |
+| --- | --- | --- | --- |
+| R1 | refused | wording | "emotional support binder" to "interview binder" (twice) |
+| S1 | sources | inconsistency | "supervisor review" to "manager review" (twice) |
+| S2 | sources | grammar | "either" to "any of them" |
+| S3 | sources | citation | add page 45324 to 91 FR |
+| CP1 | children-and-parents | dated figure | add the 2027 Part A premium, $597 |
+| E1 | evidence | imprecise | "at least 30 days" for adding a spouse |
+| Q1 | questions | privacy | Erin's call on the member's health and job details |
+| PC5 | questions | lead | optional line on the 21-question NVC version |
+
+None of these is a wrong fact except S1, which contradicts the page's own timeline. S1 gets a corrections-log entry; the rest are updates.
+
+The pages get "Last reviewed" once Erin signs off. Claims on uscis.gov, ssa.gov, travel.state.gov and CourtListener stay unchecked unless Erin uploads saved copies.
+
 ## After sign-off
 
 1. I apply the approved fixes.
