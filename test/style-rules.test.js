@@ -116,11 +116,10 @@ test('(g) no bold label on its own line introduces a list', () => {
 // (h) Copy rules (style guide; H8, H10, H11, H13): paragraphs of 60 words at most,
 // links instead of "below" or "above", no "This page covers" openers, "Please"
 // or "Note:" once per page at most, and one bold first sentence per section at
-// most. A bold label ending in a colon or a question mark (a Q&A) is a label,
-// not a sentence. Templates, block quotes, quoted emails (.email-mock) and
-// history lines are left out. T20
-// works through the list in nine batches; batches 1 to 3 cleared the delay
-// pages and Stages 1 to 6.
+// most; a callout box counts as its own section. A bold label ending in a colon
+// or a question mark (a Q&A) is a label, not a sentence. Templates, block
+// quotes, quoted emails (.email-mock) and history lines are left out. T20
+// works through the list in nine batches; batches 1 to 4 cleared the guide.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
@@ -141,7 +140,7 @@ function copyBreak(p) {
   if (self) return `self-referential opener: "${self.slice(0, 80)}"`;
   const please = (plain(main).match(/\bplease\b|\bnote:/gi) || []).length;
   if (please > 1) return `"Please" or "Note:" ${please} times`;
-  for (const sec of main.split(/<h[1-4]\b/)) {
+  for (const sec of main.split(/<h[1-4]\b|class="callout\b/)) {
     const bold = [...sec.matchAll(/<p\b[^>]*>\s*<(strong|b)>([^<]*)<\/\1>(?!\s*<\/p>)/g)].filter((m) => !/[:?]\s*$/.test(m[2]));
     if (bold.length > 1) return `${bold.length} bold first sentences in one section: ${bold.map((m) => m[2]).join(' / ')}`;
   }
@@ -161,9 +160,6 @@ const COPY_PASS_YET = [
   'data/wait-times.html',
   'guide.html',
   'guide/after-interview.html',
-  'guide/before-you-leave.html',
-  'guide/domicile.html',
-  'guide/us-entry.html',
   'life/citizenship.html',
   'life/first-30-days.html',
   'life/first-year.html',
