@@ -484,3 +484,13 @@ uscis.gov, travel.state.gov and ohss.dhs.gov refuse this session (403), and Cour
 - That people born in Great Britain can't enter the diversity lottery and people born in Northern Ireland can (State Department instructions).
 - "USCIS states that administrative closures and transfers are missing" from pending totals (USCIS report footnote).
 - Escalations: the 14 of 190 timeline-form RFE figure (not in the snapshot) and the five RFE, NOID and denial cases (Discord posts).
+
+### OHSS Legal Immigration and Adjustment of Status Reports (Erin uploaded, 10 December 2026)
+
+Erin uploaded the fiscal year 2020 to 2024 Q4 reports. Tables 1A (green cards) and 3 (naturalizations) give a primary check of the uk-born page's national totals:
+
+- All new green cards: 707,362 and 740,002 for 2020 and 2021 match the page (707,360; 740,000) within rounding. 2022 to 2024 differ by 346, 730 and 7,330, and all new citizens by up to 2,250. The reports are preliminary; the Yearbook the page uses is final, so the page keeps the Yearbook figures.
+- The reports count by country of nationality, not birth, so they can't check the UK-born rows. UK nationals run 9% to 15% above the page's UK-born green cards and 14% to 17% above its UK-born new citizens in every year, and stay steady from 2020 (10,215 to 10,850 green cards). That fits the page's "steady since 2020".
+- 57% already in the US: the 2024 report gives 782,770 adjustments of 1,356,760 (57.7%); the page's figure comes from the Yearbook state table (57.4%). Both round to 57% or 58%; no change proposed.
+
+No fixes come from these files.
