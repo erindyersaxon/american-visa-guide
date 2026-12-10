@@ -118,16 +118,17 @@ test('(g) no bold label on its own line introduces a list', () => {
 // or "Note:" once per page at most, and one bold first sentence per section at
 // most; a callout box counts as its own section. A bold label ending in a colon
 // or a question mark (a Q&A) is a label, not a sentence. Templates, block
-// quotes, quoted emails (.email-mock), template folds, history lines and
-// history folds are left out. T20 works through the list in nine batches;
-// batches 1 to 4 cleared the guide, batch 5 public charge and batch 6 /life.
+// quotes, quoted emails (.email-mock), email templates (pre[data-template]),
+// template folds, history lines and history folds are left out. T20 works
+// through the list in nine batches; batches 1 to 4 cleared the guide, batch 5
+// public charge, batch 6 /life and batch 7 the tools.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
 const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|explains|shows|lists|walks|sets out|gives|is about|describes)\b/i;
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
-    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>/g, '')
+    .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
     .replace(/<details\b[^>]*id="(?:page-history|overview-history|template-[a-z]+)"[\s\S]*?<\/details>/g, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
@@ -160,8 +161,6 @@ const COPY_PASS_YET = [
   'data/tracker-vs-uscis.html',
   'data/uk-born.html',
   'data/wait-times.html',
-  'guide.html',
-  'guide/after-interview.html',
   'naturalization.html',
   'naturalization/after-citizenship.html',
   'naturalization/checklist.html',
@@ -176,25 +175,6 @@ const COPY_PASS_YET = [
   'naturalization/test.html',
   'naturalization/when-can-i-apply.html',
   'privacy.html',
-  'tools/case-data-reader.html',
-  'tools/checklist-binder.html',
-  'tools/checklist-i130.html',
-  'tools/checklist-interview.html',
-  'tools/checklist-medical.html',
-  'tools/checklist-nvc.html',
-  'tools/green-sheet.html',
-  'tools/history-worksheet.html',
-  'tools/i864-household.html',
-  'tools/interview-emails.html',
-  'tools/relationship-evidence.html',
-  'tools/relationship-evidence/adopted-child-example.html',
-  'tools/relationship-evidence/married-son-daughter-example.html',
-  'tools/relationship-evidence/parent-child-example.html',
-  'tools/relationship-evidence/permanent-resident-spouse-example.html',
-  'tools/relationship-evidence/sibling-example.html',
-  'tools/relationship-evidence/stepchild-example.html',
-  'tools/relationship-evidence/unmarried-son-daughter-example.html',
-  'tools/worksheet-i864.html',
 ];
 
 holdsRule('(h) copy rules: paragraph length, pointers, openers, Please, bold', content,

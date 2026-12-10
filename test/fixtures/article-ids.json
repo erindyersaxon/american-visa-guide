@@ -8,6 +8,7 @@
     "todo-title",
     "g-results",
     "sources",
+    "page-history",
     "footer-placeholder"
   ],
   "tools/history-worksheet.html": [
@@ -40,6 +41,7 @@
     "h-out-title",
     "h-out",
     "h-copy",
+    "page-history",
     "footer-placeholder"
   ],
   "tools/interview-dates.html": [
