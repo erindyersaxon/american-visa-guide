@@ -312,3 +312,51 @@ Erin approved MD1, MD2, MD3, MD5, NVC1 and I130-1, and asked to leave the docume
 - The 13 pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. Eight had no date line before; the other five move "Last updated" to 10 December so the reviewed date does not follow it. The day sheet's print footer says "Reviewed 10 December 2026".
 
 **Same wording elsewhere, not changed:** `/guide/nvc/documents` ("more than 6 months", twice) and `/guide/interview/on-the-day` ("more than 12 months") repeat the NVC1 thresholds. They are guide pages outside this batch.
+
+## Batch 4b: relationship evidence, household and worksheets (checked 10 December 2026)
+
+Pages: `/tools/relationship-evidence` and its nine example pages, `/tools/i864-household`, `/tools/worksheet-ds260`, `/tools/worksheet-i864`.
+
+### Confirmed
+
+- **Example pages:** every 8 CFR 204.2 citation holds the rule the page gives it (eCFR, 1 December 2026):
+  - (a)(1)(i)(A): the five-year rule after a green card through marriage, its two exceptions, and refiling after 5 years.
+  - (a)(1)(iii)(B): the six kinds of bona fide marriage evidence.
+  - (a)(2) and (a)(4): F2A derivatives, and no derivatives for immediate relatives.
+  - (d)(2)(i), (iii), (iv), (vii)(A) to (E): parents' marriage, the bona fide relationship of a father and his child born to unmarried parents, stepchild before 18, adoption before 16, custody by court order, residence evidence, time counted in aggregate, the Hague bar and its exception for a citizen living abroad.
+  - (d)(4), (f)(1), (f)(2)(i) to (v), (f)(4), (g)(1), (g)(2)(i) and (iv), (g)(4), (g)(5).
+  - (i)(1)(i) and (iii), (i)(2), (i)(3): F1 to F3 on marriage, F3 to F1 or IR on divorce, IR2 to F1 at 21, F2A to IR and F2B to F1 on naturalization.
+  - 8 CFR 103.2(b)(5) on originals.
+- **Stepchild example:** a conditional green card when the marriage is under 2 years old at admission (INA 216).
+- **Unmarried son or daughter example:** the F1 beneficiary's written choice to stay in F2B (INA 204(k)).
+- **Household tool and I-864 worksheet:** the 2026 HHS poverty guidelines (91 FR 1797, 15 January 2026; GovInfo text) match every 100% figure for the 48 states, Alaska and Hawaii, and the per-person additions ($5,680, $7,100, $6,530). The 125% figures for the 48 states are exact. 8 CFR 213a.1 starts the new figures on the first day of the second month after publication, which gives 1 March 2026.
+- **8 CFR 213a.2:**
+  - 125% of the guidelines; 100% for a sponsor on active duty sponsoring a spouse or child.
+  - A joint sponsor must meet the test for their own household size.
+  - Assets 3× for a citizen's spouse or a child aged 18 or over, 5× otherwise.
+  - No quarter after 31 December 1996 counts toward the 40 if the immigrant got a federal means-tested benefit in it.
+- **I-864 instructions (08/24/26):** household size counts relatives added through an I-864A only if they share the sponsor's principal residence.
+
+### Fixes to approve
+
+**WI1 (wrong, correction):** the I-864 worksheet says "Non-US-sourced income counts as $0." The I-864 instructions (p. 11) count the income on your US tax return, and let you use a foreign return to show income not subject to US tax. Proposed: "Foreign income counts only if it shows on your US tax return, or on a foreign return for income that was not subject to US tax (Form I-864 instructions, p. 11)." The rest of the paragraph (the Foreign Earned Income Exclusion, and London asking for a joint sponsor) stays.
+
+**IH1 (as-of date):** the household tool ends "Data current as of June 2026", but the tool already reflects the October form edition. Proposed: "Figures checked 10 December 2026 against the 2026 HHS poverty guidelines (91 FR 1797)."
+
+**RE1 (citation, update):** the unmarried son or daughter example says a son or daughter who marries after you file moves to F3, citing 204.2(i)(1)(i). That paragraph covers F1 only. The same sentence covers an IR2 child, which is (i)(1)(ii). Proposed: "(i)(1)(i)–(ii)".
+
+**RE2 (member-reported, no count):** the evidence template quotes RFEs and Notices of Intent to Deny "that members shared" in six places, and says "USCIS's RFEs say" in three of them. The methodology page asks for a count of cases. Proposed: label the passages "Member-reported" with the number of RFEs and NOIDs behind them, and change "USCIS's RFEs say" to "RFEs that members shared say".
+
+**RE3 (date only):** the template's source list says 8 CFR 103.2 "Text current to 12 November 2026". Proposed: "1 December 2026", the date I checked it.
+
+### For Erin
+
+1. **RE2:** how many RFEs and NOIDs are behind the quotes? If you don't know, I'll write "from RFEs and NOIDs members shared in 2026" without a number, and flag it.
+2. **AS1 (unresolved):** the household tool and the I-864 worksheet compute the asset test against 125% of the guidelines. 8 CFR 213a.2(c)(2)(iii)(B) and the I-864 instructions (p. 12) both say "the Federal poverty line" or "the current Federal Poverty Guidelines", which 8 CFR 213a.1 defines as the HHS figure (100%). USCIS's I-864P page and 9 FAM 302.8 may say 125%; neither loads here, and the 9 FAM 302 PDF you uploaded has no readable text layer. I have not changed anything. If you can upload the I-864P page or 9 FAM 302.8-2, I'll settle it.
+
+### Not checked
+
+- 9 FAM 601.14 and 601.14-2, 1 USCIS-PM E.6(B), 6 USCIS-PM B.6, 7 USCIS-PM A.4(B)(3) quotes.
+- The I-864P 125% figures for Alaska and Hawaii, which the page says USCIS rounds.
+- CBP I-94 history covering 10 years.
+- The "12 months of business bank statements, commonly requested by NVC" line, which the tool already labels as practice, not a rule.
