@@ -189,7 +189,7 @@ Erin uploaded ECF 148 to 157 from No. 1:26-cv-00858 (S.D.N.Y.), filed 8 and 9 De
 
 ### State Department page (uploaded 10 December 2026)
 
-"Immigrant Visa Processing Updates for Nationalities at High Risk of U.S. Public Benefits Reliance", published and last updated 28 August 2026. It says the 75-country pause, effective 21 January 2026, ended on 21 August 2026 under the court's order in *CLINIC v. Rubio*. The printout carries no URL, so it does not show whether this is the page `/public-charge/sources` cites as "Preventing Public Benefits Reliance, 26 February 2026". The citation stays as it is until someone opens the link.
+"Immigrant Visa Processing Updates for Nationalities at High Risk of U.S. Public Benefits Reliance", published and last updated 28 August 2026. It says the 75-country pause, effective 21 January 2026, ended on 21 August 2026 under the court's order in *CLINIC v. Rubio*. The printout carries no URL, so it does not show whether this is the page `/public-charge/sources` cites as "Preventing Public Benefits Reliance, 26 February 2026". Erin supplied the URL (travel.state.gov/en/newsroom/visas/2026/immigrant-visa-processing-updates-for-nationalities-at-high-risk-of-public-benefits-usage.html). It replaces the "Preventing Public Benefits Reliance" link, the only use of that link on the site.
 
 ### Applied 10 December 2026
 
