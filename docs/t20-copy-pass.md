@@ -203,3 +203,15 @@ Pages: `/guide/us-entry`, `/guide/before-you-leave`, `/guide/domicile`. `/guide`
 - Bold: on `/guide/before-you-leave`, the shipping box keeps "Make the inventory specific." and the "Used household goods" sentence loses its bold; "Dogs" and "Cats" lose theirs.
 - Rule change in test (h): a callout box counts as its own section. Each warning box on `/guide/before-you-leave` (ISAs, student loans) keeps its one bold sentence.
 - Each page has a history line and "Last updated 10 December 2026".
+
+### Batch 5: public charge (10 December 2026)
+
+Pages: `/public-charge` and its eight pages: children and parents, evidence pack, questions, refused, sources, sponsors, statement builder, template.
+
+- Split 26 paragraphs over 60 words. The "Sources:" paragraph on children and parents and the documents paragraph on the sources page became bulleted lists.
+- Replaced nine "below" or "above" pointers with links or names. On the sources page, "(reproduced above)" pointed at other pages; the links now say "on the questions page" and "on the refusal page".
+- Replaced six "this page" openers and self-references, for example "This page covers immigrant visa interviews" became "These rules cover immigrant visa interviews".
+- Bold: on the sources page, noun-phrase labels ("From other posts", "From London", "Not published", "The 22-state lawsuit", "Community experience") now end in a colon, and three full sentences lost their bold. "18 September 2026, is a USCIS date" lost its stray comma. On the refused page, "Theories you will hear" and "What you can do" became colon labels. On children and parents, "Use the builder." and "Change the evidence pack." lost their bold. The two labels test (g) allows on the sources page stay.
+- Rule change in test (h): folds with the ids `page-history`, `overview-history` and `template-*` are left out, like history lines.
+- The child pages keep their history on the overview, as before; the overview has one new entry for the batch.
+- Held back: the template text inside the `template-*` folds stays as written, because applicants copy it.
