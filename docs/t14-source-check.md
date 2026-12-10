@@ -170,6 +170,22 @@ Erin uploaded Form I-864 and its instructions (edition 08/24/26), SSA's "How You
 - Memo PM-602-0201 of 4 November 2026.
 - The CourtListener items listed under `/public-charge/sources`.
 
+
+### Court filings: *CLINIC v. Rubio*, ECF 148 to 157 (uploaded 10 December 2026)
+
+Erin uploaded ECF 148 to 157 from No. 1:26-cv-00858 (S.D.N.Y.), filed 8 and 9 December 2026. ECF 150 is the court's Opinion and Order of 9 December 2026.
+
+**Now confirmed on `/public-charge/sources`:**
+- ECF 96 is the 8 September 2026 status report, and ECF 96-1 the declaration of the same date (the "Sept. 8 Armstrong Decl."), which describes the public charge worksheet and the training.
+- The 10 September cable directed posts in "all immigrant visa cases ... to complete a public charge worksheet".
+- ECF 114-2 is the 14 September 2026 cable that expanded "the daily review that consular managers must conduct". ECF 114-3 is the 21 September 2026 email to consular chiefs.
+
+**Still unchecked:** the cable numbers 86164 and 89798, ECF 115-2 in *Medani*, the 10% samples, IVAR, the 15 August worksheet date and the declarant's title. ECF 150 cites the documents without these details.
+
+**Also confirmed, outside batch 2:** the 9 December order as `/guide/interview/reinterview` and News describe it. The figures (44,274 pause refusals, 6,106 decided by 3 December, 3,932 approved and 2,174 refused), the 19 March 2027 deadline, weekly reports from 21 December, "less than 2,000 applications per month" and "closer to two years" all match ECF 150. ECF 148, quoting the government's ECF 147-1, confirms that the 2,174 include 221(g) refusals "for missing documents, updated medical examinations, or" further review. ECF 150 also records that the court declined to order adjudication under the procedures in place before the public charge training. Neither page says so; a line could be added.
+
+**Possible news lead (not acted on):** ECF 154 to 157 are a motion for a temporary restraining order. They say the State Department returned approved petitions to USCIS for possible revocation after the 9 December ruling, including one where Bogotá had issued the visa and then told the holder not to travel. Both are employment-based national interest waiver cases. The motion calls the post-approval review the "Review and Override Policy". Erin decides whether this belongs on News; the court has not ruled.
+
 ### Batch 2 summary
 
 | ID | Page | Type | Change |
