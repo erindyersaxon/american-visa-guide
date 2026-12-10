@@ -136,7 +136,7 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2025 and transferred to London got a letter the same day, for 13 January 2027. June DQs and others have nothing yet. Two reports are too few to show which DQ dates the letters reached, so the site’s scheduling dates are unchanged."
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2025 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. None of our members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
         },
         {
           "label": "Booking and reschedules",
