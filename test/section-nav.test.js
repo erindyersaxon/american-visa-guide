@@ -111,6 +111,20 @@ test('every page in a rail section uses the right-hand rail', () => {
   }
 });
 
+// D1: tools and data keep the left sidebar, so readers can switch between
+// sibling pages. The five interview tools moved off the rail in T7.
+const SIDEBAR_SECTIONS = ['tools', 'data'];
+
+test('tool and data pages use the left sidebar, not the rail', () => {
+  for (const { url, html } of ALL) {
+    if (!SIDEBAR_SECTIONS.includes(url.split('/')[1])) continue;
+    const body = (html.match(/<body[^>]*class="([^"]*)"/) || [])[1] || '';
+    // The /tools hub has its own layout; the pages inside each section carry the sidebar.
+    if (url.split('/').length > 2) assert.match(body, /\bhas-snav\b/, `${url}: body.has-snav`);
+    assert.doesNotMatch(body, /\bhas-srail\b/, `${url}: no rail (D1)`);
+  }
+});
+
 // The hub's outline is the full map of the guide: when a stage gains a child
 // page in the sidebar list, the hub must list it too.
 test('the /guide outline lists every page in the guide sidebar', () => {
