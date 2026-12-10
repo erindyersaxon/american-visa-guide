@@ -153,6 +153,23 @@ These pages hold member accounts, the builder and the template. Their official c
 
 **PC5 (from batch 1):** the page reproduces a 20-question questionnaire "issued by a post outside London". CLINIC describes a 21-question list that NVC sent. The site labels its copy as one post's document, which is accurate. No change proposed; the hub and this page could add one line: "Other versions exist; CLINIC reports a 21-question list from NVC."
 
+
+### Second uploads (10 December 2026)
+
+Erin uploaded Form I-864 and its instructions (edition 08/24/26), SSA's "How You Earn Credits" (2026), SSA's "Social Security Credits" page, and the Federal Register rule "Visas: Visa Bond Pilot Program".
+
+**Now confirmed:**
+- **Sponsors:** Form I-864 edition 08/24/26. Part 6, Item 15 note: attach a transcript or photocopy "for only the most recent tax year", and three years if they may help. Part 8 authorizes USCIS and DOS to obtain credit reports and scores "in connection with the sufficiency determination"; it lasts until approval, until the 22 CFR 42.81(e) year lapses after a refusal (staying valid during administrative processing), or until withdrawal; derogatory information goes to the immigrant under 8 CFR 103.2(b)(16). The form asks sponsors to lift a credit freeze when asked. Every sponsors-page claim about the form matches.
+- **Children and parents:** the instruction page numbers the page cites (2, 10, 12, 14, 15, 16) match the topics. Page 2 lists the INA 320 child exemption in the site's terms (under 18, unmarried, legal and physical custody, INA 101(c)). Page 12 gives the parent example: $4,000 short, $20,000 in assets. Page 14: a relative other than a spouse counts their own income only if it continues from the same source and they live with the sponsor. Pages 15 and 16: the obligation ends on citizenship, 40 quarters, death or loss of permanent residence; divorce does not end it. The instructions mention no Form I-864W, which fits the site's statement that USCIS removed it.
+- **Evidence:** 40 credits for retirement (SSA, both documents). 2026: one credit per $1,890 of earnings.
+
+**Not settled by the uploads:**
+- **The bond pilot.** The Federal Register rule (90 FR 37378, 5 August 2025) sets up a *nonimmigrant* bond pilot: B-1/B-2 applicants, bonds of up to $15,000 under INA 221(g)(3), effective 20 August 2025 to 5 August 2026. It does not cover public charge bonds for immigrant visas or Form I-945. Do not cite it on `/refused`. The site's claim still needs the State Department page "Public Charge Bonds for Immigrant Visa Applicants" or the USCIS I-945 page.
+- The US-UK agreement's 6-credit minimum (SSA's UK agreement pamphlet).
+- The 1 October 2026 date after which USCIS accepts only the 08/24/26 edition (the USCIS I-864 page; the form itself does not say).
+- Memo PM-602-0201 of 4 November 2026.
+- The CourtListener items listed under `/public-charge/sources`.
+
 ### Batch 2 summary
 
 | ID | Page | Type | Change |
