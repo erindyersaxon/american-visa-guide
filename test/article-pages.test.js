@@ -21,8 +21,8 @@ const PAGES = ['tools/green-sheet',
 ].map(p => `${p}.html`); // guide/i130/rfe moved to the stage layout on 8 December 2026 (stage-pages.test.js)
 const TOOL_PAGES = ['tools/green-sheet', 'tools/history-worksheet', 'tools/interview-dates', 'tools/interview-day-sheet',
   'tools/interview-emails', 'public-charge/statement'].map(p => `${p}.html`);
-const STYLE_BLOCK_PAGES = ['tools/history-worksheet', 'tools/interview-day-sheet',
-  'public-charge/statement'].map(p => `${p}.html`);
+// The tool pages' style blocks moved into stylesheets on 10 December 2026 (T7).
+const STYLE_BLOCK_PAGES = ['public-charge/statement'].map(p => `${p}.html`);
 const OLD = ['eyebrow', 'lead', 'table-wrap', 'stage-card', 'stage-head', 'stage-pill', 'stage-title'];
 const TOOL_CLASSES = ['tool', 'field', 'field-row', 'check', 'btn', 'results', 'output'];
 

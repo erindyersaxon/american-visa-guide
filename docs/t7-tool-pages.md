@@ -42,3 +42,62 @@ R1 (a): the five interview tools move to the left sidebar. R2: header markup sta
 - **Checks.** Full-page screenshots of all 26 tool pages at 1280px and 390px match this branch before the style change, pixel for pixel (R1 is not counted). One binder photo loads lazily; with images forced to load, that pair matches too. The I-864 household calculator's hidden areas, reset button and Alaska/Hawaii note show and hide as before; the skip links slide into view on focus.
 - **Found, not fixed.** `worksheet-i864`: the physical-address field (`#physicalAddr`) starts hidden and nothing shows it, so ticking "Is physical address the same?" does nothing. This was already broken before T7.
 - **For Erin.** `checklist-binder`'s photo cards credit members by username: "Chris", "Wyverex", "uncolouredhat" and "Fish". CLAUDE.md allows "Erin" only. Left as it is; it's a copy decision, not part of a style PR.
+
+## PR 2: what the style blocks hold (checked 10 December 2026)
+
+23 tool pages carry a `<style>` block, 1,221 lines in all. Grouped by what they share:
+
+| Group | Pages | Rules | Shared |
+|---|---|---|---|
+| Relationship evidence | hub and 9 examples | 33 to 40 per example; 76 on the hub | Examples repeat each other; the hub shares 17 |
+| Checklists and worksheets | checklist-i130, -interview, -medical, -nvc, -binder, worksheet-ds260, worksheet-i864 | 19 to 42 per page | 23 to 34 rules on each page repeat on another |
+| Single page | i864-household (130), master-checklist (45), case-data-reader (39), workbook (19), interview-day-sheet (15), history-worksheet (3) | 251 | none |
+
+### Why step 4 needs a change
+
+Step 4 said: move the other 15 blocks into `tools.css`, each scoped to its page. 11 of those pages do not load `tools.css`. `tools.css` styles `.btn`, `.field`, `.check`, `.results` and `:root`, and 8 of the 11 pages use those class names (worksheet-ds260 55 times, worksheet-i864 39, i864-household 34). Linking `tools.css` would restyle their buttons and fields, which breaks the rule that nothing on screen changes. Scoping each page's rules separately would also copy the 23 to 34 shared checklist rules seven times.
+
+Eight selectors differ between pages (`.progress-bar`, `.info-box`, `.disclaimer`, `.section-note`, `:root`, two print and motion rules, `.ev-table td`). These need a page scope wherever they land.
+
+### Proposed PR 2
+
+1. `relationship-evidence.css`: the rules the 9 examples share, once. The hub's own rules go in the same file under a hub scope. Each page already loads `tools.css`.
+2. `checklists.css`: the shared checklist and worksheet rules once; the binder's `.progress-bar`, `.info-box` and `.disclaimer`, and other page-only rules, under a page scope.
+3. `i864-household.css`, `master-checklist.css`, `case-data-reader.css` and `workbook.css`: one file each, since nothing is shared and these pages do not load `tools.css`.
+4. interview-day-sheet and history-worksheet (18 rules) into `tools.css`, scoped, since both already load it.
+
+Each step is checked against `main` with full-page screenshots at 1280px and 390px, as in PR 1. Print styles are checked with print-media screenshots.
+
+## Erin's decision, 10 December 2026
+
+Start PR 2 as amended.
+
+## PR 2 applied 10 December 2026
+
+Two changes from the amended plan, both found while converting:
+
+- The relationship-evidence hub got its own `relationship-evidence.css`. It shares 17 of its 76 rules with the examples, in a different order. In one shared file, the examples' common rules would also reach the hub unless each was scoped. The 9 examples share `relationship-evidence-examples.css`.
+- The interview day sheet got its own `interview-day-sheet.css`. Its print block sets `@page { margin: 12mm; }`, and `@page` cannot be scoped to one page. In `tools.css` it would change the print margins of all 16 pages that load `tools.css`.
+
+What moved:
+
+| File | Rules | Pages |
+|---|---|---|
+| `relationship-evidence-examples.css` | 40, from 334; 7 scoped (`.chain`, `.petitions`) | 9 examples |
+| `checklists.css` | 106, from 223; all scoped, since no rule sits on all 7 pages | 4 checklists, binder, 2 worksheets |
+| `relationship-evidence.css` | 76 | hub |
+| `i864-household.css` | 130 | 1 |
+| `master-checklist.css` | 45 | 1 |
+| `case-data-reader.css` | 39 | 1 |
+| `workbook.css` | 19 | 1 |
+| `interview-day-sheet.css` | 15 | 1 |
+| `tools.css` (end of file) | 3, scoped | history worksheet |
+
+Scoped rules use `:where(html[data-tool="page"])`, which adds no specificity, so the cascade matches the old `<style>` blocks. The pages with scoped rules carry `data-tool` on `<html>`. Each `<link>` sits where the `<style>` block sat, so the load order is unchanged. Single-page files hold the old block verbatim, comments included.
+
+Checks against `main`:
+
+- Full-page screenshots of all 23 pages at 1280px and 390px, and print media at 1280px: 69 of 69 identical.
+- The same pages after ticking the first four boxes and opening the first three closed sections: 22 of 23 identical. On the master checklist, `main` differs from itself by the same 8 by 6 pixels in the header between runs, and the branch differs from `main` only there.
+
+Tests: `test/tool-styles.test.js` checks that no tool page has a `<style>` block and that every stylesheet a tool page links exists. `article-pages.test.js` no longer allows style blocks on the history worksheet and day sheet. Two tests that read rules from the page HTML now read the new stylesheets. `tools.css` is `?v=20261210t7b` on all 16 pages that load it.

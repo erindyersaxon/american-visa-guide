@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" data-tool="worksheet-i864">
 <head>
   <script src="/js/env.js?v=20260609"></script>
 
@@ -13,47 +13,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <style>
-    /* Accessibility: Skip link and focus */
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    .worksheet { max-width: 900px; margin: 0 auto; padding: var(--space-8) var(--space-4); }
-    .ws-header { margin-bottom: var(--space-6); padding-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); }
-    .ws-title { font-family: var(--font-display); font-size: var(--text-3xl); color: var(--color-text); margin-bottom: var(--space-2); }
-    .ws-subtitle { font-size: var(--text-sm); color: var(--color-text-muted); }
-    .privacy-warning { background: var(--color-destructive-subtle); border: 2px solid var(--color-destructive-border); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6); font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-destructive); }
-    .save-buttons { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); flex-wrap: wrap; }
-    .btn { padding: var(--space-3) var(--space-5); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md, 0.375rem); background: var(--color-surface); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--color-text); cursor: pointer; transition: background-color 120ms; }
-    .btn:hover { background: var(--color-bg); }
-    .btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-    .warning-banner { background: var(--color-warning-subtle); border: 1px solid var(--color-warning-border); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); margin-bottom: var(--space-6); font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--color-warning); }
-    .ws-section { margin-bottom: var(--space-8); }
-    .ws-section-title { font-family: var(--font-display); font-size: var(--text-2xl); color: var(--color-text); margin-bottom: var(--space-4); padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
-    .ws-field-group { margin-bottom: var(--space-4); }
-    .ws-label { display: block; font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--color-text); margin-bottom: var(--space-2); }
-    .ws-hint { display: block; font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-1); }
-    .ws-input, .ws-textarea, .ws-select { width: 100%; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-family: var(--font-body); font-size: var(--text-sm); color: var(--color-text); background: var(--color-surface); box-sizing: border-box; }
-    .ws-input:focus, .ws-textarea:focus, .ws-select:focus { outline: 2px solid var(--color-primary); outline-offset: 2px; border-color: var(--color-primary); }
-    .ws-checkbox-group { margin-bottom: var(--space-3); }
-    .ws-checkbox-label { display: inline-flex; align-items: center; gap: var(--space-2); margin-right: var(--space-4); cursor: pointer; font-size: var(--text-sm); }
-    .ws-checkbox-label input { cursor: pointer; }
-    .ws-note { font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-bg-alt); border-radius: var(--radius-sm); }
-    .ws-inline-calc { display: inline-block; margin-left: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-bg-alt); border-radius: var(--radius-sm); font-size: var(--text-sm); font-weight: var(--font-semibold); color: var(--color-text); }
-    .ws-calc-yes { color: var(--color-success); }
-    .ws-calc-no { color: var(--color-destructive); }
-    .table-wrapper { overflow-x: auto; margin-bottom: var(--space-4); }
-    .poverty-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
-    .poverty-table th { padding: var(--space-3); text-align: left; font-weight: var(--font-semibold); background: var(--color-bg-alt); border-bottom: 1px solid var(--color-border); }
-    .poverty-table td { padding: var(--space-3); border-bottom: 1px solid var(--color-border); }
-    .poverty-table tr:last-child td { border-bottom: none; }
-    @media print { body { background: var(--color-card); } .save-buttons, .warning-banner { display: none; } .privacy-warning { border: 1px solid #000; background: var(--color-card); color: #000; } .ws-input, .ws-textarea, .ws-select { border: 1px solid #000; background: var(--color-card); color: #000; } }
-  </style>
+  <link rel="stylesheet" href="/css/checklists.css?v=20261210t7b">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
