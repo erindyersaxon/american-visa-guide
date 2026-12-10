@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-09T21:32:45.623Z",
+  "lastRun": "2026-12-10T23:21:03.717Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
-      "fetched": 58,
+      "lastOk": "2026-12-10T23:21:03.717Z",
+      "fetched": 61,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 30,
-      "queued": 3
+      "queued": 6
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,9 +52,9 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-09T21:32:45.623Z",
+      "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 20,
-      "queued": 1
+      "queued": 0
     }
   },
   "items": [
@@ -73,6 +73,102 @@
       ],
       "score": 3,
       "foundAt": "2026-12-09T21:32:45.623Z"
+    },
+    {
+      "id": "de2ec66ab3",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Proposed Order",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-157",
+      "summary": "Proposed Order Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.157.0.pdf",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "ab4fb5e88f",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Memorandum of Law in Support of Motion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-156",
+      "summary": "Memorandum of Law in Support of Motion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.156.0.pdf",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "7ae41a5da4",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Temporary Restraining Order",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-155",
+      "summary": "Temporary Restraining Order Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.155.0.pdf",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "2703052081",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Letter",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-154",
+      "summary": "Letter Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.154.0.pdf",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "2186a68e67",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Proposed Order",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-153",
+      "summary": "Proposed Order Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.153.0.pdf",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "c9a4a62f39",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: Memorandum of Law in Support of Motion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-152",
+      "summary": "Memorandum of Law in Support of Motion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.152.0.pdf",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-10T23:21:03.717Z"
     },
     {
       "id": "11d1f4b5f3",
