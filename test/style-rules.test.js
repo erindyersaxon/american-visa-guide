@@ -120,7 +120,7 @@ test('(g) no bold label on its own line introduces a list', () => {
 // or a question mark (a Q&A) is a label, not a sentence. Templates, block
 // quotes, quoted emails (.email-mock), template folds, history lines and
 // history folds are left out. T20 works through the list in nine batches;
-// batches 1 to 4 cleared the guide and batch 5 the public charge pages.
+// batches 1 to 4 cleared the guide, batch 5 public charge and batch 6 /life.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
@@ -162,12 +162,6 @@ const COPY_PASS_YET = [
   'data/wait-times.html',
   'guide.html',
   'guide/after-interview.html',
-  'life/citizenship.html',
-  'life/first-30-days.html',
-  'life/first-year.html',
-  'life/keeping-your-green-card.html',
-  'life/tax.html',
-  'life/visiting-the-uk.html',
   'naturalization.html',
   'naturalization/after-citizenship.html',
   'naturalization/checklist.html',

@@ -215,3 +215,14 @@ Pages: `/public-charge` and its eight pages: children and parents, evidence pack
 - Rule change in test (h): folds with the ids `page-history`, `overview-history` and `template-*` are left out, like history lines.
 - The child pages keep their history on the overview, as before; the overview has one new entry for the batch.
 - Held back: the template text inside the `template-*` folds stays as written, because applicants copy it.
+
+### Batch 6: Life in the USA (10 December 2026)
+
+Pages: `/life/citizenship`, `/life/first-30-days`, `/life/first-year`, `/life/keeping-your-green-card`, `/life/tax`, `/life/visiting-the-uk`. `/life` and `/life/community` already met the rules.
+
+- Split 28 paragraphs over 60 words. The passport sources on `/life/visiting-the-uk` are now a list. Where a split paragraph sat in a box, both parts keep the box's spacing class.
+- Replaced four "below" or "above" pointers with links. New ids: `life-abandonment` on the abandonment box (keeping your green card), and `uk-passport-summary` and `uk-passport-photo` on the passport boxes (visiting the UK).
+- The tax disclaimer no longer opens with "This section explains".
+- Bold: "Real ID" and "Standard ID" are now colon labels. In the emergency travel document boxes, "Applying online" and "After you apply" are colon labels, and "Children under 16" and "Use the 1 week fast track service" lost their bold. "You need a UK delivery address" keeps its bold as the box's warning.
+- Each page has a history entry dated 10 December 2026.
+- Held back: the 19 states that issue licenses without proof of lawful presence stay in one sentence, now a paragraph of its own. A 19-item bullet list would fill the box.
