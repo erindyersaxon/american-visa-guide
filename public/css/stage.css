@@ -31,23 +31,6 @@
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  /* Section back-to-top */
-  .section-top-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 14px;
-    color: var(--text-secondary);
-    text-decoration: none;
-    padding: 6px 0;
-    margin-top: 8px;
-    transition: color 0.15s;
-    border: none;
-    background: none;
-    cursor: pointer;
-  }
-  .section-top-link:hover { color: var(--accent); }
-
   /* Accommodation cards */
   .accom-grid {
     display: grid;
