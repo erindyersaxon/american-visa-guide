@@ -34,7 +34,7 @@
        theme: one of the THEMES keys below,
        cats:  'all'  OR  an array like ['spouse', 'parent'],
        tip:   'Optional one-line prep note shown on the flashcard back',
-       from:  'Optional attribution: a member handle or "Multiple reports"'
+       from:  'Optional source label, such as "a member" or "Multiple reports". Never a member name or handle'
      }
 
    cats controls the category filter:
@@ -74,51 +74,51 @@
 
   const QUESTIONS = [
     // How you met & your relationship
-    { q: 'Who is petitioning you today, and what is your relationship?', theme: 'relationship', cats: 'all', tip: 'Know their full legal name and how you’re related.', from: 'Mia' },
-    { q: 'What is your petitioner’s full name?', theme: 'relationship', cats: 'all', from: 'Mia' },
+    { q: 'Who is petitioning you today, and what is your relationship?', theme: 'relationship', cats: 'all', tip: 'Know their full legal name and how you’re related.', from: 'a member' },
+    { q: 'What is your petitioner’s full name?', theme: 'relationship', cats: 'all', from: 'a member' },
     { q: 'How and when did you meet?', theme: 'relationship', cats: ['spouse'], tip: 'A short, honest story is better than a rehearsed speech.', from: 'Multiple reports' },
-    { q: 'Where was your first meeting in person?', theme: 'relationship', cats: ['spouse'], from: 'Mia' },
+    { q: 'Where was your first meeting in person?', theme: 'relationship', cats: ['spouse'], from: 'a member' },
     { q: 'When did you first meet in person?', theme: 'relationship', cats: ['spouse'], from: 'Multiple reports' },
-    { q: 'Did you meet in person alone, or was someone with you?', theme: 'relationship', cats: ['spouse'], from: 'Mia' },
-    { q: 'When did you first fly out to America, and for how long?', theme: 'relationship', cats: ['spouse'], from: 'Mia' },
-    { q: 'Tell me the full story of how your relationship progressed.', theme: 'relationship', cats: ['spouse'], tip: 'Have a natural timeline in your head: meeting → dating → engagement → marriage.', from: 'Mia' },
+    { q: 'Did you meet in person alone, or was someone with you?', theme: 'relationship', cats: ['spouse'], from: 'a member' },
+    { q: 'When did you first fly out to America, and for how long?', theme: 'relationship', cats: ['spouse'], from: 'a member' },
+    { q: 'Tell me the full story of how your relationship progressed.', theme: 'relationship', cats: ['spouse'], tip: 'Have a natural timeline in your head: meeting → dating → engagement → marriage.', from: 'a member' },
     { q: 'How long have you been together?', theme: 'relationship', cats: ['spouse'], from: 'Multiple reports' },
-    { q: 'Has your petitioner visited the UK, and when?', theme: 'relationship', cats: ['spouse'], from: 'Mia' },
+    { q: 'Has your petitioner visited the UK, and when?', theme: 'relationship', cats: ['spouse'], from: 'a member' },
     { q: 'How many times have you seen each other in person? When did you last see each other?', theme: 'relationship', cats: ['spouse'], tip: 'Have the visits and dates straight. They should match your petition and your travel history.', from: 'Public report, London' },
 
     // The wedding & ceremony
-    { q: 'Where did you get married?', theme: 'wedding', cats: ['spouse'], from: 'Mia' },
+    { q: 'Where did you get married?', theme: 'wedding', cats: ['spouse'], from: 'a member' },
     { q: 'When and where did you get married?', theme: 'wedding', cats: ['spouse'], from: 'Multiple reports' },
-    { q: 'Who was there for the wedding?', theme: 'wedding', cats: ['spouse'], from: 'Mia' },
-    { q: 'Did you have any other ceremonies (religious, cultural, or a second celebration)?', theme: 'wedding', cats: ['spouse'], from: 'Mia' },
+    { q: 'Who was there for the wedding?', theme: 'wedding', cats: ['spouse'], from: 'a member' },
+    { q: 'Did you have any other ceremonies (religious, cultural, or a second celebration)?', theme: 'wedding', cats: ['spouse'], from: 'a member' },
 
     // Your petitioner / sponsor
     { q: 'What does your petitioner do for work?', theme: 'petitioner', cats: 'all', tip: 'Officers often review the sponsor’s income documents right after this: know their job and roughly what they earn.', from: 'Multiple reports' },
     { q: 'Where does your petitioner currently live?', theme: 'petitioner', cats: 'all', from: 'Multiple reports' },
-    { q: 'What do your petitioner’s parents do for work?', theme: 'petitioner', cats: ['spouse'], tip: 'Comes up especially if you’ll be living with them at first.', from: 'Mia' },
-    { q: 'Does your petitioner have a mortgage?', theme: 'petitioner', cats: 'all', tip: 'The largest of the debts the officer weighs. Know whether there is one and roughly what is outstanding.', from: 'Esther' },
-    { q: 'Is your petitioner in a union?', theme: 'petitioner', cats: 'all', tip: 'Asked of a petitioner working somewhere unionised. Union membership speaks to job security and health coverage, so it helps you: know the answer.', from: 'Esther' },
+    { q: 'What do your petitioner’s parents do for work?', theme: 'petitioner', cats: ['spouse'], tip: 'Comes up especially if you’ll be living with them at first.', from: 'a member' },
+    { q: 'Does your petitioner have a mortgage?', theme: 'petitioner', cats: 'all', tip: 'The largest of the debts the officer weighs. Know whether there is one and roughly what is outstanding.', from: 'a member' },
+    { q: 'Is your petitioner in a union?', theme: 'petitioner', cats: 'all', tip: 'Asked of a petitioner working somewhere unionised. Union membership speaks to job security and health coverage, so it helps you: know the answer.', from: 'a member' },
     { q: 'Is your petitioner working full-time?', theme: 'petitioner', cats: 'all', tip: 'Know their hours, and whether the job is permanent or a contract.', from: 'Public report, London' },
-    { q: 'Who else lives at the address?', theme: 'petitioner', cats: 'all', tip: 'Everyone, not just the people on the petition. Family status is a statutory public charge factor.', from: 'Esther' },
-    { q: 'When did your petitioner buy the house in the US, and what is the address?', theme: 'petitioner', cats: 'all', tip: 'Asked of a petitioner who had moved abroad and kept a US home. It tests the domicile tie, so bring the deed or mortgage statement.', from: 'Ilma' },
-    { q: 'What was your petitioner’s job in the US, where was it, and what did it pay? What do they do and earn now?', theme: 'petitioner', cats: 'all', tip: 'Asked when the petitioner works abroad. Know both jobs and both salaries.', from: 'Ilma' },
+    { q: 'Who else lives at the address?', theme: 'petitioner', cats: 'all', tip: 'Everyone, not just the people on the petition. Family status is a statutory public charge factor.', from: 'a member' },
+    { q: 'When did your petitioner buy the house in the US, and what is the address?', theme: 'petitioner', cats: 'all', tip: 'Asked of a petitioner who had moved abroad and kept a US home. It tests the domicile tie, so bring the deed or mortgage statement.', from: 'a member' },
+    { q: 'What was your petitioner’s job in the US, where was it, and what did it pay? What do they do and earn now?', theme: 'petitioner', cats: 'all', tip: 'Asked when the petitioner works abroad. Know both jobs and both salaries.', from: 'a member' },
 
     // Where you'll live & US plans
     { q: 'Where will you live in the US?', theme: 'living', cats: 'all', tip: 'If you or your petitioner are in temporary housing after a move, say so and give the plan. One applicant pointed the officer to the housing section of their public charge statement.', from: 'Multiple reports' },
-    { q: 'Who will you be living with when you first arrive?', theme: 'living', cats: 'all', from: 'Mia' },
-    { q: 'How many people will live in the house, and how many rooms does it have?', theme: 'living', cats: 'all', tip: 'Count everyone who will live there, including you.', from: 'Ilma' },
+    { q: 'Who will you be living with when you first arrive?', theme: 'living', cats: 'all', from: 'a member' },
+    { q: 'How many people will live in the house, and how many rooms does it have?', theme: 'living', cats: 'all', tip: 'Count everyone who will live there, including you.', from: 'a member' },
 
     // Work & employment
     { q: 'Are you currently employed? What do you do?', theme: 'work', cats: 'all', tip: 'If you freelance or are self-employed, practice a short account of the work and bring a document that backs it up, ready to hand over as you answer.', from: 'Multiple reports' },
-    { q: 'What do you plan to do for work once you get to America?', theme: 'work', cats: 'all', tip: 'A general direction is fine. You don’t need a signed job offer.', from: 'Mia' },
-    { q: 'Do you plan to keep your current job in the US, or look for something new?', theme: 'work', cats: 'all', tip: 'Asked of a beneficiary already working in the US. Know whether your job continues after your status changes.', from: 'K' },
-    { q: 'Who do you work for, and what does the company do?', theme: 'work', cats: 'all', tip: 'Expect the full background. One officer searched the applicant’s employer online during the interview and read the results back to her.', from: 'Esther' },
-    { q: 'When did you join your current company?', theme: 'work', cats: 'all', from: 'Esther' },
-    { q: 'Who was your previous employer?', theme: 'work', cats: 'all', tip: 'Continuity of employment is weighed as heavily as the current role. Have the whole history, not just the latest job.', from: 'Esther' },
-    { q: 'Is your work remote?', theme: 'work', cats: 'all', tip: 'A gateway question. The two that follow it matter more.', from: 'Esther' },
-    { q: 'Will your company allow you to work from the US? If not, what is your plan?', theme: 'work', cats: 'all', tip: 'Do not assume a remote job survives the move: many employers will not permit it, for tax and payroll reasons. Get written confirmation if you are relying on it, and have a fallback if you are not.', from: 'Esther' },
-    { q: 'What did you study, and where? Do you have any other certifications?', theme: 'work', cats: 'all', tip: 'Have the full list, not just the highest qualification. Posts ask for education history as a list with subject, institution and year.', from: 'Esther' },
-    { q: 'Can I see your degree certificate and transcript?', theme: 'work', cats: 'all', tip: 'Bring originals for every qualification you name, plus evidence of awards or records you list. If you have just finished a course and have no certificate yet, bring a letter from the university. One officer kept the applicant’s undergraduate transcript.', from: 'Matt' },
+    { q: 'What do you plan to do for work once you get to America?', theme: 'work', cats: 'all', tip: 'A general direction is fine. You don’t need a signed job offer.', from: 'a member' },
+    { q: 'Do you plan to keep your current job in the US, or look for something new?', theme: 'work', cats: 'all', tip: 'Asked of a beneficiary already working in the US. Know whether your job continues after your status changes.', from: 'a member' },
+    { q: 'Who do you work for, and what does the company do?', theme: 'work', cats: 'all', tip: 'Expect the full background. One officer searched the applicant’s employer online during the interview and read the results back to her.', from: 'a member' },
+    { q: 'When did you join your current company?', theme: 'work', cats: 'all', from: 'a member' },
+    { q: 'Who was your previous employer?', theme: 'work', cats: 'all', tip: 'Continuity of employment is weighed as heavily as the current role. Have the whole history, not just the latest job.', from: 'a member' },
+    { q: 'Is your work remote?', theme: 'work', cats: 'all', tip: 'A gateway question. The two that follow it matter more.', from: 'a member' },
+    { q: 'Will your company allow you to work from the US? If not, what is your plan?', theme: 'work', cats: 'all', tip: 'Do not assume a remote job survives the move: many employers will not permit it, for tax and payroll reasons. Get written confirmation if you are relying on it, and have a fallback if you are not.', from: 'a member' },
+    { q: 'What did you study, and where? Do you have any other certifications?', theme: 'work', cats: 'all', tip: 'Have the full list, not just the highest qualification. Posts ask for education history as a list with subject, institution and year.', from: 'a member' },
+    { q: 'Can I see your degree certificate and transcript?', theme: 'work', cats: 'all', tip: 'Bring originals for every qualification you name, plus evidence of awards or records you list. If you have just finished a course and have no certificate yet, bring a letter from the university. One officer kept the applicant’s undergraduate transcript.', from: 'a member' },
     { q: 'Are you qualified to do that work in the US?', theme: 'work', cats: 'all', tip: 'Regulated jobs such as teaching, nursing and law need a US license or credential evaluation before you can work. Know which applies to you.', from: 'Public report, London' },
     { q: 'How long does getting your qualification recognized take? What will you do in the meantime?', theme: 'work', cats: 'all', tip: 'Have a rough timescale and a plan for the gap. The second half is the part the officer cares about.', from: 'Public report, London' },
     { q: 'Where do you plan to work? Who hires in your field near where you will live?', theme: 'work', cats: 'all', tip: 'A UK teacher was asked about school districts near her US address. Look up two or three real employers before the interview.', from: 'Public report, London' },
@@ -133,33 +133,33 @@
     { q: 'Has your joint sponsor sponsored anyone else before, or ever received public assistance?', theme: 'finances', cats: 'all', tip: 'You answer this, not the sponsor. An earlier I-864 that has not ended adds to their household size, so check it before you file.', from: 'Interview at another post' },
 
     // Public charge: the deep financial dive
-    { q: 'Why was your petitioner’s income below the minimum in a given tax year?', theme: 'publiccharge', cats: 'all', tip: 'The officer reads the Tax Return Transcript in front of you and asks the beneficiary to explain it. Know the reason and know what changed. One petitioner’s 2025 income was low because he had just opened a business.', from: 'Esther' },
-    { q: 'What is your petitioner’s business? If it fails, what will he or she do?', theme: 'publiccharge', cats: 'all', tip: 'Asked of any self-employed sponsor, and the contingency half is asked directly. Have an answer that does not depend on the business surviving.', from: 'Esther' },
-    { q: 'How much do you earn a month?', theme: 'publiccharge', cats: 'all', tip: 'Have the figure ready in US dollars. Converting under pressure is an avoidable stumble.', from: 'Esther' },
-    { q: 'Can I see your savings balance?', theme: 'publiccharge', cats: 'all', tip: 'Not a question, a request. Bring printed bank and investment statements: officers ask to see the balance, not just hear it.', from: 'Esther' },
-    { q: 'Can you show proof of the property you own?', theme: 'publiccharge', cats: 'all', tip: 'Bring documentary proof for every property you claim, co-owned ones included. One applicant named two and could evidence only one.', from: 'Esther' },
-    { q: 'Do you own your home or rent? Can I see proof of ownership?', theme: 'publiccharge', cats: 'all', tip: 'Bring the deed and the most recent mortgage statement. Together they show ownership and what is still owed.', from: 'K' },
-    { q: 'Do you have any other investments or assets?', theme: 'publiccharge', cats: 'all', tip: 'Retirement accounts count. One applicant showed a printout of their 401(k) accounts.', from: 'K' },
-    { q: 'Tell me about your side business. Do you get paid a salary for it?', theme: 'publiccharge', cats: 'all', tip: 'Cash or informal income draws detailed questioning because it cannot be evidenced like a payslip. Describe it accurately, do not inflate it, and lead on income you can document.', from: 'Esther' },
+    { q: 'Why was your petitioner’s income below the minimum in a given tax year?', theme: 'publiccharge', cats: 'all', tip: 'The officer reads the Tax Return Transcript in front of you and asks the beneficiary to explain it. Know the reason and know what changed. One petitioner’s 2025 income was low because he had just opened a business.', from: 'a member' },
+    { q: 'What is your petitioner’s business? If it fails, what will he or she do?', theme: 'publiccharge', cats: 'all', tip: 'Asked of any self-employed sponsor, and the contingency half is asked directly. Have an answer that does not depend on the business surviving.', from: 'a member' },
+    { q: 'How much do you earn a month?', theme: 'publiccharge', cats: 'all', tip: 'Have the figure ready in US dollars. Converting under pressure is an avoidable stumble.', from: 'a member' },
+    { q: 'Can I see your savings balance?', theme: 'publiccharge', cats: 'all', tip: 'Not a question, a request. Bring printed bank and investment statements: officers ask to see the balance, not just hear it.', from: 'a member' },
+    { q: 'Can you show proof of the property you own?', theme: 'publiccharge', cats: 'all', tip: 'Bring documentary proof for every property you claim, co-owned ones included. One applicant named two and could evidence only one.', from: 'a member' },
+    { q: 'Do you own your home or rent? Can I see proof of ownership?', theme: 'publiccharge', cats: 'all', tip: 'Bring the deed and the most recent mortgage statement. Together they show ownership and what is still owed.', from: 'a member' },
+    { q: 'Do you have any other investments or assets?', theme: 'publiccharge', cats: 'all', tip: 'Retirement accounts count. One applicant showed a printout of their 401(k) accounts.', from: 'a member' },
+    { q: 'Tell me about your side business. Do you get paid a salary for it?', theme: 'publiccharge', cats: 'all', tip: 'Cash or informal income draws detailed questioning because it cannot be evidenced like a payslip. Describe it accurately, do not inflate it, and lead on income you can document.', from: 'a member' },
     { q: 'How many people does your petitioner support financially?', theme: 'publiccharge', cats: 'all', tip: 'Wider than the I-864 definition: it includes extended family or friends being supported, who appear nowhere on the affidavit. Work out both numbers.', from: 'Written questionnaire' },
     { q: 'Has either of you ever been institutionalized at government expense?', theme: 'publiccharge', cats: 'all', tip: 'A long-term stay in a mental health or nursing facility funded by the state. Ordinary NHS treatment is not this. Asked about the petitioner as well as you.', from: 'Written questionnaire' },
-    { q: 'Have you ever used public benefits here in the UK?', theme: 'publiccharge', cats: 'all', tip: 'Asked about the beneficiary’s own country of residence, separately from the US question about the petitioner’s family.', from: 'Ilma' },
+    { q: 'Have you ever used public benefits here in the UK?', theme: 'publiccharge', cats: 'all', tip: 'Asked about the beneficiary’s own country of residence, separately from the US question about the petitioner’s family.', from: 'a member' },
     { q: 'What is your petitioner’s salary after taxes?', theme: 'publiccharge', cats: 'all', tip: 'Written questionnaires ask for net, while the I-864 works in gross. Have both figures and say which one you are quoting.', from: 'Written questionnaire' },
 
     // Medical, insurance & conditions
-    { q: 'Do you have any medical conditions?', theme: 'medical', cats: 'all', from: 'Mia' },
+    { q: 'Do you have any medical conditions?', theme: 'medical', cats: 'all', from: 'a member' },
     { q: 'Does your health condition affect your ability to work?', theme: 'medical', cats: 'all', tip: 'Asked after a condition came up. Health is weighed for what it means for work and cost. Give a short, honest answer, and bring a doctor’s letter if the condition is well managed.', from: 'Public report, London' },
-    { q: 'Do you have a plan for medication or treatment once you’re in the US?', theme: 'medical', cats: 'all', from: 'Mia' },
-    { q: 'How will you get health insurance in the US?', theme: 'medical', cats: 'all', tip: 'Even a general plan (spouse’s employer, marketplace, etc.) is reassuring.', from: 'Mia' },
-    { q: 'Are you on your petitioner’s insurance plan?', theme: 'medical', cats: 'all', tip: 'If not yet, say when you will be and what covers you until then.', from: 'Esther' },
-    { q: 'Can I see proof of your health insurance?', theme: 'medical', cats: 'all', tip: 'Not a question, a request. A US insurance card was enough for one applicant who already had cover. Without US cover, bring proof of the plan you will join.', from: 'K' },
-    { q: 'Do you know what your medication costs in the US? Have you looked into it?', theme: 'medical', cats: 'all', tip: 'The health factor is about cost, not just coverage. An applicant with Type 1 diabetes was asked what insulin costs in the US. Price your own treatment in dollars before you go.', from: 'Esther' },
+    { q: 'Do you have a plan for medication or treatment once you’re in the US?', theme: 'medical', cats: 'all', from: 'a member' },
+    { q: 'How will you get health insurance in the US?', theme: 'medical', cats: 'all', tip: 'Even a general plan (spouse’s employer, marketplace, etc.) is reassuring.', from: 'a member' },
+    { q: 'Are you on your petitioner’s insurance plan?', theme: 'medical', cats: 'all', tip: 'If not yet, say when you will be and what covers you until then.', from: 'a member' },
+    { q: 'Can I see proof of your health insurance?', theme: 'medical', cats: 'all', tip: 'Not a question, a request. A US insurance card was enough for one applicant who already had cover. Without US cover, bring proof of the plan you will join.', from: 'a member' },
+    { q: 'Do you know what your medication costs in the US? Have you looked into it?', theme: 'medical', cats: 'all', tip: 'The health factor is about cost, not just coverage. An applicant with Type 1 diabetes was asked what insulin costs in the US. Price your own treatment in dollars before you go.', from: 'a member' },
 
     // Background & technical review
     { q: 'Explain your field in detail. What exactly does your work involve?', theme: 'background', cats: 'all', tip: 'In technical fields officers may go deep: one cybersecurity graduate was asked about specific attacks and how vulnerability testing is done, while the officer looked things up. Answer accurately, and neither overstate nor play down what you do.', from: 'Interview at another post' },
     { q: 'What was your thesis or dissertation about?', theme: 'background', cats: 'all', tip: 'Have a two-sentence summary a non-specialist can follow. It should match what your CV says.', from: 'Interview at another post' },
     { q: 'Can you list every country you have traveled to in the last 15 years, with dates?', theme: 'background', cats: 'all', tip: 'Some posts send a follow-up form asking for 15 years of travel, addresses, employers and education, plus prior passports. Build the list before the interview and check it against your DS-260.', from: 'Follow-up form, another post' },
-    { q: 'What happened on your entry to the US in a given year? Were you sent to secondary inspection at the airport?', theme: 'background', cats: 'all', tip: 'The officer sees your US entry record. Go through the stamps in your passport before the interview and have a one-line account of any unusual entry. One applicant was asked about a 2022 entry by yacht at Seattle, where he had been paroled in.', from: 'Matt' },
+    { q: 'What happened on your entry to the US in a given year? Were you sent to secondary inspection at the airport?', theme: 'background', cats: 'all', tip: 'The officer sees your US entry record. Go through the stamps in your passport before the interview and have a one-line account of any unusual entry. One applicant was asked about a 2022 entry by yacht at Seattle, where he had been paroled in.', from: 'a member' },
     { q: 'Where have you lived, and who have you worked for, over the last 15 years?', theme: 'background', cats: 'all', tip: 'Addresses and employers, with a one-line description of each job. It must be consistent with your DS-260 and your CV.', from: 'Follow-up form, another post' },
     { q: 'Have you served in the military? Branch, dates, rank and specialty?', theme: 'background', cats: 'all', tip: 'Asked on the same follow-up form. If you have not served, say so.', from: 'Follow-up form, another post' },
     { q: 'Can you send us your CV and a list of your publications?', theme: 'background', cats: 'all', tip: 'Not a question, a request, and it usually comes with administrative processing. It is commonly linked to technical review. Keep a current CV ready, and a publications list if you have published.', from: 'Follow-up form, another post' },
@@ -168,15 +168,15 @@
     { q: 'Have you been married before? Has your petitioner?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'Do you have any children?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'Do you have any children or stepchildren?', theme: 'family', cats: 'all', from: 'Multiple reports' },
-    { q: 'How does your family feel about you leaving? Have they met your partner?', theme: 'family', cats: ['spouse'], from: 'Mia' },
+    { q: 'How does your family feel about you leaving? Have they met your partner?', theme: 'family', cats: ['spouse'], from: 'a member' },
     { q: 'Have you ever lived anywhere else (another country)? Has your petitioner?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'Have you ever been arrested, in any country? Where have you lived?', theme: 'family', cats: 'all', tip: 'Any arrest anywhere, whatever the outcome, needs a police certificate from that country. Keep your answer consistent with your DS-260 and your certificates.', from: 'Multiple reports' },
 
     // Travel & logistics
     { q: 'When are you planning to fly out?', theme: 'logistics', cats: 'all', from: 'Multiple reports' },
     { q: 'Are you flying out alone?', theme: 'logistics', cats: 'all', from: 'Multiple reports' },
-    { q: 'Have you traveled to the US before? (Prior visits, or any prior petition?)', theme: 'logistics', cats: 'all', from: 'Crimsonak' },
-    { q: 'When did you first live in the US?', theme: 'logistics', cats: 'all', tip: 'Asked of a beneficiary already living in the US on another visa. Know the date and the visa you held, and keep it consistent with the DS-260.', from: 'K' },
+    { q: 'Have you traveled to the US before? (Prior visits, or any prior petition?)', theme: 'logistics', cats: 'all', from: 'a member' },
+    { q: 'When did you first live in the US?', theme: 'logistics', cats: 'all', tip: 'Asked of a beneficiary already living in the US on another visa. Know the date and the visa you held, and keep it consistent with the DS-260.', from: 'a member' },
   ];
 
   window.AVG_INTERVIEW_QB = { CATEGORIES: CATEGORIES, THEMES: THEMES, QUESTIONS: QUESTIONS };
