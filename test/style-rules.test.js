@@ -27,8 +27,8 @@ const NOT_CONTENT = ['404.html', 'search.html'];
 // (a) Every content page says when it was last checked against its sources
 // (H6). Left to do: T14.
 const NO_REVIEW_DATE_YET = [
-  'about.html', 'about/corrections.html', 'about/editorial-policy.html', 'about/funding.html', 'glossary.html', 'index.html',
-  'life.html', 'news.html', 'privacy.html', 'tools.html', 'data.html',
+  'glossary.html', 'index.html',
+  'life.html', 'news.html', 'tools.html', 'data.html',
   'data/escalations.html', 'data/family-visas.html', 'data/how-long.html', 'data/i130-us.html',
   'data/interview-letters.html', 'data/interviews.html', 'data/methodology.html', 'data/tracker-vs-uscis.html',
   'data/uk-born.html', 'data/wait-times.html',

@@ -212,8 +212,46 @@ None of these is a wrong fact except S1, which contradicts the page's own timeli
 
 The pages get "Last reviewed" once Erin signs off. Claims on uscis.gov, ssa.gov, travel.state.gov and CourtListener stay unchecked unless Erin uploads saved copies.
 
+
+## Batch 3: the site pages (checked 10 December 2026)
+
+`/about`, `/about/corrections`, `/about/editorial-policy`, `/about/funding` and `/privacy` describe the site, so I checked them against the site's own code, data and published snapshot.
+
+### Confirmed
+
+- **About:** "Timelines from more than 250 people". The Zenodo snapshot of 9 December 2026 (concept DOI 10.5281/zenodo.24757256, version 25014171) counts 261 members.
+- **Corrections:** 42 entries, newest first, each dated to match its id. The earliest is 13 June 2026, as the intro says.
+- **Editorial policy:** the four badge types (Official, Organization, Press, Community) are the only ones the site uses.
+- **Privacy:**
+  - The consent banner stores `avg-consent`, asks again after 12 months for yes and 6 months for no (`consent.js`, `MONTHS_VALID`), and names Clarity's `_clck` and `_clsk`.
+  - The survey invitation stores `avg-survey-dismissed` (`survey-banner.js`).
+  - The case data reader sets `data-no-trackers`, and `consent.js` never loads Clarity or Ko-fi on such a page.
+  - The four worksheets carry `data-clarity-mask`. The DS-260 and I-864 worksheets use no browser storage; the statement builder and the 221(g) history worksheet use session storage.
+  - The Zenodo snapshot is CC BY 4.0, holds aggregates only, and withholds statistics under 10 cases and state or airport counts under 5.
+- **Funding:** no claims to check beyond the Ko-fi link.
+
+### Fixes to approve
+
+**P1 (privacy, incomplete):** two tools keep data in local storage, which the privacy page does not mention. The interview question bank stores the questions you mark as known (`avg-qb-known`), and the naturalization checklist stores the items you tick (`avg-natz-prep`). Both stay on your device, survive closing the browser, and hold no personal details. Proposed new paragraph under "Browser-stored worksheet data": "Two tools remember your progress in your browser's local storage: the [interview question bank] keeps the questions you mark as known (avg-qb-known), and the [naturalization checklist] keeps the items you tick (avg-natz-prep). They hold no personal details, never leave your device, and stay until you clear your browser's site data."
+
+**P2 (format):** the privacy page shows "Last updated: 5 December 2026" in its own style, without `<time>`. It needs the standard date line to carry "Last reviewed".
+
+**EP1 (overstated):** the editorial policy says "A badge next to each source link says what kind of source it is". 24 of 103 pages carry badges. Proposed: "Where a page lists its sources, a badge next to each one says what kind of source it is".
+
+**AB1 (incomplete list):** the About page's official resources describe US Preclearance as "Ireland, Canada and Abu Dhabi". CBP runs preclearance at other airports too (cbp.gov refuses this session, so I have not listed them). Proposed: "including Ireland, Canada and Abu Dhabi", which matches the airports `/guide/us-entry` covers.
+
+### For Erin
+
+**AB2 (privacy):** the About page thanks "Nikki, a brilliant former moderator of the Track My Visa community" by first name. CLAUDE.md allows "Erin" only. If Nikki agreed to be named, keep it; otherwise say "a former moderator of the Track My Visa community".
+
+**Not checked:** the Discord server link and the SSA POMS link under Official resources (ssa.gov refuses this session).
+
 ## After sign-off
 
 1. I apply the approved fixes.
 2. I stamp "Last reviewed" with the sign-off date on the hub, and take it off `NO_REVIEW_DATE_YET`.
 3. Batch 2 is the eight public charge child pages.
+
+### Batch 3 applied 10 December 2026
+
+Erin approved P1, P2, EP1 and AB1, and confirmed Nikki agreed to be named (AB2: no change). The preclearance entry reads "Airports in Ireland, Canada, Abu Dhabi and elsewhere". The five pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. About and the editorial policy gain a one-line page history; the privacy page records the change under "Changes to this policy", which now carries `id="page-history"`. Funding moves its "Last updated" date to 10 December so the reviewed date does not follow it.
