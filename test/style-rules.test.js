@@ -71,6 +71,30 @@ holdsRule('(e) no closed accordions or Expand all outside tools',
   (p) => (/sub-acc-trigger/.test(p.html) ? 'sub-acc-trigger' : />\s*Expand all\s*</.test(p.html) ? '"Expand all" button' : null),
   ACCORDIONS_YET);
 
+// (f) A fold holds only what the style guide lets you fold: sources, page
+// history, templates, worked examples, a chart's figures as a table, and a
+// method note. A rule the reader must see stays open. T10 opened the rest.
+const FOLD_KINDS = [
+  ['sources', (a) => /class="sources"/.test(a)],
+  ['page history', (a, s) => /id="(?:page|overview)-history"/.test(a) || /^What changed/.test(s)],
+  ['source list', (a, s) => /^Published authorities/.test(s)],
+  ['template', (a) => /id="template-[a-z]+"/.test(a)],
+  ['worked example', (a) => /id="(?:london-account|timeline)"/.test(a)],
+  ['figures as a table', (a, s) => /class="od-details"/.test(a) || /^Show /.test(s)],
+  ['method note', (a, s) => s === 'How we calculated these figures'],
+];
+test('(f) folds outside tools are sources, history, templates, examples, tables or method notes', () => {
+  const bad = [];
+  for (const p of PAGES.filter((q) => !q.rel.startsWith('tools/'))) {
+    const html = p.html.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>/g, '');
+    for (const m of html.matchAll(/<details\b([^>]*)>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>/g)) {
+      const summary = m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+      if (!FOLD_KINDS.some(([, ok]) => ok(m[1], summary))) bad.push(`${p.rel}: "${summary}"`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
     assert.ok(p.main, `${p.rel}: no <main>`);

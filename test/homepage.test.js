@@ -28,8 +28,9 @@ test('one route list covers all nine stages', () => {
 
 test('stage lines carry the agreed wording', () => {
   const t = text(html);
-  assert.ok(t.includes('NVC review queue (from submitting your documents in the CEAC system to becoming '
-    + 'Documentarily Qualified (DQ)): 74 days (as of 30 November 2026)'));
+  // The figure and its as-of date change with each data update; the wording does not.
+  assert.match(t, new RegExp('NVC review queue \\(from submitting your documents in the CEAC system to becoming '
+    + 'Documentarily Qualified \\(DQ\\)\\): \\d+ days \\(as of \\d{1,2} [A-Z][a-z]+ \\d{4}\\)'));
   assert.ok(t.includes('Case moves formally to the US Embassy London. Interviews are roughly 2 months after receiving the letter.'));
   assert.ok(t.includes('Possible outcomes:'));
   for (const href of ['/public-charge/refused', '/public-charge', '/guide/after-interview/221g'])
