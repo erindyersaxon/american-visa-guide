@@ -241,3 +241,12 @@ Also `/guide` and `/guide/after-interview`. The Batch 4 notes said these two alr
 - Bold: "DNA", "What officers rejected in 2026", "Who can write one" and "Get it notarized" are colon labels. On the medical checklist, "Cost range", "Total time" and "Results" stay bold and the figures do not. On the NVC checklist, the domicile question is a question label. The household calculator drops one bold "Note:" so the page has one.
 - Rule change in test (h): email templates (`pre[data-template]`) are left out, like quoted emails.
 - History: 15 pages gained an entry; five pages with no history line (`/guide`, case data reader, interview checklist, green sheet, history worksheet) gained one, with a "What changed" link in the date line. `/guide`'s "Last updated" moved to 10 December 2026. The id fixtures list the new ids.
+
+### Batch 8: naturalization (10 December 2026)
+
+Pages: `/naturalization` and 12 of its pages. `/naturalization/biometrics` already met the rules.
+
+- Split 32 paragraphs over 60 words. On `/naturalization/paths`, the green card routes on the 5-year path are now a list.
+- Replaced five "below" or "above" pointers with links or names: the vocabulary lists (English test), the "Find your path" table (paths), the penalty tests (good moral character), and two "on this page" rewordings (eligibility, filing date calculator).
+- On `/naturalization/good-moral-character`, the opening box no longer says "This page covers" and the tax disclaimer no longer says "This page explains". A stray comma after "4 November 2026" is gone.
+- History: six pages gained an entry. Seven pages with no history line (delays and denials, eligibility, good moral character, interview, oath, paths, test) gained one, with a "What changed" link and "Last updated 10 December 2026". Their "Last reviewed" dates stay as they were, since this pass did not re-check sources.
