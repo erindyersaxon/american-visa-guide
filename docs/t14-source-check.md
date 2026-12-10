@@ -442,3 +442,45 @@ Erin approved WT1, ME1, DL1, US1 and HL1.
 - No corrections entries: these changes relabel a source, update dates and narrow a description.
 
 **Still open (LJ1 and the 7 December letter):** Erin confirmed a London applicant received a new interview letter on 7 December 2026 (DQ May 2026, interview in late January 2027), reported on Reddit. Several pages say London has sent no letters since 14 July 2026. That update goes in its own data PR.
+
+## Batch 5b: official-data pages and escalations (checked 10 December 2026)
+
+Pages: `/data/i130-us`, `/data/family-visas`, `/data/tracker-vs-uscis`, `/data/uk-born`, `/data/escalations`.
+
+uscis.gov, travel.state.gov and ohss.dhs.gov refuse this session (403), and CourtListener timed out. Official figures were checked against the extracts in `data/official-stats/`, which AVG built from those agencies' files, and every derived figure was recomputed. That is a consistency check. A primary check needs the agency files.
+
+### Confirmed
+
+- **i130-us:** all 11 immediate-relative rows (received, approved, denied, denial rate) and all 11 office rows match `ir_quarterly.csv`. Derived figures recompute: 64% and 61% fall in approvals; 38% fewer receipts; service centers 63% then 8% of pending; field offices 40% then 97% of receipts; 38% fall in approvals from Q2 to Q3; nine straight quarters at 6.7% to 10.0%. FY2025 and FY2026 preference rows match `uscis_quarterly_forms_extract.csv`; the FY2024 preference rates recompute from the page's own counts. I-129F rows match the extract. I-751 and N-400 decisions and rates recompute (10,994; 23,090; 161,618; 67,565; 2.2% to 5.7%; 11.2% to 18.6%). The 46% fall in family visas (February 2026 against February 2025) recomputes from family-visas.
+- **family-visas:** all 29 London monthly rows match `london_issuances.csv`; median 128. All 10 Report of the Visa Office rows match `rvo_fy2015_2024_london_and_uk_born.csv`. Every pause-table row adds up and its share recomputes; 98% and 11% falls recompute.
+- **tracker-vs-uscis:** the quarter gaps recompute from the embedded snapshot (largest 0.7 months, July to September 2025; others under a week); 174 members; 10 since April 2026; coverage never above 2.6% or three a month; earliest approval May 2025; 237 of 247 (96%). USCIS medians match the extract. UK-born state counts match `ohss_uk_born_by_state.csv` (total 8,990); top five 47% of members and 51% of UK-born; the "other states" shares and the lean towards North Carolina, Virginia, Washington and Massachusetts are right.
+- **uk-born:** every table matches the OHSS extracts (by year, by class, by state). All shares and derived claims recompute: 0.7%; 59%; steady at 9,020 to 9,720 since 2020; citizens outnumber green cards in 6 of 10 years, every year since 2021; 45% and 47% in four states; 57% already in the US; 21 months to publication.
+- **escalations:** the headline figures match the 9 December snapshot and `data/i130-approvals-2026.csv` (urgent expedites excluded): 513 spouse approvals; 158 of 170 since August; 8% in January to mid-February (16 of 211); 18.2 against 20.8 months; typical gaps 31 and 32 days; 79 and 36 people; longest writ wait 74 days, next 66; 23 of 80 petitioner interviews; six urgent expedites; RFE response before approval 8.8%, 36 of 45 before August; January to mid-February median wait 12.7 months. USCIS comparison figures match `ir_quarterly.csv` and `i130_monthly_all.csv` (16.5% September, 14.2% October). The chart descriptions match the snapshot.
+
+### Fixes to approve
+
+- **ES1 (correction):** three "Show the numbers" tables on escalations still hold the counts from before the 9 December update. The text and charts use the new counts.
+  - Approvals by month, December: the table says 9 (1, 2, 5, 1); the data says 19 (2, 6, 8, 3). The table adds to 503, not 513. This is why `npm test` test "escalations snapshot matches the tables on the page" fails on main.
+  - Same place in the queue: inquiries 13 people, 18.9 months, longest 20.9; demand letter 50, longest 20.9; writ 19, 19.1 months. The data says 16, 19.4 (19.45), 21.6; 53, 21.2; 20, 19.2.
+  - Days to approval: the table has the old 77 and 35 people. New counts: demand letter 30, 7, 14, 8, 8, 5, 3, 3 and one at 124 days (a new 113–126 row); cumulative 38%, 47%, 65%, 75%, 85%, 91%, 95%, 99%, 100%. Writ 7, 10, 5, 8, 5, 1; cumulative 19%, 47%, 61%, 83%, 97%, 100%.
+- **TV1 (correction):** tracker-vs-uscis says "Five states lead both lists: California, New York, Texas, Florida and Massachusetts." Florida has 4 members, fewer than North Carolina, Washington and Virginia (5 each), and Massachusetts ties New Jersey for fifth among UK-born green card holders (340 each). Proposed: "The five states with the most UK-born green card holders, California, New York, Texas, Florida and Massachusetts (tied with New Jersey), took 47% of members and 51% of UK-born green card holders."
+- **TV2 (correction):** tracker-vs-uscis counts 442 London visas for "Children under 21 of U.S. citizens (IR2, CR2)". IR2 and CR2 add to 432; the other 10 are IH3, Hague adoptions, which family-visas leaves out. Proposed: 432 (6.3%), London total 6,826, spouses 54.7%, parents 12.6%, other relatives 26.4%.
+- **FV1 (correction):** family-visas says London's 4,400 a year since 2022 is "back to where it was before Covid". 4,399 and 4,369 are above every year from 2015 to 2019 (3,816 to 4,231). Proposed: "It has issued about 4,400 a year since, a little more than the 3,800 to 4,200 a year before Covid."
+- **I1 (date only):** i130-us gives the USCIS field-office figure "on 25 November 2026". Erin read 29.5 months on 10 December. Change to "on 10 December 2026", as on how-long.
+- **I2 (wording):** i130-us says USCIS approved fewer petitions in April to June 2026 "than in any of the 11 quarters below". That quarter is one of the 11. Proposed: "than in any of the other 10 quarters below".
+- **I3 (layout):** i130-us has "Reviewed 9 December 2026." inside a section intro. Remove it; the standard date line replaces it.
+
+### For Erin
+
+- **I4:** i130-us says "USCIS has not announced or explained the move. Checked 27 November 2026." Is that still true on 10 December? If you haven't rechecked, it keeps the 27 November date.
+- **FV2:** family-visas says "as of 20 October 2026" the State Department had published no monthly figures after February 2026. I can't reach travel.state.gov. Has March 2026 or later come out? If not, the date moves to the day you check.
+
+### Not checked
+
+- The USCIS, State Department and OHSS source files themselves (all refuse this session). The I-751 and N-400 counts exist only on the page; there is no extract.
+- Worldwide pause-country monthly counts, diversity visas falling to zero and the employment-based 7,910 and 7,934: no extract in the repo.
+- The pause dates (21 January to 21 August 2026) and the court vacating it: the site cites the State Department page of 28 August 2026 and the news item; I couldn't open either source.
+- OHSS: 12.8 million green card holders, 8.7 million eligible to naturalize, and the June 2026 publication date.
+- That people born in Great Britain can't enter the diversity lottery and people born in Northern Ireland can (State Department instructions).
+- "USCIS states that administrative closures and transfers are missing" from pending totals (USCIS report footnote).
+- Escalations: the 14 of 190 timeline-form RFE figure (not in the snapshot) and the five RFE, NOID and denial cases (Discord posts).
