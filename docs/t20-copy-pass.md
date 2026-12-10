@@ -150,3 +150,21 @@ Measured on 110 pages from the page source, in `<main>`, with scripts and templa
 | `/data/interviews` | 362 | 0 (0) | 0 of 0 | 0 | 0 | 1 |
 | `/life/community` | 482 | 0 (0) | 0 of 1 | 0 | 0 | 1 |
 | `/tools/interview-day-sheet` | 449 | 0 (0) | 0 of 1 | 0 | 0 | 1 |
+
+## Applied
+
+### Batch 1: delay pages (10 December 2026)
+
+Pages: `/guide/delayed-i130`, `/guide/delayed-i130/mandamus`, `/guide/after-interview/221g`, `/guide/after-interview/administrative-processing`, `/guide/interview/reinterview`.
+
+- Split every paragraph over 60 words at sentence breaks. History lines are left out of the rule.
+- Turned the six TRAC factors on `/guide/delayed-i130` into a numbered list.
+- Replaced "below" and "above" with links to the section (`#steps`, `#trac`, `#which`, `#outcomes`, `#sheet`, `#history`) or with "this table". "The above I-130 petition" in the demand letter template stays: it is template text.
+- Replaced three "This page covers/explains/describes" openers and one "This page lists" sentence with links or a direct statement.
+- 221(g), "What happens next": dropped four bold lead-in labels ("Your passport.", "A mailing confirmation." and two others); each paragraph already names its subject. Unbolded "Know what each box asks for." Kept "Have all of it before the interview." (the one warning in its section) and, on `/guide/delayed-i130`, "The petitioner should make the inquiry." and "Pregnancy is not a qualifying reason." (one per section).
+- Reinterview: dropped the bold label "Who goes first, and what can slow it.", removed one "please", fixed a stray comma after "31 August 2026".
+- Fixed a capital after a semicolon ("; Courts disagree").
+- Each page has a history line and "Last updated 10 December 2026". `/guide/delayed-i130` had no history line; it now has one with the "What changed" link.
+- Test (h) in `test/style-rules.test.js` holds finished pages to the rules. `COPY_PASS_YET` lists the 81 pages still to do and only shrinks.
+
+Held back for you: "Delay complaints still routinely include it as background" keeps "routinely", because the word carries the frequency claim.
