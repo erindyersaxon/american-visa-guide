@@ -27,3 +27,18 @@ Nothing on screen changes; each step checked against `main` with full-page scree
 4. The other 15 style blocks into `tools.css`, each scoped to its page.
 
 Steps 1 and 2 fit one PR. Steps 3 and 4 move about 1,300 lines; a second PR keeps each reviewable.
+
+## Erin's decisions, 10 December 2026
+
+R1 (a): the five interview tools move to the left sidebar. R2: header markup stays as it is. Start PR 1.
+
+## PR 1 applied 10 December 2026
+
+- **R1.** `green-sheet`, `interview-dates`, `history-worksheet`, `interview-day-sheet` and `interview-emails` drop `has-srail`. They show the left sidebar; `interview-emails` shows its list of templates in the body where the rail used to carry it. A new test in `test/section-nav.test.js` holds every tool and data page to the left sidebar (D1).
+- **Skip links.** `worksheet-ds260` and `worksheet-i864` use the shared `skip-link` class; their old `.skip-to-main:focus` rules are gone.
+- **Inline styles.** 0 left on the tool pages apart from the `--n` photo counts on the relationship-evidence rows, which are data. The rest became 53 single-declaration classes in a new `css/tool-utils.css`, loaded by the 10 pages that used them. Seven of those pages don't load `tools.css`, and adding it would restyle their own classes, so the utilities sit in their own file. Each rule carries `!important` so it keeps the precedence the inline style had; `display` stays plain because the page scripts show and hide those elements. The add-a-row markup inside the DS-260 worksheet's script uses the same classes.
+- **One catch.** Three links on `checklist-interview` had only inline styles, so the converter gave them their first `class`, which took them out of `readability.css`'s `main a:not([class])` underline rule. They now also carry `inline-link`, the rule's opt-in for classed links.
+- `test/fixtures/article-inline-allowlist.json` is empty: the two `min-width` styles it allowed on `interview-day-sheet` are classes now.
+- **Checks.** Full-page screenshots of all 26 tool pages at 1280px and 390px match this branch before the style change, pixel for pixel (R1 is not counted). One binder photo loads lazily; with images forced to load, that pair matches too. The I-864 household calculator's hidden areas, reset button and Alaska/Hawaii note show and hide as before; the skip links slide into view on focus.
+- **Found, not fixed.** `worksheet-i864`: the physical-address field (`#physicalAddr`) starts hidden and nothing shows it, so ticking "Is physical address the same?" does nothing. This was already broken before T7.
+- **For Erin.** `checklist-binder`'s photo cards credit members by username: "Chris", "Wyverex", "uncolouredhat" and "Fish". CLAUDE.md allows "Erin" only. Left as it is; it's a copy decision, not part of a style PR.
