@@ -121,7 +121,7 @@ test('(g) no bold label on its own line introduces a list', () => {
 // quotes, quoted emails (.email-mock), email templates (pre[data-template]),
 // template folds, history lines and history folds are left out. T20 works
 // through the list in nine batches; batches 1 to 4 cleared the guide, batch 5
-// public charge, batch 6 /life and batch 7 the tools.
+// public charge, batch 6 /life, batch 7 the tools and batch 8 naturalization.
 const plain = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&')
   .replace(/&[a-z]+;|&#\d+;/g, ' ').replace(/\s+/g, ' ').trim();
 const POINTER = /\b(see|listed|shown|set out|described|explained|reproduced|the (table|list|section|form|steps?|checklist|tool|calculator|box|links?|button|chart|questions?|details|markers|stages))\s+(below|above)\b|\b(below|above)\b[,.:;)]|\b(below|above)\s+(to|for|shows?|lists?|and|reflect|follow|reproduces|apply)\b|^(below|above) is\b/i;
@@ -161,19 +161,6 @@ const COPY_PASS_YET = [
   'data/tracker-vs-uscis.html',
   'data/uk-born.html',
   'data/wait-times.html',
-  'naturalization.html',
-  'naturalization/after-citizenship.html',
-  'naturalization/checklist.html',
-  'naturalization/delays-and-denials.html',
-  'naturalization/eligibility.html',
-  'naturalization/english-test.html',
-  'naturalization/file-n400.html',
-  'naturalization/good-moral-character.html',
-  'naturalization/interview.html',
-  'naturalization/oath.html',
-  'naturalization/paths.html',
-  'naturalization/test.html',
-  'naturalization/when-can-i-apply.html',
   'privacy.html',
 ];
 
