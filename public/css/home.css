@@ -476,6 +476,7 @@
 .home-band a:focus-visible { outline: 3px solid var(--color-card); outline-offset: 2px; }
 .home-band__data { margin: 20px 0 0; font-size: 0.875rem; color: #e3e9f4; }
 .home-band__data a { color: var(--color-card); text-decoration: underline; text-underline-offset: 2px; }
+.home-band .page-dates, .home-band .page-dates time { color: #e3e9f4; }
 @media (max-width: 640px) {
   .home-band { margin-top: 24px; }
   .home-band__in { padding-block: 32px 36px; }

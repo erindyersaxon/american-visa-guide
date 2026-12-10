@@ -25,12 +25,8 @@ const PAGES = walk(PUB).map((f) => {
 const NOT_CONTENT = ['404.html', 'search.html'];
 
 // (a) Every content page says when it was last checked against its sources
-// (H6). Left to do: T14.
-const NO_REVIEW_DATE_YET = [
-  'glossary.html', 'index.html',
-  'life.html', 'news.html', 'tools.html',
-  'naturalization/english-test.html',
-];
+// (H6). T14 cleared the list.
+const NO_REVIEW_DATE_YET = [];
 
 // (b) No heading skips a level (H5; W3C WAI headings tutorial). T16 cleared the list.
 const HEADING_SKIPS_YET = [];

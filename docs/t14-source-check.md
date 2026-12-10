@@ -510,3 +510,63 @@ Erin approved ES1, TV1, TV2, FV1 and I1 to I3. I4 and FV2 stay open: both dates 
 - All five pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. The four edited pages have a page history line. `/data/uk-born` has no changes.
 - Corrections: four entries (escalations tables, tracker states, tracker children, London before Covid).
 - `test/data-pages.test.js`: `page-history` may appear on more than one data page (the same change is in PR #373).
+
+## Batch 6: /life, glossary, English test, news, home and tools (checked 10 December 2026)
+
+The last six pages in `NO_REVIEW_DATE_YET`. Three are hubs (home, news, tools) that summarize facts the stage and data pages already carry; I checked those against the pages reviewed in earlier batches and the 7 December update (PR #373).
+
+### Confirmed
+
+- `/life`, sponsor moves: I-865 within 30 days (8 CFR 213a.3); fine $250 to $2,000, or $2,000 to $5,000 with knowledge of benefits (INA 213A(d)(2), 8 USC 1183a). The page's "$250 to $5,000" holds.
+- `/life`, carry rule and AR-11: 8 USC 1304(e) and 1306(b) set fines of up to $100 and $200. Both are misdemeanors, and 18 USC 3571(b)(6) raises the cap to $5,000, so the page's "up to $5,000" holds. 30 days in jail matches both sections.
+- `/life`: register at 14 within 30 days (8 CFR 264.1(g)); I-751 90-day window, late filing with good cause, and termination for failing to appear (8 CFR 216.4); card valid for re-entry after less than a year abroad (8 CFR 211.1(a)(2)); N-400 rules (8 CFR 316.5(c)(2), 316.2(a)(5), 334.2(b)).
+- `/life`, health insurance: 60-day special enrollment period (45 CFR 155.420(c)(1)); living abroad meets the prior-coverage rule (155.420(a)(5)).
+- `/life`, tax: Form 8938 thresholds (26 CFR 1.6038D-2); pension exception from PFIC reporting (26 CFR 1.1298-1(c)(4)); 5% a month penalty for unreported foreign gifts (26 USC 6039F(c)); Form 3520 $100,000; the $20,116 (2025) and $20,573 (2026) gift thresholds (irs.gov).
+- `/life`, UK passports from the US: fast track £192/£206 and £156.50/£170.50, the £34.50 admin fee, the £125 emergency travel document and that it is non-refundable (GOV.UK).
+- `/life`, TSA ConfirmID: $45, non-refundable, per person for 10 days of travel, and only if TSA can verify you (Federal Register 2025-21830, 3 December 2025, which replaced the $18 fee in 2025-20474).
+- English test: second attempt within 90 days (8 CFR 312.5(a)); re-examination no sooner than 60 days (8 CFR 335.3(b)). "Usually 60 to 90 days" holds. Speaking is judged from your interview answers (8 CFR 312.1(c)(1)).
+- Glossary: the definitions match the regulations checked in earlier batches.
+- Home: stage lines match the stage pages and the 7 December wording. The date lines say "Data reviewed 10 December 2026".
+- News: items come from `news.js`, checked in PR #373.
+
+### Fixes to approve
+
+- **LF1 (privacy).** `/life` names two members in the credit section: "Titus" (card heading and text) and "Ranger, a community member". Proposed: "One member: authorized user for 8 months before moving" and "A community member puts it this way".
+- **LF2 (privacy).** The GC and SSN timeline data in `/life` carries 58 member names or usernames in the page source, with free-text notes ("Husband had prior J1 SSN", and others). The page never shows either field; it uses only state, dates and the two "interrupted" flags. Proposed: delete `name`, `ssn_note` and `gc_note` from every row. The chart, medians and filters don't change.
+- **LF3 (citation).** FBAR due date: the page cites 31 CFR 1010.306(c), which still says 30 June. The 15 April date with an automatic extension to 15 October comes from Pub. L. 114-41, §2006(b)(11). Proposed: cite the public law.
+- **LF4 (citation).** Form 8621 thresholds ($25,000; $50,000 married filing jointly) are cited to IRC §1298(f), which only requires reporting. The dollar figures come from 26 CFR 1.1298-1(c)(2). Proposed: add that citation.
+- **LF5 (citation, optional).** Add 18 USC 3571(b)(6) beside the two "up to $5,000" fines, since the immigration sections alone say $100 and $200.
+- **LF6 (citation, optional).** The TSA fee cites a Houston Airports article. Proposed: replace it with Federal Register 2025-21830.
+- **LF7 (spelling).** `/life` says "misdemeanour" in the AR-11 item and "misdemeanor" in the carry item. Proposed: "misdemeanor" in both. (`/guide/us-entry` and the corrections log also use the UK spelling; I've left those.)
+- **ET1 (citation, optional).** English test: add 8 CFR 312.5(a) and 335.3(b) beside "usually 60 to 90 days".
+- **Date lines.** Standard "Last reviewed 10 December 2026" line on all six pages. "What changed" only where the page has a history line (`/life` now; english-test if ET1 goes in). The home page keeps its "Data reviewed" lines.
+
+### For Erin
+
+- **TSA start date.** Neither Federal Register notice gives 1 February 2026 as the start of the $45 fee; the December notice took effect 3 December 2025. TSA may have announced the start date elsewhere (tsa.gov refuses this session). Keep "Since 1 February 2026", or say "TSA now charges"?
+- **Nikki credit.** `/tools` and the workbook credit "Nikki's Moving to the USA Workbook". I read this as a credit Nikki agreed to rather than a member username, so I've left it. Tell me if that's wrong.
+
+### Not checked
+
+- UK passport fees from overseas (£116.50, £75.50, £28.64 courier): the GOV.UK fees page lists UK prices only.
+- MN1 £1,000; NHS prescription £9.90; Global Entry $120; child passport $135 ($100 + $35) and $60 expedite (travel.state.gov refuses).
+- The I-751 median of 22.2 months (uscis.gov refuses).
+- NCSL's 19 states and DC; Massachusetts RMV, Boston Public Library and AAA prices; FICO percentages.
+- REAL ID enforcement from 7 May 2025; Selective Service rules; UK ETA rule from 25 February 2026.
+- Glossary: ACRO certificates valid 12 months for the embassy, and the interview letter coming from National_Visa_Center@state.gov.
+- Tools: "Updated for the 08/24/26 form edition" of the I-864 (uscis.gov refuses).
+
+### Erin's answers, 10 December 2026
+
+- TSA start date: say "TSA now charges".
+- Nikki credit: correct as it stands.
+
+### Batch 6 applied 10 December 2026
+
+Erin approved LF1 to LF7 and ET1.
+
+- `/life`: the credit cards no longer name members (LF1). The GC and SSN timeline rows keep only state, dates and the two flags; the 58 names and the notes are gone from the page source (LF2). Earlier versions remain in the git history. FBAR cites Pub. L. 114-41, §2006(b)(11) (LF3); Form 8621 adds 26 CFR 1.1298-1(c)(2) (LF4); the two fines cite 8 USC 1306(b) or 1304(e) with 18 USC 3571(b)(6) (LF5); the TSA fee says "TSA now charges" and cites Federal Register 2025-21830 (LF6); "misdemeanor" in both items (LF7). The page history line lists the changes.
+- `/naturalization/english-test`: retest timing cites 8 CFR 312.5(a) and 335.3(b) (ET1), with a page history line.
+- Date lines on all six pages. Last updated is 10 December 2026 for /life, english-test, news and home, and 9 December 2026 (the last content change in git) for glossary and tools. `home.css` gives the line light text on the blue band (`?v=20261210t14`).
+- Corrections: one entry for the two tax citations (`c-2026-12-10-life-tax-citations`). The dates and amounts were right; the cited sources didn't support them.
+- `NO_REVIEW_DATE_YET` is empty. T14 is done.
