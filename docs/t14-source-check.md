@@ -420,3 +420,13 @@ Pages: `/data`, `/data/methodology`, `/data/how-long`, `/data/interviews`, `/dat
 - `/data/how-long` member figures not in the Zenodo snapshot: "about 19 DQs a month from September 2025 to March 2026, and only 14 in total from April to November", and the 10-to-27-day median document review for DQs in January to March 2026. They come from the live member data, which I can't reach from here.
 - USCIS's field-office figure of 29.5 months for 8 in 10 cases on 25 November 2026 (uscis.gov refuses this session).
 - London rebooking canceled interviews into January 2027.
+
+### Erin's answers, 10 December 2026
+
+- **USCIS field-office figure:** Erin read egov.uscis.gov/processing-times on 10 December 2026: I-130, US citizen filing for a spouse, parent or child under 21, all field offices, "80% of cases are completed within 29.5 months". The figure is unchanged. **US1 (date only):** change "on 25 November 2026" to "on 10 December 2026".
+- **HL1:** the 6 March 2025 front-of-line date came from a post in the Track My Visa Discord. Proposed wording:
+  - how-long, first mention: "By 19 November, members in the Track My Visa Discord reported approvals for petitions filed around 6 March 2025."
+  - how-long, method note: "The front of the line was 6 March 2025 in the last report members posted in the Track My Visa Discord (19 November 2026)".
+  - how-long, sources: "Track My Visa, 16 November 2026; a member post in the Track My Visa Discord, 19 November 2026".
+  - wait-times: "In November, members in the Track My Visa Discord reported the front of the line at priority dates around 6 March 2025."
+- **January 2027 (LJ1):** Erin's sources are a Reddit post (DQ May 2026, interview in the last week of January 2027) and a member who was DQ in February 2025, transferred to London and was scheduled for 13 January 2027. Neither is a canceled interview being rebooked: both are new appointments. A May 2026 DQ with a London interview would also mean London scheduled a case past the 14 April 2026 DQ cut-off of the last drop, which the site says has not happened since 14 July. Reddit is a lead under CLAUDE.md, not a source. Open question for Erin before any change.
