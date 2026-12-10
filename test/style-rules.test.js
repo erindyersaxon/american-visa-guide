@@ -32,7 +32,7 @@ const NO_REVIEW_DATE_YET = [];
 const HEADING_SKIPS_YET = [];
 
 // (e) No closed accordions or "Expand all" outside tools (page length rule). Left to do: T8.
-const ACCORDIONS_YET = ['life.html'];
+const ACCORDIONS_YET = []; // /life opened its accordions on 10 December 2026 (T8)
 
 const content = PAGES.filter((p) => !NOT_CONTENT.includes(p.rel));
 

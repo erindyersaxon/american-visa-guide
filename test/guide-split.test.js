@@ -27,6 +27,9 @@ const CHILDREN = {
   '/guide/interview': ['/guide/interview/prepare', '/guide/interview/questions', '/guide/interview/on-the-day',
     '/guide/interview/experiences', '/guide/interview/reinterview'],
   '/guide/after-interview': ['/guide/after-interview/221g', '/guide/after-interview/administrative-processing'],
+  // /life split on 10 December 2026 (T8)
+  '/life': ['/life/first-30-days', '/life/first-year', '/life/tax', '/life/keeping-your-green-card',
+    '/life/visiting-the-uk', '/life/citizenship', '/life/community'],
 };
 
 test('every moved anchor lands on its new page and has left the overview', () => {
