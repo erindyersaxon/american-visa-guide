@@ -2,7 +2,7 @@
 // (docs/superpowers/specs/2026-11-26-data-section-split-design.md, "The status line").
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { statusLine } = require('../public/js/data-status.js');
+const { statusLine, HOLD } = require('../public/js/data-status.js');
 
 const d = (s) => new Date(s + 'T00:00:00Z');
 const today = d('2026-11-26');
@@ -78,4 +78,20 @@ test('daysSince counts whole days to UTC midnight, the same way as the status li
 test('a drop with no DQ range leaves the cut-off out', () => {
   const r = statusLine([{ drop_date: '2026-07-14' }], {}, today);
   assert.equal(r.rest, 'London last sent letters on 14 July 2026, 135 days ago.');
+});
+
+test('hold: no estimate and no DQ range when the API has no new drop', () => {
+  const r = statusLine(drops, win('2026-12-20', '2027-01-05'), d('2026-12-10'), HOLD);
+  assert.equal(r.lead, "We can't estimate the next drop yet.");
+  assert.equal(r.rest, 'Two applicants reported London interview letters sent on 7 December 2026. The drop before that was on 14 July 2026.');
+});
+
+test('hold: a drop on or after the hold date shows without a DQ range', () => {
+  const recent = [{ drop_date: '2026-12-07', dq_date_to: '2026-02-10' }, ...drops];
+  const r = statusLine(recent, win('2026-12-20', '2027-01-05'), d('2026-12-10'), HOLD);
+  assert.equal(r.lead, 'New interview letters went out on 7 December 2026.');
+  assert.equal(r.rest, "We can't estimate the next drop yet.");
+  const later = statusLine(recent, {}, d('2026-12-20'), HOLD);
+  assert.equal(later.rest, 'London last sent letters on 7 December 2026, 13 days ago.');
+  assert.doesNotMatch(r.rest + later.rest, /Documentarily|expect/);
 });

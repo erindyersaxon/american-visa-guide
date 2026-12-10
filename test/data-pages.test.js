@@ -237,7 +237,7 @@ test('critique: interview letters are named the same way across the section', ()
   const letters = read('data/interview-letters.html');
   assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
   // The alert in the hero replaced the metric cards; it spells out DQ before the charts use it.
-  assert.match(letters, /days and counting<\/strong> since London&#8217;s last drop of interview letters/);
+  assert.match(letters, /days<\/strong> without a drop in this snapshot, since London&#8217;s last drop of interview letters/);
   assert.match(letters, /Latest Documentarily Qualified \(DQ\) date the letters reached/);
   assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });

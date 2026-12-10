@@ -126,9 +126,9 @@
       "date": "2026-12-07",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
-      "title": "London this week: 30 November – 7 December. One new interview letter reported",
+      "title": "London this week: 30 November – 7 December. First interview letters reported since July",
       "url": "",
-      "note": "One IR-1 applicant reported a first interview letter on Reddit, the first report of one since July. Booking is otherwise still very hard. These are member reports, not an embassy announcement.",
+      "note": "Two applicants reported interview letters sent on 7 December, the first reported since July: an IR-1 applicant on Reddit, and a member in the [Track My Visa](https://trackmyvisa.com/) Discord whose case moved to London (member-reported, 1 case). Booking is otherwise still very hard. These are applicant reports, not an embassy announcement. Re-interview dates applicants reported now run to March 2027.",
       "period": {
         "from": "2026-11-30",
         "to": "2026-12-07"
@@ -136,11 +136,11 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. June DQs and others have nothing yet, so the site’s scheduling dates are unchanged until members report it in their timelines."
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2026 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. None of our members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
         },
         {
           "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March."
+          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told us by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
         },
         {
           "label": "Outcomes",

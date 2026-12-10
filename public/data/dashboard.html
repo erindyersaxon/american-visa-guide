@@ -41,13 +41,14 @@
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">Dashboard</li></ol></nav>
         <h1 id="page-title" class="dsx-h1">London family visa dashboard</h1>
         <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from U.S. Citizenship and Immigration Services (USCIS), the State Department and the Department of Homeland Security (DHS).</p>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-09">9 December 2026</time></p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-09">9 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
       </div>
     </section>
 
 <div class="av avd container">
   <header id="top">
-    <p class="av-lede" id="takeaway">London has sent no interview letters for <span class="av-num dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></span> days, and USCIS approved <span class="av-num dash-skeleton" data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="abspct"></span> <span data-draw="ir-dir">–</span> immediate-relative I-130s in <span data-draw="cell" data-source="ir_latest" data-field="quarter" data-row="0">–</span> than a year earlier.</p>
+    <p class="av-lede" id="takeaway">This snapshot shows no interview letters for <span class="av-num dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></span> days, and USCIS approved <span class="av-num dash-skeleton" data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="abspct"></span> <span data-draw="ir-dir">–</span> immediate-relative I-130s in <span data-draw="cell" data-source="ir_latest" data-field="quarter" data-row="0">–</span> than a year earlier.</p>
+    <p class="av-note" id="il-dec7">After this snapshot, two applicants reported London interview letters sent on 7 December 2026, the first reported since 14 July: a member (member-reported, 1 case) and an applicant on <a href="https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/" target="_blank" rel="noopener noreferrer">Reddit</a>. The member's letter will show here when we next refresh the snapshot. The letters appear to reach cases DQ’d around May 2026. None of our members were DQ’d in May, and our next in line were DQ’d in June, so our data can’t confirm it. Things may be moving, but we need more data, and we can’t estimate the next drop. Besides first interviews for applicants DQ’d and waiting, London is also working through cases refused under the visa pause that <a href="https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/" target="_blank" rel="noopener noreferrer">CLINIC v. Rubio</a> vacated, second interviews after 221(g) and 212(a)(4) refusals, and backlogs in other visa types.</p>
 
     <h2 class="sr-only">At a glance</h2>
     <div class="av-kpis">
@@ -62,7 +63,7 @@
         <p class="av-muted">of <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=outcomes_total" data-fmt="int">–</span> reported outcomes, 221(g) clearances included</p>
       </div>
       <div class="av-card av-kpi" id="kpi-drop">
-        <h3>Days since the last letter drop</h3>
+        <h3>Days since the last letter drop in this snapshot</h3>
         <div class="av-big dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></div>
         <p class="av-muted">Last drop <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span></p>
       </div>
@@ -112,7 +113,7 @@
         <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
         <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops"></div>
         <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since awaiting_total" role="status">
-          <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days and counting</strong> since the last drop on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
+          <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days</strong> without a drop in this snapshot, since the last drop on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
           <p>Latest DQ date reached: <strong class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</strong>. Members DQ&#8217;d and still waiting: <strong class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</strong>.</p>
         </div>
         <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop. Hover or tap a row for interview dates and the gap since the drop before.</p>
@@ -285,6 +286,7 @@
   </section>
 </div>
 
+<div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: London sent interview letters on 7 December, the first reported since 14 July. Two applicants reported them: a member in the <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> Discord (member-reported, 1 case) and an applicant on Reddit.</p></div>
 <!-- fair:cite -->
 <div class="container">
 <div class="dsx-how">
