@@ -226,3 +226,18 @@ Pages: `/life/citizenship`, `/life/first-30-days`, `/life/first-year`, `/life/ke
 - Bold: "Real ID" and "Standard ID" are now colon labels. In the emergency travel document boxes, "Applying online" and "After you apply" are colon labels, and "Children under 16" and "Use the 1 week fast track service" lost their bold. "You need a UK delivery address" keeps its bold as the box's warning.
 - Each page has a history entry dated 10 December 2026.
 - Held back: the 19 states that issue licenses without proof of lawful presence stay in one sentence, now a paragraph of its own. A 19-item bullet list would fill the box.
+
+### Batch 7: tools (10 December 2026)
+
+Pages: 18 tool pages with changes (case data reader, binder, I-130, interview, medical and NVC checklists, green sheet, history worksheet, I-864 household calculator, I-864 worksheet, relationship evidence template and its seven examples). `/tools/interview-emails` needed no change once the rule skipped its email templates.
+
+Also `/guide` and `/guide/after-interview`. The Batch 4 notes said these two already met the rules. They did not: neither had changed since, and both were still on the test's pending list. That note was wrong.
+
+- Split 39 paragraphs over 60 words. Four passages became bulleted lists: qualifying US employers (NVC checklist), the six kinds of marriage evidence USCIS lists (relationship evidence), and the joint sponsor documents and income evidence by scenario (I-864 worksheet).
+- On the I-864 worksheet, a split note stays one grey box: each box is now a `div.ws-note` holding its paragraphs.
+- On the relationship evidence template, split paragraphs keep their `data-kind` and `no-print` attributes, so they still show and hide with the relationship setting. A browser check confirmed it for all three settings.
+- Replaced 19 "below" or "above" pointers with links or names, and reworded three calculator prompts ("Set options above to calculate"). New ids: `courier-id` (after the interview) and `self-employment` (household calculator).
+- "This page covers" on the permanent resident spouse example now reads "This example covers".
+- Bold: "DNA", "What officers rejected in 2026", "Who can write one" and "Get it notarized" are colon labels. On the medical checklist, "Cost range", "Total time" and "Results" stay bold and the figures do not. On the NVC checklist, the domicile question is a question label. The household calculator drops one bold "Note:" so the page has one.
+- Rule change in test (h): email templates (`pre[data-template]`) are left out, like quoted emails.
+- History: 15 pages gained an entry; five pages with no history line (`/guide`, case data reader, interview checklist, green sheet, history worksheet) gained one, with a "What changed" link in the date line. `/guide`'s "Last updated" moved to 10 December 2026. The id fixtures list the new ids.

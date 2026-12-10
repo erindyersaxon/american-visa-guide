@@ -28,7 +28,7 @@
   <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">Case data reader</li></ol></nav>
   <p class="avg-partof">Part of <a href="/guide/i130">Stage 1: File the I-130</a></p>
   <h1>myUSCIS case data reader</h1>
-  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time></p>
+  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
   <p class="subtitle">Your myUSCIS account loads more about your case than the case page shows: which office holds it, an event code for each step, and when the record last changed. Paste that data here to read it in plain words.</p>
 
   <div class="cdr-privacy">
@@ -37,12 +37,14 @@
 
   <div class="cdr-box cdr-box--warn">
     <p class="cdr-box__title">Unofficial, and may not work right now</p>
-    <p>These are internal USCIS addresses, not a public service. USCIS does not explain the fields, and it can change or block them at any time. Since about 22 November 2026, members report they return "Access Denied", even when signed in. Use this out of interest only. Do not base decisions on it. For a status you can rely on, use your myUSCIS case page.</p>
+    <p>These are internal USCIS addresses, not a public service. USCIS does not explain the fields, and it can change or block them at any time. Since about 22 November 2026, members report they return "Access Denied", even when signed in.</p>
+    <p>Use this out of interest only. Do not base decisions on it. For a status you can rely on, use your myUSCIS case page.</p>
   </div>
 
   <div class="cdr-box">
     <p class="cdr-box__title">Approved? Check your Documents tab</p>
-    <p>No code or status in this data proves an approval. On 22 and 23 July 2026, a USCIS system error showed many I-130s as approved, with an H008 code, when they were not. USCIS reversed it days later, and no approval notices were issued. A real approval always puts an approval notice, a PDF, in the Documents tab of your myUSCIS account. Always check there.</p>
+    <p>No code or status in this data proves an approval. On 22 and 23 July 2026, a USCIS system error showed many I-130s as approved, with an H008 code, when they were not. USCIS reversed it days later, and no approval notices were issued.</p>
+    <p>A real approval always puts an approval notice, a PDF, in the Documents tab of your myUSCIS account. Always check there.</p>
   </div>
 
   <h2>1. Open your case data</h2>
@@ -58,7 +60,7 @@
   </form>
 
   <h2>2. Paste what they show</h2>
-  <p>On each page that opens, select everything (Ctrl+A, or Cmd+A on a Mac) and copy it. Paste it below. You can paste one page or all three, one after another.</p>
+  <p>On each page that opens, select everything (Ctrl+A, or Cmd+A on a Mac) and copy it. Paste it into the Case data box. You can paste one page or all three, one after another.</p>
   <form class="cdr-step" id="cdr-read-form">
     <label for="cdr-paste">Case data</label>
     <textarea id="cdr-paste" spellcheck="false" autocomplete="off" placeholder='{"data": { ... }}'></textarea>
@@ -103,6 +105,8 @@
   <p class="cdr-note">Sources: NIEM, <a href="https://niem.github.io/model/4.2/scr/BenefitDocumentStatusCategoryCodeSimpleType/index.html" target="_blank" rel="noopener noreferrer">benefit document status codes</a> (copied 27 November 2026). The status shown with each code: a member&rsquo;s post on r/USCIS, <a href="https://www.reddit.com/r/USCIS/comments/14jjicn/actioncodes_from_the_uscis/" target="_blank" rel="noopener noreferrer">ActionCodes from the USCIS</a> (June 2023). Everything else on this page comes from what members have seen in their own case data, not from USCIS.</p>
 
 </div>
+  <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: we split two long paragraphs and replaced &ldquo;Paste it below&rdquo; with the name of the box. This was wording only; the facts, figures and sources did not change. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
+
 </main>
 <div id="footer-placeholder"></div>
 

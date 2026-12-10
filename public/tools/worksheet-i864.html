@@ -106,7 +106,10 @@
           <div class="ws-field-group"><label class="ws-label" for="incSponsor">Current individual annual income *</label><input type="text" class="ws-input" id="incSponsor" placeholder="$" autocomplete="off" oninput="updateIncome()" required></div>
           <div class="ws-field-group"><label class="ws-label" for="incHousehold">Household income (if using)</label><input type="text" class="ws-input" id="incHousehold" placeholder="$" autocomplete="off" oninput="updateIncome()"></div>
           <p class="ws-note">Must be at least 125% of Federal Poverty Guidelines. If uncertain or borderline, a joint sponsor is strongly recommended.</p>
-          <p class="ws-note"><strong>In practice, non-US-sourced income counts as $0.</strong> The officer works from the total income on your US tax return (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(a)(2)</a>). If the petitioner has been living and working abroad, their IRS Tax Return Transcripts will usually show $0 (for example after the Foreign Earned Income Exclusion), and the officer works from that. A new US job or large savings may not make up for it: London has asked for a joint sponsor in exactly this case. If the petitioner's recent US income is low or nil, line up a joint sponsor before the interview.</p>
+          <div class="ws-note">
+            <p class="tu-mb-2"><strong>In practice, non-US-sourced income counts as $0.</strong> The officer works from the total income on your US tax return (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(a)(2)</a>). If the petitioner has been living and working abroad, their IRS Tax Return Transcripts will usually show $0 (for example after the Foreign Earned Income Exclusion), and the officer works from that.</p>
+            <p class="tu-mb-0">A new US job or large savings may not make up for it: London has asked for a joint sponsor in exactly this case. If the petitioner's recent US income is low or nil, line up a joint sponsor before the interview.</p>
+          </div>
           <div class="table-wrapper">
             <table class="poverty-table">
               <thead>
@@ -136,13 +139,40 @@
           <div class="ws-field-group"><label class="ws-label" for="jsIncome">Joint sponsor's annual income</label><input type="text" class="ws-input" id="jsIncome" placeholder="$" autocomplete="off" oninput="updateJointSponsor()"></div>
           <div class="ws-field-group"><label class="ws-label"><strong>Joint sponsor's 125% threshold:</strong> <span class="ws-inline-calc" id="jsThreshold">n/a</span></label></div>
           <div class="ws-field-group"><label class="ws-label"><strong>Does joint sponsor meet requirement?</strong> <span class="ws-inline-calc" id="jsMeetsReq">n/a</span></label></div>
-          <p class="ws-note"><strong>Meeting the threshold is the starting point, not the finish.</strong> Consular officers look past the income figure. They look at the sponsor's financial stability and history, their own use of public benefits, whether the sponsor-applicant relationship is genuine, and whether the sponsor is really likely to provide that money. Joint sponsors face heightened review: employment, assets and domicile may all be verified. And NVC's document review does not bind the consular officer: clearing NVC means the paperwork was complete, not that the finances were accepted.</p>
-          <p class="ws-note"><strong>All joint sponsors need:</strong> separate I-864 (copy of wet signed ok) · IRS Tax Return Transcript (treat as required for London, not just recommended) · proof of US citizenship or LPR status · proof of US domicile. <strong>The petitioner needs US domicile too, and a joint sponsor cannot supply it:</strong> if the petitioner fails domicile, they cannot be a sponsor, the officer cannot accept the joint sponsor, and the applicant is refused. See <a href="/guide/domicile">the petitioner's domicile problem</a>.</p>
-          <p class="ws-note"><strong>Plus income evidence by scenario:</strong> W-2 employed: W-2s (3 years recommended), employment letter on letterhead, recent pay stubs (minimum 3, ideally 6 months). Self-employed: full return with all schedules (C/E/F/SE), 12 months business bank statements, business registration/EIN, signed business description. Retired: SSA-1099 or pension statement, proof of ongoing benefit, retirement account distribution statements if applicable. Military: LES showing base pay, BAH, BAS, plus most recent W-2. Household member's income: I-864A, their income proof, proof of shared residence and relationship. Assets: strongly recommend a joint sponsor instead; London has refused assets alone even when the multiplier threshold is met. Not required to file taxes: signed statement citing the IRS filing threshold plus alternative income evidence. If you file married filing separately (common when the spouse has no SSN or ITIN), the threshold is $5 of gross income, foreign earned income included (IRS Publications 501 and 54), so you almost certainly must file. Married filing jointly with a non-sponsoring spouse: also include W-2s/1099s isolating the sponsor's individual income, since only their own income counts unless the spouse signs an I-864A.</p>
+          <div class="ws-note">
+            <p class="tu-mb-2"><strong>Meeting the threshold is the starting point, not the finish.</strong> Consular officers look past the income figure. They look at the sponsor's financial stability and history, their own use of public benefits, whether the sponsor-applicant relationship is genuine, and whether the sponsor is really likely to provide that money.</p>
+            <p class="tu-mb-0">Joint sponsors face heightened review: employment, assets and domicile may all be verified. And NVC's document review does not bind the consular officer: clearing NVC means the paperwork was complete, not that the finances were accepted.</p>
+          </div>
+          <div class="ws-note">
+            <p class="tu-mb-2">All joint sponsors need:</p>
+            <ul>
+              <li>Separate I-864 (copy of wet signed ok)</li>
+              <li>IRS Tax Return Transcript (treat as required for London, not just recommended)</li>
+              <li>Proof of US citizenship or LPR status</li>
+              <li>Proof of US domicile</li>
+            </ul>
+            <p class="tu-mb-0"><strong>The petitioner needs US domicile too, and a joint sponsor cannot supply it:</strong> if the petitioner fails domicile, they cannot be a sponsor, the officer cannot accept the joint sponsor, and the applicant is refused. See <a href="/guide/domicile">the petitioner's domicile problem</a>.</p>
+          </div>
+          <div class="ws-note">
+            <p class="tu-mb-2">Plus income evidence by scenario:</p>
+            <ul class="tu-mb-0">
+              <li><strong>W-2 employed:</strong> W-2s (3 years recommended), employment letter on letterhead, recent pay stubs (minimum 3, ideally 6 months).</li>
+              <li><strong>Self-employed:</strong> full return with all schedules (C/E/F/SE), 12 months business bank statements, business registration/EIN, signed business description.</li>
+              <li><strong>Retired:</strong> SSA-1099 or pension statement, proof of ongoing benefit, retirement account distribution statements if applicable.</li>
+              <li><strong>Military:</strong> LES showing base pay, BAH, BAS, plus most recent W-2.</li>
+              <li><strong>Household member's income:</strong> I-864A, their income proof, proof of shared residence and relationship.</li>
+              <li><strong>Assets:</strong> strongly recommend a joint sponsor instead; London has refused assets alone even when the multiplier threshold is met.</li>
+              <li><strong>Not required to file taxes:</strong> signed statement citing the IRS filing threshold plus alternative income evidence. If you file married filing separately (common when the spouse has no SSN or ITIN), the threshold is $5 of gross income, foreign earned income included (IRS Publications 501 and 54), so you almost certainly must file.</li>
+              <li><strong>Married filing jointly with a non-sponsoring spouse:</strong> also include W-2s/1099s isolating the sponsor's individual income, since only their own income counts unless the spouse signs an I-864A.</li>
+            </ul>
+          </div>
         </section>
         <section class="ws-section">
           <h2 id="part-6-assets-if-income-alone-insufficie" class="ws-section-title">Part 6: Assets (if income alone insufficient)</h2>
-          <p class="ws-note">Assets can be used to supplement income. Assets must be worth <strong>3×</strong> the gap between your income and the 125% threshold (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(d)(2)–(3)</a>) if the immigrant is the spouse of a US citizen (the usual IR-1/CR-1 case), or a US citizen's unmarried child aged 18 to 20 (IR2). In most other cases, including a son or daughter aged 21 or over (F1), they must be worth <strong>5×</strong> the gap. Liquid assets most useful; property equity harder to document. See the <a href="/tools/i864-household">household decision tree</a> for the full rules, and note London’s reluctance to accept assets in place of income.</p>
+          <div class="ws-note">
+            <p class="tu-mb-2">Assets can be used to supplement income. Assets must be worth <strong>3×</strong> the gap between your income and the 125% threshold (<a href="https://fam.state.gov/fam/09FAM/09FAM060114.html" target="_blank" rel="noopener noreferrer">9 FAM 601.14-6(d)(2)–(3)</a>) if the immigrant is the spouse of a US citizen (the usual IR-1/CR-1 case), or a US citizen's unmarried child aged 18 to 20 (IR2).</p>
+            <p class="tu-mb-0">In most other cases, including a son or daughter aged 21 or over (F1), they must be worth <strong>5×</strong> the gap. Liquid assets most useful; property equity harder to document. See the <a href="/tools/i864-household">household decision tree</a> for the full rules, and note London’s reluctance to accept assets in place of income.</p>
+          </div>
           <div class="ws-field-group"><label class="ws-label" for="assetCash">Cash and bank accounts</label><input type="text" class="ws-input asset-input" id="assetCash" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
           <div class="ws-field-group"><label class="ws-label" for="assetStocks">Stocks and bonds</label><input type="text" class="ws-input asset-input" id="assetStocks" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
           <div class="ws-field-group"><label class="ws-label" for="assetProperty">Property equity</label><input type="text" class="ws-input asset-input" id="assetProperty" placeholder="$" autocomplete="off" oninput="updateAssets()"></div>
@@ -151,8 +181,14 @@
         </section>
         <section class="ws-section">
           <h2 id="part-7-credit-file-check" class="ws-section-title">Part 7: Credit file check</h2>
-          <p class="ws-note tu-mb-4">Signing the 08/24/26 edition authorizes USCIS and the State Department to obtain your credit reports and scores for the sufficiency decision. The authorization sits in the sponsor's declaration (Part 8 of the I-864), so you cannot sign the form and decline it. It covers the petitioner, every joint sponsor and every household member who signs an I-864A. Complete this part once for each of them.</p>
-          <p class="ws-note tu-mb-4">You may keep a credit or security freeze. The form warns that it may stop the government reading your file, and asks you to respond quickly to any request to lift it. Lift any freeze before signing, or be ready to lift it quickly when asked. The authorization lasts for the life of the case, including any 221(g) administrative processing. For how long it runs and what happens to adverse information, see <a href="/public-charge/sponsors#credit-check">what the I-864 does and does not settle</a>.</p>
+          <div class="ws-note tu-mb-4">
+            <p class="tu-mb-2">Signing the 08/24/26 edition authorizes USCIS and the State Department to obtain your credit reports and scores for the sufficiency decision. The authorization sits in the sponsor's declaration (Part 8 of the I-864), so you cannot sign the form and decline it.</p>
+            <p class="tu-mb-0">It covers the petitioner, every joint sponsor and every household member who signs an I-864A. Complete this part once for each of them.</p>
+          </div>
+          <div class="ws-note tu-mb-4">
+            <p class="tu-mb-2">You may keep a credit or security freeze. The form warns that it may stop the government reading your file, and asks you to respond quickly to any request to lift it. Lift any freeze before signing, or be ready to lift it quickly when asked.</p>
+            <p class="tu-mb-0">The authorization lasts for the life of the case, including any 221(g) administrative processing. For how long it runs and what happens to adverse information, see <a href="/public-charge/sponsors#credit-check">what the I-864 does and does not settle</a>.</p>
+          </div>
           <div class="ws-field-group"><label class="ws-label">Who is this check for?</label><input type="text" class="ws-input" placeholder="e.g. petitioner, or joint sponsor's name" autocomplete="off"></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr1"> Checked for a freeze or lock at <strong>Equifax</strong></label></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr2"> Checked for a freeze or lock at <strong>Experian</strong></label></div>
@@ -180,7 +216,7 @@
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cl11"> If self-employed: professional/trade license included (if applicable)</label></div>
         </section>
       </form>
-      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026, later: the physical address field now shows unless you tick that it is the same as your mailing address; before, it stayed hidden. 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: we split five long notes and turned the joint sponsor documents and the income evidence by scenario into bulleted lists. This was wording only; the facts, figures and sources did not change. 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026, later: the physical address field now shows unless you tick that it is the same as your mailing address; before, it stayed hidden. 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
     </div>
   </main>
   <div id="footer-placeholder"></div>
