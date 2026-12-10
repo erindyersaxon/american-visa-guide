@@ -100,11 +100,13 @@ Demand letter,75
 Demand letter,79
 Demand letter,80
 Demand letter,81
+Demand letter,89
 Demand letter,91
 Demand letter,94
 Demand letter,102
 Demand letter,108
 Demand letter,112
+Demand letter,124
 Writ of mandamus,1
 Writ of mandamus,7
 Writ of mandamus,7
@@ -140,6 +142,7 @@ Writ of mandamus,60
 Writ of mandamus,62
 Writ of mandamus,62
 Writ of mandamus,66
+Writ of mandamus,74
 `,
   // Spouse I-130 approvals posted in the Track My Visa Discord in 2026, by month and the most formal step each person took.
   esc_monthly: `month,no_escalation,inquiries_expedite_review,demand_letter,writ_of_mandamus
@@ -154,7 +157,7 @@ Writ of mandamus,66
 2026-09,0,5,20,4
 2026-10,2,10,13,10
 2026-11,6,9,19,15
-2026-12,1,2,5,1
+2026-12,2,6,8,3
 `,
   // Months from filing to approval for approvals filed February to April 2025 and approved from August 2026, by most formal step.
   esc_same: `most_formal_step,months_waited
@@ -180,6 +183,9 @@ No escalation mentioned,21.8
 "Inquiries, expedite or review",20.4
 "Inquiries, expedite or review",20.8
 "Inquiries, expedite or review",20.9
+"Inquiries, expedite or review",21.1
+"Inquiries, expedite or review",21.3
+"Inquiries, expedite or review",21.6
 Demand letter,16.2
 Demand letter,16.3
 Demand letter,16.3
@@ -217,6 +223,7 @@ Demand letter,18.7
 Demand letter,19.2
 Demand letter,19.3
 Demand letter,19.5
+Demand letter,19.5
 Demand letter,19.6
 Demand letter,19.7
 Demand letter,19.9
@@ -227,9 +234,11 @@ Demand letter,20.3
 Demand letter,20.3
 Demand letter,20.4
 Demand letter,20.5
+Demand letter,20.5
 Demand letter,20.6
 Demand letter,20.8
 Demand letter,20.9
+Demand letter,21.2
 Writ of mandamus,16.7
 Writ of mandamus,17.0
 Writ of mandamus,17.0
@@ -244,6 +253,7 @@ Writ of mandamus,19.3
 Writ of mandamus,19.3
 Writ of mandamus,19.4
 Writ of mandamus,19.8
+Writ of mandamus,19.8
 Writ of mandamus,20.1
 Writ of mandamus,20.5
 Writ of mandamus,20.6
@@ -252,13 +262,13 @@ Writ of mandamus,21.0
 `,
   // August to December 2026 spouse approvals that mentioned each escalation step. People could mention more than one.
   esc_used: `step,approvals_mentioning,of_approvals
-Congressional or Senate inquiry,97,160
-Demand letter,98,160
-Writ of mandamus,37,160
-Expedite request,29,160
-White House inquiry,25,160
-Review request,22,160
-Ombudsman,14,160
+Congressional or Senate inquiry,105,170
+Demand letter,103,170
+Writ of mandamus,39,170
+Expedite request,31,170
+White House inquiry,26,170
+Review request,24,170
+Ombudsman,15,170
 `,
   // USCIS family-preference (F1 to F4) I-130 petitions received, approved and denied each quarter. Same figures as /data/i130-us.
   i130_pref: `quarter,fiscal_quarter,received,approved,denied

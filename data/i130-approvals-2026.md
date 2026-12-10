@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 553 self-reported I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 3 Dec 2026,
-read and coded by hand by American Visa Guide on 4 Dec 2026. This is not data released by
+`i130-approvals-2026.csv` holds 566 self-reported I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 8 Dec 2026,
+read and coded by hand by American Visa Guide on 4 and 9 Dec 2026. This is not data released by
 Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
@@ -11,7 +11,7 @@ demand letter or WOM to approval) are stored as durations. Rows are in approval-
 order, shuffled within each month, so IDs (`A001`…) don't follow the order of the posts.
 
 **Left out:** F2A and F2A-upgrade cases, adjustment of status, an N-400 post, duplicates and
-blank posts (19 in all).
+blank posts (20 in all).
 
 ## Columns
 
