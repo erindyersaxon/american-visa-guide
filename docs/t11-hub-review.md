@@ -25,3 +25,14 @@ The pattern, from `GUIDE_HUB_REVIEW.md` and PR #314: a hub lists every page in i
   - **(a) Keep it as an article hub.** Trim only what repeats: "Then do these four things" restates the stage table below it. Saves about 150 words.
   - **(b) Split it.** Move the factors, risks and benefits to a new child page and the submission steps into `/public-charge/statement`; the hub keeps the intro, the builder, the stage table and the page list. Gets it near 900 words, but moves anchors that the stage pages and the builder link to (`#factors`, `#risks`, `#benefits`, `#submit`), so each needs a redirect or a link update.
   - Recommendation: (a) now. Reconsider (b) with T8, which splits `/life` the same way.
+
+## Applied 10 December 2026
+
+Erin approved H1 to H3 and option (a) for H4.
+
+- `/data`: "How long will it take?" heads the "From members" list. Page history updated.
+- `/tools`: 14 cards cut to one sentence; the I-864 cards drop the form edition. New page history line; Last updated 10 December 2026.
+- `/naturalization`: the "Did you know?" UK-born figures are gone (they stay on `/data/uk-born`, the oath page and the calculator; the history line links `/data/uk-born`). "Help with the fee" is one line linking `/naturalization/file-n400#fee`; the step list and "What changed" link there too. The `#fee` heading stays on the hub, so the checklist PDF's old link still lands. Reviewed 10 December 2026: I rechecked the 120-day court option against 8 USC 1447(b) and the Federal Register for a final fee rule (none; only correction C1-2026-12542 of 8 July 2026).
+- `/naturalization/file-n400`: new "Reduced fee, fee waiver and the proposed rule" section (`#fee`) with the card, the three fee routes and their sources, in the page's own callout style. Page history line added. `js/n400-checklist.js` links there (`?v=20261210t11`).
+- `/public-charge`: "Then do these four things" removed; its flashcards link moved to the rehearsal item under "Where cases go wrong". Logged in "What changed on this page".
+- Word counts after: `/data` 556, `/tools` 1,020, `/naturalization` 1,249, `/public-charge` 2,694.
