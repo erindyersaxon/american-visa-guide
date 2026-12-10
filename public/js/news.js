@@ -126,9 +126,9 @@
       "date": "2026-12-07",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
-      "title": "London this week: 30 November – 7 December. One new interview letter reported",
+      "title": "London this week: 30 November – 7 December. First interview letters reported since July",
       "url": "",
-      "note": "One IR-1 applicant reported a first interview letter on Reddit, the first report of one since July. Booking is otherwise still very hard. These are member reports, not an embassy announcement.",
+      "note": "Two applicants reported interview letters sent on 7 December, the first reported since July: an IR-1 applicant on Reddit, and a member in the [Track My Visa](https://trackmyvisa.com/) Discord whose case moved to London (member-reported, 1 case). Booking is otherwise still very hard. These are applicant reports, not an embassy announcement.",
       "period": {
         "from": "2026-11-30",
         "to": "2026-12-07"
@@ -136,7 +136,7 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. June DQs and others have nothing yet, so the site’s scheduling dates are unchanged until members report it in their timelines."
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2025 and transferred to London got a letter the same day, for 13 January 2027. June DQs and others have nothing yet. Two reports are too few to show which DQ dates the letters reached, so the site’s scheduling dates are unchanged."
         },
         {
           "label": "Booking and reschedules",
