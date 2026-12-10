@@ -971,7 +971,7 @@ var AVG_DOCS = {
     {
      "list": "nvc",
      "id": "nvc-18",
-     "label": "ACRO (UK) certificate for each applicant aged 16+ who has lived in the UK more than 6 months"
+     "label": "ACRO (UK) certificate for each applicant aged 16+ who has lived in the UK for 6 months or more"
     },
     {
      "list": "binder",

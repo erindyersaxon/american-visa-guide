@@ -300,3 +300,15 @@ Pages: `/tools/case-data-reader`, `checklist-binder`, `checklist-i130`, `checkli
 
 1. Apply MD1 to MD5, NVC1 and I130-1?
 2. MD5: do you have the exact number of medical accounts behind "15+"?
+
+### Batch 4a applied 10 December 2026
+
+Erin approved MD1, MD2, MD3, MD5, NVC1 and I130-1, and asked to leave the document-check content as it is (MD4: no change). She has no exact count for the medical accounts, so the page says "3 accounts shown, from about 15 shared".
+
+- **Medical checklist:** the accounts read "Member, July 2026" and so on, without names, the baby and husband, age or needles. The fee by age and vaccine prices cite VisaMedicals (fees from 1 December 2025).
+- **NVC checklist:** "6 months or more" and "a year or more", with a link to 22 CFR 42.65(c)(1). The shared ACRO item in `checklist-data.js` says "6 months or more" too, so `?v=` moved to `20261210t14` on the six pages that load it.
+- **I-130 checklist:** the name-change cite reads 8 CFR 204.2(d)(5).
+- Three corrections entries: `c-2026-12-10-medical-fees`, `c-2026-12-10-police-thresholds`, `c-2026-12-10-i130-name-change`. Each edited page has a page history line.
+- The 13 pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. Eight had no date line before; the other five move "Last updated" to 10 December so the reviewed date does not follow it. The day sheet's print footer says "Reviewed 10 December 2026".
+
+**Same wording elsewhere, not changed:** `/guide/nvc/documents` ("more than 6 months", twice) and `/guide/interview/on-the-day` ("more than 12 months") repeat the NVC1 thresholds. They are guide pages outside this batch.
