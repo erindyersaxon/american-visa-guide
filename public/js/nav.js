@@ -71,13 +71,7 @@
           <li>
             <a href="/guide" class="nav-sublink" data-navsub="guide">
               <span class="nav-sublink-title">Visa guide</span>
-              <span class="nav-sublink-desc">Every stage, from the I-130 to US entry</span>
-            </a>
-          </li>
-          <li>
-            <a href="/guide/interview" class="nav-sublink" data-navsub="interview">
-              <span class="nav-sublink-title">Embassy interview</span>
-              <span class="nav-sublink-desc">Prepare, the questions, the day, and after</span>
+              <span class="nav-sublink-desc">Every stage and tool, I-130 to interview to US entry</span>
             </a>
           </li>
           <li>
@@ -177,25 +171,22 @@
   /* Which nav item lights up, by the first part of the address: every page
      lives under its section (/tools/green-sheet, /tools/workbook,
      /naturalization/oath). Addresses not listed (home, about, privacy) light
-     nothing. 'life' and 'naturalization' light the Guide button and the
-     matching item in its menu, and so do 'interview' (Stages 6 and 7)
-     and 'public-charge', which light Embassy interview. */
+     nothing. 'guide', 'life' and 'naturalization' light the Guide button and
+     the matching item in its menu. The embassy interview is Stage 6 of the
+     guide, so /guide/interview and /public-charge light Visa guide. */
   const ACTIVE_MAP = {
     'guide': 'guide',
     'glossary': 'guide',
     'life': 'life',
     'naturalization': 'naturalization',
-    'public-charge': 'interview',
+    'public-charge': 'guide',
     'data': 'data',
     'news': 'news',
     'tools': 'tools',
     'search': 'search',
   };
 
-  const GUIDE_SECTIONS = { guide: 1, life: 1, naturalization: 1, interview: 1 };
-
-  // Stages 6 and 7 light Embassy interview in the Guide menu, not Visa guide.
-  const INTERVIEW_PATH = /^\/guide\/(interview|after-interview)(\/|\.html|$)/;
+  const GUIDE_SECTIONS = { guide: 1, life: 1, naturalization: 1 };
 
   function mount() {
     const target = document.getElementById('nav-placeholder') || document.querySelector('nav');
@@ -254,7 +245,7 @@
 
   function markActive(nav) {
     const first = window.location.pathname.split('/')[1] || '';
-    const active = INTERVIEW_PATH.test(window.location.pathname) ? 'interview' : ACTIVE_MAP[first.replace(/\.html$/, '')];
+    const active = ACTIVE_MAP[first.replace(/\.html$/, '')];
     if (!active) return;
 
     if (GUIDE_SECTIONS[active]) {

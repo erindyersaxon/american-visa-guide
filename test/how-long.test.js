@@ -146,7 +146,7 @@ test('the page lives in the Data section, not the Guide menu', () => {
   const start = nav.indexOf('id="nav-guide-menu"');
   const menu = nav.slice(start, nav.indexOf('</ul>', start));
   assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
-    ['/guide', '/guide/interview', '/life', '/naturalization']);
+    ['/guide', '/life', '/naturalization']);
   assert.doesNotMatch(nav, /how-long/);
   const snav = read('public/js/section-nav.js');
   const start2 = snav.indexOf('data: {');
