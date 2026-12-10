@@ -125,6 +125,26 @@ test('tool and data pages use the left sidebar, not the rail', () => {
   }
 });
 
+// T18: long tool and data pages keep the left sidebar (D1) and carry an
+// "On this page" box under the intro instead. Every link in it lands on one id.
+const OTP_PAGES = ['/data/escalations', '/tools/checklist-i130', '/tools/worksheet-i864',
+  '/tools/relationship-evidence', '/privacy',
+  ...ALL.filter(({ url }) => url.startsWith('/tools/relationship-evidence/')).map(({ url }) => url)];
+
+test('long tool and data pages carry an On this page box whose links resolve', () => {
+  for (const url of OTP_PAGES) {
+    const page = ALL.find((p) => p.url === url);
+    assert.ok(page, url);
+    const box = (page.html.match(/<nav class="toc otp[^"]*"[\s\S]*?<\/nav>/) || [])[0];
+    assert.ok(box, `${url}: On this page box`);
+    const ids = [...box.matchAll(/href="#([^"]+)"/g)].map((m) => m[1]);
+    assert.ok(ids.length >= 2, `${url}: at least two entries`);
+    for (const id of ids) {
+      assert.equal(page.html.split(`id="${id}"`).length - 1, 1, `${url}: #${id} exists once`);
+    }
+  }
+});
+
 // The hub's outline is the full map of the guide: when a stage gains a child
 // page in the sidebar list, the hub must list it too.
 test('the /guide outline lists every page in the guide sidebar', () => {

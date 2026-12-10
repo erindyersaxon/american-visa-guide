@@ -43,3 +43,19 @@ Each changed page gets a history line. `section-nav.js` gets a `?v=` bump on eve
 ## Also found
 
 T21 left an unused `.section-top-link` rule in `stage.css` "for the next `stage.css` change". T10 changed `stage.css` and did not remove it. It can go in this PR only with another `stage.css` bump on 44 pages, or wait for the next real `stage.css` change.
+
+## Applied (10 December 2026)
+
+Erin approved items 1 to 4. While applying item 1, I found that the right rail on tool and data pages overturns decision D1 (tools and data keep the left sidebar, enforced in `test/section-nav.test.js`). The audit missed this. Erin chose to keep D1, so the five pages and the eight other examples get an in-page box in place of the rail.
+
+- **"On this page" box on 13 pages:** `/data/escalations`, `/tools/checklist-i130`, `/tools/worksheet-i864`, `/tools/relationship-evidence` and all nine evidence examples. It sits under the intro, above the first section, and lists the visible H2s. Print-only headings and "Sources" are left out. Links use a section's existing id where it has one; other headings gained an id. The box shows at every width and hides in print. The left sidebar stays.
+- **`/privacy`:** the same box, with ids on seven H2s ("Third-party services" links to its section's existing id). Its styles sit in the page's own style block, because it does not load `section-nav.css`.
+- **Styles:** `.toc.otp` in `section-nav.css` (`?v=20261210t18` on 99 pages), copied from the unused `.toc.otp` rules in `data-section.css`. Those rules can go at the next `data-section.css` change. `otp--plain` drops the list numbers on the checklist and the worksheet, whose headings carry their own ("1.", "Part 0:").
+- **No change:** `section-nav.js` (the print-head skip was only needed for the rail), `/tools/i864-household`, `/about/corrections`.
+- **Example pages:** the boxes hold 2 to 5 entries. On `/tools/relationship-evidence/example` the box has 2 entries and sits below a long introduction. Erin chose all nine so the examples match.
+- **History:** a line on each of the 14 pages, newest first where the page already had one; date lines show "What changed".
+- **Tests:**
+  - New test in `test/section-nav.test.js`: each page has the box, and every link lands on exactly one id.
+  - `test/av-charts.test.js`: the "spell out on first use" check skips the box, which repeats a heading with "RFE" before the text spells it out.
+  - `test/relationship-evidence.test.js`: the UK-spelling check now matches the word "labelled", not the `aria-labelledby` attribute.
+- `npm test`: 580 pass, 1 skipped, 1 fails (`workbook-build`, which needs `exceljs`, as on main).

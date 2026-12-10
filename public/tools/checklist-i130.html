@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
-<link rel="stylesheet" href="/css/section-nav.css?v=20261210noid">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261210t18">
 <link rel="stylesheet" href="/css/tool-utils.css?v=20261210t7">
 <script src="/js/section-nav.js?v=20261210t8" data-section="tools" defer></script>
 </head>
@@ -40,9 +40,26 @@
             <button class="btn btn-secondary btn-sm" id="reset-i130">Reset checklist</button>
           </div>
 
+          <nav class="toc otp otp--plain" aria-labelledby="otp-hd">
+            <p class="otp__hd" id="otp-hd">On this page</p>
+            <ol>
+              <li><a href="#case-classification">1. Case classification</a></li>
+              <li><a href="#forms-and-filing-integrity">2. Forms and filing integrity</a></li>
+              <li><a href="#document-categories-at-i-130-stage">3. Document categories at I-130 stage</a></li>
+              <li><a href="#family">4. Proof of the family relationship</a></li>
+              <li><a href="#bona-fide">5. Bona fide marriage evidence (spouses only)</a></li>
+              <li><a href="#consistency-audit">6. Consistency audit</a></li>
+              <li><a href="#rfe-risk-scan">7. RFE risk scan</a></li>
+              <li><a href="#cr1-vs-ir1-forward-planning">8. CR1 vs IR1 forward planning</a></li>
+              <li><a href="#plan-ahead-domicile-and-public-charge">9. Plan ahead: domicile and public charge</a></li>
+              <li><a href="#final-packaging">10. Final packaging</a></li>
+              <li><a href="#post-submission-monitoring">11. Post-submission monitoring</a></li>
+            </ol>
+          </nav>
+
           <div data-checklist="i130">
             <section class="checklist-section">
-              <h2>1. Case classification</h2>
+              <h2 id="case-classification">1. Case classification</h2>
               <div class="checklist-item" data-item-id="class-1">
                 <input type="checkbox" id="class-1" />
                 <label for="class-1">Petitioner status confirmed (USC or permanent resident)</label>
@@ -65,7 +82,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>2. Forms and filing integrity</h2>
+              <h2 id="forms-and-filing-integrity">2. Forms and filing integrity</h2>
               <div class="checklist-item" data-item-id="form-1">
                 <input type="checkbox" id="form-1" />
                 <label for="form-1">I-130 Part 1 (petitioner info): all fields complete</label>
@@ -93,7 +110,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>3. Document categories at I-130 stage</h2>
+              <h2 id="document-categories-at-i-130-stage">3. Document categories at I-130 stage</h2>
               <table class="doc-summary-table">
                 <thead>
                   <tr>
@@ -224,7 +241,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>6. Consistency audit</h2>
+              <h2 id="consistency-audit">6. Consistency audit</h2>
               <div class="checklist-item" data-item-id="cons-1">
                 <input type="checkbox" id="cons-1" />
                 <label for="cons-1">Petitioner names identical across all documents</label>
@@ -249,7 +266,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>7. RFE risk scan</h2>
+              <h2 id="rfe-risk-scan">7. RFE risk scan</h2>
               <div class="reference-box">
                 <p><strong>Load your first filing fully.</strong> Take the month or two you need to gather every document and put them together as one coherent package, in the order this checklist follows. USCIS can deny a petition that lacks required evidence without sending an RFE or a Notice of Intent to Deny first (<a href="https://www.uscis.gov/policy-manual/volume-1-part-e-chapter-6" target="_blank" rel="noopener noreferrer">Policy Manual, Vol. 1, Part E, Ch. 6.F</a>). An RFE, if you get one, stops your case until you answer. Weeks spent preparing cost less than either.</p>
               </div>
@@ -339,7 +356,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>8. CR1 vs IR1 forward planning</h2>
+              <h2 id="cr1-vs-ir1-forward-planning">8. CR1 vs IR1 forward planning</h2>
               <div class="checklist-item" data-item-id="cr-1">
                 <input type="checkbox" id="cr-1" />
                 <label for="cr-1">Marriage date confirmed and documented</label>
@@ -355,7 +372,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>9. Plan ahead: domicile and public charge</h2>
+              <h2 id="plan-ahead-domicile-and-public-charge">9. Plan ahead: domicile and public charge</h2>
               <p class="text-muted">USCIS tests neither one, but the embassy tests both, and both need months of evidence. See the <a href="/guide/i130#domicile-public-charge">Stage 1 tasks</a>.</p>
               <div class="checklist-item" data-item-id="plan-1">
                 <input type="checkbox" id="plan-1" />
@@ -376,7 +393,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>10. Final packaging</h2>
+              <h2 id="final-packaging">10. Final packaging</h2>
               <div class="checklist-item" data-item-id="pack-1">
                 <input type="checkbox" id="pack-1" />
                 <label for="pack-1">Documents organized in logical order</label>
@@ -400,7 +417,7 @@
             </section>
 
             <section class="checklist-section">
-              <h2>11. Post-submission monitoring</h2>
+              <h2 id="post-submission-monitoring">11. Post-submission monitoring</h2>
               <div class="checklist-item" data-item-id="post-1">
                 <input type="checkbox" id="post-1" />
                 <label for="post-1">Expected: months of inactivity and generic "case is being processed" messages</label>
@@ -422,7 +439,7 @@
             <p><strong>Check:</strong> Verify all requirements against official sources before your appointment.</p>
           </div>
 
-          <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: corrected the citation for name changes on a child petition to 8 CFR 204.2(d)(5). See <a href="/about/corrections#c-2026-12-10-i130-name-change">corrections</a>.</p>
+          <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026: corrected the citation for name changes on a child petition to 8 CFR 204.2(d)(5). See <a href="/about/corrections#c-2026-12-10-i130-name-change">corrections</a>.</p>
 
           <a href="/guide/i130" class="back-link">← Back to I-130 filing guide</a>
         </div>

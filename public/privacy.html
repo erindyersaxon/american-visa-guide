@@ -21,6 +21,12 @@
       .privacy-subtitle { font-size: var(--size-sm); color: var(--color-text-muted); }
       .privacy-intro { font-size: var(--size-base); color: var(--color-text); line-height: var(--line-lg); margin-bottom: var(--space-8); }
       .privacy-section { margin-bottom: var(--space-12); }
+      .toc.otp { background: var(--color-card); border: 1px solid var(--color-border); border-radius: 8px; padding: 16px 20px; margin: 0 0 40px; }
+      .otp__hd { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--color-ink); }
+      .otp ol { margin: 0; padding-left: 1.2rem; columns: 2 15rem; column-gap: 2rem; }
+      .otp li { margin: 0 0 6px; font-size: 15px; line-height: 1.4; break-inside: avoid; }
+      .otp.otp a { color: var(--color-ink); font-weight: normal; text-decoration: underline; text-underline-offset: 2px; }
+      @media print { .toc.otp { display: none; } }
       .privacy-section h2 { font-size: var(--size-xl); font-weight: var(--weight-semibold); color: var(--color-navy); margin-bottom: var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--color-border); }
       .privacy-section h3 { font-size: var(--size-lg); font-weight: var(--weight-semibold); color: var(--color-navy); margin-top: var(--space-6); margin-bottom: var(--space-3); }
       .privacy-section ol, .privacy-section ul { margin-left: var(--space-6); margin-bottom: var(--space-4); }
@@ -55,8 +61,22 @@
             <p><strong>americanvisaguide.com</strong> is a community resource operated independently by Erin, from the United States. For any data rights request, contact the email address below. This privacy policy explains how we collect, use, and protect your data.</p>
           </div>
 
+          <nav class="toc otp" aria-labelledby="otp-hd">
+            <p class="otp__hd" id="otp-hd">On this page</p>
+            <ol>
+              <li><a href="#collect">What data we collect</a></li>
+              <li><a href="#lawful-basis">Why we can use your data</a></li>
+              <li><a href="#storage">Where your data is stored</a></li>
+              <li><a href="#your-rights">Your privacy rights (UK GDPR)</a></li>
+              <li><a href="#retention">Data retention</a></li>
+              <li><a href="#third-parties">Third-party services</a></li>
+              <li><a href="#contact">Contact us</a></li>
+              <li><a href="#page-history">Changes to this policy</a></li>
+            </ol>
+          </nav>
+
           <section class="privacy-section">
-            <h2>What data we collect</h2>
+            <h2 id="collect">What data we collect</h2>
 
             <h3>1. Timeline submissions via FillOut</h3>
             <p>When you submit your visa timeline via the FillOut form, you provide:</p>
@@ -95,17 +115,17 @@
           </section>
 
           <section class="privacy-section">
-            <h2>Why we can use your data</h2>
+            <h2 id="lawful-basis">Why we can use your data</h2>
             <p>Under UK GDPR, we rely on your <strong>consent</strong>: you choose to submit your timeline, to email us, and to say yes to analytics in the cookie banner. You can withdraw consent at any time by asking us to delete your submission or by changing your <a href="#cookies">cookie settings</a>. Withdrawing doesn&rsquo;t affect what we did before you asked.</p>
           </section>
 
           <section class="privacy-section" id="where">
-            <h2>Where your data is stored</h2>
+            <h2 id="storage">Where your data is stored</h2>
             <p>This site is run from the United States, and the services it uses store data there. Timeline submissions are held in a Supabase database in the US (Oregon). FillOut, Microsoft Clarity, Vercel, Google and Ko-fi may also process data in the US. If you are in the UK, this means your data is transferred to the US. Each provider protects it under its own data protection terms, which you can read through the links under <a href="#third-parties">Third-party services</a>.</p>
           </section>
 
           <section class="privacy-section">
-            <h2>Your privacy rights (UK GDPR)</h2>
+            <h2 id="your-rights">Your privacy rights (UK GDPR)</h2>
             <p>Under UK GDPR, you have the following rights:</p>
             <ul>
               <li><strong>Right to access:</strong> You can request a copy of the personal data we hold about you</li>
@@ -117,7 +137,7 @@
           </section>
 
           <section class="privacy-section">
-            <h2>Data retention</h2>
+            <h2 id="retention">Data retention</h2>
             <p>We keep timeline submissions for as long as we publish the community statistics, because removing old cases would change the figures. Email addresses given in the form are kept with the submission and removed when you ask. If you request deletion, we remove your submission and recalculate the statistics on this site. Published Zenodo snapshots stay as they are, and your data leaves every snapshot we publish after your request. Those snapshots hold no names or individual timelines.</p>
             <p>Browser-stored worksheet data is deleted by your browser when you close the tab (the DS-260 and I-864 worksheets also clear on refresh). We never receive it.</p>
             <p>Emails are kept only as long as we need them to deal with your message, and attachments are deleted once it is dealt with.</p>
@@ -138,7 +158,7 @@
           </section>
 
           <section class="privacy-section">
-            <h2>Contact us</h2>
+            <h2 id="contact">Contact us</h2>
             <div class="contact-info">
               <strong>For privacy concerns or to exercise your rights:</strong>
               <p>Email: <a href="mailto:AmericanVisaGuideInfo@gmail.com">AmericanVisaGuideInfo<wbr>@gmail.com</a></p>
@@ -148,6 +168,7 @@
           <section class="privacy-section">
             <h2 id="page-history">Changes to this policy</h2>
             <p>We may update this privacy policy from time to time. The "Last updated" date at the top of this page indicates when the policy was last changed. We encourage you to review this policy periodically.</p>
+            <p>10 December 2026, later: an &ldquo;On this page&rdquo; list at the top links to each section. The policy itself is unchanged.</p>
             <p>10 December 2026: we added the two tools that keep your progress in local storage, the interview question bank and the naturalization checklist.</p>
           </section>
         </div>

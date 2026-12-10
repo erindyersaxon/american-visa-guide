@@ -325,7 +325,7 @@ test('stepchild example cites the stepchild rule and links the petitions', () =>
   assert.match(step, /8 CFR 204\.2\(a\)\(4\)/);
   assert.match(step, /receipt notice for Sarah/);
   assert.match(step, /FAMILY UNIT EVIDENCE/);
-  assert.doesNotMatch(step, /labelled|certified copies/);
+  assert.doesNotMatch(step, /\blabelled\b|certified copies/);
   assert.match(step, /<link rel="canonical" href="https:\/\/www\.americanvisaguide\.com\/tools\/relationship-evidence\/stepchild-example">/);
 });
 
@@ -364,7 +364,7 @@ test('adopted child example cites the custody, residence and Hague rules', () =>
   for (const cite of ['8 CFR 204.2(d)(2)(vii)(A)', '8 CFR 204.2(d)(2)(vii)(B)', '8 CFR 204.2(d)(2)(vii)(C)', '8 CFR 204.2(d)(2)(vii)(D)&ndash;(F)', '8 CFR 204.2(d)(2)(vii)(E)']) assert.ok(adopt.includes(cite), cite);
   assert.match(adopt, /volume-5-part-e-chapter-3/);
   assert.match(adopt, /notarized custody affidavit would not count/);
-  assert.doesNotMatch(adopt, /labelled|certified copies/);
+  assert.doesNotMatch(adopt, /\blabelled\b|certified copies/);
   assert.match(adopt, /<link rel="canonical" href="https:\/\/www\.americanvisaguide\.com\/tools\/relationship-evidence\/adopted-child-example">/);
 });
 
