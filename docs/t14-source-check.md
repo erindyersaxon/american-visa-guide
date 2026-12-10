@@ -379,3 +379,44 @@ Erin approved IH1, RE1, RE2, RE3 and AS2. For WI1 she kept the practical point: 
 - No corrections entries: every change narrows, labels or adds a source; none fixes a wrong fact.
 - The five edited pages have a page history line and a "What changed" link.
 - The 13 pages show "Last reviewed 10 December 2026" and leave `NO_REVIEW_DATE_YET`. None had a date line before.
+
+## Batch 5a: the data hub and member-data pages (checked 10 December 2026)
+
+Pages: `/data`, `/data/methodology`, `/data/how-long`, `/data/interviews`, `/data/interview-letters`, `/data/wait-times`. Snapshot pages draw their charts from the 9 December 2026 snapshot, which matches the Zenodo release of that date (version 25014171, 261 members).
+
+### Confirmed
+
+- **Hub:** London last sent letters on 14 July 2026, for DQ dates up to 14 April 2026 (`interview_letter_drops.csv`).
+- **Wait times:**
+  - NVC on 7 December 2026: document review at 24 September (74 days), case creation at 2 November (35 days), Public Inquiry Forms at 1 December (`nvc_timeframes.csv`). "About 11 weeks" to DQ fits 74 days.
+  - 148 days from the 14 July drop to the snapshot, longer than any earlier gap (the longest was 45 days).
+  - Track My Visa's weekly moves out of Received, "0–6 in September to 22 and 19 in early November", match its blog post of 16 November 2026.
+- **How long:**
+  - 786,723 immediate-relative I-130s pending at the end of June 2026 (`ir_quarterly.csv`, FY26 Q3).
+  - 23.8 months is that queue at the April–June decision rate (82,636 approved plus 16,661 denied).
+  - The arithmetic holds:
+    - 6 March 2025 is 21.1 months before 10 December 2026.
+    - Clearing 21 months of filings in 13 months is 1.6 times the filing rate.
+    - At half the filing rate the queue takes 42 months.
+    - DQ 14 April 2026 is almost 8 months back.
+  - The 6-month medical and 12-month ACRO lines match the rest of the site.
+- **Interviews:** the pause dates (21 January to 21 August 2026) match the pause glossary.
+- **Methodology:** the NCHS data presentation standards for proportions (Parker et al., 2017, Series 2 No. 175) use 30 as the minimum sample size.
+
+### Fixes to approve
+
+**WT1 (date):** wait-times says "Updated 7 December 2026. NVC figures as of 30 November 2026." The NVC figures in the row above are the 7 December ones. Proposed: "NVC figures as of 7 December 2026."
+
+**ME1 (overstated, update):** methodology says the 30-case flag "follows the minimum sample size" in the NCHS standards. NCHS suppresses estimates below 30; the site shows them with a flag and hides them only below 10. Proposed: "The 30-case mark comes from the National Center for Health Statistics standards for proportions, which hide estimates based on fewer than 30 cases ([Parker et al., 2017](https://www.cdc.gov/nchs/data/series/sr_02/sr02_175.pdf)). We show them with a flag instead. The 10-case floor is our own."
+
+**DL1 (format):** none of the six pages has the standard date line. `/data/how-long` shows "Reviewed <time>" in its own style, methodology says "Last reviewed 3 December 2026" in plain text, and the three snapshot pages show only "Snapshot taken". Proposed: the standard line under each H1, keeping "Snapshot taken" where it is.
+
+### For Erin
+
+**HL1 (Track My Visa source):** `/data/how-long` and `/data/wait-times` say USCIS reached priority dates around 6 March 2025 "according to Track My Visa", citing "its front-of-line report of 19 November 2026" and linking to the trackmyvisa.com homepage. Track My Visa's blog post of 16 November puts the front of the line at 25 February 2025, and I can't find a 19 November report on the site. If the 6 March date came from a post in the Track My Visa Discord, CLAUDE.md asks for it to read as a member post, for example "members in the Track My Visa Discord reported approvals for petitions filed around 6 March 2025 (19 November 2026)". Where did it come from?
+
+### Not checked
+
+- `/data/how-long` member figures not in the Zenodo snapshot: "about 19 DQs a month from September 2025 to March 2026, and only 14 in total from April to November", and the 10-to-27-day median document review for DQs in January to March 2026. They come from the live member data, which I can't reach from here.
+- USCIS's field-office figure of 29.5 months for 8 in 10 cases on 25 November 2026 (uscis.gov refuses this session).
+- London rebooking canceled interviews into January 2027.
