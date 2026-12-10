@@ -31,7 +31,30 @@
     return daysBetween(parse(String(iso).slice(0, 10)), today);
   }
 
-  function statusLine(drops, stats, today) {
+  /* While HOLD is set, the page shows no next-drop estimate and no DQ range.
+     Erin set it on 10 December 2026: two letters reported on 7 December
+     are too few to show which DQ dates the drop reached, and re-interviews
+     and other backlogs make the next drop impossible to estimate. Set HOLD
+     to null to go back to the window states. */
+  const HOLD = {
+    from: '2026-12-07',
+    note: 'Two applicants reported London interview letters sent on 7 December 2026.',
+  };
+  const NO_ESTIMATE = "We can't estimate the next drop yet.";
+
+  function heldLine(drops, today, hold) {
+    const last = (drops || [])[0];
+    const lastDate = parse(last && last.drop_date);
+    if (lastDate && lastDate >= parse(hold.from)) {
+      const n = daysBetween(lastDate, today);
+      if (n <= 7) return { lead: 'New interview letters went out on ' + long(lastDate) + '.', rest: NO_ESTIMATE };
+      return { lead: NO_ESTIMATE, rest: 'London last sent letters on ' + long(lastDate) + ', ' + n + (n === 1 ? ' day ago.' : ' days ago.') };
+    }
+    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The drop before that was on ' + long(lastDate) + '.' : '') };
+  }
+
+  function statusLine(drops, stats, today, hold) {
+    if (hold) return heldLine(drops, today, hold);
     const s = stats || {};
     const last = (drops || [])[0];
     const lastDate = parse(last && last.drop_date);
@@ -74,6 +97,6 @@
     return { lead: 'No letters expected yet.', rest: expect ? ago + ' ' + expect : ago };
   }
 
-  if (typeof module !== 'undefined' && module.exports) module.exports = { statusLine, daysSince };
-  if (typeof window !== 'undefined') window.AVGDataStatus = { statusLine, daysSince };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { statusLine, daysSince, HOLD };
+  if (typeof window !== 'undefined') window.AVGDataStatus = { statusLine, daysSince, HOLD };
 })();

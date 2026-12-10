@@ -128,7 +128,7 @@
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 30 November – 7 December. First interview letters reported since July",
       "url": "",
-      "note": "Two applicants reported interview letters sent on 7 December, the first reported since July: an IR-1 applicant on Reddit, and a member in the [Track My Visa](https://trackmyvisa.com/) Discord whose case moved to London (member-reported, 1 case). Booking is otherwise still very hard. These are applicant reports, not an embassy announcement. Re-interview dates reported to us now run to March 2027.",
+      "note": "Two applicants reported interview letters sent on 7 December, the first reported since July: an IR-1 applicant on Reddit, and a member in the [Track My Visa](https://trackmyvisa.com/) Discord whose case moved to London (member-reported, 1 case). Booking is otherwise still very hard. These are applicant reports, not an embassy announcement. Re-interview dates applicants reported now run to March 2027.",
       "period": {
         "from": "2026-11-30",
         "to": "2026-12-07"
@@ -140,7 +140,7 @@
         },
         {
           "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. Two applicants told us of re-interview dates. One, interviewed on 19 August and told verbally they were approved, waited months with the embassy holding their passport; on 3 December London set a re-interview for 23 February 2027, by which time their medical will have expired, so they must redo it. The other, refused under 221(g) for a joint sponsor at a 12 August interview, has a second interview on 4 March 2027."
+          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told us by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
         },
         {
           "label": "Outcomes",
