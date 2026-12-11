@@ -56,3 +56,11 @@ test('every footnote reference has a note, and notes cite primary sources', () =
   const ALLOWED = /^https:\/\/([a-z0-9-]+\.)*(state\.gov|uscis\.gov|usembassy\.gov|uscode\.house\.gov|ecfr\.gov|govinfo\.gov|federalregister\.gov|acro\.police\.uk|gov\.uk|irs\.gov|cbp\.gov|trackmyvisa\.com)\//;
   for (const href of externalLinks(notes(page))) assert.match(href, ALLOWED, href);
 });
+
+test('while-you-wait keeps the anchor and points to the new page', () => {
+  const w = read('guide/i130/while-you-wait.html');
+  assert.match(w, /id="visiting-while-pending"/);
+  assert.match(w, /href="\/guide\/i130\/before-you-file#visitor-visa"/);
+  assert.doesNotMatch(w, /Already in the US on a student or work visa/);
+  assert.doesNotMatch(w, /In members' experience, most applicants/);
+});
