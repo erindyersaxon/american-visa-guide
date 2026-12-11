@@ -1,48 +1,52 @@
 {
-  "lastRun": "2026-12-10T23:21:03.717Z",
+  "lastRun": "2026-12-11T23:50:57.300Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
       "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 0,
-      "queued": 0
+      "queued": 0,
+      "lastError": "HTTP 503",
+      "lastErrorAt": "2026-12-11T23:50:57.300Z"
     },
     "gnews-family": {
       "lastOk": "2026-12-10T23:21:03.717Z",
       "fetched": 61,
-      "queued": 0
+      "queued": 0,
+      "lastError": "HTTP 429",
+      "lastErrorAt": "2026-12-11T23:50:57.300Z"
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 30,
-      "queued": 6
+      "queued": 2
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +56,28 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-11T23:50:57.300Z",
       "fetched": 20,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "cf9addec0e",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-10",
+      "title": "CLINIC v. Rubio: ORDER: Defendants response to the motion for a temporary restraining order, ECF No. 155, shall be due by 5:00 pm on Saturday, December…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-158",
+      "summary": "ORDER: Defendants response to the motion for a temporary restraining order, ECF No. 155, shall be due by 5:00 pm on Saturday, December 12, 2026. Plaintiffs reply shall be due by Sunday, December 13, 2026 at 3:00 p.m. The parties shall appear via TEAMS for a hearing on the TRO application on Monday, December 14, 2026, at 12:00 p.m. (Meeting ID: 280 648 672 418 388 2; Passcode: fV97bJ6g). Members of",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-11T23:50:57.300Z"
+    },
     {
       "id": "adc3318dbc",
       "status": "pending",
@@ -169,6 +189,22 @@
       ],
       "score": 3,
       "foundAt": "2026-12-10T23:21:03.717Z"
+    },
+    {
+      "id": "3fd714ca59",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-09",
+      "title": "CLINIC v. Rubio: CONSENT MOTION for Joinder . Document filed by African Communities Together, Cesar Andred Aguirre, Wael Ali, Lina Margarita Angulo…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-151",
+      "summary": "CONSENT MOTION for Joinder . Document filed by African Communities Together, Cesar Andred Aguirre, Wael Ali, Lina Margarita Angulo Penaranda, Juan David Buitrago Cagua, Catholic Legal Immigration Network, Inc., Angela Duro, Maru Mahmud Hassen, Munthaz Mahmud Hassen, Timolyn Ebony Carneja Holt, Sabah Kalsoom Javaid, Salman Hossain Khan, Agnes Kyeremaa, Alessandra Marques Lima, Yessica Linares, Fern",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-11T23:50:57.300Z"
     },
     {
       "id": "11d1f4b5f3",
