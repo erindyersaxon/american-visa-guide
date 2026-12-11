@@ -76,17 +76,25 @@ test('stage pages keep their checks inside the action list', () => {
   }
 });
 
-// Short action lists (11 December 2026): the first task comes straight after
-// the header, the summary has no "Do this first", and items stay short.
-test('stage pages lead with a short action list', async () => {
+// Action lists (11 December 2026): one line near the top counts the tasks and
+// links to the list, which sits after the page text in one <ol> per role.
+// No "Do this first", and items stay short.
+test('stage pages end with a short action list grouped by role', async () => {
   const { loadStages, STAGE_PAGES } = await import('../scripts/workbook/extract.mjs');
   const stages = loadStages(PUBLIC);
   STAGE_PAGES.forEach((p, i) => {
     const html = fs.readFileSync(path.join(PUBLIC, p.file), 'utf8');
     assert.doesNotMatch(html, /Do this first:/, `${p.url}: Do this first`);
+    const after = html.slice(html.indexOf('</header>'));
+    assert.match(after, /^<\/header>\s*<p class="action-jump"><a href="#action-list-title">Your action list<\/a>: (\d+) tasks/, `${p.url}: jump line`);
+    assert.equal(Number(after.match(/: (\d+) tasks/)[1]), stages[i].actions.length, `${p.url}: task count`);
     const at = html.indexOf('class="article-actions-section"');
-    const head = html.slice(html.lastIndexOf('</header>', at), at);
-    assert.doesNotMatch(head, /class="toc"|<h2\b/, `${p.url}: content before the action list`);
+    assert.ok(at > html.indexOf('id="stage-tools-title"'), `${p.url}: action list before the page text`);
+    const section = html.slice(at, html.indexOf('</section>', at));
+    for (const [, list] of section.matchAll(/<ol class="article-actions">([\s\S]*?)<\/ol>/g)) {
+      const roles = new Set([...list.matchAll(/class="role role--[a-z]+">([^<]+)</g)].map(m => m[1]));
+      assert.equal(roles.size, 1, `${p.url}: one role per group, got ${[...roles]}`);
+    }
     const words = stages[i].actions.reduce((n, t) => n + t.text.split(/\s+/).length, 0) / stages[i].actions.length;
     assert.ok(words <= 25, `${p.url}: ${words.toFixed(1)} words an item`);
   });

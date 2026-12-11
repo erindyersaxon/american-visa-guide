@@ -7,10 +7,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const read = f => fs.readFileSync(path.join(__dirname, '..', 'public/guide', f), 'utf8');
+// The Action list has one <ol> per role (11 December 2026), so it reads them all.
 const listAfter = (html, id) => {
   const i = html.indexOf(`id="${id}"`);
   assert.ok(i > 0, id);
   const from = html.slice(i);
+  if (id === 'action-list-title') {
+    const lists = from.slice(0, from.indexOf('</section>')).match(/<ol\b[\s\S]*?<\/ol>/g);
+    assert.ok(lists, `lists after ${id}`);
+    return lists.join('');
+  }
   const m = from.match(/<(ol|ul)\b[\s\S]*?<\/\1>/);
   assert.ok(m, `list after ${id}`);
   return m[0];

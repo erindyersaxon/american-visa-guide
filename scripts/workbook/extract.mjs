@@ -67,15 +67,15 @@ function itemsOf(listHtml, url) {
   });
 }
 
-// The first <ol> or <ul> after the heading with this id, inside the heading's
-// own <section>, so a missing list fails rather than borrowing the next section's.
-function listAfter(html, id, url) {
+// Since 11 December 2026 a stage's Action list is split into one <ol> per role
+// (Petitioner, Beneficiary, Either). Read every <ol> in the section, in page order.
+function actionsIn(html, id, url) {
   const at = html.indexOf(`id="${id}"`);
   if (at < 0) throw new Error(`${url}: no #${id}`);
   const end = html.indexOf('</section>', at);
-  const list = html.slice(at, end < 0 ? undefined : end).match(/<(ol|ul)\b[^>]*>([\s\S]*?)<\/\1>/);
-  if (!list) throw new Error(`${url}: no list in the #${id} section`);
-  const items = itemsOf(list[2], url);
+  const lists = [...html.slice(at, end < 0 ? undefined : end).matchAll(/<ol\b[^>]*>([\s\S]*?)<\/ol>/g)];
+  if (!lists.length) throw new Error(`${url}: no list in the #${id} section`);
+  const items = lists.flatMap(l => itemsOf(l[1], url));
   if (!items.length) throw new Error(`${url}: empty list after #${id}`);
   return items;
 }
@@ -88,7 +88,7 @@ export function extractStage(source, url) {
   return {
     title: htmlToText(h1[1]),
     url,
-    actions: listAfter(html, 'action-list-title', url),
+    actions: actionsIn(html, 'action-list-title', url),
   };
 }
 

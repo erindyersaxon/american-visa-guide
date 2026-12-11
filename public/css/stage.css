@@ -746,6 +746,19 @@
   .guide-article .stage-verify .checklist li > .topic { display: inline; margin: 0 8px 0 0; }
   .guide-article .article-actions li:has(> .topic) { padding: 2px 8px 2px 10px; }
   .topic-key { font-size: 16px; margin: 0 0 12px; }
+  /* Since 11 Dec 2026 the action list sits at the foot of the page, one list
+     per role, with a one-line link near the top that counts the tasks. */
+  .action-jump { font-size: 16px; margin: 0 0 20px; }
+  .action-jump a { font-weight: 700; }
+  .guide-article .article-actions-section { margin: 40px 0 32px; }
+  .guide-article .stage-content .article-actions-section h2 { margin: 0 0 8px; }
+  .guide-article .article-actions-section > h3 {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 20px 0 8px;
+  }
   .topic-key .topic { display: inline; margin: 0; }
   /* A condition that applies to some readers, led by the condition in bold */
   .topic-more { margin: 6px 0 0; }
