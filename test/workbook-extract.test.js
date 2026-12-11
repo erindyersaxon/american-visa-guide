@@ -56,13 +56,13 @@ test('repeated tasks and stage pointers are marked to skip', async () => {
   const { loadStages } = await load();
   const skipped = loadStages(PUBLIC).flatMap(s => s.actions.filter(t => t.skip).map(t => [s.url, t.text]));
   const expected = [
-    ['/guide/waiting', 'If the US tax filing deadline has passed'],
+    ['/guide/waiting', 'US tax deadline passed since DQ?'],
     ['/guide/waiting', 'When the IL arrives, go to Stage 4'],
     ['/guide/interview', 'As soon as your letter arrives, enter the date'],
-    ['/guide/interview', 'Public charge: At least five working days before'],
+    ['/guide/interview', 'Public charge: Five working days before'],
     ['/guide/interview', 'After the interview, go to Stage 7'],
-    ['/guide/after-interview', 'Plan your travel.'],
-    ['/guide/us-entry', 'Have health cover from the day you land.'],
+    ['/guide/after-interview', 'Plan travel:'],
+    ['/guide/us-entry', 'Have health cover from the day you land;'],
     ['/guide/us-entry', 'Pay the $235 USCIS Immigrant Fee'],
   ];
   assert.equal(skipped.length, expected.length, JSON.stringify(skipped));

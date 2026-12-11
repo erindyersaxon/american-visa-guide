@@ -75,3 +75,19 @@ test('stage pages keep their checks inside the action list', () => {
     assert.ok(start > 0 && start < at && at < html.indexOf('</section>', start), `${s}: checks outside the action list`);
   }
 });
+
+// Short action lists (11 December 2026): the first task comes straight after
+// the header, the summary has no "Do this first", and items stay short.
+test('stage pages lead with a short action list', async () => {
+  const { loadStages, STAGE_PAGES } = await import('../scripts/workbook/extract.mjs');
+  const stages = loadStages(PUBLIC);
+  STAGE_PAGES.forEach((p, i) => {
+    const html = fs.readFileSync(path.join(PUBLIC, p.file), 'utf8');
+    assert.doesNotMatch(html, /Do this first:/, `${p.url}: Do this first`);
+    const at = html.indexOf('class="article-actions-section"');
+    const head = html.slice(html.lastIndexOf('</header>', at), at);
+    assert.doesNotMatch(head, /class="toc"|<h2\b/, `${p.url}: content before the action list`);
+    const words = stages[i].actions.reduce((n, t) => n + t.text.split(/\s+/).length, 0) / stages[i].actions.length;
+    assert.ok(words <= 25, `${p.url}: ${words.toFixed(1)} words an item`);
+  });
+});
