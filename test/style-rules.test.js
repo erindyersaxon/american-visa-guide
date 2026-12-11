@@ -151,6 +151,37 @@ function copyBreak(p) {
 holdsRule('(h) copy rules: paragraph length, pointers, openers, Please, bold', content,
   copyBreak, []);
 
+// (i) On a phone, stage.css shows a table row as a block with each cell under
+// its column name, so the table never scrolls sideways. Every body cell needs
+// a data-label, except a row's first cell when it is the row's title. Fee
+// tables, wrap-table (short tables that fit a phone) and the hub table keep
+// their own layouts. Added 11 December 2026.
+function unlabelledCell(p) {
+  if (!/stage\.css/.test(p.html)) return null;
+  for (const t of p.main.match(/<table\b[\s\S]*?<\/table>/g) || []) {
+    if (/^<table[^>]*\b(?:fee-table|wrap-table|hub-toc-table)\b/.test(t)) continue;
+    const body = (t.match(/<tbody\b[\s\S]*?<\/tbody>/) || [''])[0];
+    for (const row of body.match(/<tr\b[\s\S]*?<\/tr>/g) || []) {
+      const cells = [...row.matchAll(/<(td|th)\b([^>]*)>/g)];
+      const bad = cells.slice(1).find((c) => c[1] === 'td' && !/data-label="[^"]+"/.test(c[2]));
+      if (bad) return `a table cell without data-label: ${row.replace(/\s+/g, ' ').slice(0, 80)}`;
+    }
+  }
+  return null;
+}
+holdsRule('(i) tables on stage pages stack on a phone: every cell has a data-label', content,
+  unlabelledCell, []);
+test('(i) the N-400 calculator labels its table cells', () => {
+  const js = fs.readFileSync(path.join(PUB, 'js', 'n400-calculator.js'), 'utf8');
+  assert.match(js, /data-label="What it is for"/);
+  assert.match(js, /data-label="Fee"/);
+});
+test('(i) stage.css stacks tables on a phone instead of a scroll box', () => {
+  const css = fs.readFileSync(path.join(PUB, 'css', 'stage.css'), 'utf8');
+  assert.doesNotMatch(css, /table \{\s*display: block;\s*overflow-x: auto;/);
+  assert.match(css, /td\[data-label\]::before \{\s*content: attr\(data-label\)/);
+});
+
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
     assert.ok(p.main, `${p.rel}: no <main>`);

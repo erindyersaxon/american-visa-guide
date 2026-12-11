@@ -20,6 +20,7 @@ One UK applicant, on a phone, with one question about one stage of their own cas
 | Left sidebar | `<body class="has-snav">`. Readers switch between sibling pages, so the list stays in view. | Tools, data (D1) |
 | Article components | `<main class="… guide-article">`, a breadcrumb, then `<header class="article-header">` holding the H1 and the `page-dates` line. Load `guide-article.css` before `readability.css`. | Every article page |
 | Related tools | Add the page to `RELATED_TOOLS` in `public/js/section-nav.js`. | Every rail page |
+| Tables on a phone | Below 600px wide, `stage.css` shows each row as a block, every cell under its column name. Give each body cell `data-label="<column heading>"`; leave it off a row's first cell when that cell is the row's title, which then reads bold. A short table that fits a phone takes `class="wrap-table"` and stays a table. Never a sideways scroll box. **(test)** | Every page that loads `stage.css` |
 | On this page | The rail builds it from the page's H2s, or from a `div.toc` if the page has one. Give a page with no rail a `div.toc` once it passes 1,500 words (H3). | Every page |
 
 Put styles in a stylesheet, never in a `style` attribute. When only one section uses a component, it goes in that section's stylesheet (`public-charge.css` is the model). Every change to a file in `/css` or `/js` needs a new `?v=` on every page that loads it, because Vercel serves those folders as immutable.
