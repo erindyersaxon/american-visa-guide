@@ -47,35 +47,43 @@ export function htmlToText(html) {
 const POINTER = /([.!?])\s+(?:(?:See|The steps are (?:in|under))\s+)?<a\b[^>]*>[\s\S]*?<\/a>\s*\.\s*$/;
 
 const ROLE = /^\s*<span class="role role--(petitioner|beneficiary|either)">[\s\S]*?<\/span><\/span>\s*/;
-// A topic tag ("Domicile", "Public charge") may come before the role tag.
+// A topic tag ("Domicile", "Public charge") follows the role tag (since
+// 11 December 2026; before that it came first, which is still read).
 const TOPIC = /^\s*<span class="topic">([\s\S]*?)<span class="sr-only">,<\/span><\/span>\s*/;
 
 function itemsOf(listHtml, url) {
   const items = [...listHtml.matchAll(/<li\b([^>]*)>([\s\S]*?)<\/li>/g)];
   return items.map(([, attrs, raw]) => {
-    const topicTag = raw.match(TOPIC);
-    // An expandable line reads as "Summary: detail" in the workbook.
-    const inner = (topicTag ? raw.slice(topicTag[0].length) : raw).replace(/<\/summary>/g, ': </summary>');
-    const role = inner.match(ROLE);
-    if (!role) throw new Error(`${url}: item without a role tag: ${htmlToText(inner).slice(0, 60)}`);
+    let rest = raw;
+    let topicTag = rest.match(TOPIC);
+    if (topicTag) rest = rest.slice(topicTag[0].length);
+    const role = rest.match(ROLE);
+    if (!role) throw new Error(`${url}: item without a role tag: ${htmlToText(rest).slice(0, 60)}`);
+    rest = rest.slice(role[0].length);
+    if (!topicTag) {
+      topicTag = rest.match(TOPIC);
+      if (topicTag) rest = rest.slice(topicTag[0].length);
+    }
     const who = role[1][0].toUpperCase() + role[1].slice(1);
+    // An expandable line reads as "Summary: detail" in the workbook.
+    const body = rest.replace(/<\/summary>/g, ': </summary>');
     return {
       who,
-      text: (topicTag ? `${htmlToText(topicTag[1])}: ` : '') + htmlToText(inner.slice(role[0].length).replace(POINTER, '$1')),
+      text: (topicTag ? `${htmlToText(topicTag[1])}: ` : '') + htmlToText(body.replace(POINTER, '$1')),
       skip: /\bdata-workbook="skip"/.test(attrs),
     };
   });
 }
 
-// The first <ol> or <ul> after the heading with this id, inside the heading's
-// own <section>, so a missing list fails rather than borrowing the next section's.
-function listAfter(html, id, url) {
+// Since 11 December 2026 a stage's Action list is split into one <ol> per role
+// (Petitioner, Beneficiary, Either). Read every <ol> in the section, in page order.
+function actionsIn(html, id, url) {
   const at = html.indexOf(`id="${id}"`);
   if (at < 0) throw new Error(`${url}: no #${id}`);
   const end = html.indexOf('</section>', at);
-  const list = html.slice(at, end < 0 ? undefined : end).match(/<(ol|ul)\b[^>]*>([\s\S]*?)<\/\1>/);
-  if (!list) throw new Error(`${url}: no list in the #${id} section`);
-  const items = itemsOf(list[2], url);
+  const lists = [...html.slice(at, end < 0 ? undefined : end).matchAll(/<ol\b[^>]*>([\s\S]*?)<\/ol>/g)];
+  if (!lists.length) throw new Error(`${url}: no list in the #${id} section`);
+  const items = lists.flatMap(l => itemsOf(l[1], url));
   if (!items.length) throw new Error(`${url}: empty list after #${id}`);
   return items;
 }
@@ -88,7 +96,7 @@ export function extractStage(source, url) {
   return {
     title: htmlToText(h1[1]),
     url,
-    actions: listAfter(html, 'action-list-title', url),
+    actions: actionsIn(html, 'action-list-title', url),
   };
 }
 

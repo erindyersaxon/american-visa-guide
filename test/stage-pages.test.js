@@ -59,3 +59,43 @@ test('stage pages share one version of each stylesheet', () => {
     assert.ok([...versions][0], `${file}: missing ?v=`);
   }
 });
+
+// One list per stage page (11 December 2026): the "Before you move on" checks
+// close the Action list, inside its section, and never repeat at the foot of the page.
+test('stage pages keep their checks inside the action list', () => {
+  const STAGES = ['i130', 'delayed-i130', 'crba', 'nvc', 'waiting', 'interview-letter', 'medical', 'interview',
+    'after-interview', 'before-you-leave', 'us-entry'];
+  for (const s of STAGES) {
+    const html = fs.readFileSync(path.join(PUBLIC, `guide/${s}.html`), 'utf8');
+    assert.doesNotMatch(html, /<section class="stage-verify"/, `${s}: separate Before you move on section`);
+    assert.doesNotMatch(html, /href="#before-you-move-on-title"/, `${s}: contents link to the old section`);
+    const at = html.indexOf('id="before-you-move-on-title"');
+    if (at < 0) continue;
+    const start = html.indexOf('id="action-list-title"');
+    assert.ok(start > 0 && start < at && at < html.indexOf('</section>', start), `${s}: checks outside the action list`);
+  }
+});
+
+// Action lists (11 December 2026): one line near the top counts the tasks and
+// links to the list, which sits after the page text in one <ol> per role.
+// No "Do this first", and items stay short.
+test('stage pages end with a short action list grouped by role', async () => {
+  const { loadStages, STAGE_PAGES } = await import('../scripts/workbook/extract.mjs');
+  const stages = loadStages(PUBLIC);
+  STAGE_PAGES.forEach((p, i) => {
+    const html = fs.readFileSync(path.join(PUBLIC, p.file), 'utf8');
+    assert.doesNotMatch(html, /Do this first:/, `${p.url}: Do this first`);
+    const after = html.slice(html.indexOf('</header>'));
+    assert.match(after, /^<\/header>\s*<p class="action-jump"><a href="#action-list-title">Your action list<\/a>: (\d+) tasks/, `${p.url}: jump line`);
+    assert.equal(Number(after.match(/: (\d+) tasks/)[1]), stages[i].actions.length, `${p.url}: task count`);
+    const at = html.indexOf('class="article-actions-section"');
+    assert.ok(at > html.indexOf('id="stage-tools-title"'), `${p.url}: action list before the page text`);
+    const section = html.slice(at, html.indexOf('</section>', at));
+    for (const [, list] of section.matchAll(/<ol class="article-actions">([\s\S]*?)<\/ol>/g)) {
+      const roles = new Set([...list.matchAll(/class="role role--[a-z]+">([^<]+)</g)].map(m => m[1]));
+      assert.equal(roles.size, 1, `${p.url}: one role per group, got ${[...roles]}`);
+    }
+    const words = stages[i].actions.reduce((n, t) => n + t.text.split(/\s+/).length, 0) / stages[i].actions.length;
+    assert.ok(words <= 25, `${p.url}: ${words.toFixed(1)} words an item`);
+  });
+});

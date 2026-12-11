@@ -7,10 +7,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const read = f => fs.readFileSync(path.join(__dirname, '..', 'public/guide', f), 'utf8');
+// The Action list has one <ol> per role (11 December 2026), so it reads them all.
 const listAfter = (html, id) => {
   const i = html.indexOf(`id="${id}"`);
   assert.ok(i > 0, id);
   const from = html.slice(i);
+  if (id === 'action-list-title') {
+    const lists = from.slice(0, from.indexOf('</section>')).match(/<ol\b[\s\S]*?<\/ol>/g);
+    assert.ok(lists, `lists after ${id}`);
+    return lists.join('');
+  }
   const m = from.match(/<(ol|ul)\b[\s\S]*?<\/\1>/);
   assert.ok(m, `list after ${id}`);
   return m[0];
@@ -46,8 +52,8 @@ test('every stage 8 and 9 list item carries a role', () => {
   for (const html of [leave, entry]) {
     for (const id of ['action-list-title', 'before-you-move-on-title']) {
       for (const li of listAfter(html, id).match(/<li\b[\s\S]*?<\/li>/g)) {
-        // A topic tag ("Domicile", "Public charge") may come before the role tag.
-        assert.match(li, /^<li(?: data-workbook="skip")?>(?:<span class="topic">[^<]+<span class="sr-only">,<\/span><\/span> )?<span class="role role--(petitioner|beneficiary|either)">/, li.slice(0, 80));
+        // The role tag comes first; a topic tag ("Domicile", "Public charge") may follow it.
+        assert.match(li, /^<li(?: data-workbook="skip")?><span class="role role--(petitioner|beneficiary|either)">[^<]+<span class="sr-only">:<\/span><\/span>(?: <span class="topic">[^<]+<span class="sr-only">,<\/span><\/span>)? /, li.slice(0, 80));
       }
     }
   }

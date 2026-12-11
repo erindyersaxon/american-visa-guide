@@ -671,7 +671,8 @@
 
   .article-actions-section h2,
   .stage-docs h2,
-  .stage-verify h2 {
+  .stage-verify h2,
+  .stage-verify h3 {
     font-family: var(--font-ui);
     font-size: 14px;
     font-weight: 700;
@@ -712,10 +713,9 @@
   .stage-docs a { font-weight: 600; }
 
   /* Topic label: marks a task that belongs to a thread running through
-     every stage (domicile, public charge). The label sits on its own line
-     above the task, and a left stripe and light tint mark the whole item,
-     so the tagged tasks read as one thread while you scroll. The label is
-     text, so colour is never the only signal; capitals are display only. */
+     every stage (domicile, public charge). Since 11 Dec 2026 it sits inline
+     after the role tag, with no stripe or tint, so every role tag and list
+     number lines up. The label is text, so colour is never the only signal. */
   .topic {
     display: block;
     font-family: var(--font-ui);
@@ -726,25 +726,31 @@
     color: var(--text-secondary);
     margin: 0 0 2px;
   }
-  .guide-article .article-actions li:has(> .topic) {
-    border-left: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--color-ink) 3.5%, transparent);
-    border-radius: 0 6px 6px 0;
-    padding: 6px 10px 8px 12px;
-  }
-  .guide-article .stage-verify .checklist li:has(> .topic) {
-    border-left: 3px solid var(--accent);
-    background: color-mix(in srgb, var(--color-ink) 3.5%, transparent);
-    padding: 8px 10px 10px 34px;
-  }
-  .guide-article .stage-verify .checklist li:has(> .topic)::before { left: 10px; top: 8px; }
+  /* In a task or check, the label sits inline after the role tag */
+  .guide-article .article-actions li > .topic,
+  .guide-article .stage-verify .checklist li > .topic { display: inline; margin: 0 8px 0 0; }
   /* In the key sentence the labels sit inline, in the same style */
   .topic-key { font-size: 16px; margin: 0 0 12px; }
+  /* Since 11 Dec 2026 the action list sits at the foot of the page, one list
+     per role, with a one-line link near the top that counts the tasks. */
+  .action-jump { font-size: 16px; margin: 0 0 20px; }
+  .action-jump a { font-weight: 700; }
+  .guide-article .article-actions-section { margin: 40px 0 32px; }
+  .guide-article .stage-content .article-actions-section h2 { margin: 0 0 8px; }
+  .guide-article .article-actions-section > h3 {
+    font-family: var(--font-ui);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin: 20px 0 8px;
+  }
   .topic-key .topic { display: inline; margin: 0; }
   /* A condition that applies to some readers, led by the condition in bold */
   .topic-more { margin: 6px 0 0; }
 
   .stage-verify { margin: 8px 0 32px; }
+  /* Since 11 Dec 2026 the checks close the action list, in the same box */
+  .article-actions-section .stage-verify { margin: 20px 0 0; }
   .stage-verify .checklist { margin-top: 0; }
   /* Body size, so the 16px role tags sit level with the text */
   .stage-verify .checklist li,
