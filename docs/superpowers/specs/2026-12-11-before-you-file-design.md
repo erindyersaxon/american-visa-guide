@@ -1,6 +1,6 @@
 # Before you file the I-130: design
 
-Status: draft for Erin's approval, 11 December 2026.
+Status: draft for Erin's approval, 11 December 2026. Builder check done; all open questions answered.
 
 ## Intent
 
@@ -55,7 +55,7 @@ H1: "Before you file the I-130". Breadcrumb: Guide > USCIS / I-130. Lead answers
 
 Sections in this order (H2 wording is the builder's within the style guide; intent is fixed):
 
-1. **Plan for a long and uneven wait.** Current overall timeline figure with an as-of date, from the site's own data pages (`/data/how-long`, `/data/wait-times`), labelled member-reported with a case count per the methodology page. Links to those pages.
+1. **Plan for a long and uneven wait.** Quote AVG's estimate as it stands on `/data/how-long`: "about 28 to 38 months from filing the I-130 to the London embassy interview" (decided by Erin, 11 December 2026). Label it AVG's estimate, not member-reported data, with the date of that page's last review (10 December 2026 at the time of writing; use whatever date the page shows when the copy is written). Link to `/data/how-long` for how it is built and to `/data/wait-times`. If the figure on `/data/how-long` changes before this ships, use the new figure.
 2. **Past US immigration history.** Overstays, unlawful presence, earlier refusals and work on ESTA. The 3-year and 10-year bars and that filing does not lift them; the fix is a waiver or waiting the bar out, so speak to an attorney before filing. Source: INA 212(a)(9)(B), 9 FAM 302.11, and the travel.state.gov "Visa Denials" page, which states the 180-day/3-year and one-year/10-year bars, that misrepresentation under 212(a)(6)(C)(i) is permanent, and that immigrant visa waivers go on Form I-601 to USCIS and for some grounds need a US citizen or permanent resident spouse or parent who would suffer extreme hardship. Link to the I-601 mention on `while-you-wait`.
 3. **Police certificates: order the ones from other countries now.** Content:
    - Which countries need a certificate (current residence after 6 months, nationality, any country lived in for 12 months or more, any country of arrest). Summarise; link to `/guide/nvc/documents` for the full rules.
