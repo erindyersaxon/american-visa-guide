@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/css/tools.css?v=20261210t7b">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
-  <link rel="stylesheet" href="/css/relationship-evidence.css?v=20261210t7b">
+  <link rel="stylesheet" href="/css/relationship-evidence.css?v=20261211stk">
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
 <link rel="stylesheet" href="/css/readability.css?v=20261208white2">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261210t18">
@@ -31,7 +31,7 @@
 
   <header class="article-header">
   <h1>Relationship evidence <span>template</span></h1>
-  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-11">11 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
   <p class="article-lead" data-kind="parent">Lead with records made at the time: the birth certificate, then money transfers, school records and insurance naming the child. Then lay out photos and messages so an officer can read each one in seconds: who is in it, when, where, and what it shows.</p>
   <p class="article-lead" data-kind="sibling">Lay out the civil records that link you to your brother or sister: your US citizenship, both full birth certificates, and the marriage, divorce and name change records that connect them. Each one proves a single fact, so the officer can check the chain in minutes.</p>
   <p class="article-lead" data-kind="spouse">Lead with your financial and legal records: a lease, a joint bank account, a mortgage, and money transfers with what each one paid for. Then lay out your photos and message logs so an officer can read each one in seconds: who is in it, when, where, and what it shows.</p>
@@ -398,7 +398,7 @@
     <li><a href="https://fam.state.gov/fam/09FAM/09FAM010208.html" target="_blank" rel="noopener noreferrer">9 FAM 102.8: Family-based relationships</a>, the consular rules on which marriages qualify.</li>
   </ul>
 
-  <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: we split 12 long paragraphs and turned the six kinds of marriage evidence USCIS lists into a bulleted list. Three bold labels now end in a colon, and the lead-in to what each affidavit contains is now a plain sentence. This was wording only; the facts, figures and sources did not change. 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026: quotes from RFEs and NOIDs are labelled as member-reported, from RFEs and NOIDs members shared in 2026; the 8 CFR 103.2 text date moves to 1 December 2026.</p>
+  <p class="text-small text-muted article-reviewed" id="page-history">Page history: On 11 December 2026, the call log changed on a phone: each month now reads as a block, with every box under its column name, where before the table scrolled sideways. Nothing you enter changed, and printing still gives a table. 10 December 2026, copy pass: we split 12 long paragraphs and turned the six kinds of marriage evidence USCIS lists into a bulleted list. Three bold labels now end in a colon, and the lead-in to what each affidavit contains is now a plain sentence. This was wording only; the facts, figures and sources did not change. 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026: quotes from RFEs and NOIDs are labelled as member-reported, from RFEs and NOIDs members shared in 2026; the 8 CFR 103.2 text date moves to 1 December 2026.</p>
   <div class="article-return">
     <a href="/tools/checklist-i130" class="guide-return">&larr; Back to the I-130 checklist</a>
   </div>
@@ -635,7 +635,7 @@
         input.value = row[c] || '';
         var pv = el('div', { 'class': 'pv', text: input.value });
         input.addEventListener('input', function () { row[c] = input.value; pv.textContent = input.value; mark(); save(); });
-        tr.appendChild(el('td', null, [input, pv]));
+        tr.appendChild(el('td', { 'data-label': ['Month', 'App or carrier', 'Calls', 'Total time', 'Source attached'][j] }, [input, pv]));
       });
       mark();
       tbody.appendChild(tr);
