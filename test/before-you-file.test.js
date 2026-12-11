@@ -136,3 +136,17 @@ test('the police section follows the regulation and notes the UK page', () => {
 test('the visa section cites the State Department visas page', () => {
   assert.match(page, /href="https:\/\/www\.state\.gov\/visas"/);
 });
+
+// Correction, 11 December 2026: "No Trace" means no record (ACRO, Embassies and High Commissions).
+test('No Trace is described as no record, not as needing a court record', () => {
+  const s = text(section('police-certificates'));
+  assert.doesNotMatch(s, /"No Trace" or "No Live Trace"/);
+  assert.match(s, /"No Trace" means you have no convictions, cautions, final warnings or reprimands/);
+  assert.match(s, /"No Live Trace"/);
+  assert.match(s, /"Further Information Stepped Down"/);
+  assert.match(section('police-certificates'), /href="https:\/\/www\.acro\.police\.uk\/s\/acro-services\/police-certificates\/embassiesandhighcomissions"/);
+});
+
+test('the member-reported court line gives a full as-of date', () => {
+  assert.match(text(section('police-certificates')), /member-reported, 1 case, as of 11 December 2026/);
+});
