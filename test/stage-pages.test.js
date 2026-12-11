@@ -14,7 +14,7 @@ const allowlist = require('./fixtures/stage-inline-allowlist.json');
 const PAGES = ['guide.html', ...['after-interview', 'before-you-leave', 'crba', 'delayed-i130', 'i130',
   'interview-letter', 'interview', 'medical', 'nvc', 'us-entry', 'waiting',
   // Child pages split from Stage 1 and Stage 2 on 8 December 2026
-  'i130/evidence', 'i130/filing', 'i130/while-you-wait', 'i130/rfe', 'i130/petitioner-interview', 'i130/mistakes-and-denials',
+  'i130/before-you-file', 'i130/evidence', 'i130/filing', 'i130/while-you-wait', 'i130/rfe', 'i130/petitioner-interview', 'i130/mistakes-and-denials',
   'nvc/financial', 'nvc/documents', 'nvc/dq',
   // Child pages split from Stage 6 on 9 December 2026
   'interview/prepare', 'interview/questions', 'interview/on-the-day', 'interview/experiences',

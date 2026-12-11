@@ -39,6 +39,7 @@
           route: true,
           links: [
             { href: '/guide/i130', text: '1: USCIS / I-130' },
+            { href: '/guide/i130/before-you-file', text: 'Before you file', sub: true },
             { href: '/guide/i130/evidence', text: 'Evidence for your I-130', sub: true },
             { href: '/guide/i130/filing', text: 'Filing the I-130', sub: true },
             { href: '/guide/i130/while-you-wait', text: 'While USCIS reviews it', sub: true },
@@ -356,6 +357,7 @@
     // Guide
     '/guide': ['/tools/master-checklist', '/tools/workbook', '/data/how-long', '/tools/checklist-binder'],
     '/guide/i130': ['/tools/checklist-i130', '/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/case-data-reader'],
+    '/guide/i130/before-you-file': ['/tools/checklist-i130', '/tools/worksheet-i864', '/tools/worksheet-ds260'],
     '/guide/i130/rfe': ['/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/case-data-reader', '/tools/checklist-i130'],
     '/guide/i130/evidence': ['/tools/relationship-evidence', '/tools/relationship-evidence/example', '/tools/checklist-i130'],
     '/guide/i130/filing': ['/tools/checklist-i130', '/tools/relationship-evidence'],
