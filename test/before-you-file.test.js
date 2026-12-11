@@ -64,3 +64,9 @@ test('while-you-wait keeps the anchor and points to the new page', () => {
   assert.doesNotMatch(w, /Already in the US on a student or work visa/);
   assert.doesNotMatch(w, /In members' experience, most applicants/);
 });
+
+test('nvc/documents agrees: order other-country certificates before filing', () => {
+  const d = read('guide/nvc/documents.html');
+  assert.doesNotMatch(d, /near the end of the I-130 wait or early at NVC/);
+  assert.match(d, /href="\/guide\/i130\/before-you-file#police-certificates"/);
+});
