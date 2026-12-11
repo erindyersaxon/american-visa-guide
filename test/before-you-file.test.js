@@ -70,3 +70,11 @@ test('nvc/documents agrees: order other-country certificates before filing', () 
   assert.doesNotMatch(d, /near the end of the I-130 wait or early at NVC/);
   assert.match(d, /href="\/guide\/i130\/before-you-file#police-certificates"/);
 });
+
+test('the Stage 1 Action list links each pre-filing task to the new page', () => {
+  const s = read('guide/i130.html');
+  const list = s.match(/<section class="article-actions-section"[\s\S]*?<\/section>/)[0];
+  for (const id of ['police-certificates', 'visitor-visa', 'petitioner-taxes'])
+    assert.match(list, new RegExp(`href="/guide/i130/before-you-file#${id}"`), id);
+  assert.match(read('guide.html'), /href="\/guide\/i130\/before-you-file"/);
+});
