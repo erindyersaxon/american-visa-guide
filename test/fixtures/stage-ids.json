@@ -678,5 +678,12 @@
     "page-history",
     "footer-placeholder",
     "back-top"
+  ],
+  "guide/i130/before-you-file.html": [
+    "nav-placeholder",
+    "main-content",
+    "page-history",
+    "footer-placeholder",
+    "back-top"
   ]
 }

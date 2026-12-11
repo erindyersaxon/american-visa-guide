@@ -21,7 +21,7 @@ const MOVED = (() => {
 })();
 
 const CHILDREN = {
-  '/guide/i130': ['/guide/i130/evidence', '/guide/i130/filing', '/guide/i130/while-you-wait', '/guide/i130/rfe',
+  '/guide/i130': ['/guide/i130/before-you-file', '/guide/i130/evidence', '/guide/i130/filing', '/guide/i130/while-you-wait', '/guide/i130/rfe',
     '/guide/i130/petitioner-interview', '/guide/i130/mistakes-and-denials'],
   '/guide/nvc': ['/guide/nvc/financial', '/guide/nvc/documents', '/guide/nvc/dq'],
   '/guide/interview': ['/guide/interview/prepare', '/guide/interview/questions', '/guide/interview/on-the-day',
