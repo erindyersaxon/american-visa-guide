@@ -303,6 +303,7 @@ ol.footnotes li:target { background: var(--color-card); outline: 1px solid var(-
 .srail .srail-hd,
 .article-actions-section h2,
 .stage-docs h2,
-.stage-verify h2 {
+.stage-verify h2,
+.stage-verify h3 {
   letter-spacing: 0 !important;
 }

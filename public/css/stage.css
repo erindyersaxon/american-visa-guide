@@ -671,7 +671,8 @@
 
   .article-actions-section h2,
   .stage-docs h2,
-  .stage-verify h2 {
+  .stage-verify h2,
+  .stage-verify h3 {
     font-family: var(--font-ui);
     font-size: 14px;
     font-weight: 700;
@@ -745,6 +746,8 @@
   .topic-more { margin: 6px 0 0; }
 
   .stage-verify { margin: 8px 0 32px; }
+  /* Since 11 Dec 2026 the checks close the action list, in the same box */
+  .article-actions-section .stage-verify { margin: 20px 0 0; }
   .stage-verify .checklist { margin-top: 0; }
   /* Body size, so the 16px role tags sit level with the text */
   .stage-verify .checklist li,

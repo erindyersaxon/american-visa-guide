@@ -37,7 +37,7 @@ test('extractStage reads topic tags and expandable lines in an Action list', asy
 });
 
 test('every stage on the main path tags its domicile and public charge work', async () => {
-  // Stage 6 confirms earlier work, so its tags sit in Before you move on, not the Action list.
+  // Stage 6 confirms earlier work, so its tags sit in the Before you move on checks at the end of its Action list.
   const { STAGE_PAGES } = await load();
   const withTasks = STAGE_PAGES.filter(p => /class="topic"/.test(fs.readFileSync(path.join(PUBLIC, p.file), 'utf8'))).map(p => p.url);
   assert.deepEqual(withTasks, ['/guide/i130', '/guide/nvc', '/guide/waiting', '/guide/interview-letter', '/guide/medical',

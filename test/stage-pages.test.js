@@ -59,3 +59,19 @@ test('stage pages share one version of each stylesheet', () => {
     assert.ok([...versions][0], `${file}: missing ?v=`);
   }
 });
+
+// One list per stage page (11 December 2026): the "Before you move on" checks
+// close the Action list, inside its section, and never repeat at the foot of the page.
+test('stage pages keep their checks inside the action list', () => {
+  const STAGES = ['i130', 'delayed-i130', 'crba', 'nvc', 'waiting', 'interview-letter', 'medical', 'interview',
+    'after-interview', 'before-you-leave', 'us-entry'];
+  for (const s of STAGES) {
+    const html = fs.readFileSync(path.join(PUBLIC, `guide/${s}.html`), 'utf8');
+    assert.doesNotMatch(html, /<section class="stage-verify"/, `${s}: separate Before you move on section`);
+    assert.doesNotMatch(html, /href="#before-you-move-on-title"/, `${s}: contents link to the old section`);
+    const at = html.indexOf('id="before-you-move-on-title"');
+    if (at < 0) continue;
+    const start = html.indexOf('id="action-list-title"');
+    assert.ok(start > 0 && start < at && at < html.indexOf('</section>', start), `${s}: checks outside the action list`);
+  }
+});
