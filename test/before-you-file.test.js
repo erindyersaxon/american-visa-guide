@@ -117,3 +117,10 @@ test('the misrepresentation callout names a material fact', () => {
 test('the stepchild line is limited to US citizen petitioners', () => {
   assert.match(text(section('other-checks')), /US citizen petitioner/);
 });
+
+test('readers with a record keep ACRO under 6 months old at the interview', () => {
+  assert.match(text(section('police-certificates')), /6 months old/);
+});
+test('filing in London needs exceptional circumstances', () => {
+  assert.match(text(section('other-checks')), /online or on paper, or at the US Embassy in London if you qualify \(this needs exceptional circumstances\)/);
+});
