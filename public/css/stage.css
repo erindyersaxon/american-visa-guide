@@ -492,28 +492,40 @@
       padding: 8px 10px;
     }
 
-    table {
+    /* Prose tables: each row becomes a block, each cell under its column
+       name (data-label). A row title cell carries no label and reads bold.
+       Fee tables, wrap-table and the hub table keep their own layouts. */
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table),
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tbody,
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tr,
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) td,
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tbody th {
       display: block;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      white-space: nowrap;
+      width: auto;
+      white-space: normal;
     }
-
-    table thead {
-      display: table;
-      width: 100%;
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) thead { display: none; }
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tr {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
-
-    table tbody {
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tr:last-child { border-bottom: 0; }
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) td,
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) tbody th {
+      padding: 3px 12px;
+      text-align: left;
+      border: 0;
+      background: none !important;
+    }
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) td:not([data-label]) { font-weight: 700; }
+    table:not(.fee-table):not(.wrap-table):not(.hub-toc-table) td[data-label]::before {
+      content: attr(data-label);
       display: block;
-      max-height: 500px;
-      overflow-y: auto;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
     }
-
-    table tr {
-      display: table;
-      width: 100%;
-    }
+    .table-card:has(> table:not(.fee-table):not(.wrap-table):not(.hub-toc-table)) { overflow-x: visible; }
 
     /* Fee tables are two short columns: keep native table layout so the
        header and amount columns stay aligned on narrow screens. */
@@ -853,7 +865,7 @@
       background: var(--card-bg);
       overflow: hidden;
     }
-    /* Undo the generic ≤600px table rule (nowrap, scroll box, 500px tbody) */
+    /* The hub table keeps this layout: the generic phone rule skips it */
     .hub-toc-table { white-space: normal; overflow: visible; }
     .hub-toc-table tbody { max-height: none; overflow: visible; }
     .hub-toc-table tbody tr:nth-child(odd) > * { background: transparent; }

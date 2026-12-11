@@ -336,7 +336,7 @@
   function row(formName, what, kind, fee, href) {
     return '<tr><td><a href="' + href + '" target="_blank" rel="noopener noreferrer"><strong>' + formName + '</strong></a>' +
       (kind === 'req' ? '<span class="pill pill-req">Required</span>' : '<span class="pill pill-if">If applies</span>') +
-      '</td><td>' + what + '</td><td class="fee">' + fee + '</td></tr>';
+      '</td><td data-label="What it is for">' + what + '</td><td class="fee" data-label="Fee">' + fee + '</td></tr>';
   }
   function render(html) {
     const r = el('c-result');
