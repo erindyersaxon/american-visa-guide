@@ -56,7 +56,7 @@ H1: "Before you file the I-130". Breadcrumb: Guide > USCIS / I-130. Lead answers
 Sections in this order (H2 wording is the builder's within the style guide; intent is fixed):
 
 1. **Plan for a long and uneven wait.** Current overall timeline figure with an as-of date, from the site's own data pages (`/data/how-long`, `/data/wait-times`), labelled member-reported with a case count per the methodology page. Links to those pages.
-2. **Past US immigration history.** Overstays, unlawful presence, earlier refusals and work on ESTA. The 3-year and 10-year bars and that filing does not lift them; the fix is a waiver or waiting the bar out, so speak to an attorney before filing. Source: INA 212(a)(9)(B), 9 FAM 302.11. Link to the I-601 mention on `while-you-wait`.
+2. **Past US immigration history.** Overstays, unlawful presence, earlier refusals and work on ESTA. The 3-year and 10-year bars and that filing does not lift them; the fix is a waiver or waiting the bar out, so speak to an attorney before filing. Source: INA 212(a)(9)(B), 9 FAM 302.11, and the travel.state.gov "Visa Denials" page, which states the 180-day/3-year and one-year/10-year bars, that misrepresentation under 212(a)(6)(C)(i) is permanent, and that immigrant visa waivers go on Form I-601 to USCIS and for some grounds need a US citizen or permanent resident spouse or parent who would suffer extreme hardship. Link to the I-601 mention on `while-you-wait`.
 3. **Police certificates: order the ones from other countries now.** Content:
    - Which countries need a certificate (current residence after 6 months, nationality, any country lived in for 12 months or more, any country of arrest). Summarise; link to `/guide/nvc/documents` for the full rules.
    - Timing table, three rows:
@@ -66,7 +66,7 @@ Sections in this order (H2 wording is the builder's within the style guide; inte
    - Gap-year point: working holidays often run close to 12 months. Count the days.
    - The UK Rehabilitation of Offenders Act does not apply to US visas; cautions and spent convictions count.
    - Sources: State Department police certificate and court record guidance, UK reciprocity schedule, US Embassy London, ACRO service page, HMCTS guidance on records from closed courts, 9 FAM 302.3.
-4. **Get a visitor or student visa first, if you need one.** Moved from `while-you-wait`: who cannot use ESTA, the presumption of immigrant intent, the pending-petition FAM language, the members' 214(b) experience, refusal leading to ESTA denial, the H-1B/L/V exception. Keeps its existing sources and its member-reported wording.
+4. **Get a visitor or student visa first, if you need one.** Moved from `while-you-wait`: who cannot use ESTA, the presumption of immigrant intent, the pending-petition FAM language, refusal leading to ESTA denial, the H-1B/L/V exception. Keeps its existing sources. The line "In members' experience, most applicants who apply after filing get a 214(b) refusal" has no case count, so it does not move (decided 11 December 2026). The advice rests on State Department text instead: the FAM's pending-petition language the page already quotes, and the travel.state.gov "Visa Denials" page (214(b) means the applicant did not overcome the presumption of immigrant intent; ties such as job, home and family; no appeal; reapply only with significant changes in circumstances). Fetch the live page when writing; Erin supplied a PDF copy. List the dropped member claim in the hand-off as held back.
 5. **Decide where you will finish the process.** Moved from `while-you-wait`: adjusting in the US versus finishing through London, with the fee comparison and its as-of date.
 6. **Petitioner taxes and the I-864.** A US citizen petitioner living abroad needs the most recent federal tax return or transcript for the I-864; one who has not filed should start catching up now. Source: Form I-864 instructions, IRS guidance for US citizens abroad. Link to the I-864 worksheet and `/guide/nvc/financial`.
 7. **Two-year marriage timing.** Conditional residence (CR1, then the I-751) depends on whether the marriage is under two years old on the day of admission, not the filing date. Source: INA 216. Link to the naturalization paths page where it covers the I-751.
@@ -96,6 +96,10 @@ Sections in this order (H2 wording is the builder's within the style guide; inte
 ## Research before copy
 
 Each new claim (sections 2, 3, 6, 7 and the 8 one-liners not already sourced on the site) gets its primary source fetched and read before the copy goes in. A claim that does not hold up is dropped and listed for Erin. Already-sourced moved material keeps its sources; spot-check that the links still resolve.
+
+## Leads, not sources
+
+Erin supplied two law-firm pages (White & Associates "214(b) | Visarefusal" and Shane & Shane "What is a 214(b) Refusal?"). Per CLAUDE.md they are leads only and are not cited. One lead to check against a State Department source before use: White & Associates says the State Department in 2025 began requiring most nonimmigrant visa applicants to apply in their country of nationality or residence. If confirmed, it may merit one line in section 4 for readers who are not British but live in the UK. Otherwise leave it out.
 
 ## Left to the builder
 
