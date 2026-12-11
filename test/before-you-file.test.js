@@ -78,3 +78,42 @@ test('the Stage 1 Action list links each pre-filing task to the new page', () =>
     assert.match(list, new RegExp(`href="/guide/i130/before-you-file#${id}"`), id);
   assert.match(read('guide.html'), /href="\/guide\/i130\/before-you-file"/);
 });
+
+// Final review fixes, 11 December 2026
+test('meeting in person applies only to online or proxy marriages', () => {
+  const s = text(section('other-checks'));
+  assert.doesNotMatch(s, /meet in person after the ceremony\./);
+  assert.match(s, /married online or by proxy/);
+  assert.match(section('other-checks'), /href="\/guide\/i130\/evidence#proxy-marriage"/);
+});
+test('the wait figure says who it applies to', () => {
+  const s = text(section('wait'));
+  assert.match(s, /spouse of a US citizen/);
+  assert.match(s, /Visa Bulletin/);
+});
+test('the two-year section says most couples pass two years before entry', () => {
+  const s = section('two-year-marriage');
+  assert.match(s, /href="\/data\/how-long"/);
+  assert.match(text(s), /second anniversary passes before you enter/);
+});
+test('the ESTA list starts with Visa Waiver Program nationality', () => {
+  const s = section('visitor-visa');
+  const first = s.match(/<ul>\s*<li>([\s\S]*?)<\/li>/)[1];
+  assert.match(first, /Visa Waiver Program country/);
+  assert.match(s, /href="https:\/\/travel\.state\.gov\/content\/travel\/en\/us-visas\/tourism-visit\/visa-waiver-program\.html"/);
+});
+test('waiting.html points visa readers to the new page without the dropped member claim', () => {
+  const w = read('guide/waiting.html');
+  assert.doesNotMatch(w, /members report most applications are refused/);
+  assert.match(w, /href="\/guide\/i130\/before-you-file#visitor-visa"/);
+});
+test('New Zealand is not described as a postal form ordered before filing', () => {
+  assert.doesNotMatch(section('police-certificates'), /postal form/);
+  assert.match(text(section('police-certificates')), /case number/);
+});
+test('the misrepresentation callout names a material fact', () => {
+  assert.match(text(section('immigration-history')), /material fact/);
+});
+test('the stepchild line is limited to US citizen petitioners', () => {
+  assert.match(text(section('other-checks')), /US citizen petitioner/);
+});
