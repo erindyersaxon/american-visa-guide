@@ -85,3 +85,15 @@ body[data-ev-kind="parent"] [data-kind="spouse"], body[data-ev-kind="sibling"] [
   .aff-print { display: block; }
   #aff-section .print-head { display: none; }
 }
+
+/* Phones: the call log shows each month as a block, every box under its
+   column name, so it no longer scrolls sideways. Print keeps the table. */
+@media screen and (max-width: 640px) {
+  .calls-wrap { overflow-x: visible; }
+  .calls { min-width: 0; }
+  .calls, .calls tbody, .calls tr, .calls td { display: block; width: auto; }
+  .calls thead { display: none; }
+  .calls tr { border: 1px solid var(--line); border-radius: 0.25rem; padding: 0.5rem 0.75rem; margin-bottom: 0.75rem; }
+  .calls td { border: none; padding: 0.25rem 0; }
+  .calls td::before { content: attr(data-label); display: block; font-family: var(--font-ui); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.15rem; }
+}

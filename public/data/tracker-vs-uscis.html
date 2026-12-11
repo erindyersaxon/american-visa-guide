@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210t6">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261211stk">
   <link rel="stylesheet" href="/css/av-charts.css?v=20261210f">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
@@ -160,7 +160,7 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">Our members wait <em>about as long as everyone else</em> for I-130 approval</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-11">11 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
         <p class="dsx-source">From U.S. Citizenship and Immigration Services (USCIS) quarterly reports and timelines members shared. We read members’ I-130 dates on 25 November 2026, and their states and visa types on 4 December 2026.</p>
         <p class="av-asof">Charts drawn from a fixed snapshot of <time data-av-asof datetime="2026-12-04">4 December 2026</time></p>
 
@@ -179,7 +179,7 @@
   </div>
   <div class="card" id="quarter-table">
     <h2>Typical wait, quarter by quarter</h2>
-    <div class="tablewrap"><table id="table-quarters">
+    <div class="tablewrap"><table id="table-quarters" class="stack-table stack-table--pairs">
       <thead><tr><th>Approved in</th><th>Members</th><th>Our members' typical wait</th><th>USCIS typical wait</th><th>Difference</th></tr></thead>
       <tbody></tbody>
     </table></div>
@@ -285,7 +285,7 @@
 </section>
 
 <p class="note">Prepared by American Visa Guide from public government data and members' own reports. Not legal advice.</p>
-<p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: we split four long paragraphs. The chart note now says the brown dashes show &ldquo;on either side of&rdquo; the teal line. This was wording only; the facts, figures and sources did not change. 10 December 2026: corrected the sentence on which states lead both lists, and left Hague adoption visas (IH3) out of London’s count of children’s visas, now 432 of 6,826. <a href="/about/corrections#c-2026-12-10-tracker-states">Corrections</a>.</p>
+<p class="text-small text-muted article-reviewed" id="page-history">Page history: On 11 December 2026, the table of quarters changed on a phone: each quarter now reads as a block, with every figure beside its column name, where before the table scrolled sideways. Nothing in the table changed. 10 December 2026, copy pass: we split four long paragraphs. The chart note now says the brown dashes show &ldquo;on either side of&rdquo; the teal line. This was wording only; the facts, figures and sources did not change. 10 December 2026: corrected the sentence on which states lead both lists, and left Hague adoption visas (IH3) out of London’s count of children’s visas, now 432 of 6,826. <a href="/about/corrections#c-2026-12-10-tracker-states">Corrections</a>.</p>
         </div>
       </div>
     </section>
@@ -345,7 +345,10 @@
     const row = tq.insertRow(), c0 = row.insertCell();
     c0.textContent = quarter(u.quarter_start);
     const sub = document.createElement('span'); sub.className = 'qsub'; sub.textContent = u.fiscal_quarter; c0.appendChild(sub);
-    for (const c of [t.members, f1(t.median_months) + ' months', f1(u.median_months) + ' months', diff(t.median_months - u.median_months)]) row.insertCell().textContent = c;
+    const labels = ['Members', "Our members' typical wait", 'USCIS typical wait', 'Difference'];
+    [t.members, f1(t.median_months) + ' months', f1(u.median_months) + ' months', diff(t.median_months - u.median_months)].forEach((c, i) => {
+      const cell = row.insertCell(); cell.textContent = c; cell.dataset.label = labels[i];
+    });
   }
 
   fill('table-waits', S.uscis_median.map(u => {

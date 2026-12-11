@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261210t6">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261211stk">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261208hub">
@@ -154,7 +154,7 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">UK-born green card holders and new citizens</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-11">11 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
         <p class="dsx-source">From the Department of Homeland Security (DHS) <em>Yearbook of Immigration Statistics 2024</em>, published June 2026. The latest year is fiscal year 2024 (October 2023 to September 2024).</p>
         <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
       </div>
@@ -226,7 +226,7 @@
           <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories" data-aria="Dot plot of the share of new green cards by route in fiscal year 2024, UK-born against everyone. Spouses, parents and children of US citizens: 59% of UK-born, 49% of everyone. Through a job: 37% against 13%. Family preference categories: 3% against 14%. Refugees and asylees: 0.2% against 16%."></div>
         </div>
         <div class="table-wrapper" role="region" aria-labelledby="od-class-cap" tabindex="0">
-          <table class="table table--striped table--compact" id="od-class-table">
+          <table class="table table--striped table--compact stack-table stack-table--pairs" id="od-class-table">
             <caption id="od-class-cap">New green card holders by broad category, fiscal year 2024</caption>
             <thead>
               <tr>
@@ -237,13 +237,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Spouses, parents and children of US citizens (immediate relatives)</th><td class="num">5,350</td><td class="num">59%</td><td class="num">49%</td></tr>
-              <tr><th scope="row">Through a job (employment-based)</th><td class="num">3,300</td><td class="num">37%</td><td class="num">13%</td></tr>
-              <tr><th scope="row">Other family of citizens and green card holders (F1 to F4)</th><td class="num">270</td><td class="num">3%</td><td class="num">14%</td></tr>
-              <tr><th scope="row">Other routes</th><td class="num">50</td><td class="num">0.6%</td><td class="num">4.6%</td></tr>
-              <tr><th scope="row">Diversity visa lottery</th><td class="num">30</td><td class="num">0.3%</td><td class="num">3.7%</td></tr>
-              <tr><th scope="row">Refugees and asylees</th><td class="num">20</td><td class="num">0.2%</td><td class="num">16%</td></tr>
-              <tr><th scope="row">Total</th><td class="num">9,020</td><td class="num">100%</td><td class="num">100%</td></tr>
+              <tr><th scope="row">Spouses, parents and children of US citizens (immediate relatives)</th><td class="num" data-label="UK-born">5,350</td><td class="num" data-label="Share of UK-born">59%</td><td class="num" data-label="Share of everyone">49%</td></tr>
+              <tr><th scope="row">Through a job (employment-based)</th><td class="num" data-label="UK-born">3,300</td><td class="num" data-label="Share of UK-born">37%</td><td class="num" data-label="Share of everyone">13%</td></tr>
+              <tr><th scope="row">Other family of citizens and green card holders (F1 to F4)</th><td class="num" data-label="UK-born">270</td><td class="num" data-label="Share of UK-born">3%</td><td class="num" data-label="Share of everyone">14%</td></tr>
+              <tr><th scope="row">Other routes</th><td class="num" data-label="UK-born">50</td><td class="num" data-label="Share of UK-born">0.6%</td><td class="num" data-label="Share of everyone">4.6%</td></tr>
+              <tr><th scope="row">Diversity visa lottery</th><td class="num" data-label="UK-born">30</td><td class="num" data-label="Share of UK-born">0.3%</td><td class="num" data-label="Share of everyone">3.7%</td></tr>
+              <tr><th scope="row">Refugees and asylees</th><td class="num" data-label="UK-born">20</td><td class="num" data-label="Share of UK-born">0.2%</td><td class="num" data-label="Share of everyone">16%</td></tr>
+              <tr><th scope="row">Total</th><td class="num" data-label="UK-born">9,020</td><td class="num" data-label="Share of UK-born">100%</td><td class="num" data-label="Share of everyone">100%</td></tr>
             </tbody>
           </table>
         </div>
@@ -265,7 +265,7 @@
         </div>
         <p class="od-text">California, Florida, New York and Texas account for nearly half of the UK-born people who became citizens in 2024 (45%), and of those who got green cards (47%). Members' own spread is on the <a href="/life/community#settled">Life in the USA map</a>.</p>
         <div class="table-wrapper" role="region" aria-labelledby="od-state-cap" tabindex="0">
-          <table class="table table--striped table--compact" id="od-state-table">
+          <table class="table table--striped table--compact stack-table stack-table--pairs" id="od-state-table">
             <caption id="od-state-cap">UK-born new citizens and new green card holders by state of residence, fiscal year 2024</caption>
             <thead>
               <tr>
@@ -275,21 +275,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">California</th><td class="num">2,030</td><td class="num">1,480</td></tr>
-              <tr><th scope="row">Florida</th><td class="num">1,030</td><td class="num">840</td></tr>
-              <tr><th scope="row">New York</th><td class="num">1,000</td><td class="num">1,050</td></tr>
-              <tr><th scope="row">Texas</th><td class="num">810</td><td class="num">870</td></tr>
-              <tr><th scope="row">New Jersey</th><td class="num">490</td><td class="num">340</td></tr>
-              <tr><th scope="row">North Carolina</th><td class="num">400</td><td class="num">290</td></tr>
-              <tr><th scope="row">Georgia</th><td class="num">380</td><td class="num">310</td></tr>
-              <tr><th scope="row">Washington</th><td class="num">380</td><td class="num">250</td></tr>
-              <tr><th scope="row">Massachusetts</th><td class="num">370</td><td class="num">340</td></tr>
-              <tr><th scope="row">Virginia</th><td class="num">310</td><td class="num">240</td></tr>
-              <tr><th scope="row">Pennsylvania</th><td class="num">300</td><td class="num">230</td></tr>
-              <tr><th scope="row">Illinois</th><td class="num">260</td><td class="num">290</td></tr>
+              <tr><th scope="row">California</th><td class="num" data-label="UK-born new citizens">2,030</td><td class="num" data-label="UK-born new green cards">1,480</td></tr>
+              <tr><th scope="row">Florida</th><td class="num" data-label="UK-born new citizens">1,030</td><td class="num" data-label="UK-born new green cards">840</td></tr>
+              <tr><th scope="row">New York</th><td class="num" data-label="UK-born new citizens">1,000</td><td class="num" data-label="UK-born new green cards">1,050</td></tr>
+              <tr><th scope="row">Texas</th><td class="num" data-label="UK-born new citizens">810</td><td class="num" data-label="UK-born new green cards">870</td></tr>
+              <tr><th scope="row">New Jersey</th><td class="num" data-label="UK-born new citizens">490</td><td class="num" data-label="UK-born new green cards">340</td></tr>
+              <tr><th scope="row">North Carolina</th><td class="num" data-label="UK-born new citizens">400</td><td class="num" data-label="UK-born new green cards">290</td></tr>
+              <tr><th scope="row">Georgia</th><td class="num" data-label="UK-born new citizens">380</td><td class="num" data-label="UK-born new green cards">310</td></tr>
+              <tr><th scope="row">Washington</th><td class="num" data-label="UK-born new citizens">380</td><td class="num" data-label="UK-born new green cards">250</td></tr>
+              <tr><th scope="row">Massachusetts</th><td class="num" data-label="UK-born new citizens">370</td><td class="num" data-label="UK-born new green cards">340</td></tr>
+              <tr><th scope="row">Virginia</th><td class="num" data-label="UK-born new citizens">310</td><td class="num" data-label="UK-born new green cards">240</td></tr>
+              <tr><th scope="row">Pennsylvania</th><td class="num" data-label="UK-born new citizens">300</td><td class="num" data-label="UK-born new green cards">230</td></tr>
+              <tr><th scope="row">Illinois</th><td class="num" data-label="UK-born new citizens">260</td><td class="num" data-label="UK-born new green cards">290</td></tr>
             </tbody>
             <tfoot>
-              <tr><th scope="row">All other states, and people with no state recorded</th><td class="num">3,030</td><td class="num">2,490</td></tr>
+              <tr><th scope="row">All other states, and people with no state recorded</th><td class="num" data-label="UK-born new citizens">3,030</td><td class="num" data-label="UK-born new green cards">2,490</td></tr>
             </tfoot>
           </table>
         </div>
@@ -331,7 +331,7 @@
       </div>
     </section>
 
-    <div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: &ldquo;the route this guide covers&rdquo; now reads &ldquo;the route The Guide covers&rdquo;, and the table note names &ldquo;the other 12 states in the table&rdquo; instead of &ldquo;the 12 states above&rdquo;. This was wording only; the facts, figures and sources did not change. 10 December 2026: the link to &ldquo;Life in the USA map&rdquo; now goes straight to <a href="/life/community#settled">its new page</a>, after Life in the USA split into eight pages. The wording is unchanged. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p></div>
+    <div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: On 11 December 2026, the two open tables (how UK-born people qualified, and where they live) changed on a phone: each row now reads as a block, with every figure beside its column name, where before the tables scrolled sideways. Nothing in the tables changed. 10 December 2026, copy pass: &ldquo;the route this guide covers&rdquo; now reads &ldquo;the route The Guide covers&rdquo;, and the table note names &ldquo;the other 12 states in the table&rdquo; instead of &ldquo;the 12 states above&rdquo;. This was wording only; the facts, figures and sources did not change. 10 December 2026: the link to &ldquo;Life in the USA map&rdquo; now goes straight to <a href="/life/community#settled">its new page</a>, after Life in the USA split into eight pages. The wording is unchanged. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p></div>
 
     <div class="container">
       <nav class="stage-prevnext" aria-label="Previous and next page">

@@ -181,6 +181,34 @@ test('(i) stage.css stacks tables on a phone instead of a scroll box', () => {
   assert.doesNotMatch(css, /table \{\s*display: block;\s*overflow-x: auto;/);
   assert.match(css, /td\[data-label\]::before \{\s*content: attr\(data-label\)/);
 });
+// Data pages opt in with stack-table: the open tables stack on a phone and
+// every cell after the row title carries a data-label. Folded tables stay
+// tables. The two JS-built tables label their cells in script. Added 11
+// December 2026.
+test('(i) open data tables stack on a phone', () => {
+  const read = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
+  assert.match(read('css/data-section.css'), /\.stack-table td\[data-label\]::before \{\s*content: attr\(data-label\)/);
+  const open = {
+    'data/i130-us.html': ['od-k-table', 'od-rc-table', 'od-n400-table'],
+    'data/uk-born.html': ['od-class-table', 'od-state-table'],
+  };
+  for (const [f, ids] of Object.entries(open)) {
+    const html = read(f);
+    for (const id of ids) {
+      const t = (html.match(new RegExp(`<table[^>]*id="${id}"[\\s\\S]*?</table>`)) || [''])[0];
+      assert.match(t, /class="[^"]*\bstack-table\b/, `${f} #${id}: no stack-table`);
+      for (const row of t.match(/<tbody\b[\s\S]*?<\/tbody>/)[0].match(/<tr\b[\s\S]*?<\/tr>/g)) {
+        for (const c of [...row.matchAll(/<td\b([^>]*)>/g)]) assert.match(c[1], /data-label="[^"]+"/, `${f} #${id}: ${row.slice(0, 80)}`);
+      }
+    }
+  }
+  assert.match(read('data/methodology.html'), /<table class="stack-table">/);
+  const tracker = read('data/tracker-vs-uscis.html');
+  assert.match(tracker, /id="table-quarters" class="stack-table/);
+  assert.match(tracker, /cell\.dataset\.label = labels\[i\]/);
+  assert.match(read('tools/relationship-evidence.html'), /'data-label': \['Month'/);
+  assert.match(read('css/relationship-evidence.css'), /\.calls td::before \{ content: attr\(data-label\)/);
+});
 
 test('every page has one <main> with one h1', () => {
   for (const p of PAGES) {
