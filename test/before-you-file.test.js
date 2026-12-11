@@ -146,3 +146,7 @@ test('No Trace is described as no record, not as needing a court record', () => 
   assert.match(s, /"Further Information Stepped Down"/);
   assert.match(section('police-certificates'), /href="https:\/\/www\.acro\.police\.uk\/s\/acro-services\/police-certificates\/embassiesandhighcomissions"/);
 });
+
+test('the member-reported court line gives a full as-of date', () => {
+  assert.match(text(section('police-certificates')), /member-reported, 1 case, as of 11 December 2026/);
+});
