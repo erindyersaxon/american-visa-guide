@@ -124,3 +124,15 @@ test('readers with a record keep ACRO under 6 months old at the interview', () =
 test('filing in London needs exceptional circumstances', () => {
   assert.match(text(section('other-checks')), /online or on paper, or at the US Embassy in London if you qualify \(this needs exceptional circumstances\)/);
 });
+
+// Police certificate residence rule: follow 22 CFR 42.65(c)(1), decided by Erin 11 December 2026.
+test('the police section follows the regulation and notes the UK page', () => {
+  const s = section('police-certificates');
+  assert.match(s, /href="https:\/\/www\.ecfr\.gov\/current\/title-22\/section-42\.65"/);
+  assert.match(text(s), /6 months/);
+  assert.match(text(s), /reason to believe/);
+  assert.doesNotMatch(text(s), /lived for 6 months or more, aged 16/);
+});
+test('the visa section cites the State Department visas page', () => {
+  assert.match(page, /href="https:\/\/www\.state\.gov\/visas"/);
+});
