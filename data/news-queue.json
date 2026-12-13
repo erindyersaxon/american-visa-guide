@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-12T22:37:14.933Z",
+  "lastRun": "2026-12-13T22:06:02.786Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
-      "fetched": 68,
+      "lastOk": "2026-12-13T22:06:02.786Z",
+      "fetched": 69,
       "queued": 1
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 30,
       "queued": 1
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +52,45 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-12T22:37:14.933Z",
+      "lastOk": "2026-12-13T22:06:02.786Z",
       "fetched": 20,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "d86dc09bd6",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-13",
+      "title": "CLINIC v. Rubio: Reply Memorandum of Law in Support of Motion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-161",
+      "summary": "Reply Memorandum of Law in Support of Motion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.161.0.pdf",
+      "matched": [
+        "reply"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-13T22:06:02.786Z"
+    },
+    {
+      "id": "122e0abf58",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "Yen News",
+      "type": "press",
+      "date": "2026-12-13",
+      "title": "UK spouse visa changes for Jan 2027: How pending applications will be affected",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNXhkOGRKcVZlSWhHckhZMGVXX3YxS0NpbXlCMFdfRldoZlluQmFCeGg3X0JBS0hYOVREWUVpajdPUTBOU0oxMUJfV2ZsanRCVkJPU1BsT29FYlp5SlNQOUNVNXFheEVybS1jZ3VQY3BMUmhRd0poOHVjV0Z6dE0zRm1icjNybVktZVZfLWNUT3Q5V3g0SnVveU1wWEpEVHpha0kzal9vTWxIbjZNbXN4M001SQ?oc=5",
+      "summary": "UK spouse visa changes for Jan 2027: How pending applications will be affected Yen News",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-13T22:06:02.786Z"
+    },
     {
       "id": "b36ce25512",
       "status": "pending",
