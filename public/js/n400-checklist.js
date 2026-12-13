@@ -15,7 +15,7 @@
   const PREP = [
     { key: 'before', title: 'Before you file: start 3 to 6 months ahead', items: [
       ['b1', 'Confirm your earliest filing date', 'Use the <a href="/naturalization/when-can-i-apply">filing date calculator</a>, then check it against the ' + link('https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6', 'USCIS Policy Manual, Vol. 12, Part D, Ch. 6') + '.'],
-      ['b2', 'List every trip outside the US since you became a resident', 'Dates out and back, and where you went. Check them against your ' + link('https://i94.cbp.dhs.gov/', 'CBP I-94 travel history') + ' and passport stamps. Add up the days abroad to check physical presence.'],
+      ['b2', 'List every trip outside the US since you became a resident', 'Dates out and back, and where you went, from your passports, boarding passes and bookings. CBP\'s online travel history does not cover permanent residents; you can ask CBP for its record under ' + link('https://www.cbp.gov/FOIA', 'FOIA') + '. Add up the days abroad to check physical presence.'],
       ['b3', 'Check that no single trip lasted 6 months or more', 'If one did, gather evidence that you kept your US home, job and tax residence.'],
       ['b4', 'Confirm you have lived 3 months in your current state or USCIS district', 'You file with the office covering where you live now.'],
       ['b5', 'Write out your address history for the past 5 years', 'With dates, and no gaps.'],
@@ -53,7 +53,7 @@
       ['a6', 'Reply to any request for evidence before the deadline', 'Send everything asked for in one response. Check the deadline on the notice: it can be shorter than 12 weeks, and a mailed notice gets only 3 extra days, even abroad.'],
     ]},
     { key: 'interview', title: 'Interview day', items: [
-      ['i1', 'Bring your interview notice, green card, state ID, and every passport and travel document', 'Include expired passports used since you became a resident, and a printout of your ' + link('https://i94.cbp.dhs.gov/home', 'CBP I-94 travel history') + ' for each passport.'],
+      ['i1', 'Bring your interview notice, green card, state ID, and every passport and travel document', 'Include expired passports used since you became a resident, your trip list with boarding passes or bookings, and CBP\'s travel record if you got one through FOIA.'],
       ['i2', 'Bring the originals of everything you submitted', 'Plus marriage evidence for the 3-year rule or a pending I-751, IRS return and account transcripts, and proof of tax payments.'],
       ['i3', 'Arrive early and expect to go through security', 'The officer places you under oath before asking about your application.'],
       ['i4', 'Get your Form N-652 before you leave', 'It shows whether your case was granted, continued (usually a retest or more documents), or denied.'],
