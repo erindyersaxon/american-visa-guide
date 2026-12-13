@@ -115,7 +115,7 @@ test('comparison page shows members only as quarterly counts and medians', () =>
   assert.doesNotMatch(html, /const PTS = /, 'no per-member waits on the page');
   const q = snap.data.tracker_quarters;
   for (const r of q) assert.deepEqual(Object.keys(r).sort(), ['median_months', 'members', 'p25_months', 'p75_months', 'quarter_start']);
-  assert.equal(q.reduce((n, r) => n + r.members, 0), 184);
+  assert.equal(q.reduce((n, r) => n + r.members, 0), 197);
 });
 
 test('comparison page keeps the agreed heading and quarter table', () => {

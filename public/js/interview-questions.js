@@ -17,6 +17,11 @@
    applicant's own account of a London interview in October 2026, posted
    publicly. It was a fiancé case, so those questions are reworded for
    spouse, parent and child applicants.
+   Questions attributed to 'members at other posts' or 'a member at
+   another post' come from interview reports members posted in the Track
+   My Visa Discord between July 2025 and August 2026, at posts such as
+   Montreal, Frankfurt, Mumbai and Sydney. They are included because
+   London asks the same kinds of question, often more briefly.
 
    Officers are confirming what they already know from your DS-260 and
    petition. They are not testing you. Answer honestly and consistently;
@@ -85,6 +90,10 @@
     { q: 'How long have you been together?', theme: 'relationship', cats: ['spouse'], from: 'Multiple reports' },
     { q: 'Has your petitioner visited the UK, and when?', theme: 'relationship', cats: ['spouse'], from: 'a member' },
     { q: 'How many times have you seen each other in person? When did you last see each other?', theme: 'relationship', cats: ['spouse'], tip: 'Have the visits and dates straight. They should match your petition and your travel history.', from: 'Public report, London' },
+    { q: 'When did your relationship become serious?', theme: 'relationship', cats: ['spouse'], tip: 'Have the month and year. It should fit the timeline in your petition.', from: 'members at other posts' },
+    { q: 'If you met online, which app, site or game was it?', theme: 'relationship', cats: ['spouse'], tip: 'Officers treat meeting online as normal. Name the platform plainly, and be ready to explain it if the officer has not heard of it.', from: 'Multiple reports' },
+    { q: 'How do you keep in touch when you are apart? What language do you speak together?', theme: 'relationship', cats: ['spouse'], from: 'members at other posts' },
+    { q: 'What is your date of birth? When did you get married?', theme: 'relationship', cats: ['spouse'], tip: 'Some officers ask the same basic fact two or three times in one interview. It is a consistency check, not a sign of a problem.', from: 'members at other posts' },
 
     // The wedding & ceremony
     { q: 'Where did you get married?', theme: 'wedding', cats: ['spouse'], from: 'a member' },
@@ -102,11 +111,17 @@
     { q: 'Who else lives at the address?', theme: 'petitioner', cats: 'all', tip: 'Everyone, not just the people on the petition. Family status is a statutory public charge factor.', from: 'a member' },
     { q: 'When did your petitioner buy the house in the US, and what is the address?', theme: 'petitioner', cats: 'all', tip: 'Asked of a petitioner who had moved abroad and kept a US home. It tests the domicile tie, so bring the deed or mortgage statement.', from: 'a member' },
     { q: 'What was your petitioner’s job in the US, where was it, and what did it pay? What do they do and earn now?', theme: 'petitioner', cats: 'all', tip: 'Asked when the petitioner works abroad. Know both jobs and both salaries.', from: 'a member' },
+    { q: 'How did your petitioner become a US citizen?', theme: 'petitioner', cats: 'all', tip: 'By birth, through a parent, or by naturalization. If they naturalized, know the year.', from: 'Multiple reports' },
+    { q: 'Has your petitioner changed jobs since you filed the I-130?', theme: 'petitioner', cats: 'all', tip: 'If so, bring a letter from the new employer and recent payslips.', from: 'a member at another post' },
+    { q: 'How often do you speak with your son or daughter? When did you last see them in person?', theme: 'petitioner', cats: ['parent'], from: 'members at other posts' },
+    { q: 'What does your son or daughter’s spouse do for work?', theme: 'petitioner', cats: ['parent'], from: 'members at other posts' },
 
     // Where you'll live & US plans
     { q: 'Where will you live in the US?', theme: 'living', cats: 'all', tip: 'If you or your petitioner are in temporary housing after a move, say so and give the plan. One applicant pointed the officer to the housing section of their public charge statement.', from: 'Multiple reports' },
     { q: 'Who will you be living with when you first arrive?', theme: 'living', cats: 'all', from: 'a member' },
     { q: 'How many people will live in the house, and how many rooms does it have?', theme: 'living', cats: 'all', tip: 'Count everyone who will live there, including you.', from: 'a member' },
+    { q: 'Will you live at your petitioner’s address? Is that where your green card should be sent?', theme: 'living', cats: 'all', tip: 'Know the full address. Some officers confirm it is where your green card will be mailed.', from: 'members at other posts' },
+    { q: 'Is your petitioner already in the US? If not, when will they move, and will you travel together?', theme: 'living', cats: ['spouse'], tip: 'Asked when the petitioner lives abroad with you. Have the move date, and say whether they are keeping or transferring their job.', from: 'Multiple reports' },
 
     // Work & employment
     { q: 'Are you currently employed? What do you do?', theme: 'work', cats: 'all', tip: 'If you freelance or are self-employed, practice a short account of the work and bring a document that backs it up, ready to hand over as you answer.', from: 'Multiple reports' },
@@ -129,6 +144,8 @@
     { q: 'Do you have savings you’re bringing with you? Roughly how much? Does your petitioner have savings?', theme: 'finances', cats: 'all', tip: 'Have a ballpark figure ready. You won’t need exact numbers.', from: 'Multiple reports' },
     { q: 'Do you have a joint sponsor? Who are they, and what do they do?', theme: 'finances', cats: 'all', tip: 'Know their name, relationship to you, job and income. One member was told he “probably” needed one and was still approved.', from: 'Multiple reports' },
     { q: 'How long has your joint sponsor been in their current job?', theme: 'finances', cats: 'all', tip: 'Stability counts as well as salary. Know their start date, and bring their employment letter.', from: 'Public report, London' },
+    { q: 'How do you know your joint sponsor?', theme: 'finances', cats: 'all', tip: 'Know how they are related to you and your petitioner, what they do and roughly how old they are.', from: 'Multiple reports' },
+    { q: 'Is your joint sponsor married? Do they have children under 18?', theme: 'finances', cats: 'all', tip: 'Their spouse and children count in their household size on the I-864. Know who lives with them.', from: 'members at other posts' },
     { q: 'Why did you add a joint sponsor if your petitioner’s income was enough?', theme: 'finances', cats: 'all', tip: 'Have the real reason in one sentence. “We weren’t sure” invites the next question. A short US tax history is not a reason: the I-864 requires only the most recent tax year, though the last three are strongly recommended.', from: 'Interview at another post' },
     { q: 'Has your joint sponsor sponsored anyone else before, or ever received public assistance?', theme: 'finances', cats: 'all', tip: 'You answer this, not the sponsor. An earlier I-864 that has not ended adds to their household size, so check it before you file.', from: 'Interview at another post' },
 
@@ -150,7 +167,7 @@
     { q: 'Do you have any medical conditions?', theme: 'medical', cats: 'all', from: 'a member' },
     { q: 'Does your health condition affect your ability to work?', theme: 'medical', cats: 'all', tip: 'Asked after a condition came up. Health is weighed for what it means for work and cost. Give a short, honest answer, and bring a doctor’s letter if the condition is well managed.', from: 'Public report, London' },
     { q: 'Do you have a plan for medication or treatment once you’re in the US?', theme: 'medical', cats: 'all', from: 'a member' },
-    { q: 'How will you get health insurance in the US?', theme: 'medical', cats: 'all', tip: 'Even a general plan (spouse’s employer, marketplace, etc.) is reassuring.', from: 'a member' },
+    { q: 'How will you get health insurance in the US?', theme: 'medical', cats: 'all', tip: 'Members at London, Frankfurt, Dublin and Singapore have been asked this since March 2026. Two were refused under 221(g) until they sent an insurance quote or a written plan. Bring one.', from: 'Multiple reports' },
     { q: 'Are you on your petitioner’s insurance plan?', theme: 'medical', cats: 'all', tip: 'If not yet, say when you will be and what covers you until then.', from: 'a member' },
     { q: 'Can I see proof of your health insurance?', theme: 'medical', cats: 'all', tip: 'Not a question, a request. A US insurance card was enough for one applicant who already had cover. Without US cover, bring proof of the plan you will join.', from: 'a member' },
     { q: 'Do you know what your medication costs in the US? Have you looked into it?', theme: 'medical', cats: 'all', tip: 'The health factor is about cost, not just coverage. An applicant with Type 1 diabetes was asked what insulin costs in the US. Price your own treatment in dollars before you go.', from: 'a member' },
@@ -161,6 +178,10 @@
     { q: 'Can you list every country you have traveled to in the last 15 years, with dates?', theme: 'background', cats: 'all', tip: 'Some posts send a follow-up form asking for 15 years of travel, addresses, employers and education, plus prior passports. Build the list before the interview and check it against your DS-260.', from: 'Follow-up form, another post' },
     { q: 'What happened on your entry to the US in a given year? Were you sent to secondary inspection at the airport?', theme: 'background', cats: 'all', tip: 'The officer sees your US entry record. Go through the stamps in your passport before the interview and have a one-line account of any unusual entry. One applicant was asked about a 2022 entry by yacht at Seattle, where he had been paroled in.', from: 'a member' },
     { q: 'Where have you lived, and who have you worked for, over the last 15 years?', theme: 'background', cats: 'all', tip: 'Addresses and employers, with a one-line description of each job. It must be consistent with your DS-260 and your CV.', from: 'Follow-up form, another post' },
+    { q: 'Have you ever been refused a US visa or an ESTA?', theme: 'background', cats: 'all', tip: 'Officers can see your past applications. Mention any refusal, even an old one.', from: 'members at other posts' },
+    { q: 'Have you ever overstayed a visa?', theme: 'background', cats: 'all', tip: 'Keep your answer consistent with your DS-260 and your US entry record.', from: 'members at other posts' },
+    { q: 'Have you ever had trouble at the US border, been refused entry, or withdrawn an application for admission?', theme: 'background', cats: 'all', tip: 'Montreal officers ask this in almost every interview. A London applicant was asked to explain a past withdrawal at the border. Have a short, factual account.', from: 'Multiple reports' },
+    { q: 'Have you traveled to, or do you plan to visit, a particular country or region?', theme: 'background', cats: 'all', tip: 'Members at other posts were asked about Gaza, Iran, Syria and travel to Africa. Answer plainly.', from: 'members at other posts' },
     { q: 'Have you served in the military? Branch, dates, rank and specialty?', theme: 'background', cats: 'all', tip: 'Asked on the same follow-up form. If you have not served, say so.', from: 'Follow-up form, another post' },
     { q: 'Can you send us your CV and a list of your publications?', theme: 'background', cats: 'all', tip: 'Not a question, a request, and it usually comes with administrative processing. It is commonly linked to technical review. Keep a current CV ready, and a publications list if you have published.', from: 'Follow-up form, another post' },
 
@@ -169,6 +190,10 @@
     { q: 'Do you have any children?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'Do you have any children or stepchildren?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'How does your family feel about you leaving? Have they met your partner?', theme: 'family', cats: ['spouse'], from: 'a member' },
+    { q: 'Why did your spouse’s previous marriage end?', theme: 'family', cats: ['spouse'], tip: 'Asked of an applicant whose spouse was divorced. Know the date, and bring the divorce decree.', from: 'a member' },
+    { q: 'Do you have custody documents for your child?', theme: 'family', cats: 'all', tip: 'Asked when a child from an earlier relationship is moving with you. Bring the court order or other custody papers.', from: 'a member' },
+    { q: 'Do you know your stepparent? When did you first meet, and when did you last see them?', theme: 'family', cats: ['child'], tip: 'Stepchildren are asked this directly. Let your child answer in their own words.', from: 'Multiple reports' },
+    { q: 'Do you want to move to the US?', theme: 'family', cats: ['child'], from: 'Multiple reports' },
     { q: 'Have you ever lived anywhere else (another country)? Has your petitioner?', theme: 'family', cats: 'all', from: 'Multiple reports' },
     { q: 'Have you ever been arrested, in any country? Where have you lived?', theme: 'family', cats: 'all', tip: 'Any arrest anywhere, whatever the outcome, needs a police certificate from that country. Keep your answer consistent with your DS-260 and your certificates.', from: 'Multiple reports' },
 

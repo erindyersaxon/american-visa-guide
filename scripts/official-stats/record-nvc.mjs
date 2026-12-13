@@ -2,8 +2,9 @@
 // Record one reading of the NVC Timeframes page.
 //
 // travel.state.gov sits behind a Cloudflare bot check, so the page can't be
-// fetched by a script: someone reads it in their own browser once a month and
-// runs this with the three "working on" dates it shows.
+// fetched by a script: someone reads it in their own browser after each weekly
+// update and runs this with the three "working on" dates it shows. NVC posts
+// the update late on Monday afternoon, dated to that Monday.
 //
 //   npm run nvc:record -- --as-of 2026-11-30 --case-creation 2026-11-02 \
 //     --document-review 2026-09-17 --inquiry 2026-11-21

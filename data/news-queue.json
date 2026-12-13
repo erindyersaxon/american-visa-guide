@@ -1,52 +1,48 @@
 {
-  "lastRun": "2026-12-11T23:50:57.300Z",
+  "lastRun": "2026-12-12T22:37:14.933Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 0,
-      "queued": 0,
-      "lastError": "HTTP 503",
-      "lastErrorAt": "2026-12-11T23:50:57.300Z"
+      "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-10T23:21:03.717Z",
-      "fetched": 61,
-      "queued": 0,
-      "lastError": "HTTP 429",
-      "lastErrorAt": "2026-12-11T23:50:57.300Z"
+      "lastOk": "2026-12-12T22:37:14.933Z",
+      "fetched": 68,
+      "queued": 1
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 30,
-      "queued": 2
+      "queued": 1
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 30,
       "queued": 0
     },
@@ -56,12 +52,45 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-11T23:50:57.300Z",
+      "lastOk": "2026-12-12T22:37:14.933Z",
       "fetched": 20,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "b36ce25512",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-12",
+      "title": "CLINIC v. Rubio: Memorandum of Law in Opposition to Motion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-160",
+      "summary": "Memorandum of Law in Opposition to Motion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.160.0.pdf",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-12T22:37:14.933Z"
+    },
+    {
+      "id": "0668578fc1",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "TheRadar",
+      "type": "press",
+      "date": "2026-12-12",
+      "title": "UK spouse visa: new income check from 4 January 2027",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSGMzRG1PX21kdkRaQWlmalhPMWVlSS1rMVdCT1hiekFGSE5BREVBSGVRQmJLTjhKUTZrY0dIMU93UnVlbDhGRU45OFhzV3h4a05XX21sV1JoYjVPU181dTdvbTFaUXlfYWNacUNqVEJFZkowdTNDUGhCTDJkZkZnUGFaV2JvYTFubWtPYnQ4LUluTUNKRENHX0xJSTdGWW96MTR2TmhaTVl5QXNNQVoydEd4eGtkQQ?oc=5",
+      "summary": "UK spouse visa: new income check from 4 January 2027 TheRadar",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-12T22:37:14.933Z"
+    },
     {
       "id": "cf9addec0e",
       "status": "pending",
