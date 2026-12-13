@@ -76,3 +76,20 @@ for lv in LEVELS:
     h = [r for r in g if r['lvl'] == lv]
     if h:
         print(f'  {lv:15s} {sum(r["petitioner_interview"] == "1" for r in h)}/{len(h)}')
+
+print('\n== RFE or NOID reported (all categories; blank = not said or not matched) ==')
+def rfe_share(key):
+    g = defaultdict(lambda: [0, 0])
+    for r in rows:
+        v = r['rfe_or_noid_reported']
+        if v:
+            k = key(r)
+            g[k][0] += v == '1'
+            g[k][1] += 1
+    for k in sorted(g):
+        a, n = g[k]
+        print(f'  {k}: {a}/{n} ({100 * a / n:.0f}%)')
+print(' By approval quarter:')
+rfe_share(lambda r: f"{r['approval_month'][:4]} Q{(int(r['approval_month'][5:]) - 1) // 3 + 1}")
+print(' By filing half-year (priority date):')
+rfe_share(lambda r: f"{r['priority_month'][:4]} H{1 if int(r['priority_month'][5:]) <= 6 else 2}")
