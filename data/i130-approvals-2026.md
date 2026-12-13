@@ -24,6 +24,7 @@ blank posts (20 in all).
 | `methods` | Every escalation mentioned: `C` congressional/Senate inquiry, `W` White House, `O` Ombudsman, `E` expedite request, `Q` request for review / USCIS email or service request (no deadline), `D` demand letter (incl. notice of intent to file WOM), `M` writ of mandamus, `K` K-3 inquiry, `F` FOIA, `A` "yes"/"everything", unspecified, `N` the post said no escalation |
 | `days_demand_letter_to_approval`, `days_wom_to_approval` | Days from demand letter sent / WOM filed (or delivered / served, if that is all the post gave) to approval. Blank if no date was given |
 | `petitioner_interview` | 1 if a petitioner interview came before approval |
+| `rfe_or_noid_reported` | 1 if the member said they had a Request for Evidence (RFE) or a Notice of Intent to Deny (NOID) at any point, 0 if they said they had none, blank if the post didn't say or couldn't be matched (52 rows). Added 12 Dec 2026: see Changes |
 | `rfe_response_before_approval` | 1 if approval came soon after an RFE/NOID response |
 | `urgent_expedite_recent_pd` | 1 for urgent expedites with PDs from Dec 2025 onward (outliers, excluded from wait analysis) |
 
@@ -34,11 +35,19 @@ blank posts (20 in all).
 - Before August 2026 the posting template didn't ask about escalation, so an empty
   `methods` then means "not mentioned", not "none".
 - Coding involved judgement calls on vague posts.
+- `rfe_or_noid_reported` counts members who chose to post an approval. It is not an RFE rate for all
+  I-130s: USCIS doesn't publish one. It covers every nationality in the channel, so it differs from the
+  American Visa Guide timeline form, which is mostly London cases.
 
 Analysis: `python3 scripts/analyze-i130-escalations.py`
 
 ## Changes
 
+- 12 Dec 2026: added `rfe_or_noid_reported`. Each row was matched back to its post by priority month,
+  approval month, wait and escalation methods (524 of 569 rows), and coded from the post's RFE answer, with any
+  NOID counted as yes. Every row with `rfe_response_before_approval` = 1 is also 1. Where rows are identical in
+  every other column, an answer may sit on a look-alike row; no total by any other column changes. Overall
+  114 of 517 (22%). Other columns unchanged.
 - 12 Dec 2026: added 3 approvals posted 10–11 Dec (approved 9–11 Dec: 2 spouse, 1 parent). December rows were
   shuffled again, so IDs `A543`–`A569` changed; earlier IDs did not. Documented the `N` code, already in use.
   The /data/escalations page still shows the 9 Dec snapshot.
