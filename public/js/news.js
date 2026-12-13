@@ -44,6 +44,31 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "uscis-k3-page-2026-12-10",
+      "date": "2026-12-10",
+      "type": "official",
+      "source": "USCIS",
+      "title": "K-3/K-4 Nonimmigrant Visas (page updated)",
+      "url": "https://www.uscis.gov/family/family-of-us-citizens/k-3k-4-nonimmigrant-visas",
+      "sources": [
+        {
+          "label": "The page before the change (Internet Archive, 17 September 2026)",
+          "url": "https://web.archive.org/web/20260917211457/https://www.uscis.gov/family/family-of-us-citizens/k-3k-4-nonimmigrant-visas"
+        }
+      ],
+      "note": "On 10 December USCIS rewrote its K-3 page. It removed the lines saying the I-130 is approved first in the vast majority of cases, and that a K-3 I-129F has no fee. USCIS gave no reason and has not said its handling of K-3 petitions changed. Check the fee schedule before you file. See [the K-3 spouse visa](/guide/i130/while-you-wait#k3-visa).",
+      "points": [
+        {
+          "label": "Removed",
+          "text": "The page no longer says that the I-129F often takes about as long as the I-130, that the State Department rarely issues K-3 visas because an approved I-130 ends eligibility, that a K-4 child needs their own approved I-130 to travel with the parent, or that a K-3 I-129F has no fee."
+        },
+        {
+          "label": "Unchanged",
+          "text": "Who qualifies, the two-year admission, extensions, work and travel, applying for the green card in the US, and when K-3 status ends."
+        }
+      ]
+    },
+    {
       "id": "uscis-pa-2026-19-address",
       "date": "2026-12-09",
       "type": "official",
