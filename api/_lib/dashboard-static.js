@@ -103,6 +103,8 @@ Demand letter,81
 Demand letter,89
 Demand letter,91
 Demand letter,94
+Demand letter,100
+Demand letter,102
 Demand letter,102
 Demand letter,108
 Demand letter,112
@@ -159,7 +161,7 @@ Writ of mandamus,74
 2026-09,0,5,20,4
 2026-10,2,10,13,10
 2026-11,6,9,19,15
-2026-12,2,6,8,5
+2026-12,2,6,9,5
 `,
   // Months from filing to approval for approvals filed February to April 2025 and approved from August 2026, by most formal step.
   esc_same: `most_formal_step,months_waited
@@ -264,13 +266,13 @@ Writ of mandamus,21.0
 `,
   // August to December 2026 spouse approvals that mentioned each escalation step. People could mention more than one.
   esc_used: `step,approvals_mentioning,of_approvals
-Congressional or Senate inquiry,106,172
-Demand letter,104,172
-Writ of mandamus,41,172
-Expedite request,31,172
-White House inquiry,26,172
-Review request,24,172
-Ombudsman,15,172
+Congressional or Senate inquiry,107,173
+Demand letter,105,173
+Writ of mandamus,41,173
+Expedite request,31,173
+White House inquiry,26,173
+Review request,24,173
+Ombudsman,15,173
 `,
   // USCIS family-preference (F1 to F4) I-130 petitions received, approved and denied each quarter. Same figures as /data/i130-us.
   i130_pref: `quarter,fiscal_quarter,received,approved,denied

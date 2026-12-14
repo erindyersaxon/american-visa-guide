@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 569 self-reported I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 11 Dec 2026,
-read and coded by hand by American Visa Guide on 4, 9 and 12 Dec 2026. This is not data released by
+`i130-approvals-2026.csv` holds 572 self-reported I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 13 Dec 2026,
+read and coded by hand by American Visa Guide on 4, 9, 12 and 13 Dec 2026. This is not data released by
 Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
@@ -43,6 +43,11 @@ Analysis: `python3 scripts/analyze-i130-escalations.py`
 
 ## Changes
 
+- 13 Dec 2026: added 3 approvals posted 12–13 Dec (approved 11–13 Dec: 1 spouse, 2 child). The spouse post
+  mentioned a K-3 filing (`K`), a congressional and Senate inquiry and an undated demand letter. The two child
+  rows come from one post about two step-children, with one dated demand letter covering both. December rows
+  were shuffled again, so IDs `A543`–`A572` changed; earlier IDs did not. /data/escalations and the K-3 count
+  on /guide/i130/while-you-wait were updated to match.
 - 12 Dec 2026: added `rfe_or_noid_reported`. Each row was matched back to its post by priority month,
   approval month, wait and escalation methods (524 of 569 rows), and coded from the post's RFE answer, with any
   NOID counted as yes. Every row with `rfe_response_before_approval` = 1 is also 1. Where rows are identical in
