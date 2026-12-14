@@ -48,9 +48,9 @@ Analysis: `python3 scripts/analyze-i130-escalations.py`
   rows come from one post about two step-children, with one dated demand letter covering both. December rows
   were shuffled again, so IDs `A543`–`A572` changed; earlier IDs did not. /data/escalations and the K-3 count
   on /guide/i130/while-you-wait were updated to match.
-- 13 Dec 2026, correction: `K` was described here as a "K-3 inquiry". It has always been coded for a post
-  that said the couple filed for a K-3, as /guide/i130/while-you-wait counts it. The description now says
-  "K-3 filing". No row changed.
+- 13 Dec 2026, correction: `K` was described here as a "K-3 inquiry". /guide/i130/while-you-wait counts it
+  as a K-3 filing, and the 13 Dec row was coded from a post that said the couple filed one. The description
+  now says "K-3 filing". No row changed.
 - 12 Dec 2026: added `rfe_or_noid_reported`. Each row was matched back to its post by priority month,
   approval month, wait and escalation methods (524 of 569 rows), and coded from the post's RFE answer, with any
   NOID counted as yes. Every row with `rfe_response_before_approval` = 1 is also 1. Where rows are identical in
