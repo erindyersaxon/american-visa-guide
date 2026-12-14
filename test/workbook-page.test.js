@@ -12,7 +12,7 @@ const page = read('tools/workbook.html');
 test('the workbook page is the download page', () => {
   assert.match(page, /<h1[^>]*>Master workbook<\/h1>/);
   assert.ok(page.includes('href="/downloads/american-visa-guide-master-workbook.xlsx"'));
-  assert.ok(page.includes('href="https://docs.google.com/spreadsheets/d/19vrqBCptsvBnDDZtt6jY07JXCWge31S5HWABuFaa4Rw/copy"'));
+  assert.ok(page.includes('href="https://docs.google.com/spreadsheets/d/1BkEmfU1Z-tRspZuIPROLe5ZNw_2AGVoJSp-I2DmXhEA/copy"'));
   for (const tab of ['Tasks', 'Documents', 'Costs', 'Boxes', 'About']) assert.ok(page.includes(tab), tab);
   assert.ok(page.includes('Nikki'));
   assert.doesNotMatch(page, /<table\b/);
