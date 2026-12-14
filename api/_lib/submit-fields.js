@@ -33,6 +33,36 @@ export function dropFutureMilestones(row, now = new Date()) {
   return out
 }
 
+// Multi-selects stored as jsonb arrays. A CHECK constraint
+// (form_responses_i130_escalation_is_array) rejects anything that is not an
+// array, so these must not be joined into a string like the text columns.
+export const JSON_ARRAY_FIELDS = ['i130_escalation']
+
+const cleanList = list => list
+  .filter(v => v !== null && v !== undefined && String(v).trim() !== '')
+  .map(v => String(v).trim())
+
+// The form sends multi-select answers as arrays. Text columns such as
+// entry_location store them joined with '; ' (an array handed to PostgREST
+// would be JSON-stringified into the text column, which the
+// entry_location_not_json_array constraint rejects). jsonb array columns keep
+// the array. Empty strings become null.
+export function flattenListAnswers(raw) {
+  return Object.fromEntries(
+    Object.entries(raw).map(([key, value]) => {
+      if (JSON_ARRAY_FIELDS.includes(key)) {
+        const list = Array.isArray(value) ? cleanList(value) : cleanList([value])
+        return [key, list.length ? list : null]
+      }
+      if (Array.isArray(value)) {
+        const joined = cleanList(value).join('; ')
+        return [key, joined === '' ? null : joined]
+      }
+      return [key, value === '' ? null : value]
+    })
+  )
+}
+
 export function normalizeFields(row) {
   const out = { ...row }
   for (const key of BOOLEAN_FIELDS) {

@@ -33,3 +33,27 @@ test('dropFutureMilestones clears future past-only dates and keeps appointments'
   assert.equal(out.medical, '2027-01-02');
   assert.equal(out.username_raw, 'a');
 });
+
+test('flattenListAnswers joins text multi-selects but keeps i130_escalation a JSON array', async () => {
+  const F = await load();
+  const out = F.flattenListAnswers({
+    entry_location: ['Boston, MA (BOS)', ' ', 'Other'],
+    i130_escalation: ['Congressional inquiry (asked my US Representative or Senator to contact USCIS)', 'Writ of mandamus filed in federal court', ''],
+    visa_type: 'CR1/IR1',
+    notes: '',
+  });
+  assert.equal(out.entry_location, 'Boston, MA (BOS); Other');
+  assert.deepEqual(out.i130_escalation, [
+    'Congressional inquiry (asked my US Representative or Senator to contact USCIS)',
+    'Writ of mandamus filed in federal court',
+  ]);
+  assert.equal(out.visa_type, 'CR1/IR1');
+  assert.equal(out.notes, null);
+});
+
+test('flattenListAnswers wraps a lone escalation label and clears an empty one', async () => {
+  const F = await load();
+  assert.deepEqual(F.flattenListAnswers({ i130_escalation: 'USCIS expedite request' }).i130_escalation, ['USCIS expedite request']);
+  assert.equal(F.flattenListAnswers({ i130_escalation: [] }).i130_escalation, null);
+  assert.equal(F.flattenListAnswers({ i130_escalation: '' }).i130_escalation, null);
+});
