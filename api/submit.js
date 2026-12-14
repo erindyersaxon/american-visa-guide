@@ -1,4 +1,4 @@
-import { normalizeFields, dropFutureMilestones } from './_lib/submit-fields.js'
+import { normalizeFields, dropFutureMilestones, flattenListAnswers } from './_lib/submit-fields.js'
 import { hasValidSecret } from './_lib/submit-auth.js'
 
 export default async function handler(req, res) {
@@ -28,24 +28,9 @@ export default async function handler(req, res) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
 
-  const raw = req.body
-  // The form sends multi-select answers (e.g. entry_location) as arrays. Every
-  // column in form_responses is a scalar type, so an array handed to PostgREST
-  // gets JSON-stringified into the text column ('["Austin, TX (AUS)"]'), which
-  // the entry_location_not_json_array constraint rejects. Flatten to the '; '
-  // convention used by the rest of the data.
-  const cleaned = Object.fromEntries(
-    Object.entries(raw).map(([key, value]) => {
-      if (Array.isArray(value)) {
-        const joined = value
-          .filter(v => v !== null && v !== undefined && String(v).trim() !== '')
-          .map(v => String(v).trim())
-          .join('; ')
-        return [key, joined === '' ? null : joined]
-      }
-      return [key, value === '' ? null : value]
-    })
-  )
+  // Multi-select answers: joined for text columns, kept as arrays for jsonb
+  // columns. See flattenListAnswers in api/_lib/submit-fields.js.
+  const cleaned = flattenListAnswers(req.body)
 
   Object.assign(cleaned, normalizeFields(cleaned))
   Object.assign(cleaned, dropFutureMilestones(cleaned))
