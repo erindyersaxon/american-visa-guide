@@ -14,6 +14,32 @@ test('htmlToText drops markup, hidden text and entities', async () => {
   assert.equal(htmlToText(html), 'Either We’ve paid.');
 });
 
+test('htmlToText drops footnote markers', async () => {
+  const { htmlToText } = await load();
+  const html = 'one after the other.<sup class="fn"><a id="fnref-1" href="#fn-1" aria-describedby="notes-title">1</a></sup>';
+  assert.equal(htmlToText(html), 'one after the other.');
+});
+
+test('a closing pointer link is dropped, a closing instruction link is kept', async () => {
+  const { extractStage } = await load();
+  const page = items => `<h1>Stage</h1><section><h2 id="action-list-title">Actions</h2><ol>${items.map(i =>
+    `<li><span class="role role--beneficiary">Beneficiary<span class="sr-only">:</span></span> ${i}</li>`).join('')}</ol></section>`;
+  const texts = extractStage(page([
+    'Do the thing. See <a href="#x">what to do after a move</a>.',
+    'Do the thing. The steps are in <a href="#x">Stage 4</a>.',
+    'Do the thing. <a href="#x">Why</a>.',
+    'Need a visitor or student visa? <a href="#x">Get it before you file</a>.',
+    'Plan travel. <a href="#x">Work out your last entry date</a>.',
+  ]), '/t').actions.map(t => t.text);
+  assert.deepEqual(texts, [
+    'Do the thing.',
+    'Do the thing.',
+    'Do the thing.',
+    'Need a visitor or student visa? Get it before you file.',
+    'Plan travel. Work out your last entry date.',
+  ]);
+});
+
 test('extractStage reads the NVC stage', async () => {
   const { extractStage } = await load();
   const stage = extractStage(fs.readFileSync(path.join(PUBLIC, 'guide/nvc.html'), 'utf8'), '/guide/nvc');

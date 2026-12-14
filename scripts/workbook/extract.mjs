@@ -32,6 +32,8 @@ const ENTITIES = {
 export function htmlToText(html) {
   const text = html
     .replace(/<span class="sr-only">[\s\S]*?<\/span>/g, '')
+    // A footnote marker ("1") only works as a link on the page.
+    .replace(/<sup class="fn">[\s\S]*?<\/sup>/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
     .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
@@ -44,7 +46,9 @@ export function htmlToText(html) {
 
 // A closing pointer sentence ("Why.", "See Stage 3.", "The steps are in Stage 4.")
 // only makes sense as a link; the workbook row links to its stage instead.
-const POINTER = /([.!?])\s+(?:(?:See|The steps are (?:in|under))\s+)?<a\b[^>]*>[\s\S]*?<\/a>\s*\.\s*$/;
+// A closing link that is itself the instruction ("Build it now.", "Check your
+// date.") is kept as text, or the row loses what to do.
+const POINTER = /([.!?])\s+(?:(?:See|The steps are (?:in|under))\s+<a\b[^>]*>[\s\S]*?<\/a>|<a\b[^>]*>\s*Why\s*<\/a>)\s*\.\s*$/;
 
 const ROLE = /^\s*<span class="role role--(petitioner|beneficiary|either)">[\s\S]*?<\/span><\/span>\s*/;
 // A topic tag ("Domicile", "Public charge") follows the role tag (since
