@@ -11,7 +11,7 @@ The master workbook (`/tools/workbook`) is generated, not edited by hand.
 ## Erin's step: the Google Sheets copy
 
 
-The "Copy to Google Sheets" button copies a sheet in Erin's Google Drive (`docs.google.com/spreadsheets/d/19vrqBCptsvBnDDZtt6jY07JXCWge31S5HWABuFaa4Rw`, a native Google Sheet owned by the site account since 4 Dec 2026; the button links its `/copy` address). It cannot update itself. After a deploy that changes any stage's tasks or any checklist document:
+The "Copy to Google Sheets" button copies a sheet in Erin's Google Drive (`docs.google.com/spreadsheets/d/1BkEmfU1Z-tRspZuIPROLe5ZNw_2AGVoJSp-I2DmXhEA`, a native Google Sheet owned by the site account since 13 Dec 2026; the button links its `/copy` address). It cannot update itself. After a deploy that changes any stage's tasks or any checklist document:
 
 1. Download the new file from https://www.americanvisaguide.com/downloads/american-visa-guide-master-workbook.xlsx
 2. Open the Google Sheet, then **File → Import → Upload**, choose the file, and pick **Replace spreadsheet**.
