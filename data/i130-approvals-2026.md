@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 569 self-reported I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 11 Dec 2026,
-read and coded by hand by American Visa Guide on 4, 9 and 12 Dec 2026. This is not data released by
+`i130-approvals-2026.csv` holds 572 self-reported I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 13 Dec 2026,
+read and coded by hand by American Visa Guide on 4, 9, 12 and 13 Dec 2026. This is not data released by
 Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
@@ -21,7 +21,7 @@ blank posts (20 in all).
 | `priority_month`, `approval_month` | `YYYY-MM`. Date typos in the posts (wrong year, day/month order) fixed before coarsening |
 | `period` | `0 before 2026`, `1 Jan-mid Feb` (cut at 15 Feb), `2 mid Feb-Jul`, `3 Aug-Dec` |
 | `wait_months` | Priority date to approval, in months (days ÷ 30.44, 1 decimal). Where a post gave only a month, the 15th was assumed |
-| `methods` | Every escalation mentioned: `C` congressional/Senate inquiry, `W` White House, `O` Ombudsman, `E` expedite request, `Q` request for review / USCIS email or service request (no deadline), `D` demand letter (incl. notice of intent to file WOM), `M` writ of mandamus, `K` K-3 inquiry, `F` FOIA, `A` "yes"/"everything", unspecified, `N` the post said no escalation |
+| `methods` | Every escalation mentioned: `C` congressional/Senate inquiry, `W` White House, `O` Ombudsman, `E` expedite request, `Q` request for review / USCIS email or service request (no deadline), `D` demand letter (incl. notice of intent to file WOM), `M` writ of mandamus, `K` K-3 filing (Form I-129F), `F` FOIA, `A` "yes"/"everything", unspecified, `N` the post said no escalation |
 | `days_demand_letter_to_approval`, `days_wom_to_approval` | Days from demand letter sent / WOM filed (or delivered / served, if that is all the post gave) to approval. Blank if no date was given |
 | `petitioner_interview` | 1 if a petitioner interview came before approval |
 | `rfe_or_noid_reported` | 1 if the member said they had a Request for Evidence (RFE) or a Notice of Intent to Deny (NOID) at any point, 0 if they said they had none, blank if the post didn't say or couldn't be matched (52 rows). Added 12 Dec 2026: see Changes |
@@ -43,6 +43,14 @@ Analysis: `python3 scripts/analyze-i130-escalations.py`
 
 ## Changes
 
+- 13 Dec 2026: added 3 approvals posted 12–13 Dec (approved 11–13 Dec: 1 spouse, 2 child). The spouse post
+  mentioned a K-3 filing (`K`), a congressional and Senate inquiry and an undated demand letter. The two child
+  rows come from one post about two step-children, with one dated demand letter covering both. December rows
+  were shuffled again, so IDs `A543`–`A572` changed; earlier IDs did not. /data/escalations and the K-3 count
+  on /guide/i130/while-you-wait were updated to match.
+- 13 Dec 2026, correction: `K` was described here as a "K-3 inquiry". /guide/i130/while-you-wait counts it
+  as a K-3 filing, and the 13 Dec row was coded from a post that said the couple filed one. The description
+  now says "K-3 filing". No row changed.
 - 12 Dec 2026: added `rfe_or_noid_reported`. Each row was matched back to its post by priority month,
   approval month, wait and escalation methods (524 of 569 rows), and coded from the post's RFE answer, with any
   NOID counted as yes. Every row with `rfe_response_before_approval` = 1 is also 1. Where rows are identical in
