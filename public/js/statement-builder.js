@@ -450,15 +450,32 @@
 
   restore();
   syncEvidence(true);
-  form.addEventListener('input', () => { syncEvidence(false); update(); });
+  // Rebuilding the statement on every keystroke made typing lag on phones
+  // (Clarity INP about 1.3 s, Dec 2026). Evidence boxes still follow at once;
+  // the statement waits until typing pauses. flush() runs any pending rebuild
+  // now, before the statement is copied, downloaded or the page is left.
+  let pending = 0;
+  function flush() {
+    if (!pending) return;
+    clearTimeout(pending); pending = 0;
+    update();
+  }
+  form.addEventListener('input', () => {
+    syncEvidence(false);
+    clearTimeout(pending);
+    pending = setTimeout(() => { pending = 0; update(); }, 250);
+  });
   form.addEventListener('change', e => {
     // A retired applicant does not earn Social Security credits by work
     if (e.target.id === 'workplan' && val('workplan') === 'retired') document.getElementById('retirework').checked = false;
+    clearTimeout(pending); pending = 0;
     syncEvidence(false); update();
   });
+  window.addEventListener('pagehide', flush);
   update();
 
   document.getElementById('pc-copy').addEventListener('click', function () {
+    flush();
     const btn = this;
     const n = gapCount();
     const done = () => {
@@ -474,6 +491,7 @@
     const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
   }
   document.getElementById('pc-download').addEventListener('click', () => {
+    flush();
     const n = gapCount();
     if (n && !window.confirm('Your statement still has ' + n + (n === 1 ? ' gap' : ' gaps') + ' in [brackets]. Download it anyway?')) return;
     const blob = new Blob([out.textContent], { type: 'text/plain;charset=utf-8' });
@@ -486,6 +504,7 @@
   document.getElementById('pc-clear').addEventListener('click', () => {
     if (!window.confirm('Clear every answer on this form?')) return;
     try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    clearTimeout(pending); pending = 0;
     form.reset();
     syncEvidence(true);
     update();
