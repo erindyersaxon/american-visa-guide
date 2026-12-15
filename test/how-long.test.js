@@ -137,7 +137,7 @@ test('the wording does not contradict the numbers', () => {
   assert.ok(t.includes('it needs every phase to go at its faster figure'));
   assert.ok(t.includes('half the rate they were filed'));
   assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
-  assert.ok(t.includes('29.5 months for 8 in 10 cases'));
+  assert.ok(t.includes('27.5 months for 8 in 10 cases'));
 });
 
 // Moved from the Guide menu to the Data section on 2026-12-02.
