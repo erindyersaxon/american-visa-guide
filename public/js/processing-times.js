@@ -25,13 +25,13 @@
    the no-JavaScript fallback, so keep it roughly current too.
 */
 window.AVG_PT = {
-  checked: '2026-12-04',
+  checked: '2026-12-15',
 
   i130ir: {
     label: 'I-130, U.S. citizen filing for a spouse, parent, or child under 21',
 
     posted: {
-      months: 29.5,
+      months: 27.5, // 15 Dec 2026; was 29.5 on 10 Dec. The NBC figure below was last checked 4 Dec.
       // For this category the tool offers only All Field Offices and the
       // National Benefits Center (no service centers), checked 4 Dec 2026.
       // Receipt notices still name a service center; Emma or the case
