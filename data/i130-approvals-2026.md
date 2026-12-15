@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 572 self-reported I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 13 Dec 2026,
-read and coded by hand by American Visa Guide on 4, 9, 12 and 13 Dec 2026. This is not data released by
+`i130-approvals-2026.csv` holds 574 self-reported I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 14 Dec 2026,
+read and coded by hand by American Visa Guide on 4, 9, 12, 13 and 15 Dec 2026. This is not data released by
 Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
@@ -43,6 +43,10 @@ Analysis: `python3 scripts/analyze-i130-escalations.py`
 
 ## Changes
 
+- 15 Dec 2026: added 2 spouse approvals posted 14 Dec. One mentioned no escalation, so its `methods` is blank.
+  The other mentioned inquiries, an expedite request and one dated demand letter. December rows were shuffled
+  again, so IDs `A543`–`A574` changed; earlier IDs did not. /data/escalations and the K-3 denominator on
+  /guide/i130/while-you-wait were updated to match.
 - 13 Dec 2026: added 3 approvals posted 12–13 Dec (approved 11–13 Dec: 1 spouse, 2 child). The spouse post
   mentioned a K-3 filing (`K`), a congressional and Senate inquiry and an undated demand letter. The two child
   rows come from one post about two step-children, with one dated demand letter covering both. December rows
