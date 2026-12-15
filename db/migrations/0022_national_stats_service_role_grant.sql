@@ -1,5 +1,6 @@
 -- Migration: table privilege for service_role on national_stats
--- NOT YET APPLIED.
+-- Applied to Supabase project lkssaokcpqilrfwagxnv on 2026-12-15
+-- (Supabase migration name: national_stats_service_role_grant).
 --
 -- /api/dashboard now reads with SUPABASE_SERVICE_ROLE_KEY (PR 423). Migration
 -- 0020 granted SELECT on national_stats to anon only, so the dashboard's
