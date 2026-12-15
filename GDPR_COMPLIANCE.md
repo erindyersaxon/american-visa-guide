@@ -155,10 +155,14 @@ function verifyWorksheetDataIsolation() {
 - ✅ No tracking IDs hardcoded
 
 ### Config Security
-**Location:** `public/config.json` (git-ignored)
-- Contains: Supabase credentials only
-- Injected at: Build time via `scripts/generate-config.js`
-- Never: Committed to git or visible in source
+**Correction, 15 December 2026:** this section said the Supabase credentials in `public/config.json` were never visible. That was wrong. The build wrote the anon key into `public/config.json` and `public/js/env.js`, and the site served both files to anyone. An RLS policy let that key read every row of `form_responses`, including member emails, usernames, case IDs and notes.
+
+Fixed on 15 December 2026:
+- The browser receives no Supabase key. `config.json`, `env.js` and `scripts/generate-config.js` are gone.
+- Only Vercel functions in `api/` read Supabase, with `SUPABASE_SERVICE_ROLE_KEY` held in Vercel's environment.
+- Migration `0021` removed all `anon` access to `form_responses`.
+
+See `SUPABASE_SETUP.md` for the rule that keeps it this way.
 
 ---
 
@@ -238,8 +242,8 @@ grep 'async' public/index.html | head -1
 
 ### Check for hardcoded credentials
 ```bash
-grep -r 'supabase_url\|supabase_key\|SUPABASE' public/*.html
-# Expected: 0 results (should use config.json only)
+grep -rE 'supabase_url|supabase_key|SUPABASE|eyJhbGci' public
+# Expected: 0 results. No Supabase key or URL belongs in public/.
 ```
 
 ### Verify privacy link in all footers
