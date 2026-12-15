@@ -8,12 +8,14 @@
 // They are separate because Discord caps a message at 2,000 characters.
 //
 // Usage:
-//   SUPABASE_URL=... SUPABASE_ANON_KEY=... node scripts/weekly-discord-report.js
+//   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/weekly-discord-report.js
 //   node scripts/weekly-discord-report.js --date 2026-09-26   (report as of that day)
 //   node scripts/weekly-discord-report.js --json rows.json    (offline, from a JSON export)
 //
-// NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY (the names api/data.js
-// reads) are accepted as fallbacks.
+// NEXT_PUBLIC_SUPABASE_URL is accepted as a fallback for SUPABASE_URL. The anon
+// key no longer works: form_responses holds member emails, so only the service
+// role can read it (migration 0021). Keep the service role key out of the shell
+// history and out of the repo.
 
 const fs = require('fs')
 
@@ -176,8 +178,8 @@ const buildReport = (rows, runDate) => {
 
 const fetchRows = async () => {
   const url = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  const missing = [!url && 'SUPABASE_URL', !key && 'SUPABASE_ANON_KEY'].filter(Boolean)
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const missing = [!url && 'SUPABASE_URL', !key && 'SUPABASE_SERVICE_ROLE_KEY'].filter(Boolean)
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`)
 
   const select = 'username_raw,embassy,interview,interview_change_type,new_interview_at,' +

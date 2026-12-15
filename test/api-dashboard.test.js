@@ -34,7 +34,7 @@ test('handler never returns member rows or usernames', async () => {
   const env = { ...process.env }
   const realFetch = globalThis.fetch
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'anon'
   globalThis.fetch = async (url) => ({
     ok: true, status: 200,
     json: async () => (String(url).includes('form_responses') ? [row({ username_raw: 'SecretUser' })] : []),
@@ -69,7 +69,7 @@ test('handler still serves member charts when national_stats fails', async () =>
   const env = { ...process.env }
   const realFetch = globalThis.fetch
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'anon'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'anon'
   globalThis.fetch = async (url) => (String(url).includes('national_stats')
     ? { ok: false, status: 401, text: async () => 'permission denied', json: async () => ({}) }
     : { ok: true, status: 200, json: async () => [row({ username_raw: 'x' })] })

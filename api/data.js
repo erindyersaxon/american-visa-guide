@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
 
   const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 
   // Without these, the template literal below builds the string
   // "undefined/rest/v1/..." and fetch throws ERR_INVALID_URL, which surfaces as
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
   // configuration gap, not a request the caller can fix by retrying.
   const missing = [
     !SUPABASE_URL && 'NEXT_PUBLIC_SUPABASE_URL',
-    !SUPABASE_KEY && 'NEXT_PUBLIC_SUPABASE_ANON_KEY',
+    !SUPABASE_KEY && 'SUPABASE_SERVICE_ROLE_KEY',
   ].filter(Boolean)
 
   if (missing.length) {

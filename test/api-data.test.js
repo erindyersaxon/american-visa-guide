@@ -14,7 +14,7 @@ const NOW = '2026-10-25T12:00:00Z';
 async function runHandler(rows, nowISO) {
   const { default: handler } = await import('../api/data.js');
   process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://fixture.invalid';
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'fixture-key';
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'fixture-key';
   const realFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ ok: true, json: async () => JSON.parse(JSON.stringify(rows)) });
   mock.timers.enable({ apis: ['Date'], now: new Date(nowISO) });
