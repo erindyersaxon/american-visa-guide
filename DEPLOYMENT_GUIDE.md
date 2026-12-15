@@ -1,5 +1,7 @@
 # Vercel Deployment Guide
-**Last Updated:** 30 May 2026
+**Last Updated:** 15 December 2026
+
+On 15 December 2026 the site stopped sending any Supabase key to the browser. `public/js/env.js`, `public/config.json` and `scripts/generate-config.js` are gone. See `SUPABASE_SETUP.md` for the security rule.
 
 ---
 
@@ -7,18 +9,16 @@
 
 ### ✅ Configuration Files
 - [x] `vercel.json` — Complete with security headers, caching, and redirects
-- [x] `public/js/env.js` — Template with placeholders for Supabase credentials
-- [x] Build command — Includes env variable injection via sed
+- [x] Build command builds the workbook and search index only. It writes no credentials into `public/`.
 
 ### ✅ HTML Pages
-- [x] All pages load `/js/env.js` as first script in `<head>`
-- [x] Environment variables accessible via `window.ENV` object
 - [x] All external links have `rel="noopener noreferrer"`
 - [x] Images have width/height attributes (prevents layout shift)
 - [x] Images use `loading="lazy"` or `loading="eager"` as appropriate
 
 ### ✅ Security
 - [x] No hardcoded credentials in source code
+- [x] No Supabase key in any file under `public/` or any page the browser loads
 - [x] No personal data exposed in HTML
 - [x] HTTPS enforced by Vercel
 - [x] Security headers configured (X-Frame-Options, X-Content-Type-Options, etc.)
@@ -47,22 +47,22 @@
 3. Add the following variables:
 
 ```
-SUPABASE_URL = https://[your-project].supabase.co
-SUPABASE_ANON_KEY = [your-anon-key]
+NEXT_PUBLIC_SUPABASE_URL = https://[your-project].supabase.co
+SUPABASE_SERVICE_ROLE_KEY = [your-service-role-key]
+SUBMIT_WEBHOOK_SECRET = [shared secret from the FillOut webhook]
 ```
 
-⚠️ **Important:** These are **NOT** committed to the repository. They exist only in Vercel's secure environment.
+Never commit these. Only the Vercel functions in `api/` read them. The service role key bypasses row-level security, so it must never reach the browser. Do not add the anon key back; nothing uses it.
 
 ### Step 2: Verify vercel.json Configuration
 
-The build command will:
-1. Run `node scripts/generate-config.js` (generates config.json)
-2. Substitute environment variables in `js/env.js`
-3. Replace `%%SUPABASE_URL%%` and `%%SUPABASE_ANON_KEY%%` with actual values
+The build command builds the workbook download and the search index:
 
 ```json
-"buildCommand": "node scripts/generate-config.js && sed -i 's|%%SUPABASE_URL%%|'${SUPABASE_URL}'|g; s|%%SUPABASE_ANON_KEY%%|'${SUPABASE_ANON_KEY}'|g' public/js/env.js"
+"buildCommand": "node scripts/build-workbook.mjs && node scripts/build-search.mjs"
 ```
+
+Do not add a step that writes environment variables into `public/`. Everything in `public/` is served to anyone.
 
 ### Step 3: Configure Security Headers
 
@@ -94,51 +94,15 @@ Already configured:
 
 ## How Environment Variables Work
 
-### Build Time Flow
-
 ```
-1. Developer pushes to GitHub
-   ↓
-2. Vercel detects changes
-   ↓
-3. Vercel runs build command:
-   a. node scripts/generate-config.js
-      → Creates public/config.json with credentials
-   b. sed substitution on public/js/env.js
-      → Replaces %%SUPABASE_URL%% with actual value
-      → Replaces %%SUPABASE_ANON_KEY%% with actual value
-   ↓
-4. public/js/env.js now contains actual credentials
-   ↓
-5. All HTML pages load env.js as first script
-   ↓
-6. window.ENV available to all JavaScript code
+1. A visitor loads a page.
+2. The page fetches /api/data or /api/dashboard.
+3. The Vercel function reads NEXT_PUBLIC_SUPABASE_URL and
+   SUPABASE_SERVICE_ROLE_KEY from its environment and queries Supabase.
+4. The function returns aggregate figures to the page.
 ```
 
-### Runtime Flow
-
-```
-1. User visits site
-   ↓
-2. HTML page loads with <script src="/js/env.js"></script>
-   ↓
-3. window.ENV = {
-     SUPABASE_URL: "https://[...].supabase.co",
-     SUPABASE_ANON_KEY: "[...]"
-   }
-   ↓
-4. Other scripts (supabase.js, etc.) use window.ENV for connection
-   ↓
-5. Data loads from Supabase
-```
-
-### Security Model
-
-- **Source Repository:** No credentials stored ✅
-- **Local Development:** Use .env.example as template ✅
-- **Build Process:** Vercel injects at build time ✅
-- **Runtime:** window.ENV available to client-side code ✅
-- **Network:** HTTPS only ✅
+The browser never sees a Supabase URL or key. FillOut submissions go to `/api/submit`, which checks `SUBMIT_WEBHOOK_SECRET` before writing.
 
 ---
 
@@ -194,23 +158,22 @@ https://americanvisaguide.com/erindyersaxon.github.io/london-visa-tracker/
 → https://americanvisaguide.com/
 ```
 
-### Test 2: Environment Variables
+### Test 2: No Supabase key in the browser
 
-**Check console in browser DevTools:**
-```javascript
-// Should return the Supabase URL
-console.log(window.ENV.SUPABASE_URL);
-
-// Should return the Anon Key
-console.log(window.ENV.SUPABASE_ANON_KEY);
+```bash
+# Both should print 0. Unknown URLs return the homepage, so a 200 status proves nothing.
+curl -s "https://www.americanvisaguide.com/?cb=$(date +%s)" | grep -cE "SUPABASE|supabase\.co|eyJhbGci"
+curl -s "https://www.americanvisaguide.com/js/env.js?cb=$(date +%s)" | grep -cE "SUPABASE|eyJhbGci"
 ```
+
+Then check `/api/data` returns JSON with `meta.total_members`, and `/api/dashboard` returns an empty `errors` object.
 
 ### Test 3: Data Loading
 
 **Verify Supabase connection on homepage:**
 1. Open https://americanvisaguide.com
 2. Check that community data loads (IL drop table, stats, etc.)
-3. Check Console for no 401/403 errors from Supabase
+3. Check `/api/data` and `/api/dashboard` return data, not 503 or 502
 4. Verify skeleton loaders appear while loading
 5. Verify fallback data displays if Supabase is unavailable
 
@@ -319,7 +282,7 @@ If issues occur after deployment:
 1. Build failures (email from Vercel)
 2. Performance degradation (Vercel Analytics)
 3. High error rates (Vercel Function logs)
-4. Supabase connection failures (check /js/supabase.js console output)
+4. Supabase errors in the `/api/data` and `/api/dashboard` function logs
 
 ### Regular checks:
 - Weekly: Lighthouse score monitoring
@@ -334,15 +297,15 @@ If issues occur after deployment:
 ### Issue: Environment variables not loading
 **Solution:**
 1. Check Vercel project Settings → Environment Variables
-2. Verify variable names are exact: `SUPABASE_URL`, `SUPABASE_ANON_KEY`
-3. Trigger new deployment from Vercel dashboard
-4. Check build logs for sed substitution errors
+2. Verify variable names are exact: `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `SUBMIT_WEBHOOK_SECRET`
+3. Trigger a new deployment from the Vercel dashboard
+4. A 503 from `/api/data` or `/api/dashboard` names the missing variable
 
 ### Issue: Homepage shows "Data unavailable"
 **Solution:**
-1. Check browser console for 401/403 from Supabase
-2. Verify environment variables are correct
-3. Check Supabase project is active and credentials are valid
+1. Open `/api/data` and read the error
+2. "permission denied for table" means `service_role` lacks a grant. Add one in a migration. Never grant the table to `anon` (see `SUPABASE_SETUP.md`)
+3. Check the Supabase project is active and the service role key is current
 4. Fallback data should display if Supabase is down
 
 ### Issue: Old GitHub Pages URLs not redirecting

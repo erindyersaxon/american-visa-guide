@@ -33,19 +33,19 @@
 ## 🔐 Environment Variables & Supabase
 
 ### Environment Variables Setup
-- [ ] SUPABASE_URL added to Vercel Environment Variables
-- [ ] SUPABASE_ANON_KEY added to Vercel Environment Variables
-- [ ] Build log shows successful sed substitution of env vars
+- [ ] NEXT_PUBLIC_SUPABASE_URL added to Vercel Environment Variables
+- [ ] SUPABASE_SERVICE_ROLE_KEY added to Vercel Environment Variables
+- [ ] SUBMIT_WEBHOOK_SECRET added to Vercel Environment Variables
 - [ ] Variables NOT visible in source code (no .env file in repo)
 
-### Test Environment Variables Loading
-Open browser DevTools Console and run:
-```javascript
-console.log(window.ENV.SUPABASE_URL);
-console.log(window.ENV.SUPABASE_ANON_KEY);
+### Test that no Supabase key reaches the browser
+Since 15 December 2026 only the Vercel functions in `api/` talk to Supabase. See `SUPABASE_SETUP.md`.
+```bash
+curl -s "https://www.americanvisaguide.com/?cb=$(date +%s)" | grep -cE "SUPABASE|supabase\.co|eyJhbGci"
 ```
-- [ ] Both log valid values (not %%PLACEHOLDER%% format)
-- [ ] No 404 errors for /js/env.js
+- [ ] Prints 0
+- [ ] `/api/data` returns JSON with `meta.total_members`
+- [ ] `/api/dashboard` returns an empty `errors` object
 
 ### Test Supabase Connection
 - [ ] Homepage loads IL drop statistics table
