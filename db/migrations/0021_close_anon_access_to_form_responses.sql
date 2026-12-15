@@ -1,8 +1,7 @@
 -- Migration: close public access to member data in form_responses
--- NOT YET APPLIED. Apply only after the code that reads form_responses with
--- SUPABASE_SERVICE_ROLE_KEY (api/data.js, api/dashboard.js,
--- scripts/weekly-discord-report.js) is deployed and /api/data returns data.
--- Applying it first leaves /api/data and /api/dashboard with zero rows.
+-- Applied to Supabase project lkssaokcpqilrfwagxnv on 2026-12-15
+-- (Supabase migration name: close_anon_access_to_form_responses), after the
+-- code that reads form_responses with SUPABASE_SERVICE_ROLE_KEY was deployed.
 --
 -- Two policies created outside the repo let the anon role read and write
 -- every row of form_responses. The site served the anon key to every browser
