@@ -1,8 +1,8 @@
 # NVC timelines 2026: member-reported dataset
 
-`nvc-timelines-2026.csv` holds 219 self-reported National Visa Center (NVC) timelines that members posted
-in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 11 Dec 2026,
-read and coded by hand by American Visa Guide on 12 Dec 2026. These are posts members wrote, not data
+`nvc-timelines-2026.csv` holds 220 self-reported National Visa Center (NVC) timelines that members posted
+in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 15 Dec 2026,
+read and coded by hand by American Visa Guide on 12 and 15 Dec 2026. These are posts members wrote, not data
 released by Track My Visa.
 
 **Anonymised:** no usernames, nationalities, embassies or free-text comments, and no exact dates. Dates
@@ -54,3 +54,10 @@ channel bot.
 - `last_posted_month` is not an as-of date: Discord shows an edited post under its original time.
 
 Analysis: `python3 scripts/analyze-nvc-timelines.py`
+
+## Changes
+
+- 15 Dec 2026: added posts from 14 and 15 Dec. One member updated an earlier timeline with a DQ date (`N204`:
+  DQ December 2026, 74 days after documents). One new timeline (`N220`, approved March 2025, DQ December 2026
+  after an NVC RFE). New rows take the next free ID and sit in their approval month, so existing IDs did not
+  change and `N220` comes after `N003`. The figures on /guide/nvc did not change.
