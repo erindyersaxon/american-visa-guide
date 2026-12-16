@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-15T02:29:28.236Z",
+  "lastRun": "2026-12-16T17:29:46.701Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 20,
-      "queued": 0
+      "queued": 2
     },
     "uscis-news": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
-      "fetched": 66,
-      "queued": 1
+      "lastOk": "2026-12-16T17:29:46.701Z",
+      "fetched": 60,
+      "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 30,
-      "queued": 2
+      "queued": 1
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +52,62 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-15T02:29:28.236Z",
+      "lastOk": "2026-12-16T17:29:46.701Z",
       "fetched": 20,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "bb04f48b0a",
+      "status": "pending",
+      "source": "fr-uscis",
+      "sourceName": "Federal Register",
+      "type": "official",
+      "date": "2026-12-16",
+      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Request for Cancellation of Public Charge Bond",
+      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25542/agency-information-collection-activities-revision-of-a-currently-approved-collection-request-for",
+      "summary": "Notice: The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments reg",
+      "matched": [
+        "public charge",
+        "immigration"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-16T17:29:46.701Z"
+    },
+    {
+      "id": "29d29b7271",
+      "status": "pending",
+      "source": "fr-uscis",
+      "sourceName": "Federal Register",
+      "type": "official",
+      "date": "2026-12-16",
+      "title": "Agency Information Collection Activities; Revision of a Currently Approved Collection: Immigration Public Charge Bond",
+      "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25540/agency-information-collection-activities-revision-of-a-currently-approved-collection-immigration",
+      "summary": "Notice: The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) invites the general public and other Federal agencies to comment upon this proposed revision of a currently approved collection of information. In accordance with the Paperwork Reduction Act (PRA) of 1995, the information collection notice is published in the Federal Register to obtain comments reg",
+      "matched": [
+        "public charge",
+        "immigration"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-16T17:29:46.701Z"
+    },
+    {
+      "id": "34f48fbabf",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-16",
+      "title": "CLINIC v. Rubio: Order on Motion for Joinder",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-164",
+      "summary": "Order on Motion for Joinder Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.164.0.pdf",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-16T17:29:46.701Z"
+    },
     {
       "id": "0d41b7ca90",
       "status": "pending",
