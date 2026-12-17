@@ -158,6 +158,8 @@
 .avd-card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--cds-gap-sm) var(--cds-gap-md); }
 /* Card titles on subpages match the dashboard's (.avd h3). */
 .av-charts .av-card h3{font-family:var(--font-body);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);line-height:1.4;margin:0 0 2px}
+/* A heading for notes under a chart, inside its card: the size of the card title. */
+.av-card h4{font-family:var(--font-body);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);letter-spacing:normal;line-height:1.4;margin:var(--cds-gap-md) 0 2px}
 .av-charts .av-card > p + .av-chart,.av-charts .av-card > h3 + .av-chart{margin-top:var(--cds-gap-sm)}
 /* Subpage spacing: a note or table above or below a chart card. */
 .av-charts .container > .av-card{margin-top:var(--cds-gap-md)}
