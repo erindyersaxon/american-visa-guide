@@ -251,7 +251,8 @@ export function dateRange(tables) {
 
 // The Zenodo "Collected" period. It starts at the earliest case date in the
 // tables, but ends on the day the figures were computed: the latest case date
-// is only the newest milestone a member has reached, often months earlier.
+// is only the newest milestone a member has reached, often months earlier,
+// and a scheduled interview date can sit weeks after the snapshot.
 export function collectedRange(tables) {
   const range = dateRange(tables)
   if (!range) return null
@@ -259,7 +260,7 @@ export function collectedRange(tables) {
   const stamp = snap.source_computed_at || snap.exported_at
   const day = typeof stamp === 'string' ? stamp.slice(0, 10) : null
   if (!day || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return range
-  return { start: range.start, end: day > range.end ? day : range.end }
+  return { start: range.start, end: day }
 }
 
 // ---------- Data dictionary ----------
