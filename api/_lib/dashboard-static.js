@@ -289,6 +289,7 @@ Jul–Sep 2025,FY2025 Q4,51382,18496,13156
 Oct–Dec 2025,FY2026 Q1,47649,21035,10968
 Jan–Mar 2026,FY2026 Q2,37808,13402,10182
 Apr–Jun 2026,FY2026 Q3,39905,7951,8883
+Jul–Sep 2026,FY2026 Q4,39918,12492,10573
 `,
   // Report of the Visa Office, fiscal years 2015 to 2024: immigrant visas issued at London, and UK-born immediate relatives at any post.
   london_fy: `fiscal_year,london_all_immigrant_visas,uk_born_immediate_relatives_worldwide
