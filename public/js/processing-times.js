@@ -25,37 +25,36 @@
    the no-JavaScript fallback, so keep it roughly current too.
 */
 window.AVG_PT = {
-  checked: '2026-12-15',
+  checked: '2026-12-17',
 
   i130ir: {
     label: 'I-130, U.S. citizen filing for a spouse, parent, or child under 21',
 
     posted: {
-      months: 27.5, // 15 Dec 2026; was 29.5 on 10 Dec. The NBC figure below was last checked 4 Dec.
+      months: 27.5, // 15 Dec 2026, unchanged on 17 Dec; was 29.5 on 10 Dec.
       // For this category the tool offers only All Field Offices and the
-      // National Benefits Center (no service centers), checked 4 Dec 2026.
-      // Receipt notices still name a service center; Emma or the case
-      // details may show a field office, the NBC or the Benefits
-      // Integrity Office (BIO). All Field Offices is the right figure for
-      // all of them.
+      // National Benefits Center (no service centers), checked 17 Dec 2026.
+      // The tool says to choose "the office that is processing your case".
+      // Receipt notices still name a service center, which has no option,
+      // so All Field Offices is the default; a petition whose notice names
+      // the NBC uses the NBC figure (i130ir.nbc).
       office: 'All Field Offices',
       measure: '80% of cases completed within',
     },
 
-    // Offices that show a different number but are NOT for spouse cases.
-    // Shown as a warning so readers don't pick the wrong one.
-    notForSpouses: [
-      {
-        office: 'National Benefits Center',
-        months: 51.5,
-        why: 'USCIS notes this figure is for adoption-based I-130s only.',
-      },
-    ],
+    // The tool's other office for this category. Until 17 Dec 2026 the site
+    // called this figure adoption-only; no USCIS source said so, and the
+    // tool shows NBC times for every I-130 category (see corrections log).
+    nbc: {
+      months: 50.5, // 17 Dec 2026; was 51.5 on 4 Dec.
+      office: 'National Benefits Center',
+      measure: '80% of cases completed within',
+    },
 
     // Median months, immediate relatives only. null = not yet copied in.
     // FY2026 = 1 October 2025 to 30 September 2026 (USCIS queried its
     // systems in October 2026). Adoption-based I-130s have their own row
-    // (45.6 months in FY2026), which is why the NBC posted time is so long.
+    // (45.6 months in FY2026).
     historicMedian: {
       FY2021: 10.2,
       FY2022: 10.3,

@@ -118,7 +118,6 @@
     const postedReached = addMonths(receipt, posted);
     const wellPastFrom = addMonths(receipt, posted + RULES.wellPastMonths);
     const median = latestMedian();
-    const wrongOffice = PT.i130ir.notForSpouses.find((o) => Math.abs(o.months - posted) < 0.05);
 
     let tone, kicker, headline, sub;
     if (now < postedReached) {
@@ -158,12 +157,7 @@
       compare = `<p class="result-sub">For comparison, USCIS's historic median for immediate-relative petitions was ${fmtMonths(median.months)} months in ${median.fy.replace('FY', 'fiscal year ')} (October to September): half of cases were decided within that time. ${ratio >= 1.5 ? `Your wait is about ${fmtMonths(ratio)} times that.` : ''} The two figures are measured differently, so treat this as context for an attorney, not a legal test.</p>`;
     }
 
-    const warn = wrongOffice
-      ? `<p class="calc-error">${esc(wrongOffice.office)} shows ${fmtMonths(wrongOffice.months)} months, but ${esc(wrongOffice.why)} For a spouse, parent or child, use "All Field Offices", even if your receipt notice names a service center or your case is at the National Benefits Center.</p>`
-      : '';
-
     elResult.innerHTML = `
-      ${warn}
       <div class="result-banner ${tone}">
         <p class="result-kicker">${kicker}</p>
         <p class="result-date">${headline}</p>
