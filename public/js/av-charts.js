@@ -37,7 +37,11 @@ window.AV = (() => {
     m1: 'var(--av-members-1)', m2: 'var(--av-members-2)', m3: 'var(--av-members-3)', m4: 'var(--av-members-4)'};
   const C = (i) => NAMED[i] || dash.colors[i % dash.colors.length];
   const short = (v) => Math.abs(v) >= 10000 ? S(v).replace('k', 'K') : F(v);
-  const qShort = (q) => { const m = /^(\w+)–\w+ (\d{4})$/.exec(q); if (!m) return q; const n = {Jan: 1, Apr: 2, Jul: 3, Oct: 4}[m[1]]; return 'Q' + n + " '" + m[2].slice(2); };
+  // USCIS fiscal quarters: the fiscal year starts on 1 October, so Oct–Dec 2025 is Q1 of FY2026
+  // and Jul–Sep 2026 is Q4 of FY2026. Input is a calendar label such as "Jul–Sep 2026".
+  const fiscalQ = (q) => { const m = /^(\w+)–\w+ (\d{4})$/.exec(q); if (!m || !({Oct: 1, Jan: 1, Apr: 1, Jul: 1})[m[1]]) return null; const n = {Oct: 1, Jan: 2, Apr: 3, Jul: 4}[m[1]]; return {n, fy: +m[2] + (n === 1 ? 1 : 0)}; };
+  const qShort = (q) => { const f = fiscalQ(q); return f ? 'FY' + String(f.fy).slice(2) + ' Q' + f.n : q; };
+  const qLong = (q) => { const f = fiscalQ(q); return f ? q + ' (FY' + f.fy + ' Q' + f.n + ')' : q; };
 
   function ready(el, ids) {
     let wait = false;
@@ -190,8 +194,11 @@ window.AV = (() => {
     const x = d3.scaleBand(data.map(d => d.k), [0, f.iw]).padding(0.18);
     const y = y0.range([f.ih, 0]);
     ygrid(f.g, y, f.iw, yf, 4);
-    const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(f.iw / (narrow ? 52 : 60)))));
-    axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(data.map(d => d.k).filter((k, i) => i % every === 0)).tickFormat(o.xfmt || (k => k)).tickSize(4));
+    // Space ticks by the widest label plus a gap, counting back from the newest
+    // column so it is always labelled (as the line charts do).
+    const tw = measure(f.svg, data.map(d => (o.xfmt || (k => k))(d.k))) + 14;
+    const every = Math.max(1, Math.ceil(data.length / Math.max(2, Math.floor(f.iw / (narrow ? 52 : 60)))), Math.ceil(tw / (x.step() || f.iw)));
+    axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(data.map(d => d.k).filter((k, i) => (data.length - 1 - i) % every === 0)).tickFormat(o.xfmt || (k => k)).tickSize(4));
     const color = Object.fromEntries(o.keys.map(s => [s.field, s.color]));
     // A hollow series is a card-coloured segment with a 2 px border drawn
     // inside its edges, so it reads as a category without relying on hue.
@@ -328,7 +335,7 @@ window.AV = (() => {
     });
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -738,7 +745,7 @@ dash.draw('esc-used', (el) => {
 // ---------- I-130s across the US ----------
 dash.draw('ir-flow', (el) => {
   const r = AV.ready(el, ['i130_ir']); if (!r) return;
-  AV.lines(el, r[0], {key: 'quarter', h: 300, xfmt: AV.qShort, yfmt: AV.short, tipFmt: AV.F, tipHead: d => d.quarter + ' (' + d.fiscal_quarter + ')',
+  AV.lines(el, r[0], {key: 'quarter', h: 300, xfmt: AV.qShort, yfmt: AV.short, tipFmt: AV.F, tipHead: d => AV.qLong(d.quarter),
     endLabels: true,
     series: [{field: 'received', name: 'Received', color: AV.C('official2')}, {field: 'approved', name: 'Approved', color: AV.C('official'), width: 2.5}, {field: 'denied', name: 'Denied', color: AV.C('official'), dashed: true}],
     aria: 'Immediate-relative I-130 petitions received, approved and denied by USCIS each quarter'});
@@ -746,7 +753,7 @@ dash.draw('ir-flow', (el) => {
 
 dash.draw('denial', (el) => {
   const r = AV.ready(el, ['denial_rates']); if (!r) return;
-  AV.lines(el, r[0], {key: 'quarter', xfmt: AV.qShort, yfmt: d => d + '%', tipFmt: d => d + '%', ymax: 60, tipHead: d => d.quarter,
+  AV.lines(el, r[0], {key: 'quarter', xfmt: AV.qShort, yfmt: d => d + '%', tipFmt: d => d + '%', ymax: 60, tipHead: d => AV.qLong(d.quarter),
     endLabels: true,
     series: [{field: 'immediate_relative_pct', name: 'Immediate relatives', short: 'Immediate', color: AV.C('official'), width: 2.5}, {field: 'preference_pct', name: 'Family preference', short: 'Preference', color: AV.C('official2')}],
     aria: 'I-130 denial rate each quarter for immediate-relative and family preference petitions'});
@@ -756,7 +763,7 @@ dash.draw('denial', (el) => {
 dash.draw('office', (el) => {
   const r = AV.ready(el, ['i130_office']); if (!r) return;
   const count = el.dataset.scale === 'count';
-  AV.stack(el, r[0], {key: 'quarter', pct: !count, xfmt: AV.qShort, tipTotal: true, h: count ? 280 : 240,
+  AV.stack(el, r[0], {key: 'quarter', pct: !count, xfmt: AV.qShort, tipHead: d => AV.qLong(d.k), tipTotal: true, h: count ? 280 : 240,
     keys: [{field: 'pending_service_centers', name: 'Service centers', color: AV.C('official2')}, {field: 'pending_field_offices', name: 'Field offices', color: AV.C('official')}],
     aria: count ? 'Immediate-relative I-130 petitions waiting for a decision at the end of each quarter, at service centers and at field offices'
       : 'Share of pending immediate-relative I-130 petitions at service centers and at field offices, each quarter'});
@@ -1001,6 +1008,12 @@ dash.draw('states', (el) => {
         });
       }, 150);
     });
+
+    // Axis labels are spaced by measured text width. A chart drawn before the
+    // web font loaded measured the narrower fallback font, so redraw once it is in.
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => document.querySelectorAll('[data-draw]').forEach(el => { if (el.querySelector('svg')) drawOne(el); }));
+    }
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
