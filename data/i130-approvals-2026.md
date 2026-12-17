@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026.csv` holds 574 self-reported I-130 approvals that members posted in the
+`i130-approvals-2026.csv` holds 575 self-reported I-130 approvals that members posted in the
 [Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 – 14 Dec 2026,
-read and coded by hand by American Visa Guide on 4, 9, 12, 13 and 15 Dec 2026. This is not data released by
+read and coded by hand by American Visa Guide on 4, 9, 12, 13, 15 and 17 Dec 2026. This is not data released by
 Track My Visa.
 
 **Anonymised:** no usernames, nationalities, field offices or free-text comments, and no
@@ -11,7 +11,7 @@ demand letter or WOM to approval) are stored as durations. Rows are in approval-
 order, shuffled within each month, so IDs (`A001`…) don't follow the order of the posts.
 
 **Left out:** F2A and F2A-upgrade cases, adjustment of status, an N-400 post, duplicates and
-blank posts (20 in all).
+blank posts (21 in all).
 
 ## Columns
 
@@ -43,6 +43,11 @@ Analysis: `python3 scripts/analyze-i130-escalations.py`
 
 ## Changes
 
+- 17 Dec 2026: added 1 spouse approval posted 16 Dec (approved 5 Dec). It mentioned a congressional inquiry
+  and an expedite request made through the congressional office, coded `CE`. An F2A approval posted 17 Dec was
+  read and left out, as the dataset leaves out F2A cases, so 21 posts are now left out. December rows were
+  shuffled again, so IDs `A543`–`A575` changed; earlier IDs did not. /data/escalations and the K-3 denominator
+  on /guide/i130/while-you-wait were updated to match.
 - 15 Dec 2026: added 2 spouse approvals posted 14 Dec. One mentioned no escalation, so its `methods` is blank.
   The other mentioned inquiries, an expedite request and one dated demand letter. December rows were shuffled
   again, so IDs `A543`–`A574` changed; earlier IDs did not. /data/escalations and the K-3 denominator on
