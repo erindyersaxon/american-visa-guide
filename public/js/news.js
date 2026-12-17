@@ -44,6 +44,47 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "uscis-fy26-q4-2026-12-16",
+      "date": "2026-12-16",
+      "type": "official",
+      "source": "USCIS",
+      "title": "USCIS's July to September figures are out, and the news isn't great",
+      "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
+      "sources": [
+        {
+          "label": "USCIS all-forms report, July to September 2026 (spreadsheet)",
+          "url": "https://www.uscis.gov/sites/default/files/document/data/quarterly_all_forms_fy2026_q4_v1.xlsx"
+        },
+        {
+          "label": "USCIS I-130 data by office, July to September 2026 (spreadsheet)",
+          "url": "https://www.uscis.gov/sites/default/files/document/data/i130_performance_data_fy2026_q4_v1.xlsx"
+        }
+      ],
+      "note": "USCIS has published its figures for July to September 2026, and the news isn't great. They put official numbers on what members have been posting in the [Track My Visa](https://trackmyvisa.com/) [Discord](https://discord.com/servers/i-130-consular-visa-server-1132065004380762122) and what our own tracking has shown since February. The figures end on 30 September, before the movement [Track My Visa](https://trackmyvisa.com/) reported in November. Every chart and table is on [I-130s across the US](/data/i130-us).",
+      "points": [
+        {
+          "label": "I-130 approvals",
+          "text": "USCIS approved 74,626 I-130s for spouses, children and parents of US citizens, the fewest of any quarter on our chart and 68% fewer than a year earlier. It denied 17% of the petitions it decided."
+        },
+        {
+          "label": "The queue",
+          "text": "USCIS received 42,722 more of these petitions than it decided, so the queue kept growing: 838,447 were waiting on 30 September."
+        },
+        {
+          "label": "Where they are decided",
+          "text": "USCIS now sends almost every new I-130 to a field office. Its service centers received 9 all quarter."
+        },
+        {
+          "label": "K-1 and K-3",
+          "text": "USCIS denied a third of the fiancé(e) petitions (I-129F) it decided, up from about a quarter in each of the three quarters before."
+        },
+        {
+          "label": "After the visa",
+          "text": "The typical wait for citizenship (N-400) reached 12.1 months, up from 6.2 months in October to December 2025. 370,539 petitions to remove conditions (I-751) were waiting."
+        }
+      ]
+    },
+    {
       "id": "uscis-k3-page-2026-12-10",
       "date": "2026-12-10",
       "type": "official",
