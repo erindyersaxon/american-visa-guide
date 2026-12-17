@@ -80,60 +80,64 @@
 </section>
 
 <section class="child-sec" id="uscis-api-check">
-  <h2>Advanced: checking hidden case details in your USCIS account (JSON/API)</h2>
-  <p>Your myUSCIS account loads case data from an internal web service. You can open that data in your browser and see fields the normal case page hides, including a status code and the times behind the last update. You only see your own case, while signed in to your own account.</p>
+  <h2>Advanced: reading the hidden case data in your USCIS account</h2>
+  <p>Your myUSCIS account loads more about your case than the case page shows: an event code for each step, when the record last changed, and which office holds the petition. You only see your own case, while signed in to your own account.</p>
+  <p>The <a href="/tools/case-data-reader">myUSCIS case data reader</a> is the easiest way to read it. It makes the links for you and explains each field in plain words. It runs in your browser, and nothing you enter is sent or saved.</p>
 
             <div class="callout callout-warn">
-              <div class="callout-title">Read this before you use it</div>
-              <p>This is not an official USCIS tool, and USCIS does not document it for the public. You cannot always read the codes, the data can be incomplete or out of date, and USCIS can change or remove it without notice.</p>
-              <p>Use it out of curiosity only. Do not make decisions, judge your timeline or file anything based on it. For a case status you can rely on, use your myUSCIS case page and the <a href="https://egov.uscis.gov/" target="_blank" rel="noopener noreferrer">USCIS Case Status tool</a>.</p>
+              <div class="callout-title">Unofficial, and often blocked since November</div>
+              <p>USCIS does not document this data or explain its fields. It can be incomplete or out of date, and USCIS can change or remove it without notice. Since about 22 November 2026, members report the addresses return <code>"Access Denied"</code>, even when signed in.</p>
+              <p>Use it out of curiosity only. Do not make decisions, judge your timeline or file anything based on it. For a status you can rely on, use your myUSCIS case page and the <a href="https://egov.uscis.gov/" target="_blank" rel="noopener noreferrer">USCIS Case Status tool</a>.</p>
             </div>
 
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-body">
-            <div class="step-title">Log in to your USCIS account</div>
-            <div class="step-desc">Go to <a href="https://my.uscis.gov/" target="_blank" rel="noopener noreferrer">my.uscis.gov</a> and open <strong>My Cases</strong>, where you normally see your case status. You must stay logged in for the next step to work.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-body">
-            <div class="step-title">Open the case data in a new tab</div>
-            <div class="step-desc">In the same browser, open a new tab and go to <code>https://my.uscis.gov/account/case-service/api/cases/IOE##########</code>, replacing <code>IOE##########</code> with your own receipt number, for example <code>IOE1234567890</code>. Only your own cases will load; anything else returns an error.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-body">
-            <div class="step-title">Make the raw text readable</div>
-            <div class="step-desc">The page shows raw JSON, a wall of text. Look for a <strong>Pretty Print</strong> option at the top or side of the page and select it. If your browser has no such option, install a JSON formatter extension. The content stays the same; it is just easier to scan. Use your browser's find (Ctrl+F or Cmd+F) to jump to a field name.</div>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-body">
-            <div class="step-title">Look for these fields</div>
-            <div class="step-desc">
-              <ul>
-                <li><code>eventCode</code>: the exact status code for the case. Codes are drawn from the <a href="https://niem.github.io/model/4.2/scr/BenefitDocumentStatusCategoryCodeSimpleType/index.html" target="_blank" rel="noopener noreferrer">NIEM benefit document status code list</a>, though not every code there is used and USCIS does not publish its own mapping.</li>
-                <li><code>eventTimestamp</code>: the date and time of the last case event.</li>
-                <li><code>dateUpdated</code>: when USCIS last updated the case record in their system.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
+            <h3>Read it with the case data reader</h3>
+            <ol>
+              <li>Sign in at <a href="https://my.uscis.gov/" target="_blank" rel="noopener noreferrer">my.uscis.gov</a> and stay signed in, in the same browser.</li>
+              <li>Open the <a href="/tools/case-data-reader">case data reader</a>, enter your receipt number and press Make my links. You get three links that go straight to USCIS.</li>
+              <li>Open each link, select everything on the page and copy it. Paste it into the reader and press Read my case data.</li>
+            </ol>
+            <p>To open the addresses yourself, put your receipt number in place of <code>IOE##########</code> in each address in the table. The pages show raw JSON. Your browser&rsquo;s Pretty Print option, or a JSON formatter extension, makes it easier to scan.</p>
+            <table class="article-table">
+              <thead>
+                <tr><th scope="col">Address</th><th scope="col">Fields</th><th scope="col">What members see</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Address"><code>https://my.uscis.gov/account/case-service/api/cases/IOE##########</code></td>
+                  <td data-label="Fields"><code>eventCode</code>, <code>eventTimestamp</code> and <code>dateUpdated</code></td>
+                  <td data-label="What members see">The status code of each case event, the time of the last event, and when USCIS last updated the record. Codes come from the <a href="https://niem.github.io/model/4.2/scr/BenefitDocumentStatusCategoryCodeSimpleType/index.html" target="_blank" rel="noopener noreferrer">NIEM benefit document status code list</a>, though not every code there is used and USCIS does not publish its own mapping.</td>
+                </tr>
+                <tr>
+                  <td data-label="Address"><code>https://my.uscis.gov/account/case-service/api/case_status/IOE##########</code></td>
+                  <td data-label="Fields"><code>jurisdiction</code> and <code>jurisdictionDescription</code></td>
+                  <td data-label="What members see">The office that holds the petition. A service center, such as <code>"NSC"</code> and <code>"NEBRASKA SERVICE CENTER"</code>, until it moves. Then a field office, such as <code>"NOR"</code> and <code>"NORFOLK, VA"</code>. Members have also seen the National Benefits Center and the Benefits Integrity Office here.</td>
+                </tr>
+                <tr>
+                  <td data-label="Address"><code>https://my.uscis.gov/secure-messaging/api/case-service/receipt_info/IOE##########</code></td>
+                  <td data-label="Fields"><code>location</code></td>
+                  <td data-label="What members see"><code>"FOD"</code> for most petitions since mid-2026, including many still at a service center.</td>
+                </tr>
+              </tbody>
+            </table>
 
-      <div class="callout callout-good">
-        <div class="callout-title">What a change here does and does not mean</div>
-        <p>A new timestamp means something changed your record. It does not mean an officer reviewed your petition: routine system updates, address changes and internal transfers all change these fields. Many members saw the same update on 17 August 2026, which points to a change across the whole system.</p>
-        <p>The signals that matter are still on the case page: a move to "Actively Being Reviewed", a new document in your account, or an RFE. Processing times on myUSCIS go up and down. That means nothing.</p>
-        <p><strong>An H008 code is not an approval on its own.</strong> Members read H008 as the approval code, but on 22 and 23 July 2026, a USCIS system error added it to many I-130s that had not been approved and briefly showed them as approved. USCIS reversed the false approvals, and the H008 stayed in many members&rsquo; data.</p>
-        <p>A real approval always puts an approval notice, a PDF, in the Documents tab of your myUSCIS account. No approval notice means no approval.</p>
-      </div>
-      <p>To read it in plain words instead, paste it into the <a href="/tools/case-data-reader">myUSCIS case data reader</a>. It runs in your browser, and nothing you paste is sent or saved.</p>
+            <h3>What a change in the data means</h3>
+            <p>A new timestamp means something changed your record. It does not mean an officer reviewed your petition: routine system updates, address changes and internal transfers all change these fields. Many members saw the same update on 17 August 2026, which points to a change across the whole system.</p>
+            <p>The signals that matter are still on the case page: a move to "Actively Being Reviewed", a new document in your account, or an RFE. Processing times on myUSCIS go up and down. That means nothing.</p>
+            <p><strong>An H008 code is not an approval on its own.</strong> Members read H008 as the approval code, but on 22 and 23 July 2026, a USCIS system error added it to many I-130s that had not been approved and briefly showed them as approved. USCIS reversed the false approvals, and the H008 stayed in many members&rsquo; data.</p>
+            <p>A real approval always puts an approval notice, a PDF, in the Documents tab of your myUSCIS account. No approval notice means no approval.</p>
+
+            <h3 id="office-fields">Reading the office fields</h3>
+            <ul>
+              <li><code>jurisdiction</code> is the best sign. Members whose <code>jurisdiction</code> changed to a field office later had the move confirmed by a congressional office or by USCIS. <code>jurisdictionDescription</code> spells out the office name, so you do not need a list of codes. USCIS does not publish one.</li>
+              <li><code>"FOD"</code> alone does not mean your petition is at a field office. USCIS field offices make up its Field Operations Directorate, or FOD. Many members have shown <code>"FOD"</code> for months while <code>jurisdiction</code> still named a service center. Read it as "assigned to the field office side", not "arrived".</li>
+              <li>The two addresses often disagree. Nobody outside USCIS knows why.</li>
+            </ul>
+            <p>For what the office means for your case, and how to find it when the data is blocked, see <a href="#which-office">which office has your petition</a>.</p>
+
+            <div class="callout callout-good">
+              <div class="callout-title">Never post your receipt number</div>
+              <p>If you share a screenshot of this data, cover your receipt number everywhere it appears. In <code>receipt_info</code> it appears twice: once in <code>receipt_number</code> and again in the <code>message</code> line at the end.</p>
+            </div>
 </section>
 
 <section class="child-sec" id="which-office">
@@ -160,49 +164,15 @@
             <h3>Ask USCIS through Emma</h3>
             <p>Your receipt notice names the office that received the petition, usually a service center. To find out where it is now, open the Emma chat at <a href="https://www.uscis.gov/" target="_blank" rel="noopener noreferrer">USCIS.gov</a>, ask for a live agent (Tier 2), and ask which office holds your petition.</p>
             <p>Members have been told a field office, the National Benefits Center, or the Benefits Integrity Office (BIO). Answers vary between agents, so treat one answer as a lead, not proof.</p>
+            <p>One member asked six times in one day and was given two different offices. A written reply to a congressional inquiry is the most reliable confirmation.</p>
             <p>The National Benefits Center, in Lee&rsquo;s Summit, Missouri, belongs to the same part of USCIS as the field offices.<sup class="fn"><a id="fnref-6" href="#fn-6" aria-describedby="notes-title">6</a></sup> CLINIC, a national network of nonprofit immigration legal services, describes it as an intake and routing hub. It pre-processes forms, the I-130 among them, and forwards them to service centers or field offices.<sup class="fn"><a id="fnref-7" href="#fn-7" aria-describedby="notes-title">7</a></sup></p>
             <p>A petition at the National Benefits Center is not a sign of a problem. USCIS can move it again at any time, back to the National Benefits Center included.<sup class="fn"><a id="fnref-7b" href="#fn-7" aria-describedby="notes-title">7</a></sup></p>
             <p><strong>If you are told the Benefits Integrity Office:</strong> USCIS does not publicly explain what this office does. Members read it as an internal review unit, not a public-facing field office.</p>
             <p>Some were told by a live agent that cases go there for workload and operational reasons, not because of a problem with the petition. Nobody outside USCIS can confirm either way, so do not read it as bad news on its own.</p>
             <p>We have not found a public mailing address for it, so ask an AILA attorney where a demand letter should go.</p>
 
-            <h3>Check your case data</h3>
-            <div class="callout callout-warn">
-              <div class="callout-title">Unofficial, and may no longer work</div>
-              <p>These are the same internal addresses as in <a href="#uscis-api-check">checking hidden case details</a>, with the same warnings. USCIS does not explain these fields. What follows is what members have seen, not anything USCIS has confirmed.</p>
-              <p><strong>Since about 22 November 2026, members report these addresses return <code>"Access Denied"</code>, even when signed in.</strong> If you see that, use the field office locator or ask USCIS through Emma instead.</p>
-            </div>
-            <p>Sign in at <a href="https://my.uscis.gov/" target="_blank" rel="noopener noreferrer">my.uscis.gov</a>, then open each address in a new tab, with your receipt number in place of <code>IOE##########</code>. The <a href="/tools/case-data-reader">case data reader</a> makes these links for you and explains what they show.</p>
-            <table class="article-table">
-              <thead>
-                <tr><th scope="col">Address</th><th scope="col">Field</th><th scope="col">What members see</th></tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td data-label="Address"><code>https://my.uscis.gov/account/case-service/api/case_status/IOE##########</code></td>
-                  <td data-label="Field"><code>jurisdiction</code> and <code>jurisdictionDescription</code></td>
-                  <td data-label="What members see">The office that holds the petition. A service center, such as <code>"NSC"</code> and <code>"NEBRASKA SERVICE CENTER"</code>, until it moves. Then a field office, such as <code>"NOR"</code> and <code>"NORFOLK, VA"</code>. Members have also seen the National Benefits Center and the Benefits Integrity Office here.</td>
-                </tr>
-                <tr>
-                  <td data-label="Address"><code>https://my.uscis.gov/secure-messaging/api/case-service/receipt_info/IOE##########</code></td>
-                  <td data-label="Field"><code>location</code></td>
-                  <td data-label="What members see"><code>"FOD"</code> for most petitions since mid-2026, including many still at a service center.</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <h3>How to read it</h3>
-            <ul>
-              <li><strong><code>jurisdiction</code> is the best sign.</strong> Members whose <code>jurisdiction</code> changed to a field office later had the move confirmed by a congressional office or by USCIS. <code>jurisdictionDescription</code> spells out the office name, so you do not need a list of codes. USCIS does not publish one.</li>
-              <li><strong><code>"FOD"</code> alone does not mean your petition is at a field office.</strong> USCIS field offices make up its Field Operations Directorate, or FOD. Many members have shown <code>"FOD"</code> for months while <code>jurisdiction</code> still named a service center. Read it as "assigned to the field office side", not "arrived".</li>
-              <li><strong>The two addresses often disagree.</strong> Nobody outside USCIS knows why.</li>
-              <li><strong>Live chat answers vary.</strong> One member asked six times in one day and was given two different offices. A written reply to a congressional inquiry is the most reliable confirmation.</li>
-            </ul>
-
-            <div class="callout callout-good">
-              <div class="callout-title">Never post your receipt number</div>
-              <p>If you share a screenshot of this data, cover your receipt number everywhere it appears. In <code>receipt_info</code> it appears twice: once in <code>receipt_number</code> and again in the <code>message</code> line at the end.</p>
-            </div>
+            <h3>Check your case data, if it opens</h3>
+            <p>When USCIS lets you open it, the <code>jurisdiction</code> field in your myUSCIS case data names the office that holds the petition. The <a href="/tools/case-data-reader">case data reader</a> shows it in plain words. See <a href="#office-fields">reading the office fields</a> for how far to trust it.</p>
 </section>
 
       <section class="page-notes" aria-labelledby="notes-title">
@@ -220,7 +190,7 @@
       </section>
     </section>
 
-    <p class="text-small text-muted" id="page-history">Later on 17 December 2026: the processing time note now points readers in other I-130 categories to the USCIS tool. Corrected 17 December 2026: this section said to use the All Field Offices processing time wherever your petition sits. USCIS&rsquo;s tool asks for the office processing your case, so a petition whose notice names the National Benefits Center uses that office&rsquo;s time (<a href="/about/corrections#c-2026-12-17-nbc-processing-time">corrections log</a>). Later on 17 December 2026: added <a href="#after-a-move">Moving does not let you choose the office</a>, with USCIS&rsquo;s address change and field office pages as sources, a note on the National Benefits Center from USCIS and CLINIC, and links to the field office data. The section now opens by saying you usually do not need to know which office has your petition. We also removed the line that your petition is usually at the field office for the petitioner&rsquo;s ZIP code, because no USCIS source said so. That line now says the ZIP code office is the one you can find yourself. Updated 17 December 2026: members' K-3 count now covers approvals posted up to 16 December. The one new approval did not mention a K-3, so 8 of 575 approvals mentioned one (was 8 of 574). Updated 15 December 2026: members' K-3 count now covers approvals posted up to 14 December. Neither of the two new approvals mentioned a K-3, so 8 of 574 approvals mentioned one (was 8 of 572). Updated 13 December 2026: members' K-3 count now covers approvals posted up to 13 December. One more spouse approval mentioned a K-3 filing, so 8 of 572 approvals mentioned one (was 7 of 569), and 6 of the 8 also used other steps (was 5 of 7). Updated 12 December 2026: added <a href="#k3-visa">A K-3 visa means a second petition and finishing in the US</a>, after USCIS changed its K-3 page on 10 December 2026. USCIS removed its statements that the I-130 is usually approved first and that a K-3 I-129F has no fee. This is an update for a USCIS change, not a correction. Later on 11 December 2026: getting a visitor or student visa before you file, and choosing where to finish the process, moved to <a href="/guide/i130/before-you-file">Before you file the I-130</a>. The line on members' 214(b) refusals did not move: it gave no case count. Updated 11 December 2026: added what the petitioner does after a move, with a link to the steps. Updated 10 December 2026: we split long paragraphs, took the bold off four lead-in sentences, and replaced &ldquo;below&rdquo; and &ldquo;above&rdquo; with links or names. One &ldquo;below&rdquo; pointed at checks that sit higher on the page; it now names them. This was wording only; the facts, figures and sources did not change. On 11 December 2026, the table on this page changed on a phone: each row now reads as a block, with every entry under its column name, where before the table scrolled sideways. Nothing in the table changed. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
+    <p class="text-small text-muted" id="page-history">Later on 17 December 2026: the two sections on myUSCIS case data are now one, <a href="#uscis-api-check">Advanced: reading the hidden case data in your USCIS account</a>. It points you to the <a href="/tools/case-data-reader">case data reader</a> and lists all three addresses in one table. <a href="#which-office">Which office has your petition</a> stays its own section and links to the office fields. This was a layout and wording change; the facts and sources did not change. Later on 17 December 2026: the processing time note now points readers in other I-130 categories to the USCIS tool. Corrected 17 December 2026: this section said to use the All Field Offices processing time wherever your petition sits. USCIS&rsquo;s tool asks for the office processing your case, so a petition whose notice names the National Benefits Center uses that office&rsquo;s time (<a href="/about/corrections#c-2026-12-17-nbc-processing-time">corrections log</a>). Later on 17 December 2026: added <a href="#after-a-move">Moving does not let you choose the office</a>, with USCIS&rsquo;s address change and field office pages as sources, a note on the National Benefits Center from USCIS and CLINIC, and links to the field office data. The section now opens by saying you usually do not need to know which office has your petition. We also removed the line that your petition is usually at the field office for the petitioner&rsquo;s ZIP code, because no USCIS source said so. That line now says the ZIP code office is the one you can find yourself. Updated 17 December 2026: members' K-3 count now covers approvals posted up to 16 December. The one new approval did not mention a K-3, so 8 of 575 approvals mentioned one (was 8 of 574). Updated 15 December 2026: members' K-3 count now covers approvals posted up to 14 December. Neither of the two new approvals mentioned a K-3, so 8 of 574 approvals mentioned one (was 8 of 572). Updated 13 December 2026: members' K-3 count now covers approvals posted up to 13 December. One more spouse approval mentioned a K-3 filing, so 8 of 572 approvals mentioned one (was 7 of 569), and 6 of the 8 also used other steps (was 5 of 7). Updated 12 December 2026: added <a href="#k3-visa">A K-3 visa means a second petition and finishing in the US</a>, after USCIS changed its K-3 page on 10 December 2026. USCIS removed its statements that the I-130 is usually approved first and that a K-3 I-129F has no fee. This is an update for a USCIS change, not a correction. Later on 11 December 2026: getting a visitor or student visa before you file, and choosing where to finish the process, moved to <a href="/guide/i130/before-you-file">Before you file the I-130</a>. The line on members' 214(b) refusals did not move: it gave no case count. Updated 11 December 2026: added what the petitioner does after a move, with a link to the steps. Updated 10 December 2026: we split long paragraphs, took the bold off four lead-in sentences, and replaced &ldquo;below&rdquo; and &ldquo;above&rdquo; with links or names. One &ldquo;below&rdquo; pointed at checks that sit higher on the page; it now names them. This was wording only; the facts, figures and sources did not change. On 11 December 2026, the table on this page changed on a phone: each row now reads as a block, with every entry under its column name, where before the table scrolled sideways. Nothing in the table changed. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
 
     <nav class="stage-prevnext" aria-label="Previous and next page">
       <a class="prev" href="/guide/i130/filing" rel="prev"><small>← Previous</small> Filing the I-130</a>
