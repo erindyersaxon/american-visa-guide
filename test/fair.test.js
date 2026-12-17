@@ -196,3 +196,12 @@ test('the Zenodo collected period ends when the figures were computed, not at th
   const noStamp = buildTables({ ...API, meta: { ...API.meta, last_updated: null } }, { exportedAt: '2026-12-03T09:00:00.000Z' });
   assert.equal(collectedRange(noStamp).end, '2026-12-03');
 });
+
+test('the collected period ends on the snapshot day even when a table holds a later scheduled date', async () => {
+  const { collectedRange } = await lib();
+  const tables = {
+    'snapshot.csv': [{ exported_at: '2026-12-15T18:06:28.934Z', source_computed_at: '2026-12-15T17:59:01.716Z' }],
+    'interview_letter_drops.csv': [{ drop_date: '2026-12-07', dq_from: '2025-02-04', interviews_to: '2027-01-13' }],
+  };
+  assert.deepEqual(collectedRange(tables), { start: '2025-02-04', end: '2026-12-15' });
+});
