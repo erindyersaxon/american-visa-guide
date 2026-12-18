@@ -545,7 +545,7 @@
     },
     {
       "id": "4983ce485e",
-      "status": "pending",
+      "status": "rejected",
       "source": "cl-rulings",
       "sourceName": "CourtListener",
       "type": "official",
@@ -557,7 +557,8 @@
         "court search"
       ],
       "score": 3,
-      "foundAt": "2026-12-07T17:14:16.932Z"
+      "foundAt": "2026-12-07T17:14:16.932Z",
+      "decidedAt": "2026-12-18T19:03:38.913Z"
     },
     {
       "id": "9d49d76786",
