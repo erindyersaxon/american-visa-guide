@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-16T17:29:46.701Z",
+  "lastRun": "2026-12-18T13:12:43.617Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 20,
-      "queued": 2
-    },
-    "uscis-news": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
-      "fetched": 250,
       "queued": 0
     },
+    "uscis-news": {
+      "lastOk": "2026-12-18T13:12:43.617Z",
+      "fetched": 250,
+      "queued": 1
+    },
     "state-press": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
-      "fetched": 60,
-      "queued": 0
+      "lastOk": "2026-12-18T13:12:43.617Z",
+      "fetched": 72,
+      "queued": 2
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 30,
-      "queued": 1
+      "queued": 3
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,12 +52,81 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-16T17:29:46.701Z",
+      "lastOk": "2026-12-18T13:12:43.617Z",
       "fetched": 20,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "20f6d57ab9",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "londoninsider.co.uk",
+      "type": "press",
+      "date": "2026-12-18",
+      "title": "Worldwide Consular Appointment Cancellations Signal Sweeping Shift In U.S. Public Charge Immigration Policy",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQZEd4ZWRWTzBRQmVONUpEd2lRbjU4N2tpU0c3Vk92aF9TRjBXNGVkMzF2MWFkMTk0b2JaTk1vWmdOVHBETi1rSVJNYWhrN2ZVX2VKcXRIRlZlWUNuYmZCUzAzakZIaThkaTdVSVpYME1udll1VlJXbHVCZmJncVlvbi1uWXJvck45RHEtTWU1QVhXNW1iMDBmZ05iQVhsNVE4Ry1lZFBOamYycXNLZFExbEhXNXZzMnBxc0hLWEVUSU1qSlh4VmptN2Z2dlItcm96?oc=5",
+      "summary": "Worldwide Consular Appointment Cancellations Signal Sweeping Shift In U.S. Public Charge Immigration Policy londoninsider.co.uk",
+      "matched": [
+        "public charge",
+        "consular",
+        "immigration"
+      ],
+      "score": 6,
+      "foundAt": "2026-12-18T13:12:43.617Z"
+    },
+    {
+      "id": "4775d48d67",
+      "status": "pending",
+      "source": "uscis-news",
+      "sourceName": "USCIS",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "USCIS Updates Naturalization Application to Collect Additional Vetting Information",
+      "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
+      "summary": "Today, U.S. Citizenship and Immigration Services (USCIS) published a new edition of Form N-400, Application for Naturalization that collects additional information, including aliens’ social media usernames or handles.",
+      "matched": [
+        "N-400",
+        "naturalization",
+        "immigration"
+      ],
+      "score": 6,
+      "foundAt": "2026-12-18T13:12:43.617Z"
+    },
+    {
+      "id": "85a93b34bd",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "CLINIC v. Rubio: Response in Opposition to Motion",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-165",
+      "summary": "Response in Opposition to Motion Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf",
+      "matched": [
+        "response"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-18T13:12:43.617Z"
+    },
+    {
+      "id": "daa1805344",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "Mwakilishi.com",
+      "type": "press",
+      "date": "2026-12-17",
+      "title": "UK Tightens Spouse Visa Rules With New Financial Checks From January 2027",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPY3J0a1R0TkNLLUpld2hzZ0dxQTNodzNuaEFKODdzYWtnWG1VOEFPZjg3ZHdVdVgxcVJzVVdUeE1GNllwNS0wUFhPSUJOamdMd1RMOHNHQllpamllSlBOdEcwUmdHNVA5RXc5NFdmOGJ0bTZEM2w4R3lHWnhSSEE5Tk4zeXhkaEVhMmZEa0tmaFZDNllQZjZJck1DVnpIODBOYzZCR2NhLWNiLXFNanRWWC13?oc=5",
+      "summary": "UK Tightens Spouse Visa Rules With New Financial Checks From January 2027 Mwakilishi.com",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-18T13:12:43.617Z"
+    },
     {
       "id": "bb04f48b0a",
       "status": "pending",
@@ -156,6 +225,38 @@
       ],
       "score": 4,
       "foundAt": "2026-12-15T02:29:28.236Z"
+    },
+    {
+      "id": "e3098f87c8",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-14",
+      "title": "CLINIC v. Rubio: Minute Entry for proceedings held before Judge Jeannette A. Vargas: TRO Hearing held on 12/14/2026. Present were David Kim, Sarah…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#minute-entry-489480295",
+      "summary": "Minute Entry for proceedings held before Judge Jeannette A. Vargas: TRO Hearing held on 12/14/2026. Present were David Kim, Sarah Wilson, Joanna Elise Cuevas Ingram, Elizabeth Choo, Tanya Broder, Emily Lundgren, Hasan Shafiqullah, and Evan Henly for the plaintiffs and Amos Nam for the defendants. (Court Reporter Carly Davis) (nmo)",
+      "matched": [
+        "hearing"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-18T13:12:43.617Z"
+    },
+    {
+      "id": "987142b838",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-14",
+      "title": "CLINIC v. Rubio: LETTER MOTION for Leave to File USCIS Declaration addressed to Judge Jeannette A. Vargas from Amos Nam dated 12/14/2026. Document filed…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-162",
+      "summary": "LETTER MOTION for Leave to File USCIS Declaration addressed to Judge Jeannette A. Vargas from Amos Nam dated 12/14/2026. Document filed by Marco Rubio, United States Department of State. (Attachments: # 1 Supplement USCIS Declaration).(Nam, Amos) (Entered: 12/14/2026) Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.162.0.pdf",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-18T13:12:43.617Z"
     },
     {
       "id": "d86dc09bd6",
