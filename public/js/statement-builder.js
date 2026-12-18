@@ -32,10 +32,36 @@
   const ph = (v, placeholder) => v || '[' + placeholder + ']';
   const lines = s => s.split('\n').map(x => x.trim()).filter(Boolean);
   const sentence = s => s ? s.replace(/\s*\.?\s*$/, '.') : '';
+
+  // Every sum in pounds and dollars, so a reviewer who never meets the
+  // applicant can match it to the document behind it. The reader types each
+  // sum with its own sign (a UK balance in pounds, a US salary in dollars)
+  // and one exchange rate; the other currency follows in brackets. A text
+  // that already gives both currencies is left as written.
+  function rate() {
+    const r = parseFloat(String(val('fxrate')).replace(/[^\d.]/g, ''));
+    return r > 0 ? r : 0;
+  }
+  function money(v) {
+    const r = rate();
+    if (!v || !r || (v.indexOf('£') > -1 && v.indexOf('$') > -1)) return v;
+    return v.replace(/([£$])\s?(\d+(?:,\d{3})*(?:\.\d+)?)(\s*(?:k|thousand)\b)?/gi, (m, sym, num, k) => {
+      let n = parseFloat(num.replace(/,/g, ''));
+      if (k) n *= 1000;
+      const other = Math.round(sym === '$' ? n / r : n * r).toLocaleString('en-US');
+      return m + ' (' + (sym === '$' ? '£' : '$') + other + ')';
+    });
+  }
+  // A sum field: converted when filled, a [placeholder] when empty
+  const mph = (id, placeholder) => val(id) ? money(val(id)) : '[' + placeholder + ']';
+  // States the rate once, in the opening paragraph
+  const rateLine = () => ' I give each sum in pounds and in dollars, converted at ' + ph(val('fxrate') && ('$' + String(val('fxrate')).replace(/^\$/, '')), '$X.XX') + ' to £1, the rate on ' + ph(val('fxdate'), 'date') + '.';
   // When health cover starts, and what covers the gap before it: officers
   // ask "what covers you until then?". Empty when neither field is filled.
+  // Cover from the day of arrival is part of every statement: a reviewer
+  // reading the file alone looks for it.
   const arrivalCover = who => [
-    val('insstart') ? 'This cover starts ' + sentence(val('insstart')) : '',
+    'This cover starts ' + sentence(ph(val('insstart'), 'when cover starts, ideally the day you arrive')),
     val('insbridge') ? 'Until the plan starts, ' + who + ' covered by ' + sentence(val('insbridge')) : ''
   ].filter(Boolean).map(s => ' ' + s).join('');
 
@@ -81,6 +107,30 @@
     ev.forEach(e => p.push(e));
   }
 
+  // Anything in the documents a reader would ask about (a weak tax year, a
+  // gap in work, a large deposit, money sent abroad), one per line. A
+  // reviewer reads only the file, so each needs a sentence here and a
+  // document in the pack. Dropped when empty.
+  function explanations(p) {
+    const ex = lines(val('explain'));
+    if (!ex.length) return;
+    p.push('WHAT THE DOCUMENTS SHOW');
+    p.push(ex.map(l => sentence(money(l))).join(' '));
+    p.push('');
+  }
+
+  // The worksheet asks the officer how the joint sponsor is related to the
+  // applicant, and whether they have sponsored other immigrants and how
+  // many (ECF 165-2). who: "me" or the child's first name.
+  function jsDetail(who) {
+    const rel = ph(val('jsrel'), who === 'me' ? 'relationship to you' : 'relationship to the child');
+    let s = ' My joint sponsor is ' + (who === 'me' ? 'my ' : who + '\'s ') + rel.replace(/^(my|the|a|an)\s+/i, '') + '.';
+    if (val('jsprior') === 'none') s += ' My joint sponsor has not signed an Affidavit of Support for anyone else.';
+    else if (val('jsprior') === 'some') s += ' My joint sponsor has also signed an Affidavit of Support for ' + sentence(ph(money(val('jspriordetail')), 'how many people, who, when, and whether that support still runs'));
+    else s += ' [Say whether your joint sponsor has signed an Affidavit of Support for anyone else.]';
+    return s;
+  }
+
   function build() {
     if (val('rel') === 'child') return buildChild();
     const rel = val('rel');
@@ -95,7 +145,7 @@
     p.push('');
     p.push('Dear Immigrant Visa Unit,');
     p.push('');
-    p.push('I submit this public charge statement ahead of my immigrant visa interview. My case number is ' + kase + ', and my interview is on ' + ph(val('idate'), 'DATE') + '. I have also uploaded this statement and its evidence to my case in CEAC.');
+    p.push('I submit this public charge statement ahead of my immigrant visa interview. My case number is ' + kase + ', and my interview is on ' + ph(val('idate'), 'DATE') + '. I have also uploaded this statement and its evidence to my case in CEAC.' + rateLine());
     p.push('');
 
     // PERSONAL CIRCUMSTANCES
@@ -112,13 +162,13 @@
     pc.push('I am ' + relText + ', and ' + (val('owndeps') ? 'my dependents are ' + sentence(val('owndeps')) : 'I have no dependents.'));
     if (rel === 'adult' && val('indepsince')) pc.push('I have supported myself since ' + val('indepsince') + ', and my petitioner does not support me financially.');
     pc.push(val('petdeps') ? 'My petitioner has ' + sentence(val('petdeps')) : 'My petitioner has no dependents other than those I name above.');
-    if (val('depcare')) pc.push(sentence(val('depcare')) + ' No public funding pays for that care.');
+    if (val('depcare')) pc.push(sentence(money(val('depcare'))) + ' No public funding pays for that care.');
     p.push('PERSONAL CIRCUMSTANCES');
     p.push(pc.join(' '));
     p.push('');
 
     if (val('condition')) {
-      p.push('I have ' + val('condition') + ', which I manage with ' + ph(val('treatment'), 'treatment') + '.' + (retired ? '' : ' It does not affect my ability to work.') + ' I have priced this treatment in the United States: it costs about ' + ph(val('treatcost'), '$XXX per month') + '. The health insurance and income I describe below will cover that cost.');
+      p.push('I have ' + val('condition') + ', which I manage with ' + ph(val('treatment'), 'treatment') + '.' + (retired ? '' : ' It does not affect my ability to work.') + ' I have priced this treatment in the United States: it costs about ' + mph('treatcost', '$XXX per month') + '. The health insurance and income I describe below will cover that cost.');
     } else {
       p.push(retired ? 'I am in good health.' : 'I am in good health and have no condition that would prevent me from working.');
     }
@@ -149,18 +199,18 @@
     } else if (val('workplan') === 'keep') {
       let s = 'I work for ' + ph(val('employer'), 'Employer') + ' and plan to keep my role after I move.';
       s += val('keepconfirmed')
-        ? ' My employer has confirmed in writing that I may work from the United States, and I can provide that letter on request.'
+        ? ' My employer has confirmed in writing that I may work from the United States, and I attach that letter.'
         : ' [Your employer has not confirmed in writing that you may work from the US. Get that confirmation, or describe this as employment you will seek.]';
-      s += ' I earn about ' + ph(val('salary'), '$XX,XXX') + ' per year.';
+      s += ' I earn about ' + mph('salary', '$XX,XXX') + ' per year.';
       if (val('fallback')) s += ' If that arrangement ended, I would ' + sentence(val('fallback'));
       p.push(s);
     } else {
-      p.push('I plan to look for work in ' + ph(val('sector'), 'sector') + ' when I arrive. I have ' + ph(val('years'), 'X') + ' years of experience in the field and expect to find a job within ' + ph(val('seektime'), 'timeframe') + ', earning about ' + ph(val('seeksalary'), '$XX,XXX') + ' per year. I have begun researching roles in ' + ph(val('seekarea'), 'City, State') + '.');
+      p.push('I plan to look for work in ' + ph(val('sector'), 'sector') + ' when I arrive. I have ' + ph(val('years'), 'X') + ' years of experience in the field and expect to find a job within ' + ph(val('seektime'), 'timeframe') + ', earning about ' + mph('seeksalary', '$XX,XXX') + ' per year. I have begun researching roles in ' + ph(val('seekarea'), 'City, State') + '.');
     }
     if (!retired) p.push('');
-    let sp = 'My petitioner, ' + ph(val('pname'), 'Name') + ', works as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + ph(val('pgross'), '$XX,XXX') + ' per year before tax and about ' + ph(val('pnet'), '$XX,XXX') + ' after tax.';
-    if (val('otheradult')) sp += ' ' + sentence(val('otheradult'));
-    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + ph(val('jsincome'), '$XX,XXX') + ' per year.';
+    let sp = 'My petitioner, ' + ph(val('pname'), 'Name') + ', works as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + mph('pgross', '$XX,XXX') + ' per year before tax and about ' + mph('pnet', '$XX,XXX') + ' after tax.';
+    if (val('otheradult')) sp += ' ' + sentence(money(val('otheradult')));
+    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '') + jsDetail('me');
     if (rel === 'spouse') {
       sp += js
         ? ' My petitioner and my joint sponsor will support our household, and each has signed an I-864 Affidavit of Support committing to this.'
@@ -178,7 +228,7 @@
     if (val('ins') === 'employer') {
       p.push('I will join my family\'s employer health insurance plan through ' + ph(val('insemployer'), 'Employer') + '. ' + ph(val('insprovider'), 'Insurance provider') + ' provides the plan, and it covers dependents. We will pay the premiums from ' + ph(val('inspaid'), 'my petitioner\'s income') + '. This coverage depends on employment with ' + ph(val('insemployer'), 'Employer') + ', which has been continuous since ' + ph(val('inssince'), 'year') + '. If that job ended, we would keep cover through ' + ph(val('insfallback'), 'COBRA or the ACA marketplace') + '.' + arrivalCover('I will be'));
     } else {
-      p.push((rel === 'parent' ? 'As a permanent resident, I can enroll in Medicare only after five years of continuous residence. Until then, ' : '') + 'I will buy health insurance through the Affordable Care Act marketplace. I have compared plans in ' + ph(val('insstate'), 'State') + ' and expect to pay about ' + ph(val('inspremium'), '$XXX') + ' per month. We will pay the premiums from ' + ph(val('inspaid'), 'my petitioner\'s income') + '.' + arrivalCover('I will be'));
+      p.push((rel === 'parent' ? 'As a permanent resident, I can enroll in Medicare only after five years of continuous residence. Until then, ' : '') + 'I will buy health insurance through the Affordable Care Act marketplace. I have compared plans in ' + ph(val('insstate'), 'State') + ' and expect to pay about ' + mph('inspremium', '$XXX') + ' per month. We will pay the premiums from ' + ph(val('inspaid'), 'my petitioner\'s income') + '.' + arrivalCover('I will be'));
     }
     p.push('');
 
@@ -186,21 +236,22 @@
     p.push('SAVINGS AND ASSETS');
     const sa = [];
     const joint = val('saveswho') === 'joint';
-    sa.push((joint ? 'My petitioner and I also have savings of about ' : 'I also have savings of about ') + ph(val('savings'), '$XX,XXX') + ', on top of the income above. ' + (joint ? 'We' : 'I') + ' keep them as a buffer for emergencies: they would cover our housing, insurance and living costs for about ' + ph(val('savemonths'), 'X') + ' months. ' + (joint ? 'We' : 'I') + ' can draw on them at once, and I can provide bank statements on request.');
-    if (joint && (val('saveme') || val('savepet'))) sa.push('Of this, ' + ph(val('saveme'), '$XX,XXX') + ' is in my name and ' + ph(val('savepet'), '$XX,XXX') + ' in my petitioner\'s.');
-    if (val('property')) sa.push('I also hold ' + sentence(val('property')) + ' I can provide proof of ownership for each.');
-    if (val('otherincome')) sa.push((retired ? 'Besides my pensions, I receive ' : 'Besides my salary, I earn ') + sentence(val('otherincome')));
+    sa.push((joint ? 'My petitioner and I also have savings of about ' : 'I also have savings of about ') + mph('savings', '$XX,XXX') + ', on top of the income above. ' + (joint ? 'We' : 'I') + ' keep them as a buffer for emergencies: they would cover our housing, insurance and living costs for about ' + ph(val('savemonths'), 'X') + ' months. ' + (joint ? 'We' : 'I') + ' can draw on them at once, and I attach a statement for each account.');
+    if (joint && (val('saveme') || val('savepet'))) sa.push('Of this, ' + mph('saveme', '$XX,XXX') + ' is in my name and ' + mph('savepet', '$XX,XXX') + ' in my petitioner\'s.');
+    if (val('property')) sa.push('I also hold ' + sentence(money(val('property'))) + ' I attach proof of ownership and value for each.');
+    if (val('otherincome')) sa.push((retired ? 'Besides my pensions, I receive ' : 'Besides my salary, I earn ') + sentence(money(val('otherincome'))));
     sa.push('We meet the household costs above from the income in each section.');
-    sa.push(val('debts') ? 'My outstanding debts are ' + sentence(val('debts')) : 'I have no significant debts.');
+    sa.push(val('debts') ? 'My outstanding debts are ' + sentence(money(val('debts'))) : 'I have no significant debts.');
     if (val('slc')) sa.push('I have a UK student loan (Plan ' + val('slcplan') + ') with the Student Loans Company, with a balance of about £' + ph(val('slcgbp'), 'X').replace(/^£/, '') + ' ($' + ph(val('slcusd'), 'X').replace(/^\$/, '') + '). I have told the Company that I am moving to the United States. While I live abroad, the Company sets my repayments against my overseas income. I expect to pay about $' + ph(val('slcmonth'), 'XXX').replace(/^\$/, '') + ' per month, from ' + ph(val('slcpaid'), 'income source') + '. I attach my latest statement.');
     p.push(sa.join(' '));
     p.push('');
+    explanations(p);
 
     // RETIREMENT
     const rt = [];
     if (val('retirework')) rt.push('I plan to work in the United States until retirement and earn the 40 Social Security credits, about 10 years of work, that qualify me for a US retirement benefit.');
-    if (retired) rt.push('I receive ' + sentence(ph(val('retireplan'), 'each pension, who pays it, and the amount in dollars per year')) + ' These payments continue while I live in the United States. I attach the latest statement for each.');
-    else if (val('retireplan')) rt.push((rt.length ? 'I will also fund my retirement from ' : 'I will fund my retirement from ') + sentence(val('retireplan')) + ' I attach the latest statement for each.');
+    if (retired) rt.push('I receive ' + sentence(ph(money(val('retireplan')), 'each pension, who pays it, and the amount in dollars per year')) + ' These payments continue while I live in the United States. I attach the latest statement for each.');
+    else if (val('retireplan')) rt.push((rt.length ? 'I will also fund my retirement from ' : 'I will fund my retirement from ') + sentence(money(val('retireplan'))) + ' I attach the latest statement for each.');
     if (rt.length) {
       p.push('RETIREMENT');
       p.push(rt.join(' '));
@@ -262,7 +313,7 @@
     p.push('');
     p.push('Dear Immigrant Visa Unit,');
     p.push('');
-    p.push('I am ' + pname + ', the ' + ph(val('prel'), 'father / mother') + ' and petitioner of ' + full + '. I submit this public charge statement on ' + c + '\'s behalf ahead of the immigrant visa interview. The case number is ' + kase + ', and the interview is on ' + ph(val('idate'), 'DATE') + '. I have also uploaded this statement and its evidence to the case in CEAC.');
+    p.push('I am ' + pname + ', the ' + ph(val('prel'), 'father / mother') + ' and petitioner of ' + full + '. I submit this public charge statement on ' + c + '\'s behalf ahead of the immigrant visa interview. The case number is ' + kase + ', and the interview is on ' + ph(val('idate'), 'DATE') + '. I have also uploaded this statement and its evidence to the case in CEAC.' + rateLine());
     p.push('');
 
     p.push('THE CHILD');
@@ -287,7 +338,7 @@
 
     p.push('HEALTH');
     p.push(val('condition')
-      ? c + ' has ' + val('condition') + ', which is managed with ' + ph(val('treatment'), 'treatment') + '. I have priced this treatment in the United States: it costs about ' + ph(val('treatcost'), '$XXX per month') + '. The health insurance and income I describe below will cover that cost.'
+      ? c + ' has ' + val('condition') + ', which is managed with ' + ph(val('treatment'), 'treatment') + '. I have priced this treatment in the United States: it costs about ' + mph('treatcost', '$XXX per month') + '. The health insurance and income I describe below will cover that cost.'
       : c + ' is in good health.');
     p.push('');
 
@@ -300,15 +351,15 @@
     p.push('');
 
     p.push('MY INCOME AND HOUSEHOLD');
-    let sp = 'I work as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + ph(val('pgross'), '$XX,XXX') + ' per year before tax and about ' + ph(val('pnet'), '$XX,XXX') + ' after tax.';
-    if (val('otheradult')) sp += ' ' + sentence(val('otheradult'));
-    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + ph(val('jsincome'), '$XX,XXX') + ' per year.';
+    let sp = 'I work as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + mph('pgross', '$XX,XXX') + ' per year before tax and about ' + mph('pnet', '$XX,XXX') + ' after tax.';
+    if (val('otheradult')) sp += ' ' + sentence(money(val('otheradult')));
+    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '') + jsDetail(c);
     sp += ' I will support ' + c + ' from this income.';
     if (!exempt) sp += js
       ? ' My joint sponsor and I have each signed an I-864 Affidavit of Support for ' + c + '.'
       : ' I have signed an I-864 Affidavit of Support for ' + c + '.';
     sp += ' ' + (val('petdeps') ? 'I have ' + sentence(val('petdeps')) : 'I have no dependents other than ' + c + '.');
-    if (val('depcare')) sp += ' ' + sentence(val('depcare')) + ' No public funding pays for that care.';
+    if (val('depcare')) sp += ' ' + sentence(money(val('depcare'))) + ' No public funding pays for that care.';
     p.push(sp);
     p.push('');
 
@@ -316,18 +367,19 @@
     if (val('ins') === 'employer') {
       p.push(c + ' will join my employer health insurance plan through ' + ph(val('insemployer'), 'Employer') + ', which covers dependents. ' + ph(val('insprovider'), 'Insurance provider') + ' provides the plan. We will pay the premiums from ' + ph(val('inspaid'), 'my income') + '. This coverage depends on my employment with ' + ph(val('insemployer'), 'Employer') + ', which has been continuous since ' + ph(val('inssince'), 'year') + '. If that job ended, we would keep cover through ' + ph(val('insfallback'), 'COBRA or the ACA marketplace') + '.' + arrivalCover(c + ' will be'));
     } else {
-      p.push('I will buy health insurance for ' + c + ' through the Affordable Care Act marketplace. I have compared plans in ' + ph(val('insstate'), 'State') + ' and expect to pay about ' + ph(val('inspremium'), '$XXX') + ' per month, from ' + ph(val('inspaid'), 'my income') + '.' + arrivalCover(c + ' will be'));
+      p.push('I will buy health insurance for ' + c + ' through the Affordable Care Act marketplace. I have compared plans in ' + ph(val('insstate'), 'State') + ' and expect to pay about ' + mph('inspremium', '$XXX') + ' per month, from ' + ph(val('inspaid'), 'my income') + '.' + arrivalCover(c + ' will be'));
     }
     p.push('');
 
     p.push('SAVINGS AND ASSETS');
     const sa = [];
-    sa.push('I also have savings of about ' + ph(val('savings'), '$XX,XXX') + ', on top of the income above. I keep them as a buffer for emergencies: they would cover our housing, insurance and living costs for about ' + ph(val('savemonths'), 'X') + ' months. I can draw on them at once, and I can provide bank statements on request.');
-    if (val('saveswho') === 'joint' && (val('saveme') || val('savepet'))) sa.push('Of this, ' + ph(val('saveme'), '$XX,XXX') + ' is in my name and ' + ph(val('savepet'), '$XX,XXX') + ' in ' + c + '\'s.');
-    if (val('property')) sa.push('I also hold ' + sentence(val('property')) + ' I can provide proof of ownership for each.');
-    sa.push(val('debts') ? 'My outstanding debts are ' + sentence(val('debts')) : 'I have no significant debts.');
+    sa.push('I also have savings of about ' + mph('savings', '$XX,XXX') + ', on top of the income above. I keep them as a buffer for emergencies: they would cover our housing, insurance and living costs for about ' + ph(val('savemonths'), 'X') + ' months. I can draw on them at once, and I attach a statement for each account.');
+    if (val('saveswho') === 'joint' && (val('saveme') || val('savepet'))) sa.push('Of this, ' + mph('saveme', '$XX,XXX') + ' is in my name and ' + mph('savepet', '$XX,XXX') + ' in ' + c + '\'s.');
+    if (val('property')) sa.push('I also hold ' + sentence(money(val('property'))) + ' I attach proof of ownership and value for each.');
+    sa.push(val('debts') ? 'My outstanding debts are ' + sentence(money(val('debts'))) : 'I have no significant debts.');
     p.push(sa.join(' '));
     p.push('');
+    explanations(p);
 
     p.push('PUBLIC BENEFITS');
     const pb = [];
