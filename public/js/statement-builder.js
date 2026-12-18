@@ -119,6 +119,18 @@
     p.push('');
   }
 
+  // The worksheet asks the officer how the joint sponsor is related to the
+  // applicant, and whether they have sponsored other immigrants and how
+  // many (ECF 165-2). who: "me" or the child's first name.
+  function jsDetail(who) {
+    const rel = ph(val('jsrel'), who === 'me' ? 'relationship to you' : 'relationship to the child');
+    let s = ' My joint sponsor is ' + (who === 'me' ? 'my ' : who + '\'s ') + rel.replace(/^(my|the|a|an)\s+/i, '') + '.';
+    if (val('jsprior') === 'none') s += ' My joint sponsor has not signed an Affidavit of Support for anyone else.';
+    else if (val('jsprior') === 'some') s += ' My joint sponsor has also signed an Affidavit of Support for ' + sentence(ph(money(val('jspriordetail')), 'how many people, who, when, and whether that support still runs'));
+    else s += ' [Say whether your joint sponsor has signed an Affidavit of Support for anyone else.]';
+    return s;
+  }
+
   function build() {
     if (val('rel') === 'child') return buildChild();
     const rel = val('rel');
@@ -198,7 +210,7 @@
     if (!retired) p.push('');
     let sp = 'My petitioner, ' + ph(val('pname'), 'Name') + ', works as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + mph('pgross', '$XX,XXX') + ' per year before tax and about ' + mph('pnet', '$XX,XXX') + ' after tax.';
     if (val('otheradult')) sp += ' ' + sentence(money(val('otheradult')));
-    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '');
+    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '') + jsDetail('me');
     if (rel === 'spouse') {
       sp += js
         ? ' My petitioner and my joint sponsor will support our household, and each has signed an I-864 Affidavit of Support committing to this.'
@@ -341,7 +353,7 @@
     p.push('MY INCOME AND HOUSEHOLD');
     let sp = 'I work as ' + an(ph(val('pjob'), 'job title')) + ' at ' + ph(val('pemployer'), 'Employer') + ', earning about ' + mph('pgross', '$XX,XXX') + ' per year before tax and about ' + mph('pnet', '$XX,XXX') + ' after tax.';
     if (val('otheradult')) sp += ' ' + sentence(money(val('otheradult')));
-    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '');
+    if (js) sp += ' My joint sponsor, ' + js + ', works as ' + an(ph(val('jsjob'), 'job title')) + ' at ' + ph(val('jsemployer'), 'Employer') + ', earning about ' + mph('jsincome', '$XX,XXX') + ' per year.' + (val('jswhy') ? ' I have a joint sponsor because ' + sentence(val('jswhy')) : '') + jsDetail(c);
     sp += ' I will support ' + c + ' from this income.';
     if (!exempt) sp += js
       ? ' My joint sponsor and I have each signed an I-864 Affidavit of Support for ' + c + '.'
