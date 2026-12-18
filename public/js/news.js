@@ -48,7 +48,7 @@
       "date": "2026-12-17",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
-      "title": "A new global standard: every US embassy now treats a sufficient I-864 as only the first step",
+      "title": "The State Department makes its public charge worksheet public, and says a sufficient I-864 is only a threshold",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf",
       "note": "The State Department has told a federal court that an I-864 meeting 125% of the poverty guidelines is \"a threshold determination, not the sole factor\". This is the standard at every US embassy and consulate, not a London practice: your I-864 must meet the guideline, and you must then satisfy the officer on all five public charge factors, wherever you interview. The statement came on 17 December in the government's answer to the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). Its exhibits also publish, for the first time, the officer's public charge worksheet and the State Department's instructions for the Visa Integrity Unit review that follows an approval. The court has not ruled on the plaintiffs' request, so this standard applies to every interview now. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
       "points": [
