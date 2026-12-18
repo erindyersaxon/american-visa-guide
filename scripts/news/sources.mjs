@@ -133,6 +133,33 @@ export const SOURCES = [
     since: '2026-10-24',
     url: docket(74793181),
   },
+  // The 22-state challenge to the DHS rule rescinding the 2022 public charge
+  // regulation. A USCIS rule, so it does not govern consular interviews.
+  // /public-charge/sources#lawsuit covers the docket up to 12 December 2026.
+  {
+    id: 'docket-ny-dhs-sdny',
+    name: 'Court docket: State of New York v. DHS (S.D.N.Y.)',
+    label: 'State of New York v. DHS (S.D.N.Y.)',
+    case: 'New York v. DHS',
+    kind: 'atom',
+    type: 'official',
+    needs: 'docket',
+    since: '2026-12-12',
+    url: docket(74784748),
+  },
+  // The suit over the CIS Ombudsman's suspension, cited on /guide/delayed-i130.
+  // /news covers it up to 30 November 2026.
+  {
+    id: 'docket-ombudsman-dcd',
+    name: 'Court docket: Kennedy Human Rights Center v. DHS (D.D.C.)',
+    label: 'Kennedy Human Rights Center v. DHS (D.D.C.)',
+    case: 'CIS Ombudsman lawsuit',
+    kind: 'atom',
+    type: 'official',
+    needs: 'docket',
+    since: '2026-12-01',
+    url: docket(69938653),
+  },
   // New rulings in cases we do not follow yet. This is how a new case gets
   // noticed; once one matters, give it its own docket source above.
   {
