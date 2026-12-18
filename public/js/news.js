@@ -44,6 +44,51 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "clinic-ecf165-worksheet-viu",
+      "date": "2026-12-17",
+      "type": "official",
+      "source": "CLINIC v. Rubio (S.D.N.Y.)",
+      "title": "The State Department makes its public charge worksheet public, and says a sufficient I-864 is only a threshold",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf",
+      "note": "On 17 December the government answered the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). Its exhibits publish, for the first time, the officer's public charge worksheet and the State Department's instructions for the Visa Integrity Unit review that follows an approval. The court has not ruled, and nothing changes for applicants until it does. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
+      "points": [
+        {
+          "label": "The I-864 is a threshold at every post",
+          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". This is the Department's standard for every post, not a London practice. The State manual still calls a sufficient I-864 \"normally sufficient\"; the Department says officers follow its cables where the two differ, until the manual is updated."
+        },
+        {
+          "label": "What the worksheet asks",
+          "text": "The worksheet is dated 31 July 2026 and went to posts on 15 August. It asks the officer to list every condition in the panel physician's report, each cash account balance, whether you can sell co-owned assets alone, your English, past use of charity including food banks, and how many immigrants a joint sponsor has sponsored before. It ends in one of three results: a 221(g) for more evidence, approval, or a 212(a)(4) refusal."
+        },
+        {
+          "label": "What happens after approval",
+          "text": "The officer print-authorizes the case, a manager reviews it, and the manager submits it to a Visa Integrity Unit through a tool called IVAR. The post files the unit's report as \"USCIS recommendations\" and must read it within a week. The Department says the review \"is not a barrier to issuance\", so the visa may print first. If the report puts eligibility in question, an unprinted visa is refused and an issued one revoked."
+        },
+        {
+          "label": "Posts will not tell you",
+          "text": "Posts must not mention the unit or the review to applicants, attorneys, members of Congress or the press. Politico reports refusals after the review; the Department's filing gives no count."
+        },
+        {
+          "label": "An approval called back",
+          "text": "The declaration describes one case print-authorized on 21 August 2026 before the officer had completed the worksheet. The post asked the applicant to come back for a new interview."
+        },
+        {
+          "label": "What to do",
+          "text": "Build a file that makes your case without you in the room. Put every explanation in writing, give the same figures on the DS-260, the I-864 and your statement, and put proof behind each asset. The plaintiffs reply by 30 December, so a ruling is unlikely before January."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Government's opposition (ECF 165, 17 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf"
+        },
+        {
+          "label": "CLINIC v. Rubio docket (exhibits 165-2, 165-9, 165-12 and 165-13 not yet posted)",
+          "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
+        }
+      ]
+    },
+    {
       "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
       "date": "2026-12-18",
       "type": "press",
