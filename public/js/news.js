@@ -48,13 +48,13 @@
       "date": "2026-12-17",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
-      "title": "The State Department makes its public charge worksheet public, and says a sufficient I-864 is only a threshold",
+      "title": "A new global standard: every US embassy now treats a sufficient I-864 as only the first step",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf",
-      "note": "On 17 December the government answered the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). Its exhibits publish, for the first time, the officer's public charge worksheet and the State Department's instructions for the Visa Integrity Unit review that follows an approval. The court has not ruled, and nothing changes for applicants until it does. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
+      "note": "The State Department has told a federal court that an I-864 meeting 125% of the poverty guidelines is \"a threshold determination, not the sole factor\". This is the standard at every US embassy and consulate, not a London practice: your I-864 must meet the guideline, and you must then satisfy the officer on all five public charge factors, wherever you interview. The statement came on 17 December in the government's answer to the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). Its exhibits also publish, for the first time, the officer's public charge worksheet and the State Department's instructions for the Visa Integrity Unit review that follows an approval. The court has not ruled on the plaintiffs' request, so this standard applies to every interview now. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
       "points": [
         {
-          "label": "The I-864 is a threshold at every post",
-          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". This is the Department's standard for every post, not a London practice. The State manual still calls a sufficient I-864 \"normally sufficient\"; the Department says officers follow its cables where the two differ, until the manual is updated."
+          "label": "One standard for every embassy",
+          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". The Department sets this standard for every post. Meeting 125% is required, and it is not enough on its own at London, Lagos, Mumbai or anywhere else. Officers worldwide fill in the same worksheet. The State manual still calls a sufficient I-864 \"normally sufficient\"; the Department says officers follow its cables where the two differ, until the manual is updated."
         },
         {
           "label": "What the worksheet asks",
