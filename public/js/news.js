@@ -44,6 +44,15 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
+      "date": "2026-12-18",
+      "type": "press",
+      "source": "Politico",
+      "title": "Trump's top aide set up special units in Europe to deny visa applications",
+      "url": "https://www.politico.com/news/2026/12/18/trumps-top-aide-set-up-special-units-in-europe-to-deny-visa-applications",
+      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
+    },
+    {
       "id": "uscis-fy26-q4-2026-12-16",
       "date": "2026-12-16",
       "type": "official",
