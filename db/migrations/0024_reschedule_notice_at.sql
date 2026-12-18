@@ -17,7 +17,7 @@ ALTER TABLE public.form_responses
 COMMENT ON COLUMN public.form_responses.reschedule_notice_at IS
   'When the embassy''s email or letter with the new date arrived (UK time). Pairs with new_interview_at. Backfilled rows with no known clock time are stored at midnight UTC (migration 0024).';
 
--- Backfill the two rows whose notes give the notice date.
+-- Backfill the three rows whose notes give the notice date.
 UPDATE public.form_responses
   SET reschedule_notice_at = '2026-10-06 00:00:00+00'
   WHERE id = 359 AND new_interview_at::date = '2026-10-21'
