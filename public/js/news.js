@@ -50,7 +50,7 @@
       "source": "Politico",
       "title": "Trump's top aide set up special units in Europe to deny visa applications",
       "url": "https://www.politico.com/news/2026/12/18/trumps-top-aide-set-up-special-units-in-europe-to-deny-visa-applications",
-      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. Make your written file carry your case on its own: the reviewer never meets you. See [approved, but the visa has not printed](/guide/after-interview#not-issued)."
+      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
     },
     {
       "id": "uscis-fy26-q4-2026-12-16",
