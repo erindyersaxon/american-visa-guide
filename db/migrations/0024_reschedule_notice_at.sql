@@ -10,11 +10,9 @@
 ALTER TABLE public.form_responses
   ADD COLUMN reschedule_notice_at timestamptz;
 
--- The notice can't arrive after the appointment it announces.
-ALTER TABLE public.form_responses
-  ADD CONSTRAINT form_responses_reschedule_notice_before_new_interview
-  CHECK (reschedule_notice_at IS NULL OR new_interview_at IS NULL
-         OR reschedule_notice_at <= new_interview_at);
+-- No CHECK against new_interview_at: a failed constraint rejects the whole
+-- submission (see dropFutureMilestones in api/_lib/submit-fields.js), and a
+-- member's other answers matter more than one mistyped notice date.
 
 COMMENT ON COLUMN public.form_responses.reschedule_notice_at IS
   'When the embassy''s email or letter with the new date arrived (UK time). Pairs with new_interview_at. Backfilled rows with no known clock time are stored at midnight UTC (migration 0024).';

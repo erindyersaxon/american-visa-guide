@@ -24,7 +24,4 @@ Do these steps after the Supabase column exists (migration `db/migrations/0024_r
 1. Submit one test entry with a test username. Pick Rescheduled, a new interview date, and a notice date on or before the new interview date.
 2. Tell me the username. I'll check that `reschedule_notice_at` arrived in Supabase, then delete the test row.
 
-The system handles two bad dates on its own:
-
-- A notice date in the future: the endpoint blanks that field and saves the rest.
-- A notice date later than the new interview date: the database rejects it.
+If a member enters a notice date in the future, the endpoint blanks that one field and saves the rest of the submission.
