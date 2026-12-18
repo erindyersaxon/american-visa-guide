@@ -31,7 +31,7 @@ If (b), the change counts as a **correction** under CLAUDE.md, because the card 
 
 | Fix | Status |
 |---|---|
-| 1. Add `reschedule_notice_at` to the Fillout form and the table | Not done. The Fillout form is Erin's to edit. I can add the Supabase column once Erin approves the schema change. |
+| 1. Add `reschedule_notice_at` to the Fillout form and the table | Migration written (`db/migrations/0024_reschedule_notice_at.sql`), not applied. It backfills rows 356, 359 and 373 from their notes. Erin adds the form question: see `fillout-reschedule-notice.md`. |
 | 2. Follow up with rows 331 and 370; ask 370 for the cancellation reason | Erin's task (member contact) |
 | 3. No approval rate from 9 outcomes | Rule noted for Steps 1 and 2 |
 
@@ -87,12 +87,12 @@ False positives (different meaning): "221(g) pauses your case" (`index.html:292`
 | 8 | Medical | `/guide/medical` | |
 | 9 | After your interview | `/guide/after-interview` | Already covers the Visa Integrity Units |
 | 10 | Refused | `/public-charge/refused`, `/guide/interview/reinterview#pause-only` | |
-| 12 | Sources page | `/public-charge/sources` already exists | Plan says "create `/sources/2026`." Extend or create: Erin's call. |
+| 12 | Sources page | `/public-charge/sources` | Decided 18 December 2026: extend this page. No `/sources/2026`. |
 | 13 | Plugin | Not in this repository | |
 
 ## Other conflicts between the plan and the repository
 
-1. **Dates.** The plan asks for US dates. `docs/style-guide.md` §4 sets "7 December 2026," and CLAUDE.md makes the style guide the authority. I'll follow the style guide unless Erin says otherwise.
+1. **Dates.** Decided 18 December 2026: day, month spelled out, year ("7 December 2026"). This matches `docs/style-guide.md` §4.
 2. **RushTranslate.** `/guide/nvc/documents` already mentions it. Check the affiliate disclosure there before you add it elsewhere.
 3. **LexisNexis** (Step 4) appears nowhere on the site yet. It comes from AR p. 38, which I haven't seen.
 4. **The AR (ECF 166), the opinion pages, CA2 Dkt. 62.1 and the POLITICO article** haven't been checked in this step. Later steps cite them by page, so I need the files or links before I write copy from them.
