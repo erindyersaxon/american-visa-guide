@@ -54,7 +54,7 @@
         <div class="privacy-container">
           <header class="privacy-header">
             <h1 class="privacy-title">Privacy policy</h1>
-            <p class="page-dates privacy-subtitle">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-15">15 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
+            <p class="page-dates privacy-subtitle">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-18">18 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
           </header>
 
           <div class="privacy-intro">
@@ -100,12 +100,26 @@
             <p>If you close the invitation or open the survey, your browser&rsquo;s local storage keeps a note named <code>avg-survey-dismissed</code> so the invitation doesn&rsquo;t show again. It is not a cookie and never leaves your device.</p>
 
             <h3>2. Analytics via Microsoft Clarity</h3>
-            <p>This site uses Microsoft Clarity to understand how visitors interact with it. Clarity may record session replays and heatmaps. Text you type into the worksheets and tools on this site is hidden from these recordings, and Clarity never loads on the <a href="#case-data-reader">case data reader</a>. <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Clarity's privacy policy</a> applies to analytics.</p>
+            <p>This site uses Microsoft Clarity to understand how visitors interact with it. Clarity may record session replays and heatmaps. <strong>Clarity never loads on a page where you type personal or case details</strong>, whatever you chose in the cookie banner. Those pages are:</p>
+            <ul id="no-tracking-pages">
+              <li>the <a href="/tools/case-data-reader">myUSCIS case data reader</a></li>
+              <li>the <a href="/tools/worksheet-ds260">DS-260 worksheet</a> and the <a href="/tools/worksheet-i864">I-864 worksheet</a></li>
+              <li>the <a href="/public-charge/statement">public charge statement builder</a></li>
+              <li>the <a href="/tools/history-worksheet">15-year history worksheet</a></li>
+              <li>the <a href="/tools/relationship-evidence">relationship evidence template</a></li>
+              <li>the <a href="/tools/interview-emails">interview email templates</a></li>
+              <li>the <a href="/tools/interview-dates">interview date checker</a></li>
+              <li>the <a href="/tools/green-sheet">green sheet triage</a></li>
+              <li>the <a href="/data/wait-times">wait times calculator</a></li>
+              <li>the <a href="/naturalization/when-can-i-apply">naturalization date calculator</a></li>
+              <li>the <a href="/guide/delayed-i130">delayed I-130 page</a>, which has a date calculator</li>
+            </ul>
+            <p>The Ko-fi button doesn&rsquo;t load on these pages either. <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft Clarity's privacy policy</a> applies to analytics.</p>
 
             <h3>3. Browser-stored worksheet data</h3>
             <p>The DS-260 and I-864 worksheets store your inputs in your browser tab memory only. This data is never transmitted to any server and is lost when you close or refresh the tab.</p>
             <p>The <a href="/public-charge/statement">public charge statement builder</a> keeps your answers in your browser&rsquo;s session storage, so they survive a refresh. The <a href="/tools/history-worksheet">221(g) history worksheet</a> works the same way.</p>
-            <p>Your browser deletes these answers when you close the tab, and they are never sent to any server. All four worksheets hide what you type, and the text they generate, from Clarity session recordings. <strong>We have no access to your worksheet inputs.</strong></p>
+            <p>Your browser deletes these answers when you close the tab, and they are never sent to any server. Clarity never loads on any of these worksheets, so nothing you type is recorded. <strong>We have no access to your worksheet inputs.</strong></p>
 
             <p>Two tools remember your progress in your browser&rsquo;s local storage. The <a href="/guide/interview/questions">interview question bank</a> keeps the questions you mark as known (avg-qb-known), and the <a href="/naturalization/checklist">naturalization checklist</a> keeps the items you tick (avg-natz-prep). They hold no personal details, never leave your device, and stay until you clear your browser&rsquo;s data for this site.</p>
 
@@ -119,7 +133,7 @@
             <p><strong>Please don&rsquo;t send passports, Social Security numbers, bank statements or other documents with identity or account numbers.</strong> We can answer without them.</p>
 
             <h3 id="cookies">6. Cookies</h3>
-            <p>On your first visit a banner asks whether you're happy for Microsoft Clarity and the Ko-fi "Support me" button to run. <strong>Neither loads, and neither sets cookies, unless you choose "Yes".</strong> Neither ever loads on the <a href="#case-data-reader">case data reader</a>.</p>
+            <p>On your first visit a banner asks whether you're happy for Microsoft Clarity and the Ko-fi "Support me" button to run. <strong>Neither loads, and neither sets cookies, unless you choose "Yes".</strong> Neither ever loads on the <a href="#no-tracking-pages">pages where you type personal or case details</a>.</p>
             <p>If you say yes, Clarity sets its own cookies (such as <code>_clck</code> and <code>_clsk</code>) to tell visits apart and join up a session, and the Ko-fi button loads a small frame from ko-fi.com that may set Ko-fi's own cookies.</p>
             <p><strong>No advertising cookies are used.</strong> The plain Ko-fi links on the site, such as the one in the footer, always work and only open Ko-fi when you click them.</p>
             <p>Your answer is saved in your browser's local storage (not a cookie) under the name <code>avg-consent</code>, so the banner doesn't ask you on every page. It never leaves your device. We ask again after 12 months if you said yes, or after 6 months if you said no.</p>
@@ -208,6 +222,7 @@
           <section class="privacy-section">
             <h2 id="page-history">Changes to this policy</h2>
             <p>We may update this privacy policy from time to time. The "Last updated" date at the top of this page indicates when the policy was last changed. We encourage you to review this policy periodically.</p>
+            <p>18 December 2026: Clarity and the Ko-fi button no longer load on <a href="#no-tracking-pages">any page where you type personal or case details</a>, such as a receipt number or a date of birth. Before, they loaded there if you accepted cookies, with your typing hidden from Clarity. Only the case data reader was fully excluded.</p>
             <p>15 December 2026, later: we now delete the email address you give in the form once your case is finished, or 24 months after your last update at the latest, and we email you 14 days before we do. Before this change we kept it until you asked us to delete it. <a href="#retention">Data retention</a> sets out when we delete it.</p>
             <p>15 December 2026: we added your rights to restrict use of your data, to take your data with you and to complain to the ICO, how long we take to reply, and <a href="#complaints">How to complain</a>.</p>
             <p>10 December 2026, latest: we split nine long paragraphs, dropped the courtesy word from the request about the notes field, and the opening now links to Contact us for the email address. The policy itself is unchanged.</p>
