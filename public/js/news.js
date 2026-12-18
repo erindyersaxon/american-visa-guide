@@ -44,6 +44,15 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
+      "date": "2026-12-18",
+      "type": "press",
+      "source": "Politico",
+      "title": "Trump's top aide set up special units in Europe to deny visa applications",
+      "url": "https://www.politico.com/news/2026/12/18/trumps-top-aide-set-up-special-units-in-europe-to-deny-visa-applications",
+      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
+    },
+    {
       "id": "clinic-ecf165-worksheet-viu",
       "date": "2026-12-17",
       "type": "official",
@@ -89,13 +98,13 @@
       ]
     },
     {
-      "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
-      "date": "2026-12-18",
-      "type": "press",
-      "source": "Politico",
-      "title": "Trump's top aide set up special units in Europe to deny visa applications",
-      "url": "https://www.politico.com/news/2026/12/18/trumps-top-aide-set-up-special-units-in-europe-to-deny-visa-applications",
-      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
+      "id": "uscis-n400-edition-2026-12-17",
+      "date": "2026-12-17",
+      "type": "official",
+      "source": "USCIS",
+      "title": "New Form N-400 edition required from 19 January 2027",
+      "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
+      "note": "On 17 December 2026 USCIS published a new edition of Form N-400, dated 01/30/26. USCIS will reject older editions filed online or postmarked on or after 19 January 2027. Until then you can still file the 01/20/25 edition. The new edition asks for the social media usernames you have used in the past five years, on platforms such as Facebook, X and Instagram. USCIS says officers see only public content, and it won't deny an application only because those answers are blank, but blank answers may delay your case. Check the edition date at the bottom of each page before you file. See [Step 3: Fill in and file Form N-400](/naturalization/file-n400)."
     },
     {
       "id": "uscis-fy26-q4-2026-12-16",
