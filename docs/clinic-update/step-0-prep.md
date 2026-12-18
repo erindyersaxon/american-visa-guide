@@ -27,6 +27,8 @@ The tracker shows the member's 7 December letter belongs to a Casablanca transfe
 
 If (b), the change counts as a **correction** under CLAUDE.md, because the card implies a drop on 7 December.
 
+**Decided 18 December 2026: (a).** Keep 7 December on the card and say the member's letter was a case transferred from another embassy. Steps 1 and 2 must match: the plan's "no regular drop since 14 July" wording gets reworded to fit.
+
 ## 0.1 data fixes
 
 | Fix | Status |
