@@ -347,21 +347,32 @@ dash.onData(() => {
 
 dash.draw('cell', (el) => {
   const d = dash.data(el.dataset.source);
-  if (d.status !== 'ok') { if (d.status !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = '–'; } return; }
+  if (d.status !== 'ok') { if (d.status !== 'loading') { el.classList.remove('dash-skeleton'); el.textContent = el.dataset.unavailable || '–'; } return; }
   let v;
   if (!el.dataset.field) v = d.data;
   else {
     let rows = Array.isArray(d.data) ? d.data : [d.data];
     if (el.dataset.where) { const i = el.dataset.where.indexOf('='); const k = decodeURIComponent(el.dataset.where.slice(0, i)), val = decodeURIComponent(el.dataset.where.slice(i + 1)); rows = rows.filter(r => String(r[k]) === val); }
-    else if (el.dataset.row) rows = [rows[+el.dataset.row]];
+    else if (el.dataset.row) rows = [rows.at(+el.dataset.row)];
     // data-agg="sum" adds the field up over every row.
     v = el.dataset.agg === 'sum' ? d3.sum(rows, r => +r[el.dataset.field] || 0) : rows[0] ? rows[0][el.dataset.field] : null;
   }
   el.classList.remove('dash-skeleton');
-  if (v == null || v === '') { el.textContent = '–'; return; }
+  if (v == null || v === '' || (typeof v === 'number' && !Number.isFinite(v))) { el.textContent = el.dataset.unavailable || '–'; return; }
   const n = +v, f = el.dataset.fmt;
   el.textContent = f === 'int' ? AV.F(n) : f === 'pct' ? n + '%' : f === 'abspct' ? Math.abs(n) + '%' : f === 'signedpct' ? (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '%'
     : f === 'days' ? n + ' days' : f === 'day' ? AV.fDay(AV.day(String(v))) : String(v);
+});
+
+dash.draw('phase-window', (el) => {
+  const source = dash.data('phases');
+  if (source.status === 'loading') return;
+  const phase = source.status === 'ok' && source.data.find(d => d.label === 'DQ to interview letter');
+  const end = phase?.window_end && AV.day(phase.window_end);
+  if (!end) { el.textContent = 'Unavailable'; return; }
+  el.textContent = phase.window_days == null
+    ? 'All available DQ dates through ' + AV.fDay(end)
+    : AV.fDay(d3.utcDay.offset(end, -phase.window_days)) + ' to ' + AV.fDay(end);
 });
 
 dash.draw('ir-dir', (el) => {
@@ -436,7 +447,7 @@ dash.draw('steps', (el) => {
   g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(Math.max(d.hi, d.med)) + 8).attr('y', d => d.cy).attr('dy', '0.35em')
     .style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
   AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
-    d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} members` + (d.still_waiting !== '' && d.still_waiting != null ? `, ${d.still_waiting} still waiting` : ''),
+    d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
       ...(d.sub ? ['Part of the interview letter to interview wait'] : [])]);
 });
 
@@ -445,10 +456,14 @@ dash.draw('steps', (el) => {
 // on a quarterly axis. Right: letters members reported, from 0. Under 768 px
 // the panels stack, each with its own row labels.
 dash.draw('drops', (el) => {
-  const r = AV.ready(el, ['il_drops']); if (!r) return;
+  const r = AV.ready(el, ['il_drops', 'il_since']); if (!r) return;
   const rows = r[0].map(d => ({...d, t: AV.day(d.drop_date), a: AV.day(d.dq_from), b: AV.day(d.dq_to), n: +d.ils_issued,
     p25: AV.day(d.dq_p25 || d.dq_from), p75: AV.day(d.dq_p75 || d.dq_to),
     gap: d.gap_days === '' || d.gap_days == null ? null : +d.gap_days})).sort((p, q) => p.t - q.t);
+  if (!rows.length) {
+    el.textContent = 'No regular London batches in the available tracker data.';
+    return;
+  }
   const W = Math.max(260, el.clientWidth || 600), stacked = W < 768, head = 24, axisH = 24;
   // Phones give each DQ row a second line for its date range, under the bar.
   const rhB = 26, rhA = stacked ? 40 : 26;
@@ -457,17 +472,16 @@ dash.draw('drops', (el) => {
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const dateW = AV.measure(probe.svg, rows.map(d => fD(d.t)), 'av-lbl') + 14;
   const nW = AV.measure(probe.svg, rows.map(d => String(d.n)), 'av-lbl') + 8;
-  // An open gap after the last drop (data-open-gap-from, data-open-gap-label)
-  // adds one shaded row with no end date, until a regular drop arrives.
-  const gapFrom = el.dataset.openGapFrom ? AV.day(el.dataset.openGapFrom) : null;
+  // Anchor the observation gap to the latest regular batch in these data.
+  const last = rows[rows.length - 1];
+  const gapFrom = el.dataset.openGapLabel && r[1][0]?.days_since > 0 ? d3.utcDay.offset(last.t, 1) : null;
   const extra = gapFrom ? 1 : 0;
   const bodyA = (rows.length + extra) * rhA, bodyB = (rows.length + extra) * rhB;
   const panelA = head + bodyA + axisH, panelB = head + bodyB + axisH;
   const H = stacked ? panelA + 16 + panelB : panelA;
-  const last = rows[rows.length - 1];
   const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
-    `Interview letter drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.` +
-    (gapFrom ? ` ${el.dataset.openGapLabel || 'No regular drop'} since ${AV.fDay(gapFrom)}.` : ''));
+    `Recorded regular London batches, oldest first. ${rows.length} batches. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.` +
+    (gapFrom ? ` ${el.dataset.openGapLabel} since ${AV.fDay(gapFrom)}.` : ''));
   // Panel boxes: [x, y, width] of each plot area, after the date column.
   const gapW = 44;
   const barW = stacked ? W - dateW - nW : Math.max(140, Math.min(220, W * 0.22));
@@ -528,8 +542,8 @@ dash.draw('drops', (el) => {
   gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
   if (gapFrom) {
     // Phones get the short form; the full label is in the chart's description.
-    const label = stacked ? 'No regular drop since ' + fD(gapFrom)
-      : (el.dataset.openGapLabel || 'No regular drop') + ', since ' + AV.fDay(gapFrom);
+    const label = stacked ? 'No regular batch logged since ' + fD(gapFrom)
+      : (el.dataset.openGapLabel) + ', since ' + AV.fDay(gapFrom);
     for (const [g, rh] of stacked ? [[ga, rhA], [gb, rhB]] : [[ga, rhA]]) {
       const y = rows.length * rh;
       g.append('rect').attr('class', 'av-open-gap').attr('x', -dateW).attr('y', y).attr('width', W).attr('height', rh)
@@ -550,34 +564,32 @@ dash.draw('drops', (el) => {
 // than any gap between drops on record, and says how it compares.
 dash.draw('il-alert', (el) => {
   const drops = dash.data('il_drops'), since = dash.data('il_since');
-  if (drops.status !== 'ok' || since.status !== 'ok' || !since.data[0]) return;
+  if (drops.status !== 'ok' || since.status !== 'ok' || !since.data[0]?.last_drop) return;
   const gaps = drops.data.map(d => +d.gap_days).filter(n => n > 0), longest = gaps.length ? Math.max(...gaps) : null;
-  const days = +since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
+  const days = since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
   const over = longest != null && days > longest;
   el.classList.toggle('avd-alert--over', over);
-  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between drops on record (${longest} days)` : `. The longest gap on record is ${longest} days`;
+  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between recorded regular batches (${longest} days)` : `. The longest gap between recorded batches is ${longest} days`;
 });
 
-// Queue as a table: one row per DQ month, oldest first. The bar sits in its
-// own cell; queue position and oldest DQ date get right-aligned columns.
+// Records are grouped by document-complete month. The cutoff count is not
+// a scheduling order or confirmation that a case is still waiting.
 dash.draw('awaiting', (el) => {
   const r = AV.ready(el, ['awaiting_il']); if (!r) return;
-  let pos = 0;
-  const rows = r[0].slice().sort((a, b) => a.dq_month < b.dq_month ? -1 : 1).map(d => {
-    const n = +d.members_waiting, o = {...d, n, from: pos + 1, to: pos + n, live: d.month_in_progress === 'yes', label: AV.fMon(AV.mon(d.dq_month))}; pos += n; return o; });
-  const max = d3.max(rows, d => d.n) || 1;
+  const rows = r[0].slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month));
+  const max = d3.max(rows, d => +d.members_waiting) || 1;
   el.replaceChildren();
+  if (!rows.length) { el.textContent = 'No tracker records meet this cutoff rule.'; return; }
   const t = d3.select(el).append('table').attr('class', 'avd-queue');
-  t.append('caption').attr('class', 'sr-only').text(`Members DQ'd and waiting for an interview letter, by DQ month, oldest first. ${pos} in all.`);
+  t.append('caption').attr('class', 'sr-only').text('Tracker records with no letter logged after the latest batch cutoff, by DQ month.');
   const hr = t.append('thead').append('tr');
-  for (const [h, c] of [['DQ month', ''], ['Waiting', 'avd-queue__bar'], ['Position', 'avd-queue__r'], ['Oldest DQ', 'avd-queue__r']]) hr.append('th').attr('scope', 'col').attr('class', c).text(h);
-  const tr = t.append('tbody').selectAll('tr').data(rows).join('tr').classed('avd-queue__live', d => d.live);
-  tr.append('th').attr('scope', 'row').html((d, i) => d.label + (i === 0 ? ' <span class="avd-queue__next">Next in line</span>' : d.live ? ' <span class="avd-queue__next">Month in progress</span>' : ''));
+  hr.append('th').attr('scope', 'col').text('DQ month');
+  hr.append('th').attr('scope', 'col').attr('class', 'avd-queue__bar').text('Records');
+  const tr = t.append('tbody').selectAll('tr').data(rows).join('tr');
+  tr.append('th').attr('scope', 'row').text(d => AV.fMon(AV.mon(d.dq_month)));
   const bc = tr.append('td').attr('class', 'avd-queue__bar').append('div').attr('class', 'avd-queue__cell');
-  bc.append('span').attr('class', 'avd-queue__fill').style('width', d => (100 * d.n / max) + '%');
-  bc.append('span').attr('class', 'av-num').text(d => d.n);
-  tr.append('td').attr('class', 'avd-queue__r av-num').text(d => d.from === d.to ? '#' + d.from : '#' + d.from + '–' + d.to);
-  tr.append('td').attr('class', 'avd-queue__r av-num').text(d => d.oldest_dq ? AV.fDay(AV.day(d.oldest_dq)) : '–');
+  bc.append('span').attr('class', 'avd-queue__fill').style('width', d => (100 * d.members_waiting / max) + '%');
+  bc.append('span').attr('class', 'av-num').text(d => d.members_waiting);
 });
 
 // ---------- Interviews ----------
@@ -753,7 +765,7 @@ dash.draw('esc-ecdf', (el) => {
   const r = AV.ready(el, ['esc_days']); if (!r) return;
   const v = s => r[0].filter(d => d.step === s).map(d => +d.days_to_approval);
   AV.cumshare(el, [{name: 'Demand letter', color: AV.C('m3'), v: v('Demand letter')}, {name: 'Writ of mandamus', color: AV.C('m4'), dashed: true, v: v('Writ of mandamus')}],
-    {ref: 14, refLabel: '2 weeks', xlabel: 'Days from escalating to approval', aria: 'Cumulative share of escalated cases approved within a given number of days'});
+    {ref: 14, refLabel: '2 weeks', xlabel: 'Days from escalating to approval', aria: 'Time to approval among people who reported approval after escalating'});
 });
 
 dash.draw('esc-used', (el) => {
@@ -829,14 +841,14 @@ dash.draw('waits', (el) => {
   const SMALL = 10;
   const tq = r[0].map(d => ({...d, a: AV.day(d.quarter_start), med: +d.median_months, lo: +d.p25_months, hi: +d.p75_months, n: +d.members, small: +d.members < SMALL}));
   const uq = r[1].map(d => ({...d, a: AV.day(d.quarter_start), med: +d.median_months}));
-  const names = ['Tracker median', 'USCIS median'];
+  const names = ['London approvals', 'USCIS completions'];
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const lastT = tq[tq.length - 1], lastU = uq[uq.length - 1];
   const endText = [`${names[0]} ${lastT.med} mo`, `${names[1]} ${lastU.med} mo`];
   const rw = AV.measure(probe.svg, endText, 'av-lbl') + 14;
   const narrow = el.clientWidth < 560;
   const f = AV.frame(el, 300, {t: 10, r: narrow ? 12 : rw, b: narrow ? 62 : 26, l: AV.measure(probe.svg, ['30 mo']) + 10},
-    `Median months from filing to I-130 approval by quarter of approval: tracker members with their middle half, and USCIS for all immediate-relative petitions. Latest tracker median ${lastT.med} months; latest USCIS median ${lastU.med} months.`);
+    `Median months from filing to decision by quarter, for London member approvals and nationwide USCIS immediate-relative completions. Latest tracker median ${lastT.med} months; latest USCIS median ${lastU.med} months.`);
   const start = d3.min([...tq, ...uq], d => d.a);
   const stop = d3.utcMonth.offset(d3.max([...tq, ...uq], d => d.a), 3);
   const x = d3.scaleUtc([start, stop], [0, f.iw]);
@@ -862,7 +874,7 @@ dash.draw('waits', (el) => {
   seg(tq, 'var(--color-card)', 'tc', 5, null);
   join(tq, 'var(--av-members)', 'tj');
   const tSeg = seg(tq, 'var(--av-members)', 't', 3, d => d.small ? '4 3' : null);
-  AV.hover(uSeg, T, d => ['USCIS ' + d.fiscal_quarter, 'Median ' + d.med + ' months, all immediate-relative petitions']);
+  AV.hover(uSeg, T, d => ['USCIS ' + d.fiscal_quarter, 'Median ' + d.med + ' months, immediate-relative approvals and denials']);
   AV.hover(tSeg, T, d => ['Tracker, ' + AV.fMon(d.a) + ' quarter', 'Median ' + d.med + ' months', d.n + ' members' + (d.small ? ', too few for a middle half' : ', middle half ' + d.lo + ' to ' + d.hi + ' months')]);
   // Name each line at its right end; nudge apart if they would touch. On
   // narrow screens the names go under the axis instead.
@@ -891,7 +903,7 @@ dash.draw('coverage', (el) => {
   grid(yt, 4); grid(yb, 3);
   AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
   f.g.append('text').attr('class', 'av-lbl').style('fill', 'var(--av-official)').style('font-weight', 600).attr('x', 0).attr('y', -6).text('Spouse visas issued at London');
-  f.g.append('text').attr('class', 'av-lbl').style('fill', 'var(--av-members)').style('font-weight', 600).attr('x', 0).attr('y', by - 8).text('Approvals reported to the tracker');
+  f.g.append('text').attr('class', 'av-lbl').style('fill', 'var(--av-members)').style('font-weight', 600).attr('x', 0).attr('y', by - 8).text('Visa approvals reported by members');
   const issued = rows.filter(d => d.issued != null), tracked = rows.filter(d => d.tracker != null);
   const lastIssued = issued[issued.length - 1];
   if (lastIssued && lastIssued.t < x.domain()[1]) {
@@ -906,7 +918,7 @@ dash.draw('coverage', (el) => {
   f.g.selectAll('circle.tr').data(tracked).join('circle').attr('cx', d => x(d.t)).attr('cy', d => yb(d.tracker)).attr('r', 2.5).style('fill', 'var(--av-members)');
   const T = AV.tip(el), w = f.iw / Math.max(1, rows.length - 1);
   AV.hover(f.g.append('g').selectAll('rect').data(rows).join('rect').attr('x', d => x(d.t) - w / 2).attr('width', w).attr('y', 0).attr('height', f.ih).attr('fill', 'transparent'), T,
-    d => [AV.fMon(d.t), 'Issued at London: ' + (d.issued == null ? 'not published yet' : AV.F(d.issued)), 'Reported to the tracker: ' + (d.tracker == null ? 'before tracker records' : d.tracker), ...(d.share_pct != null ? ['Share the tracker saw: ' + d.share_pct + '%'] : [])]);
+    d => [AV.fMon(d.t), 'Issued at London: ' + (d.issued == null ? 'not published yet' : AV.F(d.issued)), 'Member-reported visa approvals: ' + (d.tracker == null ? 'before tracker records' : d.tracker)]);
 });
 
 // Percent labels: one decimal under 10%, whole numbers above.
@@ -1008,15 +1020,19 @@ dash.draw('states', (el) => {
         .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(body => {
           apply(body);
-          const stamp = document.getElementById('dash-generated');
-          if (stamp && body.generated_at) {
-            const t = new Date(body.generated_at);
+          const generated = new Date(body.generated_at || '');
+          document.querySelectorAll('[data-dashboard-date]').forEach(stamp => {
+            if (Number.isNaN(+generated)) { stamp.textContent = 'Unavailable'; return; }
             stamp.setAttribute('datetime', body.generated_at);
-            stamp.textContent = t.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
-          }
+            stamp.textContent = generated.toLocaleString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK time';
+          });
           drawAll();
         })
-        .catch(err => { console.error('av-charts: /api/dashboard', err); fail(err); });
+        .catch(err => {
+          document.querySelectorAll('[data-dashboard-date]').forEach(stamp => { stamp.textContent = 'Unavailable'; });
+          console.error('av-charts: /api/dashboard', err);
+          fail(err);
+        });
     }
 
     let t;

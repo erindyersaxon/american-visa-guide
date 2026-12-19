@@ -81,21 +81,25 @@ test('handler still serves member charts when national_stats fails', async () =>
   assert.ok(body.errors.national_stats)
 })
 
-test('the dashboard leaves a transferred case out of drops and waits, and gives the same waits as /api/data', async () => {
+test('regular drops and waits exclude transfers and expedites and use the shared window', async () => {
   const { runCalcs } = await import('../api/dashboard.js')
   const rows = Array.from({ length: 40 }, (_, i) => row({ id: i + 1, username_raw: 'm' + i, interview_expedited: false,
     dq_date: '2026-01-' + String(1 + i % 28).padStart(2, '0'), interview_letter: '2026-04-01T14:52:00+00:00', interview: '2026-05-20' }))
   const moved = row({ id: 414, username_raw: 'moved', interview_expedited: false, dq_date: '2026-02-04', interview_letter: '2026-12-07T12:30:00+00:00', interview: '2027-01-13' })
   const run = (r) => runCalcs({ members: toMembers(r), ...officialDatasets([]) }).out
-  const a = run(rows), b = run([moved, ...rows])
+  const expedited = row({ id: 415, username_raw: 'expedited', interview_expedited: true, dq_date: '2026-06-01', interview_letter: '2026-12-15T12:30:00+00:00' })
+  const a = run(rows), b = run([moved, expedited, ...rows])
   assert.deepEqual(b.il_drops, a.il_drops)
   assert.deepEqual(b.phases.slice(4, 6), a.phases.slice(4, 6))
-  assert.equal(b.key_stats.find(k => k.metric === 'expedited').value, 0)
+  assert.equal(b.key_stats.find(k => k.metric === 'expedited').value, 1)
+  assert.deepEqual(run([]).il_since, [{last_drop: null, days_since: null}])
+  assert.deepEqual(run([]).awaiting_total, [{total: 0}])
 
   const { londonIntervals } = await import('../api/_lib/phases.js')
   const iv = londonIntervals({ deduped: rows, standard: rows, now: new Date() })
   const ph = a.phases.find(p => p.label === 'DQ to interview letter')
   assert.deepEqual([ph.n, ph.median_days, ph.still_waiting], [iv.dq_to_il.n, iv.dq_to_il.median, iv.dq_to_il.censored])
+  assert.deepEqual([ph.window_days, ph.window_end], [iv.dq_to_il.window_days, iv.dq_to_il.window_end])
 })
 
 test('the dashboard groups airports and withholds states below 5 members', async () => {

@@ -102,6 +102,7 @@ export function officialDatasets(rows) {
   const i130_office = q.filter(p => has(p, ['scops_pending', 'fod_pending', 'scops_received', 'fod_received'])).map(p => ({
     quarter: quarterLabel(p.start), fiscal_quarter: fq(p),
     pending_service_centers: int(p.s.scops_pending), pending_field_offices: int(p.s.fod_pending),
+    pending: int(p.s.scops_pending) + int(p.s.fod_pending),
     received_service_centers: int(p.s.scops_received), received_field_offices: int(p.s.fod_received),
   }))
   const uscis_median = rows

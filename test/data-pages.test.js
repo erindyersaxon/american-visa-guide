@@ -120,7 +120,7 @@ test('comparison page shows members only as quarterly counts and medians', () =>
 
 test('comparison page keeps the agreed heading and quarter table', () => {
   const html = read('data/tracker-vs-uscis.html');
-  assert.match(html, /Through March 2026, our members waited <em>about as long as everyone else<\/em> for I-130 approval/);
+  assert.match(html, /London member approvals and nationwide USCIS completions/);
   assert.match(html, /id="table-quarters"/);
   assert.match(html, /cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/7\.8\.5\/d3\.min\.js/);
   assert.doesNotMatch(html, /#2a78d6|#eb6834/i, 'artifact palette replaced by section colours');
@@ -249,16 +249,14 @@ test('critique: interview letters are named the same way across the section', ()
   assert.match(hub, />See every interview letter drop</);
   assert.match(hub, /for cases Documentarily Qualified \(DQ\) by 14 April 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
-  assert.match(letters, /interview letters \(ILs\)/, 'IL defined on first use');
-  // The alert in the hero replaced the metric cards; it spells out DQ before the charts use it.
-  assert.match(letters, /days<\/strong> without a drop in this snapshot, since London&#8217;s last drop of interview letters/);
-  assert.match(letters, /Latest Documentarily Qualified \(DQ\) date the letters reached/);
+  assert.match(letters, /Last regular London batch recorded by the tracker/);
+  assert.match(letters, /Latest Documentarily Qualified \(DQ\) date reached/);
   assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });
 
 test('critique: section headings use sentence case and the menu\'s words', () => {
   const heads = (f) => [...read(f).matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1].trim());
-  assert.deepEqual(heads('data/interview-letters.html'), ['Interview letter history', 'Waiting for an interview letter']);
+  assert.deepEqual(heads('data/interview-letters.html'), ['Interview letter history', 'Interview letters and missing updates']);
   assert.deepEqual(heads('data/wait-times.html'), ['Where each stage stands', 'Wait times by phase', 'Timeline calculator']);
   assert.deepEqual(heads('data/interviews.html'), ['Interview outcomes', 'Passport return times', 'Where members entered the US', 'Green card and SSN after you arrive']);
   assert.match(read('data/wait-times.html'), />DQ to interview</);
