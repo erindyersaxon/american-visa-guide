@@ -274,7 +274,7 @@ Pages: `/tools/case-data-reader`, `checklist-binder`, `checklist-i130`, `checkli
 
 ### Fixes to approve
 
-**MD1 (privacy):** `/tools/checklist-medical` quotes three members under their Discord names ("Nikki", "Aqua", "Jeffnar") with personal details: travelling with a baby and a husband, being over 40, a fear of needles. CLAUDE.md allows "Erin" only. Nikki agreed to be named on /about; nobody has recorded consent from the other two. Proposed: label each account "Member, July 2026" and so on, and cut the baby, husband, age and needles details. Keep arrival times, order of tests, cost and time taken.
+**MD1 (privacy):** `/tools/checklist-medical` quotes three members under their Discord names with personal details: travelling with a baby and a husband, being over 40, a fear of needles. CLAUDE.md allows "Erin" only. Nikki agreed to be named on /about; nobody has recorded consent from the other two. Proposed: label each account "Member, July 2026" and so on, and cut the baby, husband, age and needles details. Keep arrival times, order of tests, cost and time taken.
 
 **MD2 (wrong, correction):** the same page says "Over 40? Expect extra blood test fee (~£30)", and the June account says "£430 (over 40 = extra blood test fee)". The clinic's schedule runs the other way: blood tests come in under 45 and cost more, not over 40. Proposed: replace the bullet with "The clinic charges by age: £400 at 45 and over, £430 at 25 to 44, £450 at 18 to 24 (VisaMedicals, fees from 1 December 2025)", and drop the bracket from the account.
 

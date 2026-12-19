@@ -12,7 +12,7 @@ contradicts the doc's April 2026 snapshot, the live number governs.
 > **Status update (2026-07-24):** Checklist items 1 and 3 are **done**. The bad
 > rows were cleaned and three ordering constraints were added to
 > `public.form_responses` (migration `db/migrations/0001_milestone_ordering_constraints.sql`).
-> A **fourth** bad row surfaced during cleanup — `id 182` (sptd143), whose
+> A **fourth** bad row surfaced during cleanup — `id 182`, whose
 > interview date was a year typo (`2025-07-01` → `2026-07-01`) — so four rows
 > were corrected, not three.
 >

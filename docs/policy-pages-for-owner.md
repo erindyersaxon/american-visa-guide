@@ -11,7 +11,7 @@ The redesign plan calls for three pages: a corrections log, an editorial policy 
 
 **Built:** 20 entries, newest first. The Sept. 27, 2026 sweep splits into one entry per page. Each "What the site said" quotes or closely paraphrases the removed text from git history. Linked from the footer (About column), the About page, the sitemap and each page's "What changed" note.
 
-**Erin to check:** the wording of each entry, and whether the Oct. 20, 2026 Jk27 entry belongs in a public log.
+**Erin to check:** the wording of each entry, and whether the Oct. 20, 2026 entry about a member belongs in a public log.
 
 ## 2. Editorial policy (`/about/editorial-policy`): drafted Dec. 2, 2026
 
