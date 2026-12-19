@@ -142,7 +142,12 @@ Draft disclosure for the methodology page and README:
 
 > 148 of our 279 London records are form entries that Erin cleaned in a spreadsheet, then loaded in bulk in May 2026. They carry the date they were loaded, not the date the member last updated them, so some may be out of date.
 
-**Better fix, if possible:** recover each entry's original submission time from Fillout or the spreadsheet. That would replace the load date and make the curves more reliable. It needs Erin's go-ahead, since those entries hold member details. Keep the original load date, and log the change as a numbered migration.
+**Better fix, if possible:** recover original submission times from Fillout or the spreadsheet. Checked on 19 December 2026: they are not in Supabase. None of the 148 imported rows has a Fillout submission ID, and no other public table, note or migration record holds the dates.
+
+- **For the curve, 7 dates matter.** A member with a letter counts from DQ to letter, so the submission time is not used. It is used only for the 7 imported members with a DQ date and no letter or later step, to show when we last knew they were waiting.
+- **For the joining question, all 148 would help.** Comparing the submission date with the letter date would show who joined before and after their letter.
+- **If recovered:** keep the original load date, and log the change as a numbered migration. It needs Erin's go-ahead, since those entries hold member details.
+- **If not recovered:** for those 7, use the last step they reported as the last date we know they were waiting. This is cautious, because they may have waited longer.
 
 The counts must be refreshed when this is published.
 
