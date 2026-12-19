@@ -33,6 +33,13 @@ for (const f of pages) {
   });
 }
 
+test('every page-dates line says it is not legal advice', () => {
+  for (const f of walk(PUB)) {
+    const line = fs.readFileSync(f, 'utf8').match(/<p class="page-dates">([\s\S]*?)<\/p>/);
+    if (line) assert.match(line[1], /General information, not legal advice$/, path.relative(PUB, f));
+  }
+});
+
 test('every source badge names its kind in words', () => {
   const KINDS = ['Official', 'Community', 'Press', 'Organization', 'Our analysis'];
   for (const f of walk(PUB)) {
