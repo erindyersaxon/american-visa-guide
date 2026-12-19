@@ -8,12 +8,11 @@
  */
 (function () {
   'use strict';
-  /* FB keeps only what the status line reads: the latest drop and the
-     estimated next window, in the /api/data shape. */
+  /* FB keeps only what the status line reads: the latest drop, in the
+     /api/data shape. It has no next window, because a fixed one expires. */
   const FB = {
     meta: { total_members: 219 },
     il_schedule: {
-      estimated_next_window: '2026-08-06 to 2026-08-16',
       recent_drops: [
         { date:'2026-07-14', dq_to:'2026-04-13' },
       ],

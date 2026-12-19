@@ -664,7 +664,8 @@ export default async function handler(req, res) {
     il_schedule: {
       latest_dq_with_il:     latestDQWithIL,
       last_il_drop:          lastILDate,
-      estimated_next_window: estimatedNextEarly && estimatedNextLate
+      // null once the window's last day has passed: an old window is not an estimate.
+      estimated_next_window: estimatedNextLate && now.toISOString().slice(0, 10) <= estimatedNextLate
         ? `${estimatedNextEarly} to ${estimatedNextLate}`
         : null,
       avg_gap_days:          avgGap,
