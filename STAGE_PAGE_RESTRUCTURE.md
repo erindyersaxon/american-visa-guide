@@ -361,7 +361,7 @@ Eight phases. Each has an objective, inputs, tasks, and acceptance criteria. **D
 | Asset | State | Action |
 |---|---|---|
 | `/js/interview-questions.js` | **Already current and complete.** 53 questions across 10 themes, 9 of them `publiccharge`. Already covers union, mortgage, remote-work permission, savings balance, property proof, cash side-income, business-failure contingency, below-threshold income year, previous employer, institutionalisation, and the medication-cost question. Header note already cites 30–40 minute interviews. Exposes `window.AVG_INTERVIEW_QB = { CATEGORIES, THEMES, QUESTIONS }`. | **No change. Do not add or edit questions.** |
-| `public-charge.html` §"Inside a 35-minute public charge interview at London" | Full account present, 35–40 minutes, reproduced with permission. It is the source of the nine `publiccharge` questions, attributed to `Esther`. | **Do not alter. The 35–40 minute duration is correct and stands.** |
+| `public-charge.html` §"Inside a 35-minute public charge interview at London" | Full account present, 35–40 minutes, reproduced with permission. It is the source of the nine `publiccharge` questions, attributed to one member. | **Do not alter. The 35–40 minute duration is correct and stands.** |
 | `guide.html` Stage 6 | **Out of date.** Hardcodes 10 questions in two `<ul>` lists vs 53 in the bank. Says "typically 2–5 minutes" and "interview 1–10 minutes". Contains **zero** links to `/interview-questions`. All six community accounts pre-date the change. | Tasks 1–3 |
 
 **Tasks**
@@ -392,11 +392,11 @@ Eight phases. Each has an objective, inputs, tasks, and acceptance criteria. **D
 
    Carry the prior range as context rather than dropping it — it is what the six accounts on the page actually show, and stating both makes the change legible instead of looking like a correction. Wording to the effect of: *"1.5–4.5 hours. Before the public charge worksheet, community members reported 30 minutes to 2 hours; the longer financial questioning has moved both ends of that."*
 
-   This reconciles: the accounts record ~30 minutes (Queen B), ~45 minutes (Walsh), ~1.5 hours (HT3) and ~2 hours (Neri) — a 30-minute-to-2-hour spread, exactly the prior range.
+   This reconciles: the accounts record ~30 minutes, ~45 minutes, ~1.5 hours and ~2 hours — a 30-minute-to-2-hour spread, exactly the prior range.
 
-   **One more account total not to touch.** `checklist-interview.html:175` reads *"Total time in building: 30 minutes"* — that is Queen B's attributed account, the same historical-record rule as the Stage 6 accounts. Only the two guidance figures in the table above change.
+   **One more account total not to touch.** `checklist-interview.html:175` reads *"Total time in building: 30 minutes"* — that is one member's account, the same historical-record rule as the Stage 6 accounts. Only the two guidance figures in the table above change.
 
-2. **Add the 35–40 minute account to the Stage 6 community experiences.** Every account currently on that page is pre-change, which leaves the reader with a false picture. Summarise the `public-charge.html` account (member `Esther`) in the same house format as the others — check-in, process, outcome — state the 35–40 minute duration, and link to the full write-up. Note the relationship to task 1: **20–35 minutes is the guidance figure** (what a reader should plan for), **35–40 minutes is one reported case** (what actually happened to Esther). Both are correct and they do not contradict each other — an account may sit above the guidance range. Do not round either to match the other. **Do not duplicate the full account**; `public-charge.html` stays its canonical home (C2).
+2. **Add the 35–40 minute account to the Stage 6 community experiences.** Every account currently on that page is pre-change, which leaves the reader with a false picture. Summarise the `public-charge.html` account in the same house format as the others — check-in, process, outcome — state the 35–40 minute duration, and link to the full write-up. Note the relationship to task 1: **20–35 minutes is the guidance figure** (what a reader should plan for), **35–40 minutes is one reported case** (what actually happened to one member). Both are correct and they do not contradict each other — an account may sit above the guidance range. Do not round either to match the other. **Do not duplicate the full account**; `public-charge.html` stays its canonical home (C2).
 
 3. **Render the complete question bank on `/guide/interview` — all 53 questions, from the shared source.**
 
@@ -420,7 +420,7 @@ Eight phases. Each has an objective, inputs, tasks, and acceptance criteria. **D
 
 - [ ] Exactly four figures changed: two interview durations and two embassy totals (task 1's two tables). Every other duration in the repo is unchanged or date-qualified
 - [ ] Both totals read 1.5–4.5 hours and carry the prior 30-minutes-to-2-hours range as context
-- [ ] `checklist-interview.html:175` (Queen B, "Total time in building: 30 minutes") unchanged
+- [ ] `checklist-interview.html:175` ("Total time in building: 30 minutes") unchanged
 - [ ] `public-charge.html` unmodified
 - [ ] `/js/interview-questions.js` unmodified — question count stays 53
 - [ ] `/guide/interview` renders all 53 questions under all 10 theme headings
@@ -629,7 +629,7 @@ These were found during review. They are **out of scope** for the restructure an
 | # | Issue |
 |---|---|
 | L1 | The IL section says the interview letter arrives from `National_Visa_Center@state.gov` (twice), but the reproduced email shows `LNDIVSubmissions@state.gov`. Readers are told to configure safe-senders from this. |
-| L2 | `checklist-medical.html` carries community accounts for Nikki and Aqua with different dates than `guide.html` (Nikki: July 2026 vs 24 June 2026; Aqua: June 2026 vs February 2026). |
+| L2 | `checklist-medical.html` carries two community accounts with different dates than `guide.html` (July 2026 vs 24 June 2026; June 2026 vs February 2026). |
 | L3 | Public charge content is substantially duplicated between Stage 3 and `/public-charge`. Consolidation is a content decision, not a restructure one. |
 | L4 | SSN guidance appears in both Stage 7 and Stage 9; the USCIS Immigrant Fee appears in both. After the split these sit on different pages — cross-link them rather than merging. |
 | L5 | 100 instances of a colon used mid-sentence as a comma or dash substitute, including two ungrammatical subject-verb splits. A copy-edit pass, separate from this work. |
@@ -637,7 +637,7 @@ These were found during review. They are **out of scope** for the restructure an
 | ~~L7~~ | *Resolved by Phase 2A task 3 — the owner directed that the interview stage carry the full bank.* |
 | ~~L8~~ | *Resolved by Phase 2A task 1 — the owner set both totals to 1.5–4.5 hours, with the prior 30-minutes-to-2-hours range retained as context.* |
 | ~~L9~~ | *Resolved 18 Sept 2026 (owner): `interview-questions.html` now reads "Expect London interviews to run 20–35 minutes", with the same public charge worksheet reason clause as `/guide/interview`.* |
-| ~~L10~~ | *Resolved 18 Sept 2026 (owner): the Stage 6 lead line now reads "The pattern is consistent: long wait, professional officers." Esther's account is also now marked approved, so "All reported outcomes below are approvals" still holds.* |
+| ~~L10~~ | *Resolved 18 Sept 2026 (owner): the Stage 6 lead line now reads "The pattern is consistent: long wait, professional officers." That account is also now marked approved, so "All reported outcomes below are approvals" still holds.* |
 | ~~L11~~ | *Resolved 18 Sept 2026 (owner): the four questions were added to `/js/interview-questions.js` as new "Multiple reports" entries (existing attributed questions left as they were), taking the bank to 57, and the interim list on `/guide/interview` was removed.* |
 | ~~L12~~ | *Resolved 18 Sept 2026 (owner): the four checklist links now point to `/master-checklist`.* |
 | ~~L13~~ | *Resolved 18 Sept 2026 (owner): the Overview's "data page" link now points to `/data` (data.html).* |

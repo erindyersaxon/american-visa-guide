@@ -7,7 +7,7 @@
 UPDATE public.form_responses AS f
   SET interview_outcome  = 'Approved',
       visa_approval_date = f.new_interview_at::date
-  WHERE f.id IN (353, 359)                         -- jk27 (10-20), mattpidd (10-21)
+  WHERE f.id IN (353, 359)                         -- 10-20, 10-21
     AND f.interview_change_type = 'Rescheduled'
     AND f.interview_outcome IS NULL;
 
@@ -17,6 +17,6 @@ UPDATE public.form_responses AS f
   SET interview_outcome   = 'Not Approved',
       resolution_outcome  = 'Still Pending',
       not_approved_reason = 'Refused under INA 212(a)(4) (public charge) at the rebooked interview on 2026-10-22.'
-  WHERE f.id = 167                                 -- quostix (10-22)
+  WHERE f.id = 167                                 -- 10-22
     AND f.interview_change_type = 'Rescheduled'
     AND f.interview_outcome IS NULL;

@@ -19,8 +19,8 @@ ALTER TABLE public.form_responses
   ADD CONSTRAINT form_responses_i130_escalation_is_array
   CHECK (i130_escalation IS NULL OR jsonb_typeof(i130_escalation) = 'array');
 
--- Backfill: skowih reported a New Hampshire congressional inquiry before
+-- Backfill: row 368 reported a New Hampshire congressional inquiry before
 -- their 2026-10-08 approval.
 UPDATE public.form_responses
   SET i130_escalation = '["Congressional inquiry"]'
-  WHERE id = 368 AND username_raw = 'skowih';
+  WHERE id = 368;

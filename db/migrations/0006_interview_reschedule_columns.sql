@@ -41,19 +41,19 @@ UPDATE public.form_responses
   SET interview_change_type = 'Rescheduled',
       new_interview_at      = '2026-09-09 00:00:00+00',
       interview             = '2026-08-26'
-  WHERE id = 356 AND interview = '2026-09-09';   -- esther: 08-26 slot cancelled, rebooked 09-09
+  WHERE id = 356 AND interview = '2026-09-09';   -- 08-26 slot cancelled, rebooked 09-09
 
 UPDATE public.form_responses
   SET interview_change_type = 'Re-interview',
       new_interview_at      = '2026-10-08 00:00:00+00',
       interview             = '2026-08-05'
-  WHERE id = 346 AND interview = '2026-10-08';   -- pippyd0321: 221(g) on 08-05, second interview 10-08
+  WHERE id = 346 AND interview = '2026-10-08';   -- 221(g) on 08-05, second interview 10-08
 
 UPDATE public.form_responses
   SET interview_change_type = 'Rescheduled',
       new_interview_at      = '2026-09-01 00:00:00+00',
       interview             = '2026-06-22'
-  WHERE id = 39 AND interview = '2026-09-01';    -- carlralph: 06-22 moved to 09-01 (09-01 later cancelled)
+  WHERE id = 39 AND interview = '2026-09-01';    -- 06-22 moved to 09-01 (09-01 later cancelled)
 
 -- Cancelled under the global embassy training initiative and not yet rebooked:
 -- the form now asks these members to pick Rescheduled and leave the date blank.
@@ -63,44 +63,44 @@ UPDATE public.form_responses
     AND interview_change_type IS NULL
     AND notes ILIKE '%not yet rescheduled%';
 
--- Applied separately after the migration, same day: ilma was refused under the
--- Bangladesh visa pause and recalled to re-interview. Dates from her later
+-- Applied separately after the migration, same day: row 93 was refused under the
+-- Bangladesh visa pause and recalled to re-interview. Dates from a later
 -- report: original interview 2026-05-15 (221(g)), recalled for 2026-10-02.
 UPDATE public.form_responses
   SET interview_change_type = 'Re-interview',
       interview             = '2026-05-15',
       new_interview_at      = '2026-10-02 00:00:00+00'
-  WHERE id = 93 AND username_raw = 'ilma' AND interview IS NULL;
+  WHERE id = 93 AND interview IS NULL;
 
 -- Corrections reported by the admin after the migration, same day:
--- carlralph's original interview for this cycle is 2026-09-01 (cancelled),
--- rebooked for 2026-10-06; wildeyesap ("Ashley") rebooked for 2026-10-06.
+-- row 39's original interview for this cycle is 2026-09-01 (cancelled),
+-- rebooked for 2026-10-06; row 332 rebooked for 2026-10-06.
 UPDATE public.form_responses
   SET interview = '2026-09-01', new_interview_at = '2026-10-06 00:00:00+00'
-  WHERE id = 39 AND username_raw = 'carlralph';
+  WHERE id = 39;
 UPDATE public.form_responses
   SET new_interview_at = '2026-10-06 00:00:00+00'
-  WHERE id = 332 AND username_raw = 'wildeyesap';
+  WHERE id = 332;
 
 -- Rebooked dates reported by the admin on 2026-10-08 from the London Discord
--- cancelled-interviews list. jk27 and jk279966 report the same couple.
+-- cancelled-interviews list. Rows 105 and 353 report the same couple.
 UPDATE public.form_responses AS f
   SET new_interview_at = v.d::timestamptz,
       notes = replace(f.notes, 'not yet rescheduled.', 'rescheduled to ' || left(v.d, 10) || '.')
-  FROM (VALUES (117, '2026-10-13 00:00:00+00'),   -- kierancarr91: 09-02 -> 10-13
-               (105, '2026-10-20 00:00:00+00'),   -- jk279966:     09-09 -> 10-20
-               (353, '2026-10-20 00:00:00+00'),   -- jk27:         09-09 -> 10-20
-               (333, '2026-10-28 00:00:00+00'))   -- brittany:     09-16 -> 10-28
+  FROM (VALUES (117, '2026-10-13 00:00:00+00'),   -- 09-02 -> 10-13
+               (105, '2026-10-20 00:00:00+00'),   -- 09-09 -> 10-20
+               (353, '2026-10-20 00:00:00+00'),   -- 09-09 -> 10-20
+               (333, '2026-10-28 00:00:00+00'))   -- 09-16 -> 10-28
        AS v(id, d)
   WHERE f.id = v.id AND f.interview_change_type = 'Rescheduled' AND f.new_interview_at IS NULL;
 
--- Same day: merge duplicate row 105 (jk279966) into 353 (jk27). Both carry
+-- Same day: merge duplicate row 105 into 353. Both carry
 -- case_id case-105. Keep 353: newer submission, matches the Discord handle,
 -- and api/submit.js matches rows on username_raw. Rows disagreed on DQ
 -- (105: 04-07, 353: 04-08); kept 04-08 from the later NVC-milestones entry.
 WITH d AS (
   DELETE FROM public.form_responses
-  WHERE id = 105 AND username_raw = 'jk279966' AND case_id = 'case-105'
+  WHERE id = 105 AND case_id = 'case-105'
   RETURNING *
 )
 UPDATE public.form_responses k
@@ -109,6 +109,6 @@ UPDATE public.form_responses k
       nvc_rfe            = coalesce(k.nvc_rfe, d.nvc_rfe),
       i130_rfe           = coalesce(k.i130_rfe, d.i130_rfe),
       notes = 'Petitioner reporting on behalf of beneficiary (husband). | ' || k.notes
-            || ' | Merged duplicate row 105 (jk279966, same case) on 2026-10-08; it reported DQ 2026-04-07, kept 2026-04-08 from this later entry.'
+            || ' | Merged duplicate row 105 (same case) on 2026-10-08; it reported DQ 2026-04-07, kept 2026-04-08 from this later entry.'
   FROM d
   WHERE k.id = 353;

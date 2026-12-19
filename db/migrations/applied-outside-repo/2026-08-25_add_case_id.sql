@@ -5,8 +5,8 @@
 -- RECONSTRUCTED 2026-08-26 from the applied statements recorded in
 -- supabase_migrations.schema_migrations. The original file was never committed,
 -- which left the "see migration 0003" pointer in the column comment dangling.
--- The SQL below is byte-for-byte what the live database has applied; only these
--- header comments are new.
+-- The SQL below is byte-for-byte what the live database has applied, except that a
+-- check on two usernames was removed on 2026-12-19; these header comments are new.
 
 ALTER TABLE public.form_responses
   ADD COLUMN case_id text;
@@ -22,8 +22,7 @@ CREATE INDEX form_responses_case_id_idx
   WHERE case_id IS NOT NULL;
 
 UPDATE public.form_responses SET case_id = 'case-289'
-  WHERE id IN (289, 321)
-    AND username_raw IN ('vlepp', 'regular__cereal');
+  WHERE id IN (289, 321);
 
 -- Why milestone dates cannot infer a shared case (the rationale the comment
 -- points at, recovered from the data rather than from the original file —

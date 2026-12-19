@@ -47,7 +47,7 @@ Full list in §2 of the spec. The ones that matter most:
 | Interview questions | `/guide/interview` carries **all 53** questions, rendered from the shared bank. Not an excerpt. |
 | Interview duration | Changes to **20–35 minutes**, in two files. Reason clause required: the public charge worksheet. |
 | Embassy total time | Changes to **1.5–4.5 hours**, in two files, retaining the prior 30-minutes-to-2-hours range as context. |
-| Esther's account | The 35–40 minute figure in `public-charge.html` **stands unchanged**. It is one reported case; 20–35 minutes is the guidance figure. Both are correct. |
+| The public charge interview account | The 35–40 minute figure in `public-charge.html` **stands unchanged**. It is one reported case; 20–35 minutes is the guidance figure. Both are correct. |
 
 ## Where to start and where to stop
 

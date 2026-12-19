@@ -41,7 +41,7 @@ R1 (a): the five interview tools move to the left sidebar. R2: header markup sta
 - `test/fixtures/article-inline-allowlist.json` is empty: the two `min-width` styles it allowed on `interview-day-sheet` are classes now.
 - **Checks.** Full-page screenshots of all 26 tool pages at 1280px and 390px match this branch before the style change, pixel for pixel (R1 is not counted). One binder photo loads lazily; with images forced to load, that pair matches too. The I-864 household calculator's hidden areas, reset button and Alaska/Hawaii note show and hide as before; the skip links slide into view on focus.
 - **Found, not fixed.** `worksheet-i864`: the physical-address field (`#physicalAddr`) starts hidden and nothing shows it, so ticking "Is physical address the same?" does nothing. This was already broken before T7.
-- **For Erin.** `checklist-binder`'s photo cards credit members by username: "Chris", "Wyverex", "uncolouredhat" and "Fish". CLAUDE.md allows "Erin" only. Left as it is; it's a copy decision, not part of a style PR.
+- **For Erin.** `checklist-binder`'s photo cards credit four members by username. CLAUDE.md allows "Erin" only. Left as it is; it's a copy decision, not part of a style PR.
 
 ## PR 2: what the style blocks hold (checked 10 December 2026)
 

@@ -9,14 +9,14 @@
 -- ---------------------------------------------------------------------------
 -- 1. One-off data cleanup (four rows that violated the ordering rules)
 -- ---------------------------------------------------------------------------
---   id 29  (aurelia): passport_in_hand 2025-01-21 was 167 days before the
---                     interview; true value unrecoverable -> null it.
---   id 48  (nurse_s): passport_in_hand 2025-11-05 was 16 days before the
---                     interview; true value unrecoverable -> null it.
---   id 182 (sptd143): interview 2025-07-01 was a year typo (DQ 2026-02, IL
---                     2026-05) -> corrected to 2026-07-01.
---   id 207 (anna):    interview_letter 2027-05-29 was a year typo (interview
---                     2026-06) -> corrected to 2026-05-29 13:53 UTC.
+--   id 29:  passport_in_hand 2025-01-21 was 167 days before the
+--           interview; true value unrecoverable -> null it.
+--   id 48:  passport_in_hand 2025-11-05 was 16 days before the
+--           interview; true value unrecoverable -> null it.
+--   id 182: interview 2025-07-01 was a year typo (DQ 2026-02, IL
+--           2026-05) -> corrected to 2026-07-01.
+--   id 207: interview_letter 2027-05-29 was a year typo (interview
+--           2026-06) -> corrected to 2026-05-29 13:53 UTC.
 
 UPDATE public.form_responses SET passport_in_hand = NULL
   WHERE id = 29  AND passport_in_hand = '2025-01-21';
