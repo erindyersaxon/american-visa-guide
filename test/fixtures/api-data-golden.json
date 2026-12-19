@@ -1,29 +1,31 @@
 {
   "intervals": {
     "dq_to_il": {
-      "n": 32,
+      "n": 35,
       "median": 82,
-      "p25": 68,
+      "p25": 69,
       "p75": 96,
       "p90": 106,
       "min": 60,
       "max": 109,
       "suppressed": false,
       "small_sample": false,
-      "window_days": 270,
+      "window_days": 180,
+      "window_end": "2026-07-16",
       "censored": 0
     },
     "il_to_interview": {
-      "n": 31,
+      "n": 33,
       "median": 48,
-      "p25": 42,
-      "p75": 60,
-      "p90": 64,
+      "p25": 43,
+      "p75": 61,
+      "p90": 67,
       "min": 31,
       "max": 119,
       "suppressed": false,
       "small_sample": false,
       "window_days": 180,
+      "window_end": "2026-10-07",
       "censored": 0
     },
     "interview_to_passport": {
@@ -37,7 +39,7 @@
       "suppressed": false,
       "small_sample": false,
       "window_days": 180,
-      "censored": 8,
+      "censored": 3,
       "censored_label": "passport not reported"
     }
   },

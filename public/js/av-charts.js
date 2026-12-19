@@ -248,7 +248,7 @@ window.AV = (() => {
     const narrow = el.clientWidth < 520, lh = 15, r = 6;
     const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
     const W = probe.W;
-    const valW = measure(probe.svg, rows.flatMap(d => [o.fmt(d.a), o.fmt(d.b)]), 'av-lbl') + r + 8;
+    const valW = measure(probe.svg, rows.flatMap(d => [d.a, d.b].filter(v => v != null).map(o.fmt)), 'av-lbl') + r + 8;
     const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(d => d.label), 'av-lbl') + 14, W * 0.38);
     for (const d of rows) {
       const t = probe.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
@@ -276,7 +276,7 @@ window.AV = (() => {
       .each(function (d) { wrap(d3.select(this), narrow ? f.iw : lw - 14, lh); });
     // The bridge stops at the edge of each mark, and is left out when the
     // marks touch, so it never shows through the ring.
-    g.filter(d => Math.abs(x(d.a) - x(d.b)) > 2 * r + 2).append('line')
+    g.filter(d => d.a != null && d.b != null && Math.abs(x(d.a) - x(d.b)) > 2 * r + 2).append('line')
       .attr('x1', d => x(Math.min(d.a, d.b)) + r).attr('x2', d => x(Math.max(d.a, d.b)) - r).attr('y1', d => d.cy).attr('y2', d => d.cy)
       .style('stroke', o.colors ? 'var(--color-border-mid)' : 'var(--color-border-strong)').style('stroke-width', 3).style('stroke-linecap', 'butt');
     // a: a solid dot; b: an open 2 px ring drawn on top, so both stay visible
@@ -285,12 +285,14 @@ window.AV = (() => {
     const [ca, cb] = o.colors || ['var(--av-members)', 'var(--av-official)'];
     const S = [['a', ca], ['b', cb]];
     for (const [k, c] of S) {
-      g.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', k === 'a' ? r : r - 1)
+      // A withheld value (null) gets no mark; the tooltip says why.
+      const gk = g.filter(d => d[k] != null);
+      gk.append('circle').attr('cx', d => x(d[k])).attr('cy', d => d.cy).attr('r', k === 'a' ? r : r - 1)
         .style('fill', k === 'a' ? c : 'none').style('stroke', k === 'a' ? 'var(--color-card)' : c).style('stroke-width', k === 'a' ? 1.5 : 2);
       const other = k === 'a' ? 'b' : 'a';
       // The solid dot's label goes left when the two are equal, so they still part.
-      const left = d => d[k] < d[other] || (d[k] === d[other] && k === 'a');
-      g.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
+      const left = d => d[other] != null && (d[k] < d[other] || (d[k] === d[other] && k === 'a'));
+      gk.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
         .attr('x', d => x(d[k]) + (left(d) ? -(r + 4) : r + 4)).attr('text-anchor', d => left(d) ? 'end' : 'start')
         .attr('y', d => d.cy).attr('dy', '0.35em').text(d => o.fmt(d[k]));
     }
@@ -686,11 +688,13 @@ dash.draw('passport', (el) => {
 
 dash.draw('airports', (el) => {
   const r = AV.ready(el, ['entry_airports']); if (!r) return;
-  // Shares are of every member who named a port, not only the top 12.
+  // Shares are of every member who named a port. Ports fewer than 5 members
+  // used arrive added together in one row, which goes last.
   const tot = d3.sum(r[0], d => +d.members);
   const share = v => Math.round(100 * v / tot) + '%';
-  const rows = r[0].map(d => ({label: d.airport, value: +d.members})).sort((a, b) => b.value - a.value).slice(0, 12);
-  AV.hbars(el, rows, {aria: `Ports of entry members used, top 12 of ${tot} members who named one`, fmt: v => `${v} (${share(v)})`, rowH: 24,
+  const rows = r[0].map(d => ({label: d.airport, value: +d.members, other: d.other === true, color: d.other ? 'var(--color-border-strong)' : undefined}))
+    .sort((a, b) => a.other - b.other || b.value - a.value);
+  AV.hbars(el, rows, {aria: `Ports of entry used by 5 or more members, and all other ports together, of ${tot} members who named one`, fmt: v => `${v} (${share(v)})`, rowH: 24,
     tip: d => [d.label, `${d.value} of ${tot} members (${share(d.value)})`]});
 });
 
@@ -935,10 +939,10 @@ dash.draw('uk-cats', (el) => {
 dash.draw('states', (el) => {
   const r = AV.ready(el, ['state_shares']); if (!r) return;
   // Rank by the official share, largest first; ties by member share, then name.
-  const rows = r[0].map(d => ({label: d.state, a: +d.members_pct, b: +d.uk_born_pct, m: d.members, u: d.uk_born_green_cards}))
+  const rows = r[0].map(d => ({label: d.state, a: d.members_pct == null ? null : +d.members_pct, b: +d.uk_born_pct, m: d.members, u: d.uk_born_green_cards}))
     .sort((p, q) => q.b - p.b || q.u - p.u || q.a - p.a || p.label.localeCompare(q.label));
   AV.dumbbell(el, rows, {fmt: pct1,
-    aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
+    aria: 'Share of tracker members and of UK-born new green card holders by state', tip: d => [d.label, d.a == null ? 'Members: fewer than 5' : 'Members: ' + d.a + '% (' + d.m + ')', 'UK-born green cards: ' + d.b + '% (' + AV.F(d.u) + ')']});
 });
 // ---------- Load and draw ----------
 (function () {

@@ -42,7 +42,6 @@ test('rollingWindow all reports below floor', async () => {
 });
 
 // --- buildPhases ---
-const daysBetween = (a, b) => (a && b) ? Math.round((new Date(b) - new Date(a)) / 864e5) : null;
 const plus = (iso, n) => { const d = new Date(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 // one member: every milestone, `ago` days back, with fixed step gaps
 const member = (i, ago, over = {}) => {
@@ -58,7 +57,7 @@ const INTERVALS = {
   interview_to_passport: { n: 12, median: 5, p25: 4, p75: 7, p90: 8, min: 3, max: 9, suppressed: false, small_sample: true, window_days: null, censored: 9 },
 };
 const build = async (deduped, standard = deduped.filter(r => !r.interview_expedited)) =>
-  (await load()).buildPhases({ deduped, standard, intervals: INTERVALS }, { now: NOW, daysBetween });
+  (await load()).buildPhases({ deduped, standard, intervals: INTERVALS }, { now: NOW });
 const byKey = phases => Object.fromEntries(phases.map(p => [p.key, p]));
 
 test('buildPhases order and groups', async () => {
@@ -136,7 +135,61 @@ test('buildPhases does not count members past the step as still waiting', async 
 test('buildPhases leaves out a headline count that is not about waiting', async () => {
   const intervals = { ...INTERVALS, interview_to_passport: { ...INTERVALS.interview_to_passport, censored: 96, censored_label: 'passport not reported' } };
   const P = await load();
-  const p = byKey(P.buildPhases({ deduped: [], standard: [], intervals }, { now: NOW, daysBetween }));
+  const p = byKey(P.buildPhases({ deduped: [], standard: [], intervals }, { now: NOW }));
   assert.equal(p.interview_to_passport.still_waiting, null);
   assert.equal(p.dq_to_il.still_waiting, INTERVALS.dq_to_il.censored);
+});
+
+// --- Calendar days, London intervals and small counts ---
+test('daysBetween counts calendar dates, whatever the time of day', async () => {
+  const P = await load();
+  assert.equal(P.daysBetween('2026-01-01', '2026-01-11T14:52:00+00:00'), 10);
+  assert.equal(P.daysBetween('2026-01-11T14:52:00+00:00', '2026-01-21'), 10);
+  assert.equal(P.daysBetween('2026-01-11T14:52:00Z', '2026-01-21T00:00:00Z'), 10);
+  assert.equal(P.daysBetween(null, '2026-01-21'), null);
+});
+
+const lineOf = (n, lastAgo, over = {}) => Array.from({ length: n }, (_, i) => {
+  const dq = daysAgo(lastAgo + i), il = plus(dq, 80), iv = plus(il, 50);
+  return { dq_date: dq, interview_letter: il + 'T14:52:00+00:00', interview: iv, next_interview: iv, passport_from: iv, passport_in_hand: plus(iv, 5), ...over };
+});
+
+test('the London waits do not change while London sends no letters', async () => {
+  const P = await load();
+  // 60 older cases at 40 days, then 40 recent ones at 80: widening would pull the median down
+  const rows = [...lineOf(40, 140), ...lineOf(60, 260).map(r => ({ ...r, interview_letter: plus(r.dq_date, 40) }))];
+  const at = iso => P.londonIntervals({ deduped: rows, standard: rows, now: new Date(iso) });
+  const a = at('2026-10-25T12:00:00Z'), b = at('2027-08-25T12:00:00Z');
+  assert.equal(a.dq_to_il.median, 80);
+  assert.equal(a.dq_to_il.window_days, 90);
+  assert.equal(a.dq_to_il.window_end, daysAgo(140));
+  assert.deepEqual(b.dq_to_il, a.dq_to_il);
+  assert.deepEqual(b.il_to_interview, a.il_to_interview);
+});
+
+test('still waiting for a letter leaves out members past the step and DQ dates letters have passed', async () => {
+  const P = await load();
+  const none = { interview_letter: null, interview: null, next_interview: null, passport_from: null, passport_in_hand: null };
+  const rows = [...lineOf(40, 140),
+    { ...none, dq_date: daysAgo(30) },                                        // waiting
+    { ...none, dq_date: daysAgo(160) },                                       // letters reached later DQ dates: not updated
+    { ...none, dq_date: daysAgo(60), interview: daysAgo(5), next_interview: daysAgo(5) }]; // interviewed, letter not logged
+  assert.equal(P.londonIntervals({ deduped: rows, standard: rows, now: NOW }).dq_to_il.censored, 1);
+});
+
+test('passport not reported counts only past interviews inside the window', async () => {
+  const P = await load();
+  const rows = [...lineOf(40, 160),
+    { passport_from: daysAgo(10), next_interview: daysAgo(10) },
+    { passport_from: daysAgo(-20), next_interview: daysAgo(-20) },
+    { passport_from: daysAgo(900), next_interview: daysAgo(900) }];
+  assert.equal(P.londonIntervals({ deduped: rows, standard: rows, now: NOW }).interview_to_passport.censored, 1);
+});
+
+test('withholdSmall hides counts below 5, and never hides just one', async () => {
+  const { withholdSmall } = await load();
+  assert.deepEqual(withholdSmall({ A: 18, B: 5, C: 4, D: 1 }), { counts: { A: 18, B: 5, C: null, D: null }, total: 28, withheld: 2, withheld_total: 5 });
+  // one hidden count could be worked out from the total, so the next smallest goes too
+  assert.deepEqual(withholdSmall({ A: 18, B: 6, C: 4 }).counts, { A: 18, B: null, C: null });
+  assert.deepEqual(withholdSmall({ A: 18, B: 6 }).counts, { A: 18, B: 6 });
 });

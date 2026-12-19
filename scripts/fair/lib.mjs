@@ -2,6 +2,8 @@
 // tables, and build citation metadata (schema.org JSON-LD, CITATION text) from
 // scripts/fair/metadata.json. Pure functions only; the CLI scripts do the I/O.
 
+import { officialColumn } from './official-columns.mjs'
+
 // Counts below this are blanked in tables that place members somewhere
 // (US state, port of entry). Small cells in a geographic breakdown can single
 // out one family when read alongside dates they posted elsewhere.
@@ -32,7 +34,7 @@ const STAT_COLS = [
   col('median_days', 'integer', 'Median days between the two milestones. Blank when n < 10.', D),
   col('p25_days', 'integer', '25th percentile (linear interpolation). Blank when n < 10.', D),
   col('p75_days', 'integer', '75th percentile (linear interpolation). Blank when n < 10.', D),
-  col('window_days', 'integer', 'Rolling window used, counted back from the export date by the start milestone. Blank means all time.', D),
+  col('window_days', 'integer', 'Width of the window used, by start milestone date. It counts back from the export date, except for dq_to_il and il_to_interview, which count back from window_end in intervals.csv. Blank means all time.', D),
   col('suppressed', 'boolean', 'true when n < 10; statistics are withheld.'),
   col('small_sample', 'boolean', 'true when n < 30; read with caution.'),
 ]
@@ -45,7 +47,7 @@ export const TABLES = {
       col('group', 'string', 'Stage of the process: nvc, waiting, interview, after.'),
       col('label', 'string', 'Plain-language name of the step (start milestone → end milestone).'),
       ...STAT_COLS,
-      col('still_waiting', 'integer', 'Members who reached the start milestone inside the window but have not yet reported the end milestone. Excluded from the statistics (right-censored).', 'cases'),
+      col('still_waiting', 'integer', 'Members who started this step inside the window and have reported neither its end nor any later milestone. For dq_to_il: members whose DQ date is after window_end, the latest DQ date a letter has reached. Not counted in the statistics (right-censored). Blank for interview_to_passport.', 'cases'),
     ],
   },
   'intervals.csv': {
@@ -55,15 +57,17 @@ export const TABLES = {
       ...STAT_COLS.slice(0, 4),
       col('p90_days', 'integer', '90th percentile. Blank when n < 10.', D),
       ...STAT_COLS.slice(4),
-      col('censored', 'integer', 'Members inside the window still waiting for the end milestone, or who did not report it.', 'cases'),
+      col('window_end', 'date', 'For dq_to_il and il_to_interview: the latest start date that has finished, where the window ends. Blank when the window ends on the export date.'),
+      col('censored', 'integer', 'dq_to_il and il_to_interview: members still waiting, as still_waiting in phases.csv. interview_to_passport: members interviewed inside the window who reported no passport date, most of whom did not come back to log it.', 'cases'),
     ],
   },
   'trends.csv': {
     title: 'Median intervals over successive look-back periods',
     columns: [
       col('interval', 'string', 'dq_to_il, il_to_interview or dq_to_interview.'),
-      col('period', 'string', 'all_time, last_12m, last_6m, last_3m or last_1m, by end milestone date.'),
-      col('median_days', 'integer', 'Median. Blank when too few cases.', D),
+      col('period', 'string', 'all_time, last_12m, last_6m, last_3m or last_1m: members whose DQ date falls in that period, counted back from the export date. Recent periods hold few finished cases.'),
+      col('n', 'integer', 'Completed cases counted.', 'cases'),
+      col('median_days', 'integer', 'Median. Blank when n < 10.', D),
     ],
   },
   'outcomes.csv': {
@@ -93,6 +97,7 @@ export const TABLES = {
       col('interviews_from', 'date', 'Earliest interview date scheduled in this batch.'),
       col('interviews_to', 'date', 'Latest interview date scheduled in this batch.'),
       col('interviews_reported', 'integer', 'Members who reported an interview date from this batch.', 'members'),
+      col('dates_suppressed', 'boolean', `true when fewer than ${SMALL_CELL} members stand behind the DQ dates, the interview dates or both, and those dates are withheld.`),
     ],
   },
   'awaiting_interview_letter.csv': {
@@ -102,6 +107,7 @@ export const TABLES = {
       col('members_waiting', 'integer', 'Members with a DQ date in this month and no interview letter yet.', 'members'),
       col('dq_from', 'date', 'Earliest DQ date in the month among those waiting.'),
       col('dq_to', 'date', 'Latest DQ date in the month among those waiting.'),
+      col('dates_suppressed', 'boolean', `true when fewer than ${SMALL_CELL} members are waiting in the month and the two dates are withheld.`),
     ],
   },
   'il_to_interview_lookup.csv': {
@@ -159,7 +165,7 @@ const countRows = (obj, keyName) =>
   Object.entries(obj || {})
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
     .map(([k, v]) => {
-      const small = v < SMALL_CELL
+      const small = v === null || v < SMALL_CELL // the API sends null for a withheld count
       return { [keyName]: k, members: small ? null : v, suppressed: small }
     })
 
@@ -192,12 +198,12 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
   })
 
   t['intervals.csv'] = Object.entries(api.intervals || {}).map(([k, s]) => ({
-    interval: k, ...statRow(s), censored: s.censored,
+    interval: k, ...statRow(s), window_end: s.window_end ?? null, censored: s.censored,
   }))
 
   t['trends.csv'] = Object.entries(api.trends || {}).flatMap(([k, periods]) =>
     Object.entries(periods).map(([period, v]) => ({
-      interval: k, period, median_days: v.median,
+      interval: k, period, n: v.n, median_days: v.median,
     })))
 
   const o = api.outcomes || {}
@@ -207,15 +213,21 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
   t['stage_counts.csv'] = Object.entries(api.stage_counts || {})
     .map(([k, v]) => ({ milestone: k, members_reporting: v }))
 
-  t['interview_letter_drops.csv'] = (api.il_schedule?.recent_drops || []).map(d => ({
-    drop_date: d.date, first_report_time_uk: d.time, gap_days: d.gap,
-    dq_from: d.dq_from, dq_to: d.dq_to, dq_span_days: d.dq_days, letters_reported: d.il_count,
-    interviews_from: d.iv_from, interviews_to: d.iv_to, interviews_reported: d.iv_count,
-  }))
+  // Counts stay; exact dates go when they would describe fewer than 5 members.
+  t['interview_letter_drops.csv'] = (api.il_schedule?.recent_drops || []).map(d => {
+    const dq = d.il_count >= SMALL_CELL, iv = d.iv_count >= SMALL_CELL
+    return {
+      drop_date: d.date, first_report_time_uk: d.time, gap_days: d.gap,
+      dq_from: dq ? d.dq_from : null, dq_to: dq ? d.dq_to : null, dq_span_days: dq ? d.dq_days : null, letters_reported: d.il_count,
+      interviews_from: iv ? d.iv_from : null, interviews_to: iv ? d.iv_to : null, interviews_reported: d.iv_count,
+      dates_suppressed: !dq || !iv,
+    }
+  })
 
-  t['awaiting_interview_letter.csv'] = (api.awaiting_il?.months || []).map(m => ({
-    dq_month: m.month, members_waiting: m.count, dq_from: m.dq_from, dq_to: m.dq_to,
-  }))
+  t['awaiting_interview_letter.csv'] = (api.awaiting_il?.months || []).map(m => {
+    const ok = m.count >= SMALL_CELL
+    return { dq_month: m.month, members_waiting: m.count, dq_from: ok ? m.dq_from : null, dq_to: ok ? m.dq_to : null, dates_suppressed: !ok }
+  })
 
   t['il_to_interview_lookup.csv'] = (api.il_to_interview_lookup || []).map(r => ({
     il_month: r.il_month, interview_month: r.interview_month,
@@ -270,8 +282,12 @@ export function dictionaryRows(officialHeaders = {}) {
     for (const c of t.columns)
       rows.push({ file, column: c.name, type: c.type, unit: c.unit, description: c.description })
   for (const [file, { columns, source }] of Object.entries(officialHeaders))
-    for (const name of columns)
-      rows.push({ file: `official/${file}`, column: name, type: '', unit: '', description: `As published in: ${source}` })
+    for (const name of columns) {
+      const known = officialColumn(file, name)
+      if (!known) throw new Error(`data/official-stats/${file}: describe the column ${name} in scripts/fair/official-columns.mjs`)
+      const [type, unit, description] = known
+      rows.push({ file: `official/${file}`, column: name, type, unit, description: `${description} Source: ${source}` })
+    }
   return rows
 }
 
@@ -386,7 +402,7 @@ export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {
     keywords: meta.keywords,
     spatialCoverage: { '@type': 'Place', name: meta.spatial_coverage },
     measurementTechnique: page.kind === 'members'
-      ? 'Self-reported case milestones from a public web form, de-duplicated per member; see methodology.'
+      ? 'Self-reported case milestones from a public web form and from posts members made in a Discord community, de-duplicated per member; see methodology.'
       : 'Figures transcribed from official USCIS and State Department reports; see methodology.',
     includedInDataCatalog: { '@type': 'DataCatalog', '@id': `${catalogUrl}#catalog`, url: catalogUrl },
     citation: meta.methodology_url,

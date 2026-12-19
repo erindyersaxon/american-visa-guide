@@ -36,7 +36,7 @@
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/life">Life in the USA</a></li><li aria-current="page">Find your people</li></ol></nav>
           <header class="article-header">
             <h1 id="community">Find your people</h1>
-            <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+            <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-19">19 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
           </header>
 
           <div class="people-card">
@@ -64,7 +64,7 @@
           </div>
           </div>
           <h2 id="community-data">Community data</h2>
-          <p>Where members have settled, where they entered the US, and how long their cards took. Members submit this data themselves.</p>
+          <p>Where members have settled, where they entered the US, and how long their cards took. Members submit this data themselves. Where fewer than 5 members chose a state or airport, we don&rsquo;t show the count, because it could point to one family.</p>
           <div class="map-section">
           <div class="map-header">
           <div class="map-header-left">
@@ -79,7 +79,7 @@
 
           <div class="map-legend" aria-hidden="true">
           <span class="legend-none"></span><span class="map-legend-label">No members yet</span>
-          <span class="lf-d-inline-flex lf-ai-center lf-gap-6px lf-ws-nowrap lf-ml-12px"><span class="map-legend-label">1</span>
+          <span class="lf-d-inline-flex lf-ai-center lf-gap-6px lf-ws-nowrap lf-ml-12px"><span class="map-legend-label">Under 5</span>
           <svg class="lf-br-3px lf-ov-hidden" width="160" height="10" id="legend-svg"></svg>
           <span class="map-legend-label" id="legend-max">n/a</span></span>
           </div>
@@ -135,7 +135,7 @@
           <p class="lf-fs-14px lf-c-muted lf-mt-16px">An intervention is any action beyond waiting: an SSA office visit, a USCIS call, filing Form I-90, a live agent request to trace the card, or a congressional inquiry. Community experience, not official processing times.</p>
           </div>
 
-          <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026: this page was part of the single <a href="/life">Life in the USA</a> page until 10 December 2026, when its text moved here unchanged. The sections that sat in closed accordions are now open. Earlier changes are in the overview page&rsquo;s history. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
+          <p class="text-small text-muted article-reviewed" id="page-history">Page history: 19 December 2026: the map and lists no longer give counts below 5 members, and we removed states and exact dates from the green card and SSN data behind this page. A small count or an exact date could point to one family. The medians did not change. 10 December 2026: this page was part of the single <a href="/life">Life in the USA</a> page until 10 December 2026, when its text moved here unchanged. The sections that sat in closed accordions are now open. Earlier changes are in the overview page&rsquo;s history. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p>
 
           <nav class="stage-prevnext" aria-label="Previous and next page">
             <a class="prev" href="/life/citizenship" rel="prev"><small>← Previous</small> Getting ready for citizenship</a>
@@ -164,10 +164,10 @@ function renderBars(listId, btnId, rows, noun, labelFn) {
   const list = document.getElementById(listId), btn = document.getElementById(btnId);
   if (!rows.length) { list.innerHTML = '<li class="rank-empty">No ' + noun + ' data yet: be the first to submit yours.</li>'; btn.hidden = true; return; }
   const max = rows[0][1];
-  list.innerHTML = rows.map(([name, count], i) => `
+  list.innerHTML = rows.map(([name, count, grouped], i) => `
     <li class="rank-row"${i >= RANK_LIMIT ? ' data-extra hidden' : ''}>
       <span class="rank-name">${labelFn ? labelFn(name) : esc(name)}</span>
-      <span class="rank-track" aria-hidden="true"><span class="rank-bar" style="width:${Math.max(2, Math.round(count / max * 100))}%"></span></span>
+      <span class="rank-track" aria-hidden="true">${grouped ? '' : `<span class="rank-bar" style="width:${Math.max(2, Math.round(count / max * 100))}%"></span>`}</span>
       <span class="rank-n">${count}</span>
     </li>`).join('');
   btn.hidden = rows.length <= RANK_LIMIT;
@@ -181,6 +181,16 @@ function renderBars(listId, btnId, rows, noun, labelFn) {
   };
 }
 
+// The API sends null for a count below 5. Those places share one last row, so
+// the list still adds up to every member.
+const groupSmall = (counts, total, noun) => {
+  const shown = Object.entries(counts).filter(([, c]) => c > 0).sort(([, a], [, b]) => b - a);
+  const hidden = Object.values(counts).filter(c => c === null).length;
+  const sum = shown.reduce((n, [, c]) => n + c, 0);
+  const rest = (total ?? sum) - sum;
+  return { shown, hidden, total: total ?? sum, rows: hidden && rest > 0 ? shown.concat([[`${hidden} other ${noun}, fewer than 5 members each`, rest, true]]) : shown };
+};
+
 const isPreclear = name => /pre-?clearance/i.test(name);
 const airportName = name => name.replace(/\s*pre-?clearance\s*/i, ' ').replace(/\s+/g, ' ').trim();
 function airportLabel(name) {
@@ -188,13 +198,8 @@ function airportLabel(name) {
 }
 const airportShort = name => isPreclear(name) ? airportName(name).replace(/\s*\(.*\)$/, '') + ' pre-clearance' : name.replace(/\s*\(.*\)$/, '');
 
-function renderAirports(airports) {
-  const sorted = Object.entries(airports).filter(([,c]) => c > 0).sort(([,a],[,b]) => b - a);
-  // "Other" always sits last, whatever its count
-  const other = sorted.filter(([n]) => /^other$/i.test(n));
-  const rows = sorted.filter(([n]) => !/^other$/i.test(n)).concat(other);
-  const total = rows.reduce((sum, [,c]) => sum + c, 0);
-  const named = rows.filter(([n]) => !/^other$/i.test(n));
+function renderAirports(airports, totalNamed) {
+  const { shown: named, total, rows } = groupSmall(airports, totalNamed, 'ports');
   const take = document.getElementById('airport-take');
   if (named.length) {
     let t = `<strong>${esc(airportShort(named[0][0]))} is the most common entry point (${named[0][1]} of ${total}).</strong>`;
@@ -261,9 +266,9 @@ function selectState(name) {
   d3.selectAll('#us-map .state').classed('selected', d => d.properties.name === name)
     .filter(d => d.properties.name === name).raise();
   if (!name) { panel.textContent = 'Tap a state on the map, or choose one here, to see how many members live there and which regional group covers it.'; return; }
-  const n = mapCounts[name] || 0;
+  const n = mapCounts[name];
   const region = regionFor(name);
-  const who = `<span><strong>${esc(name)}</strong>: ${n ? plural(n, 'member') : 'no members yet'}</span>`;
+  const who = `<span><strong>${esc(name)}</strong>: ${n ? plural(n, 'member') : n === null ? 'fewer than 5 members' : 'no members yet'}</span>`;
   panel.innerHTML = who + (region
     ? `<a class="state-join" href="${esc(region.url)}" target="_blank" rel="noopener noreferrer">Join the ${esc(region.name)} group on Signal</a>`
     : `<span class="state-none">No regional group covers ${esc(name)} yet. <a href="#community">See the nearest groups</a>.</span>`) + officialLine(name);
@@ -271,39 +276,39 @@ function selectState(name) {
 
 async function buildMap() {
   // Load community data first: airport stats render even if the map CDN fails
-  let dist = {};
+  let dist = {}, stateTotal;
   const officialReq = fetch('/data/official-states.json').then(r => r.ok ? r.json() : null).catch(() => null);
   try {
     const res = await fetch('/api/data');
     const data = await res.json();
     dist = data.state_distribution || {};
-    renderAirports(data.entry_airports || {});
+    renderAirports(data.entry_airports || {}, data.entry_airports_total);
+    stateTotal = data.state_total;
   } catch(e) { console.warn('API error', e); renderAirports({}); }
 
   official = await officialReq;
-  const counts = {};
-  for (const [k, v] of Object.entries(dist)) counts[k] = (counts[k] || 0) + v;
-  mapCounts = counts;
-
-  const sorted = Object.entries(counts).filter(([,c]) => c > 0).sort(([,a],[,b]) => b - a);
-  const total = sorted.reduce((a, [,c]) => a + c, 0);
+  const counts = mapCounts = dist;
+  const { shown: sorted, hidden, total, rows } = groupSmall(counts, stateTotal, 'states');
+  const places = sorted.length + hidden;
   document.getElementById('snap-members').textContent = total || 'n/a';
-  document.getElementById('snap-states').textContent = sorted.length || 'n/a';
+  document.getElementById('snap-states').textContent = places || 'n/a';
 
   const take = document.getElementById('map-take');
   if (sorted.length) {
-    let t = `<strong>${plural(total, 'member')} in ${sorted.length} states and territories.</strong>`;
+    let t = `<strong>${plural(total, 'member')} in ${places} states and territories.</strong>`;
     t += ` ${esc(sorted[0][0])} leads with ${sorted[0][1]}`;
     t += sorted.length > 1 && sorted[1][1] < sorted[0][1] ? `, then ${esc(sorted[1][0])} with ${sorted[1][1]}.` : '.';
     take.innerHTML = t;
   } else take.textContent = 'No state data yet: be the first to submit yours.';
-  renderBars('state-board', 'state-more', sorted, 'state', null);
+  renderBars('state-board', 'state-more', rows, 'state', null);
 
   // Map
   const us = await d3.json('https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json');
   const stateFeatures = topojson.feature(us, us.objects.states).features;
   const stateMesh = topojson.mesh(us, us.objects.states, (a, b) => a !== b);
-  const max = Math.max(1, ...Object.values(counts));
+  const max = Math.max(5, ...Object.values(counts));
+  // Every state under 5 members gets the same shade.
+  const shade = n => counts[n] === null ? 2 : counts[n] || 0;
   document.getElementById('legend-max').textContent = max;
 
   const sel = document.getElementById('state-select');
@@ -319,14 +324,14 @@ async function buildMap() {
   svg.selectAll('.state')
     .data(stateFeatures.filter(f => path(f)))
     .join('path')
-    .attr('class', d => `state${(counts[d.properties.name]||0) > 0 ? ' has-data' : ''}`)
+    .attr('class', d => `state${d.properties.name in counts ? ' has-data' : ''}`)
     .attr('d', path)
-    .style('fill', d => colorScale(counts[d.properties.name] || 0, max))
+    .style('fill', d => colorScale(shade(d.properties.name), max))
     .on('mousemove', (event, d) => {
-      const c = counts[d.properties.name] || 0;
+      const few = counts[d.properties.name] === null, c = counts[d.properties.name] || 0;
       document.getElementById('tt-name').textContent = d.properties.name;
-      document.getElementById('tt-count').textContent = c || '0';
-      document.getElementById('tt-label').textContent = c === 1 ? 'member' : c > 1 ? 'members' : 'no members yet';
+      document.getElementById('tt-count').textContent = few ? 'Under 5' : c || '0';
+      document.getElementById('tt-label').textContent = few || c ? 'members' : 'no members yet';
       tt.style.display = 'block';
       tt.style.left = (event.clientX + 14) + 'px';
       tt.style.top  = (event.clientY - 10) + 'px';
@@ -355,70 +360,70 @@ async function buildMap() {
 }
 
 
-// GC & SSN Timeline Data
+// Green card and SSN waits, one row per member: days from US entry only.
+// No states or dates here: together they could identify a family.
 const TL_DATA = [
-  {state:"Arkansas",entry:"2025-09-19",ssn:"2025-09-30",gc:"2025-10-29",ssn_int:false,gc_int:false},
-  {state:"Arizona",entry:"2025-10-06",ssn:"2025-10-17",gc:"2025-10-23",ssn_int:false,gc_int:false},
-  {state:"Florida",entry:"2025-08-12",ssn:"2025-10-15",gc:"2025-10-27",ssn_int:true,gc_int:true},
-  {state:"California",entry:"2025-11-01",ssn:null,gc:"2025-11-24",ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2025-10-16",ssn:"2025-10-24",gc:"2025-11-17",ssn_int:true,gc_int:false},
-  {state:"California",entry:"2025-09-26",ssn:"2025-10-31",gc:"2025-11-03",ssn_int:true,gc_int:false},
-  {state:"Virginia",entry:"2025-06-11",ssn:"2025-06-20",gc:"2025-07-21",ssn_int:false,gc_int:false},
-  {state:"Idaho",entry:"2025-09-26",ssn:"2025-12-01",gc:"2025-10-10",ssn_int:true,gc_int:false},
-  {state:"Washington",entry:"2025-06-28",ssn:"2025-07-09",gc:"2025-08-07",ssn_int:false,gc_int:false},
-  {state:"California",entry:"2025-11-19",ssn:"2025-12-04",gc:"2025-12-08",ssn_int:false,gc_int:false},
-  {state:"Washington",entry:"2025-10-20",ssn:"2025-12-08",gc:"2025-11-14",ssn_int:true,gc_int:false},
-  {state:"Illinois",entry:"2025-06-03",ssn:"2025-06-12",gc:"2025-12-11",ssn_int:false,gc_int:true},
-  {state:"Texas",entry:"2025-11-05",ssn:"2025-11-15",gc:"2025-12-15",ssn_int:false,gc_int:false},
-  {state:"Michigan",entry:"2025-11-25",ssn:"2025-12-05",gc:"2025-12-17",ssn_int:false,gc_int:false},
-  {state:"Oregon",entry:"2025-11-07",ssn:"2025-11-17",gc:"2025-12-19",ssn_int:false,gc_int:false},
-  {state:"Alaska",entry:"2025-10-30",ssn:null,gc:"2025-12-16",ssn_int:true,gc_int:true},
-  {state:"Arizona",entry:"2025-12-12",ssn:"2025-12-22",gc:"2026-01-09",ssn_int:false,gc_int:false},
-  {state:"Kentucky",entry:"2025-12-26",ssn:"2026-01-05",gc:"2026-02-17",ssn_int:false,gc_int:false},
-  {state:"Wyoming",entry:"2025-11-22",ssn:"2025-12-01",gc:"2026-01-05",ssn_int:false,gc_int:false},
-  {state:"Delaware",entry:"2025-12-30",ssn:"2026-01-10",gc:"2026-01-28",ssn_int:false,gc_int:false},
-  {state:"Virginia",entry:"2026-01-07",ssn:"2026-01-19",gc:"2026-01-24",ssn_int:false,gc_int:false},
-  {state:"Texas",entry:"2025-12-12",ssn:"2026-02-03",gc:"2026-01-17",ssn_int:true,gc_int:true},
-  {state:"Washington",entry:"2026-01-07",ssn:"2026-01-17",gc:"2026-01-22",ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2026-01-31",ssn:"2026-02-06",gc:"2026-02-26",ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2025-12-30",ssn:"2026-01-12",gc:"2026-02-27",ssn_int:false,gc_int:false},
-  {state:"Virginia",entry:"2026-01-31",ssn:"2026-02-10",gc:"2026-02-25",ssn_int:false,gc_int:true},
-  {state:"Massachusetts",entry:"2025-12-17",ssn:"2026-03-10",gc:"2026-01-26",ssn_int:true,gc_int:false},
-  {state:"Wisconsin",entry:"2026-01-02",ssn:"2026-01-12",gc:"2026-03-03",ssn_int:false,gc_int:false},
-  {state:"Michigan",entry:"2026-01-17",ssn:"2026-02-04",gc:"2026-03-09",ssn_int:false,gc_int:false},
-  {state:"Illinois",entry:"2026-03-03",ssn:"2026-03-10",gc:null,ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2026-02-16",ssn:"2026-03-12",gc:"2026-03-12",ssn_int:false,gc_int:true},
-  {state:"New Jersey",entry:"2026-01-11",ssn:null,gc:"2026-02-26",ssn_int:true,gc_int:false},
-  {state:"South Carolina",entry:"2026-02-23",ssn:"2026-03-03",gc:"2026-03-21",ssn_int:true,gc_int:false},
-  {state:"Alabama",entry:"2026-02-05",ssn:"2026-02-18",gc:"2026-03-23",ssn_int:false,gc_int:false},
-  {state:"Illinois",entry:"2026-02-04",ssn:"2026-02-14",gc:"2026-03-24",ssn_int:false,gc_int:false},
-  {state:"West Virginia",entry:"2026-02-21",ssn:"2026-03-30",gc:"2026-04-04",ssn_int:true,gc_int:false},
-  {state:"Florida",entry:"2026-03-08",ssn:"2026-03-16",gc:"2026-04-02",ssn_int:false,gc_int:false},
-  {state:"Texas",entry:"2026-02-17",ssn:"2026-02-25",gc:"2026-04-02",ssn_int:false,gc_int:false},
-  {state:"Maryland",entry:"2026-02-22",ssn:null,gc:"2026-04-04",ssn_int:false,gc_int:false},
-  {state:"Texas",entry:"2026-02-19",ssn:"2026-04-06",gc:"2026-03-18",ssn_int:true,gc_int:false},
-  {state:"California",entry:"2026-02-27",ssn:"2026-03-11",gc:"2026-04-10",ssn_int:false,gc_int:false},
-  {state:"Pennsylvania",entry:"2026-01-10",ssn:"2026-03-03",gc:"2026-02-26",ssn_int:true,gc_int:false},
-  {state:"New York",entry:"2025-12-19",ssn:"2026-01-03",gc:"2026-01-24",ssn_int:false,gc_int:false},
-  {state:"Arizona",entry:"2025-12-19",ssn:"2026-01-04",gc:"2026-01-24",ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2025-12-16",ssn:"2025-12-26",gc:"2026-01-31",ssn_int:false,gc_int:false},
-  {state:"California",entry:"2025-12-19",ssn:"2025-12-29",gc:"2026-02-19",ssn_int:false,gc_int:false},
-  {state:"Texas",entry:"2026-01-30",ssn:"2026-02-09",gc:"2026-02-23",ssn_int:false,gc_int:false},
-  {state:"Michigan",entry:"2026-02-04",ssn:"2026-02-19",gc:"2026-03-21",ssn_int:false,gc_int:false},
-  {state:"Idaho",entry:"2026-01-08",ssn:"2026-01-20",gc:"2026-02-25",ssn_int:false,gc_int:false},
-  {state:"Virginia",entry:"2026-02-04",ssn:"2026-02-15",gc:"2026-02-28",ssn_int:false,gc_int:false},
-  {state:"Georgia",entry:"2026-01-24",ssn:"2026-02-04",gc:"2026-02-23",ssn_int:false,gc_int:false},
-  {state:"Mississippi",entry:"2025-12-30",ssn:"2026-01-19",gc:"2026-02-24",ssn_int:false,gc_int:false},
-  {state:"New Hampshire",entry:"2026-01-22",ssn:"2026-03-01",gc:"2026-03-09",ssn_int:true,gc_int:false},
-  {state:"New York",entry:"2026-01-01",ssn:"2026-01-21",gc:"2026-02-17",ssn_int:true,gc_int:false},
-  {state:"Arizona",entry:"2026-01-10",ssn:"2026-01-26",gc:"2026-01-31",ssn_int:false,gc_int:false},
-  {state:"Indiana",entry:"2026-01-21",ssn:"2026-02-04",gc:"2026-03-11",ssn_int:false,gc_int:false},
-  {state:"Virginia",entry:"2026-01-01",ssn:"2026-01-09",gc:"2026-01-24",ssn_int:false,gc_int:false},
-  {state:"New York",entry:"2026-02-07",ssn:null,gc:"2026-03-07",ssn_int:false,gc_int:false},
+  {ssn_days:66,gc_days:14,ssn_int:true,gc_int:false},
+  {ssn_days:10,gc_days:15,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:17,ssn_int:false,gc_int:false},
+  {ssn_days:12,gc_days:17,ssn_int:false,gc_int:false},
+  {ssn_days:15,gc_days:19,ssn_int:false,gc_int:false},
+  {ssn_days:16,gc_days:21,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:22,ssn_int:false,gc_int:false},
+  {ssn_days:8,gc_days:23,ssn_int:false,gc_int:false},
+  {ssn_days:null,gc_days:23,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:24,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:24,ssn_int:false,gc_int:false},
+  {ssn_days:24,gc_days:24,ssn_int:false,gc_int:true},
+  {ssn_days:8,gc_days:25,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:25,ssn_int:false,gc_int:true},
+  {ssn_days:49,gc_days:25,ssn_int:true,gc_int:false},
+  {ssn_days:6,gc_days:26,ssn_int:false,gc_int:false},
+  {ssn_days:8,gc_days:26,ssn_int:true,gc_int:false},
+  {ssn_days:46,gc_days:27,ssn_int:true,gc_int:false},
+  {ssn_days:10,gc_days:28,ssn_int:false,gc_int:false},
+  {ssn_days:null,gc_days:28,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:29,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:30,ssn_int:false,gc_int:false},
+  {ssn_days:8,gc_days:32,ssn_int:true,gc_int:false},
+  {ssn_days:15,gc_days:36,ssn_int:false,gc_int:false},
+  {ssn_days:16,gc_days:36,ssn_int:false,gc_int:false},
+  {ssn_days:53,gc_days:36,ssn_int:true,gc_int:true},
+  {ssn_days:35,gc_days:38,ssn_int:true,gc_int:false},
+  {ssn_days:9,gc_days:40,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:40,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:40,ssn_int:false,gc_int:false},
+  {ssn_days:11,gc_days:40,ssn_int:false,gc_int:false},
+  {ssn_days:83,gc_days:40,ssn_int:true,gc_int:false},
+  {ssn_days:null,gc_days:41,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:42,ssn_int:false,gc_int:false},
+  {ssn_days:12,gc_days:42,ssn_int:false,gc_int:false},
+  {ssn_days:37,gc_days:42,ssn_int:true,gc_int:false},
+  {ssn_days:8,gc_days:44,ssn_int:false,gc_int:false},
+  {ssn_days:9,gc_days:44,ssn_int:false,gc_int:false},
+  {ssn_days:15,gc_days:45,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:46,ssn_int:false,gc_int:false},
+  {ssn_days:13,gc_days:46,ssn_int:false,gc_int:false},
+  {ssn_days:38,gc_days:46,ssn_int:true,gc_int:false},
+  {ssn_days:null,gc_days:46,ssn_int:true,gc_int:false},
+  {ssn_days:20,gc_days:47,ssn_int:true,gc_int:false},
+  {ssn_days:52,gc_days:47,ssn_int:true,gc_int:false},
+  {ssn_days:null,gc_days:47,ssn_int:true,gc_int:true},
+  {ssn_days:10,gc_days:48,ssn_int:false,gc_int:false},
+  {ssn_days:12,gc_days:48,ssn_int:false,gc_int:false},
+  {ssn_days:14,gc_days:49,ssn_int:false,gc_int:false},
+  {ssn_days:18,gc_days:51,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:53,ssn_int:false,gc_int:false},
+  {ssn_days:20,gc_days:56,ssn_int:false,gc_int:false},
+  {ssn_days:13,gc_days:59,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:60,ssn_int:false,gc_int:false},
+  {ssn_days:10,gc_days:62,ssn_int:false,gc_int:false},
+  {ssn_days:64,gc_days:76,ssn_int:true,gc_int:true},
+  {ssn_days:9,gc_days:191,ssn_int:false,gc_int:true},
+  {ssn_days:7,gc_days:null,ssn_int:false,gc_int:false},
 ];
 
 (function(){
-  function daysBetween(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/86400000);}
   // Quartile with linear interpolation; same method as the "Find your people" snapshot
   function q(s,p){const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return Math.round(s[lo]+(s[hi]-s[lo])*(i-lo));}
   const MIN_N = 10, SMALL_N = 30;
@@ -429,11 +434,7 @@ const TL_DATA = [
       <div class="tl-stat-meta">Middle half: ${q(s,0.25)}&ndash;${q(s,0.75)} days &middot; n=${n}${n<=SMALL_N?' &middot; small sample':''}</div></div>`;
   }
 
-  const processed = TL_DATA.map(r=>({
-    ...r,
-    ssn_days: daysBetween(r.entry, r.ssn),
-    gc_days:  daysBetween(r.entry, r.gc),
-  }));
+  const processed = TL_DATA;
 
   let currentFilter = 'all';
 
@@ -474,10 +475,9 @@ const TL_DATA = [
 
 // Snapshot in "Find your people": median and IQR, n stated, nothing below n=10
 (function(){
-  function days(a,b){if(!a||!b)return null;return Math.round((new Date(b)-new Date(a))/86400000);}
   function q(s,p){const i=(s.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return Math.round(s[lo]+(s[hi]-s[lo])*(i-lo));}
   function fill(key,label){
-    const s=TL_DATA.map(r=>days(r.entry,r[key])).filter(d=>d!==null&&d>=0).sort((a,b)=>a-b);
+    const s=TL_DATA.map(r=>r[key+'_days']).filter(d=>d!==null&&d>=0).sort((a,b)=>a-b);
     const n=s.length;
     const val=document.getElementById('snap-'+key), lab=document.getElementById('snap-'+key+'-l');
     if(n<10){val.textContent='n/a';lab.textContent=label+' (too few reports)';return;}

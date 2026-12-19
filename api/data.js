@@ -14,7 +14,7 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { rollingWindow, buildPhases, GROUPS } from './_lib/phases.js'
+import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN } from './_lib/phases.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
@@ -57,12 +57,6 @@ export default async function handler(req, res) {
   const rows = await response.json()
 
   // --- Helper functions ---
-  const daysBetween = (a, b) => {
-    if (!a || !b) return null
-    const diff = new Date(b) - new Date(a)
-    return Math.round(diff / (1000 * 60 * 60 * 24))
-  }
-
   const avg = (arr) => {
     const valid = arr.filter(n => n !== null && n > 0)
     if (!valid.length) return null
@@ -127,13 +121,6 @@ export default async function handler(req, res) {
   // Measuring from the original date counted pippyd0321 (221(g) on 08-05,
   // approved 10-08, passport 10-15) as 71 days instead of 7.
   for (const r of deduped) r.passport_from = r.next_interview = nextInterview(r)
-
-  // Cases that moved to London from another embassy. Their DQ date and wait
-  // belong to the first post's queue, so they count as members but never as
-  // a London drop or a London wait. Row 414: DQ February 2025 at Casablanca,
-  // moved to London August 2026, letter 7 December 2026 (CLINIC v. Rubio
-  // update, Step 2). Add a row here only when its notes record the transfer.
-  const TRANSFERRED_IN = new Set([414])
 
   // Standard cases only: no expedites, no transfers, for wait times and drops
   const standard = deduped.filter(r => !r.interview_expedited && !TRANSFERRED_IN.has(r.id))
@@ -201,41 +188,8 @@ export default async function handler(req, res) {
     })
     .map(r => daysBetween(r.passport_from, r.passport_in_hand))
 
-  // --- Right-censored counts per interval ---
-  // A start milestone present with no end milestone. These are counted in the
-  // denominator and surfaced as a "still waiting" / "not reported" figure, but
-  // excluded from the median (§2/§3 of the methodology). The passport interval
-  // is labeled "not reported" rather than "still waiting": members who reached
-  // interview but never logged a passport date average ~150 days since
-  // interview against a ~5-day real return, i.e. reporting attrition, not queue.
-  const censored = {
-    dq_to_il:              standard.filter(r => r.dq_date && !r.interview_letter).length,
-    il_to_interview:       standard.filter(r => r.interview_letter && !r.interview).length,
-    interview_to_passport: deduped.filter(r => r.passport_from && !r.passport_in_hand).length,
-  }
-
-  // --- Signature intervals: robust, rolling-window, censoring-aware ---
-  const intervals = {
-    dq_to_il: {
-      ...rollingWindow(standard, 'dq_date',
-        r => daysBetween(r.dq_date, r.interview_letter),
-        r => r.dq_date && r.interview_letter, new Date()),
-      censored: censored.dq_to_il,
-    },
-    il_to_interview: {
-      ...rollingWindow(standard, 'interview_letter',
-        r => daysBetween(r.interview_letter, r.interview),
-        r => r.interview_letter && r.interview, new Date()),
-      censored: censored.il_to_interview,
-    },
-    interview_to_passport: {
-      ...rollingWindow(deduped, 'passport_from',
-        r => daysBetween(r.passport_from, r.passport_in_hand),
-        r => r.passport_from && r.passport_in_hand, new Date()),
-      censored: censored.interview_to_passport,
-      censored_label: 'passport not reported',
-    },
-  }
+  // --- Signature intervals: robust, windowed, censoring-aware ---
+  const intervals = londonIntervals({ deduped, standard, now: new Date() })
 
   // --- Stage counts ---
   const counts = {
@@ -530,27 +484,18 @@ export default async function handler(req, res) {
     return standard.filter(r => r.dq_date && new Date(r.dq_date) >= cutoff)
   }
 
-  const MIN_TREND_N = 5
-  const windowedAvg = (months, mapFn, filterFn) => {
-    const v = windowFilter(months).filter(filterFn).map(mapFn).filter(n => n != null && n > 0)
-    return v.length >= MIN_TREND_N ? avg(v) : null
+  // Same 10-case floor as the headline intervals; n says how many cases.
+  const MIN_TREND_N = 10
+  const trend = (rs, from, to) => {
+    const v = rs.map(r => daysBetween(r[from], r[to])).filter(n => n != null && n > 0)
+    const show = v.length >= MIN_TREND_N
+    return { avg: show ? avg(v) : null, median: show ? median(v) : null, n: v.length }
   }
-  const windowedMedian = (months, mapFn, filterFn) => {
-    const v = windowFilter(months).filter(filterFn).map(mapFn).filter(n => n != null && n > 0)
-    return v.length >= MIN_TREND_N ? median(v) : null
-  }
-  const trendDqToIL = (months) => windowedAvg(months,
-    r => daysBetween(r.dq_date, r.interview_letter), r => r.interview_letter)
-  const trendDqToILMedian = (months) => windowedMedian(months,
-    r => daysBetween(r.dq_date, r.interview_letter), r => r.interview_letter)
-  const trendILToInterview = (months) => windowedAvg(months,
-    r => daysBetween(r.interview_letter, r.interview), r => r.interview_letter && r.interview)
-  const trendILToInterviewMedian = (months) => windowedMedian(months,
-    r => daysBetween(r.interview_letter, r.interview), r => r.interview_letter && r.interview)
-  const trendDqToInterview = (months) => windowedAvg(months,
-    r => daysBetween(r.dq_date, r.interview), r => r.interview)
-  const trendDqToInterviewMedian = (months) => windowedMedian(months,
-    r => daysBetween(r.dq_date, r.interview), r => r.interview)
+  // Periods group members by DQ date, whichever interval is measured.
+  const trendsFor = (from, to) => ({
+    all_time: trend(standard, from, to),
+    ...Object.fromEntries([12, 6, 3, 1].map(m => [`last_${m}m`, trend(windowFilter(m), from, to)])),
+  })
 
   // --- Estimated next IL drop ---
   // Derived entirely from live clusters, no hardcoded dates needed.
@@ -666,7 +611,14 @@ export default async function handler(req, res) {
   // Pages fetch this on load, so let the CDN serve
   // one copy for 10 minutes and refresh it in the background. Errors stay uncached.
   res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600')
-  const phases = buildPhases({ deduped, standard, intervals }, { now: new Date(), daysBetween })
+  const phases = buildPhases({ deduped, standard, intervals }, { now: new Date() })
+  const airports = withholdSmall(entryAirports)
+  const stateCounts = {}
+  for (const r of deduped) {
+    const state = (r.us_state || '').trim()
+    if (state) stateCounts[state] = (stateCounts[state] || 0) + 1
+  }
+  const states = withholdSmall(stateCounts)
   return res.status(200).json({
     phases,
     phase_groups: GROUPS,
@@ -688,27 +640,9 @@ export default async function handler(req, res) {
     },
     intervals,
     trends: {
-      dq_to_il: {
-        all_time: { avg: avg(dqToIL),     median: median(dqToIL) },
-        last_12m: { avg: trendDqToIL(12), median: trendDqToILMedian(12) },
-        last_6m:  { avg: trendDqToIL(6),  median: trendDqToILMedian(6) },
-        last_3m:  { avg: trendDqToIL(3),  median: trendDqToILMedian(3) },
-        last_1m:  { avg: trendDqToIL(1),  median: trendDqToILMedian(1) },
-      },
-      il_to_interview: {
-        all_time: { avg: avg(ilToInterview),     median: median(ilToInterview) },
-        last_12m: { avg: trendILToInterview(12), median: trendILToInterviewMedian(12) },
-        last_6m:  { avg: trendILToInterview(6),  median: trendILToInterviewMedian(6) },
-        last_3m:  { avg: trendILToInterview(3),  median: trendILToInterviewMedian(3) },
-        last_1m:  { avg: trendILToInterview(1),  median: trendILToInterviewMedian(1) },
-      },
-      dq_to_interview: {
-        all_time: { avg: avg(dqToInterview),     median: median(dqToInterview) },
-        last_12m: { avg: trendDqToInterview(12), median: trendDqToInterviewMedian(12) },
-        last_6m:  { avg: trendDqToInterview(6),  median: trendDqToInterviewMedian(6) },
-        last_3m:  { avg: trendDqToInterview(3),  median: trendDqToInterviewMedian(3) },
-        last_1m:  { avg: trendDqToInterview(1),  median: trendDqToInterviewMedian(1) },
-      },
+      dq_to_il:        trendsFor('dq_date', 'interview_letter'),
+      il_to_interview: trendsFor('interview_letter', 'interview'),
+      dq_to_interview: trendsFor('dq_date', 'interview'),
     },
     outcomes: {
       approved,
@@ -748,14 +682,11 @@ export default async function handler(req, res) {
       count: deduped.filter(r => r.interview_expedited).length,
     },
 
-    entry_airports: entryAirports,
-    state_distribution: deduped
-      .filter(r => r.us_state && r.us_state.trim())
-      .reduce((acc, r) => {
-        const state = r.us_state.trim()
-        acc[state] = (acc[state] || 0) + 1
-        return acc
-      }, {}),
+    // null means fewer than 5 members. The totals include them.
+    entry_airports:       airports.counts,
+    entry_airports_total: airports.total,
+    state_distribution:   states.counts,
+    state_total:          states.total,
     il_to_interview_lookup: ilToInterviewMonths,
     latest_interview:       latestInterview,
     this_week: {

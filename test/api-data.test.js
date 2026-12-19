@@ -66,3 +66,20 @@ test('a case transferred from another embassy is not a London drop or wait', asy
   assert.deepEqual(body.intervals.dq_to_il, base.intervals.dq_to_il);
   assert.equal(body.meta.total_members, base.meta.total_members + 1);
 });
+
+test('api/data withholds state and airport counts below 5', async () => {
+  const at = (n, us_state, entry_location) => Array.from({ length: n }, (_, i) => ({ id: 9000 + i, username_raw: us_state + i,
+    submitted_at: '2026-10-01T00:00:00Z', us_state, entry_location }));
+  const body = await runHandler([...ROWS, ...at(6, 'Texas', 'Boston (BOS)'), ...at(2, 'Ohio', 'Miami (MIA)'), ...at(1, 'Iowa', 'Denver (DEN)')], NOW);
+  assert.equal(body.state_distribution.Ohio, null);
+  for (const k of ['entry_airports', 'state_distribution'])
+    for (const [name, v] of Object.entries(body[k])) assert.ok(v === null || v >= 5, `${k} ${name}: ${v}`);
+});
+
+test('api/data trends carry their case counts and hide medians below 10 cases', async () => {
+  const body = await runHandler(ROWS, NOW);
+  for (const [k, periods] of Object.entries(body.trends)) for (const [p, t] of Object.entries(periods)) {
+    assert.equal(typeof t.n, 'number', `${k} ${p}`);
+    if (t.n < 10) assert.equal(t.median, null, `${k} ${p}`);
+  }
+});

@@ -8,13 +8,14 @@
 
 import { registerCalcs } from './_lib/dashboard-calcs.js'
 import { STATIC } from './_lib/dashboard-static.js'
+import { TRANSFERRED_IN } from './_lib/phases.js'
 import d3 from './_lib/d3-lite.js'
 
 // Inputs and intermediate steps that hold one row per member: never sent.
 const PRIVATE = new Set(['members', 'member_rows'])
 
 const MEMBER_COLUMNS = [
-  'username_raw', 'submitted_at',
+  'id', 'username_raw', 'submitted_at',
   'dq_date', 'interview_letter', 'i130_priority_date', 'i130_approval', 'sent_to_dos',
   'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'medical', 'interview',
   'interview_expedited', 'interview_change_type', 'new_interview_at',
@@ -41,7 +42,7 @@ export function toMembers(rows) {
       i130_priority_date: r.i130_priority_date, i130_approval: r.i130_approval, sent_to_dos: r.sent_to_dos,
       nvc_welcome_letter: r.nvc_welcome_letter, nvc_fees_paid: r.nvc_fees_paid,
       nvc_docs_submitted: r.nvc_docs_submitted, medical: r.medical, interview: r.interview,
-      interview_expedited: r.interview_expedited === true,
+      interview_expedited: r.interview_expedited === true, transferred: TRANSFERRED_IN.has(r.id),
       interview_change_type: r.interview_change_type, new_interview_at: iso(r.new_interview_at),
       has_outcome: r.interview_outcome != null, outcome_status: r.outcome_status,
       public_charge: PUBLIC_CHARGE.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' ')),

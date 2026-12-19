@@ -17,8 +17,8 @@ const API = {
     { key: 'approval_to_welcome', group: 'nvc', label: 'I-130 approval → NVC welcome letter', median: 5, p25: 4, p75: 6, n: 40, window_days: 365, suppressed: false, small_sample: false, still_waiting: 13 },
     { key: 'il_to_medical', group: 'interview', label: 'Interview letter → medical', median: 44, p25: 30, p75: 50, n: 6, window_days: null, suppressed: true, small_sample: true, still_waiting: 1 },
   ],
-  intervals: { dq_to_il: { n: 74, median: 85, p25: 69, p75: 96, p90: 101, min: 18, max: 105, suppressed: false, small_sample: false, window_days: 365, censored: 19 } },
-  trends: { dq_to_il: { all_time: { avg: 66, median: 68 }, last_1m: { avg: null, median: null } } },
+  intervals: { dq_to_il: { n: 74, median: 85, p25: 69, p75: 96, p90: 101, min: 18, max: 105, suppressed: false, small_sample: false, window_days: 90, window_end: '2026-04-14', censored: 12 } },
+  trends: { dq_to_il: { all_time: { avg: 66, median: 68, n: 182 }, last_1m: { avg: null, median: null, n: 2 } } },
   outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, public_charge: 1, total: 195, approval_pct: 95 },
   stage_counts: { dq: 205 },
   il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
@@ -204,4 +204,47 @@ test('the collected period ends on the snapshot day even when a table holds a la
     'interview_letter_drops.csv': [{ drop_date: '2026-12-07', dq_from: '2025-02-04', interviews_to: '2027-01-13' }],
   };
   assert.deepEqual(collectedRange(tables), { start: '2025-02-04', end: '2026-12-15' });
+});
+
+test('exact dates are withheld when fewer than 5 members stand behind them', async () => {
+  const { buildTables } = await lib();
+  const api = { ...API,
+    il_schedule: { recent_drops: [...API.il_schedule.recent_drops,
+      { date: '2026-04-24', time: '15:45', gap: 7, dq_from: '2026-01-14', dq_to: '2026-01-14', dq_days: 1, il_count: 1, iv_from: '2026-07-23', iv_to: '2026-07-23', iv_count: 1 }] },
+    awaiting_il: { months: [{ month: '2026-08', count: 5, dq_from: '2026-08-06', dq_to: '2026-08-24' }, { month: '2026-11', count: 1, dq_from: '2026-11-18', dq_to: '2026-11-18' }] } };
+  const t = buildTables(api);
+  const [big, small] = t['interview_letter_drops.csv'];
+  assert.equal(big.dq_from, '2026-04-03');
+  assert.equal(big.dates_suppressed, false);
+  for (const k of ['dq_from', 'dq_to', 'dq_span_days', 'interviews_from', 'interviews_to']) assert.equal(small[k], null, k);
+  assert.equal(small.letters_reported, 1);
+  assert.equal(small.dates_suppressed, true);
+  const [aug, nov] = t['awaiting_interview_letter.csv'];
+  assert.equal(aug.dq_to, '2026-08-24');
+  assert.deepEqual([nov.dq_from, nov.dq_to, nov.members_waiting, nov.dates_suppressed], [null, null, 1, true]);
+});
+
+test('trends.csv gives the number of cases, and places already withheld by the API stay withheld', async () => {
+  const { buildTables } = await lib();
+  const t = buildTables({ ...API, state_distribution: { California: 18, Ohio: null } });
+  assert.deepEqual(t['trends.csv'][0], { interval: 'dq_to_il', period: 'all_time', n: 182, median_days: 68 });
+  assert.deepEqual(t['us_state_distribution.csv'][1], { us_state: 'Ohio', members: null, suppressed: true });
+});
+
+test('every official column has a type, a unit where it is a quantity, and its own description', async () => {
+  const { dictionaryRows } = await lib();
+  const dir = path.join(ROOT, 'data/official-stats');
+  for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.csv'))) {
+    const [head, first] = fs.readFileSync(path.join(dir, file), 'utf8').split(/\r?\n/);
+    const rows = dictionaryRows({ [file]: { columns: head.split(','), source: 'S' } }).filter(r => r.file === `official/${file}`);
+    for (const r of rows) {
+      assert.match(r.type, /^(integer|number|date|string)$/, `${file} ${r.column}`);
+      if (/integer|number/.test(r.type)) assert.ok(r.unit, `${file} ${r.column}: unit`);
+      assert.ok(!r.description.startsWith('As published in'), `${file} ${r.column}: description`);
+    }
+    if (!first.includes('"')) first.split(',').forEach((v, i) => {
+      if (/integer|number/.test(rows[i].type) && v !== '') assert.ok(!Number.isNaN(Number(v)), `${file} ${rows[i].column}: ${v}`);
+      if (rows[i].type === 'integer' && v !== '') assert.ok(Number.isInteger(Number(v)), `${file} ${rows[i].column}: ${v}`);
+    });
+  }
 });

@@ -1,0 +1,32 @@
+-- Remove four rows that counted a member twice, and correct one DQ date.
+-- Applied to Supabase project lkssaokcpqilrfwagxnv on 2026-12-19, after the
+-- admin reviewed each pair. Row ids only: this repository is public.
+--
+--   deleted  kept
+--   27       238
+--   317      339
+--   348      410
+--   357      414
+--
+-- Nothing was carried over from the deleted rows. Open question: row 317
+-- reported an I-130 request for evidence and row 339 does not.
+--
+-- Row 414 is the case that moved to London from another embassy
+-- (TRANSFERRED_IN in api/_lib/phases.js). Its DQ year was a typing mistake:
+-- 4 February 2026, not 2025.
+--
+-- Already applied. Running it again changes nothing.
+
+BEGIN;
+
+DELETE FROM public.form_responses d
+  USING (VALUES (27, 238), (317, 339), (348, 410), (357, 414)) AS pair(dup, keep)
+  WHERE d.id = pair.dup
+    AND d.embassy = 'London, United Kingdom'
+    AND EXISTS (SELECT 1 FROM public.form_responses k WHERE k.id = pair.keep);
+
+UPDATE public.form_responses
+  SET dq_date = DATE '2026-02-04'
+  WHERE id = 414 AND dq_date = DATE '2025-02-04';
+
+COMMIT;
