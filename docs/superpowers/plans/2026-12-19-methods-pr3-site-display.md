@@ -35,7 +35,7 @@ For each regular batch with at least 5 members, rebuild the DQ to letter median 
 | Result | Value |
 |---|---|
 | Batches compared | 14, from 21 July 2025 to 14 July 2026 |
-| Batch waited longer / the same / shorter | 13 / 1 / 0 |
+| Batch waited longer / the same (within a day) / shorter | 11 / 3 / 0 |
 | Typical miss (median) | 12.5 days |
 | Members inside our middle half | 55 of 164 (34%); about half if waits had held steady |
 
@@ -69,7 +69,7 @@ It uses today's records, so it shows what the method would have said, not what t
 - [ ] **Step 3: Implement.** `refresh.mjs` reads `/api/data?methods=1` as well as `/api/dashboard`. Days are rounded to whole days on the site. Wording for wait times, under the steps chart, as an H3 "How sure we are about the letter wait":
   > **Margin: 69 to 96 days.** London sends letters in batches, and only 7 batches are behind the 86 days. If chance had given us a different mix of batches, the middle wait could have landed anywhere in that range.
   >
-  > **How it has done.** We checked this method against the last 14 regular batches. In 13 of them, members waited longer than the figure we would have shown the day before, typically by about 12 days. In the other, the wait was the same. The figure looks back, so when waits are growing it runs low. Plan for longer.
+  > **How it has done.** We checked this method against the last 14 regular batches. In 11 of them, members waited longer than the figure we would have shown the day before. In the other 3, the wait was within a day of it. The typical miss was about 12 days. The figure looks back, so when waits are growing it runs low. Plan for longer.
   >
   > A margin covers chance only. It doesn't cover who chose to join, wrong dates or missing updates. This is not a forecast. Member-reported, as of 19 December 2026.
   

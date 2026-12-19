@@ -14,7 +14,7 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBatches, letterCurveCohorts, phaseCases } from './_lib/phases.js'
+import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBacktest, letterBatches, letterCurveCohorts, phaseCases } from './_lib/phases.js'
 import { BOOT, medianMargin, waitCurve } from './_lib/uncertainty.js'
 
 export default async function handler(req, res) {
@@ -612,6 +612,7 @@ export default async function handler(req, res) {
         return { quarter, members: cases.length, letters: done.length, batches: new Set(done.map(c => c.group)).size,
           points: waitCurve(cases, days).filter(p => p.accounted >= 0.8) }
       }),
+      backtest: letterBacktest(standard),
     }
   }
   return res.status(200).json({

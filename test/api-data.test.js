@@ -97,7 +97,7 @@ test('margins and the curve come only when asked for, and change nothing else', 
   assert.ok(!('methods' in plain));
   const { methods, ...rest } = asked;
   assert.deepEqual(JSON.parse(JSON.stringify(rest)), JSON.parse(JSON.stringify(plain)));
-  assert.deepEqual(Object.keys(methods), ['as_of', 'runs', 'seed', 'margins', 'curve']);
+  assert.deepEqual(Object.keys(methods), ['as_of', 'runs', 'seed', 'margins', 'curve', 'backtest']);
   assert.deepEqual([methods.as_of, methods.runs, methods.seed], ['2026-10-25', 5000, 20261219]);
   assert.deepEqual(Object.keys(methods.margins), plain.phases.map(p => p.key));
   assert.ok(methods.curve.length > 0);

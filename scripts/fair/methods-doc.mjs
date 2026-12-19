@@ -67,6 +67,16 @@ ${list('member')}
 
 Points are every 10 days, because an exact day can be one member's wait.
 
+## Past figures against what happened
+
+\`backtest.csv\` checks one figure: the median wait from DQ to interview letter.
+
+1. Take each letter batch with at least 5 members.
+2. Rebuild the median and middle half from letters sent before that batch, with the same window rules. Skip the batch if fewer than 10 members had finished.
+3. Compare that median with the median wait in the batch. A difference of less than 1 day counts as the same.
+
+It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons. A median of past waits runs low while waits are growing.
+
 ## What we have checked
 
 - **Curve, against a published example.** It matches a published table for 21 leukemia patients at every week, to within 0.0001. The table has tied dates and patients who drop out. An automated test repeats this check. Source: Loyola University Chicago, [Corrected Kaplan Meier Calculations for 6-MP Patients](https://webpages.math.luc.edu/~tobrien/courses/newab/Corrected_KM_Leukemia.pdf).

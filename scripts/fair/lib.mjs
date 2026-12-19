@@ -168,6 +168,21 @@ export const TABLES = {
       col('do_not_quote', 'boolean', 'true when the share is not reliable enough to quote as a figure. METHODS.md gives the limits.'),
     ],
   },
+  'backtest.csv': {
+    title: 'How past letter waits compared with the batch that came next',
+    columns: [
+      col('figure', 'string', 'The figure checked: dq_to_il, the median wait from DQ to interview letter.'),
+      col('batches', 'integer', 'Letter batches compared: at least 5 members, and an earlier median from at least 10.', 'batches'),
+      col('longer', 'integer', 'Batches whose median wait was at least 1 day longer than the earlier figure.', 'batches'),
+      col('same', 'integer', 'Batches within 1 day of the earlier figure.', 'batches'),
+      col('shorter', 'integer', 'Batches whose median wait was at least 1 day shorter.', 'batches'),
+      col('typical_miss_days', 'number', 'Median size of the difference, in either direction.', D),
+      col('members', 'integer', 'Members in the batches compared.', 'members'),
+      col('in_middle_half', 'integer', 'Those whose wait fell inside the earlier middle half. About half would if waits held steady.', 'members'),
+      col('first_batch', 'date', 'First batch compared.'),
+      col('last_batch', 'date', 'Last batch compared.'),
+    ],
+  },
   'method_checks.csv': {
     title: 'Margins and group checks for each published median',
     columns: [
@@ -258,8 +273,8 @@ export function checkPhases(phases = []) {
 // they were added would leave whole columns blank, so deploy first.
 export function checkMethods({ phases = [], methods } = {}) {
   const deploy = 'Deploy the current api/ code, then export.'
-  if (!methods?.margins || !Array.isArray(methods.curve))
-    throw new Error(`The API does not report margins and the letter wait curve yet. ${deploy}`)
+  if (!methods?.margins || !Array.isArray(methods.curve) || methods.backtest === undefined)
+    throw new Error(`The API does not report margins, the letter wait curve and the backtest yet. ${deploy}`)
   const missing = phases.filter(p => !methods.margins[p.key]).map(p => p.key)
   if (missing.length) throw new Error(`phases.csv: the API reports no margin result for ${missing.join(', ')}. ${deploy}`)
 }
@@ -294,6 +309,8 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     share_pct: pct(p.share), band_low_pct: pct(p.band_low), band_high_pct: pct(p.band_high), accounted_pct: pct(p.accounted),
     margin_low_pct: pct(p.margin_low), margin_high_pct: pct(p.margin_high), margin_approximate: p.margin_low == null ? null : q.batches < 10, do_not_quote: p.do_not_quote,
   })))
+
+  t['backtest.csv'] = api.methods?.backtest ? [{ figure: 'dq_to_il', ...api.methods.backtest }] : []
 
   t['method_checks.csv'] = (api.phases || []).filter(p => !p.suppressed && margins[p.key]).map(p => {
     const m = margins[p.key]

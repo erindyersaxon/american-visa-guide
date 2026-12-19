@@ -130,7 +130,7 @@ ${officialFiles}
 
 ## Rules
 
-Methods version ${METHODS_VERSION.dataset}. \`METHODS.md\` gives each rule in plain words and explains the calculations. ${METHODS_VERSION.site === METHODS_VERSION.dataset ? 'The methodology page states the same rules.' : `The methodology page is at version ${METHODS_VERSION.site}. It does not have the margins or the letter wait curve yet.`}
+Methods version ${METHODS_VERSION.dataset}. \`METHODS.md\` gives each rule in plain words and explains the calculations. The methodology page states the same rules in plain words.
 
 ${liveRules('dataset').map(r => `- ${r.technical}`).join('\n')}
 

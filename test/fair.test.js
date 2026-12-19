@@ -29,6 +29,7 @@ const API = {
   meta: { total_members: 261, total_submissions: 261, last_updated: '2026-12-02T17:26:04.461Z' },
   expedited: { count: 5 },
   methods: { as_of: '2026-12-02', runs: 5000, seed: 20261219,
+    backtest: { batches: 14, longer: 11, same: 3, shorter: 0, typical_miss_days: 12.5, members: 164, in_middle_half: 55, first_batch: '2025-07-21', last_batch: '2026-07-14' },
     margins: {
       approval_to_welcome: { groups: 40, low: 4.25, high: 6, approximate: false, drop_low: 5, drop_high: 5 },
       il_to_medical: { groups: 6, low: 30, high: 50, approximate: true, drop_low: 32, drop_high: 47 },
@@ -352,4 +353,12 @@ test('the export asks the API for the margins, whatever address it is given', as
   const { methodsUrl } = await lib();
   assert.equal(methodsUrl('https://x.test/api/data'), 'https://x.test/api/data?methods=1');
   assert.equal(methodsUrl('http://localhost:3000/api/data?cb=2'), 'http://localhost:3000/api/data?cb=2&methods=1');
+});
+
+test('backtest.csv gives the result in one row, and an API without it stops the export', async () => {
+  const { buildTables, checkMethods } = await lib();
+  assert.deepEqual(buildTables(API)['backtest.csv'], [{ figure: 'dq_to_il', ...API.methods.backtest }]);
+  assert.deepEqual(buildTables({ ...API, methods: { ...API.methods, backtest: null } })['backtest.csv'], []);
+  assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, backtest: undefined } }), /Deploy the current/);
+  assert.doesNotThrow(() => checkMethods({ ...API, methods: { ...API.methods, backtest: null } }));
 });

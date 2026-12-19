@@ -343,3 +343,50 @@ test('a letter on or before the DQ date, and a quarter under 10 members, are lef
   assert.equal((await cohortOf([{ dq_date: '2026-02-01', interview_letter: '2026-02-01' }])).cases.length, 12);
   assert.deepEqual(letterCurveCohorts(QUARTER(9)), []);
 });
+
+// --- Past letter estimates against what happened ---
+// One batch a month; everyone in batch b waited wait(b) days.
+const BATCH_DAY = (b) => new Date(Date.UTC(2025, b, 10)).toISOString().slice(0, 10);
+const batchRows = (count, wait, size = 6) => Array.from({ length: count * size }, (_, i) => {
+  const b = Math.floor(i / size), letter = BATCH_DAY(b);
+  return { id: i, dq_date: plus(letter, -wait(b)), interview_letter: `${letter}T14:00:00Z` };
+});
+
+test('the backtest finds no miss when every batch waited the same', async () => {
+  const { letterBacktest } = await load();
+  // Batches 0 and 1 give the first 12 finished members, so batches 2 to 9 can be compared.
+  assert.deepEqual(letterBacktest(batchRows(10, () => 40)), { batches: 8, longer: 0, same: 8, shorter: 0,
+    typical_miss_days: 0, members: 48, in_middle_half: 48, first_batch: BATCH_DAY(2), last_batch: BATCH_DAY(9) });
+});
+
+test('the backtest counts batches that waited longer than the earlier figure', async () => {
+  const { letterBacktest } = await load();
+  const r = letterBacktest(batchRows(10, b => 40 + b * 5));
+  assert.deepEqual([r.batches, r.longer, r.same, r.shorter, r.in_middle_half], [8, 8, 0, 0, 0]);
+  assert.ok(r.typical_miss_days > 5);
+});
+
+test('the backtest uses nothing dated on or after the batch', async () => {
+  const { letterBacktest } = await load();
+  const rows = batchRows(10, () => 40), want = letterBacktest(rows);
+  // Later steps are only known once they happen.
+  assert.deepEqual(letterBacktest(rows.map(r => ({ ...r, medical: plus(r.dq_date, 60), interview: plus(r.dq_date, 70), next_interview: plus(r.dq_date, 70) }))), want);
+  // Changing the last batch leaves every earlier comparison alone.
+  const r = letterBacktest(rows.map(r => r.id >= 54 ? { ...r, dq_date: plus(r.dq_date, -30) } : r));
+  assert.deepEqual([r.batches, r.longer, r.same], [8, 1, 7]);
+});
+
+test('the backtest skips small batches and gives nothing with under 5 comparisons', async () => {
+  const { letterBacktest } = await load();
+  assert.equal(letterBacktest(batchRows(12, () => 40, 4)), null);
+  assert.equal(letterBacktest(batchRows(6, () => 40)), null); // 4 comparisons
+  assert.equal(letterBacktest(batchRows(7, () => 40)).batches, 5);
+  assert.equal(letterBacktest([]), null);
+});
+
+test('a batch within a day of the earlier figure counts as the same', async () => {
+  const { letterBacktest } = await load();
+  // The last batch's median is 40.5.
+  const r = letterBacktest(batchRows(10, () => 40).map(r => r.id >= 57 ? { ...r, dq_date: plus(r.dq_date, -1) } : r));
+  assert.deepEqual([r.longer, r.same], [0, 8]);
+});

@@ -167,6 +167,12 @@ export const PHASES = [
   { key: 'interview_to_passport', group: 'after', label: 'Interview → passport back', source: 'intervals' },
 ]
 
+// The median, not rounded.
+const middle = (values) => {
+  const v = [...values].sort((a, b) => a - b), i = (v.length - 1) / 2
+  return (v[Math.floor(i)] + v[Math.ceil(i)]) / 2
+}
+
 // London sends letters in batches. Letters no more than 2 days apart are one
 // batch. Oldest batch first; expects rows that have a letter.
 export const letterBatches = (rows) => {
@@ -244,6 +250,36 @@ export const letterCurveCohorts = (standard) => {
   }
   return [...quarters].sort(([a], [b]) => (a < b ? -1 : 1))
     .filter(([, cases]) => cases.length >= CURVE_MIN).map(([quarter, cases]) => ({ quarter, cases }))
+}
+
+// How the DQ to letter median has done. For each letter batch, rebuild the
+// median from letters sent before it, as the site would have shown it the day
+// before, and compare it with the batch's own median. Within a day is the same.
+const BACKTEST_BATCH = 5
+const BACKTEST_PRIOR = 10
+const BACKTEST_MIN = 5
+export const letterBacktest = (standard) => {
+  const wait = r => daysBetween(r.dq_date, r.interview_letter)
+  const batches = letterBatches(standard.filter(r => r.dq_date && r.interview_letter && wait(r) > 0))
+  const results = batches.flatMap((batch, i) => {
+    if (batch.length < BACKTEST_BATCH) return []
+    const said = batchWindow(batches.slice(0, i).flat(), 'dq_date', 'interview_letter')
+    if (said.n < BACKTEST_PRIOR) return []
+    const waits = batch.map(wait)
+    return [{ date: new Date(batch[0].interview_letter).toISOString().slice(0, 10), miss: middle(waits) - said.median,
+      members: waits.length, inside: waits.filter(d => d >= said.p25 && d <= said.p75).length }]
+  })
+  if (results.length < BACKTEST_MIN) return null
+  const sum = (f) => results.reduce((n, r) => n + f(r), 0)
+  return {
+    batches: results.length,
+    longer: results.filter(r => r.miss >= 1).length,
+    same: results.filter(r => Math.abs(r.miss) < 1).length,
+    shorter: results.filter(r => r.miss <= -1).length,
+    typical_miss_days: middle(results.map(r => Math.abs(r.miss))),
+    members: sum(r => r.members), in_middle_half: sum(r => r.inside),
+    first_batch: results[0].date, last_batch: results[results.length - 1].date,
+  }
 }
 
 const FIELDS = ['median', 'p25', 'p75', 'n', 'window_days', 'suppressed', 'small_sample']
