@@ -193,3 +193,17 @@ test('withholdSmall hides counts below 5, and never hides just one', async () =>
   assert.deepEqual(withholdSmall({ A: 18, B: 6, C: 4 }).counts, { A: 18, B: null, C: null });
   assert.deepEqual(withholdSmall({ A: 18, B: 6 }).counts, { A: 18, B: 6 });
 });
+
+test('a case two people reported counts once, with the newest answers and no blanks lost', async () => {
+  const { onePerCase } = await load();
+  const rows = [
+    { id: 1, case_id: 'case-1', submitted_at: '2026-06-01', dq_date: null, medical: '2026-07-01', i130_rfe: true },
+    { id: 2, case_id: null, submitted_at: '2026-06-02', dq_date: '2026-01-01' },
+    { id: 3, case_id: 'case-1', submitted_at: '2026-07-01', dq_date: '2026-03-04', medical: null, i130_rfe: false },
+    { id: 4, case_id: null, submitted_at: '2026-06-03', dq_date: '2026-01-01' },
+  ];
+  const out = onePerCase(rows);
+  assert.deepEqual(out.map(r => r.id), [3, 2, 4]); // unmarked rows are never merged
+  assert.deepEqual([out[0].dq_date, out[0].medical, out[0].i130_rfe], ['2026-03-04', '2026-07-01', false]);
+  assert.equal(rows[0].dq_date, null); // input untouched
+});

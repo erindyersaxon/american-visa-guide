@@ -14,7 +14,7 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN } from './_lib/phases.js'
+import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase } from './_lib/phases.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
@@ -94,7 +94,8 @@ export default async function handler(req, res) {
       byUser[key] = row
     }
   }
-  const deduped = Object.values(byUser)
+  // Then count a case two people reported once.
+  const deduped = onePerCase(Object.values(byUser))
 
   // Drop impossible future dates on past-only milestones: data-entry errors
   // (e.g. an Interview Letter dated next year) otherwise poison the averages.

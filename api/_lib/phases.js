@@ -7,6 +7,29 @@
 // timestamp: subtracting it from a date and rounding made every letter sent
 // after midday a day longer to arrive, and its interview a day sooner.
 const dayOf = (v) => Date.parse((typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : new Date(v).toISOString()).slice(0, 10))
+// Two people can report one case, such as a petitioner and a beneficiary. Rows
+// with the same case_id, set by hand, count once: the newest row, with its
+// blanks filled from the older ones. Expects one row per username.
+export function onePerCase(rows) {
+  const at = r => new Date(r.submitted_at).getTime() || 0
+  const groups = new Map()
+  for (const r of rows) if (r.case_id) groups.set(r.case_id, [...(groups.get(r.case_id) || []), r])
+  const merged = new Map()
+  for (const [id, g] of groups) {
+    const [newest, ...older] = g.sort((a, b) => at(b) - at(a))
+    const out = { ...newest }
+    for (const r of older) for (const k of Object.keys(r)) out[k] ??= r[k]
+    merged.set(id, out)
+  }
+  const seen = new Set()
+  return rows.flatMap(r => {
+    if (!r.case_id) return [r]
+    if (seen.has(r.case_id)) return []
+    seen.add(r.case_id)
+    return [merged.get(r.case_id)]
+  })
+}
+
 export const daysBetween = (a, b) => (a && b ? Math.round((dayOf(b) - dayOf(a)) / 864e5) : null)
 
 // Cases that moved to London from another embassy. Their DQ date and wait

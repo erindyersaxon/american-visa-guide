@@ -105,3 +105,10 @@ test('the dashboard groups airports and withholds states below 5 members', async
   assert.deepEqual(out.entry_airports, [{ airport: 'Boston (BOS)', members: 8 }, { airport: '2 other ports, fewer than 5 members each', members: 3, other: true }])
   assert.deepEqual(out.member_states, [{ state: 'Texas', members: 8 }, { state: 'Florida', members: null }, { state: 'Georgia', members: null }])
 })
+
+test('the dashboard counts a case two people reported once', async () => {
+  const { toMembers } = await import('../api/dashboard.js');
+  const out = toMembers([row({ case_id: 'case-1', medical: null }), row({ username_raw: 'Bob', case_id: 'case-1', medical: '2026-07-01' }), row({ username_raw: 'Cat' })]);
+  assert.equal(out.length, 2);
+  assert.equal(out[0].medical, '2026-07-01');
+});
