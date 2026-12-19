@@ -97,6 +97,19 @@ window.AV = (() => {
     g.selectAll('.tick text').attr('class', 'av-tick');
     return g;
   }
+  // A point on the letter curve, in words. A figure we can't rely on is never printed.
+  function curveWords(p) {
+    return p.quote ? p.share + '% (' + p.low + ' to ' + p.high + '%)' : 'Not reliable enough';
+  }
+  // A plain table: heads, then rows of text. The first cell names the row.
+  function table(el, caption, heads, rows) {
+    const t = d3.select(el).append('table').attr('class', 'table table--striped stack-table');
+    t.append('caption').attr('class', 'sr-only').text(caption);
+    t.append('thead').append('tr').selectAll('th').data(heads).join('th').attr('scope', 'col').text(d => d);
+    const tr = t.append('tbody').selectAll('tr').data(rows).join('tr');
+    tr.append('th').attr('scope', 'row').text(r => r[0]);
+    tr.selectAll('td').data(r => r.slice(1)).join('td').attr('data-label', (d, i) => heads[i + 1]).text(d => d);
+  }
   // Date ticks on quarter starts, as many as fit: every quarter, or every
   // second, third... so labels keep at least 12 px apart.
   function quarterTicks(svg, x) {
@@ -337,7 +350,7 @@ window.AV = (() => {
     });
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, curveWords, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -373,6 +386,61 @@ dash.draw('phase-window', (el) => {
   el.textContent = phase.window_days == null
     ? 'All available DQ dates through ' + AV.fDay(end)
     : AV.fDay(d3.utcDay.offset(end, -phase.window_days)) + ' to ' + AV.fDay(end);
+});
+
+// The margin for the letter wait, as a sentence.
+dash.draw('letter-margin', (el) => {
+  const source = dash.data('letter_margin');
+  if (source.status === 'loading') return;
+  const m = source.status === 'ok' && source.data[0];
+  if (!m) { el.textContent = 'Margin unavailable.'; return; }
+  el.textContent = m.low == null ? 'Too few letter batches for a margin.'
+    : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter batches.`;
+});
+
+dash.draw('step-margins', (el) => {
+  const r = AV.ready(el, ['step_margins']); if (!r) return;
+  el.replaceChildren();
+  const unit = {'letter batch': 'letter batches', 'interview date': 'interview dates', member: 'members'};
+  AV.table(el, 'Median wait and margin for each step', ['Step', 'Median', 'Margin', 'Based on'], r[0].map(d => [d.label,
+    d.median == null ? 'Too few members' : `${d.median} ${d.median === 1 ? 'day' : 'days'}`,
+    d.low == null ? 'Too few to work out' : `${d.low} to ${d.high} days`,
+    `${d.groups} ${unit[d.group_type]}${d.approximate ? ', so approximate' : ''}`]));
+});
+
+// Share of members with a letter by each day after DQ: one small chart per
+// quarter of DQ. A point we shouldn't quote is hollow, and its number is never
+// written anywhere a reader or screen reader can find it.
+dash.draw('letter-curve', (el) => {
+  const r = AV.ready(el, ['letter_curve']); if (!r) return;
+  el.replaceChildren();
+  for (const [quarter, pts] of d3.groups(r[0], d => d.quarter)) {
+    const panel = d3.select(el).append('div');
+    panel.append('p').attr('class', 'avd-curve__hd').text(quarter);
+    panel.append('p').attr('class', 'av-muted').text(`${pts[0].members} members, ${pts[0].letters} with a letter logged`);
+    const box = panel.append('div').attr('class', 'av-chart').node();
+    const f = AV.frame(box, 210, {t: 10, r: 12, b: 42, l: 44}, `${quarter}: share of ${pts[0].members} members with an interview letter by each day after DQ. The table gives the figures we can quote.`);
+    const x = d3.scaleLinear([0, 120], [0, f.iw]), y = d3.scaleLinear([0, 100], [f.ih, 0]);
+    AV.ygrid(f.g, y, f.iw, d => d + '%', 4);
+    AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues([30, 60, 90, 120]).tickSize(4));
+    f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', f.ih + 36).attr('text-anchor', 'middle').text('Days after DQ');
+    f.g.append('path').datum(pts).attr('class', 'avd-curve__band').attr('d', d3.area().x(d => x(d.day)).y0(d => y(d.low)).y1(d => y(d.high)));
+    f.g.selectAll(null).data(d3.pairs(pts)).join('path').attr('class', 'avd-curve__line')
+      .attr('stroke-dasharray', ([a, b]) => (a.quote && b.quote ? null : '3 4'))
+      .attr('d', ([a, b]) => `M${x(a.day)},${y(a.share)}L${x(b.day)},${y(b.share)}`);
+    f.g.selectAll(null).data(pts).join('circle').attr('class', d => 'avd-curve__dot' + (d.quote ? '' : ' avd-curve__dot--hollow'))
+      .attr('cx', d => x(d.day)).attr('cy', d => y(d.share)).attr('r', 4);
+    const hit = f.g.selectAll(null).data(pts).join('rect').attr('class', 'avd-curve__hit').attr('x', d => x(d.day) - x(10) / 2).attr('width', x(10)).attr('height', f.ih);
+    AV.hover(hit, AV.tip(box), d => [`Day ${d.day}`, ...(d.quote ? [`${d.share}% had a letter`, `Could be ${d.low} to ${d.high}%`] : ['Not reliable enough to quote'])]);
+  }
+});
+
+dash.draw('letter-curve-table', (el) => {
+  const r = AV.ready(el, ['letter_curve']); if (!r) return;
+  el.replaceChildren();
+  const days = [30, 60, 90, 120];
+  AV.table(el, 'Share of members with an interview letter by day 30, 60, 90 and 120 after DQ, by quarter of DQ', ['DQ’d in', ...days.map(d => 'By day ' + d)],
+    d3.groups(r[0], d => d.quarter).map(([q, pts]) => [q, ...days.map(day => { const p = pts.find(d => d.day === day); return p ? AV.curveWords(p) : 'Too few updates'; })]));
 });
 
 dash.draw('ir-dir', (el) => {

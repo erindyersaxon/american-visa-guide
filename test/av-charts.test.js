@@ -250,3 +250,83 @@ test('the letter wait says how many members we cannot account for', () => {
   for (const a of ['data-source="phases"', 'data-where="label=DQ to interview letter"', 'data-unavailable="Unavailable"'])
     assert.ok(cell.includes(a), a);
 });
+
+// --- Margins, the track record and the letter curve ---
+const snapOf = (p) => JSON.parse(read(p).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+const words = (html) => html.replace(/<[^>]+>/g, '').replace(/&#8217;/g, '’').replace(/\s+/g, ' ');
+const cardOf = (p, id) => read(p).match(new RegExp(`<div class="av-card" id="${id}">([\\s\\S]*?)<!-- /${id} -->`))[1];
+const longDay = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const BANNED = /confidence interval|kaplan|censored|bootstrap/i;
+
+test('the margin and track record in words match the wait times snapshot', () => {
+  const { step_margins, letter_backtest: [b], phases } = snapOf('data/wait-times.html');
+  const text = words(cardOf('data/wait-times.html', 'letter-margin'));
+  const m = step_margins.find(r => r.label === 'DQ to interview letter');
+  const median = phases.find(p => p.label === m.label).median_days;
+  for (const s of [`Margin: ${m.low} to ${m.high} days.`, `only ${m.groups} batches are behind the ${median} days`,
+    `${b.batches} regular batches sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
+    `In ${b.longer}, members waited longer`, `In the other ${b.same}, the wait was within a day of it`, `typical miss was ${b.typical_miss_days} days`,
+    `longer than ${median} days`, 'This is not a forecast', 'covers chance only', 'Member-reported, as of 19 December 2026'])
+    assert.ok(text.includes(s), s);
+  assert.equal(b.shorter, 0); // the words say no batch came in under the figure
+  assert.equal(b.longer + b.same, b.batches);
+  assert.equal(step_margins.length, phases.length);
+  assert.doesNotMatch(text, BANNED);
+});
+
+test('margins are whole days, rounded outwards, and a missing one is null', async () => {
+  const { methodRows } = await import('../scripts/data-snapshots/refresh.mjs');
+  const phases = [{ key: 'a', label: 'A → B', median: 12, n: 40 }, { key: 'dq_to_il', label: 'DQ → interview letter', median: 80, n: 20 }];
+  const rows = methodRows({ phases, methods: { backtest: null, curve: [], margins: {
+    a: { groups: 40, low: 10.5, high: 18.5, approximate: false }, dq_to_il: { groups: 3, low: null, high: null, approximate: true } } } });
+  assert.deepEqual(rows.step_margins, [
+    { label: 'A to B', median: 12, low: 10, high: 19, groups: 40, group_type: 'member', approximate: false },
+    { label: 'DQ to interview letter', median: 80, low: null, high: null, groups: 3, group_type: 'letter batch', approximate: true }]);
+  assert.deepEqual(rows.letter_backtest, []);
+});
+
+test('the curve rows shade chance and missing updates, and skip groups under 30', async () => {
+  const { methodRows } = await import('../scripts/data-snapshots/refresh.mjs');
+  const p = (o) => ({ day: 90, share: 0.65, band_low: 0.5, band_high: 0.7, margin_low: 0.6, margin_high: 0.98, accounted: 0.9, do_not_quote: true, ...o });
+  const { letter_curve } = methodRows({ phases: [], methods: { backtest: null, margins: {}, curve: [
+    { quarter: '2026Q1', members: 63, letters: 54, points: [p({}), p({ day: 110, share: 1, band_low: 0.86, band_high: 1, margin_low: null, margin_high: null })] },
+    { quarter: '2025Q2', members: 28, letters: 28, points: [p({})] }] } });
+  assert.deepEqual(letter_curve, [
+    { quarter: 'January to March 2026', members: 63, letters: 54, day: 90, share: 65, low: 50, high: 98, quote: false },
+    { quarter: 'January to March 2026', members: 63, letters: 54, day: 110, share: 100, low: 86, high: 100, quote: false }]);
+});
+
+test('a refresh stops when the two APIs disagree', async () => {
+  const { withMethods } = await import('../scripts/data-snapshots/refresh.mjs');
+  const dash = { generated_at: '2026-12-19T21:00:00Z', data: { phases: [{ label: 'DQ to interview letter', median_days: 86, n: 57 }] } };
+  const api = (o) => ({ phases: [{ key: 'dq_to_il', label: 'DQ → interview letter', median: 86, n: 57 }],
+    methods: { as_of: '2026-12-19', margins: { dq_to_il: { groups: 7, low: 69, high: 96, approximate: true } }, curve: [], backtest: null }, ...o });
+  assert.ok(withMethods(dash, api()).data.step_margins);
+  assert.throws(() => withMethods(dash, api({ phases: [{ key: 'dq_to_il', label: 'DQ → interview letter', median: 87, n: 57 }] })), /differ/);
+  assert.throws(() => withMethods(dash, { ...api(), methods: { ...api().methods, as_of: '2026-12-20' } }), /differ/);
+  assert.throws(() => withMethods(dash, { ...api(), methods: { ...api().methods, backtest: undefined } }), /backtest/);
+});
+
+test('the dashboard gives the live margin in a sentence, missing or not', () => {
+  const html = read('data/dashboard.html');
+  assert.match(html, /data-draw="letter-margin" data-source="letter_margin"/);
+  assert.match(html, /href="\/data\/wait-times#letter-margin"/);
+  assert.match(js, /Too few letter batches for a margin/);
+});
+
+test('the letter curve never prints a percentage we should not quote', () => {
+  const rows = snapOf('data/interview-letters.html').letter_curve;
+  assert.deepEqual([...new Set(rows.map(r => r.quarter))], ['July to September 2025', 'October to December 2025', 'January to March 2026']);
+  assert.ok(rows.every(r => r.members >= 30) && rows.some(r => !r.quote) && rows.some(r => r.quote));
+  // Run the two helpers that write words for a point.
+  const src = js.match(/  function curveWords\(p\) \{[\s\S]*?\n  \}/)[0];
+  const curveWords = new Function(src + '; return curveWords;')();
+  for (const r of rows) {
+    if (r.quote) assert.equal(curveWords(r), `${r.share}% (${r.low} to ${r.high}%)`);
+    else assert.equal(curveWords(r), 'Not reliable enough');
+  }
+  const text = words(cardOf('data/interview-letters.html', 'letter-curve'));
+  assert.doesNotMatch(text, /\d%/);
+  assert.doesNotMatch(text, BANNED);
+  for (const s of ['before July 2025', 'since April 2026', 'fewer than 30 members', 'Member-reported, as of 19 December 2026']) assert.ok(text.includes(s), s);
+});

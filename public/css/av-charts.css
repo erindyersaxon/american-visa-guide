@@ -166,3 +166,15 @@
 .av-charts .av-table-details{margin-top:var(--cds-gap-lg)}
 .av-charts .av-table-details > summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);margin-bottom:var(--cds-gap-sm)}
 .av-charts .av-table-details td{white-space:nowrap}
+
+/* Letter wait curve: one small chart per quarter, side by side when they fit. */
+.avd-curves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--cds-gap-md); }
+.avd-curve__hd { font-weight: 600; margin: 0; }
+.avd-curve__band { fill: var(--av-members); fill-opacity: 0.16; }
+.avd-curve__line { fill: none; stroke: var(--av-members); stroke-width: 2; }
+.avd-curve__dot { fill: var(--av-members); stroke: var(--av-members); stroke-width: 1.5; }
+.avd-curve__dot--hollow { fill: var(--color-card); }
+.avd-curve__hit { fill: transparent; }
+.avd-curve-key { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--av-members); border-radius: 50%; background: var(--av-members); }
+.avd-curve-key--hollow { background: var(--color-card); }
+.avd-curve-key--band { width: 18px; border: 0; border-radius: 2px; opacity: 0.16; }
