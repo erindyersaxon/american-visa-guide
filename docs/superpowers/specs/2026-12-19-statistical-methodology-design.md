@@ -92,7 +92,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 | Challenge | Our answer, stated up front |
 |---|---|
 | Are members typical of London cases? | Unknown. We make no claim about all cases. |
-| Can people join after they get a letter? | Yes. Members can add dates at any stage, and they do report while still waiting: 12 members DQ'd since 15 April 2026 are in the data with no letter yet. We have no evidence that this makes waits look shorter or longer. Because the form keeps only the latest submission date, we can't test it, so we say that and show who is missing. |
+| Can people join after they get a letter? | Yes. Members can add dates at any stage, and they do report while still waiting: 12 members DQ'd since 15 April 2026 are in the data with no letter yet. We have no evidence that this makes waits look shorter or longer. In a small check of 29 form members with letters since 9 May 2026, the middle wait was 96 days for the 6 first recorded before their letter and 95 days for the 23 first recorded on or after that day. That is too few to settle it, and 11 of the 23 were first recorded nine days after the 29 May letters, probably as one batch. So we say what we can't rule out and show who is missing. |
 | Do people who stop updating differ from the rest? | Possibly. The curve assumes not. The low to high band drops that assumption. |
 | Where did the records come from? | The form, posts read in the Track My Visa Discord, and earlier form entries that Erin cleaned in a spreadsheet and loaded in bulk. **The import is not disclosed today.** It is 148 of 279 London records. |
 | Are the margins too narrow? | They may be, with so few batches. We give the number and the batch check. |
@@ -132,7 +132,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 - Any claim or forecast for all of London.
 - Publishing individual records.
 - Publishing a Zenodo version. That happens only when Erin asks.
-- The "I'm still waiting" form option. It is the best next step, because it would give real last-confirmed dates. Keeping each member's first submission date would let us measure the joining problem.
+- The "I'm still waiting" form option. It is the best next step, because it would give real last-confirmed dates. Our database keeps only each member's latest submission date. The connected Fillout database has kept every submission since 9 May 2026, so first dates can be copied from there.
 
 ## Source of the imported records
 
@@ -144,6 +144,7 @@ Draft disclosure for the methodology page and README:
 
 **Better fix, if possible:** recover original submission times from Fillout or the spreadsheet. Checked on 19 December 2026: they are not in Supabase. None of the 148 imported rows has a Fillout submission ID, and no other public table, note or migration record holds the dates.
 
+- **Fillout, checked on 19 December 2026:** the connected timeline database starts on 9 May 2026, four days before the bulk load. None of the 7 members below is in it. An older form or its results page may still hold them; that needs Erin to sign in.
 - **For the curve, 7 dates matter.** A member with a letter counts from DQ to letter, so the submission time is not used. It is used only for the 7 imported members with a DQ date and no letter or later step, to show when we last knew they were waiting.
 - **For the joining question, all 148 would help.** Comparing the submission date with the letter date would show who joined before and after their letter.
 - **If recovered:** keep the original load date, and log the change as a numbered migration. It needs Erin's go-ahead, since those entries hold member details.
