@@ -77,7 +77,7 @@ Points are every 10 days, because an exact day can be one member's wait.
 
 It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons.
 
-The earlier median tends to run low for two reasons. It counts only finished waits, so recent DQ dates are represented by the members who got a letter soonest. That pulls it down even when waits hold steady, if waits vary a lot. Growing waits pull it down further. The check does not separate the two.
+The earlier median looks back, so it runs low while waits grow. It also counts only finished waits, which would pull it down if batches often skipped people. They rarely seem to: a batch usually goes out on one day and takes members up to a DQ date. Of 181 members with a letter in a regular batch after the first one, 13 (7%) had a DQ date that an earlier batch had already passed. That leaves out the member with the latest DQ date in each batch, because one case can run ahead of the rest. Counting those members too, it is 44. Both counts are as of 19 December 2026.
 
 ## What we have checked
 
