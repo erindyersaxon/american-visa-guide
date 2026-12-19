@@ -43,5 +43,5 @@ test('the long gaps rule lists every step that has a limit, with its days', asyn
 
 test('the import note gives the counts and dates in metadata.json', async () => {
   const { importNote } = await methods();
-  assert.equal(importNote(META), '148 of our 279 London records, as of 19 December 2026, are form entries that members submitted and Erin cleaned in a spreadsheet. 144 of them were loaded together on 13 May 2026. Imported records carry a load date, not the date the member last updated them, so some may be out of date.');
+  assert.equal(importNote(META), '148 of our 279 London records, as of 19 December 2026, come from the Google form and spreadsheet we used before May 2026. 144 were loaded together on 13 May 2026. They carry a load date, not the date the member last updated them, so some may be out of date.');
 });

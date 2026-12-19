@@ -60,6 +60,6 @@ const day = (iso) => new Date(`${iso}T00:00:00Z`)
 // The records loaded in bulk. Refresh metadata.json imported_records, and its
 // as_of date, whenever this is republished.
 export const importNote = ({ imported_records: r }) =>
-  `${r.count} of our ${r.london_total} London records, as of ${day(r.as_of)}, are form entries that members submitted and Erin cleaned in a spreadsheet. ` +
-  `${r.together} of them were loaded together on ${day(r.loaded)}. ` +
-  'Imported records carry a load date, not the date the member last updated them, so some may be out of date.'
+  `${r.count} of our ${r.london_total} London records, as of ${day(r.as_of)}, come from the Google form and spreadsheet we used before May 2026. ` +
+  `${r.together} were loaded together on ${day(r.loaded)}. ` +
+  'They carry a load date, not the date the member last updated them, so some may be out of date.'

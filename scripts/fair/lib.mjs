@@ -75,7 +75,7 @@ export const TABLES = {
   'outcomes.csv': {
     title: 'Interview outcomes members report',
     columns: [
-      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); visa_pause; denied (other than public charge); public_charge (refused under INA 212(a)(4), counted here and not under not_approved or denied); total.'),
+      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); paused_or_refused (visa pause, denied, or refused as a public charge, combined because each count is small); total.'),
       col('count', 'integer', 'Members reporting this outcome.', 'members'),
     ],
   },
@@ -176,6 +176,9 @@ const countRows = (obj, keyName) =>
 // The outcome categories /api/data reports, in export order. approval_pct is
 // derived from them, so it is not exported.
 export const OUTCOMES = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge']
+// Each of these is a handful of members, so the export gives one combined row.
+const COMBINED = ['visa_pause', 'denied', 'public_charge']
+const combinedCount = (o) => COMBINED.reduce((n, k) => n + (o[k] || 0), 0)
 
 // /api/data counts total from members with interview outcome text, and each
 // category from the database's outcome_status column. If the two drift apart,
@@ -189,6 +192,10 @@ export function checkOutcomes(o = {}) {
   const sum = OUTCOMES.reduce((n, k) => n + (o[k] || 0), 0)
   if (sum !== o.total)
     throw new Error(`outcomes.csv: the outcome rows add up to ${sum} but total is ${o.total}. Check how api/data.js counts outcomes before exporting.`)
+  // The total would give a hidden row away, so stop and let a person decide.
+  const few = combinedCount(o)
+  if (few > 0 && few < SMALL_CELL)
+    throw new Error(`outcomes.csv: paused_or_refused is ${few}, fewer than ${SMALL_CELL} members. Combine it with another outcome before exporting.`)
 }
 
 export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
@@ -209,8 +216,12 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     })))
 
   const o = api.outcomes || {}
-  t['outcomes.csv'] = [...OUTCOMES, 'total']
-    .filter(k => k in o).map(k => ({ outcome: k, count: o[k] }))
+  const single = (k) => (k in o ? [{ outcome: k, count: o[k] }] : [])
+  t['outcomes.csv'] = [
+    ...OUTCOMES.filter(k => !COMBINED.includes(k)).flatMap(single),
+    ...(COMBINED.some(k => k in o) ? [{ outcome: 'paused_or_refused', count: combinedCount(o) }] : []),
+    ...single('total'),
+  ]
 
   t['stage_counts.csv'] = Object.entries(api.stage_counts || {})
     .map(([k, v]) => ({ milestone: k, members_reporting: v }))
