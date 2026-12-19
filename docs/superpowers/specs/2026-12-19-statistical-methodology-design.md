@@ -103,6 +103,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 3. Stop calling every long gap an entry error. The 90-day limit on paying fees leaves out 8 cases, and some may be real.
 4. Describe the 30-member rule as our own.
 5. Zenodo outcomes: combine visa pause (3), denied (2) and public charge (1) into one row of 6. Earlier versions stay public on Zenodo, so this protects future versions only.
+6. Individual rows in the public repository. The methodology page says we publish "never names or individual timelines". Four CSV files in `data/` hold one coded row per case: months and day counts, with no usernames. Either the statement or the files must change. **Erin decides.** Zenodo is not affected: its export has held totals only since the first version.
 
 ## Approaches considered
 
