@@ -1,0 +1,92 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const NAMES = ['nvc-timelines', 'i130-approvals', 'gc-ssn', 'first-entry'];
+const load = () => import('../scripts/build-post-totals.mjs');
+const parse = (csv) => {
+  const [head, ...lines] = csv.trim().split('\n').map((l) => l.split(','));
+  return lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]])));
+};
+
+test('no public data file holds one row per member', () => {
+  for (const f of fs.readdirSync(path.join(ROOT, 'data')).filter((f) => f.endsWith('.csv'))) {
+    assert.ok(!read(`data/${f}`).split('\n')[0].split(',').includes('id'), `data/${f} has an id column`);
+  }
+  for (const n of NAMES) {
+    assert.ok(!fs.existsSync(path.join(ROOT, `data/${n}-2026.csv`)), n);
+    assert.doesNotMatch(read(`data/${n}-2026.md`), /`[NAGF]\d{3}`/, `${n}: the notes point at single rows`);
+  }
+  assert.match(read('.gitignore'), /^data\/private\/$/m);
+});
+
+test('the published totals withhold small counts and thin waits', () => {
+  for (const n of NAMES) {
+    const rows = parse(read(`data/${n}-2026-totals.csv`));
+    assert.ok(rows.length > 5, n);
+    for (const r of rows) {
+      const at = `${n}: ${r.group} ${r.measure} ${r.answer}`;
+      for (const k of ['count', 'n']) if (r[k]) assert.ok(+r[k] === 0 || +r[k] >= 5, `${at} ${k}=${r[k]}`);
+      if (r.median || r.p25 || r.p75) assert.ok(+r.n >= 10, `${at} n=${r.n}`);
+      if (r.withheld === 'true') assert.equal(r.count + r.median + r.p25 + r.p75, '', at);
+    }
+  }
+});
+
+test('a small answer is withheld with enough others that it cannot be worked out', async () => {
+  const { countRows } = await load();
+  const people = (v, k) => Array.from({ length: k }, () => ({ x: v }));
+  const by = (rows) => Object.fromEntries(countRows(rows, 'all', 'x').map((r) => [r.answer, r.count]));
+  assert.deepEqual(by([...people('a', 20), ...people('b', 9), ...people('c', 3)]), { a: 20, b: '', c: '' });
+  assert.deepEqual(by([...people('a', 20), ...people('b', 5)]), { a: 20, b: 5 });
+  assert.deepEqual(by([...people('a', 20), ...people('b', 2), ...people('c', 1), ...people('d', 8)]),
+    { a: 20, d: '', b: '', c: '' }, 'two hidden answers that add up to 3 still give a small group away');
+});
+
+test('each count is published for one group, so groups cannot be subtracted to find a small one', () => {
+  for (const n of NAMES) {
+    const seen = {};
+    for (const r of parse(read(`data/${n}-2026-totals.csv`)).filter((r) => r.answer)) (seen[r.measure] ||= new Set()).add(r.group);
+    for (const [m, groups] of Object.entries(seen)) assert.equal(groups.size, 1, `${n}: ${m} in ${[...groups]}`);
+  }
+});
+
+test('a wait needs 10 cases, and uses the percentiles the methodology describes', async () => {
+  const { waitRow } = await load();
+  const rows = Array.from({ length: 11 }, (_, i) => ({ d: String(i) }));
+  assert.deepEqual(waitRow(rows, 'all', 'd'),
+    { group: 'all', measure: 'd', answer: '', count: '', n: 11, median: 5, p25: 2.5, p75: 7.5, withheld: false });
+  assert.equal(waitRow(rows.slice(0, 9), 'all', 'd').median, '');
+  assert.equal(waitRow(rows.slice(0, 9), 'all', 'd').n, 9);
+  assert.equal(waitRow(rows.slice(0, 4), 'all', 'd').n, '');
+  assert.equal(waitRow([{ d: '' }, { d: '' }], 'all', 'd').n, 0, 'blank is not a wait of 0 days');
+});
+
+test('the totals agree with the case counts the pages give', () => {
+  const total = (n) => Object.fromEntries(parse(read(`data/${n}-2026-totals.csv`)).filter((r) => r.group === 'all' && r.measure === 'cases').map((r) => ['n', +r.n]));
+  const plain = (p) => read(p).replace(/<[^>]+>/g, '');
+  assert.match(plain('public/guide/nvc.html'), new RegExp(`${total('nvc-timelines').n} timelines`));
+  assert.match(plain('public/data/escalations.html'), new RegExp(`cover ${total('i130-approvals').n} I-130 approvals`));
+  const wait = (n, m) => parse(read(`data/${n}-2026-totals.csv`)).find((r) => r.group === 'all' && r.measure === m);
+  const demand = wait('i130-approvals', 'days_demand_letter_to_approval');
+  assert.ok(plain('public/data/escalations.html').includes(`typical gap from demand letter to approval is now ${demand.median} days across ${demand.n} people`),
+    `demand letter: ${demand.median} days, ${demand.n} people`);
+  const ssn = wait('gc-ssn', 'days_entry_to_ssn');
+  assert.ok(plain('public/data/interviews.html').includes(`a median of ${ssn.median} days after entry (${ssn.n} members)`), 'SSN');
+  assert.match(plain('public/guide/us-entry.html'), new RegExp(`${total('first-entry').n} first entries`));
+});
+
+test('pages link to the totals, and the methodology page says so', () => {
+  const pages = { 'public/guide/nvc.html': 'nvc-timelines', 'public/data/escalations.html': 'i130-approvals', 'public/data/interviews.html': 'gc-ssn', 'public/guide/us-entry.html': 'first-entry' };
+  for (const [p, n] of Object.entries(pages)) {
+    const html = read(p);
+    assert.ok(html.includes(`data/${n}-2026-totals.csv"`), p);
+    assert.ok(!html.includes(`data/${n}-2026.csv"`), `${p} links the removed rows`);
+    assert.doesNotMatch(html, /Download the anonymised data/, p);
+  }
+  assert.match(read('public/data/methodology.html').replace(/<[^>]+>/g, ''), /We publish totals and statistics only, never names or individual timelines\. That includes the Discord posts we read and coded ourselves\./);
+  assert.match(read('public/about/corrections.html'), /id="c-2026-12-19-row-files"/);
+});

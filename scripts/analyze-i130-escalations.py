@@ -1,6 +1,6 @@
 """Escalation trends in self-reported 2026 I-130 approvals.
 
-Reads data/i130-approvals-2026.csv (see data/i130-approvals-2026.md) and prints:
+Reads the private rows in data/private/i130-approvals-2026.csv (not in git; see data/i130-approvals-2026.md) and prints:
 method mix and waits by period, same-queue-position comparison, and how soon
 approval followed a demand letter or WOM. Run: python3 scripts/analyze-i130-escalations.py
 """
@@ -9,7 +9,7 @@ import statistics as st
 from collections import Counter, defaultdict
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / 'data' / 'i130-approvals-2026.csv'
+DATA = Path(__file__).resolve().parent.parent / 'data' / 'private' / 'i130-approvals-2026.csv'
 LEVELS = ['None mentioned', 'Inquiries only', 'Expedite', 'Review request', 'Demand letter', 'WOM']
 
 

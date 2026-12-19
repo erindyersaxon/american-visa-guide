@@ -17,3 +17,6 @@ public/downloads/american-visa-guide-master-workbook.xlsx
 
 # Canary phrases for npm run fingerprint: private so copiers cannot scrub them
 fingerprints.private.json
+
+# Coded member posts, one row per member: only the totals are public
+data/private/

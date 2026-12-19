@@ -1,14 +1,11 @@
 # NVC timelines 2026: member-reported dataset
 
-`nvc-timelines-2026.csv` holds 220 self-reported National Visa Center (NVC) timelines that members posted
-in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 15 Dec 2026,
-read and coded by hand by American Visa Guide on 12 and 15 Dec 2026. These are posts members wrote, not data
-released by Track My Visa.
+`nvc-timelines-2026-totals.csv` holds totals from 220 National Visa Center (NVC) timelines that members posted
+in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 15 Dec 2026, read and coded by hand by
+American Visa Guide on 12 and 15 Dec 2026. These are posts members wrote, not data released by
+[Track My Visa](https://trackmyvisa.com).
 
-**Anonymised:** no usernames, nationalities, embassies or free-text comments, and no exact dates. Dates
-are given only to the month; the gaps between milestones are stored as durations in days. Rows are in
-approval-month order, shuffled within each month, so IDs (`N001`…) don't follow the order of the posts.
-Rows with no approval date come last.
+The rows behind these totals are private. They hold no usernames.
 
 **Left out:** one post dated 31 Dec 2025 (that member did not post in 2026), one empty post and the
 channel bot.
@@ -17,17 +14,27 @@ channel bot.
 
 | Column | Meaning |
 |---|---|
-| `category` | `spouse` (IR1/CR1), `child` (IR2/CR2), `parent` (IR5), `F2A`, or blank where the post didn't say |
-| `priority_month`, `approval_month` | `YYYY-MM` of the priority date and the I-130 approval |
-| `welcome_letter_month`, `documents_month`, `dq_month`, `interview_letter_month`, `interview_month` | `YYYY-MM` of each milestone. Blank if the post didn't give it |
+| `group` | Which members the row covers. Groups can overlap |
+| `measure` | What was counted or timed: see Measures |
+| `answer`, `count` | One answer, and how many members gave it. Each count is given for one group only |
+| `n` | Members behind the row. Blank if fewer than 5 |
+| `median`, `p25`, `p75` | The middle wait and the middle half, by linear interpolation. Blank with fewer than 10 cases |
+| `withheld` | `true` if a number is left out because too few members are behind it |
+
+**Small counts:** a count below 5 is withheld, with enough of the next smallest answers that it can't be
+worked out from the total.
+
+## Measures
+
+| Measure | Meaning |
+|---|---|
 | `days_approval_to_welcome_letter` | I-130 approval to the NVC welcome letter |
 | `days_welcome_letter_to_documents` | Welcome letter to submitting documents. Includes time members took to gather them |
 | `days_documents_to_dq` | Documents submitted to Documentarily Qualified (DQ), including any NVC RFE |
 | `days_dq_to_interview_letter`, `days_interview_letter_to_interview` | DQ to interview letter, and interview letter to interview |
-| `nvc_rfe` | 1 if NVC sent an RFE or rejected a document |
-| `expedited` | 1 if NVC or the embassy expedited the case, at the member's request or on its own |
+| `nvc_rfe` | `yes` if NVC sent an RFE or rejected a document |
+| `expedited` | `yes` if NVC or the embassy expedited the case, at the member's request or on its own |
 | `last_milestone` | The last milestone the member reported |
-| `last_posted_month` | `YYYY-MM` the member last posted |
 
 ## How we cleaned it
 
@@ -51,13 +58,10 @@ channel bot.
   rarely post at all.
 - **Small samples.** Follow the [methodology](https://www.americanvisaguide.com/data/methodology):
   hide figures with fewer than 10 cases and flag those with fewer than 30.
-- `last_posted_month` is not an as-of date: Discord shows an edited post under its original time.
 
-Analysis: `python3 scripts/analyze-nvc-timelines.py`
+Built by `node scripts/build-post-totals.mjs`, which needs the private rows.
 
 ## Changes
 
-- 15 Dec 2026: added posts from 14 and 15 Dec. One member updated an earlier timeline with a DQ date (`N204`:
-  DQ December 2026, 74 days after documents). One new timeline (`N220`, approved March 2025, DQ December 2026
-  after an NVC RFE). New rows take the next free ID and sit in their approval month, so existing IDs did not
-  change and `N220` comes after `N003`. The figures on /guide/nvc did not change.
+- 19 Dec 2026: this file replaced a file with one coded row per member. Those rows had no usernames or exact
+  dates, but some could have been matched to a post. The rows are now kept private.

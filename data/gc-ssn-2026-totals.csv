@@ -1,0 +1,24 @@
+group,measure,answer,count,n,median,p25,p75,withheld
+all,cases,,,121,,,,false
+all,had_ssn_before,no,116,121,,,,false
+all,had_ssn_before,yes,5,121,,,,false
+all,fee_paid_before_entry,yes,,116,,,,true
+all,fee_paid_before_entry,no,,116,,,,true
+all,ssa_office,no,81,106,,,,false
+all,ssa_office,yes,25,106,,,,false
+all,contacted_uscis,no,98,112,,,,false
+all,contacted_uscis,yes,14,112,,,,false
+all,days_entry_to_ssn,,,110,11,9,14,false
+all,days_entry_to_card_production,,,100,18,9,34.3,false
+all,days_entry_to_card_received,,,118,26.5,18,42,false
+all,days_production_to_received,,,99,8,7,10.5,false
+entered before Apr 2026,cases,,,70,,,,false
+entered before Apr 2026,days_entry_to_ssn,,,61,11,10,16,false
+entered before Apr 2026,days_entry_to_card_production,,,56,28.5,18.8,38,false
+entered before Apr 2026,days_entry_to_card_received,,,68,40,27.8,47,false
+entered before Apr 2026,days_production_to_received,,,56,9.5,7.8,12,false
+entered from Apr 2026,cases,,,51,,,,false
+entered from Apr 2026,days_entry_to_ssn,,,49,9,8,12,false
+entered from Apr 2026,days_entry_to_card_production,,,44,9,6.8,14.3,false
+entered from Apr 2026,days_entry_to_card_received,,,50,18,15.3,21.8,false
+entered from Apr 2026,days_production_to_received,,,43,8,7,10,false

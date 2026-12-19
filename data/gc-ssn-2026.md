@@ -1,15 +1,11 @@
 # Green card and SSN timelines: member-reported dataset
 
-`gc-ssn-2026.csv` holds 121 self-reported timelines from members who entered the US on an immigrant
-visa between June 2025 and November 2026. Members posted them in the green card and SSN timelines
-channel of the [Track My Visa](https://trackmyvisa.com) Discord between 22 Nov 2025 and 6 Dec 2026.
-American Visa Guide read and coded them on 12 Dec 2026. These are posts members wrote, not data
-released by Track My Visa.
+`gc-ssn-2026-totals.csv` holds totals from 121 timelines by members who entered the US on an immigrant visa
+between June 2025 and November 2026. Members posted them in the green card and SSN timelines channel of the
+[Track My Visa](https://trackmyvisa.com) Discord between 22 Nov 2025 and 6 Dec 2026. American Visa Guide read and coded them on
+12 Dec 2026. These are posts members wrote, not data released by [Track My Visa](https://trackmyvisa.com).
 
-**Anonymised:** no usernames, ports of entry, states, embassies or free-text comments, and no exact
-dates. The entry date is given only to the month; the gaps between milestones are stored as
-durations in days. Rows are in entry-month order, shuffled within each month, so IDs (`G001`…) don't
-follow the order of the posts.
+The rows behind these totals are private. They hold no usernames.
 
 **Left out:** the channel's template post. Six posts were updates to an earlier post by the same
 member about the same entry; each pair counts once.
@@ -18,16 +14,28 @@ member about the same entry; each pair counts once.
 
 | Column | Meaning |
 |---|---|
-| `entry_month` | `YYYY-MM` the member entered the US on their immigrant visa |
-| `period` | `before Apr 2026` or `from Apr 2026`, by entry date |
+| `group` | Which members the row covers. Groups can overlap |
+| `measure` | What was counted or timed: see Measures |
+| `answer`, `count` | One answer, and how many members gave it. Each count is given for one group only |
+| `n` | Members behind the row. Blank if fewer than 5 |
+| `median`, `p25`, `p75` | The middle wait and the middle half, by linear interpolation. Blank with fewer than 10 cases |
+| `withheld` | `true` if a number is left out because too few members are behind it |
+
+**Small counts:** a count below 5 is withheld, with enough of the next smallest answers that it can't be
+worked out from the total.
+
+## Measures
+
+| Measure | Meaning |
+|---|---|
 | `days_entry_to_ssn` | Entry to the Social Security card arriving. Blank if the member already had an SSN, gave no date, or was still waiting |
-| `had_ssn_before` | 1 if the member already had an SSN from an earlier stay in the US |
+| `had_ssn_before` | `yes` if the member already had an SSN from an earlier stay in the US |
 | `days_entry_to_card_production` | Entry to the day USCIS case status said the green card was being produced |
 | `days_entry_to_card_received` | Entry to the green card arriving |
 | `days_production_to_received` | "Card is being produced" to the card arriving |
-| `fee_paid_before_entry` | 1 if the USCIS Immigrant Fee was paid on or before the entry date, 0 if after |
-| `ssa_office` | 1 if the member went to, or booked, a Social Security office visit about their SSN |
-| `contacted_uscis` | 1 if the member called, emailed or chatted with USCIS about their card, including only to get a tracking number |
+| `fee_paid_before_entry` | `yes` if the USCIS Immigrant Fee was paid on or before the entry date, `no` if after |
+| `ssa_office` | `yes` if the member went to, or booked, a Social Security office visit about their SSN |
+| `contacted_uscis` | `yes` if the member called, emailed or chatted with USCIS about their card, including only to get a tracking number |
 
 Blank means the post didn't say, or the date given didn't fit the rest of the timeline.
 
@@ -49,3 +57,10 @@ Blank means the post didn't say, or the date given didn't fit the rest of the ti
 - Few cases entered before October 2025 (7) or after September 2026 (3).
 - This channel draws members from every embassy, not only London.
 - Not legal advice.
+
+Built by `node scripts/build-post-totals.mjs`, which needs the private rows.
+
+## Changes
+
+- 19 Dec 2026: this file replaced a file with one coded row per member. Those rows had no usernames or exact
+  dates, but some could have been matched to a post. The rows are now kept private.

@@ -1,6 +1,6 @@
 """NVC timelines members posted in 2026: welcome letter and document review waits.
 
-Reads data/nvc-timelines-2026.csv (see data/nvc-timelines-2026.md) and prints the
+Reads the private rows in data/private/nvc-timelines-2026.csv (not in git; see data/nvc-timelines-2026.md) and prints the
 figures the NVC guide cites, then each wait by month with case counts.
 Run: python3 scripts/analyze-nvc-timelines.py
 """
@@ -9,7 +9,7 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / 'data' / 'nvc-timelines-2026.csv'
+DATA = Path(__file__).resolve().parent.parent / 'data' / 'private' / 'nvc-timelines-2026.csv'
 rows = list(csv.DictReader(open(DATA, newline='')))
 
 
