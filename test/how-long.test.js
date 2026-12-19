@@ -136,7 +136,9 @@ test('the wording does not contradict the numbers', () => {
   assert.doesNotMatch(t, /At half speed/);               // half of what?
   assert.ok(t.includes('it needs every phase to go at its faster figure'));
   assert.ok(t.includes('28 months of workload at that pace'));
-  assert.doesNotMatch(t, /filings ahead|plan for about 28 months for the I-130/);
+  assert.doesNotMatch(t, /filings ahead/);
+  // Erin approved this sentence on 2026-12-19 and asked for it back after #462 removed it.
+  assert.ok(t.includes('If USCIS stays at that slower rate, plan for about 28 months for the I-130, and up to about 42 months in total.'));
   assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
   assert.ok(t.includes('27.5 months for 8 in 10 cases'));
 });
