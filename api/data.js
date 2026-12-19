@@ -14,7 +14,8 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase } from './_lib/phases.js'
+import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBatches, letterCurveCohorts, phaseCases } from './_lib/phases.js'
+import { BOOT, medianMargin, waitCurve } from './_lib/uncertainty.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
@@ -331,22 +332,8 @@ export default async function handler(req, res) {
   // --- IL drop dates: derived from member interview_letter timestamps ---
   // Cluster members into drops: any ILs within 2 days of each other = same drop.
   // interview_letter is timestamptz so we have exact time of each drop from the data.
-  const membersWithIL = standard
-    .filter(r => r.interview_letter && r.dq_date)
-    .sort((a, b) => new Date(a.interview_letter) - new Date(b.interview_letter))
-
-  // Group into clusters: start a new cluster if gap from previous IL > 2 days
-  const clusters = []
-  for (const r of membersWithIL) {
-    const ilTime = new Date(r.interview_letter).getTime()
-    const last = clusters[clusters.length - 1]
-    if (!last || ilTime - last.latestTime > 2 * 86400000) {
-      clusters.push({ members: [r], latestTime: ilTime })
-    } else {
-      last.members.push(r)
-      last.latestTime = Math.max(last.latestTime, ilTime)
-    }
-  }
+  const clusters = letterBatches(standard.filter(r => r.interview_letter && r.dq_date))
+    .map(members => ({ members }))
 
   // For each cluster, derive date, time, DQ range, count.
   // clusters is oldest-first; reversed at end for newest-first API response.
@@ -611,7 +598,24 @@ export default async function handler(req, res) {
     if (state) stateCounts[state] = (stateCounts[state] || 0) + 1
   }
   const states = withholdSmall(stateCounts)
+  // Margins and the letter wait curve, for the Zenodo export only. Pages never
+  // ask for them, so a page load doesn't pay for the 5,000 redraws.
+  let methods
+  if (req.query?.methods === '1') {
+    const days = Array.from({ length: 12 }, (_, i) => (i + 1) * 10)
+    methods = {
+      as_of: new Date().toISOString().slice(0, 10), ...BOOT,
+      margins: Object.fromEntries(Object.entries(phaseCases({ deduped, standard, intervals, phases }))
+        .map(([key, cases]) => [key, medianMargin(cases)])),
+      curve: letterCurveCohorts(standard).map(({ quarter, cases }) => {
+        const done = cases.filter(c => c.done)
+        return { quarter, members: cases.length, letters: done.length, batches: new Set(done.map(c => c.group)).size,
+          points: waitCurve(cases, days).filter(p => p.accounted >= 0.8) }
+      }),
+    }
+  }
   return res.status(200).json({
+    ...(methods && { methods }),
     phases,
     phase_groups: GROUPS,
     meta: {

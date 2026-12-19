@@ -142,8 +142,8 @@ export const withholdSmall = (counts) => {
 
 // Wait times by phase, in display order (spec §3). Phases whose numbers the
 // signature intervals already publish copy them, so a card and a headline
-// stat can never disagree. Caps leave out very long gaps. Most are typing
-// mistakes, but some may be real, so over_limit counts them.
+// stat can never disagree. Caps leave out very long gaps. Some are typing
+// mistakes and some may be real, so over_limit counts them.
 // sameDay steps can start and finish on one day (many members pay NVC's fees
 // the day the welcome letter arrives), so a gap of 0 counts. On the others a
 // gap of 0 is an entry error. Negative gaps never count.
@@ -166,6 +166,84 @@ export const PHASES = [
   { key: 'medical_to_interview', group: 'interview', label: 'Medical → interview', from: 'medical', to: 'next_interview', rows: 'standard', cap: 60 },
   { key: 'interview_to_passport', group: 'after', label: 'Interview → passport back', source: 'intervals' },
 ]
+
+// London sends letters in batches. Letters no more than 2 days apart are one
+// batch. Oldest batch first; expects rows that have a letter.
+export const letterBatches = (rows) => {
+  const at = r => new Date(r.interview_letter).getTime()
+  const batches = []
+  for (const r of [...rows].sort((a, b) => at(a) - at(b))) {
+    const last = batches[batches.length - 1]
+    if (last && at(r) - at(last[last.length - 1]) <= 2 * 864e5) last.push(r)
+    else batches.push([r])
+  }
+  return batches
+}
+
+// Row -> a key shared by everyone in its letter batch.
+const batchKeys = (standard) => {
+  const keys = new Map()
+  for (const b of letterBatches(standard.filter(r => r.interview_letter)))
+    for (const r of b) keys.set(r, `batch ${new Date(b[0].interview_letter).toISOString()}`)
+  return keys
+}
+
+// Members whose dates one London decision set are not independent, so margins
+// redraw them together (uncertainty.js). This says what they share, by step.
+const BY_BATCH = ['dq_to_il', 'il_to_interview', 'il_to_medical', 'medical_to_interview']
+export const groupType = (key) =>
+  BY_BATCH.includes(key) ? 'letter batch' : key === 'interview_to_passport' ? 'interview date' : 'member'
+
+// The members behind each published median, as { days, group }. A test holds
+// these to the same n, median and middle half as buildPhases.
+const INTERVAL_STEPS = {
+  dq_to_il: { from: 'dq_date', to: 'interview_letter', rows: 'standard' },
+  il_to_interview: { from: 'interview_letter', to: 'interview', rows: 'standard' },
+  interview_to_passport: { from: 'passport_from', to: 'passport_in_hand', rows: 'deduped' },
+}
+export const phaseCases = ({ deduped, standard, intervals, phases, now = new Date() }) => {
+  const keys = batchKeys(standard)
+  return Object.fromEntries(PHASES.map(ph => {
+    const { from, to, rows } = INTERVAL_STEPS[ph.key] || ph
+    const { window_days } = phases.find(p => p.key === ph.key)
+    const end = new Date(intervals[ph.key]?.window_end || now).getTime()
+    const start = window_days == null ? -Infinity : end - window_days * 864e5
+    const type = groupType(ph.key)
+    const cases = (rows === 'standard' ? standard : deduped).flatMap((r, i) => {
+      const days = daysBetween(r[from], r[to])
+      if (days === null || days < (ph.sameDay ? 0 : 1) || days > (ph.cap ?? Infinity) || new Date(r[from]).getTime() < start) return []
+      const own = `member ${r.id ?? i}`
+      return [{ days, group: type === 'letter batch' ? keys.get(r) || own : type === 'interview date' ? String(r[from]).slice(0, 10) : own }]
+    })
+    return [ph.key, cases]
+  }))
+}
+
+// DQ to interview letter by quarter of DQ, for the wait curve: finished and
+// unfinished members. With no letter logged, a member counts as waiting until
+// the last day we know of. For a bulk-loaded record that is the DQ date, since
+// its submitted_at is the day we loaded it.
+const CURVE_MIN = 10
+export const letterCurveCohorts = (standard) => {
+  const keys = batchKeys(standard)
+  const quarters = new Map()
+  for (const r of standard) {
+    if (!r.dq_date) continue
+    const days = daysBetween(r.dq_date, r.interview_letter)
+    if (days !== null && days < 1) continue
+    const [y, m] = String(r.dq_date).split('-')
+    const quarter = `${y}Q${Math.ceil(+m / 3)}`
+    const later = ['medical', 'interview', 'next_interview', 'passport_in_hand'].map(f => r[f]).filter(Boolean)
+      .map(d => daysBetween(r.dq_date, d))
+    const known = later.length || r.update_type === 'Historic import' ? 0 : Math.max(0, daysBetween(r.dq_date, r.submitted_at) ?? 0)
+    const c = days !== null
+      ? { days, done: true, group: keys.get(r), done_by: null }
+      : { days: known, done: false, group: null, done_by: later.length ? Math.max(0, Math.min(...later)) : null }
+    quarters.set(quarter, [...(quarters.get(quarter) || []), c])
+  }
+  return [...quarters].sort(([a], [b]) => (a < b ? -1 : 1))
+    .filter(([, cases]) => cases.length >= CURVE_MIN).map(([quarter, cases]) => ({ quarter, cases }))
+}
 
 const FIELDS = ['median', 'p25', 'p75', 'n', 'window_days', 'suppressed', 'small_sample']
 
