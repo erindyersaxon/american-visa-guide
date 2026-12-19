@@ -207,25 +207,28 @@ export default async function handler(req, res) {
   }
 
   // --- Stage averages (days between stages) ---
-  const stageAvg = (rows, f1, f2, maxDays) => {
+  // minDays is 0 for the NVC steps members can finish the same day (sameDay
+  // in api/_lib/phases.js), and 1 elsewhere.
+  const mean = (vals) => vals.length ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null
+  const stageAvg = (rows, f1, f2, maxDays, minDays = 1) => {
     const vals = rows
       .filter(r => r[f1] && r[f2])
       .map(r => daysBetween(r[f1], r[f2]))
-      .filter(v => v !== null && v > 0 && v <= maxDays)
-    return avg(vals)
+      .filter(v => v !== null && v >= minDays && v <= maxDays)
+    return mean(vals)
   }
-  const stageStats = (rows, f1, f2, maxDays) => {
+  const stageStats = (rows, f1, f2, maxDays, minDays = 1) => {
     const vals = rows
       .filter(r => r[f1] && r[f2])
       .map(r => daysBetween(r[f1], r[f2]))
-      .filter(v => v !== null && v > 0 && v <= maxDays)
+      .filter(v => v !== null && v >= minDays && v <= maxDays)
       .sort((a, b) => a - b)
     if (!vals.length) return null
     const median = vals.length % 2 === 0
       ? Math.round((vals[vals.length/2-1] + vals[vals.length/2]) / 2)
       : vals[Math.floor(vals.length/2)]
     return {
-      avg: avg(vals),
+      avg: mean(vals),
       median,
       min: vals[0],
       max: vals[vals.length-1],
@@ -236,14 +239,14 @@ export default async function handler(req, res) {
   const stageAvgs = {
     pd_to_approval:            stageAvg(deduped, 'i130_priority_date', 'i130_approval', 730),
     pd_to_approval_med:        stageStats(deduped, 'i130_priority_date', 'i130_approval', 730),
-    approval_to_welcome:       stageAvg(deduped, 'i130_approval', 'nvc_welcome_letter', 90),
-    approval_to_welcome_med:   stageStats(deduped, 'i130_approval', 'nvc_welcome_letter', 90),
-    welcome_to_fees:           stageAvg(deduped, 'nvc_welcome_letter', 'nvc_fees_paid', 90),
-    welcome_to_fees_med:       stageStats(deduped, 'nvc_welcome_letter', 'nvc_fees_paid', 90),
-    fees_to_docs:              stageAvg(deduped, 'nvc_fees_paid', 'nvc_docs_submitted', 180),
-    fees_to_docs_med:          stageStats(deduped, 'nvc_fees_paid', 'nvc_docs_submitted', 180),
-    docs_to_dq:                stageAvg(deduped, 'nvc_docs_submitted', 'dq_date', 180),
-    docs_to_dq_med:            stageStats(deduped, 'nvc_docs_submitted', 'dq_date', 180),
+    approval_to_welcome:       stageAvg(deduped, 'i130_approval', 'nvc_welcome_letter', 90, 0),
+    approval_to_welcome_med:   stageStats(deduped, 'i130_approval', 'nvc_welcome_letter', 90, 0),
+    welcome_to_fees:           stageAvg(deduped, 'nvc_welcome_letter', 'nvc_fees_paid', 90, 0),
+    welcome_to_fees_med:       stageStats(deduped, 'nvc_welcome_letter', 'nvc_fees_paid', 90, 0),
+    fees_to_docs:              stageAvg(deduped, 'nvc_fees_paid', 'nvc_docs_submitted', 180, 0),
+    fees_to_docs_med:          stageStats(deduped, 'nvc_fees_paid', 'nvc_docs_submitted', 180, 0),
+    docs_to_dq:                stageAvg(deduped, 'nvc_docs_submitted', 'dq_date', 180, 0),
+    docs_to_dq_med:            stageStats(deduped, 'nvc_docs_submitted', 'dq_date', 180, 0),
     approval_to_dq:            stageAvg(deduped, 'i130_approval', 'dq_date', 120),
     approval_to_dq_stats:      stageStats(deduped, 'i130_approval', 'dq_date', 120),
     il_to_medical:             stageAvg(standard, 'interview_letter', 'medical', 180),

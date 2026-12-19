@@ -44,8 +44,9 @@ export const TRANSFERRED_IN = new Set([414])
 // n=30). Percentiles use linear interpolation, matching Postgres
 // percentile_cont. Means are deliberately not exposed here. The interval
 // distributions are right-skewed and a mean is dragged by the long tail.
-export const robustStats = (arr) => {
-  const valid = arr.filter(n => n !== null && n > 0).sort((a, b) => a - b)
+// min is the shortest gap that counts: 1 day, or 0 for a same-day step.
+export const robustStats = (arr, min = 1) => {
+  const valid = arr.filter(n => n !== null && n >= min).sort((a, b) => a - b)
   const n = valid.length
   if (!n) return { n: 0, median: null, p25: null, p75: null, p90: null,
                    min: null, max: null, suppressed: true, small_sample: true }
@@ -64,16 +65,16 @@ export const robustStats = (arr) => {
 // width actually used so the UI can surface it.
 const FLOOR = 30
 const WINDOWS = [180, 270, 365, 545, 730, Infinity]
-export const rollingWindow = (rows, cohortField, valueFn, filterFn, now, windows = WINDOWS) => {
+export const rollingWindow = (rows, cohortField, valueFn, filterFn, now, windows = WINDOWS, min = 1) => {
   for (const days of windows) {
     // In UTC, so a clock change can't move a case in or out of the window
     const cutoff = days === Infinity ? null : new Date(now.getTime() - days * 864e5)
     const vals = rows
       .filter(r => filterFn(r) && r[cohortField] &&
         (days === Infinity || new Date(r[cohortField]) >= cutoff))
-      .map(valueFn).filter(v => v !== null && v > 0)
+      .map(valueFn).filter(v => v !== null && v >= min)
     if (vals.length >= FLOOR || days === Infinity)
-      return { ...robustStats(vals), window_days: days === Infinity ? null : days }
+      return { ...robustStats(vals, min), window_days: days === Infinity ? null : days }
   }
 }
 
@@ -138,6 +139,9 @@ export const withholdSmall = (counts) => {
 // Wait times by phase, in display order (spec §3). Phases whose numbers the
 // signature intervals already publish copy them, so a card and a headline
 // stat can never disagree. Caps drop impossible gaps (data-entry errors).
+// sameDay steps can start and finish on one day (many members pay NVC's fees
+// the day the welcome letter arrives), so a gap of 0 counts. On the others a
+// gap of 0 is an entry error. Negative gaps never count.
 export const GROUPS = [
   { key: 'nvc', label: 'NVC' },
   { key: 'waiting', label: 'Waiting for your interview' },
@@ -146,10 +150,10 @@ export const GROUPS = [
 ]
 
 export const PHASES = [
-  { key: 'approval_to_welcome', group: 'nvc', label: 'I-130 approval → NVC welcome letter', from: 'i130_approval', to: 'nvc_welcome_letter', rows: 'deduped', cap: 90 },
-  { key: 'welcome_to_fees', group: 'nvc', label: 'Welcome letter → fees paid', from: 'nvc_welcome_letter', to: 'nvc_fees_paid', rows: 'deduped', cap: 90 },
-  { key: 'fees_to_docs', group: 'nvc', label: 'Fees paid → documents submitted', from: 'nvc_fees_paid', to: 'nvc_docs_submitted', rows: 'deduped', cap: 180 },
-  { key: 'docs_to_dq', group: 'nvc', label: 'Documents submitted → DQ', from: 'nvc_docs_submitted', to: 'dq_date', rows: 'deduped', cap: 180 },
+  { key: 'approval_to_welcome', group: 'nvc', label: 'I-130 approval → NVC welcome letter', from: 'i130_approval', to: 'nvc_welcome_letter', rows: 'deduped', cap: 90, sameDay: true },
+  { key: 'welcome_to_fees', group: 'nvc', label: 'Welcome letter → fees paid', from: 'nvc_welcome_letter', to: 'nvc_fees_paid', rows: 'deduped', cap: 90, sameDay: true },
+  { key: 'fees_to_docs', group: 'nvc', label: 'Fees paid → documents submitted', from: 'nvc_fees_paid', to: 'nvc_docs_submitted', rows: 'deduped', cap: 180, sameDay: true },
+  { key: 'docs_to_dq', group: 'nvc', label: 'Documents submitted → DQ', from: 'nvc_docs_submitted', to: 'dq_date', rows: 'deduped', cap: 180, sameDay: true },
   { key: 'dq_to_il', group: 'waiting', label: 'DQ → interview letter', source: 'intervals' },
   { key: 'il_to_interview', group: 'waiting', label: 'Interview letter → interview', source: 'intervals' },
   { key: 'il_to_medical', group: 'interview', label: 'Interview letter → medical', from: 'interview_letter', to: 'medical', rows: 'standard', cap: 180 },
@@ -188,12 +192,13 @@ export const buildPhases = ({ deduped, standard, intervals }, { now = new Date()
     } else {
       const rows = ph.rows === 'standard' ? standard : deduped
       const gap = r => daysBetween(r[ph.from], r[ph.to])
+      const min = ph.sameDay ? 0 : 1
       const valid = r => {
         if (!r[ph.from] || !r[ph.to]) return false
         const d = gap(r)
-        return d !== null && d > 0 && (ph.cap === null || d <= ph.cap)
+        return d !== null && d >= min && (ph.cap === null || d <= ph.cap)
       }
-      stats = rollingWindow(rows, ph.from, gap, valid, now)
+      stats = rollingWindow(rows, ph.from, gap, valid, now, WINDOWS, min)
       waiting = stillWaiting(rows, ph.from, ph.to, stats.window_days, now)
     }
     const out = { key: ph.key, group: ph.group, label: ph.label }
