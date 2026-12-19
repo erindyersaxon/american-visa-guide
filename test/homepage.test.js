@@ -47,15 +47,18 @@ test('phase durations come before the community week, and link to the forecast',
 
 test('the phase band matches the forecast page', () => {
   const hl = read('public/data/how-long.html');
-  const section = hl.slice(hl.indexOf('id="phases"'), hl.indexOf('id="delays"'));
+  const section = hl.slice(hl.indexOf('id="phases"'), hl.indexOf('id="scenarios"'));
   const want = section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1, 4).map((tr) =>
     [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1])).slice(0, 2).reverse());
   const band = html.slice(html.indexOf('class="phase-table"'), html.indexOf('</table>', html.indexOf('class="phase-table"')));
   const got = band.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
     [...tr.matchAll(/<td(?! class="phase-bar-cell")[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1])));
   assert.deepEqual(got, want);
-  const reviewed = hl.match(/<time datetime="([^"]+)">/)[1];
-  for (const m of html.matchAll(/<time datetime="([^"]+)">/g)) assert.equal(m[1], reviewed);
+  // Each kind of date matches the same kind on the forecast page.
+  const date = (label) => hl.match(new RegExp(`Last ${label} <time datetime="([^"]+)">`))[1];
+  const dates = [...html.matchAll(/(reviewed|updated) <time datetime="([^"]+)">/gi)];
+  assert.equal(dates.length, html.match(/<time datetime=/g).length);
+  for (const [, label, iso] of dates) assert.equal(iso, date(label.toLowerCase()), label);
 });
 
 test('community dates are written the US way', () => {
