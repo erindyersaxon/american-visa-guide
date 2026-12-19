@@ -1,50 +1,50 @@
 {
-  "lastRun": "2026-12-18T13:12:43.617Z",
+  "lastRun": "2026-12-19T12:39:57.370Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 250,
-      "queued": 1
+      "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
-      "fetched": 72,
-      "queued": 2
+      "lastOk": "2026-12-19T12:39:57.370Z",
+      "fetched": 67,
+      "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
-      "fetched": 30,
-      "queued": 3
-    },
-    "docket-clinic-ca2": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 30,
       "queued": 0
+    },
+    "docket-clinic-ca2": {
+      "lastOk": "2026-12-19T12:39:57.370Z",
+      "fetched": 30,
+      "queued": 1
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -52,8 +52,18 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-18T13:12:43.617Z",
+      "lastOk": "2026-12-19T12:39:57.370Z",
       "fetched": 20,
+      "queued": 0
+    },
+    "docket-ny-dhs-sdny": {
+      "lastOk": "2026-12-19T12:39:57.370Z",
+      "fetched": 30,
+      "queued": 6
+    },
+    "docket-ombudsman-dcd": {
+      "lastOk": "2026-12-19T12:39:57.370Z",
+      "fetched": 30,
       "queued": 0
     }
   },
@@ -76,6 +86,70 @@
       "score": 6,
       "foundAt": "2026-12-18T13:12:43.617Z",
       "decidedAt": "2026-12-18T18:18:38.128Z"
+    },
+    {
+      "id": "1ba31ccf5d",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-18",
+      "title": "CLINIC v. Rubio appeal: MOTION, for___relief, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/18/2026 by…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-62",
+      "summary": "MOTION, for___relief, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/18/2026 by ACMS. [Entered: 12/18/2026 12:13 AM] Document: https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.62.0.pdf",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
+    },
+    {
+      "id": "3edbe71b58",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-18",
+      "title": "New York v. DHS: File Amicus Brief",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-118",
+      "summary": "File Amicus Brief Document: https://ecf.nysd.uscourts.gov/doc1/127040974898?caseid=672664",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
+    },
+    {
+      "id": "02298017b1",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-18",
+      "title": "New York v. DHS: File Amicus Brief",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-115",
+      "summary": "File Amicus Brief Document: https://ecf.nysd.uscourts.gov/doc1/127040969585?caseid=672664",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
+    },
+    {
+      "id": "67776cb5d9",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-18",
+      "title": "New York v. DHS: File Amicus Brief",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-114",
+      "summary": "File Amicus Brief Document: https://ecf.nysd.uscourts.gov/doc1/127040965785?caseid=672664",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
     },
     {
       "id": "4775d48d67",
@@ -129,6 +203,54 @@
       "score": 4,
       "foundAt": "2026-12-18T13:12:43.617Z",
       "decidedAt": "2026-12-18T18:18:38.128Z"
+    },
+    {
+      "id": "e4d7aac3bb",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "New York v. DHS: DECLARATION of Saul P. Morgenstern in Support re: 110 MOTION to File Amicus Brief .. Document filed by AiArthritis, Blood Cancer United,…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-111",
+      "summary": "DECLARATION of Saul P. Morgenstern in Support re: 110 MOTION to File Amicus Brief .. Document filed by AiArthritis, Blood Cancer United, Cancer Nation, the American Diabetes Association, the Legal Action Center, the Muscular Dystrophy Association,, the National Patient Advocate Foundation. (Attachments: # 1 Exhibit - Amicus brief).(Morgenstern, Saul) (Entered: 12/17/2026) Document: https://ecf.nys",
+      "matched": [
+        "declaration"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
+    },
+    {
+      "id": "e3b3c89694",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "New York v. DHS: MOTION to File Amicus Brief . Document filed by AiArthritis, Blood Cancer United, Cancer Nation, the American Diabetes Association, the…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-110",
+      "summary": "MOTION to File Amicus Brief . Document filed by AiArthritis, Blood Cancer United, Cancer Nation, the American Diabetes Association, the Legal Action Center, the Muscular Dystrophy Association,, the National Patient Advocate Foundation..(Morgenstern, Saul) (Entered: 12/17/2026) Document: https://ecf.nysd.uscourts.gov/doc1/127040960486?caseid=672664",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
+    },
+    {
+      "id": "ce2c7aafe6",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "New York v. DHS: CONSENT MOTION to File Amicus Brief in Support of Plaintiffs' Motion for Summary Judgment. Document filed by American Civil Liberties…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-106",
+      "summary": "CONSENT MOTION to File Amicus Brief in Support of Plaintiffs' Motion for Summary Judgment. Document filed by American Civil Liberties Union Foundation, New York Civil Liberties Union Foundation, Impact Fund, Center for Law and Social Policy. (Attachments: # 1 Exhibit Proposed Amicus Brief).(Chu, Ming-Qi) (Entered: 12/17/2026) Document: https://ecf.nysd.uscourts.gov/doc1/127040958184?caseid=672664",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-19T12:39:57.370Z"
     },
     {
       "id": "bb04f48b0a",
