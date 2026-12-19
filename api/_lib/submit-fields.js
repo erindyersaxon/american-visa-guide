@@ -19,7 +19,8 @@ export function toBoolean(value) {
 // because they are future-dated for upcoming events. api/data.js drops the
 // same fields on read.
 export const PAST_ONLY_FIELDS = ['dq_date', 'interview_letter', 'i130_approval', 'sent_to_dos',
-  'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'passport_in_hand']
+  'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'passport_in_hand',
+  'reschedule_notice_at']
 
 // Clear future-dated past-only milestones before the write. One bad date
 // otherwise trips the milestone-ordering CHECK constraints (migration 0001)

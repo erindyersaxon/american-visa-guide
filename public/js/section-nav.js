@@ -72,6 +72,7 @@
         {
           heading: 'Related',
           links: [
+            { href: '/2026-timeline', text: 'What happened in 2026' },
             { href: '/guide/domicile', text: 'Petitioner domicile' },
             { href: '/public-charge', text: 'Public charge' },
             { href: '/tools', text: 'Tools' },

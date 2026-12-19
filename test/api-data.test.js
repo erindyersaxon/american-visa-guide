@@ -55,3 +55,14 @@ test('api/data exposes phases and phase_groups', async () => {
   for (const k of ['dq_to_il', 'il_to_interview', 'interview_to_passport'])
     assert.equal(p[k].median, body.intervals[k].median, k);
 });
+
+test('a case transferred from another embassy is not a London drop or wait', async () => {
+  const transfer = { id: 414, username_raw: 'transfer-fixture', embassy: 'London, United Kingdom',
+    submitted_at: '2026-10-20T10:00:00Z', dq_date: '2025-02-04', interview_letter: '2026-10-20T14:00:00Z',
+    interview: '2027-01-13', interview_expedited: false };
+  const base = await runHandler(ROWS, NOW);
+  const body = await runHandler([...ROWS, transfer], NOW);
+  assert.deepEqual(body.il_schedule.recent_drops, base.il_schedule.recent_drops);
+  assert.deepEqual(body.intervals.dq_to_il, base.intervals.dq_to_il);
+  assert.equal(body.meta.total_members, base.meta.total_members + 1);
+});

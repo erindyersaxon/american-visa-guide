@@ -455,12 +455,17 @@ dash.draw('drops', (el) => {
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const dateW = AV.measure(probe.svg, rows.map(d => fD(d.t)), 'av-lbl') + 14;
   const nW = AV.measure(probe.svg, rows.map(d => String(d.n)), 'av-lbl') + 8;
-  const bodyA = rows.length * rhA, bodyB = rows.length * rhB;
+  // An open gap after the last drop (data-open-gap-from, data-open-gap-label)
+  // adds one shaded row with no end date, until a regular drop arrives.
+  const gapFrom = el.dataset.openGapFrom ? AV.day(el.dataset.openGapFrom) : null;
+  const extra = gapFrom ? 1 : 0;
+  const bodyA = (rows.length + extra) * rhA, bodyB = (rows.length + extra) * rhB;
   const panelA = head + bodyA + axisH, panelB = head + bodyB + axisH;
   const H = stacked ? panelA + 16 + panelB : panelA;
   const last = rows[rows.length - 1];
   const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
-    `Interview letter drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.`);
+    `Interview letter drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.` +
+    (gapFrom ? ` ${el.dataset.openGapLabel || 'No regular drop'} since ${AV.fDay(gapFrom)}.` : ''));
   // Panel boxes: [x, y, width] of each plot area, after the date column.
   const gapW = 44;
   const barW = stacked ? W - dateW - nW : Math.max(140, Math.min(220, W * 0.22));
@@ -519,6 +524,17 @@ dash.draw('drops', (el) => {
   gb.selectAll('rect.n').data(rows).join('rect').attr('x', 0).attr('y', (d, i) => cy(d, i) - 6).attr('height', 12)
     .attr('width', d => Math.max(1, xb(d.n))).attr('rx', 2).style('fill', 'var(--av-members)');
   gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
+  if (gapFrom) {
+    // Phones get the short form; the full label is in the chart's description.
+    const label = stacked ? 'No regular drop since ' + fD(gapFrom)
+      : (el.dataset.openGapLabel || 'No regular drop') + ', since ' + AV.fDay(gapFrom);
+    for (const [g, rh] of stacked ? [[ga, rhA], [gb, rhB]] : [[ga, rhA]]) {
+      const y = rows.length * rh;
+      g.append('rect').attr('class', 'av-open-gap').attr('x', -dateW).attr('y', y).attr('width', W).attr('height', rh)
+        .style('fill', 'var(--color-tint)').style('stroke', 'var(--cds-chart-grid)').style('stroke-dasharray', '3 3');
+      g.append('text').attr('class', 'av-lbl').attr('x', -dateW + 6).attr('y', y + rh / 2).attr('dy', '0.35em').text(label);
+    }
+  }
   const tipRows = d => ['Drop on ' + AV.fDay(d.t) + (d.time_london ? ', ' + d.time_london + ' London time' : ''),
     'DQ dates ' + AV.fDay(d.a) + ' to ' + AV.fDay(d.b), ...(+d.a !== +d.b ? ['Middle half ' + AV.fDay(d.p25) + ' to ' + AV.fDay(d.p75)] : []), d.n + (d.n === 1 ? ' letter' : ' letters') + ' reported',
     ...(d.interview_from ? ['Interviews ' + AV.fDay(AV.day(d.interview_from)) + ' to ' + AV.fDay(AV.day(d.interview_to))] : []),

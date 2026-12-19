@@ -83,7 +83,7 @@ test('a drop with no DQ range leaves the cut-off out', () => {
 test('hold: no estimate and no DQ range when the API has no new drop', () => {
   const r = statusLine(drops, win('2026-12-20', '2027-01-05'), d('2026-12-10'), HOLD);
   assert.equal(r.lead, "We can't estimate the next drop yet.");
-  assert.equal(r.rest, 'Two applicants reported London interview letters sent on 7 December 2026. The drop before that was on 14 July 2026.');
+  assert.equal(r.rest, 'Two applicants reported London interview letters sent on 7 December 2026. One went to a case transferred from another embassy. The last regular drop was on 14 July 2026.');
 });
 
 test('hold: a drop on or after the hold date shows without a DQ range', () => {
