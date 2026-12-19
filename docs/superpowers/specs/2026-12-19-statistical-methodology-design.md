@@ -91,7 +91,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 | Are members typical of London cases? | Unknown. We make no claim about all cases. |
 | Do people join after they get a letter? | Probably, and it can make waits look shorter. The form replaces the first date with the latest, so we can't measure or correct it. |
 | Do people who stop updating differ from the rest? | Possibly. The curve assumes not. The low to high band drops that assumption. |
-| Where did the records come from? | The form, posts read in the Track My Visa Discord, and the import. **The import is not disclosed today.** It is 148 of 279 London records. |
+| Where did the records come from? | The form, posts read in the Track My Visa Discord, and Erin's own spreadsheet, loaded in bulk. **The import is not disclosed today.** It is 148 of 279 London records. |
 | Are the margins too narrow? | They may be, with so few batches. We give the number and the batch check. |
 | Were the rules chosen after seeing the data? | Yes, this time. We say so. Rules are fixed from this version, and changes are logged. |
 | Can I reproduce it? | The code is public and the seed is fixed. Individual records stay private, so outsiders can check the code and totals but not rerun it on the records. |
@@ -130,9 +130,15 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 - Publishing a Zenodo version. That happens only when Erin asks.
 - The "I'm still waiting" form option. It is the best next step, because it would give real last-confirmed dates. Keeping each member's first submission date would let us measure the joining problem.
 
-## Needed from Erin
+## Source of the imported records
 
-**Where did the 148 imported records come from, and were they current on 13 May 2026?** The design works either way, but the disclosure must be accurate. Until then it would say only that they were loaded in bulk and that we don't have a last-confirmed date for each.
+Erin confirmed on 19 December 2026 that the 148 records came from Erin's own spreadsheet.
+
+Draft disclosure for the methodology page and README:
+
+> 148 of our 279 London records came from a spreadsheet Erin kept before the form. We loaded them in bulk in May 2026. We don't have the date each member last confirmed their details, so some may be out of date.
+
+**Still to confirm before this is published:** how members' dates got into the spreadsheet (entered by members, or copied by Erin from their posts), and that it was kept before the form. Add the answer to the disclosure. The counts must be refreshed when it is published.
 
 ## References to check before publishing
 
