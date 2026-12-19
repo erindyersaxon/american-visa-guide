@@ -12,7 +12,8 @@ import { TRANSFERRED_IN, onePerCase } from './_lib/phases.js'
 import d3 from './_lib/d3-lite.js'
 
 // Inputs and intermediate steps that hold one row per member: never sent.
-const PRIVATE = new Set(['members', 'member_rows'])
+// tracker_waits holds one wait per member; only its quarterly medians are sent.
+const PRIVATE = new Set(['members', 'member_rows', 'tracker_waits'])
 
 const MEMBER_COLUMNS = [
   'id', 'case_id', 'username_raw', 'submitted_at',

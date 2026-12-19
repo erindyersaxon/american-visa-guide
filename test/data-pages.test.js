@@ -117,6 +117,7 @@ test('comparison page shows members only as quarterly counts and medians', () =>
   assert.doesNotMatch(html, /const PTS = /, 'no per-member waits on the page');
   const q = snap.data.tracker_quarters;
   for (const r of q) assert.deepEqual(Object.keys(r).sort(), ['median_months', 'members', 'p25_months', 'p75_months', 'quarter_start']);
+  for (const r of q) for (const k of ['p25_months', 'p75_months']) assert.equal(r[k] === null, r.members < 10, `${r.quarter_start} ${k}`);
   assert.equal(q.reduce((n, r) => n + r.members, 0), 193);
 });
 
@@ -284,6 +285,8 @@ test('a median from fewer than 10 cases carries a "few cases" label, as the meth
       for (const [, row] of table.split('<tbody>')[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
         const cells = [...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => text(m[1]));
         assert.equal(/\(few cases\)/.test(cells[0]), Number(cells[n]) < 10, `${page}: ${cells[0]}, ${cells[n]} cases`);
+        const mid = heads.indexOf('Middle half');
+        if (mid > 0) assert.equal(cells[mid] === 'Not shown', Number(cells[n]) < 10, `${page}: ${cells[0]}, middle half`);
         found++;
       }
     }
