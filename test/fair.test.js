@@ -43,14 +43,22 @@ test('the export leaves out member names, single-member values and the weekly li
   assert.ok(!cols.includes('min') && !cols.includes('max'), 'min and max each describe one member');
 });
 
-test('outcomes.csv carries public charge refusals, and its rows add up to the total', async () => {
+test('outcomes.csv combines the three smallest outcomes, and its rows add up to the total', async () => {
   const { buildTables, TABLES } = await lib();
   const rows = buildTables(API)['outcomes.csv'];
-  assert.deepEqual(rows.find(r => r.outcome === 'public_charge'), { outcome: 'public_charge', count: 1 });
+  assert.deepEqual(rows.map(r => r.outcome), ['approved', 'cleared', 'not_approved', 'paused_or_refused', 'total']);
+  assert.equal(rows.find(r => r.outcome === 'paused_or_refused').count, 6);
   const parts = rows.filter(r => r.outcome !== 'total').reduce((sum, r) => sum + r.count, 0);
   assert.equal(parts, rows.find(r => r.outcome === 'total').count);
   const desc = TABLES['outcomes.csv'].columns.find(c => c.name === 'outcome').description;
-  assert.match(desc, /public_charge/);
+  assert.match(desc, /paused_or_refused \(visa pause, denied, or refused as a public charge/);
+});
+
+test('the export stops when the combined outcome is small enough to point to a family', async () => {
+  const { checkOutcomes } = await lib();
+  const few = { ...API.outcomes, visa_pause: 2, denied: 1, public_charge: 1, total: 193 };
+  assert.throws(() => checkOutcomes(few), /paused_or_refused.*fewer than 5/s);
+  assert.doesNotThrow(() => checkOutcomes({ ...API.outcomes, visa_pause: 0, denied: 0, public_charge: 0, total: 189 }));
 });
 
 test('checkOutcomes refuses outcomes that do not add up to the total', async () => {
@@ -247,4 +255,54 @@ test('every official column has a type, a unit where it is a quantity, and its o
       if (rows[i].type === 'integer' && v !== '') assert.ok(Number.isInteger(Number(v)), `${file} ${rows[i].column}: ${v}`);
     });
   }
+});
+
+// ---------- One set of rules: the site and Zenodo state the same ones ----------
+const methods = () => import(path.join(ROOT, 'scripts/fair/methods.mjs'));
+const unescape = (s) => s.replace(/&(rsquo|#39);/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+
+test('the methodology page lists every live rule, in order, and no planned rule', async () => {
+  const { RULES, liveRules, METHODS_VERSION } = await methods();
+  const html = read('public/data/methodology.html');
+  const block = html.match(/<!-- fair:rules -->([\s\S]*?)<!-- \/fair:rules -->/)[1];
+  assert.deepEqual([...block.matchAll(/<li>(.*?)<\/li>/g)].map(m => unescape(m[1])), liveRules().map(r => r.plain));
+  assert.ok(block.includes(`Methods version ${METHODS_VERSION}`));
+  for (const r of RULES.filter(r => !r.live)) assert.ok(!unescape(html).includes(r.plain), r.id);
+});
+
+test('the methodology page discloses the imported records', async () => {
+  const { importNote } = await methods();
+  assert.ok(unescape(read('public/data/methodology.html')).includes(importNote(META)));
+});
+
+test('the methodology page does not call every long gap an error, or credit our 30-case rule to NCHS', () => {
+  assert.doesNotMatch(read('public/data/methodology.html'), /cap as entry errors|The 30-case mark comes from/);
+});
+
+test('the Zenodo README states the live rules, the import and the methods version', async () => {
+  const { RULES, liveRules, importNote, METHODS_VERSION } = await methods();
+  const tmp = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'avg-readme-'));
+  try {
+    const input = path.join(tmp, 'api.json');
+    fs.writeFileSync(input, JSON.stringify(API));
+    execFileSync(process.execPath, [path.join(ROOT, 'scripts/fair/export-dataset.mjs'),
+      '--input', input, '--out', tmp, '--version', 'test', '--no-zip'], { stdio: 'pipe' });
+    const readme = fs.readFileSync(path.join(tmp, 'avg-data-test/README.md'), 'utf8');
+    for (const r of liveRules()) assert.ok(readme.includes(r.technical), r.id);
+    for (const r of RULES.filter(r => !r.live)) assert.ok(!readme.includes(r.technical), r.id);
+    assert.ok(readme.includes(importNote(META)));
+    assert.ok(readme.includes(`Methods version ${METHODS_VERSION}`));
+    assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test('the export stops if the API does not report unaccounted members yet', async () => {
+  const { checkPhases } = await lib();
+  const row = (extra) => [{ key: 'dq_to_il', ...extra }];
+  assert.throws(() => checkPhases(row({})), /unaccounted/);
+  assert.doesNotThrow(() => checkPhases(row({ unaccounted: 0 })));
+});
+
+test('the methodology page does not guess why a letter is missing, or say most long gaps are mistakes', () => {
+  assert.doesNotMatch(read('public/data/methodology.html'), /probably not updated|because most are typing mistakes|Each step shows how many members are still waiting/);
 });

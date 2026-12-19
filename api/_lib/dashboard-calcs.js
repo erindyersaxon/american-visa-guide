@@ -34,7 +34,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('phases', {
     inputs: ['member_rows'],
     title: 'Wait at each step',
-    description: 'The same steps /api/data reports, from the same code (api/_lib/phases.js): median and middle-half range of days. Most steps use the last 180 days of starts, widened until at least 30 finished cases count. DQ to letter and letter to interview count back from the latest start that has finished, beginning with 90 days. Still waiting leaves out members who have reported a later step.',
+    description: 'The same steps /api/data reports, from the same code (api/_lib/phases.js): median and middle-half range of days. Most steps use the last 180 days of starts, widened until at least 30 finished cases count. DQ to letter and letter to interview count back from the latest start that has finished, beginning with 90 days. Still waiting leaves out members who have reported a later step. Unaccounted counts members in the DQ to letter window whose DQ date a letter has passed but who logged no letter or later step. Over limit counts gaps left out for being longer than the step\'s limit.',
     fn: (member_rows) => {
       const deduped = member_rows, standard = member_rows.filter(r => r.standard), now = new Date();
       const stage = Object.fromEntries(GROUPS.map(g => [g.key, g.label]));
@@ -42,6 +42,7 @@ export function registerCalcs(dash, d3) {
       return buildPhases({deduped, standard, intervals}, {now}).map((p, i) => ({
         step: i + 1, label: p.label.replace(' → ', ' to '), stage: stage[p.group],
         median_days: p.median, p25_days: p.p25, p75_days: p.p75, n: p.n, still_waiting: p.still_waiting,
+        unaccounted: p.unaccounted, over_limit: p.over_limit,
         window_days: p.window_days, window_end: intervals[p.key]?.window_end ?? null}));
     }
   });

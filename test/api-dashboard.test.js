@@ -101,6 +101,8 @@ test('regular drops and waits exclude transfers and expedites and use the shared
   const iv = londonIntervals({ deduped: rows, standard: rows, now: new Date() })
   const ph = a.phases.find(p => p.label === 'DQ to interview letter')
   assert.deepEqual([ph.n, ph.median_days, ph.still_waiting], [iv.dq_to_il.n, iv.dq_to_il.median, iv.dq_to_il.censored])
+  assert.equal(typeof ph.unaccounted, 'number')
+  assert.equal(ph.unaccounted, iv.dq_to_il.unaccounted)
   assert.deepEqual([ph.window_days, ph.window_end], [iv.dq_to_il.window_days, iv.dq_to_il.window_end])
 })
 

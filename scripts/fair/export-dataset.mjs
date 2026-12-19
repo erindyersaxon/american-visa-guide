@@ -23,9 +23,10 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
   TABLES, SMALL_CELL, buildTables, toCsv, dictionaryRows, DICTIONARY_COLUMNS,
-  citationText, dateRange, collectedRange, checkOutcomes,
+  citationText, dateRange, collectedRange, checkOutcomes, checkPhases,
 } from './lib.mjs'
 import { PHASES } from '../../api/_lib/phases.js'
+import { RULES, liveRules, importNote, METHODS_VERSION } from './methods.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const META = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/fair/metadata.json'), 'utf8'))
@@ -125,25 +126,31 @@ ${officialFiles}
 | \`interview\` | Consular interview at US Embassy London. |
 | \`passport_in_hand\` | Passport with the immigrant visa returned. |
 
+## Rules
+
+Methods version ${METHODS_VERSION}. The methodology page states the same rules in plain words.
+
+${liveRules().map(r => `- ${r.technical}`).join('\n')}
+
 ## Methods
 
-1. Members submit case dates through a web form on americanvisaguide.com. Since 12 December 2026 the data also includes London timelines that members posted in the [Track My Visa](https://trackmyvisa.com) Discord, where the form did not already have them. American Visa Guide read and coded those posts; [Track My Visa](https://trackmyvisa.com) did not supply or release this data. Only US Embassy London cases are used. A UK case counts as London unless the member's own posts name another embassy.
+1. Members submit case dates through a web form on americanvisaguide.com. Since 12 December 2026 the data also includes London timelines that members posted in the [Track My Visa](https://trackmyvisa.com) Discord, where the form did not already have them. American Visa Guide read and coded those posts; [Track My Visa](https://trackmyvisa.com) did not supply or release this data. ${importNote(META)} These counts are records, before we merge two people's reports of one case, so they are higher than the member count. Only US Embassy London cases are used. A UK case counts as London unless the member's own posts name another embassy.
 2. Submissions are de-duplicated by member: the most recent submission per member replaces earlier ones. Members are matched by username, so someone who submits under two names counts twice until a manual check finds it. When two people report one case, such as a petitioner and a beneficiary, the case is marked by hand and counts once, with gaps in the newer submission filled from the older.
 3. Past-only milestone dates later than the day of calculation are treated as entry errors and dropped.
 4. Expedited interviews are excluded from the waits for an interview letter, interview and medical, and from the interview letter batches. So are cases that moved to London from another embassy, because their wait belongs to the first embassy's queue.
-5. Intervals are counted in calendar days, date to date. Negative gaps are dropped. A same-day gap counts as 0 for ${PHASES.filter(p => p.sameDay).map(p => p.label).join(', ')}, and is dropped as an entry error elsewhere. Six steps also drop gaps above a plausibility cap, as entry errors: ${PHASES.filter(p => p.cap).map(p => `${p.label} (${p.cap} days)`).join(', ')}. The three intervals in \`intervals.csv\` have no cap.
+5. Intervals are counted in calendar days, date to date. Negative gaps are dropped. A same-day gap counts as 0 for ${PHASES.filter(p => p.sameDay).map(p => p.label).join(', ')}, and is dropped as an entry error elsewhere. Six steps also leave out gaps above a fixed limit, some of which are typing mistakes and some of which may be real. The rules above list the limits. The three intervals in \`intervals.csv\` have no limit.
 6. \`dq_to_il\` and \`il_to_interview\` depend on when London sends letters, which it does in batches with gaps of up to several months. Their window ends at the latest start date that has finished (\`window_end\`) and starts at 90 days. Every other step uses a window that ends on the export date and starts at 180 days. Both widen (to 180, 270, 365, 545, 730 days, then all time) until at least 30 completed cases fall inside. \`window_days\` reports the width used.
 7. \`il_to_interview\` measures to the interview date the letter gave. Steps that start or end at the interview itself (\`medical_to_interview\`, \`interview_to_passport\`) use the new date when the interview was rescheduled or repeated.
 8. Percentiles use linear interpolation, matching PostgreSQL \`percentile_cont\`.
-9. Statistics are withheld when n < 10 and flagged \`small_sample\` when n < 30. The n < 30 flag follows the minimum sample size in the US National Center for Health Statistics data presentation standards for proportions (Parker et al., 2017, Vital Health Stat 2(175)). The n < 10 floor is this project's own.
-10. Members still waiting are counted in \`still_waiting\` and \`censored\` and excluded from the medians. Medians of completed cases understate waits while a backlog is growing. Members with a DQ date that letters have already passed, but no letter recorded, are left out of the waiting counts: most have probably not updated their timeline.
+9. Statistics are withheld when n < 10 and flagged \`small_sample\` when n < 30. ${RULES.find(r => r.id === 'small-samples').technical} Reference: Parker et al., 2017, Vital Health Stat 2(175).
+10. Members still waiting are counted in \`still_waiting\` and \`censored\` and excluded from the medians. Medians of completed cases understate waits while a backlog is growing. Members with a DQ date that letters have already passed, but no letter recorded, are left out of the waiting counts and counted in \`unaccounted\` instead: we do not know whether they are still waiting.
 11. Letters arrive in batches, so waits within a batch are not independent. The data supports less precision than the case counts suggest.
 
 Full detail: ${META.methodology_url}
 
 ## Privacy
 
-This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
+This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
 
 ## License
 
@@ -208,6 +215,7 @@ async function main() {
 
   const api = await loadApi(opts)
   checkOutcomes(api.outcomes)
+  checkPhases(api.phases)
   const tables = buildTables(api, { exportedAt })
   const official = officialHeaders()
   const range = dateRange(tables)

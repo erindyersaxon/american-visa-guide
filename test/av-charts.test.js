@@ -240,3 +240,13 @@ test('the live dashboard and dated letters page describe the same regular batch 
   }
   assert.doesNotMatch(js, /next in line|Share the tracker saw/i);
 });
+
+test('the letter wait says how many members we cannot account for', () => {
+  const missing = /Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\. We don&#8217;t know if they are still waiting \(member-reported, as of 19 December 2026\)\./;
+  assert.match(read('data/wait-times.html'), missing);
+  assert.match(read('data/interview-letters.html'), missing);
+  const card = read('data/dashboard.html').match(/id="kpi-dqil">[\s\S]*?<\/div>\s*<div class="av-card av-kpi" id="kpi-i130"/)[0];
+  const cell = card.match(/<span[^>]*data-field="unaccounted"[^>]*>/)[0];
+  for (const a of ['data-source="phases"', 'data-where="label=DQ to interview letter"', 'data-unavailable="Unavailable"'])
+    assert.ok(cell.includes(a), a);
+});
