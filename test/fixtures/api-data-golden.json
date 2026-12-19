@@ -12,7 +12,8 @@
       "small_sample": false,
       "window_days": 180,
       "window_end": "2026-07-16",
-      "censored": 0
+      "censored": 0,
+      "unaccounted": 0
     },
     "il_to_interview": {
       "n": 33,

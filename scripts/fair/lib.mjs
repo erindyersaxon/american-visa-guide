@@ -48,6 +48,8 @@ export const TABLES = {
       col('label', 'string', 'Plain-language name of the step (start milestone → end milestone).'),
       ...STAT_COLS,
       col('still_waiting', 'integer', 'Members who started this step inside the window and have reported neither its end nor any later milestone. For dq_to_il: members whose DQ date is after window_end, the latest DQ date a letter has reached. Not counted in the statistics (right-censored). Blank for interview_to_passport.', 'cases'),
+      col('unaccounted', 'integer', 'dq_to_il only: members whose DQ date is inside the window and on or before window_end, with no letter or later step recorded. Their status is unknown. Not counted in the statistics.', 'cases'),
+      col('over_limit', 'integer', 'Members left out of the statistics because the gap is longer than this step\'s limit. Some may be real. Blank for steps with no limit.', 'cases'),
     ],
   },
   'intervals.csv': {
@@ -194,7 +196,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
 
   t['phases.csv'] = (api.phases || []).map(p => {
     const { p90_days, ...stats } = statRow(p) // phases carry no p90
-    return { phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting }
+    return { phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting, unaccounted: p.unaccounted ?? null, over_limit: p.over_limit ?? null }
   })
 
   t['intervals.csv'] = Object.entries(api.intervals || {}).map(([k, s]) => ({

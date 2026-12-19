@@ -227,3 +227,47 @@ test('a case two people reported counts once, with the newest answers and no bla
   assert.deepEqual([out[0].dq_date, out[0].medical, out[0].i130_rfe], ['2026-03-04', '2026-07-01', false]);
   assert.equal(rows[0].dq_date, null); // input untouched
 });
+
+// --- Who is missing ---
+const NO_LETTER = { interview_letter: null, medical: null, interview: null, next_interview: null, passport_from: null, passport_in_hand: null };
+const finished = () => Array.from({ length: 35 }, (_, i) => member(i, 250 + i));
+const lettersOf = async (rows) => (await load()).londonIntervals({ deduped: rows, standard: rows, now: NOW }).dq_to_il;
+
+test('unaccounted counts passed DQ dates with no letter', async () => {
+  const s = await lettersOf([...finished(), member(90, 260, NO_LETTER)]);
+  assert.deepEqual([s.n, s.unaccounted, s.censored], [35, 1, 0]);
+});
+
+test('a member who reported a later step is not unaccounted for', async () => {
+  const s = await lettersOf([...finished(), member(90, 260, { ...NO_LETTER, passport_in_hand: daysAgo(20) })]);
+  assert.equal(s.unaccounted, 0);
+});
+
+test('unaccounted covers only the window the figure uses', async () => {
+  const s = await lettersOf([...finished(), member(90, 340, NO_LETTER), member(91, 341, NO_LETTER), member(92, 240, NO_LETTER)]);
+  assert.equal(s.window_days, 90);
+  assert.equal(s.unaccounted, 1); // day 90 is in, day 91 is out
+  assert.equal(s.censored, 1); // after the latest DQ date a letter reached: still waiting
+});
+
+test('unaccounted is 0 when no letter exists', async () => {
+  assert.equal((await lettersOf([])).unaccounted, 0);
+  assert.equal((await lettersOf([member(1, 260, NO_LETTER)])).unaccounted, 0);
+});
+
+test('over_limit counts gaps past the cap, not on it', async () => {
+  const rows = Array.from({ length: 35 }, (_, i) => member(i, 300));
+  for (const [i, gap] of [[50, 90], [51, 91]]) {
+    const m = member(i, 300);
+    rows.push({ ...m, nvc_fees_paid: plus(m.nvc_welcome_letter, gap) });
+  }
+  const p = byKey(await build(rows));
+  assert.deepEqual([p.welcome_to_fees.n, p.welcome_to_fees.over_limit], [36, 1]);
+});
+
+test('steps with no cap have no over_limit, and only DQ to letter has unaccounted', async () => {
+  const p = byKey(await build(finished()));
+  assert.equal(p.dq_to_il.over_limit, null);
+  assert.equal(p.approval_to_welcome.unaccounted, null);
+  assert.equal(p.il_to_interview.unaccounted, null);
+});

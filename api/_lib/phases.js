@@ -108,7 +108,11 @@ export const londonIntervals = ({ deduped, standard, now = new Date() }) => {
   const since = (end, days) => (days == null ? -Infinity : dayOf(end) - days * 864e5)
   return {
     dq_to_il: { ...dq,
-      censored: standard.filter(r => r.dq_date && !r.interview_letter && !passed(r) && !r.interview && !laterThan('interview_letter', r)).length },
+      censored: standard.filter(r => r.dq_date && !r.interview_letter && !passed(r) && !r.interview && !laterThan('interview_letter', r)).length,
+      // Covered by a past batch, in the window, with nothing logged since. They
+      // may have a letter or still be waiting: we can't tell, so we publish them.
+      unaccounted: standard.filter(r => r.dq_date && !r.interview_letter && passed(r) && !r.interview && !laterThan('interview_letter', r) &&
+        dayOf(r.dq_date) >= since(dq.window_end, dq.window_days)).length },
     il_to_interview: { ...il,
       censored: standard.filter(r => r.interview_letter && !r.interview && !r.next_interview && !laterThan('next_interview', r) &&
         dayOf(r.interview_letter) >= since(il.window_end, il.window_days)).length },
@@ -138,7 +142,8 @@ export const withholdSmall = (counts) => {
 
 // Wait times by phase, in display order (spec §3). Phases whose numbers the
 // signature intervals already publish copy them, so a card and a headline
-// stat can never disagree. Caps drop impossible gaps (data-entry errors).
+// stat can never disagree. Caps leave out very long gaps. Most are typing
+// mistakes, but some may be real, so over_limit counts them.
 // sameDay steps can start and finish on one day (many members pay NVC's fees
 // the day the welcome letter arrives), so a gap of 0 counts. On the others a
 // gap of 0 is an entry error. Negative gaps never count.
@@ -184,7 +189,7 @@ const stillWaiting = (rows, from, to, windowDays, now) => {
 
 export const buildPhases = ({ deduped, standard, intervals }, { now = new Date() } = {}) =>
   PHASES.map(ph => {
-    let stats, waiting = null
+    let stats, waiting = null, overLimit = null
     if (ph.source === 'intervals') {
       stats = intervals[ph.key]
       // a labelled count (e.g. 'passport not reported') isn't about waiting: leave it out
@@ -196,13 +201,17 @@ export const buildPhases = ({ deduped, standard, intervals }, { now = new Date()
       const valid = r => {
         if (!r[ph.from] || !r[ph.to]) return false
         const d = gap(r)
-        return d !== null && d >= min && (ph.cap === null || d <= ph.cap)
+        return d !== null && d >= min && d <= ph.cap
       }
       stats = rollingWindow(rows, ph.from, gap, valid, now, WINDOWS, min)
       waiting = stillWaiting(rows, ph.from, ph.to, stats.window_days, now)
+      const cutoff = stats.window_days == null ? null : new Date(now.getTime() - stats.window_days * 864e5)
+      overLimit = rows.filter(r => r[ph.from] && r[ph.to] && gap(r) > ph.cap && (!cutoff || new Date(r[ph.from]) >= cutoff)).length
     }
     const out = { key: ph.key, group: ph.group, label: ph.label }
     for (const f of FIELDS) out[f] = stats ? stats[f] : null
     out.still_waiting = waiting
+    out.unaccounted = ph.key === 'dq_to_il' ? stats?.unaccounted ?? null : null
+    out.over_limit = overLimit
     return out
   })
