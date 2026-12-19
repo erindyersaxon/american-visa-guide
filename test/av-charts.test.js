@@ -255,7 +255,8 @@ test('the letter wait says how many members we cannot account for', () => {
 const fullSnap = (p) => JSON.parse(read(p).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const snapOf = (p) => fullSnap(p).data;
 const asOfWords = (p) => `Member-reported, as of ${longDay(fullSnap(p).as_of)}`;
-const words = (html) => html.replace(/<[^>]+>/g, '').replace(/&#8217;/g, '’').replace(/\s+/g, ' ');
+// The text between tags: from each '<' on, drop everything up to its '>'.
+const words = (html) => html.split('<').map((part, i) => (i ? part.slice(part.indexOf('>') + 1) : part)).join('').replace(/&#8217;/g, '’').replace(/\s+/g, ' ');
 const cardOf = (p, id) => read(p).match(new RegExp(`<div class="av-card" id="${id}">([\\s\\S]*?)<!-- /${id} -->`))[1];
 const longDay = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const BANNED = /confidence interval|kaplan|censored|bootstrap/i;
