@@ -30,7 +30,7 @@ The README lists who is left out and how duplicate submissions are handled.
 
 London sends interview letters in batches. One decision sets the date for many members, so members in one batch are not independent. Treating them as independent would make the margins too narrow.
 
-We count letters no more than 2 days apart as one batch. Batches are built from member reports, so a batch can be one person.
+Each letter dated no more than 2 days after the one before it joins the same batch. Batches are built from member reports, so a batch can be one person.
 
 ## Margins
 
@@ -51,18 +51,18 @@ ${list('interview date')}
 - Member:
 ${list('member')}
 
-\`method_checks.csv\` also gives \`drop_one_low\` and \`drop_one_high\`: the lowest and highest median after removing each group in turn. That check uses no random draws and no probability theory.
+\`method_checks.csv\` also gives \`drop_one_low\` and \`drop_one_high\`: the lowest and highest median after removing each group in turn, where there are at least 5 groups. That check uses no random draws and no probability theory.
 
 ## The letter wait curve
 
 \`letter_wait_curve.csv\` covers one step: documentarily qualified (DQ) to interview letter, by the quarter of the DQ date.
 
 - **Finished:** a member with a letter counts from the day it came. Cases where the letter is dated on or before the DQ date are left out as entry errors.
-- **Not finished:** a member with no letter logged counts as waiting until their last submission, then drops out of the calculation. For records loaded in bulk we do not know when the member last updated, so they drop out on the DQ date.
-- **Later step, no letter date:** the letter must have come by the first later step. These members drop out of the estimate on the DQ date. The band counts them as having a letter by that later step.
-- **Estimate:** one minus the Kaplan-Meier estimate. For each day *t* on which letters came, with *d* letters and *n* members not yet finished or dropped out, the share still without a letter is multiplied by (1 - *d*/*n*).
+- **Not finished:** a member with no letter logged counts as waiting until their last submission, then drops out of the calculation. That date is only used for entries made through our form. For records we loaded, and records with no source noted, the date can be the day we loaded them, so they drop out on the DQ date.
+- **Later step, no letter date:** we take the letter to have come by the first later step after DQ (medical, interview or passport). We do not know the day, so these members drop out of the Kaplan-Meier calculation on the DQ date. The band counts them as having a letter from that later step.
+- **Estimate:** one minus the Kaplan-Meier estimate. For each day *t* on which letters came, with *d* letters and *n* members not yet finished or dropped out, the share still without a letter is multiplied by (1 - *d*/*n*). Where the result is below \`band_low_pct\`, we use \`band_low_pct\`, because at least that share is known to have had a letter.
 - **Band:** \`band_low_pct\` assumes none of the members we cannot account for had a letter by that day. \`band_high_pct\` assumes all of them did.
-- **Margin:** as above, with whole letter batches redrawn, and members with no letter logged redrawn separately, one by one. An estimate of 0% or 100% has no margin, because this method would wrongly return no uncertainty.
+- **Margin:** as above, with whole letter batches redrawn, and members with no letter logged redrawn separately, one by one. An estimate of 0% or 100% has no margin, because this method would wrongly return no uncertainty. It is marked \`do_not_quote\`.
 - **What is left out:** quarters with fewer than 10 members, and days on which we can account for fewer than 80% of them.
 
 Points are every 10 days, because an exact day can be one member's wait.
@@ -86,7 +86,7 @@ Points are every 10 days, because an exact day can be one member's wait.
 
 ## References
 
-1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. Used for the \`do_not_quote\` limits, which it sets for proportions. We read its standards.
+1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. Used for the \`do_not_quote\` limits on members and width, which it sets for proportions. We read its standards.
 2. Kaplan and Meier (1958). *Journal of the American Statistical Association*, 53(282), 457-481. The curve. We checked the citation only.
 3. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. We read the abstract. It supports the approach, not the accuracy of our margins with few batches.
 4. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. We read the abstract. Its correction is for regression, so we do not use it.

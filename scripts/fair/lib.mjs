@@ -47,7 +47,7 @@ const GROUP_COLS = [
 
 const PCT = '%'
 const CURVE_FIGURES = [
-  col('share_pct', 'number', 'Estimated share of members with an interview letter by this day: one minus the Kaplan-Meier estimate.', PCT),
+  col('share_pct', 'number', 'Estimated share of members with an interview letter by this day: one minus the Kaplan-Meier estimate, and never below band_low_pct.', PCT),
   col('band_low_pct', 'number', 'Share if none of the members we cannot account for had a letter by this day.', PCT),
   col('band_high_pct', 'number', 'Share if all of the members we cannot account for had a letter by this day.', PCT),
   col('accounted_pct', 'number', 'Members whose status on this day is known. Days under 80% are left out.', PCT),
@@ -164,6 +164,7 @@ export const TABLES = {
       col('batches', 'integer', 'Letter batches those letters came in.', 'batches'),
       col('day', 'integer', 'Days after DQ, every 10 days to 120.', D),
       ...CURVE_FIGURES,
+      col('margin_approximate', 'boolean', 'true when fewer than 10 batches are behind the margin, so it may be too narrow. Blank when there is no margin.'),
       col('do_not_quote', 'boolean', 'true when the share is not reliable enough to quote as a figure. METHODS.md gives the limits.'),
     ],
   },
@@ -176,8 +177,8 @@ export const TABLES = {
       ...GROUP_COLS,
       col('margin_low', 'number', 'As margin_low_days in phases.csv.', D),
       col('margin_high', 'number', 'As margin_high_days in phases.csv.', D),
-      col('drop_one_low', 'number', 'Lowest median after removing each group in turn.', D),
-      col('drop_one_high', 'number', 'Highest median after removing each group in turn.', D),
+      col('drop_one_low', 'number', 'Lowest median after removing each group in turn. Blank when there are fewer than 5 groups.', D),
+      col('drop_one_high', 'number', 'Highest median after removing each group in turn. Blank as drop_one_low.', D),
       col('runs', 'integer', 'Random redraws behind the margin.', 'redraws'),
       col('seed', 'integer', 'Fixed starting point for the random draws, so the same records give the same margin.', 'none'),
     ],
@@ -291,7 +292,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
   t['letter_wait_curve.csv'] = (api.methods?.curve || []).flatMap(q => q.points.map(p => ({
     dq_quarter: q.quarter, members: q.members, letters: q.letters, batches: q.batches, day: p.day,
     share_pct: pct(p.share), band_low_pct: pct(p.band_low), band_high_pct: pct(p.band_high), accounted_pct: pct(p.accounted),
-    margin_low_pct: pct(p.margin_low), margin_high_pct: pct(p.margin_high), do_not_quote: p.do_not_quote,
+    margin_low_pct: pct(p.margin_low), margin_high_pct: pct(p.margin_high), margin_approximate: p.margin_low == null ? null : q.batches < 10, do_not_quote: p.do_not_quote,
   })))
 
   t['method_checks.csv'] = (api.phases || []).filter(p => !p.suppressed && margins[p.key]).map(p => {

@@ -41,7 +41,7 @@ export const RULES = [
     technical: 'Our own rule for waits: withhold under 10, flag under 30. The US National Center for Health Statistics suppresses proportions based on fewer than 30 cases (Parker et al., 2017), but sets no threshold for medians or percentiles.' },
   { id: 'percent-margin', live: DATASET,
     plain: "We don't quote a percentage when its margin is 30 points wide or more.",
-    technical: '`do_not_quote` is true when the interval is 30 points wide or more, or over 5 points and over 130% of the estimate (after Parker et al., 2017, which uses Clopper-Pearson intervals). It is also true with fewer than 5 groups, or when an estimate of 0% or 100% has a band 5 points wide or more.' },
+    technical: '`do_not_quote` is true when the interval is 30 points wide or more, or over 5 points and over 130% of the estimate (after Parker et al., 2017, which uses Clopper-Pearson intervals). It is also true with fewer than 30 members (the same report), with fewer than 5 groups, and for every estimate of 0% or 100%.' },
   { id: 'long-gaps', live: LIVE,
     plain: 'We leave out unusually long gaps. Some are typing mistakes and some may be real, so a wait could be a little longer than we show.',
     technical: `Six steps have a fixed limit: ${limits}. We cannot tell which gaps over a limit are entry errors and which are real, so leaving them out may bias a median down. \`over_limit\` in phases.csv counts them.` },

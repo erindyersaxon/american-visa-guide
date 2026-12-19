@@ -46,7 +46,7 @@ The margins can move by a day if the random number generator or row order differ
 | October to December 2025 | 55 | 0% | 13% | 94% | 98% |
 | January to March 2026 | 63 | 2% | 4% | 65% | 100% |
 
-`do_not_quote` is true for day 30 (first two quarters), day 60 (July to September 2025), and every day shown for January to March 2026.
+`do_not_quote` is true for day 30 (first two quarters), day 60 (July to September 2025), and every day shown for January to March 2026. The review later made this stricter: see the trial notes at the top of the design.
 
 ---
 

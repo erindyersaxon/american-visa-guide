@@ -315,19 +315,27 @@ const QUARTER = (n) => Array.from({ length: n }, (_, i) => ({ dq_date: '2026-01-
 const cohortOf = async (extra, n = 12) => (await load()).letterCurveCohorts([...QUARTER(n), ...extra])[0];
 
 test('a bulk-loaded record never counts its load date as waiting', async () => {
-  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-05-13T23:12:00Z', update_type: 'Historic import' }]);
-  assert.equal(c.quarter, '2026Q1');
-  assert.deepEqual((({ days, done, done_by }) => ({ days, done, done_by }))(c.cases.at(-1)), { days: 0, done: false, done_by: null });
+  // Discord records, and records with no type, may not come from the form either.
+  for (const update_type of ['Historic import', 'Discord import', null, undefined]) {
+    const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-05-13T23:12:00Z', update_type }]);
+    assert.equal(c.quarter, '2026Q1');
+    assert.deepEqual((({ days, done, done_by }) => ({ days, done, done_by }))(c.cases.at(-1)), { days: 0, done: false, done_by: null }, update_type);
+  }
 });
 
 test('a form member with no letter was waiting until they last updated', async () => {
-  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-03-03T10:00:00Z' }]);
+  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-03-03T10:00:00Z', update_type: '["NVC milestones"]' }]);
   assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done_by], [30, null]);
 });
 
 test('a missing letter date with a later step is bounded by the first later step', async () => {
   const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-09-01T10:00:00Z', medical: '2026-04-02', next_interview: '2026-04-20' }]);
   assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done, c.cases.at(-1).done_by], [0, false, 60]);
+});
+
+test('a later step dated on or before DQ proves nothing', async () => {
+  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-03-03T10:00:00Z', update_type: 'NVC milestones', medical: '2026-01-20' }]);
+  assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done_by], [30, null]);
 });
 
 test('a letter on or before the DQ date, and a quarter under 10 members, are left out', async () => {

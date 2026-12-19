@@ -71,10 +71,26 @@ test('one group gives no margin and no group check', async () => {
   assert.equal(medianMargin([], FAST).groups, 0);
 });
 
+test('no group check under 5 groups, because it could be one batch or one member', async () => {
+  const { medianMargin } = await load();
+  for (const g of [2, 3, 4]) {
+    const m = medianMargin(grouped(g), FAST);
+    assert.deepEqual([m.drop_low, m.drop_high], [null, null], `${g} groups`);
+  }
+});
+
+test('the share and its margin never fall below what later steps prove', async () => {
+  const { waitCurve } = await load();
+  const c = cases([[10, 1], [20, 1], ...[80, 81, 82, 83, 84, 85].map(d => [d, 1]), [0, 0, 'm1', 15], [0, 0, 'm2', 16]]);
+  const points = waitCurve(c, [10, 20, 30, 80, 90], FAST);
+  assert.equal(points[2].share, 0.4); // 4 of 10 are known to have had a letter by day 30
+  for (const p of points) assert.ok(p.band_low <= p.share && p.share <= p.band_high + 1e-12, `day ${p.day}`);
+});
+
 test('the group check is the lowest and highest median with one group removed', async () => {
   const { medianMargin } = await load();
-  const m = medianMargin([{ days: 10, group: 'a' }, { days: 20, group: 'b' }, { days: 40, group: 'c' }], FAST);
-  assert.deepEqual([m.drop_low, m.drop_high], [15, 30]);
+  const m = medianMargin([10, 20, 40, 50, 90].map((days, i) => ({ days, group: `g${i}` })), FAST);
+  assert.deepEqual([m.drop_low, m.drop_high], [30, 45]);
 });
 
 test('members in one group move together, so grouping widens the margin', async () => {
@@ -86,15 +102,17 @@ test('members in one group move together, so grouping widens the margin', async 
 
 test('which points may be quoted', async () => {
   const { doNotQuote } = await load();
-  const q = (share, margin_low, margin_high, band_low = share, band_high = share, groups = 7) =>
-    doNotQuote({ share, margin_low, margin_high, band_low, band_high, groups });
+  const q = (share, margin_low, margin_high, { groups = 7, members = 50 } = {}) =>
+    doNotQuote({ share, margin_low, margin_high, groups, members });
   assert.equal(q(0.8, 0.6, 0.9), true); // 30 points wide
   assert.equal(q(0.87, 0.6, 0.89), false);
   assert.equal(q(0.04, 0, 0.1), true); // over 130% of the share
   assert.equal(q(0.02, 0.02, 0.06), false); // 5 points or less
-  assert.equal(q(1, null, null, 0.89, 1), true);
-  assert.equal(q(0, null, null, 0, 0.02), false);
-  assert.equal(q(0.5, 0.45, 0.55, 0.5, 0.5, 4), true);
+  assert.equal(q(1, null, null), true); // 0% and 100% have no margin
+  assert.equal(q(0, null, null), true);
+  assert.equal(q(0.5, 0.45, 0.55, { groups: 4 }), true);
+  assert.equal(q(0.5, 0.45, 0.55, { members: 29 }), true);
+  assert.equal(q(0.5, 0.45, 0.55, { members: 30 }), false);
 });
 
 test('curve matches a published table with ties and drop-outs at every week', async () => {

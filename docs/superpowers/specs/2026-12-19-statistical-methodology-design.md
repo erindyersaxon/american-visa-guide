@@ -7,8 +7,10 @@ Status: approved by Erin on 19 December 2026. PR 1 is live (PR 468).
 
 - **The margin for the 86 days is 69 to 96 days, not 71 to 97.** Removing any one batch gives 76 to 92.5. The first figure came from a calculation that included the 7 members with no letter logged. The published 86 days covers only the 57 who finished, so its margin must too.
 - **The curve was recalculated** without the load dates. By day 90, the January to March 2026 share is 65% (63 members), with a band of 56 to 70% and a margin of 31 to 98%. It still can't be quoted.
-- **A share of 100% can look certain when it isn't.** By day 120 that group shows 100%, but the band is 89 to 100%. So 0% and 100% are also marked "do not quote" when the band is 5 points wide or more.
+- **A share of 100% can look certain when it isn't.** By day 120 that group shows 100%, but the band is 89 to 100%. So 0% and 100% are always marked "do not quote", because they have no margin.
 - **The old workbook's submission times are not needed.** Using them moves the day 90 share from 65% to 64%. So the database does not change, and the first submission dates from Fillout are not copied.
+- **Changed after the PR 2 review:** a percentage from fewer than 30 members is marked "do not quote", which rules out the whole April to June 2025 group (28 members). The curve never falls below the share that later steps prove. The batch check needs 5 groups, so it can't show one batch or one member. Only form entries count as proof that a member was still waiting on the day they submitted.
+
 Figures: test calculations on 19 December 2026. The build must recalculate them.
 
 ## The idea in plain words

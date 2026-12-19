@@ -328,8 +328,8 @@ test('phases.csv gives each margin, and none where the median is withheld', asyn
 test('letter_wait_curve.csv gives percentages, the band, the margin and whether to quote', async () => {
   const { buildTables } = await lib();
   assert.deepEqual(buildTables(API)['letter_wait_curve.csv'], [
-    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 90, share_pct: 65, band_low_pct: 55.6, band_high_pct: 69.8, accounted_pct: 85.7, margin_low_pct: 30, margin_high_pct: 98, do_not_quote: true },
-    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 120, share_pct: 100, band_low_pct: 88.9, band_high_pct: 100, accounted_pct: 88.9, margin_low_pct: null, margin_high_pct: null, do_not_quote: true },
+    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 90, share_pct: 65, band_low_pct: 55.6, band_high_pct: 69.8, accounted_pct: 85.7, margin_low_pct: 30, margin_high_pct: 98, margin_approximate: true, do_not_quote: true },
+    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 120, share_pct: 100, band_low_pct: 88.9, band_high_pct: 100, accounted_pct: 88.9, margin_low_pct: null, margin_high_pct: null, margin_approximate: null, do_not_quote: true },
   ]);
 });
 

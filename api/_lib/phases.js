@@ -221,8 +221,9 @@ export const phaseCases = ({ deduped, standard, intervals, phases, now = new Dat
 
 // DQ to interview letter by quarter of DQ, for the wait curve: finished and
 // unfinished members. With no letter logged, a member counts as waiting until
-// the last day we know of. For a bulk-loaded record that is the DQ date, since
-// its submitted_at is the day we loaded it.
+// the last day we know of. Only a form entry's submitted_at says that. For a
+// record we loaded, or one with no type, it can be the day we loaded it, so the
+// last known day is the DQ date.
 const CURVE_MIN = 10
 export const letterCurveCohorts = (standard) => {
   const keys = batchKeys(standard)
@@ -234,11 +235,11 @@ export const letterCurveCohorts = (standard) => {
     const [y, m] = String(r.dq_date).split('-')
     const quarter = `${y}Q${Math.ceil(+m / 3)}`
     const later = ['medical', 'interview', 'next_interview', 'passport_in_hand'].map(f => r[f]).filter(Boolean)
-      .map(d => daysBetween(r.dq_date, d))
-    const known = later.length || r.update_type === 'Historic import' ? 0 : Math.max(0, daysBetween(r.dq_date, r.submitted_at) ?? 0)
+      .map(d => daysBetween(r.dq_date, d)).filter(d => d > 0)
+    const known = later.length || !r.update_type || /import/i.test(r.update_type) ? 0 : Math.max(0, daysBetween(r.dq_date, r.submitted_at) ?? 0)
     const c = days !== null
       ? { days, done: true, group: keys.get(r), done_by: null }
-      : { days: known, done: false, group: null, done_by: later.length ? Math.max(0, Math.min(...later)) : null }
+      : { days: known, done: false, group: null, done_by: later.length ? Math.min(...later) : null }
     quarters.set(quarter, [...(quarters.get(quarter) || []), c])
   }
   return [...quarters].sort(([a], [b]) => (a < b ? -1 : 1))
