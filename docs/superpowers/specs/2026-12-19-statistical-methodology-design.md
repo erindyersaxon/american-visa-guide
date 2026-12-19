@@ -1,7 +1,7 @@
 # One statistical standard for the site and Zenodo: design
 
 Date: 19 December 2026
-Status: draft, waiting for Erin's approval. Nothing here is built.
+Status: approved by Erin on 19 December 2026. Nothing here is built yet.
 Figures: test calculations on 19 December 2026. The build must recalculate them.
 
 ## The idea in plain words
