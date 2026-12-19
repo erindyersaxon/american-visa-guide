@@ -35,10 +35,12 @@
      Erin set it on 10 December 2026: two letters reported on 7 December
      are too few to show which DQ dates the drop reached, and re-interviews
      and other backlogs make the next drop impossible to estimate. Set HOLD
-     to null to go back to the window states. */
+     to null to go back to the window states. On 19 December 2026 the note
+     added that one of the two letters went to a case transferred from
+     another embassy; /api/data leaves that case out of the drops. */
   const HOLD = {
     from: '2026-12-07',
-    note: 'Two applicants reported London interview letters sent on 7 December 2026.',
+    note: 'Two applicants reported London interview letters sent on 7 December 2026. One went to a case transferred from another embassy.',
   };
   const NO_ESTIMATE = "We can't estimate the next drop yet.";
 
@@ -50,7 +52,7 @@
       if (n <= 7) return { lead: 'New interview letters went out on ' + long(lastDate) + '.', rest: NO_ESTIMATE };
       return { lead: NO_ESTIMATE, rest: 'London last sent letters on ' + long(lastDate) + ', ' + n + (n === 1 ? ' day ago.' : ' days ago.') };
     }
-    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The drop before that was on ' + long(lastDate) + '.' : '') };
+    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The last regular drop was on ' + long(lastDate) + '.' : '') };
   }
 
   function statusLine(drops, stats, today, hold) {

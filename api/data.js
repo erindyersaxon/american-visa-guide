@@ -128,8 +128,15 @@ export default async function handler(req, res) {
   // approved 10-08, passport 10-15) as 71 days instead of 7.
   for (const r of deduped) r.passport_from = r.next_interview = nextInterview(r)
 
-  // Standard cases only (exclude expedited for wait time calcs)
-  const standard = deduped.filter(r => !r.interview_expedited)
+  // Cases that moved to London from another embassy. Their DQ date and wait
+  // belong to the first post's queue, so they count as members but never as
+  // a London drop or a London wait. Row 414: DQ February 2025 at Casablanca,
+  // moved to London August 2026, letter 7 December 2026 (CLINIC v. Rubio
+  // update, Step 2). Add a row here only when its notes record the transfer.
+  const TRANSFERRED_IN = new Set([414])
+
+  // Standard cases only: no expedites, no transfers, for wait times and drops
+  const standard = deduped.filter(r => !r.interview_expedited && !TRANSFERRED_IN.has(r.id))
 
   // --- Compute wait times ---
   const dqToIL = standard
