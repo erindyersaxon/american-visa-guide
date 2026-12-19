@@ -21,7 +21,7 @@ const API = {
   trends: { dq_to_il: { all_time: { avg: 66, median: 68, n: 182 }, last_1m: { avg: null, median: null, n: 2 } } },
   outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, public_charge: 1, total: 195, approval_pct: 95 },
   stage_counts: { dq: 205 },
-  il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
+  il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, median_wait: 96, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
   awaiting_il: { months: [{ month: '2026-08', count: 3, dq_from: '2026-08-06', dq_to: '2026-08-24' }] },
   il_to_interview_lookup: [{ il_month: '2026-07', interview_month: '2026-09' }],
   state_distribution: { California: 18, Wyoming: 1 },
@@ -33,10 +33,7 @@ const API = {
     margins: {
       approval_to_welcome: { groups: 40, low: 4.25, high: 6, approximate: false, drop_low: 5, drop_high: 5 },
       il_to_medical: { groups: 6, low: 30, high: 50, approximate: true, drop_low: 32, drop_high: 47 },
-    },
-    curve: [{ quarter: '2026Q1', members: 63, letters: 54, batches: 6, points: [
-      { day: 90, share: 0.65049, band_low: 0.5556, band_high: 0.6984, accounted: 0.8571, margin_low: 0.3, margin_high: 0.98, do_not_quote: true },
-      { day: 120, share: 1, band_low: 0.8889, band_high: 1, accounted: 0.8889, margin_low: null, margin_high: null, do_not_quote: true }] }] },
+    } },
   latest_interview: '2026-10-13',
   this_week: { approved: [{ name: 'zz_member_handle', date: '2026-11-28' }], interviews: [] },
 };
@@ -317,21 +314,13 @@ test('the methodology page does not guess why a letter is missing, or say most l
   assert.doesNotMatch(read('public/data/methodology.html'), /probably not updated|because most are typing mistakes|Each step shows how many members are still waiting/);
 });
 
-// ---------- Margins, the curve and the checks ----------
+// ---------- Margins and the checks ----------
 test('phases.csv gives each margin, and none where the median is withheld', async () => {
   const { buildTables } = await lib();
   const [a, b] = buildTables(API)['phases.csv'];
   const pick = (r) => [r.margin_low_days, r.margin_high_days, r.groups, r.group_type, r.margin_approximate];
   assert.deepEqual(pick(a), [4.3, 6, 40, 'member', false]);
   assert.deepEqual(pick(b), [null, null, 6, 'letter batch', null]);
-});
-
-test('letter_wait_curve.csv gives percentages, the band, the margin and whether to quote', async () => {
-  const { buildTables } = await lib();
-  assert.deepEqual(buildTables(API)['letter_wait_curve.csv'], [
-    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 90, share_pct: 65, band_low_pct: 55.6, band_high_pct: 69.8, accounted_pct: 85.7, margin_low_pct: 30, margin_high_pct: 98, margin_approximate: true, do_not_quote: true },
-    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 120, share_pct: 100, band_low_pct: 88.9, band_high_pct: 100, accounted_pct: 88.9, margin_low_pct: null, margin_high_pct: null, margin_approximate: null, do_not_quote: true },
-  ]);
 });
 
 test('method_checks.csv gives the group check for published medians only, and names no batch or date', async () => {
@@ -341,12 +330,13 @@ test('method_checks.csv gives the group check for published medians only, and na
   ]);
 });
 
-test('the export stops if the API does not report margins and the curve yet', async () => {
+test('the export stops if the API does not report margins or the wait at each drop yet', async () => {
   const { checkMethods } = await lib();
   assert.doesNotThrow(() => checkMethods(API));
   assert.throws(() => checkMethods({ ...API, methods: undefined }), /Deploy the current api\/ code, then export/);
   assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, margins: {} } }), /approval_to_welcome/);
-  assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, curve: undefined } }), /Deploy the current/);
+  const [{ median_wait, ...old }] = API.il_schedule.recent_drops;
+  assert.throws(() => checkMethods({ ...API, il_schedule: { recent_drops: [old] } }), /Deploy the current/);
 });
 
 test('the export asks the API for the margins, whatever address it is given', async () => {
@@ -361,4 +351,12 @@ test('backtest.csv gives the result in one row, and an API without it stops the 
   assert.deepEqual(buildTables({ ...API, methods: { ...API.methods, backtest: null } })['backtest.csv'], []);
   assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, backtest: undefined } }), /Deploy the current/);
   assert.doesNotThrow(() => checkMethods({ ...API, methods: { ...API.methods, backtest: null } }));
+});
+
+test('interview_letter_drops.csv gives the middle wait from 10 members or more, and no share with a letter by day', async () => {
+  const { buildTables, TABLES } = await lib();
+  const drop = (il_count, median_wait) => ({ ...API.il_schedule.recent_drops[0], il_count, median_wait });
+  const t = buildTables({ ...API, il_schedule: { recent_drops: [drop(10, 70.5), drop(9, 96), drop(3, null)] } });
+  assert.deepEqual(t['interview_letter_drops.csv'].map(r => r.median_wait_days), [70.5, null, null]);
+  assert.ok(!('letter_wait_curve.csv' in TABLES) && !('letter_wait_curve.csv' in t));
 });

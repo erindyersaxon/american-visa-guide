@@ -225,44 +225,23 @@ export const phaseCases = ({ deduped, standard, intervals, phases, now = new Dat
   }))
 }
 
-// DQ to interview letter by quarter of DQ, for the wait curve: finished and
-// unfinished members. With no letter logged, a member counts as waiting until
-// the last day we know of. Only a form entry's submitted_at says that. For a
-// record we loaded, or one with no type, it can be the day we loaded it, so the
-// last known day is the DQ date.
-const CURVE_MIN = 10
-export const letterCurveCohorts = (standard) => {
-  const keys = batchKeys(standard)
-  const quarters = new Map()
-  for (const r of standard) {
-    if (!r.dq_date) continue
-    const days = daysBetween(r.dq_date, r.interview_letter)
-    if (days !== null && days < 1) continue
-    const [y, m] = String(r.dq_date).split('-')
-    const quarter = `${y}Q${Math.ceil(+m / 3)}`
-    const later = ['medical', 'interview', 'next_interview', 'passport_in_hand'].map(f => r[f]).filter(Boolean)
-      .map(d => daysBetween(r.dq_date, d)).filter(d => d > 0)
-    const known = later.length || !r.update_type || /import/i.test(r.update_type) ? 0 : Math.max(0, daysBetween(r.dq_date, r.submitted_at) ?? 0)
-    const c = days !== null
-      ? { days, done: true, group: keys.get(r), done_by: null }
-      : { days: known, done: false, group: null, done_by: later.length ? Math.min(...later) : null }
-    quarters.set(quarter, [...(quarters.get(quarter) || []), c])
-  }
-  return [...quarters].sort(([a], [b]) => (a < b ? -1 : 1))
-    .filter(([, cases]) => cases.length >= CURVE_MIN).map(([quarter, cases]) => ({ quarter, cases }))
+// The middle wait from DQ to letter in one batch, null under 5 members.
+const BATCH_MIN = 5
+export const batchWait = (batch) => {
+  const waits = batch.map(r => daysBetween(r.dq_date, r.interview_letter)).filter(d => d !== null && d > 0)
+  return waits.length < BATCH_MIN ? null : middle(waits)
 }
 
 // How the DQ to letter median has done. For each letter batch, rebuild the
 // median from letters sent before it, as the site would have shown it the day
 // before, and compare it with the batch's own median. Within a day is the same.
-const BACKTEST_BATCH = 5
 const BACKTEST_PRIOR = 10
 const BACKTEST_MIN = 5
 export const letterBacktest = (standard) => {
   const wait = r => daysBetween(r.dq_date, r.interview_letter)
   const batches = letterBatches(standard.filter(r => r.dq_date && r.interview_letter && wait(r) > 0))
   const results = batches.flatMap((batch, i) => {
-    if (batch.length < BACKTEST_BATCH) return []
+    if (batch.length < BATCH_MIN) return []
     const said = batchWindow(batches.slice(0, i).flat(), 'dq_date', 'interview_letter')
     if (said.n < BACKTEST_PRIOR) return []
     const waits = batch.map(wait)

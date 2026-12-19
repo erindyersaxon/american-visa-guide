@@ -166,3 +166,11 @@ test('the dashboard gives no margin from fewer than 10 members', async () => {
   const { out } = runCalcs({ members: toMembers(rows), ...officialDatasets([]) })
   assert.deepEqual([out.letter_margin[0].low, out.letter_margin[0].high], [null, null])
 })
+
+test('each letter drop gives its middle wait, from at least 5 members', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const rows = [60, 62, 64, 70, 75].map((w, i) => row({ id: i + 1, username_raw: 'm' + i, dq_date: new Date(Date.UTC(2026, 3, 1 - w)).toISOString().slice(0, 10), interview_letter: '2026-04-01T15:00:00Z', interview: null }))
+  const waits = (r) => runCalcs({ members: toMembers(r), ...officialDatasets([]) }).out.il_drops.map(d => d.median_wait)
+  assert.deepEqual(waits(rows), [64])
+  assert.deepEqual(waits(rows.slice(1)), [null])
+})

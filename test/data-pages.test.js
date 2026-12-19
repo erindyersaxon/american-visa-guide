@@ -259,7 +259,7 @@ test('critique: interview letters are named the same way across the section', ()
 
 test('critique: section headings use sentence case and the menu\'s words', () => {
   const heads = (f) => [...read(f).matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1].trim());
-  assert.deepEqual(heads('data/interview-letters.html'), ['Interview letter history', 'How quickly letters came after DQ', 'Interview letters and missing updates']);
+  assert.deepEqual(heads('data/interview-letters.html'), ['Interview letter history', 'Interview letters and missing updates']);
   assert.deepEqual(heads('data/wait-times.html'), ['Where each stage stands', 'Wait times by phase', 'Timeline calculator']);
   assert.deepEqual(heads('data/interviews.html'), ['Interview outcomes', 'Passport return times', 'Where members entered the US', 'Green card and SSN after you arrive']);
   assert.match(read('data/wait-times.html'), />DQ to interview</);

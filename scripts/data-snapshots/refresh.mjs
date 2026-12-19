@@ -18,7 +18,7 @@
     node scripts/data-snapshots/refresh.mjs --from payload.json --methods methods.json # use saved payloads
     node scripts/data-snapshots/refresh.mjs --check             # report, write nothing
 
-  Margins, the track record and the letter curve come from
+  Margins and the track record come from
   /api/data?methods=1. The refresh stops if the two responses differ in date
   or medians, so a page does not mix two sets of figures.
 
@@ -53,11 +53,7 @@ export function idsFor(html) {
 }
 
 // /api/data?methods=1 as the rows the pages draw. Days are whole, rounded
-// outwards. The curve's low and high take in both chance and the members we
-// can't account for, and it leaves out groups under 30 members.
-const CURVE_MIN = 30;
-const QUARTERS = ['January to March', 'April to June', 'July to September', 'October to December'];
-const pct = (v) => Math.round(v * 100);
+// outwards.
 export function methodRows({ phases, methods }) {
   return {
     step_margins: phases.map((p) => {
@@ -67,10 +63,6 @@ export function methodRows({ phases, methods }) {
         groups: m.groups, group_type: groupType(p.key), approximate: m.approximate };
     }),
     letter_backtest: methods.backtest ? [methods.backtest] : [],
-    letter_curve: methods.curve.filter((q) => q.members >= CURVE_MIN).flatMap((q) => q.points.map((p) => ({
-      quarter: `${QUARTERS[q.quarter.slice(5) - 1]} ${q.quarter.slice(0, 4)}`, members: q.members, letters: q.letters, day: p.day, share: pct(p.share),
-      low: pct(Math.min(p.band_low, p.margin_low ?? 1)), high: pct(Math.max(p.band_high, p.margin_high ?? 0)), quote: !p.do_not_quote,
-    }))),
   };
 }
 
@@ -90,6 +82,8 @@ export function snapshotFor(html, payload) {
   for (const id of idsFor(html)) {
     if (!(id in payload.data)) throw new Error(`payload has no "${id}"`);
     data[id] = payload.data[id];
+    // An API from before the field was added would leave the chart empty.
+    if (id === 'il_drops' && data[id].some((d) => d.median_wait === undefined)) throw new Error('il_drops has no median_wait yet: deploy the current version first');
   }
   return { as_of: asOf, data };
 }

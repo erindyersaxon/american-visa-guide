@@ -14,8 +14,8 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBacktest, letterBatches, letterCurveCohorts, phaseCases } from './_lib/phases.js'
-import { BOOT, medianMargin, waitCurve } from './_lib/uncertainty.js'
+import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBacktest, letterBatches, batchWait, phaseCases } from './_lib/phases.js'
+import { BOOT, medianMargin } from './_lib/uncertainty.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
@@ -400,7 +400,7 @@ export default async function handler(req, res) {
     const iv_to    = ivDates.length ? ivDates[ivDates.length - 1] : null
     const iv_count = ivDates.length
 
-    return { date, time, gap, dq_from, dq_to, dq_days, il_count, iv_from, iv_to, iv_count }
+    return { date, time, gap, dq_from, dq_to, dq_days, il_count, median_wait: batchWait(cluster.members), iv_from, iv_to, iv_count }
   })
 
   // Include all clusters with at least 1 member: the clustering logic (2-day
@@ -598,20 +598,14 @@ export default async function handler(req, res) {
     if (state) stateCounts[state] = (stateCounts[state] || 0) + 1
   }
   const states = withholdSmall(stateCounts)
-  // Margins and the letter wait curve, for the Zenodo export only. Pages never
+  // Margins and the check of past figures. Pages never
   // ask for them, so a page load doesn't pay for the 5,000 redraws.
   let methods
   if (req.query?.methods === '1') {
-    const days = Array.from({ length: 12 }, (_, i) => (i + 1) * 10)
     methods = {
       as_of: new Date().toISOString().slice(0, 10), ...BOOT,
       margins: Object.fromEntries(Object.entries(phaseCases({ deduped, standard, intervals, phases }))
         .map(([key, cases]) => [key, medianMargin(cases)])),
-      curve: letterCurveCohorts(standard).map(({ quarter, cases }) => {
-        const done = cases.filter(c => c.done)
-        return { quarter, members: cases.length, letters: done.length, batches: new Set(done.map(c => c.group)).size,
-          points: waitCurve(cases, days).filter(p => p.accounted >= 0.8) }
-      }),
       backtest: letterBacktest(standard),
     }
   }

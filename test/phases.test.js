@@ -311,39 +311,6 @@ test('margins group members by what set their date', async () => {
   assert.deepEqual(['dq_to_il', 'interview_to_passport', 'docs_to_dq'].map(P.groupType), ['letter batch', 'interview date', 'member']);
 });
 
-const QUARTER = (n) => Array.from({ length: n }, (_, i) => ({ dq_date: '2026-01-10', interview_letter: plus('2026-01-10', 40 + i), submitted_at: '2026-09-01T10:00:00Z' }));
-const cohortOf = async (extra, n = 12) => (await load()).letterCurveCohorts([...QUARTER(n), ...extra])[0];
-
-test('a bulk-loaded record never counts its load date as waiting', async () => {
-  // Discord records, and records with no type, may not come from the form either.
-  for (const update_type of ['Historic import', 'Discord import', null, undefined]) {
-    const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-05-13T23:12:00Z', update_type }]);
-    assert.equal(c.quarter, '2026Q1');
-    assert.deepEqual((({ days, done, done_by }) => ({ days, done, done_by }))(c.cases.at(-1)), { days: 0, done: false, done_by: null }, update_type);
-  }
-});
-
-test('a form member with no letter was waiting until they last updated', async () => {
-  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-03-03T10:00:00Z', update_type: '["NVC milestones"]' }]);
-  assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done_by], [30, null]);
-});
-
-test('a missing letter date with a later step is bounded by the first later step', async () => {
-  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-09-01T10:00:00Z', medical: '2026-04-02', next_interview: '2026-04-20' }]);
-  assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done, c.cases.at(-1).done_by], [0, false, 60]);
-});
-
-test('a later step dated on or before DQ proves nothing', async () => {
-  const c = await cohortOf([{ dq_date: '2026-02-01', submitted_at: '2026-03-03T10:00:00Z', update_type: 'NVC milestones', medical: '2026-01-20' }]);
-  assert.deepEqual([c.cases.at(-1).days, c.cases.at(-1).done_by], [30, null]);
-});
-
-test('a letter on or before the DQ date, and a quarter under 10 members, are left out', async () => {
-  const { letterCurveCohorts } = await load();
-  assert.equal((await cohortOf([{ dq_date: '2026-02-01', interview_letter: '2026-02-01' }])).cases.length, 12);
-  assert.deepEqual(letterCurveCohorts(QUARTER(9)), []);
-});
-
 // --- Past letter estimates against what happened ---
 // One batch a month; everyone in batch b waited wait(b) days.
 const BATCH_DAY = (b) => new Date(Date.UTC(2025, b, 10)).toISOString().slice(0, 10);
@@ -389,4 +356,14 @@ test('a batch within a day of the earlier figure counts as the same', async () =
   // The last batch's median is 40.5.
   const r = letterBacktest(batchRows(10, () => 40).map(r => r.id >= 57 ? { ...r, dq_date: plus(r.dq_date, -1) } : r));
   assert.deepEqual([r.longer, r.same], [0, 8]);
+});
+
+test('a batch gives its middle wait, and none from fewer than 5 members', async () => {
+  const { batchWait } = await load();
+  const rows = (waits) => waits.map(w => ({ dq_date: '2026-01-10', interview_letter: plus('2026-01-10', w) }));
+  assert.equal(batchWait(rows([70, 72, 76, 90, 91])), 76);
+  assert.equal(batchWait(rows([70, 71, 72, 73, 74, 75])), 72.5);
+  assert.equal(batchWait(rows([70, 72, 76, 90])), null);
+  // A letter dated on or before DQ is an entry error, as in the letter wait.
+  assert.equal(batchWait(rows([0, 70, 72, 76, 90])), null);
 });

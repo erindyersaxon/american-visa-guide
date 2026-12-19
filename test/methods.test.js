@@ -8,10 +8,10 @@ const ROOT = path.join(__dirname, '..');
 const methods = () => import(path.join(ROOT, 'scripts/fair/methods.mjs'));
 const META = require('../scripts/fair/metadata.json');
 
-test('12 rules in order, all live on the site and in the dataset', async () => {
+test('11 rules in order, all live on the site and in the dataset', async () => {
   const { RULES, liveRules, METHODS_VERSION } = await methods();
-  assert.deepEqual(RULES.map(r => r.id), ['evidence', 'members-only', 'median', 'margin', 'missing', 'curve',
-    'small-samples', 'percent-margin', 'long-gaps', 'changes-in-waits', 'backtest', 'versions']);
+  assert.deepEqual(RULES.map(r => r.id), ['evidence', 'members-only', 'median', 'margin', 'missing', 'drop-wait',
+    'small-samples', 'long-gaps', 'changes-in-waits', 'backtest', 'versions']);
   const planned = (where) => RULES.filter(r => !liveRules(where).includes(r)).map(r => r.id);
   assert.deepEqual(planned('site'), []);
   assert.deepEqual(planned('dataset'), []);
@@ -67,8 +67,8 @@ test('METHODS.md states every dataset rule, the calculations, the weaknesses and
   assert.ok(doc.includes(importNote(META)));
   assert.match(doc, /5,000/);
   assert.match(doc, /20261219/);
-  for (const name of ['Parker', 'Kaplan', 'Field', 'Cameron']) assert.match(doc, new RegExp(name));
-  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'The letter wait curve', 'Past figures against what happened', 'What we have checked', 'Known weaknesses', 'References'])
+  for (const name of ['Parker', 'Field', 'Cameron']) assert.match(doc, new RegExp(name));
+  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'Why there is no survival curve', 'Past figures against what happened', 'What we have checked', 'Known weaknesses', 'References'])
     assert.ok(doc.includes(`\n## ${h}\n`), h);
   for (const p of PHASES) assert.ok(doc.includes(`  - ${p.label}\n`), p.key);
   assert.doesNotMatch(doc, /\u2014|undefined|NaN/);

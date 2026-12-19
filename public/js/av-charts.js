@@ -97,10 +97,6 @@ window.AV = (() => {
     g.selectAll('.tick text').attr('class', 'av-tick');
     return g;
   }
-  // A point on the letter curve, in words. A figure we can't rely on is never printed.
-  function curveWords(p) {
-    return p.quote ? p.share + '% (' + p.low + ' to ' + p.high + '%)' : 'Not reliable enough';
-  }
   // A plain table: heads, then rows of text. The first cell names the row.
   function table(el, caption, heads, rows) {
     const t = d3.select(el).append('table').attr('class', 'table table--striped stack-table stack-table--pairs');
@@ -350,7 +346,7 @@ window.AV = (() => {
     });
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, curveWords, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -408,48 +404,29 @@ dash.draw('step-margins', (el) => {
     `${d.groups} ${unit[d.group_type]}${d.approximate ? ', so approximate' : ''}`]));
 });
 
-// Share of members with a letter by each day after DQ: one small chart per
-// quarter of DQ. A point we shouldn't quote is hollow, and its number is never
-// written anywhere a reader or screen reader can find it.
-dash.draw('letter-curve', (el) => {
-  const r = AV.ready(el, ['letter_curve']); if (!r) return;
-  el.replaceChildren();
-  // Add every panel before drawing any: a chart takes its panel's width.
-  const panels = d3.groups(r[0], d => d.quarter).map(([quarter, pts]) => ({quarter, pts, panel: d3.select(el).append('div')}));
-  for (const {quarter, pts, panel} of panels) {
-    panel.append('p').attr('class', 'avd-curve__hd').text(quarter);
-    panel.append('p').attr('class', 'av-muted').text(`${pts[0].members} members, ${pts[0].letters} with a letter logged`);
-    const box = panel.append('div').attr('class', 'av-chart').node();
-    const f = AV.frame(box, 210, {t: 10, r: 12, b: 42, l: 44}, `${quarter}: share of ${pts[0].members} members with an interview letter by each day after DQ. The full table after the charts gives every figure we can quote.`);
-    const x = d3.scaleLinear([0, 120], [0, f.iw]), y = d3.scaleLinear([0, 100], [f.ih, 0]);
-    AV.ygrid(f.g, y, f.iw, d => d + '%', 4);
-    AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues([30, 60, 90, 120]).tickSize(4));
-    f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', f.ih + 36).attr('text-anchor', 'middle').text('Days after DQ');
-    f.g.append('path').datum(pts).attr('class', 'avd-curve__band').attr('d', d3.area().x(d => x(d.day)).y0(d => y(d.low)).y1(d => y(d.high)));
-    f.g.selectAll(null).data(d3.pairs(pts)).join('path').attr('class', 'avd-curve__line')
-      .attr('stroke-dasharray', ([a, b]) => (a.quote && b.quote ? null : '3 4'))
-      .attr('d', ([a, b]) => `M${x(a.day)},${y(a.share)}L${x(b.day)},${y(b.share)}`);
-    f.g.selectAll(null).data(pts).join('circle').attr('class', d => 'avd-curve__dot' + (d.quote ? '' : ' avd-curve__dot--hollow'))
-      .attr('cx', d => x(d.day)).attr('cy', d => y(d.share)).attr('r', 4);
-    const hit = f.g.selectAll(null).data(pts).join('rect').attr('class', 'avd-curve__hit').attr('x', d => x(d.day) - x(10) / 2).attr('width', x(10)).attr('height', f.ih);
-    AV.hover(hit, AV.tip(box), d => [`Day ${d.day}`, ...(d.quote ? [`${d.share}% had a letter`, `Likely range: ${d.low} to ${d.high}%`] : ['Not reliable enough to quote'])]);
-  }
-});
-
-dash.draw('letter-curve-table', (el) => {
-  const r = AV.ready(el, ['letter_curve']); if (!r) return;
-  el.replaceChildren();
-  // data-every: each of the 12 points, for the folded table.
-  const days = 'every' in el.dataset ? d3.range(10, 121, 10) : [30, 60, 90, 120];
-  const quarters = d3.groups(r[0], d => d.quarter);
-  const cell = (pts, day) => { const p = pts.find(d => d.day === day); return p ? AV.curveWords(p) : 'Too few updates'; };
-  if ('every' in el.dataset) {
-    AV.table(el, 'Share of members with an interview letter by every tenth day after DQ, by quarter of DQ', ['Days after DQ', ...quarters.map(([q]) => q)],
-      days.map(day => ['Day ' + day, ...quarters.map(([, pts]) => cell(pts, day))]));
-    return;
-  }
-  AV.table(el, 'Share of members with an interview letter by day 30, 60, 90 and 120 after DQ, by quarter of DQ', ['DQ’d in', ...days.map(d => 'By day ' + d)],
-    quarters.map(([q, pts]) => [q, ...days.map(day => cell(pts, day))]));
+// The middle wait at each letter drop: one dot per drop, on the day its
+// letters went out. Bigger dots have more members; hollow ones have under 10.
+dash.draw('drop-waits', (el) => {
+  const r = AV.ready(el, ['il_drops']); if (!r) return;
+  const rows = r[0].filter(d => d.median_wait != null).map(d => ({t: AV.day(d.drop_date), n: +d.ils_issued, w: +d.median_wait})).sort((a, b) => a.t - b.t);
+  if (!rows.length) { el.textContent = 'No drop has enough members yet.'; return; }
+  const first = rows[0], last = rows[rows.length - 1], narrow = (el.clientWidth || 600) < 500;
+  const f = AV.frame(el, 280, {t: 22, r: 26, b: 44, l: 44},
+    `Middle wait from DQ to interview letter at ${rows.length} London letter drops: ${first.w} days on ${AV.fDay(first.t)}, ${last.w} days on ${AV.fDay(last.t)}. The table of every drop gives each figure.`);
+  const x = d3.scaleUtc([d3.utcDay.offset(first.t, -14), last.t], [0, f.iw]), y = d3.scaleLinear([0, d3.max(rows, d => d.w)], [f.ih, 0]).nice();
+  const rad = d => narrow ? 2.5 + Math.sqrt(d.n) : 3 + Math.sqrt(d.n) * 1.4;
+  AV.ygrid(f.g, y, f.iw, d => d, 5);
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
+  f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', f.ih + 38).attr('text-anchor', 'middle').text('Day the letters went out');
+  f.g.selectAll(null).data(rows).join('line').attr('class', 'avd-drop__stem').attr('x1', d => x(d.t)).attr('x2', d => x(d.t)).attr('y1', f.ih).attr('y2', d => y(d.w));
+  f.g.selectAll(null).data(rows).join('circle').attr('class', d => 'avd-drop__dot' + (d.n < 10 ? ' avd-drop__dot--hollow' : '')).attr('cx', d => x(d.t)).attr('cy', d => y(d.w)).attr('r', rad);
+  // Label the first and last drops with 10 or more members, the two in the text.
+  const big = rows.filter(d => d.n >= 10), ends = big.length > 1 ? [big[0], big[big.length - 1]] : big;
+  f.g.selectAll(null).data(ends).join('text').attr('class', 'av-lbl')
+    .attr('x', (d, i) => i ? x(d.t) - rad(d) - 5 : x(d.t)).attr('y', (d, i) => i ? y(d.w) + 4 : y(d.w) - rad(d) - 5)
+    .attr('text-anchor', (d, i) => i ? 'end' : 'middle').text(d => `${d.w} days`);
+  const hit = f.g.selectAll(null).data(rows).join('circle').attr('class', 'avd-drop__hit').attr('cx', d => x(d.t)).attr('cy', d => y(d.w)).attr('r', 14);
+  AV.hover(hit, AV.tip(el), d => [AV.fDay(d.t), `Middle wait: ${d.w} days`, `${d.n} members${d.n < 10 ? ' (few cases)' : ''}`]);
 });
 
 dash.draw('ir-dir', (el) => {

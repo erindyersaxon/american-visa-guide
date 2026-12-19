@@ -45,16 +45,6 @@ const GROUP_COLS = [
   col('group_type', 'string', 'What a group is: letter batch (letters no more than 2 days apart), interview date, or member.'),
 ]
 
-const PCT = '%'
-const CURVE_FIGURES = [
-  col('share_pct', 'number', 'Estimated share of members with an interview letter by this day: one minus the Kaplan-Meier estimate, and never below band_low_pct.', PCT),
-  col('band_low_pct', 'number', 'Share if none of the members we cannot account for had a letter by this day.', PCT),
-  col('band_high_pct', 'number', 'Share if all of the members we cannot account for had a letter by this day.', PCT),
-  col('accounted_pct', 'number', 'Members whose status on this day is known. Days under 80% are left out.', PCT),
-  col('margin_low_pct', 'number', 'Low end of the 95% margin for share_pct (cluster bootstrap). Blank when share_pct is 0 or 100, or there are fewer than 5 batches.', PCT),
-  col('margin_high_pct', 'number', 'High end of the 95% margin for share_pct. Blank as margin_low_pct.', PCT),
-]
-
 export const TABLES = {
   'phases.csv': {
     title: 'Wait time for each step of the process',
@@ -116,6 +106,7 @@ export const TABLES = {
       col('dq_to', 'date', 'Latest DQ date among members who received a letter in this batch.'),
       col('dq_span_days', 'integer', 'Days between dq_from and dq_to, inclusive.', D),
       col('letters_reported', 'integer', 'Members who reported a letter in this batch.', 'members'),
+      col('median_wait_days', 'number', 'Median days from DQ to interview letter in this batch. Blank when fewer than 10 members.', D),
       col('interviews_from', 'date', 'Earliest interview date scheduled in this batch.'),
       col('interviews_to', 'date', 'Latest interview date scheduled in this batch.'),
       col('interviews_reported', 'integer', 'Members who reported an interview date from this batch.', 'members'),
@@ -153,19 +144,6 @@ export const TABLES = {
       col('port_of_entry', 'string', 'US airport or pre-clearance location, with IATA code.'),
       col('members', 'integer', `Members entering there. Blank when fewer than ${SMALL_CELL}.`, 'members'),
       col('suppressed', 'boolean', `true when the count is below ${SMALL_CELL} and withheld.`),
-    ],
-  },
-  'letter_wait_curve.csv': {
-    title: 'Share of members with an interview letter by each day after DQ, by quarter of DQ',
-    columns: [
-      col('dq_quarter', 'string', 'Calendar quarter of the DQ date, such as 2026Q1. Quarters with fewer than 10 members are left out.'),
-      col('members', 'integer', 'Members with a DQ date in this quarter.', 'members'),
-      col('letters', 'integer', 'Members who have logged an interview letter.', 'members'),
-      col('batches', 'integer', 'Letter batches those letters came in.', 'batches'),
-      col('day', 'integer', 'Days after DQ, every 10 days to 120.', D),
-      ...CURVE_FIGURES,
-      col('margin_approximate', 'boolean', 'true when fewer than 10 batches are behind the margin, so it may be too narrow. Blank when there is no margin.'),
-      col('do_not_quote', 'boolean', 'true when the share is not reliable enough to quote as a figure. METHODS.md gives the limits.'),
     ],
   },
   'backtest.csv': {
@@ -269,12 +247,12 @@ export function checkPhases(phases = []) {
     throw new Error('phases.csv: the API does not report unaccounted for dq_to_il yet. Deploy the current api/ code, then export.')
 }
 
-// Margins and the curve come from the same response. An API deployed before
+// Margins and the wait at each drop come from the same response. An API deployed before
 // they were added would leave whole columns blank, so deploy first.
-export function checkMethods({ phases = [], methods } = {}) {
+export function checkMethods({ phases = [], methods, il_schedule } = {}) {
   const deploy = 'Deploy the current api/ code, then export.'
-  if (!methods?.margins || !Array.isArray(methods.curve) || methods.backtest === undefined)
-    throw new Error(`The API does not report margins, the letter wait curve and the backtest yet. ${deploy}`)
+  if (!methods?.margins || methods.backtest === undefined || (il_schedule?.recent_drops || []).some(d => d.median_wait === undefined))
+    throw new Error(`The API does not report margins, the backtest and the wait at each drop yet. ${deploy}`)
   const missing = phases.filter(p => !methods.margins[p.key]).map(p => p.key)
   if (missing.length) throw new Error(`phases.csv: the API reports no margin result for ${missing.join(', ')}. ${deploy}`)
 }
@@ -287,7 +265,6 @@ export const methodsUrl = (url) => {
 }
 
 const round1 = (v) => (v == null ? null : Math.round(v * 10) / 10)
-const pct = (v) => (v == null ? null : round1(v * 100))
 
 export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
   const t = {}
@@ -303,12 +280,6 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
       groups: m.groups ?? null, group_type: groupType(p.key), margin_approximate: shown ? m.approximate : null,
     }
   })
-
-  t['letter_wait_curve.csv'] = (api.methods?.curve || []).flatMap(q => q.points.map(p => ({
-    dq_quarter: q.quarter, members: q.members, letters: q.letters, batches: q.batches, day: p.day,
-    share_pct: pct(p.share), band_low_pct: pct(p.band_low), band_high_pct: pct(p.band_high), accounted_pct: pct(p.accounted),
-    margin_low_pct: pct(p.margin_low), margin_high_pct: pct(p.margin_high), margin_approximate: p.margin_low == null ? null : q.batches < 10, do_not_quote: p.do_not_quote,
-  })))
 
   t['backtest.csv'] = api.methods?.backtest ? [{ figure: 'dq_to_il', ...api.methods.backtest }] : []
 
@@ -346,7 +317,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     const dq = d.il_count >= SMALL_CELL, iv = d.iv_count >= SMALL_CELL
     return {
       drop_date: d.date, first_report_time_uk: d.time, gap_days: d.gap,
-      dq_from: dq ? d.dq_from : null, dq_to: dq ? d.dq_to : null, dq_span_days: dq ? d.dq_days : null, letters_reported: d.il_count,
+      dq_from: dq ? d.dq_from : null, dq_to: dq ? d.dq_to : null, dq_span_days: dq ? d.dq_days : null, letters_reported: d.il_count, median_wait_days: d.il_count >= 10 ? d.median_wait : null,
       interviews_from: iv ? d.iv_from : null, interviews_to: iv ? d.iv_to : null, interviews_reported: d.iv_count,
       dates_suppressed: !dq || !iv,
     }
