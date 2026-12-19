@@ -103,7 +103,7 @@ window.AV = (() => {
   }
   // A plain table: heads, then rows of text. The first cell names the row.
   function table(el, caption, heads, rows) {
-    const t = d3.select(el).append('table').attr('class', 'table table--striped stack-table');
+    const t = d3.select(el).append('table').attr('class', 'table table--striped stack-table stack-table--pairs');
     t.append('caption').attr('class', 'sr-only').text(caption);
     t.append('thead').append('tr').selectAll('th').data(heads).join('th').attr('scope', 'col').text(d => d);
     const tr = t.append('tbody').selectAll('tr').data(rows).join('tr');
@@ -414,8 +414,9 @@ dash.draw('step-margins', (el) => {
 dash.draw('letter-curve', (el) => {
   const r = AV.ready(el, ['letter_curve']); if (!r) return;
   el.replaceChildren();
-  for (const [quarter, pts] of d3.groups(r[0], d => d.quarter)) {
-    const panel = d3.select(el).append('div');
+  // Add every panel before drawing any: a chart takes its panel's width.
+  const panels = d3.groups(r[0], d => d.quarter).map(([quarter, pts]) => ({quarter, pts, panel: d3.select(el).append('div')}));
+  for (const {quarter, pts, panel} of panels) {
     panel.append('p').attr('class', 'avd-curve__hd').text(quarter);
     panel.append('p').attr('class', 'av-muted').text(`${pts[0].members} members, ${pts[0].letters} with a letter logged`);
     const box = panel.append('div').attr('class', 'av-chart').node();

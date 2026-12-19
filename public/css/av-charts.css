@@ -169,7 +169,10 @@
 
 /* Letter wait curve: one small chart per quarter, side by side when they fit. */
 .avd-curves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--cds-gap-md); }
-.avd-curve__hd { font-weight: 600; margin: 0; }
+.avd-curves { margin-top: var(--cds-gap-md); }
+.avd-curves p { margin: 0 !important; }
+.avd-curve__hd { font-weight: 600; }
+.av-card > .table-wrapper { margin-top: var(--cds-gap-md); }
 .avd-curve__band { fill: var(--av-members); fill-opacity: 0.16; }
 .avd-curve__line { fill: none; stroke: var(--av-members); stroke-width: 2; }
 .avd-curve__dot { fill: var(--av-members); stroke: var(--av-members); stroke-width: 1.5; }
