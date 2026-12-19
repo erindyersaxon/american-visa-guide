@@ -1,0 +1,98 @@
+// Margins, the batch check and the letter wait curve.
+// Spec: docs/superpowers/specs/2026-12-19-statistical-methodology-design.md
+const test = require('node:test');
+const assert = require('node:assert/strict');
+
+const load = () => import('../api/_lib/uncertainty.js');
+// [days, done, group, done_by]
+const cases = (rows) => rows.map(([days, done, group, done_by = null], i) => ({ days, done: !!done, group: group ?? `g${i}`, done_by }));
+const FAST = { runs: 400, seed: 7 };
+
+test('curve matches a worked Kaplan-Meier example', async () => {
+  const { waitCurve } = await load();
+  // Letters on days 1, 3, 3 and 5; last known waiting on days 2 and 4.
+  // Share without a letter: 5/6, then 5/6 * 2/4, then 0.
+  const c = waitCurve(cases([[1, 1], [2, 0], [3, 1], [3, 1], [4, 0], [5, 1]]), [1, 2, 3, 4, 5], FAST);
+  assert.deepEqual(c.map(p => +p.share.toFixed(4)), [0.1667, 0.1667, 0.5833, 0.5833, 1]);
+});
+
+test('with everyone finished, the curve is the plain share and the band closes', async () => {
+  const { waitCurve } = await load();
+  for (const p of waitCurve(cases([[10, 1], [20, 1], [20, 1], [40, 1]]), [10, 20, 30], FAST)) {
+    assert.ok(Math.abs(p.share - p.band_low) < 1e-12 && p.band_low === p.band_high);
+    assert.equal(p.accounted, 1);
+  }
+});
+
+test('with nobody finished, the share is 0 and is not quoted', async () => {
+  const { waitCurve } = await load();
+  const [p] = waitCurve(cases([[50, 0], [60, 0]]), [30], FAST);
+  assert.deepEqual([p.share, p.band_low, p.band_high, p.margin_low, p.do_not_quote], [0, 0, 0, null, true]);
+});
+
+test('a later step proves a letter by that day, and only widens the band before it', async () => {
+  const { waitCurve } = await load();
+  const [a, b] = waitCurve(cases([[10, 1], [90, 1], [0, 0, 'm1', 40], [90, 1]]), [30, 40], FAST);
+  assert.deepEqual([a.band_low, a.band_high, a.accounted], [0.25, 0.5, 0.75]);
+  assert.deepEqual([b.band_low, b.band_high, b.accounted], [0.5, 0.5, 1]);
+});
+
+test('a case last known waiting on day 0 moves the band and not the share', async () => {
+  const { waitCurve } = await load();
+  const base = [[10, 1], [20, 1], [90, 1]];
+  const [without] = waitCurve(cases(base), [30], FAST), [with0] = waitCurve(cases([...base, [0, 0]]), [30], FAST);
+  assert.ok(Math.abs(without.share - with0.share) < 1e-12);
+  assert.ok(with0.band_high > with0.band_low);
+});
+
+const MANY = Array.from({ length: 48 }, (_, i) => [30 + (i * 37) % 60, i % 9 !== 0, i % 9 === 0 ? `m${i}` : `b${i % 6}`]);
+
+test('the same data gives the same margins, in any order', async () => {
+  const { waitCurve, medianMargin } = await load();
+  const c = cases(MANY), back = [...c].reverse();
+  assert.deepEqual(waitCurve(c, [40, 60, 80], FAST), waitCurve(back, [40, 60, 80], FAST));
+  assert.deepEqual(medianMargin(c, FAST), medianMargin(back, FAST));
+  assert.deepEqual(medianMargin(c, FAST), medianMargin(c, FAST));
+});
+
+const grouped = (g) => Array.from({ length: g * 3 }, (_, i) => ({ days: 20 + i, group: `b${i % g}` }));
+
+test('no margin under 5 groups, approximate under 10', async () => {
+  const { medianMargin } = await load();
+  const four = medianMargin(grouped(4), FAST), five = medianMargin(grouped(5), FAST), ten = medianMargin(grouped(10), FAST);
+  assert.deepEqual([four.groups, four.low, four.high], [4, null, null]);
+  assert.ok(five.low < five.high && five.approximate === true);
+  assert.equal(ten.approximate, false);
+});
+
+test('one group gives no margin and no group check', async () => {
+  const { medianMargin } = await load();
+  assert.deepEqual(medianMargin(grouped(1), FAST), { groups: 1, low: null, high: null, approximate: true, drop_low: null, drop_high: null });
+  assert.equal(medianMargin([], FAST).groups, 0);
+});
+
+test('the group check is the lowest and highest median with one group removed', async () => {
+  const { medianMargin } = await load();
+  const m = medianMargin([{ days: 10, group: 'a' }, { days: 20, group: 'b' }, { days: 40, group: 'c' }], FAST);
+  assert.deepEqual([m.drop_low, m.drop_high], [15, 30]);
+});
+
+test('members in one group move together, so grouping widens the margin', async () => {
+  const { medianMargin } = await load();
+  const rows = Array.from({ length: 60 }, (_, i) => ({ days: 50 + (i % 6) * 10 }));
+  const width = (f) => { const m = medianMargin(rows.map((r, i) => ({ ...r, group: f(i) })), FAST); return m.high - m.low; };
+  assert.ok(width(i => `b${i % 6}`) > width(i => `m${i}`));
+});
+
+test('which points may be quoted', async () => {
+  const { doNotQuote } = await load();
+  const q = (share, margin_low, margin_high, band_low = share, band_high = share, groups = 7) =>
+    doNotQuote({ share, margin_low, margin_high, band_low, band_high, groups });
+  assert.equal(q(0.8, 0.6, 0.9), true); // 30 points wide
+  assert.equal(q(0.87, 0.6, 0.89), false);
+  assert.equal(q(0.04, 0, 0.1), true); // over 130% of the share
+  assert.equal(q(0.02, 0.02, 0.06), false); // 5 points or less
+  assert.equal(q(1, null, null, 0.89, 1), true);
+  assert.equal(q(0, null, null, 0, 0.02), false);
+  assert.equal(q(0.5, 0.45, 0.55, 0.5, 0.5, 4), true);
+});
