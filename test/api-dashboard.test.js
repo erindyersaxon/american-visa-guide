@@ -44,6 +44,8 @@ test('handler never returns member rows or usernames', async () => {
   try { await handler({ method: 'GET' }, res) } finally { globalThis.fetch = realFetch; process.env = env }
   assert.equal(status, 200)
   assert.ok(!('members' in body.data) && !('member_rows' in body.data))
+  assert.ok(!('tracker_waits' in body.data), 'one wait per member stays private')
+  assert.ok('tracker_quarters' in body.data, 'the quarterly medians are still sent')
   const text = JSON.stringify(body)
   for (const s of ['SecretUser', 'private note', 'a@example.com']) assert.ok(!text.includes(s), s)
 })
@@ -116,3 +118,16 @@ test('the dashboard counts a case two people reported once', async () => {
   assert.equal(out.length, 2);
   assert.equal(out[0].medical, '2026-07-01');
 });
+
+test('tracker_quarters leaves out the middle half below 10 members', async () => {
+  // With 3 members, the median and quartiles are enough to work out every wait.
+  const { runCalcs } = await import('../api/dashboard.js')
+  const at = (n, approval, t) => Array.from({ length: n }, (_, i) => row({ username_raw: t + i,
+    i130_priority_date: `2025-${String(1 + i % 9).padStart(2, '0')}-01`, i130_approval: approval }))
+  const { out } = runCalcs({ members: toMembers([...at(10, '2026-02-10', 'a'), ...at(9, '2026-05-10', 'b')]), ...officialDatasets([]) })
+  const [ten, nine] = out.tracker_quarters
+  assert.deepEqual([ten.members, nine.members], [10, 9])
+  assert.ok(ten.p25_months > 0 && ten.p75_months > ten.p25_months)
+  assert.ok(nine.median_months > 0)
+  assert.deepEqual([nine.p25_months, nine.p75_months], [null, null])
+})

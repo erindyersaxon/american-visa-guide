@@ -208,6 +208,7 @@ test('escalations snapshot matches the tables on the page', () => {
     v.forEach((x, j) => assert.equal(num(mix[i][j + 2]), x, `${m.month} column ${j + 2}`));
   });
   for (const r of rows('table-same')) {
+    r[0] = r[0].replace(' (few cases)', ''); // a label on the page, not part of the step's name
     const med = snap.same_queue_medians.find((m) => m.most_formal_step === r[0]);
     assert.ok(med, r[0]);
     assert.equal(num(r[1]), med.members, `${r[0]} people`);

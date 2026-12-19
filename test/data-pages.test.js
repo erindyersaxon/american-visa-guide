@@ -117,6 +117,7 @@ test('comparison page shows members only as quarterly counts and medians', () =>
   assert.doesNotMatch(html, /const PTS = /, 'no per-member waits on the page');
   const q = snap.data.tracker_quarters;
   for (const r of q) assert.deepEqual(Object.keys(r).sort(), ['median_months', 'members', 'p25_months', 'p75_months', 'quarter_start']);
+  for (const r of q) for (const k of ['p25_months', 'p75_months']) assert.equal(r[k] === null, r.members < 10, `${r.quarter_start} ${k}`);
   assert.equal(q.reduce((n, r) => n + r.members, 0), 193);
 });
 
@@ -271,4 +272,28 @@ test('critique: topic page headings use the landing page\'s heading style', () =
   assert.match(rule, /font-family: var\(--font-body\)/);
   assert.match(rule, /clamp\(32px,\s*7vw,\s*52px\)/);
   assert.doesNotMatch(rule, /Georgia/);
+});
+
+test('a median from fewer than 10 cases carries a "few cases" label, as the methodology says', () => {
+  const text = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  let found = 0;
+  for (const [page, col] of [['data/interviews.html', 'Members'], ['data/escalations.html', 'Approvals']]) {
+    for (const [table] of read(page).matchAll(/<table[\s\S]*?<\/table>/g)) {
+      const heads = [...table.matchAll(/<th\b(?! scope="row")[^>]*>([\s\S]*?)<\/th>/g)].map((m) => text(m[1]));
+      const n = heads.indexOf(col);
+      if (n < 0 || !heads.some((h) => /^(Median|Typical wait)/.test(h))) continue;
+      for (const [, row] of table.split('<tbody>')[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)) {
+        const cells = [...row.matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => text(m[1]));
+        assert.equal(/\(few cases\)/.test(cells[0]), Number(cells[n]) < 10, `${page}: ${cells[0]}, ${cells[n]} cases`);
+        const mid = heads.indexOf('Middle half');
+        if (mid > 0) assert.equal(cells[mid] === 'Not shown', Number(cells[n]) < 10, `${page}: ${cells[0]}, middle half`);
+        found++;
+      }
+    }
+  }
+  assert.ok(found >= 10, `checked ${found} rows`);
+  const rule = text(read('data/methodology.html').match(/<li><strong>Small samples\.<\/strong>[\s\S]*?<\/li>/)[0]);
+  assert.match(rule, /we sometimes show a median from fewer than 10 cases/);
+  assert.match(rule, /number of cases/);
+  assert.match(rule, /few cases/);
 });

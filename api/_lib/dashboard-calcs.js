@@ -291,13 +291,13 @@ export function registerCalcs(dash, d3) {
   dash.calc('tracker_quarters', {
     inputs: ['tracker_waits'],
     title: 'Tracker median wait for I-130 approval by federal quarter',
-    description: 'Members grouped by the fiscal quarter of their approval month; median and middle half of months waited.',
+    description: 'Members grouped by the fiscal quarter of their approval month; median and middle half of months waited. The middle half is null below 10 members, because in a group that small it can give away each member\'s wait.',
     fn: (tracker_waits) => {
       const qs = (m) => { const [y, mo] = m.split('-').map(Number); const s = Math.floor((mo - 1) / 3) * 3 + 1; return y + '-' + String(s).padStart(2, '0') + '-01'; };
       return d3.groups(tracker_waits, r => qs(r.approval_month)).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([start, rs]) => {
         const v = rs.map(r => +r.months_waited).sort(d3.ascending);
-        return {quarter_start: start, members: v.length, median_months: Math.round(10 * d3.quantileSorted(v, .5)) / 10,
-          p25_months: Math.round(10 * d3.quantileSorted(v, .25)) / 10, p75_months: Math.round(10 * d3.quantileSorted(v, .75)) / 10};
+        const q = (p) => Math.round(10 * d3.quantileSorted(v, p)) / 10, few = v.length < 10;
+        return {quarter_start: start, members: v.length, median_months: q(.5), p25_months: few ? null : q(.25), p75_months: few ? null : q(.75)};
       });
     }
   });
