@@ -1,6 +1,7 @@
 -- Migration: when the rescheduling notice arrived
--- NOT YET APPLIED. Apply to Supabase project lkssaokcpqilrfwagxnv only after
--- Erin approves, then add the Fillout question (key: reschedule_notice_at).
+-- Applied to Supabase project lkssaokcpqilrfwagxnv on 2026-12-19
+-- (Supabase migration name: reschedule_notice_at). Next: add the Fillout
+-- question (key: reschedule_notice_at); see docs/clinic-update/fillout-reschedule-notice.md.
 --
 -- new_interview_at records the new appointment, not when London sent it.
 -- The CLINIC v. Rubio update (Step 0.1, fix 1) needs the notice date to show

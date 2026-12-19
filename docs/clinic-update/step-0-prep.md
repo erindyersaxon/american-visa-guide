@@ -33,7 +33,7 @@ If (b), the change counts as a **correction** under CLAUDE.md, because the card 
 
 | Fix | Status |
 |---|---|
-| 1. Add `reschedule_notice_at` to the Fillout form and the table | Migration written (`db/migrations/0024_reschedule_notice_at.sql`), not applied. It backfills rows 356, 359 and 373 from their notes. Erin adds the form question: see `fillout-reschedule-notice.md`. |
+| 1. Add `reschedule_notice_at` to the Fillout form and the table | Migration `db/migrations/0024_reschedule_notice_at.sql` applied to Supabase on 19 December 2026. It backfills rows 356, 359 and 373 from their notes. Erin adds the form question: see `fillout-reschedule-notice.md`. |
 | 2. Follow up with rows 331 and 370; ask 370 for the cancellation reason | Erin's task (member contact) |
 | 3. No approval rate from 9 outcomes | Rule noted for Steps 1 and 2 |
 
