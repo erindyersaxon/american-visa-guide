@@ -1,0 +1,144 @@
+# One statistical standard for the site and Zenodo: design
+
+Date: 19 December 2026
+Status: draft, waiting for Erin's approval. Nothing here is built.
+Figures: test calculations on 19 December 2026. The build must recalculate them.
+
+## The idea in plain words
+
+We tell readers what our members experienced, how sure we are, and who is missing. We never present it as a forecast or as a figure for all of London.
+
+The site and Zenodo follow the same rules. The site explains them in everyday words. Zenodo gives a scientist enough detail to check or challenge them.
+
+## Who this is for
+
+- **A family reading the site** should understand each figure without knowing any statistics.
+- **A scientist reading Zenodo** should find every rule, assumption and weakness stated before they have to ask.
+
+## What readers will see
+
+> **DQ to interview letter: 86 days**
+> Half of these members had their letter within 86 days. The middle half waited 71 to 96 days.
+> **Margin: 71 to 97 days.** London sends letters in batches, and only 7 batches are behind this figure, so treat it as approximate.
+> **Who is included:** 57 members DQ'd from 14 January to 14 April 2026. Another 7 have no letter logged. We don't know if they are still waiting.
+> **This is not a forecast.** Members have reported no regular batch since 14 July 2026.
+
+Under it, a rising line for each quarter shows the share of members who had a letter by each day after DQ. A shaded band shows how far missing updates could move the line.
+
+Words we use on the site: "margin", "middle half", "members we can't account for". Words we keep for Zenodo: "confidence interval", "Kaplan-Meier", "censored", "bootstrap".
+
+## The rules
+
+| # | Plain rule (site) | Technical rule (Zenodo) |
+|---|---|---|
+| 1 | Every figure is an official count, a member report or our estimate, and says which. | Three evidence classes, never combined in one statistic. |
+| 2 | Member figures describe our members, not everyone at London. | Self-selected sample. No weighting, and no claim about all London cases. |
+| 3 | We show the middle wait, the middle half and the number of members. | Median and quartiles, linear interpolation. No means for waits. |
+| 4 | We show a margin, based on how many letter batches we have. | 95% percentile interval from a cluster bootstrap. See "Margins". |
+| 5 | We say who is missing. | Publish still waiting, unaccounted for, and left out by a length limit. |
+| 6 | For the letter wait, we show the share who had one by each day. | One minus the Kaplan-Meier estimate, with worst-case bounds. See "Curves". |
+| 7 | We label figures from fewer than 30 members. Under 10, we leave out the middle half and the margin. The download leaves out the median too. | Project rules. The 30 is informed by the NCHS standard for proportions, which does not cover medians. |
+| 8 | We leave out unusually long gaps and say how many. | Fixed limits by step. Some long gaps may be real, so they are not all called errors. |
+| 9 | We only say a wait changed if the data can support it. | Report an interval for the difference. Overlapping or separate margins are not used as a test. |
+| 10 | We check our estimates against what happened. | Publish the backtest error with each estimate. |
+| 11 | We record every change to these rules. | Numbered methods version in each deposit. |
+
+## Curves
+
+**Use:** DQ to interview letter only, by quarter of DQ. The other steps have few people waiting, or a missing date that usually means nobody logged it.
+
+**Calculation:** a member with a letter counts on the day it came. A member with no letter counts as waiting until the last date we have for their record, then drops out of the calculation.
+
+**The weakness we must show.** That last date is not always the member's own. On 13 May 2026, 144 records were loaded in one import and share one timestamp. Of the 7 January to March members with no letter logged, 5 are in that group. So each curve also gets a band that does not rely on those dates:
+
+- **Low:** none of the unaccounted-for members had a letter by that day.
+- **High:** all of them did.
+
+| DQ'd in | Members | By day 60 (low to high) | By day 90 | By day 120 |
+|---|---|---|---|---|
+| April to June 2025 | 28 | 89% | 96% | 96% |
+| July to September 2025 | 38 | 87% | 97% | 97% |
+| October to December 2025 | 55 | 13 to 15% | 93 to 95% | 96 to 98% |
+| January to March 2026 | 61 | 3 to 15% | 57 to 69% | 89 to 100% |
+
+**When we show a point:** the group has at least 10 members, and we can account for at least 80% of them at that day. April to June 2026 fails, at 56% by day 90, so it gets a sentence and no curve.
+
+**Privacy:** publish points every 10 days, never the exact days, because each exact day can be one member's wait.
+
+## Margins
+
+People in one letter batch are not independent: one London decision sets the date for all of them. Treating them as independent makes the margin too narrow.
+
+- Redraw whole letter batches at random, 5,000 times with a fixed seed, and take the middle 95% of results. A batch is the site's existing definition: letters no more than two days apart. Members with no letter are redrawn one by one.
+- Use letter batches for every step that starts at the letter or depends on it. Use members for the NVC steps. Use interview dates for interview to passport.
+- Show the number of batches. With fewer than 5, show no margin. With fewer than 10, call it approximate, because this method can be too narrow with few groups. **Every current letter figure has fewer than 10.**
+- Show no margin where the estimate is 0% or 100%, because the method would wrongly return no uncertainty.
+- Zenodo also gets a check that needs no probability theory: the lowest and highest result after removing each batch in turn.
+
+| Figure | Result | Margin | Removing any one batch |
+|---|---|---|---|
+| Median, DQ'd 14 January to 14 April 2026 | 86 days | 71 to 97 | 79 to 94 |
+| Letter within 90 days, DQ'd January to March 2026 | 63% | 11 to 98% | 53 to 73% |
+
+**So the median stays the headline, and the 90-day share does not become one.** A margin of 11 to 98% says almost nothing. One batch falls just before or after day 90 and swings it. The share appears on the curve, where its band and margin can be seen.
+
+A margin covers chance only. It does not cover who chose to join, wrong dates or missing updates.
+
+## What a critic will ask
+
+| Challenge | Our answer, stated up front |
+|---|---|
+| Are members typical of London cases? | Unknown. We make no claim about all cases. |
+| Do people join after they get a letter? | Probably, and it can make waits look shorter. The form replaces the first date with the latest, so we can't measure or correct it. |
+| Do people who stop updating differ from the rest? | Possibly. The curve assumes not. The low to high band drops that assumption. |
+| Where did the records come from? | The form, posts read in the Track My Visa Discord, and the import. **The import is not disclosed today.** It is 148 of 279 London records. |
+| Are the margins too narrow? | They may be, with so few batches. We give the number and the batch check. |
+| Were the rules chosen after seeing the data? | Yes, this time. We say so. Rules are fixed from this version, and changes are logged. |
+| Can I reproduce it? | The code is public and the seed is fixed. Individual records stay private, so outsiders can check the code and totals but not rerun it on the records. |
+
+## Corrections and fixes included
+
+1. Methodology page and README: disclose the import. This is a correction, since both describe only the form and Discord posts.
+2. Publish the members we can't account for beside the letter figure.
+3. Stop calling every long gap an entry error. The 90-day limit on paying fees leaves out 8 cases, and some may be real.
+4. Describe the 30-member rule as our own.
+5. Zenodo outcomes: combine visa pause (3), denied (2) and public charge (1) into one row of 6. Earlier versions stay public on Zenodo, so this protects future versions only.
+
+## Approaches considered
+
+- **Wording only.** Quick, but two sets of rules would drift apart again.
+- **One standard, with curves and margins (chosen by Erin).** One set of rules, checked by tests.
+- **Regression or forecasting models.** Left out: 6 or 7 batches in a group can't support them.
+- **Percentages or a low and high case instead of curves.** Both are kept, inside the curve.
+
+## How it fits together
+
+- `scripts/fair/methods.mjs`: the rules, each with an id, plain text, technical text and version. It imports limits from `api/_lib/phases.js`, so a number is written once.
+- `api/_lib/uncertainty.js`: curve, band, margins and batch check. No new libraries.
+- `/data/methodology`: the plain rules first, then the detail. A test fails if a rule differs from `methods.mjs`.
+- `/data/wait-times`, `/data/interview-letters` and the dashboard: the margin, the missing members and the curve, with a text table for the chart.
+- Zenodo: `METHODS.md` from the same rules, new `letter_wait_curve.csv` and `method_checks.csv`, new margin and missing-member columns, and dictionary entries.
+
+**Tests:** known textbook curve, all finished, nobody finished, tied days, one batch, fixed-seed repeat, and page text matching the rules. Check the curve and margins once against an independent tool, such as R's `survival` package, and record the result.
+
+**Order:** (1) rules, disclosure and fixes; (2) calculations and Zenodo files; (3) site display. One PR each, reviewed by Erin.
+
+## Not included
+
+- Any claim or forecast for all of London.
+- Publishing individual records.
+- Publishing a Zenodo version. That happens only when Erin asks.
+- The "I'm still waiting" form option. It is the best next step, because it would give real last-confirmed dates. Keeping each member's first submission date would let us measure the joining problem.
+
+## Needed from Erin
+
+**Where did the 148 imported records come from, and were they current on 13 May 2026?** The design works either way, but the disclosure must be accurate. Until then it would say only that they were loaded in bulk and that we don't have a last-confirmed date for each.
+
+## References to check before publishing
+
+Cited from memory. Confirm each one, and what it supports, against the source.
+
+- Kaplan and Meier (1958), *Journal of the American Statistical Association*: the curve.
+- Field and Welsh (2007), *Journal of the Royal Statistical Society, Series B*: bootstrapping grouped data.
+- Cameron, Gelbach and Miller (2008), *Review of Economics and Statistics*: problems with few groups.
+- Parker et al. (2017), *Vital and Health Statistics*, Series 2, No. 175: the NCHS standard for proportions.
