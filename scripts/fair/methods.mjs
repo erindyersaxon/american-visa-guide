@@ -39,7 +39,7 @@ export const RULES = [
     plain: "We don't quote a percentage when its margin is 30 points wide or more.",
     technical: 'Suppress at an interval width of 30 points or more, or at 5 to 30 points if the width is over 130% of the estimate (Parker et al., 2017), applied to our bootstrap interval.' },
   { id: 'long-gaps', live: true,
-    plain: 'We leave out unusually long gaps. The download says how many.',
+    plain: 'We leave out unusually long gaps, because most are typing mistakes.',
     technical: `Six steps have a fixed limit: ${limits}. Some gaps over the limit may be real. \`over_limit\` in phases.csv counts them.` },
   { id: 'changes-in-waits', live: true,
     plain: 'We only say a wait changed if the data can support it.',

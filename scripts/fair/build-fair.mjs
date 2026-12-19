@@ -4,6 +4,7 @@
 //   - a "Cite and reuse this data" note at the end of each of those pages
 //   - CITATION.cff at the repository root
 //   - public/llms.txt, the attribution note for AI tools
+//   - the rules and the import note on /data/methodology, from methods.mjs
 //
 //   npm run build:fair            # write
 //   npm run build:fair -- --check # exit 1 if anything is out of date
@@ -16,6 +17,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { jsonLdFor, citationText } from './lib.mjs'
+import { liveRules, importNote, METHODS_VERSION } from './methods.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const PUBLIC = path.join(ROOT, 'public')
@@ -74,6 +76,11 @@ function citeBlock(urlPath, wrapInContainer) {
   <p>License: <a href="${esc(META.license.url)}" rel="license">${esc(META.license.name)}</a>. You can reuse it with credit. ${download}${method}</p>
 </div>`
   return wrapInContainer ? `<div class="container">\n${note}\n</div>` : note
+}
+
+// The methodology page states the rules in methods.mjs, word for word.
+function rulesBlock() {
+  return `<ol>\n${liveRules().map(r => `  <li>${esc(r.plain)}</li>`).join('\n')}\n</ol>\n<p class="text-small text-muted">Methods version ${METHODS_VERSION}.</p>`
 }
 
 function cff() {
@@ -161,6 +168,10 @@ function main() {
     html = upsert(html, 'jsonld', jsonLdBlock(urlPath, mods[urlPath]), '</head>')
     const main = html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'))
     html = upsert(html, 'cite', citeBlock(urlPath, main.includes('class="container"')), '</main>')
+    if (urlPath === '/data/methodology') {
+      html = upsert(html, 'rules', rulesBlock(), '</main>')
+      html = upsert(html, 'import', `<p>${esc(importNote(META))}</p>`, '</main>')
+    }
     write(file, html)
   }
   write(path.join(ROOT, 'CITATION.cff'), cff())
