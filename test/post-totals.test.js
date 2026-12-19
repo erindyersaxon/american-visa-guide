@@ -7,6 +7,8 @@ const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const NAMES = ['nvc-timelines', 'i130-approvals', 'gc-ssn', 'first-entry'];
 const load = () => import('../scripts/build-post-totals.mjs');
+// The text of a page: what follows each tag.
+const plain = (p) => read(p).split('<').map((s, i) => (i ? s.slice(s.indexOf('>') + 1) : s)).join('');
 const parse = (csv) => {
   const [head, ...lines] = csv.trim().split('\n').map((l) => l.split(','));
   return lines.map((l) => Object.fromEntries(head.map((h, i) => [h, l[i]])));
@@ -67,7 +69,6 @@ test('a wait needs 10 cases, and uses the percentiles the methodology describes'
 
 test('the totals agree with the case counts the pages give', () => {
   const total = (n) => Object.fromEntries(parse(read(`data/${n}-2026-totals.csv`)).filter((r) => r.group === 'all' && r.measure === 'cases').map((r) => ['n', +r.n]));
-  const plain = (p) => read(p).replace(/<[^>]+>/g, '');
   assert.match(plain('public/guide/nvc.html'), new RegExp(`${total('nvc-timelines').n} timelines`));
   assert.match(plain('public/data/escalations.html'), new RegExp(`cover ${total('i130-approvals').n} I-130 approvals`));
   const wait = (n, m) => parse(read(`data/${n}-2026-totals.csv`)).find((r) => r.group === 'all' && r.measure === m);
@@ -87,6 +88,6 @@ test('pages link to the totals, and the methodology page says so', () => {
     assert.ok(!html.includes(`data/${n}-2026.csv"`), `${p} links the removed rows`);
     assert.doesNotMatch(html, /Download the anonymised data/, p);
   }
-  assert.match(read('public/data/methodology.html').replace(/<[^>]+>/g, ''), /We publish totals and statistics only, never names or individual timelines\. That includes the Discord posts we read and coded ourselves\./);
+  assert.match(plain('public/data/methodology.html'), /We publish totals and statistics only, never names or individual timelines\. That includes the Discord posts we read and coded ourselves\./);
   assert.match(read('public/about/corrections.html'), /id="c-2026-12-19-row-files"/);
 });
