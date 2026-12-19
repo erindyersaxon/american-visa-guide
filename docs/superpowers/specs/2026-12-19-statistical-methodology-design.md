@@ -91,7 +91,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 | Are members typical of London cases? | Unknown. We make no claim about all cases. |
 | Do people join after they get a letter? | Probably, and it can make waits look shorter. The form replaces the first date with the latest, so we can't measure or correct it. |
 | Do people who stop updating differ from the rest? | Possibly. The curve assumes not. The low to high band drops that assumption. |
-| Where did the records come from? | The form, posts read in the Track My Visa Discord, and Erin's own spreadsheet, loaded in bulk. **The import is not disclosed today.** It is 148 of 279 London records. |
+| Where did the records come from? | The form, posts read in the Track My Visa Discord, and earlier form entries that Erin cleaned in a spreadsheet and loaded in bulk. **The import is not disclosed today.** It is 148 of 279 London records. |
 | Are the margins too narrow? | They may be, with so few batches. We give the number and the batch check. |
 | Were the rules chosen after seeing the data? | Yes, this time. We say so. Rules are fixed from this version, and changes are logged. |
 | Can I reproduce it? | The code is public and the seed is fixed. Individual records stay private, so outsiders can check the code and totals but not rerun it on the records. |
@@ -132,13 +132,15 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 
 ## Source of the imported records
 
-Erin confirmed on 19 December 2026 that the 148 records came from Erin's own spreadsheet.
+Erin confirmed on 19 December 2026 that members entered these 148 records into a Fillout form. Erin cleaned and anonymized them in a spreadsheet, which was loaded in bulk. So they are self-reported, like the rest of the form data, and not copied from posts.
 
 Draft disclosure for the methodology page and README:
 
-> 148 of our 279 London records came from a spreadsheet Erin kept before the form. We loaded them in bulk in May 2026. We don't have the date each member last confirmed their details, so some may be out of date.
+> 148 of our 279 London records are form entries that Erin cleaned in a spreadsheet, then loaded in bulk in May 2026. They carry the date they were loaded, not the date the member last updated them, so some may be out of date.
 
-**Still to confirm before this is published:** how members' dates got into the spreadsheet (entered by members, or copied by Erin from their posts), and that it was kept before the form. Add the answer to the disclosure. The counts must be refreshed when it is published.
+**Better fix, if possible:** recover each entry's original submission time from Fillout or the spreadsheet. That would replace the load date and make the curves more reliable. It needs Erin's go-ahead, since those entries hold member details. Keep the original load date, and log the change as a numbered migration.
+
+The counts must be refreshed when this is published.
 
 ## References to check before publishing
 
