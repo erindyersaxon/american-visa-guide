@@ -8,14 +8,14 @@
 
 import { registerCalcs } from './_lib/dashboard-calcs.js'
 import { STATIC } from './_lib/dashboard-static.js'
-import { TRANSFERRED_IN } from './_lib/phases.js'
+import { TRANSFERRED_IN, onePerCase } from './_lib/phases.js'
 import d3 from './_lib/d3-lite.js'
 
 // Inputs and intermediate steps that hold one row per member: never sent.
 const PRIVATE = new Set(['members', 'member_rows'])
 
 const MEMBER_COLUMNS = [
-  'id', 'username_raw', 'submitted_at',
+  'id', 'case_id', 'username_raw', 'submitted_at',
   'dq_date', 'interview_letter', 'i130_priority_date', 'i130_approval', 'sent_to_dos',
   'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'medical', 'interview',
   'interview_expedited', 'interview_change_type', 'new_interview_at',
@@ -30,13 +30,14 @@ const PUBLIC_CHARGE = /212\s*\(\s*a\s*\)\s*\(\s*4\s*\)|public charge/i
 const iso = (v) => (v ? new Date(v).toISOString().slice(0, 19) + 'Z' : null)
 
 // One row per member: their latest submission, keyed on the trimmed,
-// lower-cased username, as /api/data dedupes. Rows arrive newest first.
+// lower-cased username, with a shared case counted once, as /api/data does. Rows arrive newest first.
 export function toMembers(rows) {
   const seen = new Set(), out = []
-  for (const r of rows) {
+  const latest = rows.filter(r => {
     const key = String(r.username_raw ?? '').trim().toLowerCase()
-    if (!key || seen.has(key)) continue
-    seen.add(key)
+    return key && !seen.has(key) && seen.add(key)
+  })
+  for (const r of onePerCase(latest)) {
     out.push({
       dq_date: r.dq_date, interview_letter: iso(r.interview_letter),
       i130_priority_date: r.i130_priority_date, i130_approval: r.i130_approval, sent_to_dos: r.sent_to_dos,

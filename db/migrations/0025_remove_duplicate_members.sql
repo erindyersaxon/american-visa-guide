@@ -15,6 +15,9 @@
 -- (TRANSFERRED_IN in api/_lib/phases.js). Its DQ year was a typing mistake:
 -- 4 February 2026, not 2025.
 --
+-- Rows 368 and 382 are one case reported under two usernames. Both stay, with
+-- a shared case_id, which the site counts once (onePerCase in phases.js).
+--
 -- Already applied. Running it again changes nothing.
 
 BEGIN;
@@ -32,5 +35,9 @@ UPDATE public.form_responses
 UPDATE public.form_responses
   SET i130_rfe = true
   WHERE id = 339 AND i130_rfe IS FALSE;
+
+UPDATE public.form_responses
+  SET case_id = 'case-368'
+  WHERE id IN (368, 382) AND case_id IS NULL;
 
 COMMIT;

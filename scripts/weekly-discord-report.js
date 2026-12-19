@@ -182,7 +182,7 @@ const fetchRows = async () => {
   const missing = [!url && 'SUPABASE_URL', !key && 'SUPABASE_SERVICE_ROLE_KEY'].filter(Boolean)
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`)
 
-  const select = 'username_raw,embassy,interview,interview_change_type,new_interview_at,' +
+  const select = 'username_raw,case_id,submitted_at,embassy,interview,interview_change_type,new_interview_at,' +
     'medical,flight,i130_approval,dq_date'
   const res = await fetch(
     `${url}/rest/v1/form_responses?embassy=eq.${encodeURIComponent(EMBASSY)}&select=${select}`,
@@ -206,7 +206,9 @@ const main = async () => {
   const args = parseArgs(process.argv.slice(2))
   const runDate = args.date ? parseDate(args.date) : parseDate(iso(new Date()))
   const rows = args.json ? JSON.parse(fs.readFileSync(args.json, 'utf8')) : await fetchRows()
-  const report = buildReport(rows, runDate)
+  // A case two people reported is listed once, as on the site.
+  const { onePerCase } = await import('../api/_lib/phases.js')
+  const report = buildReport(onePerCase(rows), runDate)
 
   report.messages.forEach((m, i) => {
     console.log(`===== MESSAGE ${i + 1} of ${report.messages.length} (${m.length} chars) =====`)
