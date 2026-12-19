@@ -59,11 +59,10 @@ export const TABLES = {
     ],
   },
   'trends.csv': {
-    title: 'Average and median intervals over successive look-back periods',
+    title: 'Median intervals over successive look-back periods',
     columns: [
       col('interval', 'string', 'dq_to_il, il_to_interview or dq_to_interview.'),
       col('period', 'string', 'all_time, last_12m, last_6m, last_3m or last_1m, by end milestone date.'),
-      col('mean_days', 'integer', 'Arithmetic mean. Blank when too few cases.', D),
       col('median_days', 'integer', 'Median. Blank when too few cases.', D),
     ],
   },
@@ -198,7 +197,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
 
   t['trends.csv'] = Object.entries(api.trends || {}).flatMap(([k, periods]) =>
     Object.entries(periods).map(([period, v]) => ({
-      interval: k, period, mean_days: v.avg, median_days: v.median,
+      interval: k, period, median_days: v.median,
     })))
 
   const o = api.outcomes || {}
