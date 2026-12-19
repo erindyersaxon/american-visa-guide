@@ -222,3 +222,20 @@ test('escalations snapshot matches the tables on the page', () => {
     assert.equal(+r[2], days('Writ of mandamus').filter((v) => v >= lo && v <= b).length, `writ ${r[0]}`);
   }
 });
+
+test('the live dashboard and dated letters page describe the same regular batch rule', () => {
+  const dashboard = read('data/dashboard.html');
+  const letters = read('data/interview-letters.html');
+  for (const id of ['il-dec7', 'il-dec15', 'il-external-dq']) {
+    const note = new RegExp(`id="${id}">[^\n]*</p>`);
+    assert.ok(dashboard.match(note), id);
+    assert.equal(dashboard.match(note)[0], letters.match(note)?.[0], id);
+  }
+  for (const html of [dashboard, letters]) {
+    assert.match(html, /Last regular London batch recorded by the tracker/);
+    assert.match(html, /excludes transfers into London and expedited letters/);
+    assert.match(html, /Tracker records with no letter logged after the latest batch cutoff/);
+    assert.doesNotMatch(html, /next in line|queue position/i);
+  }
+  assert.doesNotMatch(js, /next in line|Share the tracker saw/i);
+});

@@ -47,12 +47,33 @@
 
 <div class="av avd container">
   <header id="top">
-    <p class="av-lede" id="takeaway">This snapshot shows no interview letters for <span class="av-num dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></span> days, and USCIS approved <span class="av-num dash-skeleton" data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="abspct"></span> <span data-draw="ir-dir">–</span> immediate-relative I-130s in <span data-draw="cell" data-source="ir_latest" data-field="quarter" data-row="0">–</span> than a year earlier.</p>
-    <p class="av-note" id="il-dec7">Two applicants reported London interview letters sent on 7 December 2026, the first reported since 14 July: a member (member-reported, 1 case) and an applicant on <a href="https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/" target="_blank" rel="noopener noreferrer">Reddit</a>. The member's case had moved to London from another embassy, so we don't count it as a London drop.</p>
-          <p class="av-note" id="il-dec15">On 15 December another member received a letter after a medical expedite, which we don't count as a drop either.</p>
-          <p class="av-note" id="il-why">Why the gap: in August the State Department started worldwide public charge training and moved immigrant visa appointments to make room for it. That held up interviews for every applicant, whatever their case. <a href="/2026-timeline">What happened in 2026</a>.</p>
-          <p class="av-note" id="il-rescheduled">Members also reported 11 canceled interviews from late August. London rebooked 10 of them for dates between 9 September and 16 November 2026, and 1 member is still waiting for a date (member-reported, 11 cases, as of 19 December 2026).</p>
-    <p class="av-note">The Reddit applicant's letter appears to reach cases DQ’d around May 2026. None of our members were DQ’d in May, and our next in line were DQ’d in June, so our data can’t confirm it. Things may be moving, but we need more data, and we can’t estimate the next drop.</p>
+    <p class="av-lede" id="takeaway">Follow the stage your case is in, from the I-130 petition through document review and London interview scheduling.</p>
+    <h2 class="sr-only">Find your stage</h2>
+    <div class="av-kpis">
+      <div class="av-card av-kpi">
+        <h3><a href="#office-card">I-130 pending</a></h3>
+        <p class="av-muted">Nationwide immediate-relative petitions pending at quarter end. USCIS does not publish a London split.</p>
+        <p><strong data-draw="cell" data-source="i130_office" data-field="pending" data-row="-1" data-fmt="int" data-unavailable="Unavailable">Loading…</strong> pending in <span data-draw="cell" data-source="i130_office" data-field="quarter" data-row="-1" data-unavailable="Unavailable">Loading…</span>.</p>
+        <p class="av-note"><a href="https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data">USCIS quarterly data</a></p>
+      </div>
+      <div class="av-card av-kpi">
+        <h3><a href="#sec-journey">At NVC</a></h3>
+        <p class="av-muted">Document submissions NVC is reviewing</p>
+        <p>In its <time datetime="2026-12-14">14 December 2026</time> update, NVC reported reviewing submissions dated <time datetime="2026-10-01">1 October 2026</time>.</p>
+        <p class="av-note"><a href="https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html">Latest NVC timeframes</a></p>
+      </div>
+      <div class="av-card av-kpi">
+        <h3><a href="#sec-letters">Documents complete, waiting for London</a></h3>
+        <p class="av-muted">Document-complete dates London is scheduling</p>
+        <p>In its <time datetime="2026-12-08">8 December 2026</time> update, the State Department listed June 2026 for immediate relatives and March 2026 for family-preference cases. Family-preference cases also need an available visa number.</p>
+        <p class="av-note"><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/iv-wait-times.html">Latest State Department scheduling status</a></p>
+      </div>
+    </div>
+    <p class="av-note" id="il-dec7">On 7 December 2026, a tracker member reported an interview letter for a case transferred to London from another post. Transfers into London are excluded from regular batches.</p>
+    <p class="av-note" id="il-dec15">On 15 December 2026, a tracker member reported a letter after a medical expedite. Expedited letters are excluded from regular batches.</p>
+    <p class="av-note" id="il-why">In August the State Department moved immigrant visa appointments for public charge training. <a href="/2026-timeline">What happened in 2026</a>.</p>
+    <p class="av-note" id="il-rescheduled">Members also reported 11 canceled interviews from late August. London rebooked 10 of them for dates between 9 September and 16 November 2026, and 1 member is still waiting for a date (member-reported, 11 cases, as of 19 December 2026).</p>
+    <p class="av-note" id="il-external-dq">A separate <a href="https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/" target="_blank" rel="noopener noreferrer">Reddit report</a> described a 7 December letter for a case apparently documentarily qualified around May 2026. One external report cannot establish a regular batch.</p>
     <p class="av-note">Besides first interviews for applicants DQ’d and waiting, London is also working through cases refused under the visa pause that <a href="https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/" target="_blank" rel="noopener noreferrer">CLINIC v. Rubio</a> vacated, second interviews after 221(g) and 212(a)(4) refusals, and backlogs in other visa types.</p>
 
     <h2 class="sr-only">At a glance</h2>
@@ -68,14 +89,15 @@
         <p class="av-muted">of <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=outcomes_total" data-fmt="int">–</span> reported outcomes, 221(g) clearances included</p>
       </div>
       <div class="av-card av-kpi" id="kpi-drop">
-        <h3>Days since the last letter drop in this snapshot</h3>
-        <div class="av-big dash-skeleton" data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int"></div>
-        <p class="av-muted">Last drop <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span></p>
+        <h3>Last regular London batch recorded by the tracker</h3>
+        <div class="av-big"><span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day" data-unavailable="Unavailable">Loading…</span></div>
+        <p class="av-muted">Member-reported letters in that batch: <span data-draw="cell" data-source="il_drops" data-field="ils_issued" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span>.</p>
       </div>
       <div class="av-card av-kpi" id="kpi-dqil">
-        <h3>Median wait, Documentarily Qualified (DQ) to interview letter</h3>
-        <div class="av-big dash-skeleton" data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days"></div>
-        <p class="av-muted">Middle half waited <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter">–</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter">–</span> days</p>
+        <h3>How long members with a reported letter waited</h3>
+        <div class="av-big dash-skeleton" data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days" data-unavailable="Unavailable">Loading…</div>
+        <p class="av-muted">Median days from documentarily qualified to a reported letter. Completed cases: <span data-draw="cell" data-source="phases" data-field="n" data-where="label=DQ to interview letter" data-fmt="int" data-unavailable="Unavailable">Loading…</span>. Middle half: <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">Loading…</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">Loading…</span> days.</p>
+        <p class="av-note">DQ window: <span data-draw="phase-window" data-source="phases">Loading…</span>. Tracker data calculated <time data-dashboard-date>Loading…</time>. <a href="/data/methodology">Methodology</a>.</p>
       </div>
       <div class="av-card av-kpi" id="kpi-i130">
         <h3>I-130 approvals, latest quarter</h3>
@@ -117,17 +139,19 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="drops-card">
         <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
-        <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops" data-open-gap-from="2026-07-15" data-open-gap-label="Training and rescheduling period, no regular drop"></div>
-        <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since awaiting_total" role="status">
-          <p><strong class="av-num"><span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int">–</span> days</strong> without a drop in this snapshot, since the last drop on <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day">–</span><span class="avd-alert__ctx"></span>.</p>
-          <p>Latest DQ date reached: <strong class="av-num" data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day">–</strong>. Members DQ&#8217;d and still waiting: <strong class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</strong>.</p>
-        </div>
-        <p class="av-note">A drop is every letter members reported within 2 days of the one before. The oldest DQ date in a drop often belongs to one member whose case had paused. That stretches the thin line, while the solid bar stays on the bulk of the drop.</p>
+        <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops il_since" data-open-gap-label="No regular batch recorded by the tracker"></div>
+        <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since" role="status">
+            <p><strong>Last regular London batch recorded by the tracker</strong> · <span data-draw="cell" data-source="il_since" data-field="last_drop" data-row="0" data-fmt="day" data-unavailable="Unavailable">Loading…</span></p>
+            <p>Member-reported letters in that batch: <span data-draw="cell" data-source="il_drops" data-field="ils_issued" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span>. Latest Documentarily Qualified (DQ) date reached: <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day" data-unavailable="Unavailable">Loading…</span>.</p>
+            <p>Days with no regular batch recorded as of the data snapshot: <span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span><span class="avd-alert__ctx"></span>.</p>
+            <p>Regular batches group member-reported letters sent no more than two days apart. The tracker excludes transfers into London and expedited letters. Reports from outside the tracker appear separately.</p>
+          </div>
+        <p class="av-note">The lines show the oldest and newest DQ dates reported for each regular batch. The solid bar shows the middle half.</p>
         <p class="av-note">Hover or tap a row for interview dates and the gap since the drop before.</p>
       </div>
       <div class="av-card av-wide" id="awaiting-card">
-        <h3>Members DQ'd and waiting for a letter</h3>
-        <p class="av-muted">By DQ month, oldest first. <span class="av-num" data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int">–</span> members in all. Queue position counts from the oldest DQ date.</p>
+        <h3>Tracker records with no letter logged after the latest batch cutoff</h3>
+        <p class="av-muted">Records counted: <span data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span>. When a cutoff is available, this count includes tracker records with a DQ date after <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day" data-unavailable="Unavailable">Loading…</span>, the latest DQ date reached by a recorded regular batch, and no letter logged. If no batch is available, the count uses all eligible records with no letter logged. We don’t know how many members are still waiting.</p>
         <div class="av-chart dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
       </div>
     </div>
@@ -137,8 +161,8 @@
     <div class="av-sec-head"><h2>Interviews and passports</h2><p class="av-src"><span class="av-tag">Members</span><a href="/data/interviews">Interviews page</a></p></div>
     <div class="av-grid">
       <div class="av-card av-wide" id="outcomes-card">
-        <h3>Every reported interview outcome, one square each</h3>
-        <p class="av-muted">Each column holds 10 members, so the grid counts in tens. Squares run down each column, then on to the next.</p>
+        <h3>Outcomes reported by tracker members</h3>
+        <p class="av-muted">One square per reported outcome. Total reported outcomes: <span data-draw="cell" data-source="outcomes" data-field="members" data-agg="sum" data-fmt="int" data-unavailable="Unavailable">Loading…</span>.</p>
         <div class="avd-waffle">
           <div class="av-chart dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
           <div class="avd-tiers" data-draw="outcome-tiers" data-source="outcomes"></div>
@@ -159,7 +183,7 @@
 
   <section class="av-sec" id="sec-escalations">
     <div class="av-sec-head"><h2>I-130 escalations in 2026</h2><p class="av-src"><span class="av-tag">Community posts</span><a href="/data/escalations">Escalations page</a></p></div>
-    <p class="av-muted">Spouse I-130 approvals posted in the Track My Visa Discord, grouped by the most formal step each person took. Approvals only: people still waiting after escalating are not here. Since August, <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="share_pct" data-row="0" data-fmt="pct">–</span> of approvals followed an escalation (<span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="escalated" data-row="0">–</span> of <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="approvals" data-row="0">–</span>).</p>
+    <p class="av-muted">Spouse I-130 approvals posted in the <a href="https://trackmyvisa.com/">Track My Visa</a> Discord, grouped by the most formal step each person took. Approvals only: people still waiting after escalating are not here. Since August, <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="share_pct" data-row="0" data-fmt="pct">–</span> of approvals followed an escalation (<span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="escalated" data-row="0">–</span> of <span class="av-num" data-draw="cell" data-source="esc_since_aug" data-field="approvals" data-row="0">–</span>).</p>
     <div class="av-grid">
       <div class="av-card av-wide" id="esc-monthly-card">
         <h3>Share of each month's approvals, by most formal step</h3>
@@ -173,8 +197,8 @@
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-same" data-source="esc_same same_queue_medians"></div>
       </div>
       <div class="av-card" id="esc-ecdf-card">
-        <h3>Share approved within a given number of days of escalating</h3>
-        <p class="av-muted">Counted from the day the letter went out or the lawsuit was filed.</p>
+        <h3>Time to approval among people who reported approval after escalating</h3>
+        <p class="av-muted">Counted from the day the letter went out or the lawsuit was filed. To estimate how often escalation leads to approval, we would need to follow everyone who escalated, including people still waiting.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-ecdf" data-source="esc_days"></div>
         <div class="av-legend"><span><i class="av-sw av-line" data-swatch="m3"></i>Demand letter, no lawsuit</span><span><i class="av-sw av-line av-line--dash" data-swatch="m4"></i>Writ of mandamus (dashed)</span></div>
       </div>
@@ -201,9 +225,9 @@
         <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates"></div>
       </div>
       <div class="av-card" id="office-card">
-        <h3>Where pending immediate-relative petitions sit</h3>
-        <p class="av-muted">Share of petitions waiting at the end of each quarter.</p>
-        <div class="av-chart av-h240 dash-skeleton" data-draw="office" data-source="i130_office"></div>
+        <h3>Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</h3>
+        <p class="av-muted">Pending counts at each quarter end by USCIS office group. The inventory does not identify how many petitions are headed to London.</p>
+        <div class="av-chart av-h240 dash-skeleton" data-draw="office" data-source="i130_office" data-scale="count"></div>
         <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Field offices and National Benefits Center</span><span><i class="av-sw" data-swatch="official2"></i>Service centers</span></div>
       </div>
     </div>
@@ -233,20 +257,18 @@
   </section>
 
   <section class="av-sec" id="sec-tracker">
-    <div class="av-sec-head"><h2>Do members' waits match USCIS?</h2><p class="av-src"><span class="av-tag">Members + USCIS + State Department</span><a href="/data/tracker-vs-uscis">Comparison page</a></p></div>
+    <div class="av-sec-head"><h2>London member approvals and nationwide USCIS completions</h2><p class="av-src"><span class="av-tag">Members + USCIS + State Department</span><a href="/data/tracker-vs-uscis">Comparison page</a></p></div>
     <div class="av-grid">
       <div class="av-card av-wide" id="waits-card">
-        <h3>Months from filing to I-130 approval, by quarter</h3>
-        <p class="av-muted">Each step is one quarter&#8217;s median, by approval month. The shaded band covers the middle half of tracker members. Dashed tracker steps have fewer than 10 members, so they get no band.</p>
+        <h3>Median months from filing to decision, by quarter</h3>
+        <p class="av-muted">The tracker median uses member-reported I-130 approvals for London cases. The USCIS median covers nationwide immediate-relative completions, including approvals and denials. Both measure from filing to decision. The shaded band covers the middle half of tracker members. Dashed tracker steps have fewer than 10 members, so they get no band.</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_quarters uscis_median"></div>
-        <h4 id="waits-why">Why the USCIS median fell while members waited longer</h4>
-        <p class="av-note">USCIS&rsquo;s median counts only the immediate-relative I-130s it decided in the quarter. That mixes consular cases like members&rsquo; with petitions filed together with a green card application (Form I-485) by people already in the US. USCIS doesn&rsquo;t say how many of each it decided.</p>
-        <p class="av-note">Field offices now decide almost all of these petitions, and they usually decide one filed with an I-485 at the green card interview. If more of those went through from July to September 2026, they would pull the median down to 9.0 months while consular petitions waited. That is a possible explanation; the data can&rsquo;t confirm it.</p>
-        <p class="av-note">The tracker steps from April 2026 rest on 3 to 8 members a quarter, from members&rsquo; own reports, so read them with care. For a consular case, plan with the front-of-line date <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> tracks, not the USCIS median.</p>
+        <h4 id="waits-why">What the comparison can show</h4>
+        <p class="av-note">The series cover different groups. USCIS does not publish a London or processing-route split for these medians. From April 2026, the tracker steps use just 3 to 8 reports per quarter.</p>
       </div>
       <div class="av-card" id="coverage-card">
-        <h3>How much of London the tracker sees</h3>
-        <p class="av-muted">Spouse visas London issued each month, above approvals members reported to the tracker. The two panels use separate scales, because members report a small fraction of what London issues. The State Department has not published months after February 2026.</p>
+        <h3>London spouse visa issuances and member-reported visa approvals</h3>
+        <p class="av-muted">The State Department counts IR1 and CR1 visas issued at London. The tracker counts visa approvals reported by members. These events may fall in different months, so the counts alone cannot measure tracker coverage.</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="coverage" data-source="coverage"></div>
       </div>
       <div class="av-card" id="cats-card">
@@ -285,11 +307,11 @@
     <div class="av-sec-head"><h2 id="notes-hd">Sources and how to read these figures</h2></div>
     <dl class="av-notes">
       <dt>Member figures</dt>
-      <dd>Live from the American Visa Guide tracker, last calculated <time id="dash-generated">when this page loaded</time>. The server sends this page counts and medians only, never names, emails or notes.</dd>
+      <dd>American Visa Guide tracker dashboard. Last calculated <time id="dash-generated" data-dashboard-date>Loading…</time>. The server sends this page counts and medians only, never names, emails or notes.</dd>
       <dt>Official figures</dt>
       <dd>Live from the site's copy of USCIS quarterly I-130 reports, State Department monthly and annual visa reports, and the DHS <cite>Yearbook of Immigration Statistics 2024</cite>. The <a href="/data/methodology">methodology</a> explains how we collect each one.</dd>
       <dt>Escalation figures</dt>
-      <dd>American Visa Guide read and coded approval posts in the Track My Visa Discord on 4 December 2026. Track My Visa didn't supply them.</dd>
+      <dd>American Visa Guide read and coded approval posts in the <a href="https://trackmyvisa.com/">Track My Visa</a> Discord on 4 December 2026. Track My Visa didn't supply them.</dd>
       <dt>Medians</dt>
       <dd>Half of cases took less time and half took more. A month is 30.4 days.</dd>
     </dl>
@@ -297,7 +319,7 @@
   </section>
 </div>
 
-<div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 19 December 2026, correction: welcome letter to fees paid now counts members who paid the same day, so its median is 1 day, not 3. The demand letter chart now says what it can't show. Later on 19 December 2026, correction: the drop chart and wait figures counted the 7 December letter from a case that had moved to London. They no longer do, as the note on this page already said. The ports of entry and state charts now hide counts below 5 members, and the waiting counts leave out members who have moved on. A case that two people reported now counts once. Later on 19 December 2026: after a recheck of member reports, the note on canceled interviews now reads 10 rebooked, not 9, and 1 member still waiting, not 2. This is an update. 19 December 2026: the 7 December note now says the member's letter went to a case that moved to London from another embassy, and that a 15 December letter came from a medical expedite; neither counts as a drop. New notes explain the gap and count members' canceled and rebooked interviews, and the drop chart shades the period since 15 July. This is an update. 17 December 2026: under the chart comparing members&rsquo; waits with USCIS, a note now explains why the USCIS median can fall while members wait longer. 17 December 2026: the chart labels now use USCIS fiscal quarters, so July to September 2026 reads FY26 Q4, as in USCIS&rsquo;s reports and our tables; they used calendar quarters before. A note under the charts explains what each quarter covers. The figures did not change. 17 December 2026, data update: the USCIS charts now include July to September 2026, published by USCIS on 16 December 2026. USCIS approved 74,626 immediate-relative I-130s that quarter, 68% fewer than a year earlier, and denied 17.0% of the ones it decided. 10 December 2026, copy pass: we split three long notes, including the note on the 7 December interview letters. This was wording only; the facts, figures and sources did not change. 10 December 2026: London sent interview letters on 7 December, the first reported since 14 July. Two applicants reported them: a member in the <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> Discord (member-reported, 1 case) and an applicant on Reddit.</p></div>
+<div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 19 December 2026, clarified regular London batches, missing updates, and the scope of member-reported figures. 19 December 2026, correction: welcome letter to fees paid now counts members who paid the same day, so its median is 1 day, not 3. The demand letter chart now says what it can't show. Later on 19 December 2026, correction: the drop chart and wait figures counted the 7 December letter from a case that had moved to London. They no longer do, as the note on this page already said. The ports of entry and state charts now hide counts below 5 members, and the waiting counts leave out members who have moved on. A case that two people reported now counts once. Later on 19 December 2026: after a recheck of member reports, the note on canceled interviews now reads 10 rebooked, not 9, and 1 member still waiting, not 2. This is an update. 19 December 2026: the 7 December note now says the member's letter went to a case that moved to London from another embassy, and that a 15 December letter came from a medical expedite; neither counts as a drop. New notes explain the gap and count members' canceled and rebooked interviews, and the drop chart shades the period since 15 July. This is an update. 17 December 2026: under the chart comparing members&rsquo; waits with USCIS, a note now explains why the USCIS median can fall while members wait longer. 17 December 2026: the chart labels now use USCIS fiscal quarters, so July to September 2026 reads FY26 Q4, as in USCIS&rsquo;s reports and our tables; they used calendar quarters before. A note under the charts explains what each quarter covers. The figures did not change. 17 December 2026, data update: the USCIS charts now include July to September 2026, published by USCIS on 16 December 2026. USCIS approved 74,626 immediate-relative I-130s that quarter, 68% fewer than a year earlier, and denied 17.0% of the ones it decided. 10 December 2026, copy pass: we split three long notes, including the note on the 7 December interview letters. This was wording only; the facts, figures and sources did not change. 10 December 2026: London sent interview letters on 7 December, the first reported since 14 July. Two applicants reported them: a member in the <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> Discord (member-reported, 1 case) and an applicant on Reddit.</p></div>
 <!-- fair:cite -->
 <div class="container">
 <div class="dsx-how">
@@ -312,6 +334,6 @@
 
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261219stats" defer></script>
+  <script src="/js/av-charts.js?v=20261219phase1" defer></script>
 </body>
 </html>

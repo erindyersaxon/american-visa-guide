@@ -38,9 +38,11 @@ export function registerCalcs(dash, d3) {
     fn: (member_rows) => {
       const deduped = member_rows, standard = member_rows.filter(r => r.standard), now = new Date();
       const stage = Object.fromEntries(GROUPS.map(g => [g.key, g.label]));
-      return buildPhases({deduped, standard, intervals: londonIntervals({deduped, standard, now})}, {now}).map((p, i) => ({
+      const intervals = londonIntervals({deduped, standard, now});
+      return buildPhases({deduped, standard, intervals}, {now}).map((p, i) => ({
         step: i + 1, label: p.label.replace(' → ', ' to '), stage: stage[p.group],
-        median_days: p.median, p25_days: p.p25, p75_days: p.p75, n: p.n, still_waiting: p.still_waiting}));
+        median_days: p.median, p25_days: p.p25, p75_days: p.p75, n: p.n, still_waiting: p.still_waiting,
+        window_days: p.window_days, window_end: intervals[p.key]?.window_end ?? null}));
     }
   });
 
@@ -92,7 +94,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('awaiting_il', {
     inputs: ['member_rows'],
     title: 'Members waiting for an interview letter',
-    description: 'Standard members with a DQ date and no letter, counting only DQ dates after the latest DQ date any letter has reached (earlier ones were covered by past drops), by DQ month.',
+    description: 'Standard members with a DQ date and no letter, counting only DQ dates after the latest DQ date a recorded regular letter has reached, by DQ month. Missing letters do not establish current status.',
     fn: (member_rows) => {
       const std = member_rows.filter(r => r.standard);
       const frontier = std.filter(r => r.dq_date && r.interview_letter).map(r => String(r.dq_date).slice(0, 10)).sort().pop() || null;
@@ -229,6 +231,7 @@ export function registerCalcs(dash, d3) {
     description: 'Latest drop date in the drop history, and whole days from it to today.',
     fn: (il_drops) => {
       const last = il_drops.map(r => r.drop_date).sort().pop();
+      if (!last) return [{last_drop: null, days_since: null}];
       const days = Math.floor((Date.now() - Date.parse(last + 'T00:00:00Z')) / 864e5);
       return [{last_drop: last, days_since: days}];
     }
