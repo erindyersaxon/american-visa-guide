@@ -96,3 +96,17 @@ test('which points may be quoted', async () => {
   assert.equal(q(0, null, null, 0, 0.02), false);
   assert.equal(q(0.5, 0.45, 0.55, 0.5, 0.5, 4), true);
 });
+
+test('curve matches a published table with ties and drop-outs at every week', async () => {
+  const { waitCurve } = await load();
+  // 21 patients on 6-MP. https://webpages.math.luc.edu/~tobrien/courses/newab/Corrected_KM_Leukemia.pdf
+  const relapsed = [6, 6, 6, 7, 10, 13, 16, 22, 23], left = [6, 9, 10, 11, 17, 19, 20, 25, 32, 32, 34, 35];
+  const steps = [[6, 0.8571], [7, 0.8067], [10, 0.7529], [13, 0.6901], [16, 0.6275], [22, 0.5378], [23, 0.4482]];
+  const weeks = Array.from({ length: 35 }, (_, i) => i + 1);
+  const c = waitCurve(cases([...relapsed.map(d => [d, 1]), ...left.map(d => [d, 0])]), weeks, FAST);
+  for (const p of c) {
+    const want = steps.filter(([w]) => w <= p.day).at(-1)?.[1] ?? 1;
+    // The table cuts week 13 (0.69020) down to 0.6901.
+    assert.ok(Math.abs(1 - p.share - want) < 1.01e-4, `week ${p.day}: ${1 - p.share}`);
+  }
+});

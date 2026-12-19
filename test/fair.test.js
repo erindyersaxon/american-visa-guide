@@ -28,6 +28,14 @@ const API = {
   entry_airports: { 'Boston (BOS)': 8, 'Orlando (MCO)': 1 },
   meta: { total_members: 261, total_submissions: 261, last_updated: '2026-12-02T17:26:04.461Z' },
   expedited: { count: 5 },
+  methods: { as_of: '2026-12-02', runs: 5000, seed: 20261219,
+    margins: {
+      approval_to_welcome: { groups: 40, low: 4.25, high: 6, approximate: false, drop_low: 5, drop_high: 5 },
+      il_to_medical: { groups: 6, low: 30, high: 50, approximate: true, drop_low: 32, drop_high: 47 },
+    },
+    curve: [{ quarter: '2026Q1', members: 63, letters: 54, batches: 6, points: [
+      { day: 90, share: 0.65049, band_low: 0.5556, band_high: 0.6984, accounted: 0.8571, margin_low: 0.3, margin_high: 0.98, do_not_quote: true },
+      { day: 120, share: 1, band_low: 0.8889, band_high: 1, accounted: 0.8889, margin_low: null, margin_high: null, do_not_quote: true }] }] },
   latest_interview: '2026-10-13',
   this_week: { approved: [{ name: 'zz_member_handle', date: '2026-11-28' }], interviews: [] },
 };
@@ -265,9 +273,9 @@ test('the methodology page lists every live rule, in order, and no planned rule'
   const { RULES, liveRules, METHODS_VERSION } = await methods();
   const html = read('public/data/methodology.html');
   const block = html.match(/<!-- fair:rules -->([\s\S]*?)<!-- \/fair:rules -->/)[1];
-  assert.deepEqual([...block.matchAll(/<li>(.*?)<\/li>/g)].map(m => unescape(m[1])), liveRules().map(r => r.plain));
-  assert.ok(block.includes(`Methods version ${METHODS_VERSION}`));
-  for (const r of RULES.filter(r => !r.live)) assert.ok(!unescape(html).includes(r.plain), r.id);
+  assert.deepEqual([...block.matchAll(/<li>(.*?)<\/li>/g)].map(m => unescape(m[1])), liveRules('site').map(r => r.plain));
+  assert.ok(block.includes(`Methods version ${METHODS_VERSION.site}.`));
+  for (const r of RULES.filter(r => !r.live.site)) assert.ok(!unescape(html).includes(r.plain), r.id);
 });
 
 test('the methodology page discloses the imported records', async () => {
@@ -288,10 +296,11 @@ test('the Zenodo README states the live rules, the import and the methods versio
     execFileSync(process.execPath, [path.join(ROOT, 'scripts/fair/export-dataset.mjs'),
       '--input', input, '--out', tmp, '--version', 'test', '--no-zip'], { stdio: 'pipe' });
     const readme = fs.readFileSync(path.join(tmp, 'avg-data-test/README.md'), 'utf8');
-    for (const r of liveRules()) assert.ok(readme.includes(r.technical), r.id);
-    for (const r of RULES.filter(r => !r.live)) assert.ok(!readme.includes(r.technical), r.id);
+    for (const r of liveRules('dataset')) assert.ok(readme.includes(r.technical), r.id);
+    for (const r of RULES.filter(r => !r.live.dataset)) assert.ok(!readme.includes(r.technical), r.id);
     assert.ok(readme.includes(importNote(META)));
-    assert.ok(readme.includes(`Methods version ${METHODS_VERSION}`));
+    assert.ok(fs.readFileSync(path.join(tmp, 'avg-data-test/METHODS.md'), 'utf8').includes('## Margins'));
+    assert.ok(readme.includes(`Methods version ${METHODS_VERSION.dataset}`));
     assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
@@ -305,4 +314,42 @@ test('the export stops if the API does not report unaccounted members yet', asyn
 
 test('the methodology page does not guess why a letter is missing, or say most long gaps are mistakes', () => {
   assert.doesNotMatch(read('public/data/methodology.html'), /probably not updated|because most are typing mistakes|Each step shows how many members are still waiting/);
+});
+
+// ---------- Margins, the curve and the checks ----------
+test('phases.csv gives each margin, and none where the median is withheld', async () => {
+  const { buildTables } = await lib();
+  const [a, b] = buildTables(API)['phases.csv'];
+  const pick = (r) => [r.margin_low_days, r.margin_high_days, r.groups, r.group_type, r.margin_approximate];
+  assert.deepEqual(pick(a), [4.3, 6, 40, 'member', false]);
+  assert.deepEqual(pick(b), [null, null, 6, 'letter batch', null]);
+});
+
+test('letter_wait_curve.csv gives percentages, the band, the margin and whether to quote', async () => {
+  const { buildTables } = await lib();
+  assert.deepEqual(buildTables(API)['letter_wait_curve.csv'], [
+    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 90, share_pct: 65, band_low_pct: 55.6, band_high_pct: 69.8, accounted_pct: 85.7, margin_low_pct: 30, margin_high_pct: 98, do_not_quote: true },
+    { dq_quarter: '2026Q1', members: 63, letters: 54, batches: 6, day: 120, share_pct: 100, band_low_pct: 88.9, band_high_pct: 100, accounted_pct: 88.9, margin_low_pct: null, margin_high_pct: null, do_not_quote: true },
+  ]);
+});
+
+test('method_checks.csv gives the group check for published medians only, and names no batch or date', async () => {
+  const { buildTables } = await lib();
+  assert.deepEqual(buildTables(API)['method_checks.csv'], [
+    { figure: 'approval_to_welcome', value: 5, n: 40, groups: 40, group_type: 'member', margin_low: 4.3, margin_high: 6, drop_one_low: 5, drop_one_high: 5, runs: 5000, seed: 20261219 },
+  ]);
+});
+
+test('the export stops if the API does not report margins and the curve yet', async () => {
+  const { checkMethods } = await lib();
+  assert.doesNotThrow(() => checkMethods(API));
+  assert.throws(() => checkMethods({ ...API, methods: undefined }), /Deploy the current api\/ code, then export/);
+  assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, margins: {} } }), /approval_to_welcome/);
+  assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, curve: undefined } }), /Deploy the current/);
+});
+
+test('the export asks the API for the margins, whatever address it is given', async () => {
+  const { methodsUrl } = await lib();
+  assert.equal(methodsUrl('https://x.test/api/data'), 'https://x.test/api/data?methods=1');
+  assert.equal(methodsUrl('http://localhost:3000/api/data?cb=2'), 'http://localhost:3000/api/data?cb=2&methods=1');
 });
