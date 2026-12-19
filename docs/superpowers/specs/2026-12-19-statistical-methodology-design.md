@@ -37,11 +37,12 @@ Words we use on the site: "margin", "middle half", "members we can't account for
 | 4 | We show a margin, based on how many letter batches we have. | 95% percentile interval from a cluster bootstrap. See "Margins". |
 | 5 | We say who is missing. | Publish still waiting, unaccounted for, and left out by a length limit. |
 | 6 | For the letter wait, we show the share who had one by each day. | One minus the Kaplan-Meier estimate, with worst-case bounds. See "Curves". |
-| 7 | We label figures from fewer than 30 members. Under 10, we leave out the middle half and the margin. The download leaves out the median too. | Project rules. The 30 is informed by the NCHS standard for proportions, which does not cover medians. |
-| 8 | We leave out unusually long gaps and say how many. | Fixed limits by step. Some long gaps may be real, so they are not all called errors. |
-| 9 | We only say a wait changed if the data can support it. | Report an interval for the difference. Overlapping or separate margins are not used as a test. |
-| 10 | We check our estimates against what happened. | Publish the backtest error with each estimate. |
-| 11 | We record every change to these rules. | Numbered methods version in each deposit. |
+| 7 | We label figures from fewer than 30 members. Under 10, we leave out the middle half and the margin. The download leaves out the median too. | Project rules for waits. NCHS suppresses proportions based on fewer than 30 cases but sets no threshold for medians or percentiles, so we flag instead. |
+| 8 | We don't quote a percentage when its margin is 30 points wide or more. | From the NCHS standard: suppress at a width of 30 points or more, or at 5 to 30 points if the width is over 130% of the estimate. Applied to our bootstrap interval; NCHS uses Clopper-Pearson. |
+| 9 | We leave out unusually long gaps and say how many. | Fixed limits by step. Some long gaps may be real, so they are not all called errors. |
+| 10 | We only say a wait changed if the data can support it. | Report an interval for the difference. Overlapping or separate margins are not used as a test. |
+| 11 | We check our estimates against what happened. | Publish the backtest error with each estimate. |
+| 12 | We record every change to these rules. | Numbered methods version in each deposit. |
 
 ## Curves
 
@@ -63,6 +64,8 @@ Words we use on the site: "margin", "middle half", "members we can't account for
 
 **When we show a point:** the group has at least 10 members, and we can account for at least 80% of them at that day. April to June 2026 fails, at 56% by day 90, so it gets a sentence and no curve.
 
+**Points we can't quote:** where rule 8 applies, the line is dashed, labelled "not reliable enough to quote", and the percentage is left out of the text. The download marks the point `do_not_quote`. In the test, that rules out day 60 for July to September 2025, and days 60 and 90 for January to March 2026. The other day 60 and day 90 points pass. Under the chart, a small table gives the members we can account for at days 30, 60, 90 and 120.
+
 **Privacy:** publish points every 10 days, never the exact days, because each exact day can be one member's wait.
 
 ## Margins
@@ -71,7 +74,7 @@ People in one letter batch are not independent: one London decision sets the dat
 
 - Redraw whole letter batches at random, 5,000 times with a fixed seed, and take the middle 95% of results. A batch is the site's existing definition: letters no more than two days apart. Members with no letter are redrawn one by one.
 - Use letter batches for every step that starts at the letter or depends on it. Use members for the NVC steps. Use interview dates for interview to passport.
-- Show the number of batches. With fewer than 5, show no margin. With fewer than 10, call it approximate, because this method can be too narrow with few groups. **Every current letter figure has fewer than 10.**
+- Show the number of batches. With fewer than 5, show no margin. With fewer than 10, call it approximate, because this method can be too narrow with few groups. **Every current letter figure has fewer than 10.** NCHS also sends proportions with fewer than 8 degrees of freedom for expert review. With 6 or 7 batches, ours would be in that position.
 - Show no margin where the estimate is 0% or 100%, because the method would wrongly return no uncertainty.
 - Zenodo also gets a check that needs no probability theory: the lowest and highest result after removing each batch in turn.
 
@@ -80,7 +83,7 @@ People in one letter batch are not independent: one London decision sets the dat
 | Median, DQ'd 14 January to 14 April 2026 | 86 days | 71 to 97 | 79 to 94 |
 | Letter within 90 days, DQ'd January to March 2026 | 63% | 11 to 98% | 53 to 73% |
 
-**So the median stays the headline, and the 90-day share does not become one.** A margin of 11 to 98% says almost nothing. One batch falls just before or after day 90 and swings it. The share appears on the curve, where its band and margin can be seen.
+**So the median stays the headline, and the 90-day share does not become one.** A margin of 11 to 98% says almost nothing, and at 87 points wide it fails the NCHS limit of 30. One batch falls just before or after day 90 and swings it. The share appears on the curve, where its band and margin can be seen.
 
 A margin covers chance only. It does not cover who chose to join, wrong dates or missing updates.
 
@@ -89,7 +92,7 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 | Challenge | Our answer, stated up front |
 |---|---|
 | Are members typical of London cases? | Unknown. We make no claim about all cases. |
-| Do people join after they get a letter? | Probably, and it can make waits look shorter. The form replaces the first date with the latest, so we can't measure or correct it. |
+| Can people join after they get a letter? | Yes. Members can add dates at any stage, and they do report while still waiting: 12 members DQ'd since 15 April 2026 are in the data with no letter yet. We have no evidence that this makes waits look shorter or longer. Because the form keeps only the latest submission date, we can't test it, so we say that and show who is missing. |
 | Do people who stop updating differ from the rest? | Possibly. The curve assumes not. The low to high band drops that assumption. |
 | Where did the records come from? | The form, posts read in the Track My Visa Discord, and earlier form entries that Erin cleaned in a spreadsheet and loaded in bulk. **The import is not disclosed today.** It is 148 of 279 London records. |
 | Are the margins too narrow? | They may be, with so few batches. We give the number and the batch check. |
@@ -143,11 +146,15 @@ Draft disclosure for the methodology page and README:
 
 The counts must be refreshed when this is published.
 
-## References to check before publishing
+## References
 
-Cited from memory. Confirm each one, and what it supports, against the source.
+Checked on 19 December 2026. "Record" means the title, authors, volume and pages. "Abstract" means we read the abstract, not the paper.
 
-- Kaplan and Meier (1958), *Journal of the American Statistical Association*: the curve.
-- Field and Welsh (2007), *Journal of the Royal Statistical Society, Series B*: bootstrapping grouped data.
-- Cameron, Gelbach and Miller (2008), *Review of Economics and Statistics*: problems with few groups.
-- Parker et al. (2017), *Vital and Health Statistics*, Series 2, No. 175: the NCHS standard for proportions.
+| Reference | What we use it for | Checked |
+|---|---|---|
+| Parker et al. (2017), *Vital and Health Statistics*, Series 2, No. 175 | Rule 8, the 30-case context and the fewer-than-8 review point. It says it sets no specific thresholds for rates, percentiles or means. | Read in the report (standards, pages 2 to 5) |
+| Kaplan and Meier (1958), *Journal of the American Statistical Association*, 53(282), 457-481 | The curve | Record |
+| Field and Welsh (2007), *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390 | Redrawing whole batches. The theory concerns variance estimates, so it supports the approach and not the accuracy of our margins with 6 or 7 batches. | Record and abstract |
+| Cameron, Gelbach and Miller (2008), *Review of Economics and Statistics*, 90(3), 414-427 | The warning that 5 to 30 groups is few. Their fix is for regression, so we don't use it for a median or a curve. | Record and abstract |
+
+Cite the papers for these points only.
