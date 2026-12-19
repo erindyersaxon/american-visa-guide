@@ -138,17 +138,17 @@ A margin covers chance only. It does not cover who chose to join, wrong dates or
 
 ## Source of the imported records
 
-Erin confirmed on 19 December 2026 that members entered these 148 records into a Fillout form. Erin cleaned and anonymized them in a spreadsheet, which was loaded in bulk. So they are self-reported, like the rest of the form data, and not copied from posts.
+**Corrected later on 19 December 2026:** these 148 records came from the Google form and spreadsheet AVG used before it moved to Fillout in May 2026. They did not come through Fillout. Erin cleaned and anonymized them in a spreadsheet, which was loaded in bulk. So they are self-reported, like the rest of the form data, and not copied from posts.
 
 Draft disclosure for the methodology page and README:
 
-> 148 of our 279 London records are form entries that Erin cleaned in a spreadsheet, then loaded in bulk in May 2026. They carry the date they were loaded, not the date the member last updated them, so some may be out of date.
+> The published wording is in `scripts/fair/methods.mjs` (`importNote`).
 
 **Original submission times: Erin chose on 19 December 2026 to go on without them.**
 
-- **Where we looked:** Supabase has no Fillout submission ID on any of the 148 imported rows. The connected Fillout database starts on 9 May 2026, four days before the bulk load. An older form was not checked.
+- **Where we looked:** Supabase has no Fillout submission ID on any of the 148 imported rows. The connected Fillout database starts on 9 May 2026, four days before the bulk load. Erin then shared the old workbook. It has 138 timed Google Form submissions, from 16 March to 22 September 2026, covering 42 of the 148 records by username.
 - **What is affected:** 7 imported members have a DQ date and no letter or later step. For members with a letter, the curve uses the DQ and letter dates, so the submission time is not needed.
-- **What we do:** for those 7, the last step they reported is the last date we know they were waiting. This is cautious, because they may have waited longer. The technical notes say so.
+- **What we do:** 3 of those 7 have a timed submission in the old workbook, so PR 2 uses it. For the rest, the last step they reported is the last date we know they were waiting. This is cautious, because they may have waited longer. The technical notes say so.
 - **From now on:** copy each member's first submission date from Fillout, which has kept every submission since 9 May 2026. Log that as a numbered migration.
 
 The counts must be refreshed when this is published.

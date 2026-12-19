@@ -295,3 +295,14 @@ test('the Zenodo README states the live rules, the import and the methods versio
     assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
+
+test('the export stops if the API does not report unaccounted members yet', async () => {
+  const { checkPhases } = await lib();
+  const row = (extra) => [{ key: 'dq_to_il', ...extra }];
+  assert.throws(() => checkPhases(row({})), /unaccounted/);
+  assert.doesNotThrow(() => checkPhases(row({ unaccounted: 0 })));
+});
+
+test('the methodology page does not guess why a letter is missing, or say most long gaps are mistakes', () => {
+  assert.doesNotMatch(read('public/data/methodology.html'), /probably not updated|because most are typing mistakes|Each step shows how many members are still waiting/);
+});

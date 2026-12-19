@@ -16,31 +16,31 @@ const limits = PHASES.filter(p => p.cap).map(p => `${p.label} (${p.cap} days)`).
 export const RULES = [
   { id: 'evidence', live: true,
     plain: 'Every figure is an official count, a member report or our estimate, and says which.',
-    technical: 'Three evidence classes (official counts, member reports, our estimates), never combined in one statistic.' },
+    technical: 'Three evidence classes (official counts, member reports, our estimates), kept in separate files in this dataset. Planning estimates on the site can draw on more than one, and say so.' },
   { id: 'members-only', live: true,
     plain: 'Member figures describe our members, not everyone at London.',
     technical: 'The sample is self-selected. We apply no weighting and make no claim about all London cases.' },
   { id: 'median', live: true,
     plain: 'We show the middle wait, the middle half and the number of members.',
-    technical: 'Median and quartiles by linear interpolation, with n. No means for waits.' },
+    technical: 'Median and quartiles by linear interpolation, with n. This dataset has no means for waits. One chart on the site marks the mean beside the median.' },
   { id: 'margin', live: false,
     plain: 'We show a margin, based on how many letter batches we have.',
     technical: '95% percentile interval from a cluster bootstrap.' },
   { id: 'missing', live: true,
-    plain: 'We say who is missing from a figure.',
+    plain: 'For the interview letter wait, we say who is missing. The download also counts members still waiting at other steps.',
     technical: 'Published beside the statistics: members still waiting (`still_waiting`), members we cannot account for (`unaccounted`) and gaps left out by a length limit (`over_limit`).' },
   { id: 'curve', live: false,
     plain: 'For the letter wait, we show the share who had one by each day.',
     technical: 'One minus the Kaplan-Meier estimate, with worst-case bounds.' },
   { id: 'small-samples', live: true,
-    plain: 'We label figures from fewer than 30 members. Under 10, we leave out the middle half, and the download leaves out the median too.',
+    plain: 'We mark wait figures from fewer than 10 members and leave out the middle half. The download leaves out the median too, and flags figures from fewer than 30.',
     technical: 'Our own rule for waits: withhold under 10, flag under 30. The US National Center for Health Statistics suppresses proportions based on fewer than 30 cases (Parker et al., 2017), but sets no threshold for medians or percentiles.' },
   { id: 'percent-margin', live: false,
     plain: "We don't quote a percentage when its margin is 30 points wide or more.",
     technical: 'Suppress at an interval width of 30 points or more, or at 5 to 30 points if the width is over 130% of the estimate (Parker et al., 2017), applied to our bootstrap interval.' },
   { id: 'long-gaps', live: true,
-    plain: 'We leave out unusually long gaps, because most are typing mistakes.',
-    technical: `Six steps have a fixed limit: ${limits}. Some gaps over the limit may be real. \`over_limit\` in phases.csv counts them.` },
+    plain: 'We leave out unusually long gaps. Some are typing mistakes and some may be real, so a wait could be a little longer than we show.',
+    technical: `Six steps have a fixed limit: ${limits}. We cannot tell which gaps over a limit are entry errors and which are real, so leaving them out may bias a median down. \`over_limit\` in phases.csv counts them.` },
   { id: 'changes-in-waits', live: true,
     plain: 'We only say a wait changed if the data can support it.',
     technical: 'No claim that a wait changed is made from two medians alone.' },
@@ -60,6 +60,6 @@ const day = (iso) => new Date(`${iso}T00:00:00Z`)
 // The records loaded in bulk. Refresh metadata.json imported_records, and its
 // as_of date, whenever this is republished.
 export const importNote = ({ imported_records: r }) =>
-  `${r.count} of our ${r.london_total} London records, as of ${day(r.as_of)}, come from the Google form and spreadsheet we used before May 2026. ` +
+  `${r.count} of our ${r.london_total} London records, as of ${day(r.as_of)}, come from the Google form and spreadsheet we used before moving to our current form in May 2026. Erin cleaned them by hand. ` +
   `${r.together} were loaded together on ${day(r.loaded)}. ` +
-  'They carry a load date, not the date the member last updated them, so some may be out of date.'
+  'Each has a load date, not the date of the last update, so some may be outdated.'

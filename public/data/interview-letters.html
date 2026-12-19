@@ -211,7 +211,7 @@
         <div class="av-card" id="awaiting-card">
           <h3>Tracker records with no letter logged after the latest batch cutoff</h3>
         <p class="av-muted">Records counted: <span data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span>. When a cutoff is available, this count includes tracker records with a DQ date after <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day" data-unavailable="Unavailable">Loading…</span>, the latest DQ date reached by a recorded regular batch, and no letter logged. If no batch is available, the count uses all eligible records with no letter logged. We don’t know how many members are still waiting.</p>
-        <p class="av-note">That count leaves out members whose DQ date a batch has already passed. Another 7 members DQ&#8217;d between 14 January and 14 April 2026 have no letter logged. We don&#8217;t know if they are still waiting (member-reported, as of 19 December 2026).</p>
+        <p class="av-note">That count leaves out members whose DQ date a batch has already passed. Another 7 members DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged. We don&#8217;t know if they are still waiting (member-reported, as of 19 December 2026).</p>
           <div class="av-chart dash-skeleton" data-draw="awaiting" data-source="awaiting_il"></div>
         </div>
 

@@ -242,7 +242,7 @@ test('the live dashboard and dated letters page describe the same regular batch 
 });
 
 test('the letter wait says how many members we cannot account for', () => {
-  const missing = /Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter logged\. We don&#8217;t know if they are still waiting \(member-reported, as of 19 December 2026\)\./;
+  const missing = /Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\. We don&#8217;t know if they are still waiting \(member-reported, as of 19 December 2026\)\./;
   assert.match(read('data/wait-times.html'), missing);
   assert.match(read('data/interview-letters.html'), missing);
   const card = read('data/dashboard.html').match(/id="kpi-dqil">[\s\S]*?<\/div>\s*<div class="av-card av-kpi" id="kpi-i130"/)[0];

@@ -43,5 +43,18 @@ test('the long gaps rule lists every step that has a limit, with its days', asyn
 
 test('the import note gives the counts and dates in metadata.json', async () => {
   const { importNote } = await methods();
-  assert.equal(importNote(META), '148 of our 279 London records, as of 19 December 2026, come from the Google form and spreadsheet we used before May 2026. 144 were loaded together on 13 May 2026. They carry a load date, not the date the member last updated them, so some may be out of date.');
+  assert.equal(importNote(META), '148 of our 279 London records, as of 19 December 2026, come from the Google form and spreadsheet we used before moving to our current form in May 2026. Erin cleaned them by hand. 144 were loaded together on 13 May 2026. Each has a load date, not the date of the last update, so some may be outdated.');
+});
+
+test('no rule claims more than the site and data support', async () => {
+  const { RULES } = await methods();
+  const rule = (id) => RULES.find(r => r.id === id);
+  // 3 of the 17 gaps over a limit (19 December 2026) look like a wrong year.
+  assert.doesNotMatch(rule('long-gaps').plain, /most are/);
+  // Site pages mark figures under 10. Only the download flags under 30.
+  assert.match(rule('small-samples').plain, /download[^.]*fewer than 30/);
+  // Only the interview letter wait shows missing members on the site.
+  assert.match(rule('missing').plain, /interview letter wait/);
+  // One chart on the site marks the mean.
+  assert.doesNotMatch(rule('median').technical, /No means for waits\./);
 });

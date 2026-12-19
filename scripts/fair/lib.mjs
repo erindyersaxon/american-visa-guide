@@ -198,6 +198,14 @@ export function checkOutcomes(o = {}) {
     throw new Error(`outcomes.csv: paused_or_refused is ${few}, fewer than ${SMALL_CELL} members. Combine it with another outcome before exporting.`)
 }
 
+// phases.csv and its README promise this count. An API deployed before it was
+// added would leave the column blank, so deploy first.
+export function checkPhases(phases = []) {
+  const dq = phases.find(p => p.key === 'dq_to_il')
+  if (dq && !Number.isInteger(dq.unaccounted))
+    throw new Error('phases.csv: the API does not report unaccounted for dq_to_il yet. Deploy the current api/ code, then export.')
+}
+
 export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
   const t = {}
 
