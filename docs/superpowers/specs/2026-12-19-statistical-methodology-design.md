@@ -48,12 +48,14 @@ Words we use on the site: "margin", "middle half", "members we can't account for
 
 **Use:** DQ to interview letter only, by quarter of DQ. The other steps have few people waiting, or a missing date that usually means nobody logged it.
 
-**Calculation:** a member with a letter counts on the day it came. A member with no letter counts as waiting until the last date we have for their record, then drops out of the calculation.
+**Calculation:** a member with a letter counts on the day it came. A member with no letter counts as waiting until the last date we have for their record, then drops out of the calculation. For imported records, that is the last step they reported, not the load date.
 
-**The weakness we must show.** That last date is not always the member's own. On 13 May 2026, 144 records were loaded in one import and share one timestamp. Of the 7 January to March members with no letter logged, 5 are in that group. So each curve also gets a band that does not rely on those dates:
+**The weakness we must show.** For imported records, we don't know when the member last updated us. On 13 May 2026, 144 records were loaded in one import and share one timestamp. Of the 7 January to March members with no letter logged, 5 are in that group. So each curve also gets a band that does not rely on those dates:
 
 - **Low:** none of the unaccounted-for members had a letter by that day.
 - **High:** all of them did.
+
+This table is from the first test, which used the load dates. Recalculate it with the rule above. For January to March 2026, the 80% check below still passes, because at most 7 of 61 members are unaccounted for.
 
 | DQ'd in | Members | By day 60 (low to high) | By day 90 | By day 120 |
 |---|---|---|---|---|
