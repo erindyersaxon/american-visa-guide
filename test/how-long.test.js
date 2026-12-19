@@ -24,7 +24,7 @@ test('the page matches the newest row of the log', () => {
 });
 
 test('the phases add up to the total', () => {
-  const section = html.slice(html.indexOf('id="phases"'), html.indexOf('id="delays"'));
+  const section = html.slice(html.indexOf('id="phases"'), html.indexOf('id="scenarios"'));
   const trs = section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
     [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]).match(/\d+(\.\d+)?/g).map(Number)));
   assert.equal(trs.length, 4);
@@ -48,7 +48,7 @@ test('the page labels its estimates and says when to distrust them', () => {
   const t = text(html);
   for (const s of ['our planning estimate, not a measurement', 'nobody can give you a date',
     'This is our weakest estimate', 'moved again to January 2027',
-    'assumes that pace recovers', 'more than six weeks old']) assert.ok(t.includes(s), s);
+    'These are scenarios, not probabilities', 'more than six weeks old']) assert.ok(t.includes(s), s);
 });
 
 test('every page loads the same build of the sidebar', () => {
@@ -92,7 +92,7 @@ test('tables keep their columns aligned on a phone', () => {
 
 // Monthly-review guards: each of these once let a half-finished update through.
 const cells = (() => {
-  const section = html.slice(html.indexOf('id="phases"'), html.indexOf('id="delays"'));
+  const section = html.slice(html.indexOf('id="phases"'), html.indexOf('id="scenarios"'));
   return section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
     [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => text(m[1]).trim()));
 })();
@@ -127,7 +127,7 @@ test('the method section uses the ranges in the table', () => {
   const t = text(html);
   ['I-130', 'NVC', 'London'].forEach((name, i) =>
     assert.ok(t.includes(`${name}, ${cells[i][1]}`), `${name}, ${cells[i][1]}`));
-  assert.ok(t.includes(`Our ${cells[0][1]} assumes`));
+  assert.ok(t.includes(`The low end of our ${cells[0][1]} assumes`));
 });
 
 test('the wording does not contradict the numbers', () => {
@@ -135,10 +135,9 @@ test('the wording does not contradict the numbers', () => {
   assert.doesNotMatch(t, /don't combine the best case/); // the low total adds every low figure
   assert.doesNotMatch(t, /At half speed/);               // half of what?
   assert.ok(t.includes('it needs every phase to go at its faster figure'));
-  assert.ok(t.includes('28 months of workload at that pace'));
   assert.doesNotMatch(t, /filings ahead/);
-  // Erin approved this sentence on 2026-12-19 and asked for it back after #462 removed it.
-  assert.ok(t.includes('If USCIS stays at that slower rate, plan for about 28 months for the I-130, and up to about 42 months in total.'));
+  // Erin chose the 28 to 42 month headline on 2026-12-19. The 42 is not a ceiling.
+  assert.doesNotMatch(t.slice(0, t.indexOf('Page history:')), /up to about 42/);
   assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
   assert.ok(t.includes('27.5 months for 8 in 10 cases'));
 });
@@ -157,4 +156,69 @@ test('the page lives in the Data section, not the Guide menu', () => {
   assert.match(data, /href: '\/data\/how-long'/);
   assert.match(html, /section-nav\.js\?v=[^"]*" data-section="data"/);
   assert.match(html, /class="avg-crumbs"[\s\S]*?href="\/data">Data</);
+});
+
+// The scenarios are sums on USCIS's published counts. Recalculate them, so a new
+// quarter in ir_quarterly.csv fails here until the page is updated.
+const quarters = (() => {
+  const [h, ...ls] = read('data/official-stats/ir_quarterly.csv').trim().split('\n').map((l) => l.split(','));
+  return ls.map((l) => Object.fromEntries(h.map((k, i) => [k, l[i]])));
+})();
+const decided = (q) => Number(q.ir_approved) + Number(q.ir_denied);
+
+test('each USCIS pace scenario follows from the USCIS counts and the phase table', () => {
+  const start = html.indexOf('id="scenarios"');
+  assert.ok(start > 0, 'no scenarios section');
+  const section = html.slice(start, html.indexOf('</section>', start));
+  const shown = section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
+    [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => nums(text(m[1]).replace(/,/g, ''))));
+  const year = quarters.slice(-4).reduce((n, q) => n + decided(q), 0) / 4;
+  const paces = [year, decided(quarters.at(-2)), decided(quarters.at(-1))];
+  const [nvc, london] = [nums(cells[1][1]), nums(cells[2][1])];
+  assert.deepEqual(shown, paces.map((pace) => {
+    const months = Math.round(Number(quarters.at(-1).ir_pending) / pace * 3);
+    return [[Math.round(pace / 1000) * 1000], [months], [months + nvc[0] + london[0], months + nvc[1] + london[1]]];
+  }));
+  // The headline's high end is the latest pace continuing.
+  assert.equal(shown.at(-1)[2][1], Number(last.range_high));
+});
+
+test('the page says how far out the pending-to-decisions sum has been', () => {
+  const misses = quarters.flatMap((q, i) => {
+    const months = Number(q.ir_pending) / decided(q) * 3;
+    const later = quarters[i + Math.round(months / 3)];
+    return later?.ir_median_months ? [Math.abs(Number(later.ir_median_months) - months)] : [];
+  });
+  const mean = misses.reduce((a, b) => a + b, 0) / misses.length;
+  assert.ok(text(html).includes(`Across ${misses.length} quarters, it was about ${Math.round(mean)} months out on average and ${Math.round(Math.max(...misses))} at worst.`));
+});
+
+test('the homepage and the filing guide repeat the same range', () => {
+  const home = read('public/index.html');
+  const fig = home.slice(home.indexOf('<figure class="phase-fig">'), home.indexOf('</figure>', home.indexOf('<figure class="phase-fig">')));
+  const t = text(fig);
+  assert.ok(t.includes(`plan for ${last.range_low}–${last.range_high} months`));
+  for (const i of [0, 1, 2]) assert.ok(t.includes(cells[i][1]), cells[i][1]);
+  assert.ok(text(read('public/guide/i130/before-you-file.html')).includes(`plan for about ${last.range_low} to ${last.range_high} months`));
+  // Every bar is drawn to the scale the key states.
+  const scale = Number(t.match(/Scale: 0 to (\d+) months/)[1]);
+  const bars = [...fig.matchAll(/--lo: ([\d.]+)%; --hi: ([\d.]+)%;"><\/span><span class="phase-bar__before" style="--at: ([\d.]+)%/g)];
+  assert.equal(bars.length, 3);
+  bars.forEach(([, lo, hi, at], i) => {
+    const want = [...nums(cells[i][1]), nums(cells[i][0])[0]].map((n) => (n / scale * 100).toFixed(2));
+    assert.deepEqual([lo, hi, at], want, `bar ${i}`);
+  });
+});
+
+// State's tool says which cases NVC can schedule "upon appointment and visa
+// availability". It does not say that letters are going out.
+test('the State Department scheduling month is never shown as letters going out', () => {
+  for (const p of ['data/how-long', 'data/dashboard', 'data/interview-letters']) {
+    const t = text(read(`public/${p}.html`));
+    assert.ok(t.includes('NVC will schedule London immediate-relative cases that were documentarily complete as of June 2026, when appointments are available.'), p);
+    assert.ok(t.includes('This does not mean letters are going out.'), p);
+    assert.match(t, /last regular batch our members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
+    assert.doesNotMatch(t, /dates London is scheduling/, p);
+  }
+  assert.doesNotMatch(text(read('public/guide/waiting.html')), /London sent no interview letters/);
 });
