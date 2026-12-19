@@ -83,3 +83,11 @@ test('api/data trends carry their case counts and hide medians below 10 cases', 
     if (t.n < 10) assert.equal(t.median, null, `${k} ${p}`);
   }
 });
+
+test('api/data gives a next-drop window until its last day, then null', async () => {
+  const last = (await runHandler(ROWS, NOW)).il_schedule.last_il_drop;
+  const plus = n => new Date(Date.parse(last + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const windowOn = async day => (await runHandler(ROWS, `${day}T12:00:00Z`)).il_schedule.estimated_next_window;
+  assert.equal(await windowOn(plus(33)), `${plus(23)} to ${plus(33)}`);
+  assert.equal(await windowOn(plus(34)), null);
+});

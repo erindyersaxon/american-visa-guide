@@ -25,6 +25,8 @@ test('the shared data script uses the status line and marks fallback figures', (
   const js = read('js/data-pages.js');
   assert.match(js, /AVGDataStatus\.statusLine/);
   assert.match(js, /These are the last figures we could load\./);
+  // A window typed into the fallback would expire without anyone noticing.
+  assert.doesNotMatch(js, /estimated_next_window: *['"]/);
   // Only the landing page's status line is left; the charts draw from av-charts.js.
   assert.doesNotMatch(js, /function render(Banner|Metrics|Pipeline|DropTable|Awaiting|Outcomes|Passport|Source)\b/, 'no renderers for elements no page has');
   for (const id of ['il-banner', 'drops-tbody', 'backlog-tbody', 'o-approved', 'pp-pickup', 'data-notice']) assert.ok(!js.includes(`'${id}'`), id);

@@ -46,13 +46,13 @@ test('a drop exactly 7 days ago still counts as new', () => {
 
 test('a drop 8 days ago reads as days ago', () => {
   const r = statusLine([{ drop_date: '2026-11-18', dq_date_to: '2026-08-01' }], {}, today);
-  assert.equal(r.lead, 'No letters expected yet.');
+  assert.equal(r.lead, "We can't estimate the next drop yet.");
   assert.equal(r.rest, 'London last sent letters on 18 November 2026, 8 days ago, for cases Documentarily Qualified (DQ) by 1 August 2026.');
 });
 
-test('no window estimated: still a full sentence', () => {
+test('no window estimated: says so, and does not say no letters are expected', () => {
   const r = statusLine(drops, {}, today);
-  assert.equal(r.lead, 'No letters expected yet.');
+  assert.equal(r.lead, "We can't estimate the next drop yet.");
   assert.equal(r.rest, 'London last sent letters on 14 July 2026, 135 days ago, for cases Documentarily Qualified (DQ) by 14 April 2026.');
 });
 
@@ -65,7 +65,7 @@ test('no drops at all: no undefined or NaN', () => {
 
 test('missing stats object is tolerated', () => {
   const r = statusLine(drops, null, today);
-  assert.equal(r.lead, 'No letters expected yet.');
+  assert.equal(r.lead, "We can't estimate the next drop yet.");
 });
 
 test('daysSince counts whole days to UTC midnight, the same way as the status line', () => {

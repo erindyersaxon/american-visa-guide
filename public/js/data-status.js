@@ -96,7 +96,9 @@
         return { lead: 'Letters may go out soon.', rest: expect + ' ' + lastShort };
       }
     }
-    return { lead: 'No letters expected yet.', rest: expect ? ago + ' ' + expect : ago };
+    // /api/data sends no window once the last one has passed.
+    if (!start) return { lead: NO_ESTIMATE, rest: ago };
+    return { lead: 'No letters expected yet.', rest: ago + ' ' + expect };
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = { statusLine, daysSince, HOLD };
