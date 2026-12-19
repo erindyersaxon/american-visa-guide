@@ -3,6 +3,7 @@
 // scripts/fair/metadata.json. Pure functions only; the CLI scripts do the I/O.
 
 import { officialColumn } from './official-columns.mjs'
+import { groupType } from '../../api/_lib/phases.js'
 
 // Counts below this are blanked in tables that place members somewhere
 // (US state, port of entry). Small cells in a geographic breakdown can single
@@ -39,6 +40,21 @@ const STAT_COLS = [
   col('small_sample', 'boolean', 'true when n < 30; read with caution.'),
 ]
 
+const GROUP_COLS = [
+  col('groups', 'integer', 'Independent groups behind the median. Members in one letter batch share one London decision, so they count as one group.', 'groups'),
+  col('group_type', 'string', 'What a group is: letter batch (letters no more than 2 days apart), interview date, or member.'),
+]
+
+const PCT = '%'
+const CURVE_FIGURES = [
+  col('share_pct', 'number', 'Estimated share of members with an interview letter by this day: one minus the Kaplan-Meier estimate, and never below band_low_pct.', PCT),
+  col('band_low_pct', 'number', 'Share if none of the members we cannot account for had a letter by this day.', PCT),
+  col('band_high_pct', 'number', 'Share if all of the members we cannot account for had a letter by this day.', PCT),
+  col('accounted_pct', 'number', 'Members whose status on this day is known. Days under 80% are left out.', PCT),
+  col('margin_low_pct', 'number', 'Low end of the 95% margin for share_pct (cluster bootstrap). Blank when share_pct is 0 or 100, or there are fewer than 5 batches.', PCT),
+  col('margin_high_pct', 'number', 'High end of the 95% margin for share_pct. Blank as margin_low_pct.', PCT),
+]
+
 export const TABLES = {
   'phases.csv': {
     title: 'Wait time for each step of the process',
@@ -50,6 +66,10 @@ export const TABLES = {
       col('still_waiting', 'integer', 'Members who started this step inside the window and have reported neither its end nor any later milestone. For dq_to_il: members whose DQ date is after window_end, the latest DQ date a letter has reached. Not counted in the statistics (right-censored). Blank for interview_to_passport.', 'cases'),
       col('unaccounted', 'integer', 'dq_to_il only: members whose DQ date is inside the window and on or before window_end, with no letter or later step recorded. Their status is unknown. Not counted in the statistics.', 'cases'),
       col('over_limit', 'integer', 'Members left out of the statistics because the gap is longer than this step\'s limit. Some may be real. Blank for steps with no limit.', 'cases'),
+      col('margin_low_days', 'number', 'Low end of the 95% margin for the median (cluster bootstrap; see METHODS.md). Blank when the median is withheld or there are fewer than 5 groups.', D),
+      col('margin_high_days', 'number', 'High end of the 95% margin for the median. Blank as margin_low_days.', D),
+      ...GROUP_COLS,
+      col('margin_approximate', 'boolean', 'true when fewer than 10 groups are behind the margin, so it may be too narrow. Blank when there is no margin.'),
     ],
   },
   'intervals.csv': {
@@ -135,6 +155,34 @@ export const TABLES = {
       col('suppressed', 'boolean', `true when the count is below ${SMALL_CELL} and withheld.`),
     ],
   },
+  'letter_wait_curve.csv': {
+    title: 'Share of members with an interview letter by each day after DQ, by quarter of DQ',
+    columns: [
+      col('dq_quarter', 'string', 'Calendar quarter of the DQ date, such as 2026Q1. Quarters with fewer than 10 members are left out.'),
+      col('members', 'integer', 'Members with a DQ date in this quarter.', 'members'),
+      col('letters', 'integer', 'Members who have logged an interview letter.', 'members'),
+      col('batches', 'integer', 'Letter batches those letters came in.', 'batches'),
+      col('day', 'integer', 'Days after DQ, every 10 days to 120.', D),
+      ...CURVE_FIGURES,
+      col('margin_approximate', 'boolean', 'true when fewer than 10 batches are behind the margin, so it may be too narrow. Blank when there is no margin.'),
+      col('do_not_quote', 'boolean', 'true when the share is not reliable enough to quote as a figure. METHODS.md gives the limits.'),
+    ],
+  },
+  'method_checks.csv': {
+    title: 'Margins and group checks for each published median',
+    columns: [
+      col('figure', 'string', 'The step, as phase in phases.csv. Steps whose median is withheld are left out.'),
+      col('value', 'integer', 'The published median.', D),
+      col('n', 'integer', 'Completed cases behind it.', 'cases'),
+      ...GROUP_COLS,
+      col('margin_low', 'number', 'As margin_low_days in phases.csv.', D),
+      col('margin_high', 'number', 'As margin_high_days in phases.csv.', D),
+      col('drop_one_low', 'number', 'Lowest median after removing each group in turn. Blank when there are fewer than 5 groups.', D),
+      col('drop_one_high', 'number', 'Highest median after removing each group in turn. Blank as drop_one_low.', D),
+      col('runs', 'integer', 'Random redraws behind the margin.', 'redraws'),
+      col('seed', 'integer', 'Fixed starting point for the random draws, so the same records give the same margin.', 'none'),
+    ],
+  },
   'snapshot.csv': {
     title: 'When this export was taken and how many members it covers',
     columns: [
@@ -206,12 +254,54 @@ export function checkPhases(phases = []) {
     throw new Error('phases.csv: the API does not report unaccounted for dq_to_il yet. Deploy the current api/ code, then export.')
 }
 
+// Margins and the curve come from the same response. An API deployed before
+// they were added would leave whole columns blank, so deploy first.
+export function checkMethods({ phases = [], methods } = {}) {
+  const deploy = 'Deploy the current api/ code, then export.'
+  if (!methods?.margins || !Array.isArray(methods.curve))
+    throw new Error(`The API does not report margins and the letter wait curve yet. ${deploy}`)
+  const missing = phases.filter(p => !methods.margins[p.key]).map(p => p.key)
+  if (missing.length) throw new Error(`phases.csv: the API reports no margin result for ${missing.join(', ')}. ${deploy}`)
+}
+
+// /api/data works out the margins only when asked.
+export const methodsUrl = (url) => {
+  const u = new URL(url)
+  u.searchParams.set('methods', '1')
+  return u.href
+}
+
+const round1 = (v) => (v == null ? null : Math.round(v * 10) / 10)
+const pct = (v) => (v == null ? null : round1(v * 100))
+
 export function buildTables(api, { exportedAt = new Date().toISOString() } = {}) {
   const t = {}
+  const margins = api.methods?.margins || {}
 
   t['phases.csv'] = (api.phases || []).map(p => {
     const { p90_days, ...stats } = statRow(p) // phases carry no p90
-    return { phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting, unaccounted: p.unaccounted ?? null, over_limit: p.over_limit ?? null }
+    const m = margins[p.key] || {}
+    const shown = !stats.suppressed && m.low != null
+    return {
+      phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting, unaccounted: p.unaccounted ?? null, over_limit: p.over_limit ?? null,
+      margin_low_days: shown ? round1(m.low) : null, margin_high_days: shown ? round1(m.high) : null,
+      groups: m.groups ?? null, group_type: groupType(p.key), margin_approximate: shown ? m.approximate : null,
+    }
+  })
+
+  t['letter_wait_curve.csv'] = (api.methods?.curve || []).flatMap(q => q.points.map(p => ({
+    dq_quarter: q.quarter, members: q.members, letters: q.letters, batches: q.batches, day: p.day,
+    share_pct: pct(p.share), band_low_pct: pct(p.band_low), band_high_pct: pct(p.band_high), accounted_pct: pct(p.accounted),
+    margin_low_pct: pct(p.margin_low), margin_high_pct: pct(p.margin_high), margin_approximate: p.margin_low == null ? null : q.batches < 10, do_not_quote: p.do_not_quote,
+  })))
+
+  t['method_checks.csv'] = (api.phases || []).filter(p => !p.suppressed && margins[p.key]).map(p => {
+    const m = margins[p.key]
+    return {
+      figure: p.key, value: p.median, n: p.n, groups: m.groups, group_type: groupType(p.key),
+      margin_low: round1(m.low), margin_high: round1(m.high), drop_one_low: round1(m.drop_low), drop_one_high: round1(m.drop_high),
+      runs: api.methods.runs, seed: api.methods.seed,
+    }
   })
 
   t['intervals.csv'] = Object.entries(api.intervals || {}).map(([k, s]) => ({

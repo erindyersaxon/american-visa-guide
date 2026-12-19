@@ -8,12 +8,14 @@ const ROOT = path.join(__dirname, '..');
 const methods = () => import(path.join(ROOT, 'scripts/fair/methods.mjs'));
 const META = require('../scripts/fair/metadata.json');
 
-test('there are 12 rules in order, and 8 are live', async () => {
+test('12 rules in order: 8 live on the site, 11 in the dataset', async () => {
   const { RULES, liveRules } = await methods();
   assert.deepEqual(RULES.map(r => r.id), ['evidence', 'members-only', 'median', 'margin', 'missing', 'curve',
     'small-samples', 'percent-margin', 'long-gaps', 'changes-in-waits', 'backtest', 'versions']);
-  assert.deepEqual(RULES.filter(r => !r.live).map(r => r.id), ['margin', 'curve', 'percent-margin', 'backtest']);
-  assert.equal(liveRules().length, 8);
+  const planned = (where) => RULES.filter(r => !liveRules(where).includes(r)).map(r => r.id);
+  assert.deepEqual(planned('site'), ['margin', 'curve', 'percent-margin', 'backtest']);
+  assert.deepEqual(planned('dataset'), ['backtest']);
+  assert.throws(() => liveRules(), /site or dataset/);
 });
 
 test('every rule has plain and technical wording, and the plain wording has no jargon', async () => {
@@ -27,9 +29,9 @@ test('every rule has plain and technical wording, and the plain wording has no j
   }
 });
 
-test('no live rule mentions a margin, because none is published yet', async () => {
+test('no rule on the site mentions a margin, because the site shows none yet', async () => {
   const { liveRules } = await methods();
-  for (const r of liveRules()) assert.doesNotMatch(r.plain + r.technical, /margin/i, r.id);
+  for (const r of liveRules('site')) assert.doesNotMatch(r.plain + r.technical, /margin/i, r.id);
 });
 
 test('the long gaps rule lists every step that has a limit, with its days', async () => {
@@ -57,4 +59,22 @@ test('no rule claims more than the site and data support', async () => {
   assert.match(rule('missing').plain, /interview letter wait/);
   // One chart on the site marks the mean.
   assert.doesNotMatch(rule('median').technical, /No means for waits\./);
+});
+
+test('METHODS.md states every dataset rule, the calculations, the weaknesses and the references', async () => {
+  const { RULES, liveRules, importNote, METHODS_VERSION } = await methods();
+  const { methodsDoc } = await import(path.join(ROOT, 'scripts/fair/methods-doc.mjs'));
+  const { PHASES } = await import(path.join(ROOT, 'api/_lib/phases.js'));
+  const doc = methodsDoc(META, { version: 'test', exportedAt: '2026-12-19T00:00:00Z', runs: 5000, seed: 20261219 });
+  for (const r of liveRules('dataset')) assert.ok(doc.includes(r.technical) && doc.includes(r.plain), r.id);
+  assert.ok(!doc.includes(RULES.find(r => r.id === 'backtest').technical));
+  assert.ok(doc.includes(`Methods version ${METHODS_VERSION.dataset}`));
+  assert.ok(doc.includes(importNote(META)));
+  assert.match(doc, /5,000/);
+  assert.match(doc, /20261219/);
+  for (const name of ['Parker', 'Kaplan', 'Field', 'Cameron']) assert.match(doc, new RegExp(name));
+  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'The letter wait curve', 'What we have checked', 'Known weaknesses', 'References'])
+    assert.ok(doc.includes(`\n## ${h}\n`), h);
+  for (const p of PHASES) assert.ok(doc.includes(`  - ${p.label}\n`), p.key);
+  assert.doesNotMatch(doc, /\u2014|undefined|NaN/);
 });

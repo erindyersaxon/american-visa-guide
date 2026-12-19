@@ -9,6 +9,7 @@
 //   *.csv                 member statistics (aggregates only, no individual timelines)
 //   official/*.csv        official USCIS and State Department figures, with sources
 //   data-dictionary.csv   every column: type, unit, meaning
+//   METHODS.md            how each figure, margin and curve is calculated, and its weaknesses
 //   README.md             scope, methods, privacy rules, citation, license
 //   LICENSE.txt           CC BY 4.0 notice
 //   zenodo-metadata.json  the fields to enter on Zenodo (or send to its API)
@@ -23,10 +24,11 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import {
   TABLES, SMALL_CELL, buildTables, toCsv, dictionaryRows, DICTIONARY_COLUMNS,
-  citationText, dateRange, collectedRange, checkOutcomes, checkPhases,
+  citationText, dateRange, collectedRange, checkOutcomes, checkPhases, checkMethods, methodsUrl,
 } from './lib.mjs'
 import { PHASES } from '../../api/_lib/phases.js'
 import { RULES, liveRules, importNote, METHODS_VERSION } from './methods.mjs'
+import { methodsDoc } from './methods-doc.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const META = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/fair/metadata.json'), 'utf8'))
@@ -47,7 +49,7 @@ function args(argv) {
 
 async function loadApi(opts) {
   if (opts.input) return JSON.parse(fs.readFileSync(path.resolve(opts.input), 'utf8'))
-  const url = opts.url || `${META.site}/api/data`
+  const url = methodsUrl(opts.url || `${META.site}/api/data`)
   const res = await fetch(url, { headers: { accept: 'application/json' } })
   if (!res.ok) throw new Error(`${url} answered ${res.status}`)
   return res.json()
@@ -128,9 +130,9 @@ ${officialFiles}
 
 ## Rules
 
-Methods version ${METHODS_VERSION}. The methodology page states the same rules in plain words.
+Methods version ${METHODS_VERSION.dataset}. \`METHODS.md\` gives each rule in plain words and explains the calculations. ${METHODS_VERSION.site === METHODS_VERSION.dataset ? 'The methodology page states the same rules.' : `The methodology page is at version ${METHODS_VERSION.site}. It does not have the margins or the letter wait curve yet.`}
 
-${liveRules().map(r => `- ${r.technical}`).join('\n')}
+${liveRules('dataset').map(r => `- ${r.technical}`).join('\n')}
 
 ## Methods
 
@@ -144,13 +146,13 @@ ${liveRules().map(r => `- ${r.technical}`).join('\n')}
 8. Percentiles use linear interpolation, matching PostgreSQL \`percentile_cont\`.
 9. Statistics are withheld when n < 10 and flagged \`small_sample\` when n < 30. ${RULES.find(r => r.id === 'small-samples').technical} Reference: Parker et al., 2017, Vital Health Stat 2(175).
 10. Members still waiting are counted in \`still_waiting\` and \`censored\` and excluded from the medians. Medians of completed cases understate waits while a backlog is growing. Members with a DQ date that letters have already passed, but no letter recorded, are left out of the waiting counts and counted in \`unaccounted\` instead: we do not know whether they are still waiting.
-11. Letters arrive in batches, so waits within a batch are not independent. The data supports less precision than the case counts suggest.
+11. Letters arrive in batches, so waits within a batch are not independent. The margins redraw whole batches for that reason. \`METHODS.md\` explains how.
 
 Full detail: ${META.methodology_url}
 
 ## Privacy
 
-This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
+This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. \`letter_wait_curve.csv\` gives quarters and 10-day steps, never exact dates or waits, and leaves out quarters with fewer than 10 members. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
 
 ## License
 
@@ -216,6 +218,7 @@ async function main() {
   const api = await loadApi(opts)
   checkOutcomes(api.outcomes)
   checkPhases(api.phases)
+  checkMethods(api)
   const tables = buildTables(api, { exportedAt })
   const official = officialHeaders()
   const range = dateRange(tables)
@@ -232,6 +235,7 @@ async function main() {
   fs.writeFileSync(path.join(dir, 'data-dictionary.csv'),
     toCsv(DICTIONARY_COLUMNS, dictionaryRows(official)))
   fs.writeFileSync(path.join(dir, 'README.md'), readme({ version, exportedAt, range, official }))
+  fs.writeFileSync(path.join(dir, 'METHODS.md'), methodsDoc(META, { version, exportedAt, ...api.methods }))
   fs.writeFileSync(path.join(dir, 'LICENSE.txt'), licenseText(exportedAt.slice(0, 4)))
   fs.writeFileSync(path.join(dir, 'zenodo-metadata.json'),
     JSON.stringify(zenodoMetadata({ version, exportedAt, collected }), null, 2) + '\n')

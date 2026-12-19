@@ -80,7 +80,7 @@ function citeBlock(urlPath, wrapInContainer) {
 
 // The methodology page states the rules in methods.mjs, word for word.
 function rulesBlock() {
-  return `<ol>\n${liveRules().map(r => `  <li>${esc(r.plain)}</li>`).join('\n')}\n</ol>\n<p class="text-small text-muted">Methods version ${METHODS_VERSION}.</p>`
+  return `<ol>\n${liveRules('site').map(r => `  <li>${esc(r.plain)}</li>`).join('\n')}\n</ol>\n<p class="text-small text-muted">Methods version ${METHODS_VERSION.site}.</p>`
 }
 
 function cff() {

@@ -1,7 +1,17 @@
 # One statistical standard for the site and Zenodo: design
 
 Date: 19 December 2026
-Status: approved by Erin on 19 December 2026. Nothing here is built yet.
+Status: approved by Erin on 19 December 2026. PR 1 is live (PR 468).
+
+**Trial for PR 2, later on 19 December 2026.** Where it differs from the text below, the trial wins:
+
+- **The margin for the 86 days is 69 to 96 days, not 71 to 97.** Removing any one batch gives 76 to 92.5. The first figure came from a calculation that included the 7 members with no letter logged. The published 86 days covers only the 57 who finished, so its margin must too.
+- **The curve was recalculated** without the load dates. By day 90, the January to March 2026 share is 65% (63 members), with a band of 56 to 70% and a margin of 31 to 98%. It still can't be quoted.
+- **A share of 100% can look certain when it isn't.** By day 120 that group shows 100%, but the band is 89 to 100%. So 0% and 100% are always marked "do not quote", because they have no margin.
+- **The old workbook's submission times are not needed.** Using them moves the day 90 share from 65% to 64%. So the database does not change, and the first submission dates from Fillout are not copied.
+- **Changed after the PR 2 review:** a percentage from fewer than 30 members is marked "do not quote", which rules out the whole April to June 2025 group (28 members). The curve never falls below the share that later steps prove. The batch check needs 5 groups, so it can't show one batch or one member. Only form entries count as proof that a member was still waiting on the day they submitted.
+- **Joining after a letter (Erin, 19 December 2026):** this does not change any wait, so we don't list it as a weakness of the waits. It can only affect the curve, which is a share of members, when people still waiting haven't joined.
+
 Figures: test calculations on 19 December 2026. The build must recalculate them.
 
 ## The idea in plain words
@@ -19,7 +29,7 @@ The site and Zenodo follow the same rules. The site explains them in everyday wo
 
 > **DQ to interview letter: 86 days**
 > Half of these members had their letter within 86 days. The middle half waited 71 to 96 days.
-> **Margin: 71 to 97 days.** London sends letters in batches, and only 7 batches are behind this figure, so treat it as approximate.
+> **Margin: 69 to 96 days.** London sends letters in batches, and only 7 batches are behind this figure, so treat it as approximate.
 > **Who is included:** 57 members DQ'd from 14 January to 14 April 2026. Another 7 have no letter logged. We don't know if they are still waiting.
 > **This is not a forecast.** Members have reported no regular batch since 14 July 2026.
 
@@ -82,7 +92,7 @@ People in one letter batch are not independent: one London decision sets the dat
 
 | Figure | Result | Margin | Removing any one batch |
 |---|---|---|---|
-| Median, DQ'd 14 January to 14 April 2026 | 86 days | 71 to 97 | 79 to 94 |
+| Median, DQ'd 14 January to 14 April 2026 | 86 days | 69 to 96 | 76 to 92.5 |
 | Letter within 90 days, DQ'd January to March 2026 | 63% | 11 to 98% | 53 to 73% |
 
 **So the median stays the headline, and the 90-day share does not become one.** A margin of 11 to 98% says almost nothing, and at 87 points wide it fails the NCHS limit of 30. One batch falls just before or after day 90 and swings it. The share appears on the curve, where its band and margin can be seen.
