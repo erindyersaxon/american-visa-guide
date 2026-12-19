@@ -142,13 +142,12 @@ Draft disclosure for the methodology page and README:
 
 > 148 of our 279 London records are form entries that Erin cleaned in a spreadsheet, then loaded in bulk in May 2026. They carry the date they were loaded, not the date the member last updated them, so some may be out of date.
 
-**Better fix, if possible:** recover original submission times from Fillout or the spreadsheet. Checked on 19 December 2026: they are not in Supabase. None of the 148 imported rows has a Fillout submission ID, and no other public table, note or migration record holds the dates.
+**Original submission times: Erin chose on 19 December 2026 to go on without them.**
 
-- **Fillout, checked on 19 December 2026:** the connected timeline database starts on 9 May 2026, four days before the bulk load. None of the 7 members below is in it. An older form or its results page may still hold them; that needs Erin to sign in.
-- **For the curve, 7 dates matter.** A member with a letter counts from DQ to letter, so the submission time is not used. It is used only for the 7 imported members with a DQ date and no letter or later step, to show when we last knew they were waiting.
-- **For the joining question, all 148 would help.** Comparing the submission date with the letter date would show who joined before and after their letter.
-- **If recovered:** keep the original load date, and log the change as a numbered migration. It needs Erin's go-ahead, since those entries hold member details.
-- **If not recovered:** for those 7, use the last step they reported as the last date we know they were waiting. This is cautious, because they may have waited longer.
+- **Where we looked:** Supabase has no Fillout submission ID on any of the 148 imported rows. The connected Fillout database starts on 9 May 2026, four days before the bulk load. An older form was not checked.
+- **What is affected:** 7 imported members have a DQ date and no letter or later step. For members with a letter, the curve uses the DQ and letter dates, so the submission time is not needed.
+- **What we do:** for those 7, the last step they reported is the last date we know they were waiting. This is cautious, because they may have waited longer. The technical notes say so.
+- **From now on:** copy each member's first submission date from Fillout, which has kept every submission since 9 May 2026. Log that as a numbered migration.
 
 The counts must be refreshed when this is published.
 
