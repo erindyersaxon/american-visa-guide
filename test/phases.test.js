@@ -75,16 +75,36 @@ test('buildPhases headline phases equal intervals', async () => {
       assert.equal(p[k][f], INTERVALS[k][f], `${k}.${f}`);
 });
 
-test('buildPhases drops capped and non-positive values', async () => {
+test('buildPhases drops capped and negative values, and keeps same-day NVC steps', async () => {
   const rows = Array.from({ length: 40 }, (_, i) => member(i, 300));
   rows[0] = member(0, 300, { nvc_fees_paid: plus(rows[0].nvc_welcome_letter, 95) });        // above the 90-day cap
   rows[1] = member(1, 300, { nvc_docs_submitted: plus(rows[1].nvc_fees_paid, -4) });        // before fees paid
   rows[2] = member(2, 300, { nvc_docs_submitted: rows[2].nvc_fees_paid });                  // same day: 0
   const p = byKey(await build(rows));
   assert.equal(p.welcome_to_fees.n, 39);
-  // rows 1 and 2, plus row 0: its later fees date now falls after its documents date
-  assert.equal(p.fees_to_docs.n, 37);
+  // row 1, plus row 0: its later fees date now falls after its documents date. Row 2 counts as 0 days.
+  assert.equal(p.fees_to_docs.n, 38);
   assert.equal(p.welcome_to_fees.median, 8);
+});
+
+test('a step most members finish the same day has a median of 0', async () => {
+  const rows = Array.from({ length: 40 }, (_, i) => {
+    const m = member(i, 300);
+    return i < 25 ? { ...m, nvc_fees_paid: m.nvc_welcome_letter } : m;
+  });
+  const s = byKey(await build(rows)).welcome_to_fees;
+  assert.equal(s.n, 40);
+  assert.equal(s.median, 0);
+  assert.equal(s.p25, 0);
+});
+
+test('a same-day interview letter is still dropped', async () => {
+  const P = await load();
+  const rows = Array.from({ length: 12 }, (_, i) => {
+    const m = member(i, 300);
+    return i ? m : { ...m, interview_letter: m.dq_date };
+  });
+  assert.equal(P.londonIntervals({ deduped: rows, standard: rows, now: NOW }).dq_to_il.n, 11);
 });
 
 test('buildPhases counts a resubmitting member once', async () => {
