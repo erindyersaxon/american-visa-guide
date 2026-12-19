@@ -120,10 +120,19 @@ test('comparison page shows members only as quarterly counts and medians', () =>
 
 test('comparison page keeps the agreed heading and quarter table', () => {
   const html = read('data/tracker-vs-uscis.html');
-  assert.match(html, /Our members wait <em>about as long as everyone else<\/em> for I-130 approval/);
+  assert.match(html, /Through March 2026, our members waited <em>about as long as everyone else<\/em> for I-130 approval/);
   assert.match(html, /id="table-quarters"/);
   assert.match(html, /cdnjs\.cloudflare\.com\/ajax\/libs\/d3\/7\.8\.5\/d3\.min\.js/);
   assert.doesNotMatch(html, /#2a78d6|#eb6834/i, 'artifact palette replaced by section colours');
+});
+
+test('no page gives a state or airport count below 5', () => {
+  const snapOf = rel => JSON.parse(read(rel).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+  for (const r of snapOf('data/tracker-vs-uscis.html').state_shares) assert.ok(r.members === null || r.members >= 5, r.state);
+  for (const r of snapOf('data/interviews.html').entry_airports) assert.ok(r.other || r.members >= 5, r.airport);
+  // The green card and SSN rows hold day counts only: no states, no dates.
+  const rows = read('life/community.html').match(/const TL_DATA = \[([\s\S]*?)\];/)[1];
+  assert.doesNotMatch(rows, /state|entry|\d{4}-\d{2}/);
 });
 
 // Old links like /data#calculator are forwarded by js/data-anchors.js.

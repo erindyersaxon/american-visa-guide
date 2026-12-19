@@ -10,11 +10,13 @@
 // once per calculation. d3 needs sum, median, quantileSorted, groups and
 // ascending: api/dashboard.js passes the small stand-in from d3-lite.js.
 
+import { buildPhases, GROUPS, londonIntervals, withholdSmall } from './phases.js'
+
 export function registerCalcs(dash, d3) {
   dash.calc('member_rows', {
     inputs: ['members'],
     title: 'Member records, cleaned as the site cleans them',
-    description: 'Drops milestone dates later than today (data-entry errors), takes the rescheduled interview date where a member reported one, and flags expedited cases.',
+    description: 'Drops milestone dates later than today (data-entry errors), takes the rescheduled interview date where a member reported one, and flags standard cases: not expedited, and not moved to London from another embassy.',
     fn: (members) => {
       const todayEnd = new Date(); todayEnd.setUTCHours(23, 59, 59, 999);
       const PAST_ONLY = ['dq_date', 'interview_letter', 'i130_approval', 'sent_to_dos', 'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'passport_in_hand'];
@@ -23,7 +25,7 @@ export function registerCalcs(dash, d3) {
         for (const f of PAST_ONLY) if (r[f] && new Date(r[f]) > todayEnd) r[f] = null;
         r.next_interview = r.interview_change_type ? (r.new_interview_at ? String(r.new_interview_at).slice(0, 10) : null) : r.interview;
         r.passport_from = r.next_interview;
-        r.standard = !(r.interview_expedited === true || r.interview_expedited === 'true');
+        r.standard = !(r.interview_expedited === true || r.interview_expedited === 'true') && !r.transferred;
         return r;
       });
     }
@@ -32,57 +34,13 @@ export function registerCalcs(dash, d3) {
   dash.calc('phases', {
     inputs: ['member_rows'],
     title: 'Wait at each step',
-    description: 'Median and middle-half range of days for each step, over the most recent 180 days of starts, widened (270, 365, 545, 730 days, then all) until at least 30 finished cases count. Gaps of zero or less, and over each step\'s cap, are left out. Still waiting counts members who started the step in that window and have reached nothing after it.',
+    description: 'The same steps /api/data reports, from the same code (api/_lib/phases.js): median and middle-half range of days. Most steps use the last 180 days of starts, widened until at least 30 finished cases count. DQ to letter and letter to interview count back from the latest start that has finished, beginning with 90 days. Still waiting leaves out members who have reported a later step.',
     fn: (member_rows) => {
-      const day = 864e5, now = new Date();
-      const daysBetween = (a, b) => (!a || !b) ? null : Math.round((new Date(b) - new Date(a)) / day);
-      const robust = (arr) => {
-        const v = arr.filter(n => n !== null && n > 0).sort((a, b) => a - b), n = v.length;
-        if (!n) return {n: 0, median: null, p25: null, p75: null};
-        const q = (p) => { const i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return Math.round(v[lo] + (v[hi] - v[lo]) * (i - lo)); };
-        return {n, median: q(0.5), p25: q(0.25), p75: q(0.75)};
-      };
-      const rolling = (rows, cohort, valueFn, filterFn) => {
-        for (const days of [180, 270, 365, 545, 730, Infinity]) {
-          const cutoff = new Date(now); cutoff.setDate(cutoff.getDate() - days);
-          const vals = rows.filter(r => filterFn(r) && r[cohort] && (days === Infinity || new Date(r[cohort]) >= cutoff)).map(valueFn).filter(x => x !== null && x > 0);
-          if (vals.length >= 30 || days === Infinity) return {...robust(vals), window_days: days === Infinity ? null : days};
-        }
-      };
-      const deduped = member_rows, standard = member_rows.filter(r => r.standard);
-      const intervals = {
-        dq_to_il: {...rolling(standard, 'dq_date', r => daysBetween(r.dq_date, r.interview_letter), r => r.dq_date && r.interview_letter),
-          waiting: standard.filter(r => r.dq_date && !r.interview_letter).length},
-        il_to_interview: {...rolling(standard, 'interview_letter', r => daysBetween(r.interview_letter, r.interview), r => r.interview_letter && r.interview),
-          waiting: standard.filter(r => r.interview_letter && !r.interview).length},
-        interview_to_passport: {...rolling(deduped, 'passport_from', r => daysBetween(r.passport_from, r.passport_in_hand), r => r.passport_from && r.passport_in_hand),
-          waiting: null}
-      };
-      const MILESTONES = ['i130_approval', 'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted', 'dq_date', 'interview_letter', 'medical', 'next_interview', 'passport_in_hand'];
-      const PH = [
-        ['I-130 approval to NVC welcome letter', 'NVC', 'i130_approval', 'nvc_welcome_letter', 'deduped', 90],
-        ['Welcome letter to fees paid', 'NVC', 'nvc_welcome_letter', 'nvc_fees_paid', 'deduped', 90],
-        ['Fees paid to documents submitted', 'NVC', 'nvc_fees_paid', 'nvc_docs_submitted', 'deduped', 180],
-        ['Documents submitted to DQ', 'NVC', 'nvc_docs_submitted', 'dq_date', 'deduped', 180],
-        ['DQ to interview letter', 'Waiting for your interview', 'dq_to_il'],
-        ['Interview letter to interview', 'Waiting for your interview', 'il_to_interview'],
-        ['Interview letter to medical', 'Interview stage', 'interview_letter', 'medical', 'standard', 180],
-        ['Medical to interview', 'Interview stage', 'medical', 'next_interview', 'standard', 60],
-        ['Interview to passport back', 'After the interview', 'interview_to_passport']
-      ];
-      return PH.map(([label, stage, from, to, set, cap], i) => {
-        let s, waiting;
-        if (!to) { s = intervals[from]; waiting = s.waiting; }
-        else {
-          const rows = set === 'standard' ? standard : deduped;
-          const gap = r => daysBetween(r[from], r[to]);
-          s = rolling(rows, from, gap, r => { if (!r[from] || !r[to]) return false; const d = gap(r); return d !== null && d > 0 && d <= cap; });
-          const cutoff = new Date(now); cutoff.setDate(cutoff.getDate() - (s.window_days ?? Infinity));
-          const later = MILESTONES.slice(MILESTONES.indexOf(to) + 1);
-          waiting = rows.filter(r => r[from] && !r[to] && !later.some(f => r[f]) && (s.window_days == null || new Date(r[from]) >= cutoff)).length;
-        }
-        return {step: i + 1, label, stage, median_days: s.median, p25_days: s.p25, p75_days: s.p75, n: s.n, still_waiting: waiting};
-      });
+      const deduped = member_rows, standard = member_rows.filter(r => r.standard), now = new Date();
+      const stage = Object.fromEntries(GROUPS.map(g => [g.key, g.label]));
+      return buildPhases({deduped, standard, intervals: londonIntervals({deduped, standard, now})}, {now}).map((p, i) => ({
+        step: i + 1, label: p.label.replace(' → ', ' to '), stage: stage[p.group],
+        median_days: p.median, p25_days: p.p25, p75_days: p.p75, n: p.n, still_waiting: p.still_waiting}));
     }
   });
 
@@ -173,7 +131,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('entry_airports', {
     inputs: ['member_rows'],
     title: 'Where members entered the US',
-    description: 'Each member\'s first listed port of entry, named by its airport code (or a keyword where no code was given), as the site groups them.',
+    description: 'Each member\'s first listed port of entry, named by its airport code (or a keyword where no code was given), as the site groups them. Ports fewer than 5 members used are added together in one last row.',
     fn: (member_rows) => {
       const NAMES = {DUB: 'Dublin pre-clearance', SNN: 'Shannon pre-clearance', YUL: 'Montreal pre-clearance', YYZ: 'Toronto pre-clearance', YVR: 'Vancouver pre-clearance', YYC: 'Calgary pre-clearance', YEG: 'Edmonton pre-clearance', YOW: 'Ottawa pre-clearance', YHZ: 'Halifax pre-clearance', YWG: 'Winnipeg pre-clearance', AUH: 'Abu Dhabi pre-clearance', AUA: 'Aruba pre-clearance', BDA: 'Bermuda pre-clearance', NAS: 'Nassau pre-clearance',
         ATL: 'Atlanta', AUS: 'Austin', BNA: 'Nashville', BOS: 'Boston', BWI: 'Baltimore', CLE: 'Cleveland', CLT: 'Charlotte', CVG: 'Cincinnati', DEN: 'Denver', DFW: 'Dallas/Fort Worth', DTW: 'Detroit', EWR: 'Newark', IAD: 'Washington Dulles', IAH: 'Houston', JFK: 'New York JFK', LAS: 'Las Vegas', LAX: 'Los Angeles', MCO: 'Orlando', MIA: 'Miami', MSP: 'Minneapolis', ORD: "Chicago O'Hare", PDX: 'Portland', PHL: 'Philadelphia', PHX: 'Phoenix', PIT: 'Pittsburgh', RDU: 'Raleigh-Durham', SAN: 'San Diego', SEA: 'Seattle', SFO: 'San Francisco', SJU: 'San Juan', SLC: 'Salt Lake City', STL: 'St Louis', TPA: 'Tampa'};
@@ -189,17 +147,19 @@ export function registerCalcs(dash, d3) {
         return NAMES[code] ? `${NAMES[code]} (${code})` : code;
       };
       const c = {}; for (const r of member_rows) { const l = norm(r.entry_location); if (l) c[l] = (c[l] || 0) + 1; }
-      return Object.entries(c).map(([airport, members]) => ({airport, members})).sort((a, b) => b.members - a.members || (a.airport < b.airport ? -1 : 1));
+      const {counts, withheld, withheld_total} = withholdSmall(c);
+      return Object.entries(counts).filter(([, n]) => n != null).map(([airport, members]) => ({airport, members})).sort((a, b) => b.members - a.members || (a.airport < b.airport ? -1 : 1))
+        .concat(withheld ? [{airport: `${withheld} other ports, fewer than 5 members each`, members: withheld_total, other: true}] : []);
     }
   });
 
   dash.calc('member_states', {
     inputs: ['member_rows'],
     title: 'Members by US state',
-    description: 'Members by the US state they reported living in.',
+    description: 'Members by the US state they reported living in. Counts below 5 are withheld (null).',
     fn: (member_rows) => {
       const c = {}; for (const r of member_rows) { const s = String(r.us_state || '').trim(); if (s) c[s] = (c[s] || 0) + 1; }
-      return Object.entries(c).map(([state, members]) => ({state, members})).sort((a, b) => b.members - a.members || (a.state < b.state ? -1 : 1));
+      return Object.entries(withholdSmall(c).counts).map(([state, members]) => ({state, members})).sort((a, b) => b.members - a.members || (a.state < b.state ? -1 : 1));
     }
   });
 
@@ -251,7 +211,7 @@ export function registerCalcs(dash, d3) {
         {metric: 'last_il_drop', value: il_drops.length ? il_drops[0].drop_date : null},
         {metric: 'avg_gap_days', value: gaps.length ? Math.round(gaps.reduce((a, d) => a + d.gap_days, 0) / gaps.length) : 28},
         {metric: 'awaiting_il_total', value: awaiting_il.reduce((a, r) => a + r.members_waiting, 0)},
-        {metric: 'expedited', value: member_rows.filter(r => !r.standard).length}
+        {metric: 'expedited', value: member_rows.filter(r => r.interview_expedited === true || r.interview_expedited === 'true').length}
       ];
     }
   });
@@ -369,15 +329,15 @@ export function registerCalcs(dash, d3) {
   });
 
   dash.calc('state_shares', {
-    inputs: ['member_states', 'uk_born_states', 'uk_yearly'],
+    inputs: ['member_rows', 'member_states', 'uk_born_states', 'uk_yearly'],
     title: 'State shares: tracker members vs UK-born green cards',
-    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state, largest UK-born count first.',
-    fn: (member_states, uk_born_states, uk_yearly) => {
-      const mTot = d3.sum(member_states, r => +r.members);
+    description: 'Members who gave a state, and UK-born new green card holders in fiscal year 2024 (DHS total for the year), as shares by state, largest UK-born count first. Member figures are null where fewer than 5 members gave the state.',
+    fn: (member_rows, member_states, uk_born_states, uk_yearly) => {
+      const mTot = member_rows.filter(r => String(r.us_state || '').trim()).length;
       const uTot = +uk_yearly.find(r => r.fiscal_year === '2024').uk_born_green_cards;
       return uk_born_states.map(r => {
-        const m = member_states.find(x => x.state === r.state);
-        return {state: r.state, members: m ? +m.members : 0, members_pct: Math.round(1000 * (m ? +m.members : 0) / mTot) / 10,
+        const n = member_states.find(x => x.state === r.state)?.members ?? null;
+        return {state: r.state, members: n, members_pct: n == null ? null : Math.round(1000 * n / mTot) / 10,
           uk_born_green_cards: +r.uk_born_green_cards, uk_born_pct: Math.round(1000 * r.uk_born_green_cards / uTot) / 10};
       }).sort((a, b) => b.uk_born_green_cards - a.uk_born_green_cards || b.members_pct - a.members_pct || a.state.localeCompare(b.state));
     }

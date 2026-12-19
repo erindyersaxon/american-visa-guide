@@ -74,7 +74,7 @@
       <div class="container">
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/data">Data</a></li><li aria-current="page">How the data works</li></ol></nav>
         <h1 id="page-title" class="dsx-h1">How the data works</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-12">12 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-12">12 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-12">12 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-19">19 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
         <p class="dsx-source">How we collect member timelines, turn them into wait times, protect members' privacy and source the official figures.</p>
       </div>
     </section>
@@ -112,9 +112,10 @@
           <li>We keep London cases only.</li>
           <li>We keep one record per member: the latest submission replaces earlier ones.</li>
           <li>We drop dates in the future for milestones that can only be in the past, such as an interview letter dated next year. Appointment dates (medical, interview, flight) can be in the future and stay.</li>
-          <li>When a member reports a rescheduled interview or a second interview, we measure from the new date.</li>
+          <li>When a member reports a rescheduled interview or a second interview, we measure the steps before and after the interview from the new date. Interview letter to interview uses the date the letter gave.</li>
           <li>We leave expedited interviews out of wait-time figures and count them separately.</li>
-          <li>Each step has a plausibility cap. We drop gaps longer than the cap as entry errors. The cap for I-130 approval to the NVC welcome letter is 90 days, for example.</li>
+          <li>We leave cases that moved to London from another embassy out of the London waits and letter drops, because they queued at the first embassy. They still count as members.</li>
+          <li>Six steps have a plausibility cap. We drop gaps longer than the cap as entry errors. The cap for I-130 approval to the NVC welcome letter is 90 days, for example. DQ to interview letter, interview letter to interview, and interview to passport have no cap.</li>
         </ol>
         <p>We correct individual records by hand when a member tells us about a mistake. Each correction is a numbered database migration in the <a href="https://github.com/erindyersaxon/american-visa-guide/tree/main/db/migrations">project repository</a>, so you can see what changed and why.</p>
       </div>
@@ -124,11 +125,12 @@
       <div class="container">
         <h2 class="section-hd__title" id="calc-hd">How we calculate wait times</h2>
         <ul>
-          <li><strong>Calendar days.</strong> We count days between two milestone dates.</li>
+          <li><strong>Calendar days.</strong> We count days between two milestone dates, whatever the time of day.</li>
           <li><strong>Median and quartiles.</strong> We report the median, with the 25th and 75th percentiles as the typical range. Waits have a long tail, and a few very long cases pull an average up. Percentiles use linear interpolation.</li>
-          <li><strong>Rolling window.</strong> NVC and the embassy speed up and slow down, so we base each figure on recent cases. For each step, we take the members who started it in the last 6 months and have finished it. For DQ to interview letter, that means members who reached DQ in the last 6 months and have their letter. If fewer than 30 have finished, that is too few for a steady figure, so we look further back: 9 months, then 12, 18 and 24, then every report we have. We use the first window that has 30 finished cases. Each figure names its window, such as &ldquo;last 6 months&rdquo;. A longer window draws on older cases, so it can lag behind the current pace.</li>
+          <li><strong>Rolling window.</strong> NVC and the embassy speed up and slow down, so we base each figure on recent cases. For each step, we take the members who started it in the last 6 months and have finished it. If fewer than 30 have finished, that is too few for a steady figure, so we look further back: 9 months, then 12, 18 and 24, then every report we have. We use the first window that has 30 finished cases. Each figure names its window, such as &ldquo;last 6 months&rdquo;. A longer window draws on older cases, so it can lag behind the current pace.</li>
+          <li><strong>Waits that depend on letter drops.</strong> London sends interview letters in batches, sometimes months apart. For DQ to interview letter, the window ends at the latest DQ date a letter has reached, not today, and starts at 90 days. Interview letter to interview works the same way, from the latest letter. These figures change when new letters arrive, not because time passes.</li>
           <li><strong>Small samples.</strong> We hide a figure when fewer than 10 cases support it and flag it when fewer than 30 do. The 30-case mark comes from the <a href="https://www.cdc.gov/nchs/data/series/sr_02/sr02_175.pdf" target="_blank" rel="noopener noreferrer">National Center for Health Statistics data presentation standards for proportions</a> (Parker et al., 2017), which hide estimates based on fewer than 30 cases. We show them with a flag instead. The 10-case floor is our own.</li>
-          <li><strong>Still waiting.</strong> A median of finished cases leaves out the members still waiting. When a backlog grows, it understates the wait. Each step shows how many members are still waiting so you can judge that.</li>
+          <li><strong>Still waiting.</strong> A median of finished cases leaves out the members still waiting. When a backlog grows, it understates the wait. Each step shows how many members are still waiting so you can judge that. We leave out members who have reported a later step. For an interview letter, we count only members whose DQ date is later than any a letter has reached; the others have probably not updated their timeline.</li>
         </ul>
       </div>
     </section>
@@ -139,7 +141,8 @@
         <ul>
           <li>The downloadable data holds totals and statistics only. It leaves out individual timelines, usernames and contact details.</li>
           <li>It leaves out minimum and maximum values, because each one describes a single member.</li>
-          <li>In tables that show where members live or enter the US, we withhold counts below 5. A small count next to a date someone posted elsewhere could identify a family.</li>
+          <li>Wherever we show where members live or enter the US, on this site and in the download, we withhold counts below 5. A small count next to a date someone posted elsewhere could identify a family.</li>
+          <li>In the downloadable tables of letter drops, we withhold DQ and interview dates when fewer than 5 members stand behind them.</li>
           <li>If you ask us to delete your timeline, we remove it and the next version of the data reflects that.</li>
         </ul>
       </div>
@@ -199,7 +202,7 @@
       </div>
     </section>
 
-<div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 12 December 2026: &ldquo;Where member data comes from&rdquo; now says we add London timelines members posted in the <a href="https://trackmyvisa.com">Track My Visa</a> <a href="https://discord.com/servers/i-130-consular-visa-server-1132065004380762122" target="_blank" rel="noopener noreferrer">Discord</a>. Also on 12 December 2026, the official sources table now says we record every weekly NVC timeframes update, where before we took one reading a month. On 11 December 2026, the official sources table changed on a phone: each publisher now reads as a block, with the report and what we use under their column names, where before the table scrolled sideways. Nothing in the table changed. 10 December 2026, copy pass: we split one long paragraph. This was wording only; the facts, figures and sources did not change. 10 December 2026: the small-samples rule says the NCHS standards hide estimates below 30 cases, where this site shows them with a flag.</p></div>
+<div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: 19 December 2026, correction: this page said every step has a plausibility cap, but three have none, and it did not say that we leave out cases that moved to London from another embassy. We also changed three methods: how we set the window for waits that depend on letter drops, who counts as still waiting, and days now run from date to date. We now withhold small counts on the site as well as in the download. 12 December 2026: &ldquo;Where member data comes from&rdquo; now says we add London timelines members posted in the <a href="https://trackmyvisa.com">Track My Visa</a> <a href="https://discord.com/servers/i-130-consular-visa-server-1132065004380762122" target="_blank" rel="noopener noreferrer">Discord</a>. Also on 12 December 2026, the official sources table now says we record every weekly NVC timeframes update, where before we took one reading a month. On 11 December 2026, the official sources table changed on a phone: each publisher now reads as a block, with the report and what we use under their column names, where before the table scrolled sideways. Nothing in the table changed. 10 December 2026, copy pass: we split one long paragraph. This was wording only; the facts, figures and sources did not change. 10 December 2026: the small-samples rule says the NCHS standards hide estimates below 30 cases, where this site shows them with a flag.</p></div>
   <!-- fair:cite -->
 <div class="container">
 <div class="dsx-how" id="cite">

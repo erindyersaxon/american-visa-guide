@@ -3,6 +3,19 @@
 // deploying this file as an endpoint.
 // Spec: docs/superpowers/specs/2026-10-25-data-phase-cards-design.md
 
+// Days between two dates, counted on the calendar. interview_letter is a
+// timestamp: subtracting it from a date and rounding made every letter sent
+// after midday a day longer to arrive, and its interview a day sooner.
+const dayOf = (v) => Date.parse((typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : new Date(v).toISOString()).slice(0, 10))
+export const daysBetween = (a, b) => (a && b ? Math.round((dayOf(b) - dayOf(a)) / 864e5) : null)
+
+// Cases that moved to London from another embassy. Their DQ date and wait
+// belong to the first post's queue, so they count as members but never as
+// a London drop or a London wait. Row 414: DQ 4 February 2026 at the first
+// post, moved to London August 2026, letter 7 December 2026 (CLINIC v. Rubio
+// update, Step 2). Add a row here only when its notes record the transfer.
+export const TRANSFERRED_IN = new Set([414])
+
 // Robust summary for the signature intervals: median, IQR and p90, plus the
 // NCHS-derived display flags (suppress the statistic below n=10, warn below
 // n=30). Percentiles use linear interpolation, matching Postgres
@@ -27,15 +40,75 @@ export const robustStats = (arr) => {
 // the completed count clears the stability floor; window_days reports the
 // width actually used so the UI can surface it.
 const FLOOR = 30
-export const rollingWindow = (rows, cohortField, valueFn, filterFn, now) => {
-  for (const days of [180, 270, 365, 545, 730, Infinity]) {
-    const cutoff = new Date(now); cutoff.setDate(cutoff.getDate() - days)
+const WINDOWS = [180, 270, 365, 545, 730, Infinity]
+export const rollingWindow = (rows, cohortField, valueFn, filterFn, now, windows = WINDOWS) => {
+  for (const days of windows) {
+    // In UTC, so a clock change can't move a case in or out of the window
+    const cutoff = days === Infinity ? null : new Date(now.getTime() - days * 864e5)
     const vals = rows
       .filter(r => filterFn(r) && r[cohortField] &&
         (days === Infinity || new Date(r[cohortField]) >= cutoff))
       .map(valueFn).filter(v => v !== null && v > 0)
     if (vals.length >= FLOOR || days === Infinity)
       return { ...robustStats(vals), window_days: days === Infinity ? null : days }
+  }
+}
+
+// The two waits London's letters control. Letters come in batches with gaps of
+// months, so a window that ends today runs out of cases when London goes
+// quiet, widens, and moves the median with no new data. This one ends at the
+// latest start date that has finished (for DQ to letter, the latest DQ date a
+// letter has reached) and starts at 90 days. window_end reports that date.
+const batchWindow = (rows, from, to) => {
+  const done = rows.filter(r => r[from] && r[to] && daysBetween(r[from], r[to]) > 0)
+  if (!done.length) return { ...robustStats([]), window_days: null, window_end: null }
+  const end = new Date(Math.max(...done.map(r => dayOf(r[from]))))
+  return {
+    ...rollingWindow(done, from, r => daysBetween(r[from], r[to]), () => true, end, [90, ...WINDOWS]),
+    window_end: end.toISOString().slice(0, 10),
+  }
+}
+
+// The headline intervals, shared by /api/data and /api/dashboard. deduped is
+// one row per member; standard leaves out expedited and transferred cases.
+// Each row needs passport_from and next_interview (the current interview).
+export const londonIntervals = ({ deduped, standard, now = new Date() }) => {
+  const dq = batchWindow(standard, 'dq_date', 'interview_letter')
+  const il = batchWindow(standard, 'interview_letter', 'interview')
+  const back = rollingWindow(deduped, 'passport_from',
+    r => daysBetween(r.passport_from, r.passport_in_hand),
+    r => r.passport_from && r.passport_in_hand, now)
+  // A DQ date on or before the latest one a letter has reached was covered by
+  // a past batch: that member most likely has a letter and hasn't logged it.
+  const passed = (r) => dq.window_end && dayOf(r.dq_date) <= dayOf(dq.window_end)
+  const since = (end, days) => (days == null ? -Infinity : dayOf(end) - days * 864e5)
+  return {
+    dq_to_il: { ...dq,
+      censored: standard.filter(r => r.dq_date && !r.interview_letter && !passed(r) && !r.interview && !laterThan('interview_letter', r)).length },
+    il_to_interview: { ...il,
+      censored: standard.filter(r => r.interview_letter && !r.interview && !r.next_interview && !laterThan('next_interview', r) &&
+        dayOf(r.interview_letter) >= since(il.window_end, il.window_days)).length },
+    // Not a queue: most of these members never came back to log the date.
+    interview_to_passport: { ...back,
+      censored: deduped.filter(r => r.passport_from && !r.passport_in_hand && dayOf(r.passport_from) <= now.getTime() &&
+        dayOf(r.passport_from) >= since(now, back.window_days)).length,
+      censored_label: 'passport not reported' },
+  }
+}
+
+// Counts of members by place. A count below 5 can single out a family, so it
+// becomes null. If only one is hidden the total would give it away, so the
+// next smallest is hidden too.
+export const SMALL_COUNT = 5
+export const withholdSmall = (counts) => {
+  const asc = Object.entries(counts).sort((a, b) => a[1] - b[1])
+  const total = asc.reduce((n, [, v]) => n + v, 0)
+  let hide = asc.filter(([, v]) => v < SMALL_COUNT).length
+  if (hide === 1 && asc.length > 1) hide = 2
+  const hidden = new Set(asc.slice(0, hide).map(([k]) => k))
+  return {
+    counts: Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, hidden.has(k) ? null : v])),
+    total, withheld: hide, withheld_total: asc.slice(0, hide).reduce((n, [, v]) => n + v, 0),
   }
 }
 
@@ -69,17 +142,20 @@ const FIELDS = ['median', 'p25', 'p75', 'n', 'window_days', 'suppressed', 'small
 const MILESTONES = ['i130_approval', 'nvc_welcome_letter', 'nvc_fees_paid', 'nvc_docs_submitted',
   'dq_date', 'interview_letter', 'medical', 'next_interview', 'passport_in_hand']
 
+function laterThan(to, r) {
+  return MILESTONES.slice(MILESTONES.indexOf(to) + 1).some(f => r[f])
+}
+
 // Members whose step started inside the window used but who haven't reached its end
 // or anything after it: the counted medians only see finished cases, so readers need
 // to see who is still waiting.
 const stillWaiting = (rows, from, to, windowDays, now) => {
-  const cutoff = new Date(now); cutoff.setDate(cutoff.getDate() - (windowDays ?? Infinity))
-  const later = MILESTONES.slice(MILESTONES.indexOf(to) + 1)
-  return rows.filter(r => r[from] && !r[to] && !later.some(f => r[f]) &&
+  const cutoff = windowDays == null ? null : new Date(now.getTime() - windowDays * 864e5)
+  return rows.filter(r => r[from] && !r[to] && !laterThan(to, r) &&
     (windowDays == null || new Date(r[from]) >= cutoff)).length
 }
 
-export const buildPhases = ({ deduped, standard, intervals }, { now = new Date(), daysBetween }) =>
+export const buildPhases = ({ deduped, standard, intervals }, { now = new Date() } = {}) =>
   PHASES.map(ph => {
     let stats, waiting = null
     if (ph.source === 'intervals') {

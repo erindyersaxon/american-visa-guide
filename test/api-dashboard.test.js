@@ -80,3 +80,28 @@ test('handler still serves member charts when national_stats fails', async () =>
   assert.ok('outcomes' in body.data)
   assert.ok(body.errors.national_stats)
 })
+
+test('the dashboard leaves a transferred case out of drops and waits, and gives the same waits as /api/data', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const rows = Array.from({ length: 40 }, (_, i) => row({ id: i + 1, username_raw: 'm' + i, interview_expedited: false,
+    dq_date: '2026-01-' + String(1 + i % 28).padStart(2, '0'), interview_letter: '2026-04-01T14:52:00+00:00', interview: '2026-05-20' }))
+  const moved = row({ id: 414, username_raw: 'moved', interview_expedited: false, dq_date: '2026-02-04', interview_letter: '2026-12-07T12:30:00+00:00', interview: '2027-01-13' })
+  const run = (r) => runCalcs({ members: toMembers(r), ...officialDatasets([]) }).out
+  const a = run(rows), b = run([moved, ...rows])
+  assert.deepEqual(b.il_drops, a.il_drops)
+  assert.deepEqual(b.phases.slice(4, 6), a.phases.slice(4, 6))
+  assert.equal(b.key_stats.find(k => k.metric === 'expedited').value, 0)
+
+  const { londonIntervals } = await import('../api/_lib/phases.js')
+  const iv = londonIntervals({ deduped: rows, standard: rows, now: new Date() })
+  const ph = a.phases.find(p => p.label === 'DQ to interview letter')
+  assert.deepEqual([ph.n, ph.median_days, ph.still_waiting], [iv.dq_to_il.n, iv.dq_to_il.median, iv.dq_to_il.censored])
+})
+
+test('the dashboard groups airports and withholds states below 5 members', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const at = (n, entry_location, us_state, t) => Array.from({ length: n }, (_, i) => row({ username_raw: t + i, entry_location, us_state }))
+  const { out } = runCalcs({ members: toMembers([...at(8, 'Boston (BOS)', 'Texas', 'a'), ...at(2, 'Miami (MIA)', 'Florida', 'b'), ...at(1, 'Denver (DEN)', 'Georgia', 'c')]), ...officialDatasets([]) })
+  assert.deepEqual(out.entry_airports, [{ airport: 'Boston (BOS)', members: 8 }, { airport: '2 other ports, fewer than 5 members each', members: 3, other: true }])
+  assert.deepEqual(out.member_states, [{ state: 'Texas', members: 8 }, { state: 'Florida', members: null }, { state: 'Georgia', members: null }])
+})
