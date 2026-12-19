@@ -76,7 +76,7 @@ Points are every 10 days, because an exact day can be one member's wait.
 ## Known weaknesses
 
 - **Who joins.** Members choose to take part. We cannot say how they differ from other London cases.
-- **Joining after a letter.** Some members first report after their letter arrives. We cannot rule out that this affects the waits.
+- **Who is missing from the curve.** Members can add their dates at any stage, and that does not change how long anyone waited. The curve is a share of members, though. If people still waiting are less likely to have joined, the share with a letter can look too high for a recent quarter.
 - **Who stops updating.** The curve assumes that members who stop updating wait as long as those who do not. The band drops that assumption.
 - **Few batches.** Margins for steps tied to the letter often rest on fewer than 10 batches, and may be too narrow. Read them with \`groups\` and the group check.
 - **Finished cases only.** Medians leave out members still waiting, so they can understate waits while a backlog grows.

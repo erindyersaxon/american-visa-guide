@@ -10,6 +10,7 @@ Status: approved by Erin on 19 December 2026. PR 1 is live (PR 468).
 - **A share of 100% can look certain when it isn't.** By day 120 that group shows 100%, but the band is 89 to 100%. So 0% and 100% are always marked "do not quote", because they have no margin.
 - **The old workbook's submission times are not needed.** Using them moves the day 90 share from 65% to 64%. So the database does not change, and the first submission dates from Fillout are not copied.
 - **Changed after the PR 2 review:** a percentage from fewer than 30 members is marked "do not quote", which rules out the whole April to June 2025 group (28 members). The curve never falls below the share that later steps prove. The batch check needs 5 groups, so it can't show one batch or one member. Only form entries count as proof that a member was still waiting on the day they submitted.
+- **Joining after a letter (Erin, 19 December 2026):** this does not change any wait, so we don't list it as a weakness of the waits. It can only affect the curve, which is a share of members, when people still waiting haven't joined.
 
 Figures: test calculations on 19 December 2026. The build must recalculate them.
 
