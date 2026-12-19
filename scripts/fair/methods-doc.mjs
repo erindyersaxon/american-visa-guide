@@ -75,7 +75,9 @@ Points are every 10 days, because an exact day can be one member's wait.
 2. Rebuild the median and middle half from letters sent before that batch, with the same window rules. Skip the batch if fewer than 10 members had finished.
 3. Compare that median with the median wait in the batch. A difference of less than 1 day counts as the same.
 
-It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons. A median of past waits runs low while waits are growing.
+It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons.
+
+The earlier median tends to run low for two reasons. It counts only finished waits, so recent DQ dates are represented by the members who got a letter soonest. That pulls it down even when waits hold steady, if waits vary a lot. Growing waits pull it down further. The check does not separate the two.
 
 ## What we have checked
 

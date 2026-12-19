@@ -20,7 +20,7 @@
 
   Margins, the track record and the letter curve come from
   /api/data?methods=1. The refresh stops if the two responses differ in date
-  or medians, so a page never mixes two sets of figures.
+  or medians, so a page does not mix two sets of figures.
 
   /data/tracker-vs-uscis is not listed: its snapshot comes from the figures
   in that page's own text, not from the API.
@@ -62,7 +62,8 @@ export function methodRows({ phases, methods }) {
   return {
     step_margins: phases.map((p) => {
       const m = methods.margins[p.key];
-      return { label: p.label.replace(' → ', ' to '), median: p.median, low: m.low == null ? null : Math.floor(m.low), high: m.high == null ? null : Math.ceil(m.high),
+      const hide = p.suppressed || m.low == null; // under 10 members, or under 5 groups
+      return { label: p.label.replace(' → ', ' to '), median: p.suppressed ? null : p.median, low: hide ? null : Math.floor(m.low), high: hide ? null : Math.ceil(m.high),
         groups: m.groups, group_type: groupType(p.key), approximate: m.approximate };
     }),
     letter_backtest: methods.backtest ? [methods.backtest] : [],
@@ -75,8 +76,8 @@ export function methodRows({ phases, methods }) {
 
 export function withMethods(payload, api) {
   if (!api.methods || api.methods.backtest === undefined) throw new Error('/api/data?methods=1 has no backtest yet: deploy the current version first');
-  const list = (rows, median) => rows.map((p) => `${p.label.replace(' → ', ' to ')}: ${p[median]} (${p.n})`).join('; ');
-  const a = list(payload.data.phases, 'median_days'), b = list(api.phases, 'median');
+  const list = (rows, unit) => rows.map((p) => `${p.label.replace(' → ', ' to ')}: ${p['median' + unit]}, ${p['p25' + unit]} to ${p['p75' + unit]} (${p.n})`).join('; ');
+  const a = list(payload.data.phases, '_days'), b = list(api.phases, '');
   const day = String(payload.generated_at).slice(0, 10);
   if (a !== b || day !== api.methods.as_of) throw new Error(`the two APIs differ, so nothing was written. Run it again.\n${day} ${a}\n${api.methods.as_of} ${b}`);
   return { ...payload, data: { ...payload.data, ...methodRows(api) } };
@@ -100,20 +101,29 @@ export function writeSnapshot(html, snap) {
   return html.replace(TAG, (_, open, _a, _b, close) => open + json + close);
 }
 
+export async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+  return r.json();
+}
+
+// Every page, built before any is written, so a failure changes nothing.
+export const buildAll = (payload) => PAGES.map((rel) => {
+  const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8'), snap = snapshotFor(html, payload);
+  return { rel, file, snap, html: writeSnapshot(html, snap) };
+});
+
 async function main() {
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
-  const load = async (file, url) => (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : (await fetch(url)).json());
+  const load = async (file, url) => (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : getJson(url));
   const from = option('--from'), methodsFrom = option('--methods');
   if (!from !== !methodsFrom) throw new Error('give --from and --methods together');
   const check = args.includes('--check');
   const payload = withMethods(await load(from, API), await load(methodsFrom, METHODS_API));
-  for (const rel of PAGES) {
-    const file = path.join(ROOT, rel);
-    const html = fs.readFileSync(file, 'utf8');
-    const snap = snapshotFor(html, payload);
+  for (const { rel, file, snap, html } of buildAll(payload)) {
     console.log(`${rel}: as_of ${snap.as_of}, ${Object.keys(snap.data).join(', ')}`);
-    if (!check) fs.writeFileSync(file, writeSnapshot(html, snap));
+    if (!check) fs.writeFileSync(file, html);
   }
 }
 

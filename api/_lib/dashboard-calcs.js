@@ -51,13 +51,14 @@ export function registerCalcs(dash, d3) {
   dash.calc('letter_margin', {
     inputs: ['member_rows'],
     title: 'Margin for the letter wait',
-    description: 'How far chance could move the median wait from DQ to interview letter, redrawing whole letter batches. The same figure as /api/data?methods=1. Null with fewer than 5 batches.',
+    description: 'How far chance could move the median wait from DQ to interview letter, redrawing whole letter batches. The same figure as /api/data?methods=1. Null with fewer than 5 batches or 10 members.',
     fn: (member_rows) => {
       const deduped = member_rows, standard = member_rows.filter(r => r.standard), now = new Date();
       const intervals = londonIntervals({deduped, standard, now});
       const phases = buildPhases({deduped, standard, intervals}, {now});
       const {groups, low, high, approximate} = medianMargin(phaseCases({deduped, standard, intervals, phases, now}).dq_to_il);
-      return [{groups, low, high, approximate}];
+      const few = phases.find(p => p.key === 'dq_to_il').suppressed;
+      return [{groups, low: few ? null : low, high: few ? null : high, approximate}];
     }
   });
 

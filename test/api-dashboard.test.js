@@ -158,3 +158,11 @@ test('the dashboard margin for the letter wait is the one /api/data gives', asyn
   assert.equal(errors.letter_margin, undefined)
   assert.deepEqual(out.letter_margin, [{ groups, low, high, approximate }])
 })
+
+test('the dashboard gives no margin from fewer than 10 members', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const day = (n) => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10)
+  const rows = Array.from({ length: 6 }, (_, i) => row({ id: i + 1, username_raw: 'm' + i, dq_date: day(i * 10), interview_letter: day(i * 10 + 50 + i * 3) + 'T12:00:00Z', interview: null }))
+  const { out } = runCalcs({ members: toMembers(rows), ...officialDatasets([]) })
+  assert.deepEqual([out.letter_margin[0].low, out.letter_margin[0].high], [null, null])
+})

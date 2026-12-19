@@ -211,11 +211,15 @@
         <div class="av-card" id="letter-curve">
           <h3>Share of members who had a letter by each day after DQ</h3>
           <p>Each chart follows the members DQ&#8217;d in one quarter. A steep rise means many of them got a letter after about the same wait. A line that rises later means longer waits.</p>
-          <p class="av-legend"><span><i class="avd-curve-key"></i> Reliable enough to quote</span> <span><i class="avd-curve-key avd-curve-key--hollow"></i> Not reliable enough to quote</span> <span><i class="avd-curve-key avd-curve-key--band"></i> How far off it could be</span></p>
+          <p class="av-legend"><span><i class="avd-curve-key"></i> Reliable enough to quote</span> <span><i class="avd-curve-key avd-curve-key--hollow"></i> Not reliable enough to quote</span> <span><i class="avd-curve-key avd-curve-key--band"></i> Likely range</span></p>
           <div class="avd-curves dash-skeleton" data-draw="letter-curve" data-source="letter_curve"></div>
-          <p class="av-note">The shading allows for chance and for members with no letter logged. A hollow dot usually means the figure rests on one or two batches, or that nobody or everybody seems to have had a letter by then.</p>
+          <p class="av-note">The shading is the likely range, allowing for chance and for members with no letter logged. It doesn&#8217;t cover who chose to take part or wrong dates. A hollow dot usually means the figure rests on one or two batches, or that nobody or everybody seems to have had a letter by then.</p>
           <div class="table-wrapper" data-draw="letter-curve-table" data-source="letter_curve"></div>
-          <p class="av-note">The brackets show how far off each figure could be. We don&#8217;t draw quarters with fewer than 30 members, which leaves out everyone DQ&#8217;d before July 2025 or since April 2026. Recent quarters can look too quick if people still waiting haven&#8217;t joined the tracker. This is not a forecast. Member-reported, as of 19 December 2026.</p>
+          <details class="av-table-details">
+            <summary>Show every tenth day</summary>
+            <div class="table-wrapper" data-draw="letter-curve-table" data-source="letter_curve" data-every></div>
+          </details>
+          <p class="av-note">The brackets show the likely range. We don&#8217;t draw quarters with fewer than 30 members, which leaves out everyone DQ&#8217;d before July 2025 or since April 2026. Recent quarters can look too quick if people still waiting haven&#8217;t joined the tracker. This is not a forecast. Member-reported, as of 19 December 2026.</p>
         </div>
         <!-- /letter-curve -->
       </div>

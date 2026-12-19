@@ -252,7 +252,9 @@ test('the letter wait says how many members we cannot account for', () => {
 });
 
 // --- Margins, the track record and the letter curve ---
-const snapOf = (p) => JSON.parse(read(p).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+const fullSnap = (p) => JSON.parse(read(p).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
+const snapOf = (p) => fullSnap(p).data;
+const asOfWords = (p) => `Member-reported, as of ${longDay(fullSnap(p).as_of)}`;
 const words = (html) => html.replace(/<[^>]+>/g, '').replace(/&#8217;/g, '’').replace(/\s+/g, ' ');
 const cardOf = (p, id) => read(p).match(new RegExp(`<div class="av-card" id="${id}">([\\s\\S]*?)<!-- /${id} -->`))[1];
 const longDay = (s) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -262,11 +264,11 @@ test('the margin and track record in words match the wait times snapshot', () =>
   const { step_margins, letter_backtest: [b], phases } = snapOf('data/wait-times.html');
   const text = words(cardOf('data/wait-times.html', 'letter-margin'));
   const m = step_margins.find(r => r.label === 'DQ to interview letter');
-  const median = phases.find(p => p.label === m.label).median_days;
-  for (const s of [`Margin: ${m.low} to ${m.high} days.`, `only ${m.groups} batches are behind the ${median} days`,
-    `${b.batches} regular batches sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
-    `In ${b.longer}, members waited longer`, `In the other ${b.same}, the wait was within a day of it`, `typical miss was ${b.typical_miss_days} days`,
-    `longer than ${median} days`, 'This is not a forecast', 'covers chance only', 'Member-reported, as of 19 December 2026'])
+  const { median_days: median, n } = phases.find(p => p.label === m.label);
+  for (const s of [`Margin: ${m.low} to ${m.high} days.`, `the ${median} days comes from ${n} members in only ${m.groups} batches`,
+    `the ${b.batches} regular batches of 5 or more members sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
+    `In ${b.longer}, the batch’s middle wait was longer`, `In the other ${b.same}, it was within a day`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'only counts people who already have a letter', `typical miss was ${b.typical_miss_days} days`,
+    `longer than ${median} days`, 'This is not a forecast', 'covers chance only', asOfWords('data/wait-times.html')])
     assert.ok(text.includes(s), s);
   assert.equal(b.shorter, 0); // the words say no batch came in under the figure
   assert.equal(b.longer + b.same, b.batches);
@@ -282,6 +284,9 @@ test('margins are whole days, rounded outwards, and a missing one is null', asyn
   assert.deepEqual(rows.step_margins, [
     { label: 'A to B', median: 12, low: 10, high: 19, groups: 40, group_type: 'member', approximate: false },
     { label: 'DQ to interview letter', median: 80, low: null, high: null, groups: 3, group_type: 'letter batch', approximate: true }]);
+  // Under 10 members the median and the margin are both left out.
+  const few = methodRows({ phases: [{ ...phases[0], n: 6, suppressed: true }], methods: { backtest: null, curve: [], margins: { a: { groups: 6, low: 10, high: 18, approximate: true } } } });
+  assert.deepEqual([few.step_margins[0].median, few.step_margins[0].low, few.step_margins[0].high], [null, null, null]);
   assert.deepEqual(rows.letter_backtest, []);
 });
 
@@ -311,7 +316,8 @@ test('the dashboard gives the live margin in a sentence, missing or not', () => 
   const html = read('data/dashboard.html');
   assert.match(html, /data-draw="letter-margin" data-source="letter_margin"/);
   assert.match(html, /href="\/data\/wait-times#letter-margin"/);
-  assert.match(js, /Too few letter batches for a margin/);
+  assert.match(js, /Too few letters for a margin/);
+  assert.doesNotMatch(html, /Past figures ran low/); // a fixed verdict beside a live figure
 });
 
 test('the letter curve never prints a percentage we should not quote', () => {
@@ -328,5 +334,31 @@ test('the letter curve never prints a percentage we should not quote', () => {
   const text = words(cardOf('data/interview-letters.html', 'letter-curve'));
   assert.doesNotMatch(text, /\d%/);
   assert.doesNotMatch(text, BANNED);
-  for (const s of ['before July 2025', 'since April 2026', 'fewer than 30 members', 'Member-reported, as of 19 December 2026']) assert.ok(text.includes(s), s);
+  for (const s of ['before July 2025', 'since April 2026', 'fewer than 30 members', asOfWords('data/interview-letters.html'), 'Likely range', 'It doesn’t cover who chose to take part or wrong dates']) assert.ok(text.includes(s), s);
+});
+
+test('every quotable point on the letter curve is in a table, not only a tooltip', () => {
+  const html = read('data/interview-letters.html');
+  assert.match(html, /data-draw="letter-curve-table" data-source="letter_curve" data-every/);
+  const draw = js.match(/dash\.draw\('letter-curve-table'[\s\S]*?\n\}\);/)[0];
+  assert.match(draw, /'every' in el\.dataset/);
+  assert.doesNotMatch(js, /Could be /);
+});
+
+test('a refresh checks the middle half too, and an API error names the address', async () => {
+  const { withMethods, getJson } = await import('../scripts/data-snapshots/refresh.mjs');
+  const phase = { label: 'DQ to interview letter', median_days: 86, p25_days: 71, p75_days: 96, n: 57 };
+  const api = { phases: [{ key: 'dq_to_il', label: 'DQ → interview letter', median: 86, p25: 70, p75: 96, n: 57 }],
+    methods: { as_of: '2026-12-19', margins: { dq_to_il: { groups: 7, low: 69, high: 96, approximate: true } }, curve: [], backtest: null } };
+  assert.throws(() => withMethods({ generated_at: '2026-12-19T21:00:00Z', data: { phases: [phase] } }, api), /differ/);
+  const real = globalThis.fetch;
+  globalThis.fetch = async () => ({ ok: false, status: 502, json: async () => ({ error: 'x' }) });
+  try { await assert.rejects(getJson('https://example.test/api'), /example\.test\/api.*502/); } finally { globalThis.fetch = real; }
+});
+
+test('a refresh builds every page before it writes one', async () => {
+  const { buildAll } = await import('../scripts/data-snapshots/refresh.mjs');
+  // Data for the first page only: the rest are missing, so nothing is returned to write.
+  const first = fullSnap('data/wait-times.html');
+  assert.throws(() => buildAll({ generated_at: first.as_of + 'T00:00:00Z', data: first.data }), /payload has no/);
 });

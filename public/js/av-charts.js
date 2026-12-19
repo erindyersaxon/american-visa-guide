@@ -394,7 +394,7 @@ dash.draw('letter-margin', (el) => {
   if (source.status === 'loading') return;
   const m = source.status === 'ok' && source.data[0];
   if (!m) { el.textContent = 'Margin unavailable.'; return; }
-  el.textContent = m.low == null ? 'Too few letter batches for a margin.'
+  el.textContent = m.low == null ? 'Too few letters for a margin.'
     : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter batches.`;
 });
 
@@ -420,7 +420,7 @@ dash.draw('letter-curve', (el) => {
     panel.append('p').attr('class', 'avd-curve__hd').text(quarter);
     panel.append('p').attr('class', 'av-muted').text(`${pts[0].members} members, ${pts[0].letters} with a letter logged`);
     const box = panel.append('div').attr('class', 'av-chart').node();
-    const f = AV.frame(box, 210, {t: 10, r: 12, b: 42, l: 44}, `${quarter}: share of ${pts[0].members} members with an interview letter by each day after DQ. The table gives the figures we can quote.`);
+    const f = AV.frame(box, 210, {t: 10, r: 12, b: 42, l: 44}, `${quarter}: share of ${pts[0].members} members with an interview letter by each day after DQ. The full table after the charts gives every figure we can quote.`);
     const x = d3.scaleLinear([0, 120], [0, f.iw]), y = d3.scaleLinear([0, 100], [f.ih, 0]);
     AV.ygrid(f.g, y, f.iw, d => d + '%', 4);
     AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues([30, 60, 90, 120]).tickSize(4));
@@ -432,16 +432,24 @@ dash.draw('letter-curve', (el) => {
     f.g.selectAll(null).data(pts).join('circle').attr('class', d => 'avd-curve__dot' + (d.quote ? '' : ' avd-curve__dot--hollow'))
       .attr('cx', d => x(d.day)).attr('cy', d => y(d.share)).attr('r', 4);
     const hit = f.g.selectAll(null).data(pts).join('rect').attr('class', 'avd-curve__hit').attr('x', d => x(d.day) - x(10) / 2).attr('width', x(10)).attr('height', f.ih);
-    AV.hover(hit, AV.tip(box), d => [`Day ${d.day}`, ...(d.quote ? [`${d.share}% had a letter`, `Could be ${d.low} to ${d.high}%`] : ['Not reliable enough to quote'])]);
+    AV.hover(hit, AV.tip(box), d => [`Day ${d.day}`, ...(d.quote ? [`${d.share}% had a letter`, `Likely range: ${d.low} to ${d.high}%`] : ['Not reliable enough to quote'])]);
   }
 });
 
 dash.draw('letter-curve-table', (el) => {
   const r = AV.ready(el, ['letter_curve']); if (!r) return;
   el.replaceChildren();
-  const days = [30, 60, 90, 120];
+  // data-every: each of the 12 points, for the folded table.
+  const days = 'every' in el.dataset ? d3.range(10, 121, 10) : [30, 60, 90, 120];
+  const quarters = d3.groups(r[0], d => d.quarter);
+  const cell = (pts, day) => { const p = pts.find(d => d.day === day); return p ? AV.curveWords(p) : 'Too few updates'; };
+  if ('every' in el.dataset) {
+    AV.table(el, 'Share of members with an interview letter by every tenth day after DQ, by quarter of DQ', ['Days after DQ', ...quarters.map(([q]) => q)],
+      days.map(day => ['Day ' + day, ...quarters.map(([, pts]) => cell(pts, day))]));
+    return;
+  }
   AV.table(el, 'Share of members with an interview letter by day 30, 60, 90 and 120 after DQ, by quarter of DQ', ['DQ’d in', ...days.map(d => 'By day ' + d)],
-    d3.groups(r[0], d => d.quarter).map(([q, pts]) => [q, ...days.map(day => { const p = pts.find(d => d.day === day); return p ? AV.curveWords(p) : 'Too few updates'; })]));
+    quarters.map(([q, pts]) => [q, ...days.map(day => cell(pts, day))]));
 });
 
 dash.draw('ir-dir', (el) => {
