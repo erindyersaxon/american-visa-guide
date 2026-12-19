@@ -118,8 +118,8 @@ export default async function handler(req, res) {
 
   // The passport comes back after the interview that issued the visa, which
   // for a reschedule or re-interview is new_interview_at, not `interview`.
-  // Measuring from the original date counted pippyd0321 (221(g) on 08-05,
-  // approved 10-08, passport 10-15) as 71 days instead of 7.
+  // Measuring from the original date counted one re-interviewed
+  // member's passport as 71 days instead of 7.
   for (const r of deduped) r.passport_from = r.next_interview = nextInterview(r)
 
   // Standard cases only: no expedites, no transfers, for wait times and drops
@@ -552,20 +552,9 @@ export default async function handler(req, res) {
   nextEnd.setUTCDate(upcomingEnd.getUTCDate() + 7)
   const inNext = (dateStr) => inWindow(dateStr, nextStart, nextEnd)
 
-  // Interview dates reported directly to the admin (rescheduled or recalled
-  // cases) that are not in form_responses. Kept out of the table so they
-  // never feed the interval statistics; they only appear in the weekly list,
-  // and replace any form entry for the same member within the window.
-  // Members on the form report changes via interview_change_type instead.
-  const MANUAL_INTERVIEWS = [
-    { name: 'Kbrit', date: '2026-10-05', note: 'Second interview (221(g))' },
-  ]
-  const nameKey = (n) => String(n).toLowerCase().replace(/[^a-z0-9]/g, '')
   const interviewsIn = (inRange) => {
-    const manual = MANUAL_INTERVIEWS.filter(m => inRange(m.date))
-    const manualKeys = new Set(MANUAL_INTERVIEWS.map(m => nameKey(m.name)))
     return deduped
-      .filter(r => r.username_raw && inRange(nextInterview(r)) && !manualKeys.has(nameKey(r.username_raw)))
+      .filter(r => r.username_raw && inRange(nextInterview(r)))
       .map(r => {
         // The re-interview reason comes from the first interview's outcome,
         // not the form, so the two can't disagree.
@@ -577,7 +566,6 @@ export default async function handler(req, res) {
         return note ? { name: r.username_raw, date: nextInterview(r), note }
                     : { name: r.username_raw, date: nextInterview(r) }
       })
-      .concat(manual)
       .sort((a, b) => new Date(a.date) - new Date(b.date))
   }
 
