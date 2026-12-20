@@ -766,13 +766,13 @@
   /* "On this page" in the text, for phones and for long pages with no
      rail. Below 1,100px the rail is hidden, so a rail page gets the same
      list as a box after its header, in the T18 box style (.toc.otp). A
-     left-sidebar page gets one once it passes 1,500 words (style guide,
+     left-sidebar page gets one once it passes 1,000 words (style guide,
      "On this page"). A page with its own box keeps it. More than 8 entries
      start folded. A "Contents" button returns to the box once it scrolls
      out of view; page-contents.js does the same for a hand-made div.toc. */
-  const AUTO_TOC_MIN = 3;
+  const AUTO_TOC_MIN = 2;
   const AUTO_TOC_OPEN_MAX = 8;
-  const AUTO_TOC_WORDS = 1500;
+  const AUTO_TOC_WORDS = 1000;
 
   function tocAnchor(main) {
     const jump = main.querySelector(':scope > .action-jump');
