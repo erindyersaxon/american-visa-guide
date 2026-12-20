@@ -275,7 +275,8 @@ test('the letter wait says how many members we cannot account for', () => {
   const missing = /Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\. We don&#8217;t know if they are still waiting \(member-reported, as of 19 December 2026\)\./;
   assert.match(read('data/wait-times.html'), missing);
   assert.match(read('data/interview-letters.html'), missing);
-  const card = read('data/dashboard.html').match(/id="kpi-dqil">[\s\S]*?<\/div>\s*<div class="av-card av-kpi" id="kpi-i130"/)[0];
+  const card = read('data/dashboard.html').match(/id="letter-wait-card">[\s\S]*?<!-- \/letter-wait-card -->/)[0];
+  assert.match(card, /data-field="median_days"/, 'the card shows the figure it explains');
   const cell = card.match(/<span[^>]*data-field="unaccounted"[^>]*>/)[0];
   for (const a of ['data-source="phases"', 'data-where="label=DQ to interview letter"', 'data-unavailable="Unavailable"'])
     assert.ok(cell.includes(a), a);
@@ -391,4 +392,26 @@ test('in the waits chart a dashed line only ever means too few members', () => {
   assert.match(draw, /USCIS moves petitions/);
   assert.doesNotMatch(read('css/av-charts.css').match(/\.avd-line--official \{[^}]*\}/)[0], /dashed/);
   for (const f of ['data/tracker-vs-uscis.html', 'data/dashboard.html']) assert.match(read(f), /avd-line--few"><\/i>Fewer than 10 members/, f);
+});
+
+test('the top of the dashboard is section links and one row of short figures', () => {
+  const html = read('data/dashboard.html');
+  const top = html.slice(html.indexOf('<header id="top">'), html.indexOf('</header>', html.indexOf('<header id="top">')));
+  const nav = top.match(/<nav class="av-nav"[\s\S]*?<\/nav>/)[0];
+  assert.ok(top.indexOf('<nav class="av-nav"') < top.indexOf('class="av-kpis"'), 'section links come first');
+  const sections = [...html.matchAll(/<section class="av-sec" id="(sec-[a-z0-9]+)"/g)].map(m => m[1]);
+  assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), sections, 'one link per section, in page order');
+  assert.equal((top.match(/class="av-kpis"/g) || []).length, 1);
+  const tiles = top.split('<div class="av-card av-kpi"').slice(1);
+  assert.equal(tiles.length, 5);
+  for (const t of tiles) {
+    assert.equal((t.match(/<p\b/g) || []).length, 1, 'one line of context a tile');
+    assert.ok(words(t.slice(t.indexOf('>') + 1)).trim().split(' ').length <= 24, words(t));
+    const to = t.match(/<h3><a href="#([^"]+)"/)[1];
+    assert.ok(html.includes(`id="${to}"`), to);
+  }
+  // The detail moved to the letters section; none of it was dropped.
+  const letters = html.slice(html.indexOf('id="sec-letters"'), html.indexOf('id="sec-interviews"'));
+  for (const s of ['id="il-dec7"', 'id="il-dec15"', 'id="il-why"', 'id="il-rescheduled"', 'id="il-external-dq"', 'This does not mean letters are going out.', 'data-draw="letter-margin"', 'data-draw="phase-window"', 'catholic-legal-immigration-network-inc-v-rubio'])
+    assert.ok(letters.includes(s), s);
 });

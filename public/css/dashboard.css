@@ -4,7 +4,7 @@
   /* Outcome marks, from data-section.css. */
   --color-ok: var(--approved-later);
   --color-warn: var(--warning);
-  padding-top: var(--cds-gap-lg);
+  padding-top: 0;
   padding-bottom: var(--cds-gap-xl);
 }
 .avd h2, .avd h3 { font-family: var(--font-heading); letter-spacing: var(--tracking-heading); }
@@ -15,11 +15,12 @@
 .av h3{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:0 0 2px}
 .av p{margin:0}
 .av-lede{font-size:var(--cds-font-size-body);max-width:72ch;margin-bottom:var(--cds-gap-md)!important}
-.av-nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs) var(--cds-gap-md);margin:var(--cds-gap-md) 0 var(--cds-gap-lg);font-size:var(--cds-font-size-caption)}
-.av-nav a{color:var(--color-fg-muted);text-decoration:none;border-bottom:1px solid var(--color-border-line)}
-.av-nav a:hover{color:var(--color-fg)}
-.av-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-xl)}
-.av-kpi .av-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;line-height:1.15;margin:var(--cds-gap-xs) 0}
+.av-nav{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs);margin:0 0 var(--cds-gap-lg);font-size:var(--cds-font-size-caption)}
+.av-nav a{color:var(--color-fg);text-decoration:none;border:1px solid var(--color-border-line);border-radius:999px;padding:6px 14px}
+.av-nav a:hover{border-color:currentColor}
+.av-kpis{margin-top:var(--cds-gap-md);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-xl)}
+.avd .av-kpi{padding:var(--cds-pad-md) 14px}
+.av-kpi .av-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.375rem;white-space:nowrap;font-variant-numeric:tabular-nums;line-height:1.15;margin:var(--cds-gap-xs) 0}
 .av-kpi .av-big.dash-skeleton{display:block;min-height:1.2em}
 .av-sec{margin:var(--cds-gap-xl) 0;scroll-margin-top:var(--cds-gap-md)}
 .av-sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--cds-gap-xs) var(--cds-gap-md);border-top:1px solid var(--color-border-line);padding-top:var(--cds-pad-md);margin-bottom:var(--cds-gap-xs)}
@@ -33,5 +34,9 @@
 #notes{margin-bottom:0}
 main > .container > .dsx-how{margin-top:var(--cds-gap-lg)}
 @media (max-width:560px){.av-notes{grid-template-columns:1fr}.av-notes dt{margin-top:var(--cds-gap-xs)}.av-notes dd{margin-bottom:0}}
+/* Phones: figures and section links sit two to a row. */
+@media (max-width:560px){.av-nav{display:grid;grid-template-columns:1fr 1fr}.av-nav a{border-radius:var(--radius-md);padding:10px 12px}.av-kpi:last-child:nth-child(odd){grid-column:1/-1}}
+#state-card p{font-size:var(--cds-font-size-caption)}
+#state-card p + p{margin-top:var(--cds-gap-xs)}
 @media print{.av-nav{display:none}
 .av-sec{break-before:page}}
