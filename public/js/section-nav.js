@@ -606,6 +606,33 @@
       }
       out.push({ href: '#' + el.id, text: text });
     });
+    // A page with fewer than 3 sections lists its subsections too, outside
+    // the action list and the notes, so the list has something to jump to.
+    if (out.length < 3) {
+      const h3s = Array.prototype.filter.call(main.querySelectorAll('h3'), function (h) {
+        return !h.closest('.article-actions-section, .page-notes, .stage-verify, .snav-fold, .related-tools, .srail');
+      });
+      if (h3s.length) {
+        const all = [];
+        main.querySelectorAll('h2, h3, .sub-acc-item[id], section.sub-sec[id]').forEach(function (el) {
+          if (el.tagName !== 'H3') {
+            const kept = el.id && out.filter(function (c) { return c.href === '#' + el.id; })[0];
+            if (kept) all.push(kept);
+            return;
+          }
+          if (h3s.indexOf(el) < 0) return;
+          const text = el.textContent.replace(/\s+/g, ' ').trim();
+          if (!text) return;
+          if (!el.id) {
+            let id = slug(text);
+            while (document.getElementById(id)) id += '-2';
+            el.id = id;
+          }
+          all.push({ href: '#' + el.id, text: text });
+        });
+        return all;
+      }
+    }
     return out;
   }
 
