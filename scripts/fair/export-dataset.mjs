@@ -61,11 +61,15 @@ function officialHeaders() {
   for (const file of fs.readdirSync(OFFICIAL_DIR).filter(f => f.endsWith('.csv')).sort()) {
     const src = bySource[file]
     if (!src) throw new Error(`data/official-stats/${file} has no entry in metadata.json official_sources`)
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(src.updated || '')) throw new Error(`metadata.json official_sources: ${file} needs an updated date (YYYY-MM-DD)`)
     const header = fs.readFileSync(path.join(OFFICIAL_DIR, file), 'utf8').split(/\r?\n/)[0]
     out[file] = { columns: header.split(','), source: `${src.publisher}, ${src.title} (${src.url})` }
   }
   return out
 }
+
+const longDay = (iso) => new Date(`${iso}T00:00:00Z`)
+  .toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 function readme({ version, exportedAt, range, official }) {
   const cite = citationText(META, { year: exportedAt.slice(0, 4), version })
@@ -73,7 +77,7 @@ function readme({ version, exportedAt, range, official }) {
     .map(([f, t]) => `| \`${f}\` | ${t.title} |`).join('\n')
   const officialFiles = META.official_sources
     .filter(s => official[s.file])
-    .map(s => `| \`official/${s.file}\` | ${s.description} Source: ${s.publisher}, [${s.title}](${s.url}). |`)
+    .map(s => `| \`official/${s.file}\` | ${s.description} Source: ${s.publisher}, [${s.title}](${s.url}). Last updated from the source: ${longDay(s.updated)}. |`)
     .join('\n')
 
   return `# ${META.title}

@@ -73,15 +73,6 @@ export const TABLES = {
       col('censored', 'integer', 'dq_to_il and il_to_interview: members still waiting, as still_waiting in phases.csv. interview_to_passport: members interviewed inside the window who reported no passport date, most of whom did not come back to log it.', 'cases'),
     ],
   },
-  'trends.csv': {
-    title: 'Median intervals over successive look-back periods',
-    columns: [
-      col('interval', 'string', 'dq_to_il, il_to_interview or dq_to_interview.'),
-      col('period', 'string', 'all_time, last_12m, last_6m, last_3m or last_1m: members whose DQ date falls in that period, counted back from the export date. Recent periods hold few finished cases.'),
-      col('n', 'integer', 'Completed cases counted.', 'cases'),
-      col('median_days', 'integer', 'Median. Blank when n < 10.', D),
-    ],
-  },
   'outcomes.csv': {
     title: 'Interview outcomes members report',
     columns: [
@@ -121,13 +112,6 @@ export const TABLES = {
       col('dq_from', 'date', 'Earliest DQ date in the month among those waiting.'),
       col('dq_to', 'date', 'Latest DQ date in the month among those waiting.'),
       col('dates_suppressed', 'boolean', `true when fewer than ${SMALL_CELL} members are waiting in the month and the two dates are withheld.`),
-    ],
-  },
-  'il_to_interview_lookup.csv': {
-    title: 'Interview month that each interview letter month led to',
-    columns: [
-      col('il_month', 'string', 'Month the interview letter arrived (YYYY-MM, with -early/-late when a month held two batches).'),
-      col('interview_month', 'string', 'Month most of that batch were interviewed (YYYY-MM).'),
     ],
   },
   'us_state_distribution.csv': {
@@ -296,11 +280,6 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     interval: k, ...statRow(s), window_end: s.window_end ?? null, censored: s.censored,
   }))
 
-  t['trends.csv'] = Object.entries(api.trends || {}).flatMap(([k, periods]) =>
-    Object.entries(periods).map(([period, v]) => ({
-      interval: k, period, n: v.n, median_days: v.median,
-    })))
-
   const o = api.outcomes || {}
   const single = (k) => (k in o ? [{ outcome: k, count: o[k] }] : [])
   t['outcomes.csv'] = [
@@ -327,10 +306,6 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     const ok = m.count >= SMALL_CELL
     return { dq_month: m.month, members_waiting: m.count, dq_from: ok ? m.dq_from : null, dq_to: ok ? m.dq_to : null, dates_suppressed: !ok }
   })
-
-  t['il_to_interview_lookup.csv'] = (api.il_to_interview_lookup || []).map(r => ({
-    il_month: r.il_month, interview_month: r.interview_month,
-  }))
 
   t['us_state_distribution.csv'] = countRows(api.state_distribution, 'us_state')
   t['entry_airports.csv'] = countRows(api.entry_airports, 'port_of_entry')
