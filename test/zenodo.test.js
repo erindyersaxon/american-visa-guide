@@ -155,3 +155,20 @@ test('writes need a token', async () => {
   await assert.rejects(client({ fetch: z.fetch }).newVersion(24757257), /ZENODO_TOKEN is not set/);
   assert.equal(z.calls.length, 0);
 });
+
+test('a note about an earlier version never carries over, and the new one must name the version it follows', async () => {
+  const { mergeMetadata } = await zenodo();
+  const current = { ...LATEST.metadata, version: '2026.12.19.2', notes: '<p>Changes from version 2026.12.19.1: old.</p>' };
+  assert.equal(mergeMetadata(current, GENERATED).notes, undefined);
+  const note = '<p>Changes from version 2026.12.19.2: new.</p>';
+  assert.equal(mergeMetadata(current, { ...GENERATED, notes: note }).notes, note);
+  assert.equal(mergeMetadata({ ...current, version: '2026.12.20' }, { ...GENERATED, notes: note }).notes, undefined, 'written for another version');
+});
+
+test('sources new to the dataset join the related works already on Zenodo', async () => {
+  const { mergeMetadata } = await zenodo();
+  const dhs = { identifier: 'https://ohss.dhs.gov/x', relation: 'isDerivedFrom', resource_type: 'dataset' };
+  const site = { identifier: 'https://www.americanvisaguide.com/data', relation: 'isSupplementTo' };
+  const next = mergeMetadata(LATEST.metadata, { ...GENERATED, related_identifiers: [site, dhs] });
+  assert.deepEqual(next.related_identifiers, [...LATEST.metadata.related_identifiers, dhs]);
+});

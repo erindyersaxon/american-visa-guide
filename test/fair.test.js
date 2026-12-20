@@ -300,6 +300,10 @@ test('the Zenodo README states the live rules, the import and the methods versio
     assert.ok(fs.readFileSync(path.join(tmp, 'avg-data-test/METHODS.md'), 'utf8').includes('## Margins'));
     assert.ok(readme.includes(`Methods version ${METHODS_VERSION.dataset}`));
     assert.ok(readme.includes('The site counts each of them separately: https://www.americanvisaguide.com/data/interviews.'));
+    // Most members counted as censored for passport return stopped logging: they are not waiting.
+    assert.ok(readme.includes('For `interview_to_passport`, `censored` counts members who reported no passport date, most of whom did not come back to log it.'));
+    assert.ok(readme.includes('The tables still show how many members were waiting by DQ month and how many letters each batch had, even when the count is below 5.'));
+    assert.match(readme, /Department of Homeland Security/);
     assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });

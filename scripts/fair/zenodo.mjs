@@ -134,6 +134,14 @@ export function mergeMetadata(current, generated) {
   next.publication_date = generated.publication_date
   if (generated.dates) next.dates = generated.dates
   else delete next.dates
+  // A "Changes from version X" note belongs to one version. Use the generated
+  // note only if it names the version now on Zenodo; never keep the old one.
+  if (current.version && generated.notes?.includes(`version ${current.version}:`)) next.notes = generated.notes
+  else delete next.notes
+  // Add sources that are new to the dataset; leave the rest as edited on Zenodo.
+  const have = next.related_identifiers || []
+  const added = (generated.related_identifiers || []).filter(r => r.relation === 'isDerivedFrom' && !have.some(h => h.identifier === r.identifier))
+  if (added.length) next.related_identifiers = [...have, ...added]
   next.description = snapshotDescription(current.description || generated.description, generated.publication_date)
   return next
 }
