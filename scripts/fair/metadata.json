@@ -2,7 +2,8 @@
   "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair.",
   "title": "US Embassy London family immigrant visa timelines: community statistics and official figures",
   "short_title": "American Visa Guide data",
-  "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS and State Department figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
+  "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS, State Department and Department of Homeland Security figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
+  "version_notes": "<p>Changes from version 2026.12.19.2:</p><ul><li><b>outcomes.csv (check code that reads it):</b> visa_pause, denied and public_charge are now one row, paused_or_refused. The total is unchanged.</li><li><b>New files:</b> METHODS.md explains the calculations. method_checks.csv and backtest.csv show how far the medians can be trusted. official/ohss_route_uk_born.csv and official/ohss_route_by_relationship.csv give DHS counts of new green card holders by consular processing and adjustment of status.</li><li><b>New columns:</b> phases.csv adds margins for each median, the groups behind them, members we cannot account for, and gaps left out for length. interview_letter_drops.csv adds the median wait in each letter batch.</li><li><b>Figures:</b> no median changed. medical_to_interview now counts 76 members, not 79, because its 270-day window ends a day later.</li></ul>",
   "creators": [
     { "name": "Saxon, Erin Dyer", "given": "Erin Dyer", "family": "Saxon", "orcid": "0000-0001-6769-1246", "affiliation": "Harvard University" }
   ],
@@ -15,7 +16,7 @@
     "name": "Creative Commons Attribution 4.0 International",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "doi": "10.5281/zenodo.25420550",
+  "doi": "10.5281/zenodo.25422040",
   "concept_doi": "10.5281/zenodo.24757256",
   "imported_records": { "count": 148, "london_total": 279, "together": 144, "loaded": "2026-05-13", "as_of": "2026-12-19" },
   "keywords": [

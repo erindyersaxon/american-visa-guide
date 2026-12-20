@@ -145,14 +145,14 @@ ${liveRules('dataset').map(r => `- ${r.technical}`).join('\n')}
 7. \`il_to_interview\` measures to the interview date the letter gave. Steps that start or end at the interview itself (\`medical_to_interview\`, \`interview_to_passport\`) use the new date when the interview was rescheduled or repeated.
 8. Percentiles use linear interpolation, matching PostgreSQL \`percentile_cont\`.
 9. Statistics are withheld when n < 10 and flagged \`small_sample\` when n < 30. ${RULES.find(r => r.id === 'small-samples').technical} Reference: Parker et al., 2017, Vital Health Stat 2(175).
-10. Members still waiting are counted in \`still_waiting\` and \`censored\` and excluded from the medians. Medians of completed cases understate waits while a backlog is growing. Members with a DQ date that letters have already passed, but no letter recorded, are left out of the waiting counts and counted in \`unaccounted\` instead: we do not know whether they are still waiting.
+10. Members still waiting are counted in \`still_waiting\` and \`censored\` and excluded from the medians. For \`interview_to_passport\`, \`censored\` counts members who reported no passport date, most of whom did not come back to log it. Medians of completed cases understate waits while a backlog is growing. Members with a DQ date that letters have already passed, but no letter recorded, are left out of the waiting counts and counted in \`unaccounted\` instead: we do not know whether they are still waiting.
 11. Letters arrive in batches, so waits within a batch are not independent. The margins redraw whole batches for that reason. \`METHODS.md\` explains how.
 
 Full detail: ${META.methodology_url}
 
 ## Privacy
 
-This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. The site counts each of them separately: ${META.site}/data/interviews. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
+This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). The tables still show how many members were waiting by DQ month and how many letters each batch had, even when the count is below ${SMALL_CELL}. Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. The site counts each of them separately: ${META.site}/data/interviews. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
 
 ## License
 
@@ -201,6 +201,7 @@ function zenodoMetadata({ version, exportedAt, collected }) {
       license: META.license.id.toLowerCase(),
       keywords: META.keywords,
       related_identifiers: related,
+      ...(META.version_notes ? { notes: META.version_notes } : {}),
       ...(collected ? { dates: [{ type: 'Collected', start: collected.start, end: collected.end }] } : {}),
       language: 'eng',
     },
