@@ -76,7 +76,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 ## 6. Notices
 
 - One notice above the H1 at most, the cookie dialog included (H1).
-- The London live notice (`<div data-live-notice>`) mounts once, on Stages 3, 4, 6 and 7: `/guide/waiting`, `/guide/interview-letter`, `/guide/interview`, `/guide/after-interview` (D3). The medical page (Stage 5) dropped it on 20 December 2026. **(test)**
+- No London live notice. It showed on Stages 3 to 7 until 20 December 2026; London news lives in the weekly roundups on `/news` (D3). **(test)**
 - The survey banner shows on `/` and `/news` only (D4). **(test)**
 
 ## 7. Dates and review
