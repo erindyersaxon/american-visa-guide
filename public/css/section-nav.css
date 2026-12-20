@@ -580,3 +580,34 @@ body.has-snav .wrap {
 /* Headings that carry their own numbers ("1.", "Part 0:") drop the list's */
 .otp--plain ol { list-style: none; padding-left: 0; }
 @media print { .toc.otp { display: none; } }
+
+/* ------------------------------------------------------------------
+   "On this page" box that section-nav.js adds (nav.toc.otp.toc--auto),
+   and the "Contents" button that returns to a box. On rail pages both
+   give way to the rail from 1,100px.
+   ------------------------------------------------------------------ */
+.toc--auto summary.otp__hd { margin: 0; cursor: pointer; }
+.toc--auto details[open] > summary.otp__hd { margin-bottom: 8px; }
+.toc.otp:focus { outline: none; }
+
+.contents-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50; display: none;
+  font: 600 0.82rem/1 var(--font-body);
+  color: var(--color-on-ink); background: var(--color-ink-raised);
+  border-radius: 8px; padding: 0.7rem 1rem; text-decoration: none;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-overlay, 0 1px 2px rgba(15,23,42,.08));
+}
+.contents-fab.is-on { display: inline-block; }
+.contents-fab:hover, .contents-fab:focus-visible { background: var(--color-ink); color: var(--color-on-ink); text-decoration: none; }
+.contents-fab:focus-visible { outline: 3px solid var(--color-on-ink); outline-offset: 2px; }
+/* The Contents button takes the back-to-top button's corner */
+body.has-contents-fab:not(.has-auto-toc) #back-top { display: none !important; }
+@media (max-width: 1099px) {
+  body.has-auto-toc #back-top { display: none !important; }
+}
+@media (min-width: 1100px) {
+  body.has-auto-toc .toc--auto,
+  body.has-auto-toc .contents-fab { display: none !important; }
+}
+@media print { .contents-fab { display: none !important; } }
