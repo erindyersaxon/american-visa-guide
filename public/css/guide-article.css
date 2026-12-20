@@ -104,6 +104,12 @@
   font-weight: 700;
 }
 
+/* "Do not" lists: a red cross in place of the tick */
+.guide-article .checklist--no li::before {
+  content: '\2715';
+  color: var(--ga-alert);
+}
+
 /* Callouts: a 1px border plus a 3px left edge; the title names the kind */
 .guide-article .callout {
   margin: 16px 0;
