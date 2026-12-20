@@ -133,3 +133,44 @@ test('tracker_quarters leaves out the middle half below 10 members', async () =>
   assert.ok(nine.median_months > 0)
   assert.deepEqual([nine.p25_months, nine.p75_months], [null, null])
 })
+
+test('the dashboard margin for the letter wait is the one /api/data gives', async () => {
+  const { default: dataHandler } = await import('../api/data.js')
+  const { runCalcs } = await import('../api/dashboard.js')
+  const day = (n) => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10)
+  // Seven batches, 10 days apart, 6 members each.
+  const rows = Array.from({ length: 42 }, (_, i) => {
+    const b = Math.floor(i / 6)
+    return { id: i + 1, case_id: null, username_raw: 'm' + i, submitted_at: '2026-10-01T00:00:00Z', update_type: 'New',
+      embassy: 'London, United Kingdom', dq_date: day(b * 10 + i % 6), interview_letter: day(b * 10 + 60 + b * 3) + 'T12:00:00Z' }
+  })
+  const env = { ...process.env }, realFetch = globalThis.fetch
+  process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://example.supabase.co'
+  process.env.SUPABASE_SERVICE_ROLE_KEY = 'anon'
+  globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => rows, text: async () => '' })
+  let body
+  const res = { setHeader() {}, status() { return this }, json(b) { body = b; return this }, end() { return this } }
+  try { await dataHandler({ method: 'GET', query: { methods: '1' } }, res) } finally { globalThis.fetch = realFetch; process.env = env }
+  const { groups, low, high, approximate } = body.methods.margins.dq_to_il
+  assert.equal(groups, 7)
+  assert.ok(low < high)
+  const { out, errors } = runCalcs({ members: toMembers(rows), ...officialDatasets([]) })
+  assert.equal(errors.letter_margin, undefined)
+  assert.deepEqual(out.letter_margin, [{ groups, low, high, approximate }])
+})
+
+test('the dashboard gives no margin from fewer than 10 members', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const day = (n) => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10)
+  const rows = Array.from({ length: 6 }, (_, i) => row({ id: i + 1, username_raw: 'm' + i, dq_date: day(i * 10), interview_letter: day(i * 10 + 50 + i * 3) + 'T12:00:00Z', interview: null }))
+  const { out } = runCalcs({ members: toMembers(rows), ...officialDatasets([]) })
+  assert.deepEqual([out.letter_margin[0].low, out.letter_margin[0].high], [null, null])
+})
+
+test('each letter drop gives its middle wait, from at least 5 members', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  const rows = [60, 62, 64, 70, 75].map((w, i) => row({ id: i + 1, username_raw: 'm' + i, dq_date: new Date(Date.UTC(2026, 3, 1 - w)).toISOString().slice(0, 10), interview_letter: '2026-04-01T15:00:00Z', interview: null }))
+  const waits = (r) => runCalcs({ members: toMembers(r), ...officialDatasets([]) }).out.il_drops.map(d => d.median_wait)
+  assert.deepEqual(waits(rows), [64])
+  assert.deepEqual(waits(rows.slice(1)), [null])
+})

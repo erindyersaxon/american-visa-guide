@@ -97,6 +97,15 @@ window.AV = (() => {
     g.selectAll('.tick text').attr('class', 'av-tick');
     return g;
   }
+  // A plain table: heads, then rows of text. The first cell names the row.
+  function table(el, caption, heads, rows) {
+    const t = d3.select(el).append('table').attr('class', 'table table--striped stack-table stack-table--pairs');
+    t.append('caption').attr('class', 'sr-only').text(caption);
+    t.append('thead').append('tr').selectAll('th').data(heads).join('th').attr('scope', 'col').text(d => d);
+    const tr = t.append('tbody').selectAll('tr').data(rows).join('tr');
+    tr.append('th').attr('scope', 'row').text(r => r[0]);
+    tr.selectAll('td').data(r => r.slice(1)).join('td').attr('data-label', (d, i) => heads[i + 1]).text(d => d);
+  }
   // Date ticks on quarter starts, as many as fit: every quarter, or every
   // second, third... so labels keep at least 12 px apart.
   function quarterTicks(svg, x) {
@@ -337,7 +346,7 @@ window.AV = (() => {
     });
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -373,6 +382,51 @@ dash.draw('phase-window', (el) => {
   el.textContent = phase.window_days == null
     ? 'All available DQ dates through ' + AV.fDay(end)
     : AV.fDay(d3.utcDay.offset(end, -phase.window_days)) + ' to ' + AV.fDay(end);
+});
+
+// The margin for the letter wait, as a sentence.
+dash.draw('letter-margin', (el) => {
+  const source = dash.data('letter_margin');
+  if (source.status === 'loading') return;
+  const m = source.status === 'ok' && source.data[0];
+  if (!m) { el.textContent = 'Margin unavailable.'; return; }
+  el.textContent = m.low == null ? 'Too few letters for a margin.'
+    : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter batches.`;
+});
+
+dash.draw('step-margins', (el) => {
+  const r = AV.ready(el, ['step_margins']); if (!r) return;
+  el.replaceChildren();
+  const unit = {'letter batch': 'letter batches', 'interview date': 'interview dates', member: 'members'};
+  AV.table(el, 'Median wait and margin for each step', ['Step', 'Median', 'Margin', 'Based on'], r[0].map(d => [d.label,
+    d.median == null ? 'Too few members' : `${d.median} ${d.median === 1 ? 'day' : 'days'}`,
+    d.low == null ? 'Too few to work out' : `${d.low} to ${d.high} days`,
+    `${d.groups} ${unit[d.group_type]}${d.approximate ? ', so approximate' : ''}`]));
+});
+
+// The middle wait at each letter drop: one dot per drop, on the day its
+// letters went out. Bigger dots have more members; hollow ones have under 10.
+dash.draw('drop-waits', (el) => {
+  const r = AV.ready(el, ['il_drops']); if (!r) return;
+  const rows = r[0].filter(d => d.median_wait != null).map(d => ({t: AV.day(d.drop_date), n: +d.ils_issued, w: +d.median_wait})).sort((a, b) => a.t - b.t);
+  if (!rows.length) { el.textContent = 'No drop has enough members yet.'; return; }
+  const first = rows[0], last = rows[rows.length - 1], narrow = (el.clientWidth || 600) < 500;
+  const f = AV.frame(el, 280, {t: 22, r: 26, b: 44, l: 44},
+    `Middle wait from DQ to interview letter at ${rows.length} London letter drops: ${first.w} days on ${AV.fDay(first.t)}, ${last.w} days on ${AV.fDay(last.t)}. The table of every drop gives each figure.`);
+  const x = d3.scaleUtc([d3.utcDay.offset(first.t, -14), last.t], [0, f.iw]), y = d3.scaleLinear([0, d3.max(rows, d => d.w)], [f.ih, 0]).nice();
+  const rad = d => narrow ? 2.5 + Math.sqrt(d.n) : 3 + Math.sqrt(d.n) * 1.4;
+  AV.ygrid(f.g, y, f.iw, d => d, 5);
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
+  f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', f.ih + 38).attr('text-anchor', 'middle').text('Day the letters went out');
+  f.g.selectAll(null).data(rows).join('line').attr('class', 'avd-drop__stem').attr('x1', d => x(d.t)).attr('x2', d => x(d.t)).attr('y1', f.ih).attr('y2', d => y(d.w));
+  f.g.selectAll(null).data(rows).join('circle').attr('class', d => 'avd-drop__dot' + (d.n < 10 ? ' avd-drop__dot--hollow' : '')).attr('cx', d => x(d.t)).attr('cy', d => y(d.w)).attr('r', rad);
+  // Label the first and last drops with 10 or more members, the two in the text.
+  const big = rows.filter(d => d.n >= 10), ends = big.length > 1 ? [big[0], big[big.length - 1]] : big;
+  f.g.selectAll(null).data(ends).join('text').attr('class', 'av-lbl')
+    .attr('x', (d, i) => i ? x(d.t) - rad(d) - 5 : x(d.t)).attr('y', (d, i) => i ? y(d.w) + 4 : y(d.w) - rad(d) - 5)
+    .attr('text-anchor', (d, i) => i ? 'end' : 'middle').text(d => `${d.w} days`);
+  const hit = f.g.selectAll(null).data(rows).join('circle').attr('class', 'avd-drop__hit').attr('cx', d => x(d.t)).attr('cy', d => y(d.w)).attr('r', 14);
+  AV.hover(hit, AV.tip(el), d => [AV.fDay(d.t), `Middle wait: ${d.w} days`, `${d.n} members${d.n < 10 ? ' (few cases)' : ''}`]);
 });
 
 dash.draw('ir-dir', (el) => {

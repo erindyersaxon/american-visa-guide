@@ -15,8 +15,12 @@
 
   Usage:
     node scripts/data-snapshots/refresh.mjs                     # fetch the live API
-    node scripts/data-snapshots/refresh.mjs --from payload.json # use a saved payload
+    node scripts/data-snapshots/refresh.mjs --from payload.json --methods methods.json # use saved payloads
     node scripts/data-snapshots/refresh.mjs --check             # report, write nothing
+
+  Margins and the track record come from
+  /api/data?methods=1. The refresh stops if the two responses differ in date
+  or medians, so a page does not mix two sets of figures.
 
   /data/tracker-vs-uscis is not listed: its snapshot comes from the figures
   in that page's own text, not from the API.
@@ -24,6 +28,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { groupType } from '../../api/_lib/phases.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
 export const PAGES = [
@@ -35,6 +40,7 @@ export const PAGES = [
   'data/escalations.html',
 ];
 const API = 'https://www.americanvisaguide.com/api/dashboard';
+const METHODS_API = 'https://www.americanvisaguide.com/api/data?methods=1';
 const TAG = /(<script type="application\/json" id="av-snapshot"([^>]*)>)([\s\S]*?)(<\/script>)/;
 
 export function idsFor(html) {
@@ -46,6 +52,29 @@ export function idsFor(html) {
   return [...ids].sort();
 }
 
+// /api/data?methods=1 as the rows the pages draw. Days are whole, rounded
+// outwards.
+export function methodRows({ phases, methods }) {
+  return {
+    step_margins: phases.map((p) => {
+      const m = methods.margins[p.key];
+      const hide = p.suppressed || m.low == null; // under 10 members, or under 5 groups
+      return { label: p.label.replace(' → ', ' to '), median: p.suppressed ? null : p.median, low: hide ? null : Math.floor(m.low), high: hide ? null : Math.ceil(m.high),
+        groups: m.groups, group_type: groupType(p.key), approximate: m.approximate };
+    }),
+    letter_backtest: methods.backtest ? [methods.backtest] : [],
+  };
+}
+
+export function withMethods(payload, api) {
+  if (!api.methods || api.methods.backtest === undefined) throw new Error('/api/data?methods=1 has no backtest yet: deploy the current version first');
+  const list = (rows, unit) => rows.map((p) => `${p.label.replace(' → ', ' to ')}: ${p['median' + unit]}, ${p['p25' + unit]} to ${p['p75' + unit]} (${p.n})`).join('; ');
+  const a = list(payload.data.phases, '_days'), b = list(api.phases, '');
+  const day = String(payload.generated_at).slice(0, 10);
+  if (a !== b || day !== api.methods.as_of) throw new Error(`the two APIs differ, so nothing was written. Run it again.\n${day} ${a}\n${api.methods.as_of} ${b}`);
+  return { ...payload, data: { ...payload.data, ...methodRows(api) } };
+}
+
 export function snapshotFor(html, payload) {
   const asOf = String(payload.generated_at || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(asOf)) throw new Error('payload has no generated_at date');
@@ -53,6 +82,8 @@ export function snapshotFor(html, payload) {
   for (const id of idsFor(html)) {
     if (!(id in payload.data)) throw new Error(`payload has no "${id}"`);
     data[id] = payload.data[id];
+    // An API from before the field was added would leave the chart empty.
+    if (id === 'il_drops' && data[id].some((d) => d.median_wait === undefined)) throw new Error('il_drops has no median_wait yet: deploy the current version first');
   }
   return { as_of: asOf, data };
 }
@@ -64,17 +95,29 @@ export function writeSnapshot(html, snap) {
   return html.replace(TAG, (_, open, _a, _b, close) => open + json + close);
 }
 
+export async function getJson(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+  return r.json();
+}
+
+// Every page, built before any is written, so a failure changes nothing.
+export const buildAll = (payload) => PAGES.map((rel) => {
+  const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8'), snap = snapshotFor(html, payload);
+  return { rel, file, snap, html: writeSnapshot(html, snap) };
+});
+
 async function main() {
   const args = process.argv.slice(2);
-  const from = args.includes('--from') ? args[args.indexOf('--from') + 1] : null;
+  const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
+  const load = async (file, url) => (file ? JSON.parse(fs.readFileSync(file, 'utf8')) : getJson(url));
+  const from = option('--from'), methodsFrom = option('--methods');
+  if (!from !== !methodsFrom) throw new Error('give --from and --methods together');
   const check = args.includes('--check');
-  const payload = from ? JSON.parse(fs.readFileSync(from, 'utf8')) : await (await fetch(API)).json();
-  for (const rel of PAGES) {
-    const file = path.join(ROOT, rel);
-    const html = fs.readFileSync(file, 'utf8');
-    const snap = snapshotFor(html, payload);
+  const payload = withMethods(await load(from, API), await load(methodsFrom, METHODS_API));
+  for (const { rel, file, snap, html } of buildAll(payload)) {
     console.log(`${rel}: as_of ${snap.as_of}, ${Object.keys(snap.data).join(', ')}`);
-    if (!check) fs.writeFileSync(file, writeSnapshot(html, snap));
+    if (!check) fs.writeFileSync(file, html);
   }
 }
 

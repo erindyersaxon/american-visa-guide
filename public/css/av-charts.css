@@ -166,3 +166,12 @@
 .av-charts .av-table-details{margin-top:var(--cds-gap-lg)}
 .av-charts .av-table-details > summary{cursor:pointer;font-weight:var(--cds-font-weight-medium);margin-bottom:var(--cds-gap-sm)}
 .av-charts .av-table-details td{white-space:nowrap}
+
+/* Middle wait at each letter drop. */
+.avd-drop__stem { stroke: var(--av-members); stroke-width: 1.5; opacity: 0.35; }
+.avd-drop__dot { fill: var(--av-members); stroke: var(--color-panel); stroke-width: 1.5; }
+.avd-drop__dot--hollow { fill: var(--color-card); stroke: var(--av-members); }
+.avd-drop__hit { fill: transparent; }
+.avd-drop-key { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--av-members); border-radius: 50%; background: var(--av-members); }
+.avd-drop-key--hollow { background: var(--color-card); }
+.av-card > .table-wrapper { margin-top: var(--cds-gap-md); }

@@ -9,7 +9,7 @@
 //   *.csv                 member statistics (aggregates only, no individual timelines)
 //   official/*.csv        official USCIS and State Department figures, with sources
 //   data-dictionary.csv   every column: type, unit, meaning
-//   METHODS.md            how each figure, margin and curve is calculated, and its weaknesses
+//   METHODS.md            how each figure and margin is calculated, and its weaknesses
 //   README.md             scope, methods, privacy rules, citation, license
 //   LICENSE.txt           CC BY 4.0 notice
 //   zenodo-metadata.json  the fields to enter on Zenodo (or send to its API)
@@ -130,7 +130,7 @@ ${officialFiles}
 
 ## Rules
 
-Methods version ${METHODS_VERSION.dataset}. \`METHODS.md\` gives each rule in plain words and explains the calculations. ${METHODS_VERSION.site === METHODS_VERSION.dataset ? 'The methodology page states the same rules.' : `The methodology page is at version ${METHODS_VERSION.site}. It does not have the margins or the letter wait curve yet.`}
+Methods version ${METHODS_VERSION.dataset}. \`METHODS.md\` gives each rule in plain words and explains the calculations. The methodology page states the same rules in plain words.
 
 ${liveRules('dataset').map(r => `- ${r.technical}`).join('\n')}
 
@@ -152,7 +152,7 @@ Full detail: ${META.methodology_url}
 
 ## Privacy
 
-This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. \`letter_wait_curve.csv\` gives quarters and 10-day steps, never exact dates or waits, and leaves out quarters with fewer than 10 members. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
+This deposit holds aggregates only. It does not include individual timelines, usernames or contact details. Minimum and maximum values are left out because each describes a single member. Counts below ${SMALL_CELL} are withheld in the US state and port-of-entry tables (\`suppressed\` = true) so a small cell cannot single out a family. If only one count would be withheld, the next smallest is withheld too, so it cannot be worked out from a total. DQ and interview dates in the interview letter tables are withheld when fewer than ${SMALL_CELL} members stand behind them (\`dates_suppressed\` = true). Outcomes other than approvals and administrative processing are combined in \`outcomes.csv\`. In \`phases.csv\`, counts of members still waiting, unaccounted for or over a limit can be below ${SMALL_CELL}: they carry no dates or places. Members can ask for their submission to be deleted; later versions of this deposit reflect deletions.
 
 ## License
 

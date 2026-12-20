@@ -92,22 +92,19 @@ test('api/data gives a next-drop window until its last day, then null', async ()
   assert.equal(await windowOn(plus(34)), null);
 });
 
-test('margins and the curve come only when asked for, and change nothing else', async () => {
+test('margins come only when asked for, and change nothing else', async () => {
   const plain = await runHandler(ROWS, NOW), asked = await runHandler(ROWS, NOW, { methods: '1' });
   assert.ok(!('methods' in plain));
   const { methods, ...rest } = asked;
   assert.deepEqual(JSON.parse(JSON.stringify(rest)), JSON.parse(JSON.stringify(plain)));
-  assert.deepEqual(Object.keys(methods), ['as_of', 'runs', 'seed', 'margins', 'curve']);
+  assert.deepEqual(Object.keys(methods), ['as_of', 'runs', 'seed', 'margins', 'backtest']);
   assert.deepEqual([methods.as_of, methods.runs, methods.seed], ['2026-10-25', 5000, 20261219]);
   assert.deepEqual(Object.keys(methods.margins), plain.phases.map(p => p.key));
-  assert.ok(methods.curve.length > 0);
-  for (const q of methods.curve) {
-    assert.deepEqual(Object.keys(q), ['quarter', 'members', 'letters', 'batches', 'points']);
-    assert.ok(q.members >= 10);
-    for (const p of q.points) {
-      assert.ok(p.day % 10 === 0 && p.day >= 10 && p.day <= 120);
-      assert.ok(p.accounted >= 0.8);
-    }
-  }
   assert.doesNotMatch(JSON.stringify(methods), /fixture-/);
+});
+
+test('each letter drop gives its middle wait, or null from fewer than 5 members', async () => {
+  const { il_schedule: { recent_drops } } = await runHandler(ROWS, NOW);
+  assert.ok(recent_drops.length > 0);
+  for (const d of recent_drops) assert.equal(d.median_wait === null, d.il_count < 5, d.date);
 });

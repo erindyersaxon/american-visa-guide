@@ -53,31 +53,31 @@ ${list('member')}
 
 \`method_checks.csv\` also gives \`drop_one_low\` and \`drop_one_high\`: the lowest and highest median after removing each group in turn, where there are at least 5 groups. That check uses no random draws and no probability theory.
 
-## The letter wait curve
+## Why there is no survival curve
 
-\`letter_wait_curve.csv\` covers one step: documentarily qualified (DQ) to interview letter, by the quarter of the DQ date.
+A survival curve would show the share of members with a letter by each day after DQ. That reads as if each person has some chance of a letter every day. London does not work that way: letters go out on set days, to most people DQ'd up to a certain date. How long someone waits depends mostly on their DQ date and when the next batch goes out.
 
-- **Finished:** a member with a letter counts from the day it came. Cases where the letter is dated on or before the DQ date are left out as entry errors.
-- **Not finished:** a member with no letter logged counts as waiting until their last submission, then drops out of the calculation. That date is only used for entries made through our form. For records we loaded, and records with no source noted, the date can be the day we loaded them, so they drop out on the DQ date.
-- **Later step, no letter date:** we take the letter to have come by the first later step after DQ (medical, interview or passport). We do not know the day, so these members drop out of the Kaplan-Meier calculation on the DQ date. The band counts them as having a letter from that later step.
-- **Estimate:** one minus the Kaplan-Meier estimate. For each day *t* on which letters came, with *d* letters and *n* members not yet finished or dropped out, the share still without a letter is multiplied by (1 - *d*/*n*). Where the result is below \`band_low_pct\`, we use \`band_low_pct\`, because at least that share is known to have had a letter.
-- **Band:** \`band_low_pct\` assumes none of the members we cannot account for had a letter by that day. \`band_high_pct\` assumes all of them did.
-- **Margin:** as above, with whole letter batches redrawn, and members with no letter logged redrawn separately, one by one. An estimate of 0% or 100% has no margin, because this method would wrongly return no uncertainty. It is marked \`do_not_quote\`.
-- **What is left out:** quarters with fewer than 10 members, and days on which we can account for fewer than 80% of them.
+The method also assumes that members with no letter logged would wait as long as the rest. We cannot check that. So we give the median wait in each batch instead, as \`median_wait_days\` in \`interview_letter_drops.csv\`. It covers only members who got a letter in that batch.
 
-Points are every 10 days, because an exact day can be one member's wait.
+## Past figures against what happened
+
+\`backtest.csv\` checks one figure: the median wait from DQ to interview letter.
+
+1. Take each letter batch with at least 5 members.
+2. Rebuild the median and middle half from letters sent before that batch, with the same window rules. Skip the batch if fewer than 10 members had finished.
+3. Compare that median with the median wait in the batch. A difference of less than 1 day counts as the same.
+
+It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons.
+
+The earlier median looks back, so it runs low while waits grow. It also counts only finished waits, which would pull it down if batches often skipped people. They rarely seem to: a batch usually goes out on one day and takes members up to a DQ date. Of 181 members with a letter in a regular batch after the first one, 13 (7%) had a DQ date that an earlier batch had already passed. That leaves out the member with the latest DQ date in each batch, because one case can run ahead of the rest. Counting those members too, it is 44. Both counts are as of 19 December 2026.
 
 ## What we have checked
 
-- **Curve, against a published example.** It matches a published table for 21 leukemia patients at every week, to within 0.0001. The table has tied dates and patients who drop out. An automated test repeats this check. Source: Loyola University Chicago, [Corrected Kaplan Meier Calculations for 6-MP Patients](https://webpages.math.luc.edu/~tobrien/courses/newab/Corrected_KM_Leukemia.pdf).
-- **Curve, on our own data.** On 19 December 2026, a second program using exact fractions gave the same shares.
 - **Margins.** Automated tests check that each margin uses the same members as the median beside it, and that the same data always gives the same margin. We have not compared the margins with a published statistics package.
 
 ## Known weaknesses
 
 - **Who joins.** Members choose to take part. We cannot say how they differ from other London cases.
-- **Who is missing from the curve.** Members can add their dates at any stage, and that does not change how long anyone waited. The curve is a share of members, though. If people still waiting are less likely to have joined, the share with a letter can look too high for a recent quarter.
-- **Who stops updating.** The curve assumes that members who stop updating wait as long as those who do not. The band drops that assumption.
 - **Few batches.** Margins for steps tied to the letter often rest on fewer than 10 batches, and may be too narrow. Read them with \`groups\` and the group check.
 - **Finished cases only.** Medians leave out members still waiting, so they can understate waits while a backlog grows.
 - **What a margin leaves out.** It covers chance only, not who joined, wrong dates or missing updates.
@@ -86,10 +86,9 @@ Points are every 10 days, because an exact day can be one member's wait.
 
 ## References
 
-1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. Used for the \`do_not_quote\` limits on members and width, which it sets for proportions. We read its standards.
-2. Kaplan and Meier (1958). *Journal of the American Statistical Association*, 53(282), 457-481. The curve. We checked the citation only.
-3. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. We read the abstract. It supports the approach, not the accuracy of our margins with few batches.
-4. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. We read the abstract. Its correction is for regression, so we do not use it.
+1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. The comparison for our limits on small samples. It covers proportions, not medians. We read its standards.
+2. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. We read the abstract. It supports the approach, not the accuracy of our margins with few batches.
+3. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. We read the abstract. Its correction is for regression, so we do not use it.
 
 Code: ${META.repository} (\`api/_lib/phases.js\` and \`api/_lib/uncertainty.js\`). Plain-language version: ${META.methodology_url}
 `

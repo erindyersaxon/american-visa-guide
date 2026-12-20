@@ -3,6 +3,8 @@
 Date: 19 December 2026
 Status: approved by Erin on 19 December 2026. PR 1 is live (PR 468).
 
+**Curve dropped, later on 19 December 2026.** Erin: letters go out on set days, and a DQ date rarely misses a drop. A curve by days since DQ suggests letters trickle out. The site and Zenodo give the middle wait at each drop instead. Everything below about the curve, its band and "do not quote" is history.
+
 **Trial for PR 2, later on 19 December 2026.** Where it differs from the text below, the trial wins:
 
 - **The margin for the 86 days is 69 to 96 days, not 71 to 97.** Removing any one batch gives 76 to 92.5. The first figure came from a calculation that included the 7 members with no letter logged. The published 86 days covers only the 57 who finished, so its margin must too.
