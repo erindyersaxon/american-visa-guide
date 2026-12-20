@@ -76,7 +76,20 @@ const COLUMNS = {
   median_months: ['number', 'months', 'Median processing time for forms decided in the quarter.'],
 }
 
+const routeCount = (what) => ['integer', 'people', `${what}. DHS rounds to the nearest 10 from fiscal year 2023.`]
+
 const BY_FILE = {
+  'ohss_route_uk_born.csv': {
+    uk_born_new_arrivals: routeCount('Immediate relatives of US citizens born in the United Kingdom who entered the US on an immigrant visa'),
+    uk_born_adjustments: routeCount('Immediate relatives of US citizens born in the United Kingdom who were already in the US (adjustment of status)'),
+    all_new_arrivals: routeCount('Immediate relatives of US citizens born in any country who entered the US on an immigrant visa'),
+    all_adjustments: routeCount('Immediate relatives of US citizens born in any country who were already in the US (adjustment of status)'),
+  },
+  'ohss_route_by_relationship.csv': {
+    relationship: ['string', '', 'spouses, children or parents of US citizens, or family_preference (F1 to F4). Spouses include people who entered on a K-1 fiancé(e) visa and then adjusted.'],
+    new_arrivals: routeCount('New green card holders who entered the US on an immigrant visa'),
+    adjustments: routeCount('New green card holders who were already in the US (adjustment of status)'),
+  },
   'uscis_quarterly_forms_extract.csv': {
     label: ['string', '', 'Name of the form.'],
     received: ['integer', 'forms', 'Forms USCIS received in the quarter.'],

@@ -95,6 +95,13 @@
     "broad_class",
     "uk_born",
     "all",
+    "uk_born_new_arrivals",
+    "uk_born_adjustments",
+    "all_new_arrivals",
+    "all_adjustments",
+    "relationship",
+    "new_arrivals",
+    "adjustments",
     "state"
   ],
   "isBasedOn": [
@@ -113,6 +120,26 @@
       "name": "Yearbook of Immigration Statistics 2024, Table 10",
       "description": "New green card holders by broad class of admission, UK-born and all, fiscal year 2024.",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Department of Homeland Security, Office of Homeland Security Statistics"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Yearbook tables 8 to 11 broken out by new arrivals and adjustments of status, Table 10, fiscal years 2015 to 2024",
+      "description": "Immediate relatives of US citizens who got a green card, by route (arrived on an immigrant visa, or adjusted status in the US), UK-born and all, by fiscal year. Completed cases only; it does not count pending petitions.",
+      "url": "https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lpr-yearbook-tables-8-11-expanded",
+      "publisher": {
+        "@type": "GovernmentOrganization",
+        "name": "US Department of Homeland Security, Office of Homeland Security Statistics"
+      }
+    },
+    {
+      "@type": "CreativeWork",
+      "name": "Legal Immigration and Adjustment of Status Report, Table 1B, fourth quarter, fiscal years 2016 to 2025",
+      "description": "New family green card holders from all countries by route and relationship, by fiscal year. Totals can differ slightly from the yearbook, which DHS finalizes later. Completed cases only.",
+      "url": "https://ohss.dhs.gov/topics/immigration/legal-immigration-and-adjustment-status-report",
       "publisher": {
         "@type": "GovernmentOrganization",
         "name": "US Department of Homeland Security, Office of Homeland Security Statistics"
@@ -154,8 +181,8 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">UK-born green card holders and new citizens</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-11">11 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
-        <p class="dsx-source">From the Department of Homeland Security (DHS) <em>Yearbook of Immigration Statistics 2024</em>, published June 2026. The latest year is fiscal year 2024 (October 2023 to September 2024).</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-19">19 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="dsx-source">From the Department of Homeland Security (DHS) <em>Yearbook of Immigration Statistics 2024</em>, published June 2026. The latest year is fiscal year 2024 (October 2023 to September 2024). Route figures for all countries run to fiscal year 2025.</p>
         <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-09">9 December 2026</time></p>
       </div>
     </section>
@@ -219,7 +246,7 @@
           <h2 class="section-hd__title" id="class-hd">How UK-born people qualified</h2>
           <p class="section-hd__sub">New green card holders by broad category, fiscal year 2024.</p>
         </div>
-        <p class="od-text">Most UK-born green card holders qualify through a US citizen spouse, parent or child, the route The Guide covers. A much larger share come through a job than among green card holders overall. Very few come through the family preference categories (F1 to F4), where the waits are long.</p>
+        <p class="od-text">Most UK-born green card holders qualify through a US citizen spouse, parent or child. The Guide covers those who <a href="#route-hd">apply from outside the US</a>. A much larger share come through a job than among green card holders overall. Very few come through the family preference categories (F1 to F4), where the waits are long.</p>
         <div class="av-card" id="od-chart-class">
           <h3>Share of new green cards by route, UK-born against everyone, fiscal year 2024</h3>
           <p class="avd-key"><span><i class="avd-dot avd-dot--official-solid"></i>UK-born</span><span><i class="avd-dot avd-dot--official2"></i>Everyone</span></p>
@@ -254,6 +281,75 @@
         <p class="metrics-note dsx-mt-5">
           Source: DHS Office of Homeland Security Statistics, <a href="https://ohss.dhs.gov/topics/immigration/yearbook/2024" target="_blank" rel="noopener noreferrer"><em>Yearbook of Immigration Statistics 2024</em></a>, Table 10. Shares of everyone are from the same table: 1,364,090 new green cards in all.
         </p>
+      </div>
+    </section>
+
+    <!-- Figures from data/official-stats/ohss_route_*.csv (scripts/official-stats/extract_ohss_routes.py) -->
+    <section class="content-section" aria-labelledby="route-hd">
+      <div class="container">
+        <div class="section-hd">
+          <h2 class="section-hd__title" id="route-hd">Consular processing or adjustment of status</h2>
+          <p class="section-hd__sub">Where people were when they got their green card, inside or outside the US.</p>
+        </div>
+        <p class="od-text">Most UK-born spouses, parents and children of US citizens get their green card from inside the US, through adjustment of status. In fiscal year 2024, 1,460 arrived on an immigrant visa after consular processing, and 3,890 were already in the US. Between 25% and 30% came through consular processing in each of the 10 years shown.</p>
+        <div class="table-wrapper" role="region" aria-labelledby="od-route-cap" tabindex="0">
+          <table class="table table--striped table--compact stack-table stack-table--pairs" id="od-route-table">
+            <caption id="od-route-cap">UK-born spouses, parents and children of US citizens who got a green card, by route, fiscal years 2015 to 2024</caption>
+            <thead>
+              <tr>
+                <th scope="col">Fiscal year</th>
+                <th scope="col" class="num">Immigrant visa</th>
+                <th scope="col" class="num">Already in the US</th>
+                <th scope="col" class="num">Visa share</th>
+                <th scope="col" class="num">Visa share, all countries</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">2015</th><td class="num" data-label="Immigrant visa">1,901</td><td class="num" data-label="Already in the US">4,580</td><td class="num" data-label="Visa share">29%</td><td class="num" data-label="Visa share, all countries">51%</td></tr>
+              <tr><th scope="row">2016</th><td class="num" data-label="Immigrant visa">2,004</td><td class="num" data-label="Already in the US">4,844</td><td class="num" data-label="Visa share">29%</td><td class="num" data-label="Visa share, all countries">55%</td></tr>
+              <tr><th scope="row">2017</th><td class="num" data-label="Immigrant visa">1,687</td><td class="num" data-label="Already in the US">4,261</td><td class="num" data-label="Visa share">28%</td><td class="num" data-label="Visa share, all countries">51%</td></tr>
+              <tr><th scope="row">2018</th><td class="num" data-label="Immigrant visa">1,522</td><td class="num" data-label="Already in the US">3,487</td><td class="num" data-label="Visa share">30%</td><td class="num" data-label="Visa share, all countries">50%</td></tr>
+              <tr><th scope="row">2019</th><td class="num" data-label="Immigrant visa">1,642</td><td class="num" data-label="Already in the US">4,561</td><td class="num" data-label="Visa share">26%</td><td class="num" data-label="Visa share, all countries">38%</td></tr>
+              <tr><th scope="row">2020</th><td class="num" data-label="Immigrant visa">1,074</td><td class="num" data-label="Already in the US">3,181</td><td class="num" data-label="Visa share">25%</td><td class="num" data-label="Visa share, all countries">35%</td></tr>
+              <tr><th scope="row">2021</th><td class="num" data-label="Immigrant visa">1,450</td><td class="num" data-label="Already in the US">3,750</td><td class="num" data-label="Visa share">28%</td><td class="num" data-label="Visa share, all countries">38%</td></tr>
+              <tr><th scope="row">2022</th><td class="num" data-label="Immigrant visa">1,216</td><td class="num" data-label="Already in the US">2,988</td><td class="num" data-label="Visa share">29%</td><td class="num" data-label="Visa share, all countries">49%</td></tr>
+              <tr><th scope="row">2023</th><td class="num" data-label="Immigrant visa">1,350</td><td class="num" data-label="Already in the US">3,520</td><td class="num" data-label="Visa share">28%</td><td class="num" data-label="Visa share, all countries">43%</td></tr>
+              <tr><th scope="row">2024</th><td class="num" data-label="Immigrant visa">1,460</td><td class="num" data-label="Already in the US">3,890</td><td class="num" data-label="Visa share">27%</td><td class="num" data-label="Visa share, all countries">40%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="section-hd dsx-mt-5">
+          <h2 class="section-hd__title" id="relationship-hd">The route depends on the relationship</h2>
+        </div>
+        <p class="od-text">We found no DHS table that gives route and relationship together for people born in the UK. These figures cover every country, for fiscal year 2025 (October 2024 to September 2025).</p>
+        <div class="table-wrapper" role="region" aria-labelledby="od-relationship-cap" tabindex="0">
+          <table class="table table--striped table--compact stack-table stack-table--pairs" id="od-relationship-table">
+            <caption id="od-relationship-cap">New family green card holders from all countries, by relationship and route, fiscal year 2025</caption>
+            <thead>
+              <tr>
+                <th scope="col">Relationship</th>
+                <th scope="col" class="num">Immigrant visa</th>
+                <th scope="col" class="num">Already in the US</th>
+                <th scope="col" class="num">Visa share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Spouses of US citizens</th><td class="num" data-label="Immigrant visa">103,830</td><td class="num" data-label="Already in the US">277,580</td><td class="num" data-label="Visa share">27%</td></tr>
+              <tr><th scope="row">Children of US citizens</th><td class="num" data-label="Immigrant visa">51,480</td><td class="num" data-label="Already in the US">28,330</td><td class="num" data-label="Visa share">65%</td></tr>
+              <tr><th scope="row">Parents of US citizens</th><td class="num" data-label="Immigrant visa">107,400</td><td class="num" data-label="Already in the US">115,910</td><td class="num" data-label="Visa share">48%</td></tr>
+              <tr><th scope="row">Family preference (F1 to F4)</th><td class="num" data-label="Immigrant visa">186,060</td><td class="num" data-label="Already in the US">10,680</td><td class="num" data-label="Visa share">95%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="od-list">
+          <li><strong>A lower share doesn&rsquo;t mean fewer visas.</strong> From fiscal year 2023 to 2025, spouses arriving on a visa rose from 84,270 to 103,830. Their share fell from 30% to 27% because adjustments rose faster.</li>
+          <li><strong>Spouses include K-1 couples.</strong> Someone who enters on a fianc&eacute;(e) visa adjusts status after they marry, so they count as already in the US.</li>
+          <li><strong>These are finished cases.</strong> This data does not show how many pending I-130s are headed for a consulate. USCIS asks for the route on the form but doesn&rsquo;t publish the count. These shares can&rsquo;t tell you the mix in the queue. On 19 December 2026, we asked USCIS for that count and the State Department for the number of cases waiting at the National Visa Center (NVC), using Freedom of Information Act requests.</li>
+        </ul>
+        <p class="metrics-note dsx-mt-5">
+          Sources: DHS Office of Homeland Security Statistics, <a href="https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lpr-yearbook-tables-8-11-expanded" target="_blank" rel="noopener noreferrer"><em>Yearbook tables 8 to 11 by new arrivals and adjustments</em></a>, Table 10, fiscal years 2015 to 2024; <a href="https://ohss.dhs.gov/topics/immigration/legal-immigration-and-adjustment-status-report" target="_blank" rel="noopener noreferrer"><em>Legal Immigration and Adjustment of Status Report</em></a>, Table 1B, fiscal years 2023 and 2025; USCIS, <a href="https://www.uscis.gov/i-130" target="_blank" rel="noopener noreferrer">Form I-130</a>.
+        </p>
+        <p class="metrics-note">DHS calls the two routes new arrivals and adjustments of status. We calculated the shares. DHS rounds figures to the nearest 10 from fiscal year 2023. Figures read on 19 December 2026.</p>
       </div>
     </section>
 
@@ -331,7 +427,7 @@
       </div>
     </section>
 
-    <div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: On 11 December 2026, the two open tables (how UK-born people qualified, and where they live) changed on a phone: each row now reads as a block, with every figure beside its column name, where before the tables scrolled sideways. Nothing in the tables changed. 10 December 2026, copy pass: &ldquo;the route this guide covers&rdquo; now reads &ldquo;the route The Guide covers&rdquo;, and the table note names &ldquo;the other 12 states in the table&rdquo; instead of &ldquo;the 12 states above&rdquo;. This was wording only; the facts, figures and sources did not change. 10 December 2026: the link to &ldquo;Life in the USA map&rdquo; now goes straight to <a href="/life/community#settled">its new page</a>, after Life in the USA split into eight pages. The wording is unchanged. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p></div>
+    <div class="container"><p class="text-small text-muted article-reviewed" id="page-history">Page history: On 19 December 2026, we added DHS figures on how many people got their green card through consular processing and how many adjusted status in the US: UK-born relatives of US citizens since 2015, and all countries by relationship. We also made clear that The Guide covers people applying from outside the US. 11 December 2026, the two open tables (how UK-born people qualified, and where they live) changed on a phone: each row now reads as a block, with every figure beside its column name, where before the tables scrolled sideways. Nothing in the tables changed. 10 December 2026, copy pass: &ldquo;the route this guide covers&rdquo; now reads &ldquo;the route The Guide covers&rdquo;, and the table note names &ldquo;the other 12 states in the table&rdquo; instead of &ldquo;the 12 states above&rdquo;. This was wording only; the facts, figures and sources did not change. 10 December 2026: the link to &ldquo;Life in the USA map&rdquo; now goes straight to <a href="/life/community#settled">its new page</a>, after Life in the USA split into eight pages. The wording is unchanged. Factual errors fixed across the site are listed in the <a href="/about/corrections">corrections log</a>.</p></div>
 
     <div class="container">
       <nav class="stage-prevnext" aria-label="Previous and next page">
