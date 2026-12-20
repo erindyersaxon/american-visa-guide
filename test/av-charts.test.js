@@ -129,11 +129,11 @@ test('official page snapshots match the tables on each page', () => {
     });
   };
   // A count can carry its share: "1,901 (29%)" is 1901.
-  const n = (v) => Number(String(v).replace(/ \(\d+%\)$/, '').replace(/[,%]/g, ''));
+  const n = (v) => Number(String(v).replace(/ \([\d.]+%\)$/, '').replace(/[,%]/g, ''));
   const month = (k) => new Date(k + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const checks = {
     'data/uk-born.html': [['od-uk-table', 'uk_yearly', (a) => a.fiscal_year, ['uk_born_green_cards', 'uk_born_new_citizens', 'all_green_cards', 'all_new_citizens']],
-      ['od-class-table', 'uk_categories', (a) => a.category, ['uk_born', 'share_uk_born_pct', 'share_everyone_pct']],
+      ['od-class-table', 'uk_categories', (a) => a.category, ['uk_born']],
       ['od-route-table', 'uk_route', (a) => a.fiscal_year, ['uk_born_visa', 'uk_born_adjusted']],
       ['od-relationship-table', 'route_by_relationship', (a) => a.relationship, ['visa', 'adjusted']]],
     'data/family-visas.html': [['od-london-table', 'london_monthly', (a) => month(a.month), ['spouse_visas', 'ir1', 'cr1']],

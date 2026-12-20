@@ -109,6 +109,25 @@ test('official pages hold the sections moved from /data', () => {
   has('/data/uk-born', ['od-chart-uk', 'od-chart-class', 'od-uk-table', 'od-class-table', 'od-state-table', 'od-route-table', 'od-relationship-table']);
 });
 
+test('the category table gives counts and shares from the DHS file, and the chart names what it compares', () => {
+  const html = read('data/uk-born.html');
+  const csv = fs.readFileSync(path.join(__dirname, '..', 'data/official-stats/ohss_uk_born_by_class.csv'), 'utf8').trim().split(/\r?\n/).slice(1).map(l => l.match(/^(.*),(\d+),(\d+)$/).slice(1));
+  const names = { 'Immediate relatives of U.S. citizens': 'Spouses, parents and children of US citizens (immediate relatives)', 'Family-sponsored preferences': 'Other family of citizens and green card holders (F1 to F4)',
+    'Employment-based preferences': 'Through a job (employment-based)', Diversity: 'Diversity visa lottery', 'Refugees and asylees': 'Refugees and asylees', Other: 'Other routes' };
+  const total = { uk: 9020, all: 1364090 };
+  const pct = (a, t) => { const p = 100 * a / t; return p >= 10 ? String(Math.round(p)) : String(+p.toFixed(1)); };
+  const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.uk_categories;
+  const t = html.slice(html.indexOf('id="od-class-table"'), html.indexOf('</table>', html.indexOf('id="od-class-table"')));
+  for (const [k, uk, all] of csv) {
+    const cells = [`${(+uk).toLocaleString('en-US')} (${pct(uk, total.uk)}%)`, `${(+all).toLocaleString('en-US')} (${pct(all, total.all)}%)`];
+    assert.ok(t.includes(`<th scope="row">${names[k]}</th><td class="num" data-label="UK-born">${cells[0]}</td><td class="num" data-label="All countries">${cells[1]}</td>`), `${k}: ${cells}`);
+    const s = snap.find(r => r.category === names[k]);
+    assert.deepEqual([s.share_uk_born_pct, s.share_everyone_pct], [pct(uk, total.uk), pct(all, total.all)], k);
+  }
+  assert.match(t, /<th scope="row">Total<\/th><td[^>]*>9,020<\/td><td[^>]*>1,364,090<\/td>/);
+  for (const page of ['data/uk-born.html', 'data/dashboard.html']) assert.doesNotMatch(read(page), /<\/i>Everyone<|UK-born against everyone|Share of everyone/, page);
+});
+
 test('the consular and AOS tables match the DHS files, share included', () => {
   const html = read('data/uk-born.html');
   const csv = (f) => fs.readFileSync(path.join(__dirname, '..', 'data/official-stats', f), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
