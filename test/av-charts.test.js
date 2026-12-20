@@ -384,3 +384,11 @@ test('a refresh builds every page before it writes one', async () => {
   const first = fullSnap('data/wait-times.html');
   assert.throws(() => buildAll({ generated_at: first.as_of + 'T00:00:00Z', data: first.data }), /payload has no/);
 });
+
+test('in the waits chart a dashed line only ever means too few members', () => {
+  const draw = js.slice(js.indexOf("dash.draw('waits'"), js.indexOf("dash.draw('coverage'"));
+  assert.match(draw, /const uSeg = seg\(uq, 'var\(--av-official\)', 'u', 7, null\)/);
+  assert.match(draw, /USCIS moves petitions/);
+  assert.doesNotMatch(read('css/av-charts.css').match(/\.avd-line--official \{[^}]*\}/)[0], /dashed/);
+  for (const f of ['data/tracker-vs-uscis.html', 'data/dashboard.html']) assert.match(read(f), /avd-line--few"><\/i>Fewer than 10 members/, f);
+});
