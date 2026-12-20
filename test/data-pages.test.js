@@ -330,3 +330,26 @@ test('a median from fewer than 10 cases carries a "few cases" label, as the meth
   assert.match(rule, /number of cases/);
   assert.match(rule, /few cases/);
 });
+
+test('the members and USCIS comparison explains the split from official figures, and marks what is our guess', () => {
+  const rows = (f) => fs.readFileSync(path.join(__dirname, '..', 'data/official-stats', f), 'utf8').trim().split(/\r?\n/).map(l => l.split(','));
+  const html = read('data/tracker-vs-uscis.html');
+  const s = html.slice(html.indexOf('<section id="waits">'), html.indexOf('</section>', html.indexOf('<section id="waits">')));
+  const F = n => n.toLocaleString('en-US');
+  const ir = rows('ir_quarterly.csv'), col = k => ir[0].indexOf(k);
+  const q = k => ir.find(r => r[0] === k), decided = r => +r[col('ir_approved')] + +r[col('ir_denied')];
+  for (const k of ['FY26Q2', 'FY26Q3', 'FY26Q4']) {
+    const r = q(k);
+    for (const v of [F(decided(r)), F(+r[col('ir_pending')]), (+r[col('ir_median_months')]).toFixed(1) + ' months']) assert.ok(s.includes(`>${v}</td>`), `${k}: ${v}`);
+  }
+  assert.ok(s.includes(`${Math.round(100 - 100 * decided(q('FY26Q4')) / decided(q('FY26Q2')))}% fewer`));
+  // Immediate relatives only: family preference petitions are not in the USCIS median.
+  const d = rows('ohss_route_by_relationship.csv').filter(r => r[0] === '2025' && r[1] !== 'family_preference');
+  const visa = d.reduce((n, r) => n + +r[2], 0), adj = d.reduce((n, r) => n + +r[3], 0);
+  const p = Math.round(100 * adj / (visa + adj));
+  assert.ok(s.includes(`${p}% were already in the US`) && s.includes(`${100 - p}% came on an immigrant visa`), `${p}%`);
+  assert.match(s, /K-1/, 'why the green card shares are not the petition shares');
+  assert.match(s, /can&rsquo;t confirm/);
+  assert.match(s, /uscis\.gov\/green-card\/green-card-processes-and-procedures\/concurrent-filing-of-form-i-485/);
+  assert.match(s, /href="\/data\/how-long"/);
+});

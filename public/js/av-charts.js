@@ -913,7 +913,7 @@ dash.draw('waits', (el) => {
   const SMALL = 10;
   const tq = r[0].map(d => ({...d, a: AV.day(d.quarter_start), med: +d.median_months, lo: +d.p25_months, hi: +d.p75_months, n: +d.members, small: +d.members < SMALL}));
   const uq = r[1].map(d => ({...d, a: AV.day(d.quarter_start), med: +d.median_months}));
-  const names = ['London approvals', 'USCIS completions'];
+  const names = ['Members', 'USCIS'];
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const lastT = tq[tq.length - 1], lastU = uq[uq.length - 1];
   const endText = [`${names[0]} ${lastT.med} mo`, `${names[1]} ${lastU.med} mo`];
@@ -938,11 +938,15 @@ dash.draw('waits', (el) => {
   const join = (rows, color, cls) => f.g.selectAll('line.' + cls).data(rows.slice(1).filter((d, i) => +d.a === +q1(rows[i]))).join('line').attr('class', cls)
     .attr('x1', d => x(d.a)).attr('x2', d => x(d.a)).attr('y1', (d, i) => y(rows[rows.indexOf(d) - 1].med)).attr('y2', d => y(d.med))
     .style('stroke', color).attr('stroke-width', 1.5).attr('stroke-dasharray', d => d.small ? '4 3' : null);
-  // USCIS sits underneath as a wide dashed line; the tracker line on top has
-  // a thin outline in the card colour. Where the two medians match, the
-  // brown dashes still show either side of the teal line.
+  // When USCIS moved petitions to field offices: the point the two lines part.
+  const move = x(AV.day('2026-04-01'));
+  f.g.append('line').attr('x1', move).attr('x2', move).attr('y1', 0).attr('y2', f.ih).style('stroke', 'var(--cds-text-secondary)').attr('stroke-width', 1);
+  [(narrow ? '' : 'April 2026: ') + 'USCIS moves petitions', 'to field offices'].forEach((t, i) => f.g.append('text').attr('class', 'av-lbl-m').attr('text-anchor', 'end').attr('x', move - 8).attr('y', 12 + i * 16).text(t));
+  // USCIS sits underneath as a wide solid line; the tracker line on top has
+  // a thin outline in the card colour, so brown still shows where they match.
+  // A dashed line only ever means fewer than 10 members.
   join(uq, 'var(--av-official)', 'uj');
-  const uSeg = seg(uq, 'var(--av-official)', 'u', 7, () => '8 4');
+  const uSeg = seg(uq, 'var(--av-official)', 'u', 7, null);
   seg(tq, 'var(--color-card)', 'tc', 5, null);
   join(tq, 'var(--av-members)', 'tj');
   const tSeg = seg(tq, 'var(--av-members)', 't', 3, d => d.small ? '4 3' : null);
