@@ -49,21 +49,13 @@ test('D2: each stage has one name on the homepage, /guide, the sidebar and its H
   });
 });
 
-// D3: the London notice shows once, on Stages 3, 4, 6 and 7. (The /interview
-// hub carried it too until the hub closed on 9 December 2026. Erin took it
-// off the medical page, Stage 5, on 20 December 2026.)
-test('D3: the live notice mounts once, only on Stages 3, 4, 6 and 7', () => {
-  const allowed = ['/guide/waiting', '/guide/interview-letter',
-    '/guide/interview', '/guide/after-interview'];
+// D3: the London live notice is retired. It showed on Stages 3 to 7 until
+// Erin removed it on 20 December 2026; London news lives in the weekly
+// roundups on /news.
+test('D3: no page mounts or loads the retired live notice', () => {
   for (const { url, html } of ALL) {
-    const mounts = (html.match(/<div data-live-notice=/g) || []).length;
-    if (allowed.includes(url)) {
-      assert.equal(mounts, 1, `${url}: one notice`);
-      assert.match(html, /\/js\/live-notice\.js\?v=/, `${url}: loads live-notice.js`);
-    } else {
-      assert.equal(mounts, 0, `${url}: no notice`);
-      assert.doesNotMatch(html, /\/js\/live-notice\.js/, `${url}: no unused live-notice.js`);
-    }
+    assert.doesNotMatch(html, /data-live-notice/, `${url}: no notice`);
+    assert.doesNotMatch(html, /\/js\/live-notice\.js/, `${url}: no live-notice.js`);
   }
 });
 
