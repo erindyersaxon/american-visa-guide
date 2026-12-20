@@ -128,7 +128,8 @@ test('official page snapshots match the tables on each page', () => {
       return [th, ...[...m[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((x) => x[1].replace(/<[^>]+>/g, '').trim())];
     });
   };
-  const n = (v) => Number(String(v).replace(/[,%]/g, ''));
+  // A count can carry its share: "1,901 (29%)" is 1901.
+  const n = (v) => Number(String(v).replace(/ \(\d+%\)$/, '').replace(/[,%]/g, ''));
   const month = (k) => new Date(k + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const checks = {
     'data/uk-born.html': [['od-uk-table', 'uk_yearly', (a) => a.fiscal_year, ['uk_born_green_cards', 'uk_born_new_citizens', 'all_green_cards', 'all_new_citizens']],
