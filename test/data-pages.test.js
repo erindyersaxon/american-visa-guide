@@ -109,14 +109,36 @@ test('official pages hold the sections moved from /data', () => {
   has('/data/uk-born', ['od-chart-uk', 'od-chart-class', 'od-uk-table', 'od-class-table', 'od-state-table', 'od-route-table', 'od-relationship-table']);
 });
 
+test('the category table gives counts and shares from the DHS file, and the chart names what it compares', () => {
+  const html = read('data/uk-born.html');
+  const csv = fs.readFileSync(path.join(__dirname, '..', 'data/official-stats/ohss_uk_born_by_class.csv'), 'utf8').trim().split(/\r?\n/).slice(1).map(l => l.match(/^(.*),(\d+),(\d+)$/).slice(1));
+  const names = { 'Immediate relatives of U.S. citizens': 'Spouses, parents and children of US citizens (immediate relatives)', 'Family-sponsored preferences': 'Other family of citizens and green card holders (F1 to F4)',
+    'Employment-based preferences': 'Through a job (employment-based)', Diversity: 'Diversity visa lottery', 'Refugees and asylees': 'Refugees and asylees', Other: 'Other routes' };
+  const total = { uk: 9020, all: 1364090 };
+  const pct = (a, t) => { const p = 100 * a / t; return p >= 10 ? String(Math.round(p)) : String(+p.toFixed(1)); };
+  const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.uk_categories;
+  const t = html.slice(html.indexOf('id="od-class-table"'), html.indexOf('</table>', html.indexOf('id="od-class-table"')));
+  for (const [k, uk, all] of csv) {
+    const cells = [`${(+uk).toLocaleString('en-US')} (${pct(uk, total.uk)}%)`, `${(+all).toLocaleString('en-US')} (${pct(all, total.all)}%)`];
+    assert.ok(t.includes(`<th scope="row">${names[k]}</th><td class="num" data-label="UK-born">${cells[0]}</td><td class="num" data-label="All countries">${cells[1]}</td>`), `${k}: ${cells}`);
+    const s = snap.find(r => r.category === names[k]);
+    assert.deepEqual([s.share_uk_born_pct, s.share_everyone_pct], [pct(uk, total.uk), pct(all, total.all)], k);
+  }
+  assert.match(t, /<th scope="row">Total<\/th><td[^>]*>9,020<\/td><td[^>]*>1,364,090<\/td>/);
+  for (const page of ['data/uk-born.html', 'data/dashboard.html']) assert.doesNotMatch(read(page), /<\/i>Everyone<|UK-born against everyone|Share of everyone/, page);
+});
+
 test('the consular and AOS tables match the DHS files, share included', () => {
   const html = read('data/uk-born.html');
   const csv = (f) => fs.readFileSync(path.join(__dirname, '..', 'data/official-stats', f), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
-  const body = (id) => { const t = html.slice(html.indexOf(`id="${id}"`)); return [...t.slice(0, t.indexOf('</tbody>')).matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)].map(m => [m[1], ...[...m[2].matchAll(/>([\d,]+%?)<\/td>/g)].map(c => c[1].replace(/,/g, ''))]); };
+  const body = (id) => { const t = html.slice(html.indexOf(`id="${id}"`)); return [...t.slice(0, t.indexOf('</tbody>')).matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)].map(m => [m[1], ...[...m[2].matchAll(/>([\d,]+(?: \(\d+%\))?%?)<\/td>/g)].map(c => c[1].replace(/,/g, ''))]); };
   const share = (a, b) => Math.round(100 * a / (+a + +b)) + '%';
-  assert.deepEqual(body('od-route-table'), csv('ohss_route_uk_born.csv').map(([y, a, b, c, d]) => [y, a, b, share(a, b), share(c, d)]));
+  // Each share sits beside the count it describes, so a row reads without the chart.
+  const both = (a, b) => { const p = Math.round(100 * a / (+a + +b)); return [`${a} (${p}%)`, `${b} (${100 - p}%)`]; };
+  assert.deepEqual(body('od-route-table'), csv('ohss_route_uk_born.csv').map(([y, a, b, c, d]) => [y, ...both(a, b), share(c, d)]));
   const names = { spouses: 'Spouses of US citizens', children: 'Children of US citizens', parents: 'Parents of US citizens', family_preference: 'Family preference (F1 to F4)' };
-  assert.deepEqual(body('od-relationship-table'), csv('ohss_route_by_relationship.csv').filter(r => r[0] === '2025').map(([, k, a, b]) => [names[k], a, b, share(a, b)]));
+  assert.deepEqual(body('od-relationship-table'), csv('ohss_route_by_relationship.csv').filter(r => r[0] === '2025').map(([, k, a, b]) => [names[k], ...both(a, b)]));
+  assert.doesNotMatch(html, /Visa share/, 'say whose share, and of what');
   assert.match(html, /does not show how many pending I-130s/);
 });
 

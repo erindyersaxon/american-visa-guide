@@ -1017,7 +1017,7 @@ dash.draw('uk-years', (el) => {
 dash.draw('uk-cats', (el) => {
   const r = AV.ready(el, ['uk_categories']); if (!r) return;
   AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs, colors: [AV.C('official'), AV.C('official2')],
-    aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
+    aria: 'How new green card holders qualified, as a percentage of each group: UK-born and all countries, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'All countries: ' + d.b + '%']});
 });
 
 // UK-born immediate relatives by route: numbers of people, not shares.
