@@ -390,6 +390,12 @@
 .guide-article .stage-content h3.sub-sec-title,
 .guide-article .stage-content h2.sub-sec-title { font-size: 1.3125rem; }
 .guide-article .stage-content h4.sub-sec-title { font-size: 1.125rem; margin-top: 28px; }
+/* Plain subheadings that split a section (medical, NVC documents and
+   others): space above so each starts a new block, tight to its text */
+.guide-article .stage-content > h3:not([class]),
+.guide-article .child-sec > h3:not([class]) { margin: 28px 0 6px; }
+.guide-article .stage-content > h2 + h3:not([class]),
+.guide-article .child-sec > h2 + h3:not([class]) { margin-top: 12px; }
 .guide-article .stage-content h3.heading-small {
   margin: 44px 0 4px;
   padding-top: 20px;
