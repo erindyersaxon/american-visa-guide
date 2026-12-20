@@ -403,7 +403,12 @@ test('the top of the dashboard is section links and one row of short figures', (
   assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(m => m[1]), sections, 'one link per section, in page order');
   assert.equal((top.match(/class="av-kpis"/g) || []).length, 1);
   const tiles = top.split('<div class="av-card av-kpi"').slice(1);
-  assert.equal(tiles.length, 5);
+  assert.equal(tiles.length, 4);
+  // The letter wait counts only members with a letter, so it stays off the top
+  // and the steps chart says it understates the current wait.
+  assert.ok(!top.includes('label=DQ to interview letter'), 'no letter-wait tile');
+  const steps = html.slice(html.indexOf('id="steps-card"'), html.indexOf('id="sec-letters"'));
+  assert.ok(steps.includes('id="letter-wait-understated"'), 'steps chart notes the understated letter wait');
   for (const t of tiles) {
     assert.equal((t.match(/<p\b/g) || []).length, 1, 'one line of context a tile');
     assert.ok(words(t.slice(t.indexOf('>') + 1)).trim().split(' ').length <= 24, words(t));
