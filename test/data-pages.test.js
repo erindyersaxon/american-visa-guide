@@ -106,7 +106,18 @@ test('official pages hold the sections moved from /data', () => {
   const has = (url, ids) => { const h = read(fileFor(url)); for (const id of ids) assert.match(h, new RegExp(`id="${id}"`), `${url} #${id}`); };
   has('/data/i130-us', ['official-data', 'official-hd', 'od-chart-approvals', 'od-chart-denials', 'od-ir-table', 'od-ir-cap', 'od-fp-table', 'od-fp-cap', 'od-chart-queue', 'od-queue-table', 'od-queue-cap']);
   has('/data/family-visas', ['od-london-table', 'od-london-cap', 'od-chart-london', 'od-chart-visas', 'od-iv-table', 'od-iv-cap']);
-  has('/data/uk-born', ['od-chart-uk', 'od-chart-class', 'od-uk-table', 'od-class-table', 'od-state-table']);
+  has('/data/uk-born', ['od-chart-uk', 'od-chart-class', 'od-uk-table', 'od-class-table', 'od-state-table', 'od-route-table', 'od-relationship-table']);
+});
+
+test('the consular and AOS tables match the DHS files, share included', () => {
+  const html = read('data/uk-born.html');
+  const csv = (f) => fs.readFileSync(path.join(__dirname, '..', 'data/official-stats', f), 'utf8').trim().split('\n').slice(1).map(l => l.split(','));
+  const body = (id) => { const t = html.slice(html.indexOf(`id="${id}"`)); return [...t.slice(0, t.indexOf('</tbody>')).matchAll(/<tr><th scope="row">([^<]+)<\/th>(.*?)<\/tr>/g)].map(m => [m[1], ...[...m[2].matchAll(/>([\d,]+%?)<\/td>/g)].map(c => c[1].replace(/,/g, ''))]); };
+  const share = (a, b) => Math.round(100 * a / (+a + +b)) + '%';
+  assert.deepEqual(body('od-route-table'), csv('ohss_route_uk_born.csv').map(([y, a, b, c, d]) => [y, a, b, share(a, b), share(c, d)]));
+  const names = { spouses: 'Spouses of US citizens', children: 'Children of US citizens', parents: 'Parents of US citizens', family_preference: 'Family preference (F1 to F4)' };
+  assert.deepEqual(body('od-relationship-table'), csv('ohss_route_by_relationship.csv').filter(r => r[0] === '2025').map(([, k, a, b]) => [names[k], a, b, share(a, b)]));
+  assert.match(html, /does not show how many pending I-130s/);
 });
 
 test('/data/tracker-vs-uscis is an official page', () => checkTopicPage('/data/tracker-vs-uscis', 'official'));

@@ -110,6 +110,20 @@
       "description": "New green card holders by broad class of admission, UK-born and all, fiscal year 2024."
     },
     {
+      "file": "ohss_route_uk_born.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "Yearbook tables 8 to 11 broken out by new arrivals and adjustments of status, Table 10, fiscal years 2015 to 2024",
+      "url": "https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lpr-yearbook-tables-8-11-expanded",
+      "description": "Immediate relatives of US citizens who got a green card, by route (arrived on an immigrant visa, or adjusted status in the US), UK-born and all, by fiscal year. Completed cases only; it does not count pending petitions."
+    },
+    {
+      "file": "ohss_route_by_relationship.csv",
+      "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
+      "title": "Legal Immigration and Adjustment of Status Report, Table 1B, fourth quarter, fiscal years 2016 to 2025",
+      "url": "https://ohss.dhs.gov/topics/immigration/legal-immigration-and-adjustment-status-report",
+      "description": "New family green card holders from all countries by route and relationship, by fiscal year. Totals can differ slightly from the yearbook, which DHS finalizes later. Completed cases only."
+    },
+    {
       "file": "ohss_uk_born_by_state.csv",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Yearbook of Immigration Statistics 2024, Lawful Permanent Residents and Naturalizations Supplemental Table 1",
@@ -169,7 +183,7 @@
       "kind": "official",
       "name": "UK-born green card holders and new US citizens",
       "description": "DHS counts of people born in the United Kingdom who became lawful permanent residents or naturalized US citizens, by fiscal year, class of admission and state, with national totals.",
-      "files": ["official/ohss_uk_born_by_year.csv", "official/ohss_uk_born_by_class.csv", "official/ohss_uk_born_by_state.csv"]
+      "files": ["official/ohss_uk_born_by_year.csv", "official/ohss_uk_born_by_class.csv", "official/ohss_route_uk_born.csv", "official/ohss_route_by_relationship.csv", "official/ohss_uk_born_by_state.csv"]
     },
     "/data/methodology": {
       "kind": "methodology",

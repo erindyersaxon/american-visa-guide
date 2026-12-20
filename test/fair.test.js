@@ -299,6 +299,7 @@ test('the Zenodo README states the live rules, the import and the methods versio
     assert.ok(readme.includes(importNote(META)));
     assert.ok(fs.readFileSync(path.join(tmp, 'avg-data-test/METHODS.md'), 'utf8').includes('## Margins'));
     assert.ok(readme.includes(`Methods version ${METHODS_VERSION.dataset}`));
+    assert.ok(readme.includes('The site counts each of them separately: https://www.americanvisaguide.com/data/interviews.'));
     assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 });
