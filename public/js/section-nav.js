@@ -606,6 +606,33 @@
       }
       out.push({ href: '#' + el.id, text: text });
     });
+    // A page with fewer than 3 sections lists its subsections too, outside
+    // the action list and the notes, so the list has something to jump to.
+    if (out.length < 3) {
+      const h3s = Array.prototype.filter.call(main.querySelectorAll('h3'), function (h) {
+        return !h.closest('.article-actions-section, .page-notes, .stage-verify, .snav-fold, .related-tools, .srail');
+      });
+      if (h3s.length) {
+        const all = [];
+        main.querySelectorAll('h2, h3, .sub-acc-item[id], section.sub-sec[id]').forEach(function (el) {
+          if (el.tagName !== 'H3') {
+            const kept = el.id && out.filter(function (c) { return c.href === '#' + el.id; })[0];
+            if (kept) all.push(kept);
+            return;
+          }
+          if (h3s.indexOf(el) < 0) return;
+          const text = el.textContent.replace(/\s+/g, ' ').trim();
+          if (!text) return;
+          if (!el.id) {
+            let id = slug(text);
+            while (document.getElementById(id)) id += '-2';
+            el.id = id;
+          }
+          all.push({ href: '#' + el.id, text: text });
+        });
+        return all;
+      }
+    }
     return out;
   }
 
@@ -736,8 +763,87 @@
     }
   }
 
+  /* "On this page" in the text, for phones and for long pages with no
+     rail. Below 1,100px the rail is hidden, so a rail page gets the same
+     list as a box after its header, in the T18 box style (.toc.otp). A
+     left-sidebar page gets one once it passes 1,500 words (style guide,
+     "On this page"). A page with its own box keeps it. More than 8 entries
+     start folded. A "Contents" button returns to the box once it scrolls
+     out of view; page-contents.js does the same for a hand-made div.toc. */
+  const AUTO_TOC_MIN = 3;
+  const AUTO_TOC_OPEN_MAX = 8;
+  const AUTO_TOC_WORDS = 1500;
+
+  function tocAnchor(main) {
+    const jump = main.querySelector(':scope > .action-jump');
+    if (jump) return jump;
+    const header = main.querySelector('header');
+    if (header) return header;
+    const h1 = main.querySelector('h1');
+    if (!h1) return null;
+    let el = h1;
+    while (el.parentElement && el.parentElement !== main) el = el.parentElement;
+    return el.parentElement === main ? el : null;
+  }
+
+  function contentsButton(box) {
+    if (!('IntersectionObserver' in window) || document.querySelector('.contents-fab')) return;
+    if (!box.id) box.id = 'contents';
+    if (!box.hasAttribute('tabindex')) box.setAttribute('tabindex', '-1');
+    const fab = document.createElement('a');
+    fab.className = 'contents-fab';
+    fab.href = '#' + box.id;
+    fab.textContent = '\u2191 Contents';
+    fab.addEventListener('click', function () {
+      const d = box.querySelector('details');
+      if (d) d.open = true;
+      setTimeout(function () { box.focus({ preventScroll: true }); }, 0);
+    });
+    document.body.appendChild(fab);
+    document.body.classList.add('has-contents-fab');
+    new IntersectionObserver(function (entries) {
+      const e = entries[0];
+      fab.classList.toggle('is-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+    }).observe(box);
+  }
+
+  function mountAutoToc() {
+    const main = document.querySelector('main');
+    if (!main) return;
+    const own = main.querySelector('.toc');
+    if (own) {
+      if (own.matches('nav.toc.otp')) contentsButton(own);
+      return;
+    }
+    const withRail = document.body.classList.contains('has-srail');
+    if (!withRail) {
+      const words = main.textContent.split(/\s+/).filter(Boolean).length;
+      if (words < AUTO_TOC_WORDS) return;
+    }
+    // "Tools for this stage" sits straight under the box, so the box skips it.
+    const contents = pageContents(main).filter(function (c) { return c.href !== '#stage-tools-title'; });
+    if (contents.length < AUTO_TOC_MIN) return;
+    const anchor = tocAnchor(main);
+    if (!anchor) return;
+
+    const items = '<ol>' + contents.map(function (c) {
+      return '<li><a href="' + c.href + '">' + escapeHTML(c.text) + '</a></li>';
+    }).join('') + '</ol>';
+    const box = document.createElement('nav');
+    box.className = 'toc otp toc--auto';
+    box.setAttribute('aria-labelledby', 'otp-auto-hd');
+    box.setAttribute('data-pagefind-ignore', '');
+    box.innerHTML = contents.length > AUTO_TOC_OPEN_MAX
+      ? '<details><summary class="otp__hd" id="otp-auto-hd">On this page (' + contents.length + ')</summary>' + items + '</details>'
+      : '<p class="otp__hd" id="otp-auto-hd">On this page</p>' + items;
+    anchor.insertAdjacentElement('afterend', box);
+    if (withRail) document.body.classList.add('has-auto-toc');
+    contentsButton(box);
+  }
+
   function start() {
     mount();
+    mountAutoToc();
     mountRelatedTools();
   }
 

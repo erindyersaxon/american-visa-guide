@@ -36,11 +36,28 @@
 .guide-article .article-meta {
   margin: 0 0 16px;
   color: var(--ga-muted);
+  /* Facts wrap as whole items. Each one carries its dot in front, and the
+     box clips the dot that lands at the start of any line, so no line
+     starts with a stray separator at any width. */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 1.75em;
+  overflow: hidden;
 }
-.guide-article .article-meta > span { display: inline-block; }
-.guide-article .article-meta > span + span::before {
+.guide-article .article-meta > span {
+  display: block;
+  /* Hanging indent: the dot sits in the clipped margin, and a fact that
+     wraps keeps its later lines in view. */
+  margin-left: -1.25em;
+  padding-left: 1.25em;
+  text-indent: -1.25em;
+}
+.guide-article .article-meta > span::before {
   content: '·';
-  margin: 0 8px;
+  display: inline-block;
+  text-indent: 0;
+  width: 1.25em;
+  text-align: center;
   color: var(--ga-muted);
 }
 
