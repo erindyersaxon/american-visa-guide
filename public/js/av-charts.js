@@ -149,6 +149,24 @@ window.AV = (() => {
     hover(b, T, o.tip);
   }
 
+  // Two parts of a whole, one full-width bar per row: rows [{label, a, b}].
+  // Each share is printed above its end of the bar, so it never has to fit inside.
+  function split(el, rows, o) {
+    const lh = 18, bh = 16, rh = 2 * lh + bh + 18;
+    const f = frame(el, rows.length * rh, {t: 0, r: 0, b: 0, l: 0}, o.aria);
+    const T = tip(el);
+    rows.forEach((d, i) => {
+      const g = f.g.append('g').attr('transform', `translate(0,${i * rh})`), w = Math.round(f.iw * d.a / (d.a + d.b));
+      const pa = Math.round(100 * d.a / (d.a + d.b));
+      g.append('text').attr('class', 'av-lbl').style('font-weight', 600).attr('y', 14).text(d.label);
+      g.append('text').attr('class', 'av-lbl av-num').attr('y', 14 + lh).text(pa + '%');
+      g.append('text').attr('class', 'av-lbl av-num').attr('y', 14 + lh).attr('x', f.iw).attr('text-anchor', 'end').text(100 - pa + '%');
+      g.append('rect').attr('y', 2 * lh + 4).attr('height', bh).attr('width', Math.max(0, w - 1)).style('fill', o.colors[0]);
+      g.append('rect').attr('y', 2 * lh + 4).attr('height', bh).attr('x', w + 1).attr('width', Math.max(0, f.iw - w - 1)).style('fill', o.colors[1]);
+      hover(g.append('rect').datum(d).attr('width', f.iw).attr('height', rh - 8).attr('fill', 'transparent'), T, o.tip);
+    });
+  }
+
   // Lines over ordinal x: rows, key field, series [{field, color, name, dashed}]
   function lines(el, rows, o) {
     const narrow = el.clientWidth < 480;
@@ -346,7 +364,7 @@ window.AV = (() => {
     });
   }
 
-  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, lines, stack, dumbbell, wrap, cumshare, swarm};
+  return {F, short, day, mon, fDay, fMon, fMonS, C, qShort, qLong, ready, table, frame, measure, tip, hover, axis, quarterTicks, ygrid, hbars, split, lines, stack, dumbbell, wrap, cumshare, swarm};
 })();
 
 // ---------- Swatches and numbers ----------
@@ -1000,6 +1018,23 @@ dash.draw('uk-cats', (el) => {
   const r = AV.ready(el, ['uk_categories']); if (!r) return;
   AV.dumbbell(el, r[0].map(d => ({label: d.category, a: +d.share_uk_born_pct, b: +d.share_everyone_pct, n: d.uk_born})), {fmt: pctAsIs, colors: [AV.C('official'), AV.C('official2')],
     aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
+});
+
+// Immediate relatives who came through consular processing, as a share of both routes.
+dash.draw('uk-route', (el) => {
+  const r = AV.ready(el, ['uk_route']); if (!r) return;
+  const share = (a, b) => 100 * a / (+a + +b);
+  AV.lines(el, r[0].map(d => ({fiscal_year: d.fiscal_year, uk: share(d.uk_born_visa, d.uk_born_adjusted), all: share(d.all_visa, d.all_adjusted)})), {
+    key: 'fiscal_year', ymax: 60, yfmt: v => v + '%', tipFmt: v => Math.round(v) + '%', xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.fiscal_year, endLabels: true,
+    series: [{field: 'uk', name: 'UK-born', color: AV.C('official'), width: 2.5}, {field: 'all', name: 'All countries', short: 'All', color: AV.C('official2')}],
+    aria: 'Share of new green cards for spouses, parents and children of US citizens that came through consular processing, UK-born and all countries, fiscal years 2015 to 2024'});
+});
+
+dash.draw('route-rel', (el) => {
+  const r = AV.ready(el, ['route_by_relationship']); if (!r) return;
+  AV.split(el, r[0].map(d => ({label: d.relationship, a: +d.visa, b: +d.adjusted})), {colors: [AV.C('official'), AV.C('official2')],
+    aria: 'New family green cards from all countries by relationship, fiscal year 2025: share that came on an immigrant visa and share already in the US. ' + r[0].map(d => d.relationship + ', ' + Math.round(100 * d.visa / (+d.visa + +d.adjusted)) + '% immigrant visa').join('. ') + '.',
+    tip: d => [d.label, 'Immigrant visa: ' + AV.F(d.a), 'Already in the US: ' + AV.F(d.b)]});
 });
 
 dash.draw('states', (el) => {
