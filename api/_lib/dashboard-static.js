@@ -313,6 +313,28 @@ Other routes,50,0.6,4.6
 Diversity visa lottery,30,0.3,3.7
 Refugees and asylees,20,0.2,16
 `,
+  // DHS Yearbook tables 8 to 11 by route (Table 10): immediate relatives who arrived on an immigrant visa or adjusted status in the US.
+  // Same figures as data/official-stats/ohss_route_uk_born.csv.
+  uk_route: `fiscal_year,uk_born_visa,uk_born_adjusted,all_visa,all_adjusted
+2015,1901,4580,234874,230194
+2016,2004,4844,309404,257302
+2017,1687,4261,264277,252231
+2018,1522,3487,241640,237321
+2019,1642,4561,194291,311474
+2020,1074,3181,111074,210074
+2021,1450,3750,144568,240828
+2022,1216,2988,210576,217692
+2023,1350,3520,235760,315830
+2024,1460,3890,269230,403010
+`,
+  // DHS Legal Immigration and Adjustment of Status Report, Table 1B, fiscal year 2025, all countries.
+  // Same figures as data/official-stats/ohss_route_by_relationship.csv.
+  route_by_relationship: `relationship,visa,adjusted
+Spouses of US citizens,103830,277580
+Children of US citizens,51480,28330
+Parents of US citizens,107400,115910
+Family preference (F1 to F4),186060,10680
+`,
   // DHS Yearbook 2024: UK-born new citizens and new green card holders by state of residence, top 12 states.
   uk_born_states: `state,uk_born_new_citizens,uk_born_green_cards
 California,2030,1480

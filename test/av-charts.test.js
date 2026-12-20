@@ -107,7 +107,7 @@ test('official charts never use the members teal', () => {
     block('// ---------- I-130s across the US ----------', '// ---------- Members vs USCIS ----------'),
     block("dash.draw('uk-years'", "dash.draw('states'"),
   ].join('\n');
-  for (const name of ['ir-flow', 'denial', 'office', 'london', 'world', 'fy', 'uk-years', 'uk-cats']) assert.match(official, new RegExp(`dash.draw\\('${name}'`), name);
+  for (const name of ['ir-flow', 'denial', 'office', 'london', 'world', 'fy', 'uk-years', 'uk-cats', 'uk-route', 'route-rel']) assert.match(official, new RegExp(`dash.draw\\('${name}'`), name);
   assert.doesNotMatch(official, /AV\.C\(\d|av-members|'members'/, 'no teal or palette index in official renderers');
   assert.match(js, /official2: 'var\(--av-official-2\)'/);
   assert.match(read('css/av-charts.css'), /--av-official-2: var\(--official-secondary\)/);
@@ -132,7 +132,9 @@ test('official page snapshots match the tables on each page', () => {
   const month = (k) => new Date(k + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const checks = {
     'data/uk-born.html': [['od-uk-table', 'uk_yearly', (a) => a.fiscal_year, ['uk_born_green_cards', 'uk_born_new_citizens', 'all_green_cards', 'all_new_citizens']],
-      ['od-class-table', 'uk_categories', (a) => a.category, ['uk_born', 'share_uk_born_pct', 'share_everyone_pct']]],
+      ['od-class-table', 'uk_categories', (a) => a.category, ['uk_born', 'share_uk_born_pct', 'share_everyone_pct']],
+      ['od-route-table', 'uk_route', (a) => a.fiscal_year, ['uk_born_visa', 'uk_born_adjusted']],
+      ['od-relationship-table', 'route_by_relationship', (a) => a.relationship, ['visa', 'adjusted']]],
     'data/family-visas.html': [['od-london-table', 'london_monthly', (a) => month(a.month), ['spouse_visas', 'ir1', 'cr1']],
       ['od-trend-table', 'london_fy', (a) => a.fiscal_year, ['london_all_immigrant_visas', 'uk_born_immediate_relatives_worldwide']],
       ['od-iv-table', 'worldwide', (a) => month(a.month), ['pause_countries', 'other_countries', 'total']]],
@@ -157,6 +159,20 @@ test('official page snapshots match the tables on each page', () => {
   }
   const median = JSON.parse(read('data/family-visas.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.london_median;
   assert.match(read('data/family-visas.html'), new RegExp(`a median of ${median} spouse visas a month`), 'prose median matches the snapshot');
+});
+
+// Consular processing and adjustment of status: the DHS files are the source.
+test('route charts draw the DHS figures on the UK-born page and the page of every chart', async () => {
+  const { STATIC } = await import('../api/_lib/dashboard-static.js');
+  const csv = (f) => fs.readFileSync(path.join(__dirname, '..', 'data/official-stats', f), 'utf8').trim().split('\n').slice(1).map((l) => l.split(','));
+  assert.deepEqual(STATIC.uk_route.map((r) => [r.fiscal_year, r.uk_born_visa, r.uk_born_adjusted, r.all_visa, r.all_adjusted]), csv('ohss_route_uk_born.csv'));
+  assert.deepEqual(STATIC.route_by_relationship.map((r) => [r.visa, r.adjusted]), csv('ohss_route_by_relationship.csv').filter((r) => r[0] === '2025').map((r) => r.slice(2)));
+  const snap = JSON.parse(read('data/uk-born.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data;
+  for (const id of ['uk_route', 'route_by_relationship']) assert.deepEqual(snap[id], STATIC[id], id);
+  for (const file of ['data/uk-born.html', 'data/dashboard.html']) {
+    const html = read(file);
+    for (const [draw, source] of [['uk-route', 'uk_route'], ['route-rel', 'route_by_relationship']]) assert.match(html, new RegExp(`data-draw="${draw}" data-source="${source}"`), `${file} ${draw}`);
+  }
 });
 
 // Escalations are tracker data: the four-step teal scale only, with a hollow
