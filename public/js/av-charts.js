@@ -1020,14 +1020,12 @@ dash.draw('uk-cats', (el) => {
     aria: 'Share of new green cards by route, UK-born against everyone, fiscal year 2024', tip: d => [d.label, 'UK-born: ' + d.a + '% (' + AV.F(+d.n) + ')', 'Everyone: ' + d.b + '%']});
 });
 
-// Immediate relatives who came through consular processing, as a share of both routes.
+// UK-born immediate relatives by route: numbers of people, not shares.
 dash.draw('uk-route', (el) => {
   const r = AV.ready(el, ['uk_route']); if (!r) return;
-  const share = (a, b) => 100 * a / (+a + +b);
-  AV.lines(el, r[0].map(d => ({fiscal_year: d.fiscal_year, uk: share(d.uk_born_visa, d.uk_born_adjusted), all: share(d.all_visa, d.all_adjusted)})), {
-    key: 'fiscal_year', ymax: 60, yfmt: v => v + '%', tipFmt: v => Math.round(v) + '%', xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.fiscal_year, endLabels: true,
-    series: [{field: 'uk', name: 'UK-born', color: AV.C('official'), width: 2.5}, {field: 'all', name: 'All countries', short: 'All', color: AV.C('official2')}],
-    aria: 'Share of new green cards for spouses, parents and children of US citizens that came through consular processing, UK-born and all countries, fiscal years 2015 to 2024'});
+  AV.stack(el, r[0], {key: 'fiscal_year', counts: true, tipTotal: true, h: 264, xfmt: k => 'FY' + k.slice(2), tipHead: d => 'Fiscal year ' + d.k,
+    keys: [{field: 'uk_born_visa', name: 'Came on an immigrant visa', color: AV.C('official')}, {field: 'uk_born_adjusted', name: 'Already in the US', color: AV.C('official2')}],
+    aria: 'UK-born spouses, parents and children of US citizens who got a green card each fiscal year, 2015 to 2024: how many came on an immigrant visa and how many were already in the US'});
 });
 
 dash.draw('route-rel', (el) => {

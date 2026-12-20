@@ -175,6 +175,19 @@ test('route charts draw the DHS figures on the UK-born page and the page of ever
   }
 });
 
+test('the UK-born route chart shows numbers of people, with a key and the all-countries share in words', () => {
+  const r = js.slice(js.indexOf("dash.draw('uk-route'"), js.indexOf("dash.draw('route-rel'"));
+  assert.match(r, /AV\.stack\(/);
+  assert.doesNotMatch(r, /pct: true|AV\.lines/);
+  for (const file of ['data/uk-born.html', 'data/dashboard.html']) {
+    const html = read(file), i = html.indexOf('data-draw="uk-route"');
+    const card = html.slice(html.lastIndexOf('<div class="av-card"', i), html.indexOf('</p>', i));
+    assert.match(card, /got their green card from inside the US<\/h3>/, file);
+    assert.match(card, /data-swatch="official"><\/i>Came on an immigrant visa[\s\S]*data-swatch="official2"><\/i>Already in the US/, file);
+    assert.match(card, /27% of these UK-born family members came on an immigrant visa, against 40% for family members from all countries/, file);
+  }
+});
+
 // Escalations are tracker data: the four-step teal scale only, with a hollow
 // "no escalation" mark, and no brown, navy or purple anywhere.
 test('escalation charts use the members teal scale only', () => {
