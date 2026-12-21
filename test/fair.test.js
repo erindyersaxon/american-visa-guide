@@ -369,3 +369,12 @@ test('interview_letter_drops.csv gives the middle wait from 10 members or more, 
   assert.deepEqual(t['interview_letter_drops.csv'].map(r => r.median_wait_days), [70.5, null, null]);
   assert.ok(!('letter_wait_curve.csv' in TABLES) && !('letter_wait_curve.csv' in t));
 });
+
+test('dq_quarters.csv carries the API quarters with their fiscal labels', async () => {
+  const { buildTables } = await lib();
+  const row = { quarter: 'Oct–Dec 2025', quarter_start: '2025-10-01', fiscal_year: 2026, fiscal_quarter: 1, members: 55,
+    letters: 54, no_letter: 1, complete: true, median_days: 70.5, p25_days: 64, p75_days: 76 };
+  const t = buildTables({ dq_quarters: [row, { ...row, quarter: 'Apr–Jun 2026', quarter_start: '2026-04-01', fiscal_quarter: 3, complete: false, median_days: null, p25_days: null, p75_days: null }] });
+  assert.deepEqual(t['dq_quarters.csv'][0], row);
+  assert.equal(t['dq_quarters.csv'][1].median_days, null);
+});

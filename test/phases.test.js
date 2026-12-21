@@ -367,3 +367,30 @@ test('a batch gives its middle wait, and none from fewer than 5 members', async 
   // A letter dated on or before DQ is an entry error, as in the letter wait.
   assert.equal(batchWait(rows([0, 70, 72, 76, 90])), null);
 });
+
+test('dqQuarters groups DQ dates by federal fiscal quarter and withholds unfinished quarters', async () => {
+  const { dqQuarters } = await load();
+  const now = new Date('2026-12-21T12:00:00Z');
+  const at = (dq, wait) => ({ dq_date: dq, interview_letter: wait == null ? null : new Date(Date.parse(dq) + wait * 864e5).toISOString() });
+  const many = (n, dq, wait) => Array.from({ length: n }, () => at(dq, wait));
+  const standard = [
+    ...many(12, '2025-08-10', 43),                      // Jul–Sep 2025: FY2025 Q4
+    ...many(11, '2025-11-05', 70), at('2025-11-06'),     // Oct–Dec 2025: FY2026 Q1, one with no letter
+    ...many(10, '2026-02-01', 80), at('2026-04-14', 90), // Jan–Mar 2026 complete; the batch reached 14 April
+    ...many(6, '2026-05-01', 60), ...many(4, '2026-05-02'), // Apr–Jun 2026: not complete
+    ...many(3, '2026-08-01'),                            // Jul–Sep 2026: under 5, left out
+  ];
+  const intervals = { dq_to_il: { window_end: '2026-04-14' } };
+  const q = dqQuarters({ standard, intervals, now });
+  assert.deepEqual(q.map(r => [r.quarter, r.fiscal_year, r.fiscal_quarter]),
+    [['Jul–Sep 2025', 2025, 4], ['Oct–Dec 2025', 2026, 1], ['Jan–Mar 2026', 2026, 2], ['Apr–Jun 2026', 2026, 3]]);
+  const [q4, q1, q2, q3] = q;
+  assert.equal(q4.median_days, 43);
+  assert.deepEqual([q1.members, q1.letters, q1.no_letter, q1.complete, q1.median_days], [12, 11, 1, true, 70]);
+  assert.equal(q2.complete, true, 'a batch reached a DQ date after 31 March');
+  assert.equal(q2.median_days, 80);
+  assert.deepEqual([q3.members, q3.letters, q3.no_letter, q3.complete, q3.median_days, q3.p25_days], [11, 7, 4, false, null, null],
+    'an unfinished quarter gives counts but no median, which would only describe the quickest cases');
+  const few = dqQuarters({ standard: many(8, '2025-08-10', 43), intervals, now })[0];
+  assert.equal(few.median_days, null, 'the median needs 10 letters');
+});

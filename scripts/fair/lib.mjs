@@ -130,6 +130,22 @@ export const TABLES = {
       col('suppressed', 'boolean', `true when the count is below ${SMALL_CELL} and withheld.`),
     ],
   },
+  'dq_quarters.csv': {
+    title: 'Wait for an interview letter by federal fiscal quarter of DQ',
+    columns: [
+      col('quarter', 'string', 'The three months of DQ dates, such as Oct–Dec 2025.'),
+      col('quarter_start', 'date', 'First day of the quarter.'),
+      col('fiscal_year', 'integer', 'US federal fiscal year, which starts on 1 October: Oct–Dec 2025 is fiscal year 2026.'),
+      col('fiscal_quarter', 'integer', 'Quarter of the fiscal year, 1 to 4. Q1 is October to December.'),
+      col('members', 'integer', `Standard (not expedited, not transferred) members with a DQ date in the quarter. Quarters with fewer than ${SMALL_CELL} are left out.`, 'members'),
+      col('letters', 'integer', 'Of those, members who reported an interview letter.', 'members'),
+      col('no_letter', 'integer', 'Of those, members with no interview letter or later step logged. They may be waiting or may not have updated.', 'members'),
+      col('complete', 'boolean', 'true once a regular letter batch has reached a DQ date on or after the last day of the quarter. Until then only the quickest cases have letters, so the median is withheld.'),
+      col('median_days', 'number', 'Median days from DQ to interview letter. Blank when the quarter is not complete or has fewer than 10 letters.', D),
+      col('p25_days', 'number', '25th percentile of the same. Blank under the same rules.', D),
+      col('p75_days', 'number', '75th percentile of the same. Blank under the same rules.', D),
+    ],
+  },
   'backtest.csv': {
     title: 'How past letter waits compared with the batch that came next',
     columns: [
@@ -264,6 +280,12 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
       groups: m.groups ?? null, group_type: groupType(p.key), margin_approximate: shown ? m.approximate : null,
     }
   })
+
+  t['dq_quarters.csv'] = (api.dq_quarters || []).map(q => ({
+    quarter: q.quarter, quarter_start: q.quarter_start, fiscal_year: q.fiscal_year, fiscal_quarter: q.fiscal_quarter,
+    members: q.members, letters: q.letters, no_letter: q.no_letter, complete: q.complete,
+    median_days: q.median_days, p25_days: q.p25_days, p75_days: q.p75_days,
+  }))
 
   t['backtest.csv'] = api.methods?.backtest ? [{ figure: 'dq_to_il', ...api.methods.backtest }] : []
 

@@ -124,6 +124,42 @@ export const londonIntervals = ({ deduped, standard, now = new Date() }) => {
   }
 }
 
+// The wait from DQ to interview letter, by the federal fiscal quarter of the
+// DQ date. The fiscal year starts on 1 October, so Oct–Dec 2025 is FY2026 Q1,
+// as USCIS and the State Department count it. Each member falls in one
+// quarter. A quarter is complete once a regular batch has reached a DQ date
+// on or after its last day; before that, only the quickest cases have letters,
+// so its median would look too short and is withheld. Quarters with fewer
+// than 5 members are left out, and the median needs 10 letters.
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+export const dqQuarters = ({ standard, intervals, now = new Date() }) => {
+  const reached = intervals.dq_to_il.window_end ? dayOf(intervals.dq_to_il.window_end) : -Infinity
+  const quarters = new Map()
+  for (const r of standard) {
+    if (!r.dq_date || dayOf(r.dq_date) > now.getTime()) continue
+    const d = new Date(dayOf(r.dq_date)), y = d.getUTCFullYear(), m0 = Math.floor(d.getUTCMonth() / 3) * 3
+    const key = `${y}-${String(m0 + 1).padStart(2, '0')}`
+    if (!quarters.has(key)) quarters.set(key, { y, m0, rows: [] })
+    quarters.get(key).rows.push(r)
+  }
+  return [...quarters.entries()].sort(([a], [b]) => (a < b ? -1 : 1)).flatMap(([key, { y, m0, rows }]) => {
+    if (rows.length < SMALL_COUNT) return []
+    const fq = { 9: 1, 0: 2, 3: 3, 6: 4 }[m0]
+    const last = Date.UTC(y, m0 + 3, 0)
+    const complete = reached >= last
+    const waits = rows.map(r => daysBetween(r.dq_date, r.interview_letter)).filter(d => d !== null && d > 0)
+    const s = robustStats(waits)
+    const show = complete && !s.suppressed
+    return [{
+      quarter: `${MONTHS[m0]}–${MONTHS[m0 + 2]} ${y}`, quarter_start: `${key}-01`,
+      fiscal_year: fq === 1 ? y + 1 : y, fiscal_quarter: fq,
+      members: rows.length, letters: waits.length,
+      no_letter: rows.filter(r => !r.interview_letter && !r.interview && !laterThan('interview_letter', r)).length,
+      complete, median_days: show ? s.median : null, p25_days: show ? s.p25 : null, p75_days: show ? s.p75 : null,
+    }]
+  })
+}
+
 // Counts of members by place. A count below 5 can single out a family, so it
 // becomes null. If only one is hidden the total would give it away, so the
 // next smallest is hidden too.
