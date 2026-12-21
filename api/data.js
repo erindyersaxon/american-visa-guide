@@ -14,7 +14,7 @@ const ukTime = (d) => {
   return `${part('hour')}:${part('minute')}`
 }
 
-import { buildPhases, daysBetween, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBacktest, letterBatches, batchWait, phaseCases } from './_lib/phases.js'
+import { buildPhases, daysBetween, dqQuarters, londonIntervals, withholdSmall, GROUPS, TRANSFERRED_IN, onePerCase, letterBacktest, letterBatches, batchWait, phaseCases } from './_lib/phases.js'
 import { BOOT, medianMargin } from './_lib/uncertainty.js'
 
 export default async function handler(req, res) {
@@ -630,6 +630,7 @@ export default async function handler(req, res) {
       median_mail_days:     median(mailDays),
     },
     intervals,
+    dq_quarters: dqQuarters({ standard, intervals }),
     trends: {
       dq_to_il:        trendsFor('dq_date', 'interview_letter'),
       il_to_interview: trendsFor('interview_letter', 'interview'),
