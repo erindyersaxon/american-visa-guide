@@ -203,7 +203,7 @@
         },
         {
           "label": "ESTA visitors who stay 30 days or more",
-          "text": "Until now USCIS exempted every Visa Waiver Program visitor. From 8 January 2027 only noncitizens in the US for less than 30 days, and diplomats and international organisation staff in A or G status, are exempt. A beneficiary who visits on ESTA for a month or more and moves address must report it within 10 days."
+          "text": "Until now USCIS exempted every Visa Waiver Program visitor. From 8 January 2027 only noncitizens in the US for less than 30 days, and diplomats and international organization staff in A or G status, are exempt. A beneficiary who visits on ESTA for a month or more and moves address must report it within 10 days."
         },
         {
           "label": "Sponsors",
