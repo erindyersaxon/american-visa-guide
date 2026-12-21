@@ -14,7 +14,7 @@
     if (source) {
       const link = document.createElement('a');
       link.href = '/data';
-      link.textContent = 'how we count';
+      link.textContent = 'how I count';
       source.replaceChildren('Median of ' + view.n + ' member timelines · ', link);
     }
     box.classList.add('stat-box--live');

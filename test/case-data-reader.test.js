@@ -70,7 +70,7 @@ test('FOD with a service center says FOD alone does not mean it moved', () => {
 
 test('an office we cannot place is not guessed', () => {
   assert.equal(reader.officeKind('VBI', 'VIRTUAL OFFICE'), 'unknown');
-  assert.match(reader.officeSentence({ code: 'VBI', name: 'VIRTUAL OFFICE', kind: 'unknown' }).text, /do not know/);
+  assert.match(reader.officeSentence({ code: 'VBI', name: 'VIRTUAL OFFICE', kind: 'unknown' }).text, /Unknown office type/);
 });
 
 test('events get their published names, and unknown codes stay unknown', () => {

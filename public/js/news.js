@@ -135,11 +135,11 @@
           "url": "https://www.uscis.gov/sites/default/files/document/data/i130_performance_data_fy2026_q4_v1.xlsx"
         }
       ],
-      "note": "USCIS has published its figures for July to September 2026, and the news isn't great. They put official numbers on what members have been posting in the [Track My Visa](https://trackmyvisa.com/) [Discord](https://discord.com/servers/i-130-consular-visa-server-1132065004380762122) and what our own tracking has shown since February. The figures end on 30 September, before the movement [Track My Visa](https://trackmyvisa.com/) reported in November. Every chart and table is on [I-130s across the US](/data/i130-us).",
+      "note": "USCIS has published its figures for July to September 2026, and the news isn't great. They put official numbers on what members have been posting in the [Track My Visa](https://trackmyvisa.com/) [Discord](https://discord.com/servers/i-130-consular-visa-server-1132065004380762122) and what the tracker has shown since February. The figures end on 30 September, before the movement [Track My Visa](https://trackmyvisa.com/) reported in November. Every chart and table is on [I-130s across the US](/data/i130-us).",
       "points": [
         {
           "label": "I-130 approvals",
-          "text": "USCIS approved 74,626 I-130s for spouses, children and parents of US citizens, the fewest of any quarter on our chart and 68% fewer than a year earlier. It denied 17% of the petitions it decided."
+          "text": "USCIS approved 74,626 I-130s for spouses, children and parents of US citizens, the fewest of any quarter on the chart and 68% fewer than a year earlier. It denied 17% of the petitions it decided."
         },
         {
           "label": "The queue",
@@ -244,7 +244,7 @@
         },
         {
           "label": "What the deadline means in numbers",
-          "text": "About 38,000 pause refusals were still waiting for a new decision on 3 December. Clearing them by 19 March means roughly 2,500 a week across all posts. This is our arithmetic from the government's figures, not the court's. The weekly reports should show whether posts keep pace."
+          "text": "About 38,000 pause refusals were still waiting for a new decision on 3 December. Clearing them by 19 March means roughly 2,500 a week across all posts. This is my arithmetic from the government's figures, not the court's. The weekly reports should show whether posts keep pace."
         },
         {
           "label": "What to do",
@@ -277,11 +277,11 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2026 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. None of our members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
+          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2026 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. No members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
         },
         {
           "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told us by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
+          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told me by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
         },
         {
           "label": "Outcomes",
@@ -323,7 +323,7 @@
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
-      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November, and held at 74 days on 7 and 14 December. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is our reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November, and held at 74 days on 7 and 14 December. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is my reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
       "points": [
         {
           "label": "How the F categories work",
@@ -355,7 +355,7 @@
         },
         {
           "label": "What to watch",
-          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7 and 14 December. We will keep reading each weekly update before drawing a conclusion. NVC updates its timeframes page (linked below) every week."
+          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7 and 14 December. I will keep reading each weekly update before drawing a conclusion. NVC updates its timeframes page (linked below) every week."
         },
         {
           "label": "What it means for you",
@@ -388,7 +388,7 @@
         },
         {
           "label": "Waits courts called reasonable",
-          "text": "In the rulings we read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
+          "text": "In the rulings I read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
         },
         {
           "label": "The rule of thumb judges quote",
@@ -400,7 +400,7 @@
         },
         {
           "label": "What this means for London families",
-          "text": "A lawsuit over a wait of less than about three years is very unlikely to succeed in Washington, DC, where most of these suits are filed. This is our reading of published rulings, not legal advice: talk to an immigration attorney about your own case."
+          "text": "A lawsuit over a wait of less than about three years is very unlikely to succeed in Washington, DC, where most of these suits are filed. This is my reading of published rulings, not legal advice: talk to an immigration attorney about your own case."
         }
       ]
     },
@@ -807,7 +807,7 @@
       "source": "mandamus.live",
       "title": "USCIS republishes processing times after about 60 days without updates",
       "url": "https://mandamus.live/",
-      "note": "Independent trackers recorded USCIS resuming updates to its processing-times page on 17 September after a gap of about 60 days. We found no USCIS notice explaining the gap. USCIS posts no wait time for a standalone I-130 at a field office, where most consular cases now sit.",
+      "note": "Independent trackers recorded USCIS resuming updates to its processing-times page on 17 September after a gap of about 60 days. I found no USCIS notice explaining the gap. USCIS posts no wait time for a standalone I-130 at a field office, where most consular cases now sit.",
       "sources": [
         {
           "label": "Integra Strategic Advisors, November 2026",
@@ -1003,7 +1003,7 @@
       "source": "Valley News",
       "title": "USCIS moves staff to support ICE enforcement",
       "url": "https://vnews.com/2026/01/23/uscis-employees-reassigned-minnesota/",
-      "note": "A USCIS spokesperson confirmed the agency was adding staff in some areas to support ICE. The paper reported Vermont USCIS employees sent to Minnesota. USCIS has not said how many staff it moved. This is a single report; we have not seen it confirmed elsewhere."
+      "note": "A USCIS spokesperson confirmed the agency was adding staff in some areas to support ICE. The paper reported Vermont USCIS employees sent to Minnesota. USCIS has not said how many staff it moved. This is a single report; I have not seen it confirmed elsewhere."
     },
     {
       "id": "pause-announced",

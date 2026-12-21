@@ -255,7 +255,7 @@
           text: 'The National Benefits Center prepares cases for field offices. It is part of the field office side of USCIS.' };
       default:
         return { tone: 'info', title: 'USCIS lists: ' + label,
-          text: 'We do not know what kind of office this is. USCIS does not publish a list of these codes.' };
+          text: 'Unknown office type. USCIS does not publish a list of these codes.' };
     }
   }
 
@@ -321,13 +321,13 @@
     if (s.accessDenied) {
       target.appendChild(box('warn', 'USCIS said "Access Denied"', [
         'Since about 22 November 2026, members report these links return "Access Denied", even when signed in. Make sure you are signed in to my.uscis.gov in this same browser and try again later.',
-        'The myUSCIS case page still has to load this data to show your case, so it may still appear in your browser\'s developer tools (Network tab). We have not confirmed this.',
+        'The myUSCIS case page still has to load this data to show your case, so it may still appear in your browser\'s developer tools (Network tab). I have not confirmed this.',
       ]));
     } else if (s.errors.length) {
       target.appendChild(box('warn', 'USCIS sent back an error', ['Make sure you are signed in to my.uscis.gov in this same browser, and that the receipt number is yours.']));
     }
     if (nothing) {
-      if (!s.errors.length) target.appendChild(box('warn', 'We could not find any case data in that', ['Copy everything on the page (Ctrl+A or Cmd+A, then copy) and paste it again. You can paste the text from one link or from all three, one after another.']));
+      if (!s.errors.length) target.appendChild(box('warn', 'No case data found in that', ['Copy everything on the page (Ctrl+A or Cmd+A, then copy) and paste it again. You can paste the text from one link or from all three, one after another.']));
       return;
     }
 
@@ -419,7 +419,7 @@
       target.appendChild(el('p', { className: 'cdr-note', text: 'Not pasted: ' + missing.join(', ') + '. Paste those too to see everything.' }));
     }
     if (s.unreadable) {
-      target.appendChild(el('p', { className: 'cdr-note', text: 'Part of what you pasted was not case data we recognize, so we skipped it.' }));
+      target.appendChild(el('p', { className: 'cdr-note', text: 'Part of what you pasted was not case data the reader recognizes, so it skipped it.' }));
     }
   }
 
