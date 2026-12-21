@@ -46,8 +46,8 @@ test('Track My Visa is always a link', () => {
 
 test('the page labels its estimates and says when to distrust them', () => {
   const t = text(html);
-  for (const s of ['our planning estimate, not a measurement', 'nobody can give you a date',
-    'This is our weakest estimate', 'moved again to January 2027',
+  for (const s of ['my planning estimate, not a measurement', 'nobody can give you a date',
+    'This is my weakest estimate', 'moved again to January 2027',
     'These are scenarios, not probabilities', 'more than six weeks old']) assert.ok(t.includes(s), s);
 });
 
@@ -127,7 +127,7 @@ test('the method section uses the ranges in the table', () => {
   const t = text(html);
   ['I-130', 'NVC', 'London'].forEach((name, i) =>
     assert.ok(t.includes(`${name}, ${cells[i][1]}`), `${name}, ${cells[i][1]}`));
-  assert.ok(t.includes(`The low end of our ${cells[0][1]} assumes`));
+  assert.ok(t.includes(`The low end of my ${cells[0][1]} assumes`));
 });
 
 test('the wording does not contradict the numbers', () => {
@@ -217,7 +217,7 @@ test('the State Department scheduling month is never shown as letters going out'
     const t = text(read(`public/${p}.html`));
     assert.ok(t.includes('NVC will schedule London immediate-relative cases that were documentarily complete as of June 2026, when appointments are available.'), p);
     assert.ok(t.includes('This does not mean letters are going out.'), p);
-    assert.match(t, /last regular batch our members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
+    assert.match(t, /last regular batch members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
     assert.doesNotMatch(t, /dates London is scheduling/, p);
   }
   assert.doesNotMatch(text(read('public/guide/waiting.html')), /London sent no interview letters/);

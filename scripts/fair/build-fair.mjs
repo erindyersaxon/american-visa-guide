@@ -68,7 +68,7 @@ function citeBlock(urlPath, wrapInContainer) {
     : `Versioned CSV downloads with a DOI are on the way.`
   const method = urlPath === '/data/methodology'
     ? ''
-    : ` <a href="/data/methodology">How we collect and calculate the data</a>.`
+    : ` <a href="/data/methodology">How I collect and calculate the data</a>.`
   // The methodology page links to its own cite note; ids must stay unique across data pages.
   const id = urlPath === '/data/methodology' ? ' id="cite"' : ''
   const note = `<div class="dsx-how"${id}>

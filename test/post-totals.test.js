@@ -88,6 +88,6 @@ test('pages link to the totals, and the methodology page says so', () => {
     assert.ok(!html.includes(`data/${n}-2026.csv"`), `${p} links the removed rows`);
     assert.doesNotMatch(html, /Download the anonymised data/, p);
   }
-  assert.match(plain('public/data/methodology.html'), /We publish totals and statistics only, never names or individual timelines\. That includes the Discord posts we read and coded ourselves\./);
+  assert.match(plain('public/data/methodology.html'), /I publish totals and statistics only, never names or individual timelines\. That includes the Discord posts I read and coded myself\./);
   assert.match(read('public/about/corrections.html'), /id="c-2026-12-19-row-files"/);
 });
