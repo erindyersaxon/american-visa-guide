@@ -24,7 +24,7 @@ test('the shared data script carries no usernames in its fallback', () => {
 test('the shared data script uses the status line and marks fallback figures', () => {
   const js = read('js/data-pages.js');
   assert.match(js, /AVGDataStatus\.statusLine/);
-  assert.match(js, /These are the last figures we could load\./);
+  assert.match(js, /These are the last figures the site could load\./);
   // A window typed into the fallback would expire without anyone noticing.
   assert.doesNotMatch(js, /estimated_next_window: *['"]/);
   // Only the landing page's status line is left; the charts draw from av-charts.js.

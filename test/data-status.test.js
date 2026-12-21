@@ -46,26 +46,26 @@ test('a drop exactly 7 days ago still counts as new', () => {
 
 test('a drop 8 days ago reads as days ago', () => {
   const r = statusLine([{ drop_date: '2026-11-18', dq_date_to: '2026-08-01' }], {}, today);
-  assert.equal(r.lead, "We can't estimate the next drop yet.");
+  assert.equal(r.lead, "I can't estimate the next drop yet.");
   assert.equal(r.rest, 'London last sent letters on 18 November 2026, 8 days ago, for cases Documentarily Qualified (DQ) by 1 August 2026.');
 });
 
 test('no window estimated: says so, and does not say no letters are expected', () => {
   const r = statusLine(drops, {}, today);
-  assert.equal(r.lead, "We can't estimate the next drop yet.");
+  assert.equal(r.lead, "I can't estimate the next drop yet.");
   assert.equal(r.rest, 'London last sent letters on 14 July 2026, 135 days ago, for cases Documentarily Qualified (DQ) by 14 April 2026.');
 });
 
 test('no drops at all: no undefined or NaN', () => {
   const r = statusLine([], win('2026-10-01', '2026-10-15'), today);
   assert.equal(r.lead, 'No new interview letters yet.');
-  assert.equal(r.rest, "We don't have a date for London's last letters yet.");
+  assert.equal(r.rest, "I don't have a date for London's last letters yet.");
   assert.doesNotMatch(r.lead + r.rest, /undefined|NaN|null/);
 });
 
 test('missing stats object is tolerated', () => {
   const r = statusLine(drops, null, today);
-  assert.equal(r.lead, "We can't estimate the next drop yet.");
+  assert.equal(r.lead, "I can't estimate the next drop yet.");
 });
 
 test('daysSince counts whole days to UTC midnight, the same way as the status line', () => {
@@ -82,7 +82,7 @@ test('a drop with no DQ range leaves the cut-off out', () => {
 
 test('hold: no estimate and no DQ range when the API has no new drop', () => {
   const r = statusLine(drops, win('2026-12-20', '2027-01-05'), d('2026-12-10'), HOLD);
-  assert.equal(r.lead, "We can't estimate the next drop yet.");
+  assert.equal(r.lead, "I can't estimate the next drop yet.");
   assert.equal(r.rest, 'Two applicants reported London interview letters sent on 7 December 2026. One went to a case transferred from another embassy. The last regular drop was on 14 July 2026.');
 });
 
@@ -90,7 +90,7 @@ test('hold: a drop on or after the hold date shows without a DQ range', () => {
   const recent = [{ drop_date: '2026-12-07', dq_date_to: '2026-02-10' }, ...drops];
   const r = statusLine(recent, win('2026-12-20', '2027-01-05'), d('2026-12-10'), HOLD);
   assert.equal(r.lead, 'New interview letters went out on 7 December 2026.');
-  assert.equal(r.rest, "We can't estimate the next drop yet.");
+  assert.equal(r.rest, "I can't estimate the next drop yet.");
   const later = statusLine(recent, {}, d('2026-12-20'), HOLD);
   assert.equal(later.rest, 'London last sent letters on 7 December 2026, 13 days ago.');
   assert.doesNotMatch(r.rest + later.rest, /Documentarily|expect/);

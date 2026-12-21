@@ -166,7 +166,7 @@
       <h3>When each step fits</h3>
       <ul>${steps.join('')}</ul>
       ${compare}
-      <p class="result-sub">These markers are our reading of community practice and published court rulings, not legal advice. No law sets a number of months.</p>`;
+      <p class="result-sub">These markers are my reading of community practice and published court rulings, not legal advice. No law sets a number of months.</p>`;
     elResult.hidden = false;
   });
 

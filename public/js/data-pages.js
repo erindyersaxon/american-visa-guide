@@ -38,7 +38,7 @@
     const lead = document.createElement('strong');
     lead.textContent = line.lead;
     const rest = (line.rest ? ' ' + line.rest : '') +
-      (usedFallback ? ' These are the last figures we could load.' : '');
+      (usedFallback ? ' These are the last figures the site could load.' : '');
     textEl.replaceChildren(lead, document.createTextNode(rest));
   }
 

@@ -42,7 +42,7 @@
     from: '2026-12-07',
     note: 'Two applicants reported London interview letters sent on 7 December 2026. One went to a case transferred from another embassy.',
   };
-  const NO_ESTIMATE = "We can't estimate the next drop yet.";
+  const NO_ESTIMATE = "I can't estimate the next drop yet.";
 
   function heldLine(drops, today, hold) {
     const last = (drops || [])[0];
@@ -78,7 +78,7 @@
       const n = daysBetween(lastDate, today);
       ago = 'London last sent letters on ' + long(lastDate) + ', ' + n + (n === 1 ? ' day ago' : ' days ago') + cutoff + '.';
     } else {
-      ago = "We don't have a date for London's last letters yet.";
+      ago = "I don't have a date for London's last letters yet.";
     }
     const expect = start ? 'Members expect the next interview letters from ' + long(start) + '.' : '';
 
