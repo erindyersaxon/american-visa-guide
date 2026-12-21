@@ -52,7 +52,10 @@
       if (n <= 7) return { lead: 'New interview letters went out on ' + long(lastDate) + '.', rest: NO_ESTIMATE };
       return { lead: NO_ESTIMATE, rest: 'London last sent letters on ' + long(lastDate) + ', ' + n + (n === 1 ? ' day ago.' : ' days ago.') };
     }
-    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The last regular drop was on ' + long(lastDate) + '.' : '') };
+    // The last regular drop's reach is known even while the next one can't be estimated.
+    const dq = parse(last && last.dq_date_to);
+    const reach = dq ? ' It reached cases Documentarily Qualified (DQ), meaning NVC had accepted all their documents, by ' + long(dq) + '.' : '';
+    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The last regular drop was on ' + long(lastDate) + '.' + reach : '') };
   }
 
   function statusLine(drops, stats, today, hold) {

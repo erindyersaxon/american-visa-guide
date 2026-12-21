@@ -409,7 +409,7 @@ dash.draw('letter-margin', (el) => {
   const m = source.status === 'ok' && source.data[0];
   if (!m) { el.textContent = 'Margin unavailable.'; return; }
   el.textContent = m.low == null ? 'Too few letters for a margin.'
-    : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter batches.`;
+    : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter drops.`;
 });
 
 // The margin for the whole wait after I-130 approval, as a sentence.
@@ -419,7 +419,7 @@ dash.draw('end-margin', (el) => {
   const m = source.status === 'ok' && source.data[0];
   if (!m) { el.textContent = 'Margin unavailable.'; return; }
   el.textContent = m.margin_low == null ? 'Too few members for a margin.'
-    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
+    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter drops are behind it' : ''}.`;
 });
 
 // The wait from DQ to letter by federal fiscal quarter of DQ. The refresh
@@ -436,7 +436,7 @@ dash.draw('dq-quarters', (el) => {
 dash.draw('step-margins', (el) => {
   const r = AV.ready(el, ['step_margins']); if (!r) return;
   el.replaceChildren();
-  const unit = {'letter batch': 'letter batches', 'interview date': 'interview dates', member: 'members'};
+  const unit = {'letter batch': 'letter drops', 'interview date': 'interview dates', member: 'members'};
   AV.table(el, 'Median wait and margin for each step', ['Step', 'Median', 'Margin', 'Based on'], r[0].map(d => [d.label,
     d.median == null ? 'Too few members' : `${d.median} ${d.median === 1 ? 'day' : 'days'}`,
     d.low == null ? 'Too few to work out' : `${d.low} to ${d.high} days`,
@@ -638,7 +638,7 @@ dash.draw('drops', (el) => {
     p25: AV.day(d.dq_p25 || d.dq_from), p75: AV.day(d.dq_p75 || d.dq_to),
     gap: d.gap_days === '' || d.gap_days == null ? null : +d.gap_days})).sort((p, q) => p.t - q.t);
   if (!rows.length) {
-    el.textContent = 'No regular London batches in the available tracker data.';
+    el.textContent = 'No regular London drops in the available tracker data.';
     return;
   }
   const W = Math.max(260, el.clientWidth || 600), stacked = W < 768, head = 24, axisH = 24;
@@ -657,7 +657,7 @@ dash.draw('drops', (el) => {
   const panelA = head + bodyA + axisH, panelB = head + bodyB + axisH;
   const H = stacked ? panelA + 16 + panelB : panelA;
   const f = AV.frame(el, H, {t: 0, r: 0, b: 0, l: 0},
-    `Recorded regular London batches, oldest first. ${rows.length} batches. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.` +
+    `Recorded regular London drops, oldest first. ${rows.length} drops. The latest, on ${AV.fDay(last.t)}, reached DQ dates up to ${AV.fDay(last.b)} with ${last.n} letters reported.` +
     (gapFrom ? ` ${el.dataset.openGapLabel} since ${AV.fDay(gapFrom)}.` : ''));
   // Panel boxes: [x, y, width] of each plot area, after the date column.
   const gapW = 44;
@@ -719,7 +719,7 @@ dash.draw('drops', (el) => {
   gb.selectAll('text.n').data(rows).join('text').attr('class', 'av-lbl av-num').attr('x', d => xb(d.n) + 5).attr('y', cy).attr('dy', '0.35em').text(d => d.n);
   if (gapFrom) {
     // Phones get the short form; the full label is in the chart's description.
-    const label = stacked ? 'No regular batch logged since ' + fD(gapFrom)
+    const label = stacked ? 'No regular drop logged since ' + fD(gapFrom)
       : (el.dataset.openGapLabel) + ', since ' + AV.fDay(gapFrom);
     for (const [g, rh] of stacked ? [[ga, rhA], [gb, rhB]] : [[ga, rhA]]) {
       const y = rows.length * rh;
@@ -746,7 +746,7 @@ dash.draw('il-alert', (el) => {
   const days = since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
   const over = longest != null && days > longest;
   el.classList.toggle('avd-alert--over', over);
-  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between recorded regular batches (${longest} days)` : `. The longest gap between recorded batches is ${longest} days`;
+  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between recorded regular drops (${longest} days)` : `. The longest gap between recorded drops is ${longest} days`;
 });
 
 // "London is working on…": the furthest DQ date a regular drop has reached,
@@ -768,7 +768,7 @@ dash.draw('il-front', (el) => {
 dash.draw('il-frontier', (el) => {
   const r = AV.ready(el, ['il_drops']); if (!r) return;
   const rows = r[0].map(d => ({t: AV.day(d.drop_date), b: AV.day(d.dq_to), n: +d.ils_issued})).sort((p, q) => p.t - q.t);
-  if (!rows.length || !AV.dataAsOf) { el.textContent = 'No regular London batches in the available tracker data.'; return; }
+  if (!rows.length || !AV.dataAsOf) { el.textContent = 'No regular London drops in the available tracker data.'; return; }
   let m = null;
   for (const d of rows) { m = m && m > d.b ? m : d.b; d.front = m; d.behind = Math.round((d.t - m) / 864e5); }
   const now = AV.day(AV.dataAsOf), last = rows[rows.length - 1], behind = Math.round((now - last.front) / 864e5);
@@ -819,7 +819,7 @@ dash.draw('awaiting', (el) => {
   el.replaceChildren();
   if (!rows.length) { el.textContent = 'No tracker records meet this cutoff rule.'; return; }
   const t = d3.select(el).append('table').attr('class', 'avd-queue');
-  t.append('caption').attr('class', 'sr-only').text('Tracker records with no letter logged after the latest batch cutoff, by DQ month.');
+  t.append('caption').attr('class', 'sr-only').text('Members DQ\u2019d after the last drop\u2019s reach, with no letter logged, by DQ month.');
   const hr = t.append('thead').append('tr');
   hr.append('th').attr('scope', 'col').text('DQ month');
   hr.append('th').attr('scope', 'col').attr('class', 'avd-queue__bar').text('Records');
@@ -910,17 +910,19 @@ dash.draw('outcome-tiers', (el) => {
   d3.select(el).append('p').attr('class', 'av-muted').text(`Out of ${tot} outcomes members reported.`);
 });
 
-// Log scale with a dashed gridline at every tick. Both rows are member data,
-// so both are teal. The mean tick says what it is.
+// Fastest to slowest member on a plain day scale, with the median as a dot.
+// The site shows medians only, never averages. Both rows are member data,
+// so both are teal.
 dash.draw('passport', (el) => {
   const r = AV.ready(el, ['passport_return']); if (!r) return;
-  const rows = r[0].map(d => ({...d, med: +d.median_days, avg: +d.avg_days, lo: +d.min_days, hi: +d.max_days}));
+  const rows = r[0].map(d => ({...d, med: +d.median_days, lo: +d.min_days, hi: +d.max_days}));
   const narrow = el.clientWidth < 460, rh = narrow ? 88 : 56;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const lw = narrow ? 0 : AV.measure(probe.svg, rows.map(d => d.method), 'av-lbl') + 14;
-  const f = AV.frame(el, rows.length * rh + 26, {t: 4, r: 18, b: 22, l: lw}, 'Days from interview to passport, by delivery method: fastest to slowest, median and mean, on a log scale');
-  const x = d3.scaleLog([1, 100], [0, f.iw]);
-  const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${rows.length * rh})`), d3.axisBottom(x).tickValues([1, 2, 5, 10, 20, 50, 100]).tickFormat(d => d + ' d').tickSize(-rows.length * rh));
+  const f = AV.frame(el, rows.length * rh + 26, {t: 4, r: 18, b: 22, l: lw},
+    'Days from interview to passport, by delivery method. ' + rows.map(d => `${d.method}: half of members within ${d.med} days, fastest ${d.lo}, slowest ${d.hi}.`).join(' '));
+  const x = d3.scaleLinear([0, d3.max(rows, d => d.hi)], [0, f.iw]).nice();
+  const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${rows.length * rh})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 70))).tickFormat(d => d + ' d').tickSize(-rows.length * rh));
   ax.select('.domain').remove();
   ax.selectAll('.tick line').attr('stroke-dasharray', '3 3');
   const T = AV.tip(el);
@@ -928,12 +930,11 @@ dash.draw('passport', (el) => {
   const cy = narrow ? 48 : 26;
   g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -10).attr('y', narrow ? 13 : cy).attr('dy', narrow ? 0 : '0.35em').attr('text-anchor', narrow ? 'start' : 'end').text(d => d.method);
   g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--av-members)').attr('stroke-width', 2);
-  g.append('line').attr('x1', d => x(d.avg)).attr('x2', d => x(d.avg)).attr('y1', cy - 8).attr('y2', cy + 8).style('stroke', 'var(--color-fg)').attr('stroke-width', 2);
   g.append('circle').attr('cx', d => x(d.med)).attr('cy', cy).attr('r', 7).style('fill', 'var(--av-members)');
-  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.avg)).attr('y', cy - 12).attr('text-anchor', 'middle').text(d => `Avg ${d.avg} d`);
-  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.med)).attr('y', cy + 20).attr('text-anchor', 'middle').text(d => `Median ${d.med} d`);
+  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.med)).attr('y', cy + 20).attr('text-anchor', 'start').text(d => `Half within ${d.med} d`);
+  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.hi)).attr('y', cy - 10).attr('text-anchor', 'end').text(d => `Slowest ${d.hi} d`);
   AV.hover(g.append('rect').attr('x', -lw).attr('width', f.iw + lw).attr('height', rh).attr('fill', 'transparent'), T,
-    d => [d.method, `Median ${d.med} days, mean ${d.avg}`, `Fastest ${d.lo}, slowest ${d.hi} days`, `${d.n} members`]);
+    d => [d.method, `Half of members had it back within ${d.med} days (median)`, `Fastest ${d.lo}, slowest ${d.hi} days`, `${d.n} members`]);
 });
 
 dash.draw('airports', (el) => {

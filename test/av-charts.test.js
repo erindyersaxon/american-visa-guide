@@ -182,7 +182,7 @@ test('official page snapshots match the tables on each page', () => {
     }
   }
   const median = JSON.parse(read('data/family-visas.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]).data.london_median;
-  assert.match(read('data/family-visas.html'), new RegExp(`a median of ${median} spouse visas a month`), 'prose median matches the snapshot');
+  assert.match(read('data/family-visas.html'), new RegExp(`In a typical month over these 29 months \\(the median\\), London issued ${median} spouse visas`), 'prose median matches the snapshot');
 });
 
 // Consular processing and adjustment of status: the DHS files are the source.
@@ -277,7 +277,7 @@ test('escalations snapshot matches the tables on the page', () => {
   }
 });
 
-test('the live dashboard and dated letters page describe the same regular batch rule', () => {
+test('the live dashboard and dated letters page describe the same regular drop rule', () => {
   const dashboard = read('data/dashboard.html');
   const letters = read('data/interview-letters.html');
   for (const id of ['il-dec7', 'il-dec15', 'il-external-dq']) {
@@ -286,9 +286,9 @@ test('the live dashboard and dated letters page describe the same regular batch 
     assert.equal(dashboard.match(note)[0], letters.match(note)?.[0], id);
   }
   for (const html of [dashboard, letters]) {
-    assert.match(html, /Last regular London batch recorded by the tracker/);
+    assert.match(html, /Last regular London drop recorded by the tracker/);
     assert.match(html, /excludes transfers into London and expedited letters/);
-    assert.match(html, /Tracker records with no letter logged after the latest batch cutoff/);
+    assert.match(html, /Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged/);
     assert.doesNotMatch(html, /next in line|queue position/i);
   }
   assert.doesNotMatch(js, /next in line|Share the tracker saw/i);
@@ -321,9 +321,9 @@ test('the margin and track record in words match the wait times snapshot', () =>
   const text = words(cardOf('data/wait-times.html', 'letter-margin'));
   const m = step_margins.find(r => r.label === 'DQ to interview letter');
   const { median_days: median, n } = phases.find(p => p.label === m.label);
-  for (const s of [`Margin: ${m.low} to ${m.high} days.`, `The ${median} days comes from ${n} members in only ${m.groups} batches`,
-    `the ${b.batches} regular batches of 5 or more members sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
-    `In ${b.longer}, the batch’s middle wait was longer`, `In the other ${b.same}, it was within a day`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
+  for (const s of [`Margin: ${m.low} to ${m.high} days.`, `The ${median} days comes from ${n} members in only ${m.groups} drops`,
+    `the ${b.batches} regular drops of 5 or more members sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
+    `In ${b.longer}, the drop’s middle wait was longer`, `In the other ${b.same}, it was within a day`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
     `longer than ${median} days`, 'This is not a forecast', 'covers chance only', asOfWords('data/wait-times.html')])
     assert.ok(text.includes(s), s);
   assert.equal(b.shorter, 0); // the words say no batch came in under the figure
