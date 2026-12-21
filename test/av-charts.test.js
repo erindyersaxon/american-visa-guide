@@ -479,3 +479,21 @@ test('the DQ-to-letter wait chart is drawn by DQ quarter on the letters page and
   const snap = JSON.parse(read('data/interview-letters.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
   for (const k of ['dq_quarters', 'awaiting_il']) assert.ok(Array.isArray(snap.data[k]) && snap.data[k].length, k);
 });
+
+// The line over the letter charts gives the last regular drop, its DQ reach
+// and the members' own wait. It never says how many days "behind" London is:
+// no member waited from the latest DQ date a drop reached.
+test('the letter line gives the last drop and the members\u2019 wait, not days behind', async () => {
+  const { ilFrontText } = await import('../scripts/data-snapshots/refresh.mjs');
+  const html = read('data/interview-letters.html');
+  const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  const text = ilFrontText(snap.data, snap.as_of);
+  assert.match(text, /London hasn\u2019t sent a regular drop of interview letters since \d+ \w{3} \d{4}\. That drop reached cases DQ\u2019d by \d+ \w{3} \d{4}\./);
+  assert.match(text, /have waited up to \d+ days with no letter logged\.$/);
+  assert.doesNotMatch(text, /behind/);
+  // The page carries the same sentence for readers without JavaScript.
+  assert.ok(html.includes(`aria-live="polite">${text}</p>`));
+  for (const p of ['data/interview-letters.html', 'data/dashboard.html'])
+    assert.ok(read(p).includes('data-draw="il-front" data-source="key_stats il_since awaiting_il"'), p);
+  assert.doesNotMatch(read('js/av-charts.js').slice(read('js/av-charts.js').indexOf("dash.draw('il-front'"), read('js/av-charts.js').indexOf("dash.draw('dq-wait-bars'")), /days behind/);
+});
