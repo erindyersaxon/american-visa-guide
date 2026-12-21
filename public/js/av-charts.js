@@ -422,6 +422,17 @@ dash.draw('end-margin', (el) => {
     : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
 });
 
+// The wait from DQ to letter by federal fiscal quarter of DQ. The refresh
+// script writes the same rows into snapshot pages (dqQuarterCells): keep the two in step.
+dash.draw('dq-quarters', (el) => {
+  const r = AV.ready(el, ['dq_quarters']); if (!r) return;
+  el.replaceChildren();
+  if (!r[0].length) { el.textContent = 'No quarter has enough members yet.'; return; }
+  AV.table(el, 'Wait from DQ to interview letter by federal fiscal quarter of DQ', ['DQ quarter', 'Members', 'Letters so far', 'No letter logged', 'Middle wait'],
+    r[0].map(q => [`FY${String(q.fiscal_year).slice(2)} Q${q.fiscal_quarter} (${q.quarter})`, String(q.members), String(q.letters), String(q.no_letter),
+      !q.complete ? 'Not finished yet' : q.median_days == null ? 'Too few letters' : `${q.median_days} days (${q.p25_days} to ${q.p75_days})`]));
+});
+
 dash.draw('step-margins', (el) => {
   const r = AV.ready(el, ['step_margins']); if (!r) return;
   el.replaceChildren();
