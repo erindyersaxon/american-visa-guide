@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
 <script src="/js/nav.js?v=20261210noid" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
-<link rel="stylesheet" href="/css/readability.css?v=20261221london">
+<link rel="stylesheet" href="/css/readability.css?v=20261221pace">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261220toc3">
 <script src="/js/section-nav.js?v=20261220toc3" data-section="data" defer></script>
 </head>
@@ -81,13 +81,42 @@
         <table class="article-table wrap-table">
           <thead><tr><th scope="col">If USCIS keeps its pace from</th><th scope="col">Decisions a quarter</th><th scope="col">I-130</th><th scope="col">Filing to interview</th></tr></thead>
           <tbody>
-            <tr><th scope="row">October 2025 to September 2026 (average)</th><td>about 131,000</td><td>19 months</td><td>27–33 months</td></tr>
+            <tr><th scope="row">October 2025 to September 2026, median quarter</th><td>about 125,000</td><td>20 months</td><td>28–34 months</td></tr>
             <tr><th scope="row">April to June 2026</th><td>about 99,000</td><td>25 months</td><td>33–39 months</td></tr>
             <tr><th scope="row">July to September 2026 (latest)</th><td>about 90,000</td><td>28 months</td><td>36–42 months</td></tr>
           </tbody>
         </table>
       </div>
       <p><strong>These are scenarios, not probabilities.</strong> USCIS has decided fewer petitions each quarter since July to September 2025, so the first row needs it to speed up. The wait could also be longer than the last row. See <a href="#method">how I worked this out</a>.</p>
+      <figure class="pace-chart" aria-labelledby="pace-cap" style="--m:68.1%">
+        <figcaption id="pace-cap"><strong>Immediate-relative petitions USCIS decided each quarter</strong>Approvals and denials, nationwide. The dashed line is the median quarter, 124,750, the pace I plan with.</figcaption>
+        <ol class="pace-chart__bars">
+            <li><span class="pace-chart__q">Oct–Dec 2025</span><span class="pace-chart__track"><span class="pace-chart__bar" style="width:100.0%"></span></span><span class="pace-chart__n">183,314</span></li>
+            <li><span class="pace-chart__q">Jan–Mar 2026</span><span class="pace-chart__track"><span class="pace-chart__bar" style="width:81.9%"></span></span><span class="pace-chart__n">150,203</span></li>
+            <li><span class="pace-chart__q">Apr–Jun 2026</span><span class="pace-chart__track"><span class="pace-chart__bar" style="width:54.2%"></span></span><span class="pace-chart__n">99,297</span></li>
+            <li><span class="pace-chart__q">Jul–Sep 2026</span><span class="pace-chart__track"><span class="pace-chart__bar" style="width:49.0%"></span></span><span class="pace-chart__n">89,864</span></li>
+        </ol>
+        <p class="pace-chart__key"><span class="pace-chart__k"><span class="pace-chart__swatch" aria-hidden="true"></span> USCIS figures</span> <span class="pace-chart__k"><span class="pace-chart__swatch pace-chart__swatch--median" aria-hidden="true"></span> Median quarter, my planning pace</span></p>
+      </figure>
+      <p>Why the median quarter? Every wait on this site is a median, the middle figure, so a few unusual cases don&rsquo;t pull it. I use the same rule here. The median quarter is my reading of USCIS&rsquo;s figures, not a number USCIS publishes. With four quarters it falls halfway between the two middle ones.</p>
+      <details class="pace-rate">
+        <summary>Show USCIS&rsquo;s figures as a yearly rate</summary>
+        <p>USCIS decided 522,678 immediate-relative petitions from October 2025 to September 2026. Spread evenly, that is about 131,000 a quarter. At that pace the I-130 would take about 19 months, and filing to interview 27–33 months.</p>
+        <p>This is a rate, not an average wait. It sits above the median quarter because the fast early quarters pull it up, while USCIS decided fewer petitions each quarter after October to December 2025.</p>
+        <div class="table-card">
+          <table class="article-table wrap-table pace-rate__table">
+            <thead><tr><th scope="col">Quarter</th><th scope="col">Approved</th><th scope="col">Denied</th><th scope="col">Decided</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Oct–Dec 2025</th><td>167,401</td><td>15,913</td><td>183,314</td></tr>
+              <tr><th scope="row">Jan–Mar 2026</th><td>132,960</td><td>17,243</td><td>150,203</td></tr>
+              <tr><th scope="row">Apr–Jun 2026</th><td>82,636</td><td>16,661</td><td>99,297</td></tr>
+              <tr><th scope="row">Jul–Sep 2026</th><td>74,626</td><td>15,238</td><td>89,864</td></tr>
+              <tr><th scope="row">Year</th><td>457,623</td><td>65,055</td><td>522,678</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-small">Source: <a href="/data/i130-us">USCIS quarterly I-130 reports</a>, October 2025 to September 2026. Pending at the end of September 2026: 838,447.</p>
+      </details>
     </section>
 
     <section class="section stage-content" id="delays">
@@ -155,7 +184,7 @@
     <section class="section stage-content" id="method">
       <h2>How I worked this out</h2>
       <ul>
-        <li><strong>I-130, 20–28 months.</strong> <a href="/data/i130-us">USCIS reported 838,447 pending immediate-relative petitions</a> at the end of September 2026. I divided that count by the number of petitions USCIS decided in each period, approvals and denials together. The latest quarter gives 28 months, my high end. My low end, 20 months, needs USCIS to decide about 40% more petitions a quarter than it did in July to September.</li>
+        <li><strong>I-130, 20–28 months.</strong> <a href="/data/i130-us">USCIS reported 838,447 pending immediate-relative petitions</a> at the end of September 2026. I divided that count by the number of petitions USCIS decided in each period, approvals and denials together. The latest quarter gives 28 months, my high end. My low end, 20 months, needs USCIS to decide about 40% more petitions a quarter than it did in July to September. That is about its median quarter over the last year, 124,750, which is why the first row and the low end agree.</li>
         <li><strong>What that sum can't tell you.</strong> It counts petitions for both routes, a visa abroad or a green card inside the US, because USCIS doesn't publish them separately. USCIS doesn't decide petitions strictly in filing order, and consular petitions may move faster or slower than the national average.</li>
         <li><strong>How far out it has been.</strong> I compared the sum with the median time USCIS later reported for the petitions it completed. Across 8 quarters, it was about 3 months out on average and 8 at worst. This is a rough check, because the median also covers both routes.</li>
         <li>On 15 December 2026, <a href="/data/i130-us">USCIS showed 27.5 months for 8 in 10 cases</a> in its immediate-relative field-office processing-time figure. It publishes no separate figure for consular petitions at those offices.</li>
@@ -166,7 +195,7 @@
       </ul>
     </section>
 
-    <p class="text-small text-muted article-reviewed" id="page-history">Page history: 21 December 2026, wording: plain-language pass. Terms such as DQ, median and middle half are now explained where they first appear, a &ldquo;Terms on this page&rdquo; list links the glossary, and &ldquo;drop&rdquo; replaces &ldquo;batch&rdquo;. The figures did not change. Later on 21 December 2026: the NVC figure is now as of 21 December 2026. The review wait held at 74 days, so the NVC estimate did not change. 21 December 2026, wording: the page now speaks as &ldquo;I&rdquo; (Erin) where it said &ldquo;we&rdquo;, and says &ldquo;members&rdquo; where it meant the people who share their timelines. This was wording only; the facts, figures, sources and rules did not change. Later on 19 December 2026, update: the planning range is now 28 to 42 months, not 28 to 38. The old range assumed USCIS would speed up. The new one also covers USCIS staying at its July to September 2026 pace. We added a table of three USCIS paces, what the sum can’t show and how far out it has been, and what the State Department’s London scheduling month means. 19 December 2026, put back what to plan for if USCIS stays at its July to September pace: about 28 months for the I-130, and up to about 42 months in total. 19 December 2026, distinguished nationwide workload from the planning scenario and clarified the London tracker’s observation gap. 19 December 2026, data update: the I-130 backlog now uses USCIS figures for July to September 2026: 28 months of work, up from 23.8. The two methods behind our I-130 estimate no longer agree, so the page now says what happens if USCIS stays at that pace. The 28 to 38 month range did not change. We also say the range is not a probability range. 15 December 2026: the NVC figure is now as of 14 December 2026. The review wait held at 74 days, so the NVC estimate did not change. USCIS&rsquo;s field-office figure fell from 29.5 to 27.5 months; it is still above our 20–24 month I-130 estimate, so that estimate did not change. 10 December 2026, copy pass: we split two long paragraphs. This was wording only; the facts, figures and sources did not change. 10 December 2026: added the London interview letters sent on 7 December, the first reported since 14 July (a member in the <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> Discord, member-reported, 1 case, and an applicant on Reddit); credited the 6 March 2025 front-of-line date to a post by <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> in its Discord; rechecked the USCIS field-office figure. The link to &ldquo;don&rsquo;t file an I-751&rdquo; now goes straight to <a href="/life/keeping-your-green-card#life-i751">its new page</a>, after Life in the USA split into eight pages.</p>
+    <p class="text-small text-muted article-reviewed" id="page-history">Page history: 21 December 2026, update: the first USCIS pace is now the median quarter of October 2025 to September 2026, about 125,000 decisions, giving 20 months for the I-130 and 28–34 months in total. It was the year&rsquo;s rate, about 131,000 a quarter, labelled an average, giving 19 and 27–33 months. A chart shows the four quarters, and the year&rsquo;s rate is in a drop-down. The planning range did not change. 21 December 2026, wording: plain-language pass. Terms such as DQ, median and middle half are now explained where they first appear, a &ldquo;Terms on this page&rdquo; list links the glossary, and &ldquo;drop&rdquo; replaces &ldquo;batch&rdquo;. The figures did not change. Later on 21 December 2026: the NVC figure is now as of 21 December 2026. The review wait held at 74 days, so the NVC estimate did not change. 21 December 2026, wording: the page now speaks as &ldquo;I&rdquo; (Erin) where it said &ldquo;we&rdquo;, and says &ldquo;members&rdquo; where it meant the people who share their timelines. This was wording only; the facts, figures, sources and rules did not change. Later on 19 December 2026, update: the planning range is now 28 to 42 months, not 28 to 38. The old range assumed USCIS would speed up. The new one also covers USCIS staying at its July to September 2026 pace. We added a table of three USCIS paces, what the sum can’t show and how far out it has been, and what the State Department’s London scheduling month means. 19 December 2026, put back what to plan for if USCIS stays at its July to September pace: about 28 months for the I-130, and up to about 42 months in total. 19 December 2026, distinguished nationwide workload from the planning scenario and clarified the London tracker’s observation gap. 19 December 2026, data update: the I-130 backlog now uses USCIS figures for July to September 2026: 28 months of work, up from 23.8. The two methods behind our I-130 estimate no longer agree, so the page now says what happens if USCIS stays at that pace. The 28 to 38 month range did not change. We also say the range is not a probability range. 15 December 2026: the NVC figure is now as of 14 December 2026. The review wait held at 74 days, so the NVC estimate did not change. USCIS&rsquo;s field-office figure fell from 29.5 to 27.5 months; it is still above our 20–24 month I-130 estimate, so that estimate did not change. 10 December 2026, copy pass: we split two long paragraphs. This was wording only; the facts, figures and sources did not change. 10 December 2026: added the London interview letters sent on 7 December, the first reported since 14 July (a member in the <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> Discord, member-reported, 1 case, and an applicant on Reddit); credited the 6 March 2025 front-of-line date to a post by <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> in its Discord; rechecked the USCIS field-office figure. The link to &ldquo;don&rsquo;t file an I-751&rdquo; now goes straight to <a href="/life/keeping-your-green-card#life-i751">its new page</a>, after Life in the USA split into eight pages.</p>
 
     <!-- Footer -->
   </main>
