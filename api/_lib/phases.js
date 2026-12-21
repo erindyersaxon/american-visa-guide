@@ -187,7 +187,7 @@ export const letterBatches = (rows) => {
 }
 
 // Row -> a key shared by everyone in its letter batch.
-const batchKeys = (standard) => {
+export const batchKeys = (standard) => {
   const keys = new Map()
   for (const b of letterBatches(standard.filter(r => r.interview_letter)))
     for (const r of b) keys.set(r, `batch ${new Date(b[0].interview_letter).toISOString()}`)
