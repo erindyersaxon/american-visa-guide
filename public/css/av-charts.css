@@ -180,3 +180,6 @@
 .avd-drop-key { display: inline-block; width: 11px; height: 11px; border: 2px solid var(--av-members); border-radius: 50%; background: var(--av-members); }
 .avd-drop-key--hollow { background: var(--color-card); }
 .av-card > .table-wrapper { margin-top: var(--cds-gap-md); }
+/* "London is working on…": the plain-words answer above the letter charts. */
+.avd-front{font-size:1.125rem;font-weight:600;line-height:1.45;margin:1.25rem 0 1rem;max-width:62ch}
+.avd-front:empty{display:none}
