@@ -142,10 +142,27 @@ export function endMarginText(data) {
     : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
 }
 
+// The rows dash.draw('dq-quarters') writes. Keep the two in step.
+export const DQ_QUARTER_HEADS = ['DQ quarter', 'Members', 'Letters so far', 'No letter logged', 'Middle wait'];
+export function dqQuarterCells(rows) {
+  return rows.map((q) => [`FY${String(q.fiscal_year).slice(2)} Q${q.fiscal_quarter} (${q.quarter})`, String(q.members), String(q.letters), String(q.no_letter),
+    !q.complete ? 'Not finished yet' : q.median_days == null ? 'Too few letters' : `${q.median_days} days (${q.p25_days} to ${q.p75_days})`]);
+}
+// The table AV.table builds, as HTML.
+function quarterTable(data) {
+  const rows = data.dq_quarters || [];
+  if (!rows.length) return 'No quarter has enough members yet.';
+  const h = DQ_QUARTER_HEADS;
+  return '<table class="table table--striped stack-table stack-table--pairs"><caption class="sr-only">Wait from DQ to interview letter by federal fiscal quarter of DQ</caption>'
+    + `<thead><tr>${h.map((x) => `<th scope="col">${escape(x)}</th>`).join('')}</tr></thead><tbody>`
+    + dqQuarterCells(rows).map((r) => `<tr><th scope="row">${escape(r[0])}</th>${r.slice(1).map((c, i) => `<td data-label="${escape(h[i + 1])}">${escape(c)}</td>`).join('')}</tr>`).join('')
+    + '</tbody></table>';
+}
+
 // Write each cell's figure, and each end-margin sentence, into the page,
 // and drop the loading shimmer.
 export function fillCells(html, snap) {
-  return html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
+  html = html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
     const a = {};
     for (const m of attrs.matchAll(/\sdata-([a-z-]+)="([^"]*)"/g)) a[m[1]] = unescape(m[2]);
     const open = attrs.replace(/\sclass="([^"]*)"/, (c, list) => {
@@ -155,6 +172,9 @@ export function fillCells(html, snap) {
     const text = draw === 'end-margin' ? endMarginText(snap.data) : cellText(snap.data, a);
     return `<${tag}${open}>${escape(text)}</${tag}>`;
   });
+  html = html.replace(/<div([^>]*data-draw="dq-quarters"[^>]*)>[\s\S]*?<\/div><!-- \/dq-quarters -->/, (all, attrs) =>
+    `<div${attrs.replace(/ dash-skeleton/, '')}>${quarterTable(snap.data)}</div><!-- /dq-quarters -->`);
+  return html;
 }
 
 export async function getJson(url) {

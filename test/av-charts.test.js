@@ -444,3 +444,20 @@ test('the top of the dashboard is section links and one row of short figures', (
   for (const s of ['id="il-dec7"', 'id="il-dec15"', 'id="il-why"', 'id="il-rescheduled"', 'id="il-external-dq"', 'This does not mean letters are going out.', 'data-draw="letter-margin"', 'data-draw="phase-window"', 'catholic-legal-immigration-network-inc-v-rubio'])
     assert.ok(letters.includes(s), s);
 });
+
+test('the DQ quarter table and its sentence match the interview letters snapshot', async () => {
+  const { dqQuarterCells, DQ_QUARTER_HEADS } = await import('../scripts/data-snapshots/refresh.mjs');
+  const html = read('data/interview-letters.html'), rows = fullSnap('data/interview-letters.html').data.dq_quarters;
+  assert.ok(rows.length, 'the snapshot holds the quarters');
+  const card = html.match(/id="dq-quarters">[\s\S]*?<!-- \/dq-quarters-card -->/)[0];
+  // Written into the page, so it shows without JavaScript.
+  const baked = [...card.matchAll(/<tr><th scope="row">([^<]*)<\/th>((?:<td[^>]*>[^<]*<\/td>)*)<\/tr>/g)]
+    .map((m) => [m[1], ...[...m[2].matchAll(/<td[^>]*>([^<]*)<\/td>/g)].map((c) => c[1])]);
+  assert.deepEqual(baked, dqQuarterCells(rows));
+  assert.equal(DQ_QUARTER_HEADS.length, baked[0].length);
+  const shown = rows.filter((q) => q.complete && q.median_days != null), [first, last] = [shown[0], shown[shown.length - 1]];
+  const fy = (q) => `FY${q.fiscal_year} Q${q.fiscal_quarter}`;
+  assert.ok(card.includes(`from ${first.median_days} days for members DQ&#8217;d in ${fy(first)} to ${last.median_days} days for ${fy(last)}.`),
+    'the sentence names the first and latest quarters with a middle wait');
+  assert.ok(card.includes(asOfWords('data/interview-letters.html')), 'dated as the snapshot');
+});
