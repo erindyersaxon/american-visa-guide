@@ -216,9 +216,30 @@ a.src:hover .src__name { text-decoration: underline; }
 /* In a sources list the kind sits in front of the entry as a plain label */
 li > .src__kind:first-child { margin-right: 0.4em; }
 
+/* London only: marks a step, address or report that holds only for cases
+   at the US Embassy London. Words in a box, not a flag or a colour, so it
+   reads the same aloud, on Windows and in forced colours. */
+.london-only {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  border-radius: 2px;
+  padding: 0 0.35em;
+  margin-right: 0.1em;
+  white-space: nowrap;
+}
+
+.london-key { margin-top: 0.75rem; }
+
 @media (forced-colors: active) {
   .src { border-color: CanvasText; }
   .src__kind::before { forced-color-adjust: none; background: CanvasText; }
+  .london-only { border-color: CanvasText; }
 }
 
 /* Page dates under the h1. Reviewed: checked against sources. Updated:

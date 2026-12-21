@@ -59,6 +59,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 - **No em dashes** in page text (D5). **(test)** Use a full stop, a colon or a semicolon. Lists of links read "link: description".
 - **Lists:** order by sequence or by risk, never alphabetically by default.
 - **Dates:** "7 December 2026": day, month, year.
+- **London only:** a step, address or report that holds only for cases at the US Embassy London starts with `<span class="london-only">London only</span>`. A page that uses the label explains it once, in `<p class="london-key">` at the end of the article header. A heading that starts "London:" covers its section and needs no label. Use the words, never a flag: a flag reads as nationality, while the label is about where the case is processed, and Windows shows flag emoji as letters (decided 21 December 2026).
 
 ## 5. Callouts and folded sections
 
