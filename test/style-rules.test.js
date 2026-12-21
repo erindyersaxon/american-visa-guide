@@ -81,7 +81,7 @@ const FOLD_KINDS = [
   ['template', (a) => /id="template-[a-z]+"/.test(a)],
   ['worked example', (a) => /id="(?:london-account|timeline)"/.test(a)],
   ['figures as a table', (a, s) => /class="od-details"/.test(a) || /^Show /.test(s)],
-  ['method note', (a, s) => s === 'How we calculated these figures'],
+  ['method note', (a, s) => s === 'How I calculated these figures'],
 ];
 test('(f) folds outside tools are sources, history, templates, examples, tables or method notes', () => {
   const bad = [];

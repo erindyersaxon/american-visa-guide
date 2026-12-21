@@ -224,7 +224,7 @@ test('the landing page matches the approved copy', () => {
   assert.match(html, /<h1[^>]*>London family visa data<\/h1>/);
   assert.match(html, /From members' own timelines, and from official reports by USCIS and the State Department\./);
   assert.match(html, /This section is updated as members share dates\./);
-  assert.match(html, /What members are telling us/);
+  assert.match(html, /What members report/);
   assert.match(html, /What the official figures say/);
   assert.match(html, /<p class="dsx-status" id="data-status" role="status">/);
   assert.match(html, /section-nav\.js\?v=[^"]*" data-section="data"/);
@@ -326,7 +326,7 @@ test('a median from fewer than 10 cases carries a "few cases" label, as the meth
   }
   assert.ok(found >= 10, `checked ${found} rows`);
   const rule = text(read('data/methodology.html').match(/<li><strong>Small samples\.<\/strong>[\s\S]*?<\/li>/)[0]);
-  assert.match(rule, /we sometimes show a median from fewer than 10 cases/);
+  assert.match(rule, /I sometimes show a median from fewer than 10 cases/);
   assert.match(rule, /number of cases/);
   assert.match(rule, /few cases/);
 });
