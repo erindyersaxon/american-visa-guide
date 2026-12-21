@@ -162,14 +162,22 @@ function quarterTable(data) {
 // The sentence dash.draw('nvc-pace') writes: the members' median total with
 // NVC's own figures swapped in on its two rows (case creation for step 1,
 // document review for step 4). Keep in step with AV.nvcPace.
-export function nvcPaceText(data, attrs) {
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export function nvcPaceText(data, attrs, asOf) {
   const m = data.end_to_end && data.end_to_end[0], phases = data.phases;
   const c = +attrs['nvc-creation'], r = +attrs['nvc-review'];
   if (!m || !Array.isArray(phases) || !attrs['nvc-asof'] || !Number.isFinite(c) || !Number.isFinite(r)) return '';
+  // The earliest DQ month with no IL drop logged, counted to the snapshot date (AV.oldestWaiting).
+  const aw = (data.awaiting_il || []).slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
+  const waited = aw && asOf ? Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(aw.oldest_dq + 'T00:00:00Z')) / 864e5) : null;
   let total = +m.median_days;
-  for (const [step, v] of [[1, c], [4, r]]) {
+  for (const [step, v] of [[1, c], [4, r], ...(waited != null ? [[5, waited]] : [])]) {
     const p = phases.find((d) => +d.step === step);
     if (p && p.median_days != null) total += Math.max(0, v - +p.median_days);
+  }
+  if (waited != null) {
+    const today = cellText({ x: asOf }, { source: 'x', fmt: 'day' }), month = MONTH_NAMES[+aw.oldest_dq.slice(5, 7) - 1];
+    return `At today\u2019s pace on ${today}: at least ${total} days. My estimate, using NVC\u2019s own figures and ${waited} days with no IL drop since the earliest ${month} DQ.`;
   }
   const asof = cellText({ x: attrs['nvc-asof'] }, { source: 'x', fmt: 'day' });
   return `At NVC\u2019s pace on ${asof}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
@@ -185,7 +193,7 @@ export function fillCells(html, snap) {
       const kept = list.split(/\s+/).filter((x) => x && x !== 'dash-skeleton').join(' ');
       return kept ? ` class="${kept}"` : '';
     });
-    const text = draw === 'end-margin' ? endMarginText(snap.data) : draw === 'nvc-pace' ? nvcPaceText(snap.data, a) : cellText(snap.data, a);
+    const text = draw === 'end-margin' ? endMarginText(snap.data) : draw === 'nvc-pace' ? nvcPaceText(snap.data, a, snap.as_of) : cellText(snap.data, a);
     return `<${tag}${open}>${escape(text)}</${tag}>`;
   });
   html = html.replace(/<div([^>]*data-draw="dq-quarters"[^>]*)>[\s\S]*?<\/div><!-- \/dq-quarters -->/, (all, attrs) =>

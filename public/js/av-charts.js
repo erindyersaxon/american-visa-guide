@@ -487,9 +487,12 @@ AV.nvcNow = (el) => {
 // My estimate of the total at NVC's pace: the members' median total, plus
 // however much longer NVC's figure is than the members' median for its step.
 // Keep in step with nvcPaceText in scripts/data-snapshots/refresh.mjs.
-AV.nvcPace = (total, phases, nvc) => {
+AV.nvcPace = (total, phases, nvc, wait) => {
   let add = 0;
-  for (const [step, v] of Object.entries(nvc.byStep)) {
+  // DQ to interview letter (step 5): the days since the earliest DQ in the
+  // earliest month with no IL drop logged, a floor, since they are still counting.
+  const byStep = wait ? {...nvc.byStep, 5: wait.hi} : nvc.byStep;
+  for (const [step, v] of Object.entries(byStep)) {
     const p = phases.find(d => +d.step === +step);
     if (p && p.median_days != null) add += Math.max(0, v - +p.median_days);
   }
@@ -505,12 +508,17 @@ AV.oldestWaiting = (awaiting, asOf) => {
   const days = (d) => Math.round((AV.day(asOf) - AV.day(d)) / 864e5);
   return {lo: days(m.newest_dq), hi: days(m.oldest_dq), n: +m.members_waiting, from: m.oldest_dq, to: m.newest_dq};
 };
+AV.fMonth = d3.utcFormat('%B');
 dash.draw('nvc-pace', (el) => {
-  const nvc = AV.nvcNow(el), e = dash.data('end_to_end'), p = dash.data('phases');
-  if (e.status === 'loading' || p.status === 'loading') return;
+  const nvc = AV.nvcNow(el), e = dash.data('end_to_end'), p = dash.data('phases'), a = dash.data('awaiting_il');
+  if (e.status === 'loading' || p.status === 'loading' || a.status === 'loading') return;
   const m = e.status === 'ok' && e.data[0];
   if (!nvc || !m || p.status !== 'ok') { el.textContent = ''; return; }
-  el.textContent = `At NVC\u2019s pace on ${AV.fDay(AV.day(nvc.asof))}: about ${AV.nvcPace(m.median_days, p.data, nvc)} days. My estimate, using NVC\u2019s own figures on its two rows.`;
+  const wait = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null;
+  const total = AV.nvcPace(m.median_days, p.data, nvc, wait);
+  el.textContent = wait
+    ? `At today\u2019s pace on ${AV.fDay(AV.day(AV.dataAsOf))}: at least ${total} days. My estimate, using NVC\u2019s own figures and ${wait.hi} days with no IL drop since the earliest ${AV.fMonth(AV.day(wait.from))} DQ.`
+    : `At NVC\u2019s pace on ${AV.fDay(AV.day(nvc.asof))}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
 });
 // One row per step, every bar from a shared 0. Bar = median, line = middle
 // half. The medical steps sit inside "Interview letter to interview", so they
@@ -528,13 +536,15 @@ dash.draw('steps', (el) => {
   const aw = dash.data('awaiting_il'), wait = aw.status === 'ok' ? AV.oldestWaiting(aw.data, AV.dataAsOf) : null;
   for (const d of rows) d.wait = wait && d.step === 5 && wait.hi > Math.max(d.hi, d.med) ? wait : null;
   const fewDays = (a, b) => a === b ? `${a} d` : `${a}\u2013${b} d`;
-  const waitTag = d => d.wait ? `No letter logged: ${fewDays(d.wait.lo, d.wait.hi)} so far` : '';
+  const waitTag = d => !d.wait ? '' : narrow ? `No IL drop logged for ${d.wait.hi} d`
+    : `Earliest ${AV.fMonth(AV.day(d.wait.from))} DQ: no IL drop logged for ${d.wait.hi} d`;
   const narrow = el.clientWidth < 640, indent = 18, lh = 15;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const tag = d => d === worst ? `${d.med} d · longest wait` : `${d.med} d`;
   const nvcTag = d => d.nvc == null ? '' : ` · NVC now ${d.nvc} d`;
-  // On a phone the no-letter label takes its own line under the row, so it doesn't widen the margin.
-  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)).concat(narrow ? [] : rows.map(waitTag)), 'av-lbl') + 14;
+  // The no-IL label takes its own line under the row, so it doesn't widen the margin.
+  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)), 'av-lbl') + 14;
+  for (const d of rows) d.ww = d.wait ? AV.measure(probe.svg, [waitTag(d)], 'av-lbl') : 0;
   for (const d of rows) d.tw = AV.measure(probe.svg, [tag(d)], 'av-lbl');
   const lw = narrow ? 10 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + indent + 16, probe.W * 0.4);
   // Wrap a label onto as many lines as it needs; never cut it short.
@@ -559,8 +569,8 @@ dash.draw('steps', (el) => {
     const t = tmp.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
     d.lines = wrap(t, labelMax(d)); t.remove();
     const lab = (d.lines - 1) * lh;
-    d.h = (narrow ? 52 + lab : Math.max(34, 22 + lab)) + (narrow && d.wait ? 38 : 0);
-    d.y = y; d.cy = narrow ? y + 32 + lab : y + d.h / 2; y += d.h;
+    d.h = (narrow ? 52 + lab : Math.max(34, 22 + lab)) + (d.wait ? (narrow ? 38 : 18) : 0);
+    d.y = y; d.cy = narrow ? y + 32 + lab : y + (d.h - (d.wait ? 18 : 0)) / 2; y += d.h;
   }
   const H = y;
   const f = AV.frame(el, H + 30, {t: 4, r: rw, b: 26, l: lw},
@@ -604,7 +614,7 @@ dash.draw('steps', (el) => {
   const wy = d => narrow ? d.cy + 18 : d.cy;
   wv.append('rect').attr('x', d => x(d.wait.lo)).attr('y', d => wy(d) - 6).attr('height', 12).attr('width', d => Math.max(4, x(d.wait.hi) - x(d.wait.lo))).attr('rx', 2)
     .style('fill', 'var(--color-card)').style('stroke', 'var(--av-warn-mark)').style('stroke-width', 2);
-  wv.append('text').attr('class', 'av-lbl av-num').attr('x', d => narrow ? 0 : x(d.wait.hi) + 8).attr('y', d => narrow ? d.cy + 38 : d.cy).attr('dy', '0.35em')
+  wv.append('text').attr('class', 'av-lbl av-num').attr('x', d => narrow ? 0 : Math.max(0, x(d.wait.hi) - d.ww)).attr('y', d => narrow ? d.cy + 38 : d.cy + 20).attr('dy', '0.35em')
     .style('fill', 'var(--av-warn-mark)').text(waitTag);
   const lbl = g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(apart(d) || d.wait ? mEnd(d) : end(d)) + 8).attr('y', d => d.cy).attr('dy', '0.35em');
   lbl.append('tspan').style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
@@ -614,7 +624,7 @@ dash.draw('steps', (el) => {
   AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
     d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
       ...(d.sub ? ['Part of the interview letter to interview wait'] : []),
-      ...(d.wait ? [`No letter logged for ${d.wait.n} ${d.wait.n === 1 ? 'member' : 'members'} DQ\u2019d ${AV.fDay(AV.day(d.wait.from))}${d.wait.from === d.wait.to ? '' : ' to ' + AV.fDay(AV.day(d.wait.to))}: ${d.wait.lo === d.wait.hi ? d.wait.lo : d.wait.lo + ' to ' + d.wait.hi} days so far${d.wait.n < 10 ? ' (few cases)' : ''}`] : []),
+      ...(d.wait ? [`No IL logged for ${d.wait.n} ${d.wait.n === 1 ? 'member' : 'members'} DQ\u2019d ${AV.fDay(AV.day(d.wait.from))}${d.wait.from === d.wait.to ? '' : ' to ' + AV.fDay(AV.day(d.wait.to))}: ${d.wait.lo === d.wait.hi ? d.wait.lo : d.wait.lo + ' to ' + d.wait.hi} days so far${d.wait.n < 10 ? ' (few cases)' : ''}`] : []),
       ...(d.nvc != null ? [`NVC\u2019s own figure: ${d.nvc} days behind (${d.step === 1 ? 'case creation' : 'document review'}, ${AV.fDay(AV.day(nvc.asof))})`] : [])]);
 });
 
