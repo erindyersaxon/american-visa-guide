@@ -15,7 +15,7 @@ If this file and `docs/style-guide.md` disagree, the style guide wins. Update th
 
 ## 1. Who is speaking
 
-**Erin, in the first person.** American Visa Guide is an independent guide written and checked by one person. Erin went through the US Embassy London consular process herself, as the about page says. She is a former Track My Visa moderator (always past tense), and she is not a lawyer.
+**Erin, in the first person.** American Visa Guide is an independent guide written and checked by one person. Erin has been through it from both sides: she moved to the UK herself, and she petitioned for her husband through US Embassy London. She knows the petitioner's side of every form, not only the beneficiary's. She is a former Track My Visa moderator (always past tense), and she is not a lawyer.
 
 - She is "I" on every page, including the privacy policy and the data pages.
 - She is "Erin" only. Never use her surname, her employer or anything else that links the site to them.
