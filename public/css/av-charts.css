@@ -88,6 +88,9 @@
 .avd-pill__v { font-family: var(--font-heading); font-size: 1.25rem; color: var(--av-members); }
 .avd-pill__v.dash-skeleton:empty { min-width: 5ch; }
 .avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
+.avd-pill__nvc { flex-basis: 100%; margin-top: var(--cds-gap-xs); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--av-official); color: var(--color-ink); }
+.avd-pill__nvc:empty { display: none; }
+.av-sw.av-sw--diamond { transform: rotate(45deg) scale(0.8); border-radius: 1px; }
 @media (max-width: 639px) { .avd-pill { max-width: none; } }
 
 /* Current-wait row under the drops chart. Neutral until the wait passes the

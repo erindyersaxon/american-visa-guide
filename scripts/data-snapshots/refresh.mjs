@@ -159,17 +159,33 @@ function quarterTable(data) {
     + '</tbody></table>';
 }
 
+// The sentence dash.draw('nvc-pace') writes: the members' median total with
+// NVC's own figures swapped in on its two rows (case creation for step 1,
+// document review for step 4). Keep in step with AV.nvcPace.
+export function nvcPaceText(data, attrs) {
+  const m = data.end_to_end && data.end_to_end[0], phases = data.phases;
+  const c = +attrs['nvc-creation'], r = +attrs['nvc-review'];
+  if (!m || !Array.isArray(phases) || !attrs['nvc-asof'] || !Number.isFinite(c) || !Number.isFinite(r)) return '';
+  let total = +m.median_days;
+  for (const [step, v] of [[1, c], [4, r]]) {
+    const p = phases.find((d) => +d.step === step);
+    if (p && p.median_days != null) total += Math.max(0, v - +p.median_days);
+  }
+  const asof = cellText({ x: attrs['nvc-asof'] }, { source: 'x', fmt: 'day' });
+  return `At NVC\u2019s pace on ${asof}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
+}
+
 // Write each cell's figure, and each end-margin sentence, into the page,
 // and drop the loading shimmer.
 export function fillCells(html, snap) {
-  html = html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
+  html = html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin|nvc-pace)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
     const a = {};
     for (const m of attrs.matchAll(/\sdata-([a-z-]+)="([^"]*)"/g)) a[m[1]] = unescape(m[2]);
     const open = attrs.replace(/\sclass="([^"]*)"/, (c, list) => {
       const kept = list.split(/\s+/).filter((x) => x && x !== 'dash-skeleton').join(' ');
       return kept ? ` class="${kept}"` : '';
     });
-    const text = draw === 'end-margin' ? endMarginText(snap.data) : cellText(snap.data, a);
+    const text = draw === 'end-margin' ? endMarginText(snap.data) : draw === 'nvc-pace' ? nvcPaceText(snap.data, a) : cellText(snap.data, a);
     return `<${tag}${open}>${escape(text)}</${tag}>`;
   });
   html = html.replace(/<div([^>]*data-draw="dq-quarters"[^>]*)>[\s\S]*?<\/div><!-- \/dq-quarters -->/, (all, attrs) =>

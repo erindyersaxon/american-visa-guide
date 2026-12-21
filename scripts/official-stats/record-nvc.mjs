@@ -62,6 +62,18 @@ fs.writeFileSync(CSV, [header, ...rows].join('\r\n') + '\r\n') // CRLF, like the
 
 console.log(`Recorded NVC Timeframes as of ${asOf} in ${path.relative(ROOT, CSV)} (${rows.length / 3} readings so far):`)
 for (const r of readings) console.log(`  ${r.stage.padEnd(26)} working on ${r.working}, ${r.behind} days behind`)
+// The phase charts mark NVC's own figures from data-nvc-* attributes, and the
+// typical-wait pill gives the total at NVC's pace from the same attributes.
+const PAGES = ['public/data/dashboard.html', 'public/data/wait-times.html']
+const by = Object.fromEntries(readings.map((r) => [r.stage, r.behind]))
+const attrs = `data-nvc-asof="${asOf}" data-nvc-creation="${by['Case creation']}" data-nvc-review="${by['Document review']}"`
+for (const rel of PAGES) {
+  const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8')
+  const next = html.replace(/data-nvc-asof="[^"]*" data-nvc-creation="[^"]*" data-nvc-review="[^"]*"/g, attrs)
+  if (next !== html) { fs.writeFileSync(file, next); console.log(`Updated the NVC chart markers in ${rel}`) }
+}
+console.log('Then run: node scripts/data-snapshots/refresh.mjs --fill, and update the dated NVC sentences by hand.')
+
 console.log('\nSQL for Supabase (national_stats):\n')
 console.log(`INSERT INTO public.national_stats
   (source, series, period_type, period_start, period_label, value, unit, source_title, source_url)

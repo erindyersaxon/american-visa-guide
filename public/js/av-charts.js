@@ -475,6 +475,33 @@ dash.draw('ir-dir', (el) => {
 });
 
 // ---------- Wait times ----------
+// NVC's own weekly figures, kept on the element as data-nvc-asof,
+// data-nvc-creation and data-nvc-review (npm run nvc:record rewrites them).
+// Step 1 (approval to welcome letter) sits against case creation, step 4
+// (documents to DQ) against document review.
+AV.nvcNow = (el) => {
+  const d = el.dataset, c = +d.nvcCreation, r = +d.nvcReview;
+  if (!d.nvcAsof || !Number.isFinite(c) || !Number.isFinite(r)) return null;
+  return {asof: d.nvcAsof, byStep: {1: c, 4: r}};
+};
+// My estimate of the total at NVC's pace: the members' median total, plus
+// however much longer NVC's figure is than the members' median for its step.
+// Keep in step with nvcPaceText in scripts/data-snapshots/refresh.mjs.
+AV.nvcPace = (total, phases, nvc) => {
+  let add = 0;
+  for (const [step, v] of Object.entries(nvc.byStep)) {
+    const p = phases.find(d => +d.step === +step);
+    if (p && p.median_days != null) add += Math.max(0, v - +p.median_days);
+  }
+  return +total + add;
+};
+dash.draw('nvc-pace', (el) => {
+  const nvc = AV.nvcNow(el), e = dash.data('end_to_end'), p = dash.data('phases');
+  if (e.status === 'loading' || p.status === 'loading') return;
+  const m = e.status === 'ok' && e.data[0];
+  if (!nvc || !m || p.status !== 'ok') { el.textContent = ''; return; }
+  el.textContent = `At NVC\u2019s pace on ${AV.fDay(AV.day(nvc.asof))}: about ${AV.nvcPace(m.median_days, p.data, nvc)} days. My estimate, using NVC\u2019s own figures on its two rows.`;
+});
 // One row per step, every bar from a shared 0. Bar = median, line = middle
 // half. The medical steps sit inside "Interview letter to interview", so they
 // share a shaded band and indent under it. The longest top-level step takes
@@ -484,10 +511,15 @@ dash.draw('steps', (el) => {
   const rows = r[0].map(d => ({...d, step: +d.step, med: +d.median_days, lo: +d.p25_days, hi: +d.p75_days, sub: d.stage === 'Interview stage'}))
     .filter(d => d.median_days != null).sort((a, b) => a.step - b.step);
   const top = rows.filter(d => !d.sub), worst = top.reduce((a, d) => (d.med > a.med ? d : a), top[0]);
+  // NVC's own figure on its two rows, drawn as an official diamond.
+  const nvc = AV.nvcNow(el);
+  for (const d of rows) d.nvc = nvc && nvc.byStep[d.step] != null ? nvc.byStep[d.step] : null;
   const narrow = el.clientWidth < 640, indent = 18, lh = 15;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const tag = d => d === worst ? `${d.med} d · longest wait` : `${d.med} d`;
-  const rw = AV.measure(probe.svg, rows.map(tag), 'av-lbl') + 14;
+  const nvcTag = d => d.nvc == null ? '' : ` · NVC now ${d.nvc} d`;
+  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)), 'av-lbl') + 14;
+  for (const d of rows) d.tw = AV.measure(probe.svg, [tag(d)], 'av-lbl');
   const lw = narrow ? 10 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + indent + 16, probe.W * 0.4);
   // Wrap a label onto as many lines as it needs; never cut it short.
   const wrap = (t, max) => {
@@ -517,7 +549,8 @@ dash.draw('steps', (el) => {
   const H = y;
   const f = AV.frame(el, H + 30, {t: 4, r: rw, b: 26, l: lw},
     `Median days for each step of a London case. Longest step: ${worst.label}, ${worst.med} days.`);
-  const x = d3.scaleLinear([0, d3.max(rows, d => Math.max(d.hi, d.med)) * 1.02], [0, f.iw]).nice();
+  const end = d => Math.max(d.hi, d.med, d.nvc ?? 0);
+  const x = d3.scaleLinear([0, d3.max(rows, end) * 1.02], [0, f.iw]).nice();
   const T = AV.tip(el);
   // Shaded band behind the medical steps.
   const subs = rows.filter(d => d.sub);
@@ -537,11 +570,25 @@ dash.draw('steps', (el) => {
   g.append('rect').attr('x', 0).attr('y', d => d.cy - 6).attr('height', 12).attr('width', d => Math.max(2, x(d.med))).attr('rx', 2).style('fill', fill);
   g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', d => d.cy).attr('y2', d => d.cy).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
   for (const k of ['lo', 'hi']) g.append('line').attr('x1', d => x(d[k])).attr('x2', d => x(d[k])).attr('y1', d => d.cy - 6).attr('y2', d => d.cy + 6).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
-  g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(Math.max(d.hi, d.med)) + 8).attr('y', d => d.cy).attr('dy', '0.35em')
-    .style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
+  // The members' label stays by its bar. NVC's label goes by its diamond,
+  // unless the diamond is so close that the two would collide: then one
+  // label follows whichever ends further right.
+  const mEnd = d => Math.max(d.hi, d.med);
+  const apart = d => d.nvc != null && x(d.nvc) - 7 > x(mEnd(d)) + 8 + d.tw;
+  const nv = g.filter(d => d.nvc != null);
+  nv.filter(apart).append('line').attr('x1', d => x(mEnd(d)) + 8 + d.tw + 4).attr('x2', d => x(d.nvc) - 7).attr('y1', d => d.cy).attr('y2', d => d.cy)
+    .style('stroke', 'var(--av-official)').style('stroke-width', 1).style('stroke-dasharray', '2 3');
+  nv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 90)).attr('transform', d => `translate(${x(d.nvc)},${d.cy})`)
+    .style('fill', 'var(--av-official)').style('stroke', 'var(--color-card)').style('stroke-width', 1.5);
+  const lbl = g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(apart(d) ? mEnd(d) : end(d)) + 8).attr('y', d => d.cy).attr('dy', '0.35em');
+  lbl.append('tspan').style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
+  lbl.filter(d => d.nvc != null && !apart(d)).append('tspan').style('fill', 'var(--av-official)').text(nvcTag);
+  nv.filter(apart).append('text').attr('class', 'av-lbl av-num').attr('x', d => x(d.nvc) + 9).attr('y', d => d.cy).attr('dy', '0.35em')
+    .style('fill', 'var(--av-official)').text(d => `NVC now ${d.nvc} d`);
   AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
     d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
-      ...(d.sub ? ['Part of the interview letter to interview wait'] : [])]);
+      ...(d.sub ? ['Part of the interview letter to interview wait'] : []),
+      ...(d.nvc != null ? [`NVC\u2019s own figure: ${d.nvc} days behind (${d.step === 1 ? 'case creation' : 'document review'}, ${AV.fDay(AV.day(nvc.asof))})`] : [])]);
 });
 
 // ---------- Interview letters ----------
