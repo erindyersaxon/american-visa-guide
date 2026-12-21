@@ -47,7 +47,8 @@
     { term: 'NOA1', full: 'Notice of Action 1 (receipt notice)', def: 'USCIS confirms it received the I-130. Carries the receipt number and priority date.', match: 'NOA1' },
     { term: 'NOA2', full: 'Notice of Action 2 (approval notice)', def: 'USCIS approved the I-130. The case moves to NVC.', match: 'NOA2' },
     { term: 'RFE', full: 'Request for Evidence', def: 'USCIS asks for missing or weak evidence. The community also calls it an RFE when NVC rejects a document in CEAC.', match: 'RFE' },
-    { term: 'DQ', full: 'Documentarily Qualified', def: 'NVC has accepted everything it needs. The case joins the London queue for an interview letter. "DQ\'d" means you reached it.', match: 'DQ' },
+    { term: 'NOID', full: 'Notice of Intent to Deny', def: 'USCIS says it plans to deny the petition and explains why. You can answer before it decides.', match: 'NOID' },
+    { term: 'DQ', full: 'Documentarily Qualified', def: 'NVC has reviewed and accepted everything it needs. Sending your documents is not enough: DQ comes when NVC accepts them. The State Department also says documentarily complete. The case joins the London queue for an interview letter. "DQ\'d" means you reached it.', match: 'DQ' },
     { term: 'IL', full: 'Interview Letter', def: 'The email from National_Visa_Center@state.gov with your interview date.', match: 'IL' },
     { term: 'AP', full: 'Administrative processing', def: 'Further checks after the interview. Short AP after an approval is routine and is not the same as a 221(g).', match: 'AP' },
     { term: 'PD', full: 'Priority date', def: 'The date USCIS received your I-130. Sets your place in the queue.', match: 'PD' },
@@ -63,14 +64,19 @@
     { term: 'Visa Bulletin', full: '', def: 'The State Department\'s monthly list of cut-off dates for each capped category and country. A case moves forward when its priority date is earlier than the date shown.' },
     { term: 'FAD', full: 'Final Action Date', def: 'The Visa Bulletin chart that decides when a visa can be issued. The case can be scheduled for an interview once the priority date is earlier than this date.', match: 'FAD' },
     { term: 'DFF', full: 'Dates for Filing', def: 'The earlier Visa Bulletin chart. Once the priority date is earlier than this date, NVC invites you to pay fees and submit documents.', match: 'DFF' },
-    { term: 'Current', full: 'Shown as "C"', def: 'No waiting line in that chart this month: any priority date qualifies. "My PD is current" means the priority date is earlier than the cut-off date.' },
+    { term: 'Current', full: 'Shown as "C"', def: 'No waiting line in that chart this month: any priority date qualifies. "My PD is current" means the priority date is earlier than the cut-off date.', cased: true },
     { term: 'Retrogression', full: '', def: 'When a Visa Bulletin date moves backwards because demand is higher than the visas left. A case that was current can fall behind again.' },
     { term: 'Chargeability', full: '', def: 'The country a visa counts against, normally the beneficiary\'s country of birth. Decides which Visa Bulletin column applies.' },
-    { term: 'ROW', full: 'Rest of world', def: 'Forum name for the Visa Bulletin column "All Chargeability Areas Except Those Listed". Used by everyone not born in mainland China, India, Mexico or the Philippines, including the UK.' },
+    { term: 'ROW', full: 'Rest of world', def: 'Forum name for the Visa Bulletin column "All Chargeability Areas Except Those Listed". Used by everyone not born in mainland China, India, Mexico or the Philippines, including the UK.', match: 'ROW' },
     { term: 'LPR', full: 'Lawful permanent resident', def: 'A green card holder.', match: 'LPR', official: 'https://ohss.dhs.gov/glossary#LPR' },
     { term: 'AOS', full: 'Adjustment of Status', def: 'Getting a green card from inside the US. This site covers the other route, consular processing through London.', match: 'AOS', official: 'https://ohss.dhs.gov/glossary#adjustment-of-status' },
     { term: 'DCF', full: 'Direct Consular Filing', def: 'Filing the I-130 at an embassy instead of USCIS, for a US citizen living abroad in exceptional cases. The I-130 page sums up the London criteria; this site does not support DCF cases.', match: 'DCF' },
     { term: 'CRBA', full: 'Consular Report of Birth Abroad', def: 'Proof that a child born abroad was a US citizen at birth. Replaces an immigrant visa for that child.', match: 'CRBA' },
+
+    // Reading the data
+    { term: 'Median', full: '', def: 'The middle wait: half of the cases took less time and half took longer. The data pages use medians, not averages, so a few very long cases do not pull the figure up.' },
+    { term: 'Middle half', full: '', def: 'The range the middle 50% of cases fall in, leaving out the quickest quarter and the slowest quarter.' },
+    { term: 'Fiscal year', full: 'FY', def: 'The US government year, 1 October to 30 September. Fiscal year 2026 began on 1 October 2025.' },
 
     // People and community terms
     { term: 'Petitioner', full: '', def: 'The US citizen or permanent resident who files the I-130.' },
@@ -115,7 +121,7 @@
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode(n) {
         for (let el = n.parentElement; el && el !== root; el = el.parentElement) {
-          if (SKIP.has(el.tagName) || el.hasAttribute('data-no-glossary') || el.classList.contains('glossary') || el.classList.contains('sidebar') || el.classList.contains('breadcrumb')) return NodeFilter.FILTER_REJECT;
+          if (SKIP.has(el.tagName) || el.hasAttribute('data-no-glossary') || el.classList.contains('glossary') || el.classList.contains('sidebar') || el.classList.contains('breadcrumb') || el.classList.contains('av-chart') || el.namespaceURI === 'http://www.w3.org/2000/svg') return NodeFilter.FILTER_REJECT;
         }
         return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
@@ -162,7 +168,8 @@
     const text = root.textContent;
     return TERMS.filter(t => {
       if (t.match) return pattern(t).test(text);
-      return new RegExp('\\b' + esc(t.term) + '\\b', 'i').test(text);
+      // cased: a term that is also an everyday word ("Current") counts only with its capital.
+      return new RegExp('\\b' + esc(t.term) + '\\b', t.cased ? '' : 'i').test(text);
     });
   }
 

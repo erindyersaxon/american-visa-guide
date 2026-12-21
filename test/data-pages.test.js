@@ -283,9 +283,9 @@ test('critique: the letters page badge uses the landing status line\'s words', (
 test('critique: interview letters are named the same way across the section', () => {
   const hub = read('data.html');
   assert.match(hub, />See every interview letter drop</);
-  assert.match(hub, /for cases Documentarily Qualified \(DQ\) by 14 April 2026\./, 'no-JS status text has the cut-off');
+  assert.match(hub, /It reached cases Documentarily Qualified \(DQ\), meaning NVC had accepted all their documents, by 14 April 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
-  assert.match(letters, /Last regular London batch recorded by the tracker/);
+  assert.match(letters, /Last regular London drop recorded by the tracker/);
   assert.match(letters, /Latest Documentarily Qualified \(DQ\) date reached/);
   assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });

@@ -14,7 +14,7 @@
     meta: { total_members: 219 },
     il_schedule: {
       recent_drops: [
-        { date:'2026-07-14', dq_to:'2026-04-13' },
+        { date:'2026-07-14', dq_to:'2026-04-14' },
       ],
     },
   };
