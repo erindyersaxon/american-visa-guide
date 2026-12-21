@@ -1323,12 +1323,12 @@ var AVG_DOCS = {
     "medical": "yes",
     "interview": "yes"
    },
-   "note": "Download from the <a href=\"https://uk.usembassy.gov/wp-content/uploads/sites/204/2023/03/USA-MEDICAL-QUESTIONNAIRE_IV.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">U.S. Embassy London website</a> (not CEAC), complete and print. Bring to the medical exam, and keep it in the front of your binder for the interview.",
+   "note": "Download from the <a href=\"https://uk.usembassy.gov/wp-content/uploads/sites/204/2023/03/USA-MEDICAL-QUESTIONNAIRE_IV.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US Embassy London website</a> (not CEAC), complete and print. Bring to the medical exam, and keep it in the front of your binder for the interview.",
    "items": [
     {
      "list": "binder",
      "id": "fr-4",
-     "label": "<strong>Completed Medical Questionnaire (IV18a)</strong>: download from the <a href=\"https://uk.usembassy.gov/wp-content/uploads/sites/204/2023/03/USA-MEDICAL-QUESTIONNAIRE_IV.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">U.S. Embassy London website</a>"
+     "label": "<strong>Completed Medical Questionnaire (IV18a)</strong>: download from the <a href=\"https://uk.usembassy.gov/wp-content/uploads/sites/204/2023/03/USA-MEDICAL-QUESTIONNAIRE_IV.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">US Embassy London website</a>"
     }
    ]
   },
