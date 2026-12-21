@@ -7,7 +7,8 @@
   instead of calling /api/dashboard, so the charts and the prose around them
   stay in step until someone refreshes both on purpose.
 
-  This script rewrites only the snapshot. It keeps the ids the page asks for
+  This script rewrites the snapshot and the figures in data-draw="cell"
+  elements, so readers without JavaScript see them too. It keeps the ids the page asks for
   (every data-source attribute, plus any listed in the snapshot tag's
   data-av-keep attribute) and sets as_of to the day /api/dashboard generated
   its payload. Read the page's prose after a refresh: sentences that quote a
@@ -17,6 +18,7 @@
     node scripts/data-snapshots/refresh.mjs                     # fetch the live API
     node scripts/data-snapshots/refresh.mjs --from payload.json --methods methods.json # use saved payloads
     node scripts/data-snapshots/refresh.mjs --check             # report, write nothing
+    node scripts/data-snapshots/refresh.mjs --fill              # write figures from the snapshots the pages hold
 
   Margins and the track record come from
   /api/data?methods=1. The refresh stops if the two responses differ in date
@@ -95,6 +97,56 @@ export function writeSnapshot(html, snap) {
   return html.replace(TAG, (_, open, _a, _b, close) => open + json + close);
 }
 
+// The text js/av-charts.js writes into a data-draw="cell" element, worked
+// out here so the page holds it before any script runs. attrs are the
+// element's data- attributes without the prefix (source, field, row, where,
+// agg, fmt, unavailable). Keep this in step with dash.draw('cell').
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const thousands = new Intl.NumberFormat('en-US', { maximumFractionDigits: 12 });
+export function cellText(data, attrs) {
+  const missing = attrs.unavailable || '–';
+  if (!(attrs.source in data)) return missing;
+  const d = data[attrs.source];
+  let v;
+  if (!attrs.field) v = d;
+  else {
+    let rows = Array.isArray(d) ? d : [d];
+    if (attrs.where) {
+      const i = attrs.where.indexOf('='), k = decodeURIComponent(attrs.where.slice(0, i)), val = decodeURIComponent(attrs.where.slice(i + 1));
+      rows = rows.filter((r) => String(r[k]) === val);
+    } else if (attrs.row) rows = [rows.at(+attrs.row)];
+    v = attrs.agg === 'sum' ? rows.reduce((s, r) => s + (+r[attrs.field] || 0), 0) : rows[0] ? rows[0][attrs.field] : null;
+  }
+  if (v == null || v === '' || (typeof v === 'number' && !Number.isFinite(v))) return missing;
+  const n = +v, f = attrs.fmt;
+  if (f === 'int') return thousands.format(n);
+  if (f === 'pct') return n + '%';
+  if (f === 'abspct') return Math.abs(n) + '%';
+  if (f === 'signedpct') return (n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n) + '%';
+  if (f === 'days') return n + ' days';
+  if (f === 'day') {
+    const m = String(v).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    return m ? `${+m[3]} ${MONTHS[+m[2] - 1]} ${m[1]}` : missing;
+  }
+  return String(v);
+}
+
+const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Write each cell's figure into the page, and drop its loading shimmer.
+export function fillCells(html, snap) {
+  return html.replace(/<([a-z]+)(\s[^>]*data-draw="cell"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs) => {
+    const a = {};
+    for (const m of attrs.matchAll(/\sdata-([a-z-]+)="([^"]*)"/g)) a[m[1]] = unescape(m[2]);
+    const open = attrs.replace(/\sclass="([^"]*)"/, (c, list) => {
+      const kept = list.split(/\s+/).filter((x) => x && x !== 'dash-skeleton').join(' ');
+      return kept ? ` class="${kept}"` : '';
+    });
+    return `<${tag}${open}>${escape(cellText(snap.data, a))}</${tag}>`;
+  });
+}
+
 export async function getJson(url) {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`${url} answered ${r.status}`);
@@ -104,7 +156,16 @@ export async function getJson(url) {
 // Every page, built before any is written, so a failure changes nothing.
 export const buildAll = (payload) => PAGES.map((rel) => {
   const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8'), snap = snapshotFor(html, payload);
-  return { rel, file, snap, html: writeSnapshot(html, snap) };
+  return { rel, file, snap, html: fillCells(writeSnapshot(html, snap), snap) };
+});
+
+// --fill: write each page's figures from the snapshot it already holds,
+// fetching nothing, so no figure changes.
+export const fillAll = () => PAGES.map((rel) => {
+  const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8'), tag = html.match(TAG);
+  if (!tag) throw new Error(`${rel}: page has no av-snapshot tag`);
+  const snap = JSON.parse(tag[3]);
+  return { rel, file, snap, html: fillCells(html, snap) };
 });
 
 async function main() {
@@ -114,6 +175,14 @@ async function main() {
   const from = option('--from'), methodsFrom = option('--methods');
   if (!from !== !methodsFrom) throw new Error('give --from and --methods together');
   const check = args.includes('--check');
+  if (args.includes('--fill')) {
+    for (const { rel, file, html } of fillAll()) {
+      const before = fs.readFileSync(file, 'utf8');
+      console.log(`${rel}: ${before === html ? 'already filled' : 'filled'}`);
+      if (!check && before !== html) fs.writeFileSync(file, html);
+    }
+    return;
+  }
   const payload = withMethods(await load(from, API), await load(methodsFrom, METHODS_API));
   for (const { rel, file, snap, html } of buildAll(payload)) {
     console.log(`${rel}: as_of ${snap.as_of}, ${Object.keys(snap.data).join(', ')}`);

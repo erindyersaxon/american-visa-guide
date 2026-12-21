@@ -99,6 +99,28 @@ test('member page snapshots hold what each page asks for, dated as the badge say
   assert.ok(idsFor(fs.readFileSync(path.join(__dirname, '..', 'public/data/wait-times.html'), 'utf8')).includes('passport_return'), 'calculator data kept');
 });
 
+// Readers without JavaScript, and search engines, see the snapshot's figures
+// in the page itself; av-charts.js then writes the same text over them.
+test('snapshot pages show their figures without JavaScript', async () => {
+  const { PAGES, fillCells, cellText } = await import('../scripts/data-snapshots/refresh.mjs');
+  assert.equal(cellText({ x: [{ v: '2026-07-14' }] }, { source: 'x', field: 'v', row: '0', fmt: 'day' }), '14 Jul 2026');
+  assert.equal(cellText({ x: [{ v: 1234 }] }, { source: 'x', field: 'v', row: '0', fmt: 'int' }), '1,234');
+  assert.equal(cellText({ x: [{ k: 'a', v: 86 }] }, { source: 'x', field: 'v', where: 'k=a', fmt: 'days' }), '86 days');
+  assert.equal(cellText({ x: [{ v: 2 }, { v: 3 }] }, { source: 'x', field: 'v', agg: 'sum', fmt: 'int' }), '5');
+  assert.equal(cellText({ x: [{ v: null }] }, { source: 'x', field: 'v', row: '0', unavailable: 'Unavailable' }), 'Unavailable');
+  let cells = 0;
+  for (const rel of PAGES) {
+    const html = fs.readFileSync(path.join(__dirname, '..', 'public', rel), 'utf8');
+    const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
+    assert.equal(fillCells(html, snap), html, `${rel}: cells already hold the snapshot's figures`);
+    for (const m of html.matchAll(/<[a-z]+[^>]*data-draw="cell"[^>]*>([^<]*)</g)) {
+      cells++;
+      assert.doesNotMatch(m[1], /^(Loading…|–|)$/, `${rel}: a cell still shows a placeholder`);
+    }
+  }
+  assert.ok(cells >= 10, 'snapshot pages have cells');
+});
+
 // Teal is for tracker members only: official renderers name official marks.
 test('official charts never use the members teal', () => {
   const js = read('js/av-charts.js');
