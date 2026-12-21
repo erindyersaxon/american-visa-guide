@@ -117,6 +117,7 @@ test('snapshot pages show their figures without JavaScript', async () => {
       cells++;
       assert.doesNotMatch(m[1], /^(Loading…|–|)$/, `${rel}: a cell still shows a placeholder`);
     }
+    assert.doesNotMatch(html, /data-draw="end-margin"[^>]*>Loading…</, `${rel}: the margin sentence still says Loading…`);
   }
   assert.ok(cells >= 10, 'snapshot pages have cells');
 });
@@ -294,9 +295,10 @@ test('the live dashboard and dated letters page describe the same regular batch 
 });
 
 test('the letter wait says how many members we cannot account for', () => {
-  const missing = /Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\. I don&#8217;t know if they are still waiting \(member-reported, as of 19 December 2026\)\./;
-  assert.match(read('data/wait-times.html'), missing);
-  assert.match(read('data/interview-letters.html'), missing);
+  // Dated as the page's snapshot, which holds the count.
+  const missing = (p) => new RegExp(`Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
+  assert.match(read('data/wait-times.html'), missing('data/wait-times.html'));
+  assert.match(read('data/interview-letters.html'), missing('data/interview-letters.html'));
   const card = read('data/dashboard.html').match(/id="letter-wait-card">[\s\S]*?<!-- \/letter-wait-card -->/)[0];
   assert.match(card, /data-field="median_days"/, 'the card shows the figure it explains');
   const cell = card.match(/<span[^>]*data-field="unaccounted"[^>]*>/)[0];
