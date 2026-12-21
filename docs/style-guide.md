@@ -6,9 +6,20 @@ Sources for the rules: `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `GUIDE_HUB_R
 
 ## 1. Who you write for
 
-One UK applicant, on a phone, with one question about one stage of their own case. They often arrive from a Reddit or Facebook link, mid-page.
+One reader, on a phone, with one question about one stage of their own case. They often arrive from a Reddit or Facebook link, mid-page. Most are in a UK case through US Embassy London. Write for each of these readers too:
 
-- Address the reader as "you". Write "I" for Erin where the site speaks for itself (the editorial policy, the about pages).
+- the US citizen or green card holder who files the petition, not only the relative who moves;
+- other family categories, such as parents, children and CRBA cases;
+- people who have already arrived, on the Life in the USA and Naturalization pages.
+
+Say who a page is for near the top when it isn't everyone.
+
+### Voice
+
+- **Erin speaks as "I" on every page.** Write "I checked this against the State Department page", not "we checked". The site has one author, and the byline says so.
+- **Members are "members", never "we".** Member data and member reports belong to the people who sent them: "Members report…", "In member timelines…". Keep Erin's own experience and the members' data clearly apart.
+- **Warm and candid.** Write like someone who has been through it and will tell you the truth. Name the stress where it is real (delays, a 221(g), a refusal), then say what to do. A wry line is fine where it helps; leave it out where a case is refused or stuck.
+- Address the reader as "you".
 - Lead with the answer. No "This page covers…" or "This page explains…" openers (H11).
 - Use "they" for a person whose pronouns you don't know.
 
@@ -59,6 +70,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 - **No em dashes** in page text (D5). **(test)** Use a full stop, a colon or a semicolon. Lists of links read "link: description".
 - **Lists:** order by sequence or by risk, never alphabetically by default.
 - **Dates:** "7 December 2026": day, month, year.
+- **Spelling:** American ("color", "organization", "license"). Write "US", not "U.S.", except inside an official name or title quoted word for word, such as a form title or a source's headline.
 - **London only:** a step, address or report that holds only for cases at the US Embassy London starts with `<span class="london-only">London only</span>`. A page that uses the label explains it once, in `<p class="london-key">` at the end of the article header. A heading that starts "London:" covers its section and needs no label. Use the words, never a flag: a flag reads as nationality, while the label is about where the case is processed, and Windows shows flag emoji as letters (decided 21 December 2026).
 
 ## 5. Callouts and folded sections
