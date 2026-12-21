@@ -206,7 +206,7 @@ export function registerCalcs(dash, d3) {
     title: 'Members by visa type, beside all London visas',
     description: 'Members by the visa category they reported (CR1/IR1 as spouses, IR2 and CR2/IR2 as children, IR5 as parents, F4 and family preference as F1 to F4), beside the State Department count for London.',
     fn: (member_rows, london_visa_categories) => {
-      const map = {'CR1/IR1': 'Husbands and wives of U.S. citizens (CR1, IR1)', 'IR5': 'Parents of U.S. citizens (IR5)', 'IR2': 'Children under 21 of U.S. citizens (IR2, CR2)', 'CR2/IR2': 'Children under 21 of U.S. citizens (IR2, CR2)', 'F4': 'Other relatives in the F1 to F4 queues', 'Family preference': 'Other relatives in the F1 to F4 queues'};
+      const map = {'CR1/IR1': 'Husbands and wives of US citizens (CR1, IR1)', 'IR5': 'Parents of US citizens (IR5)', 'IR2': 'Children under 21 of US citizens (IR2, CR2)', 'CR2/IR2': 'Children under 21 of US citizens (IR2, CR2)', 'F4': 'Other relatives in the F1 to F4 queues', 'Family preference': 'Other relatives in the F1 to F4 queues'};
       const c = {}; for (const r of member_rows) { const k = map[String(r.visa_category || '').trim()]; if (k) c[k] = (c[k] || 0) + 1; }
       return london_visa_categories.map(r => ({who_the_visa_is_for: r.who_the_visa_is_for, members: c[r.who_the_visa_is_for] || 0, all_london: +r.all_london}));
     }

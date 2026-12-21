@@ -215,7 +215,7 @@ test('escalation charts use the members teal scale only', () => {
 test('escalations spells out USCIS and RFE before using them', () => {
   // The "On this page" box repeats the headings; the rule is about the running text.
   const text = read('data/escalations.html').split('<main')[1].replace(/<script[\s\S]*?<\/script>|<nav class="toc otp[^"]*"[\s\S]*?<\/nav>/g, '').replace(/<[^>]+>/g, ' ');
-  for (const [abbr, full] of [['USCIS', 'U.S. Citizenship and Immigration Services (USCIS)'], ['RFE', 'Request for Evidence (RFE)']]) {
+  for (const [abbr, full] of [['USCIS', 'US Citizenship and Immigration Services (USCIS)'], ['RFE', 'Request for Evidence (RFE)']]) {
     const first = text.search(new RegExp(`\\b${abbr}\\b`));
     assert.ok(first > 0, abbr);
     assert.equal(text.indexOf(full) + full.length - abbr.length - 1, first, `${abbr} is spelled out on first use`);
