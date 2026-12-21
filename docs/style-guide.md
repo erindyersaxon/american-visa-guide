@@ -18,7 +18,8 @@ Say who a page is for near the top when it isn't everyone.
 
 - **Erin speaks as "I" on every page.** Write "I checked this against the State Department page", not "we checked". The site has one author, and the byline says so.
 - **Members are "members", never "we".** Member data and member reports belong to the people who sent them: "Members report…", "In member timelines…". Keep Erin's own experience and the members' data clearly apart.
-- **Warm and candid.** Write like someone who has been through it and will tell you the truth. Name the stress where it is real (delays, a 221(g), a refusal), then say what to do. A wry line is fine where it helps; leave it out where a case is refused or stuck.
+- **Warm and candid.** Write like someone who has been through it and will tell you the truth. Name the stress where it is real (delays, a 221(g), a refusal), then say what to do.
+- **Playful, never mocking.** A line of snark is welcome where it fits, at most one a section. Aim it at the process (waiting, forms, portals, fees) or at Erin herself, never at readers, members, officers or anyone's choices. Two checks: delete the joke and the sentence must still say everything the reader needs, and a literal reading must still be true. No jokes in headings, action lists, figures, legal statements, tool messages or templates, and none on refusal, 221(g), delay or public charge pages. No exclamation marks, emoji or puns (decided 21 December 2026).
 - Address the reader as "you".
 - Lead with the answer. No "This page covers…" or "This page explains…" openers (H11).
 - Use "they" for a person whose pronouns you don't know.
