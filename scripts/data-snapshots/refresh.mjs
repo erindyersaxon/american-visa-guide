@@ -134,16 +134,26 @@ export function cellText(data, attrs) {
 const unescape = (s) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const escape = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-// Write each cell's figure into the page, and drop its loading shimmer.
+// The sentence dash.draw('end-margin') writes. Keep the two in step.
+export function endMarginText(data) {
+  const m = data.end_to_end && data.end_to_end[0];
+  if (!m) return 'Margin unavailable.';
+  return m.margin_low == null ? 'Too few members for a margin.'
+    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
+}
+
+// Write each cell's figure, and each end-margin sentence, into the page,
+// and drop the loading shimmer.
 export function fillCells(html, snap) {
-  return html.replace(/<([a-z]+)(\s[^>]*data-draw="cell"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs) => {
+  return html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
     const a = {};
     for (const m of attrs.matchAll(/\sdata-([a-z-]+)="([^"]*)"/g)) a[m[1]] = unescape(m[2]);
     const open = attrs.replace(/\sclass="([^"]*)"/, (c, list) => {
       const kept = list.split(/\s+/).filter((x) => x && x !== 'dash-skeleton').join(' ');
       return kept ? ` class="${kept}"` : '';
     });
-    return `<${tag}${open}>${escape(cellText(snap.data, a))}</${tag}>`;
+    const text = draw === 'end-margin' ? endMarginText(snap.data) : cellText(snap.data, a);
+    return `<${tag}${open}>${escape(text)}</${tag}>`;
   });
 }
 
