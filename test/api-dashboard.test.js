@@ -65,6 +65,27 @@ test('end_to_end takes the median of each member\'s own total, not the sum of st
   assert.equal(e.n, 3)
   assert.equal(e.median_days, 200)
   assert.equal(typeof e.sum_of_step_medians, 'number')
+  assert.equal(e.margin_low, null, 'no margin under 10 members')
+})
+
+test('end_to_end gives a margin that redraws each letter batch together', async () => {
+  const { runCalcs } = await import('../api/dashboard.js')
+  // 6 batches a month apart, 4 members each, with totals spread inside each batch.
+  const rows = []
+  for (let b = 0; b < 6; b++) for (let k = 0; k < 4; k++) {
+    const letter = new Date(Date.UTC(2025, 2 + b, 10, 13)).toISOString()
+    const back = new Date(Date.UTC(2025, 4 + b, 1 + 3 * k)).toISOString().slice(0, 10)
+    rows.push(row({ username_raw: `m${b}-${k}`, i130_approval: '2024-12-01', dq_date: '2025-01-15', interview_letter: letter,
+      passport_in_hand: back, interview_expedited: false }))
+  }
+  const { out, errors } = runCalcs({ members: toMembers(rows), ...officialDatasets([]) })
+  assert.equal(errors.end_to_end, undefined)
+  const [e] = out.end_to_end
+  assert.equal(e.n, 24)
+  assert.equal(e.margin_groups, 6, 'one group per letter batch, not per member')
+  assert.equal(e.margin_approximate, true, 'fewer than 10 batches')
+  assert.ok(Number.isInteger(e.margin_low) && Number.isInteger(e.margin_high))
+  assert.ok(e.margin_low <= e.median_days && e.median_days <= e.margin_high, `${e.margin_low} to ${e.margin_high} around ${e.median_days}`)
 })
 
 test('handler still serves member charts when national_stats fails', async () => {

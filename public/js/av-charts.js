@@ -412,6 +412,16 @@ dash.draw('letter-margin', (el) => {
     : `Margin: ${Math.floor(m.low)} to ${Math.ceil(m.high)} days, from ${m.groups} letter batches.`;
 });
 
+// The margin for the whole wait after I-130 approval, as a sentence.
+dash.draw('end-margin', (el) => {
+  const source = dash.data('end_to_end');
+  if (source.status === 'loading') return;
+  const m = source.status === 'ok' && source.data[0];
+  if (!m) { el.textContent = 'Margin unavailable.'; return; }
+  el.textContent = m.margin_low == null ? 'Too few members for a margin.'
+    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
+});
+
 dash.draw('step-margins', (el) => {
   const r = AV.ready(el, ['step_margins']); if (!r) return;
   el.replaceChildren();

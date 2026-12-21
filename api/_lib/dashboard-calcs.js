@@ -10,7 +10,7 @@
 // once per calculation. d3 needs sum, median, quantileSorted, groups and
 // ascending: api/dashboard.js passes the small stand-in from d3-lite.js.
 
-import { batchWait, buildPhases, GROUPS, londonIntervals, phaseCases, withholdSmall } from './phases.js'
+import { batchKeys, batchWait, buildPhases, GROUPS, londonIntervals, phaseCases, withholdSmall } from './phases.js'
 import { medianMargin } from './uncertainty.js'
 
 export function registerCalcs(dash, d3) {
@@ -65,18 +65,25 @@ export function registerCalcs(dash, d3) {
   dash.calc('end_to_end', {
     inputs: ['member_rows', 'phases'],
     title: 'Whole wait, I-130 approval to passport back',
-    description: 'Each standard (not expedited) member\'s own days from I-130 approval to passport in hand, for members who reported both dates. Totals of zero or less, or over 3 years, are left out as entry errors. Gives the median, the middle half, the count, the span of passport dates, and the sum of the step medians (leaving out the medical steps, which sit inside the interview wait) for comparison. The median of members\' totals differs from the sum of step medians, because each step\'s median comes from a different group of members.',
+    description: 'Each standard (not expedited) member\'s own days from I-130 approval to passport in hand, for members who reported both dates. Totals of zero or less, or over 3 years, are left out as entry errors. Gives the median, the middle half, the count, the span of passport dates, and the sum of the step medians (leaving out the medical steps, which sit inside the interview wait) for comparison. The median of members\' totals differs from the sum of step medians, because each step\'s median comes from a different group of members. The margin (margin_low to margin_high days) is how far chance could move the median, redrawing members who shared an interview letter batch together, as for the letter wait; null with fewer than 10 members or 5 groups, approximate with fewer than 10 groups.',
     fn: (member_rows, phases) => {
       const day = 864e5;
       const sum_of_step_medians = phases.filter(p => p.stage !== 'Interview stage' && p.median_days != null).reduce((a, p) => a + p.median_days, 0);
-      const done = member_rows.filter(r => r.standard && r.i130_approval && r.passport_in_hand)
-        .map(r => ({total: Math.round((new Date(r.passport_in_hand) - new Date(r.i130_approval)) / day), back: String(r.passport_in_hand).slice(0, 10)}))
+      const standard = member_rows.filter(r => r.standard), batch = batchKeys(standard);
+      const done = standard.filter(r => r.i130_approval && r.passport_in_hand)
+        .map((r, i) => ({total: Math.round((new Date(r.passport_in_hand) - new Date(r.i130_approval)) / day), back: String(r.passport_in_hand).slice(0, 10),
+          group: batch.get(r) || `member ${r.id ?? i}`}))
         .filter(r => r.total > 0 && r.total <= 1095);
       const v = done.map(r => r.total).sort((a, b) => a - b), n = v.length;
-      if (!n) return [{n: 0, median_days: null, p25_days: null, p75_days: null, first_back: null, last_back: null, sum_of_step_medians}];
+      if (!n) return [{n: 0, median_days: null, p25_days: null, p75_days: null, first_back: null, last_back: null, sum_of_step_medians,
+        margin_low: null, margin_high: null, margin_groups: 0, margin_approximate: true}];
+      // Members in one letter batch share part of their wait, so they are redrawn together.
+      const m = medianMargin(done.map(r => ({days: r.total, group: r.group})));
+      const hide = n < 10 || m.low == null;
       const q = (p) => { const i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return Math.round(v[lo] + (v[hi] - v[lo]) * (i - lo)); };
       const backs = done.map(r => r.back).sort();
-      return [{n, median_days: q(0.5), p25_days: q(0.25), p75_days: q(0.75), first_back: backs[0], last_back: backs[n - 1], sum_of_step_medians}];
+      return [{n, median_days: q(0.5), p25_days: q(0.25), p75_days: q(0.75), first_back: backs[0], last_back: backs[n - 1], sum_of_step_medians,
+        margin_low: hide ? null : Math.floor(m.low), margin_high: hide ? null : Math.ceil(m.high), margin_groups: m.groups, margin_approximate: m.approximate}];
     }
   });
 
