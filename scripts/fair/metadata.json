@@ -1,9 +1,9 @@
 {
-  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair.",
+  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair. Each official_sources entry has updated: the date its file in data/official-stats was last refreshed from the source. Change it whenever you refresh the file.",
   "title": "US Embassy London family immigrant visa timelines: community statistics and official figures",
   "short_title": "American Visa Guide data",
   "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS, State Department and Department of Homeland Security figures for comparison. Member statistics cover NVC processing, interview letter batches, interview outcomes and passport return. Individual timelines are not included.",
-  "version_notes": "<p>Changes from version 2026.12.19.2:</p><ul><li><b>outcomes.csv (check code that reads it):</b> visa_pause, denied and public_charge are now one row, paused_or_refused. The total is unchanged.</li><li><b>New files:</b> METHODS.md explains the calculations. method_checks.csv and backtest.csv show how far the medians can be trusted. official/ohss_route_uk_born.csv and official/ohss_route_by_relationship.csv give DHS counts of new green card holders by consular processing and adjustment of status.</li><li><b>New columns:</b> phases.csv adds margins for each median, the groups behind them, members we cannot account for, and gaps left out for length. interview_letter_drops.csv adds the median wait in each letter batch.</li><li><b>Figures:</b> no median changed. medical_to_interview now counts 76 members, not 79, because its 270-day window ends a day later.</li></ul>",
+  "version_notes": "<p>Changes from version 2026.12.20:</p><ul><li><b>Removed (check code that reads them):</b> trends.csv and il_to_interview_lookup.csv. Most trends.csv rows were empty, because they grouped members by DQ date and recent DQ dates have no letters yet, and its one recent figure for DQ to letter differed from the one in phases.csv. The median wait in each batch, median_wait_days in interview_letter_drops.csv, gives the same view over time. il_to_interview_lookup.csv was kept by hand, not calculated from member data, and some months rested on one to three members. interview_letter_drops.csv gives each batch's interview dates.</li><li><b>Official files:</b> the README now gives the date each file in official/ was last updated from its source.</li></ul>",
   "creators": [
     { "name": "Saxon, Erin Dyer", "given": "Erin Dyer", "family": "Saxon", "orcid": "0000-0001-6769-1246", "affiliation": "Harvard University" }
   ],
@@ -35,6 +35,7 @@
   "official_sources": [
     {
       "file": "ir_quarterly.csv",
+      "updated": "2026-12-17",
       "publisher": "US Citizenship and Immigration Services",
       "title": "Form I-130 performance data by case status and office, quarterly; Quarterly all-forms reports",
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
@@ -42,6 +43,7 @@
     },
     {
       "file": "uscis_quarterly_forms_extract.csv",
+      "updated": "2026-12-17",
       "publisher": "US Citizenship and Immigration Services",
       "title": "Number of Service-wide Forms by Quarter, Form Status, and Processing Time",
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
@@ -49,6 +51,7 @@
     },
     {
       "file": "i130_monthly_all.csv",
+      "updated": "2026-11-25",
       "publisher": "US Citizenship and Immigration Services",
       "title": "Monthly reports to Congress on I-130 processing",
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
@@ -56,6 +59,7 @@
     },
     {
       "file": "ir_historic_median.csv",
+      "updated": "2026-11-25",
       "publisher": "US Citizenship and Immigration Services",
       "title": "Historic processing times",
       "url": "https://egov.uscis.gov/processing-times/historic-pt",
@@ -63,6 +67,7 @@
     },
     {
       "file": "time_measures.csv",
+      "updated": "2026-12-17",
       "publisher": "US Citizenship and Immigration Services",
       "title": "Quarterly all-forms report; Historic processing times",
       "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data",
@@ -70,6 +75,7 @@
     },
     {
       "file": "london_issuances.csv",
+      "updated": "2026-11-25",
       "publisher": "US Department of State",
       "title": "Monthly Immigrant Visa Issuance Statistics (IV Issuances by Post and Visa Class)",
       "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html",
@@ -77,6 +83,7 @@
     },
     {
       "file": "london_issuances_all_classes.csv",
+      "updated": "2026-11-25",
       "publisher": "US Department of State",
       "title": "Monthly Immigrant Visa Issuance Statistics (IV Issuances by Post and Visa Class)",
       "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/immigrant-visa-statistics/monthly-immigrant-visa-issuances.html",
@@ -84,6 +91,7 @@
     },
     {
       "file": "rvo_fy2015_2024_london_and_uk_born.csv",
+      "updated": "2026-11-25",
       "publisher": "US Department of State",
       "title": "Report of the Visa Office, FY2015 to FY2024",
       "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-statistics/annual-reports.html",
@@ -91,6 +99,7 @@
     },
     {
       "file": "nvc_timeframes.csv",
+      "updated": "2026-12-15",
       "publisher": "US Department of State, National Visa Center",
       "title": "NVC Timeframes",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
@@ -98,6 +107,7 @@
     },
     {
       "file": "ohss_uk_born_by_year.csv",
+      "updated": "2026-12-03",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Yearbook of Immigration Statistics 2024, Tables 3, 21 and 22",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
@@ -105,6 +115,7 @@
     },
     {
       "file": "ohss_uk_born_by_class.csv",
+      "updated": "2026-12-03",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Yearbook of Immigration Statistics 2024, Table 10",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
@@ -112,6 +123,7 @@
     },
     {
       "file": "ohss_route_uk_born.csv",
+      "updated": "2026-12-19",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Yearbook tables 8 to 11 broken out by new arrivals and adjustments of status, Table 10, fiscal years 2015 to 2024",
       "url": "https://ohss.dhs.gov/topics/immigration/lawful-permanent-residents/lpr-yearbook-tables-8-11-expanded",
@@ -119,6 +131,7 @@
     },
     {
       "file": "ohss_route_by_relationship.csv",
+      "updated": "2026-12-19",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Legal Immigration and Adjustment of Status Report, Table 1B, fourth quarter, fiscal years 2016 to 2025",
       "url": "https://ohss.dhs.gov/topics/immigration/legal-immigration-and-adjustment-status-report",
@@ -126,6 +139,7 @@
     },
     {
       "file": "ohss_uk_born_by_state.csv",
+      "updated": "2026-12-03",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "Yearbook of Immigration Statistics 2024, Lawful Permanent Residents and Naturalizations Supplemental Table 1",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
@@ -133,6 +147,7 @@
     },
     {
       "file": "ohss_state_fy2024.csv",
+      "updated": "2026-12-04",
       "publisher": "US Department of Homeland Security, Office of Homeland Security Statistics",
       "title": "State immigration data 2013 to 2024 (fiscal year 2024 rows), with UK-born figures from the Yearbook of Immigration Statistics 2024",
       "url": "https://ohss.dhs.gov/topics/immigration/yearbook/2024",
@@ -148,13 +163,13 @@
       "kind": "members",
       "name": "Interview letter batches from the US Embassy London",
       "description": "Each batch of interview letters London has sent, as members report them: the date, the range of documentarily qualified (DQ) dates covered, letters and interview dates reported, and members still waiting by DQ month.",
-      "files": ["interview_letter_drops.csv", "awaiting_interview_letter.csv", "il_to_interview_lookup.csv"]
+      "files": ["interview_letter_drops.csv", "awaiting_interview_letter.csv"]
     },
     "/data/wait-times": {
       "kind": "members",
       "name": "London family visa wait times by step",
       "description": "Median and interquartile days for each step of a London family immigrant visa case, from I-130 approval to passport return, from member timelines.",
-      "files": ["phases.csv", "intervals.csv", "trends.csv"]
+      "files": ["phases.csv", "intervals.csv"]
     },
     "/data/interviews": {
       "kind": "members",

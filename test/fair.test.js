@@ -139,6 +139,7 @@ test('every official CSV has a source in metadata.json', () => {
   const listed = new Set(META.official_sources.map(s => s.file));
   for (const f of files) assert.ok(listed.has(f), `${f} needs an official_sources entry`);
   for (const s of META.official_sources) assert.match(s.url, /^https:\/\/[a-z.]*(uscis|state|dhs)\.gov\//, s.file);
+  for (const s of META.official_sources) assert.match(s.updated || '', /^\d{4}-\d{2}-\d{2}$/, `${s.file}: updated date`);
 });
 
 test('the citation follows APA and names the license', async () => {
@@ -238,10 +239,13 @@ test('exact dates are withheld when fewer than 5 members stand behind them', asy
   assert.deepEqual([nov.dq_from, nov.dq_to, nov.members_waiting, nov.dates_suppressed], [null, null, 1, true]);
 });
 
-test('trends.csv gives the number of cases, and places already withheld by the API stay withheld', async () => {
-  const { buildTables } = await lib();
+test('the export leaves out the trends and hand-kept lookup, and places already withheld by the API stay withheld', async () => {
+  const { buildTables, TABLES } = await lib();
   const t = buildTables({ ...API, state_distribution: { California: 18, Ohio: null } });
-  assert.deepEqual(t['trends.csv'][0], { interval: 'dq_to_il', period: 'all_time', n: 182, median_days: 68 });
+  for (const f of ['trends.csv', 'il_to_interview_lookup.csv']) {
+    assert.ok(!(f in t), `${f} is built`);
+    assert.ok(!(f in TABLES), `${f} is documented`);
+  }
   assert.deepEqual(t['us_state_distribution.csv'][1], { us_state: 'Ohio', members: null, suppressed: true });
 });
 
