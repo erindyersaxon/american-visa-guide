@@ -183,17 +183,28 @@ export function nvcPaceText(data, attrs, asOf) {
   return `At NVC\u2019s pace on ${asof}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
 }
 
+// The sentence dash.draw('il-front') writes: the furthest DQ date a regular
+// IL drop has reached, and how many days behind the snapshot date that is.
+export function ilFrontText(data, asOf) {
+  const k = (data.key_stats || []).find((r) => r.metric === 'latest_dq_with_il');
+  if (!k || !k.value || !asOf) return '';
+  const front = String(k.value).slice(0, 10);
+  const behind = Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(front + 'T00:00:00Z')) / 864e5);
+  const day = (v) => cellText({ x: v }, { source: 'x', fmt: 'day' });
+  return `As of ${day(asOf)}, London\u2019s regular interview letter drops have reached cases DQ\u2019d by ${day(front)}. That is ${behind} days behind. If your DQ date is later, no regular drop has reached it yet.`;
+}
+
 // Write each cell's figure, and each end-margin sentence, into the page,
 // and drop the loading shimmer.
 export function fillCells(html, snap) {
-  html = html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin|nvc-pace)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
+  html = html.replace(/<([a-z]+)(\s[^>]*data-draw="(cell|end-margin|nvc-pace|il-front)"[^>]*)>([^<]*)<\/\1>/g, (all, tag, attrs, draw) => {
     const a = {};
     for (const m of attrs.matchAll(/\sdata-([a-z-]+)="([^"]*)"/g)) a[m[1]] = unescape(m[2]);
     const open = attrs.replace(/\sclass="([^"]*)"/, (c, list) => {
       const kept = list.split(/\s+/).filter((x) => x && x !== 'dash-skeleton').join(' ');
       return kept ? ` class="${kept}"` : '';
     });
-    const text = draw === 'end-margin' ? endMarginText(snap.data) : draw === 'nvc-pace' ? nvcPaceText(snap.data, a, snap.as_of) : cellText(snap.data, a);
+    const text = draw === 'end-margin' ? endMarginText(snap.data) : draw === 'nvc-pace' ? nvcPaceText(snap.data, a, snap.as_of) : draw === 'il-front' ? ilFrontText(snap.data, snap.as_of) : cellText(snap.data, a);
     return `<${tag}${open}>${escape(text)}</${tag}>`;
   });
   html = html.replace(/<div([^>]*data-draw="dq-quarters"[^>]*)>[\s\S]*?<\/div><!-- \/dq-quarters -->/, (all, attrs) =>
