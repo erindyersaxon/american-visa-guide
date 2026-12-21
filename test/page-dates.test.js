@@ -41,7 +41,7 @@ test('every page-dates line says it is not legal advice', () => {
 });
 
 test('every source badge names its kind in words', () => {
-  const KINDS = ['Official', 'Community', 'Press', 'Organization', 'Our analysis'];
+  const KINDS = ['Official', 'Community', 'Press', 'Organization', 'My analysis'];
   for (const f of walk(PUB)) {
     const html = fs.readFileSync(f, 'utf8');
     for (const m of html.matchAll(/<span class="src__kind[^"]*">([^<]*)<\/span>/g))
