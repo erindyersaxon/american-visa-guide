@@ -461,3 +461,21 @@ test('the DQ quarter table and its sentence match the interview letters snapshot
     'the sentence names the first and latest quarters with a middle wait');
   assert.ok(card.includes(asOfWords('data/interview-letters.html')), 'dated as the snapshot');
 });
+
+// The DQ-to-letter wait is charted by DQ quarter, from medians only. The step
+// chart of DQ dates reached made every drop look behind, so it must not return.
+test('the DQ-to-letter wait chart is drawn by DQ quarter on the letters page and the dashboard', () => {
+  const js = read('js/av-charts.js');
+  assert.match(js, /dash\.draw\('dq-wait-bars'/);
+  assert.doesNotMatch(js, /dash\.draw\('il-frontier'/);
+  assert.doesNotMatch(js.slice(js.indexOf("dash.draw('dq-wait-bars'"), js.indexOf("dash.draw('awaiting'")), /mean|average/i);
+  for (const p of ['data/interview-letters.html', 'data/dashboard.html']) {
+    const html = read(p);
+    assert.ok(html.includes('data-draw="dq-wait-bars" data-source="dq_quarters awaiting_il"'), p);
+    assert.ok(!html.includes('il-frontier'), p);
+    assert.ok(html.includes('by when they were DQ&#8217;d</h3>'), p);
+  }
+  // The letters page's snapshot carries both datasets the chart reads.
+  const snap = JSON.parse(read('data/interview-letters.html').match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  for (const k of ['dq_quarters', 'awaiting_il']) assert.ok(Array.isArray(snap.data[k]) && snap.data[k].length, k);
+});
