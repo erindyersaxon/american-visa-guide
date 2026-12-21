@@ -761,53 +761,68 @@ dash.draw('il-front', (el) => {
   el.textContent = `As of ${AV.fDay(AV.day(AV.dataAsOf))}, London\u2019s regular interview letter drops have reached cases DQ\u2019d by ${AV.fDay(AV.day(String(front).slice(0, 10)))}. That is ${behind} days behind. If your DQ date is later, no regular drop has reached it yet.`;
 });
 
-// The furthest DQ date London had reached at each drop, as steps. A dotted
-// diagonal marks "no wait at all" (DQ date = drop date), so the gap below it
-// is how far behind London was. After the last drop the line runs flat to
-// the data's own date, dashed, with the days behind marked.
-dash.draw('il-frontier', (el) => {
-  const r = AV.ready(el, ['il_drops']); if (!r) return;
-  const rows = r[0].map(d => ({t: AV.day(d.drop_date), b: AV.day(d.dq_to), n: +d.ils_issued})).sort((p, q) => p.t - q.t);
-  if (!rows.length || !AV.dataAsOf) { el.textContent = 'No regular London drops in the available tracker data.'; return; }
-  let m = null;
-  for (const d of rows) { m = m && m > d.b ? m : d.b; d.front = m; d.behind = Math.round((d.t - m) / 864e5); }
-  const now = AV.day(AV.dataAsOf), last = rows[rows.length - 1], behind = Math.round((now - last.front) / 864e5);
+// The wait from DQ to interview letter by the quarter members were DQ'd:
+// one bar per quarter at its median, with a pale band for the middle half.
+// Quarters still in progress have no median; their members still waiting
+// show as a striped bar of the wait so far, counted to the data's own date.
+// Each row is a line of text over a full-width bar, so phones fit it too.
+dash.draw('dq-wait-bars', (el) => {
+  const r = AV.ready(el, ['dq_quarters', 'awaiting_il']); if (!r) return;
+  const [qs, waiting] = r;
+  if (!qs.length || !AV.dataAsOf) { el.textContent = 'No quarter has enough members yet.'; return; }
+  const now = AV.day(AV.dataAsOf), days = s => Math.round((now - AV.day(s)) / 864e5);
+  const rows = qs.slice().sort((a, b) => a.quarter_start.localeCompare(b.quarter_start)).map(q => {
+    const start = q.quarter_start.slice(0, 7), end = d3.utcFormat('%Y-%m')(d3.utcMonth.offset(AV.day(q.quarter_start), 2));
+    const w = waiting.filter(m => m.dq_month >= start && m.dq_month <= end);
+    const row = {q, med: q.complete && q.median_days != null ? +q.median_days : null};
+    if (row.med == null && w.length) {
+      row.n = d3.sum(w, m => +m.members_waiting);
+      row.lo = days(d3.max(w, m => m.newest_dq)); row.hi = days(d3.min(w, m => m.oldest_dq));
+    }
+    return row;
+  });
   const narrow = (el.clientWidth || 600) < 500;
-  const f = AV.frame(el, narrow ? 310 : 350, {t: 30, r: narrow ? 12 : 24, b: 44, l: 56},
-    `Step chart of the furthest DQ date London's regular interview letter drops had reached, from ${AV.fDay(rows[0].t)} to ${AV.fDay(last.t)}. Until then each drop reached a later DQ date. No regular drop has been recorded since ${AV.fDay(last.t)}, so London is still at DQ dates up to ${AV.fDay(last.front)}, ${behind} days behind ${AV.fDay(now)}.`);
-  const x = d3.scaleUtc([d3.utcMonth.floor(rows[0].t), now], [0, f.iw]);
-  const y = d3.scaleUtc([d3.utcMonth.floor(d3.min(rows, d => d.front)), now], [f.ih, 0]);
-  const T = AV.tip(el);
-  // Grid and axes, quarterly both ways.
-  const ty = d3.utcMonth.every(3).range(d3.utcMonth.every(3).ceil(y.domain()[0]), d3.utcDay.offset(now, 1));
-  AV.axis(f.g.append('g'), d3.axisLeft(y).tickValues(ty).tickFormat(AV.fMonS).tickSize(-f.iw)).call(a => { a.select('.domain').remove(); a.selectAll('.tick text').attr('x', -6); });
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${f.ih})`), d3.axisBottom(x).tickValues(AV.quarterTicks(f.svg, x)).tickFormat(AV.fMonS).tickSize(4));
-  f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', f.ih + 38).attr('text-anchor', 'middle').text('Day the drop went out');
-  f.g.append('text').attr('class', 'av-tick').attr('x', -f.m.l).attr('y', -16).text('DQ dates reached');
-  // "No wait": DQ date = drop date.
-  const d0 = d3.max([x.domain()[0], y.domain()[0]]);
-  f.g.append('line').attr('x1', x(d0)).attr('y1', y(d0)).attr('x2', x(now)).attr('y2', y(now))
-    .style('stroke', 'var(--cds-chart-muted)').style('stroke-dasharray', '2 4').style('stroke-width', 1.5);
-  const dm = new Date((+d0 + +now) / 2);
-  f.g.append('text').attr('class', 'av-tick').attr('x', x(dm) - 6).attr('y', y(dm) - 6).attr('text-anchor', 'end').text('No wait at all');
-  // Steps up to the last drop, then flat and dashed to the data's own date.
-  const step = d3.line().x(d => x(d.t)).y(d => y(d.front)).curve(d3.curveStepAfter);
-  f.g.append('path').datum(rows).attr('d', step).style('fill', 'none').style('stroke', 'var(--av-members)').style('stroke-width', 2.5);
-  f.g.append('line').attr('x1', x(last.t)).attr('x2', x(now)).attr('y1', y(last.front)).attr('y2', y(last.front))
-    .style('stroke', 'var(--av-warn-mark)').style('stroke-width', 2.5).style('stroke-dasharray', '6 4');
-  f.g.selectAll(null).data(rows).join('circle').attr('cx', d => x(d.t)).attr('cy', d => y(d.front)).attr('r', 3).style('fill', 'var(--av-members)');
-  // How far behind today: a bracket from the flat line up to the diagonal.
-  const bx = x(now) - 2;
-  f.g.append('line').attr('x1', bx).attr('x2', bx).attr('y1', y(last.front)).attr('y2', y(now)).style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1.5);
-  for (const v of [last.front, now]) f.g.append('line').attr('x1', bx - 5).attr('x2', bx + 1).attr('y1', y(v)).attr('y2', y(v)).style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1.5);
-  f.g.append('text').attr('class', 'av-lbl av-num').attr('x', bx - 8).attr('y', (y(last.front) + y(now)) / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
-    .style('fill', 'var(--av-warn-mark)').text(`${behind} days behind`);
-  // Phones have little room right of the last drop, so the label sits above the flat line there.
-  f.g.append('text').attr('class', 'av-lbl').attr('x', narrow ? bx - 8 : (x(last.t) + bx) / 2).attr('y', y(last.front) + (narrow ? -7 : 18))
-    .attr('text-anchor', narrow ? 'end' : 'middle').style('fill', 'var(--av-warn-mark)')
-    .text(narrow ? `No drop since ${d3.utcFormat('%-d %b')(last.t)}` : `No drop since ${AV.fDay(last.t)}`);
-  const hit = f.g.selectAll(null).data(rows).join('circle').attr('cx', d => x(d.t)).attr('cy', d => y(d.front)).attr('r', 12).attr('fill', 'transparent');
-  AV.hover(hit, T, d => [`Drop on ${AV.fDay(d.t)}`, `Reached DQ dates up to ${AV.fDay(d.front)}`, `${d.behind} days behind on the day`, `${d.n} ${d.n === 1 ? 'letter' : 'letters'} reported`]);
+  const sub = ({q, med}) => `${q.members} members` + (med == null ? (q.letters ? `, ${q.letters} with letters` : '')
+    : q.no_letter ? `, ${q.no_letter} ${narrow ? 'no letter' : 'with no letter logged'}` : '');
+  const val = d => d.med != null ? `${d.med} days` : d.n ? `${d.n} still waiting: ${d.lo === d.hi ? d.hi : `${d.lo}–${d.hi}`} days so far` : 'No median yet';
+  const said = rows.map(d => `${d.q.quarter}: ${d.med != null ? `median ${d.med} days, middle half ${d.q.p25_days} to ${d.q.p75_days}` : val(d)}`).join('. ');
+  const rh = narrow ? 70 : 54, f = AV.frame(el, rows.length * rh + 46, {t: 4, r: 8, b: 42, l: 2},
+    `Wait from DQ to interview letter by the quarter members were DQ\u2019d, as of ${AV.fDay(now)}. ${said}.`);
+  const x = d3.scaleLinear([0, d3.max(rows, d => Math.max(d.q.p75_days || 0, d.med || 0, d.hi || 0))], [0, f.iw]).nice();
+  // Stripes for "still waiting", as the outcome chart draws them.
+  const id = 'avd-wait-' + Math.random().toString(36).slice(2, 8);
+  const p = f.svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+  p.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--color-card)');
+  p.append('rect').attr('width', 2.5).attr('height', 6).style('fill', 'var(--av-warn-mark)');
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${rows.length * rh})`), d3.axisBottom(x).ticks(6).tickSize(-rows.length * rh))
+    .call(a => { a.select('.domain').remove(); a.selectAll('.tick line').style('stroke', 'var(--color-border)').style('stroke-opacity', 0.6); });
+  f.g.append('text').attr('class', 'av-tick').attr('x', f.iw / 2).attr('y', rows.length * rh + 36).attr('text-anchor', 'middle').text('Days from DQ to interview letter');
+  const g = f.g.selectAll(null).data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
+  const head = g.append('text').attr('class', 'av-lbl').attr('y', 16);
+  head.append('tspan').style('font-weight', 600).text(d => d.q.quarter);
+  head.append('tspan').attr('class', 'av-tick').attr('dx', 6).text(d => sub(d));
+  const done = g.filter(d => d.med != null);
+  done.append('rect').attr('x', d => x(d.q.p25_days)).attr('y', 24).attr('width', d => Math.max(2, x(d.q.p75_days) - x(d.q.p25_days))).attr('height', 22).attr('rx', 3).style('fill', 'var(--av-members-1)').style('opacity', 0.45);
+  done.append('rect').attr('x', 0).attr('y', 30).attr('width', d => x(d.med)).attr('height', 10).attr('rx', 2).style('fill', 'var(--av-members)');
+  done.append('circle').attr('cx', d => x(d.med)).attr('cy', 35).attr('r', 5).style('fill', 'var(--av-members)');
+  const open = g.filter(d => d.med == null && d.n);
+  open.append('rect').attr('x', 0.5).attr('y', 27).attr('width', d => x(d.hi)).attr('height', 16).attr('rx', 2)
+    .style('fill', `url(#${id})`).style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1);
+  // The figure sits right of the bar where it fits; else under the bar on phones, or at the row's end above it.
+  g.each(function (d) {
+    const end = d.med != null ? x(Math.max(d.med, d.q.p75_days)) : d.n ? x(d.hi) : 0;
+    const t = d3.select(this).append('text').attr('class', 'av-lbl av-num').style('font-weight', 600)
+      .style('fill', d.med != null ? 'var(--av-members)' : 'var(--av-warn-mark)').text(val(d));
+    const w = t.node().getComputedTextLength();
+    if (end + 8 + w <= f.iw) t.attr('x', end + 8).attr('y', 39);
+    else if (narrow) t.attr('x', 0).attr('y', 62);
+    else t.attr('x', f.iw).attr('y', 16).attr('text-anchor', 'end');
+  });
+  // A row label too long for the width keeps just the member count.
+  head.each(function (d) {
+    const fig = this.parentNode.querySelector('.av-num'), beside = fig.getAttribute('text-anchor') === 'end' ? fig.getComputedTextLength() + 12 : 0;
+    if (this.getComputedTextLength() + beside > f.iw) d3.select(this).select('.av-tick').text(`${d.q.members} members`);
+  });
 });
 
 // Records are grouped by document-complete month. The cutoff count is not
