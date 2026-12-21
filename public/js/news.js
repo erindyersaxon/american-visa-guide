@@ -53,6 +53,18 @@
       "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
     },
     {
+      "id": "official-2026-12-18-u-s-embassy-london-united-kingdom-holida",
+      "date": "2026-12-18",
+      "type": "official",
+      "source": "US Embassy London",
+      "title": "U.S. Embassy London, United Kingdom: Holiday Hours",
+      "url": "https://uk.usembassy.gov/routine-message-u-s-embassy-london-united-kingdom-holiday-hours/",
+      "note": "The embassy in London and the consulates in Edinburgh, Belfast and Hamilton offer no routine consular services from 23 to 28 December 2026 and from 30 December 2026 to 1 January 2027. They open for routine services on 29 December. The embassy says it will contact you to rebook any routine appointment on those dates. In the US, Executive Order 14444 closes federal executive departments and agencies, which include USCIS and the State Department, on Thursday 24 December. Agency heads can keep some offices open.",
+      "sources": [
+        { "label": "White House: Executive Order 14444 (11 December 2026)", "url": "https://whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026" }
+      ]
+    },
+    {
       "id": "clinic-ecf165-worksheet-viu",
       "date": "2026-12-17",
       "type": "official",
