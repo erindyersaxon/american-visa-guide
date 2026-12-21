@@ -1,6 +1,6 @@
 # Style guide
 
-The rules every page on americanvisaguide.com follows. Use it when you write a page, edit one, or ask an agent to. Section names and link labels live in [site-labels.md](site-labels.md). The public promises about sources, dates and corrections live on [/about/editorial-policy](../public/about/editorial-policy.html); this guide does not change them.
+The rules every page on americanvisaguide.com follows. Use it when you write a page, edit one, or ask an agent to. Section names and link labels live in [site-labels.md](site-labels.md). The voice behind these rules, with examples and the playful lines in use, lives in [brand-voice.md](brand-voice.md). The public promises about sources, dates and corrections live on [/about/editorial-policy](../public/about/editorial-policy.html); this guide does not change them.
 
 Sources for the rules: `EDITORIAL_STANDARDS_REVIEW.md` (H1 to H13), `GUIDE_HUB_REVIEW.md` (G1 to G6) and the decisions D1 to D5 in `SITE_CONSISTENCY_TASKS.md`. A rule marked **(test)** fails `npm test` when a page breaks it.
 
