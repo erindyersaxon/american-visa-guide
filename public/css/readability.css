@@ -328,3 +328,26 @@ ol.footnotes li:target { background: var(--color-card); outline: 1px solid var(-
 .stage-verify h3 {
   letter-spacing: 0 !important;
 }
+
+/* How-long: USCIS decisions by quarter, with the median quarter as a dashed line.
+   Bars are USCIS figures (official colour); the line is Erin's planning pace. */
+.pace-chart { margin: 1.5rem 0 1rem; }
+.pace-chart figcaption { font-size: 0.95rem; line-height: 1.5; margin-bottom: 0.75rem; }
+.pace-chart figcaption strong { display: block; }
+.pace-chart__bars { list-style: none; margin: 0; padding: 0; }
+.pace-chart__bars li { display: grid; grid-template-columns: 7.5rem 1fr 5rem; align-items: center; gap: 0.75rem; padding: 0.3rem 0; margin: 0; }
+.pace-chart__q { font-size: 0.9rem; }
+.pace-chart__track { position: relative; height: 1.4rem; }
+.pace-chart__bar { display: block; height: 100%; background: var(--official, #7A4A12); border-radius: 2px; }
+.pace-chart__track::after { content: ""; position: absolute; left: var(--m); top: -0.35rem; bottom: -0.35rem; border-left: 2px dashed var(--color-ink); box-shadow: 1px 0 0 var(--color-paper), -1px 0 0 var(--color-paper); }
+.pace-chart__n { font-variant-numeric: tabular-nums; font-size: 0.9rem; text-align: right; }
+.pace-chart__key { font-size: 0.85rem; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
+.pace-chart__swatch { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--official, #7A4A12); border-radius: 2px; }
+.pace-chart__swatch--median { width: 0; height: 1rem; background: none; border-left: 2px dashed var(--color-ink); margin-left: 0.6rem; border-radius: 0; }
+.pace-rate { margin: 1rem 0 1.5rem; border: 1px solid var(--color-border); border-radius: 6px; padding: 0.75rem 1rem; }
+.pace-rate summary { cursor: pointer; font-weight: 600; }
+.pace-rate[open] summary { margin-bottom: 0.75rem; }
+.pace-chart__k { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; margin-right: 0.75rem; }
+.pace-chart__swatch--median { margin-left: 0; }
+.pace-chart__q { white-space: nowrap; }
+@media (max-width: 480px) { .pace-chart__bars li { grid-template-columns: 5.4rem 1fr 3.6rem; gap: 0.4rem; } .pace-chart__q, .pace-chart__n { font-size: 0.8rem; } }

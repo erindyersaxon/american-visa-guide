@@ -170,10 +170,14 @@ test('each USCIS pace scenario follows from the USCIS counts and the phase table
   const start = html.indexOf('id="scenarios"');
   assert.ok(start > 0, 'no scenarios section');
   const section = html.slice(start, html.indexOf('</section>', start));
-  const shown = section.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
+  // The scenario table is the first table; the drop-down's USCIS table comes later.
+  const table = section.slice(0, section.indexOf('</table>'));
+  const shown = table.match(/<tr>[\s\S]*?<\/tr>/g).slice(1).map((tr) =>
     [...tr.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => nums(text(m[1]).replace(/,/g, ''))));
-  const year = quarters.slice(-4).reduce((n, q) => n + decided(q), 0) / 4;
-  const paces = [year, decided(quarters.at(-2)), decided(quarters.at(-1))];
+  // The site uses medians: the first pace is the median of the last four quarters.
+  const four = quarters.slice(-4).map(decided).sort((p, q) => p - q);
+  const median = (four[1] + four[2]) / 2;
+  const paces = [median, decided(quarters.at(-2)), decided(quarters.at(-1))];
   const [nvc, london] = [nums(cells[1][1]), nums(cells[2][1])];
   assert.deepEqual(shown, paces.map((pace) => {
     const months = Math.round(Number(quarters.at(-1).ir_pending) / pace * 3);
@@ -181,6 +185,23 @@ test('each USCIS pace scenario follows from the USCIS counts and the phase table
   }));
   // The headline's high end is the latest pace continuing.
   assert.equal(shown.at(-1)[2][1], Number(last.range_high));
+});
+
+test('the quarter chart and the USCIS yearly-rate drop-down follow from the USCIS counts', () => {
+  const start = html.indexOf('id="scenarios"');
+  const section = html.slice(start, html.indexOf('</section>', start));
+  const last4 = quarters.slice(-4), dec = last4.map(decided), sorted = dec.slice().sort((p, q) => p - q);
+  const median = (sorted[1] + sorted[2]) / 2, total = dec.reduce((a, b) => a + b, 0);
+  const fmt = (n) => Math.round(n).toLocaleString('en-US');
+  const chart = section.slice(section.indexOf('class="pace-chart"'), section.indexOf('</figure>'));
+  assert.deepEqual([...chart.matchAll(/class="pace-chart__n">([\d,]+)</g)].map((m) => m[1]), dec.map(fmt));
+  assert.ok(text(chart).includes(`the median quarter, ${fmt(median)}, the pace I plan with`));
+  const rate = section.slice(section.indexOf('<details class="pace-rate">'), section.indexOf('</details>'));
+  const months = Math.round(Number(quarters.at(-1).ir_pending) / (total / 4) * 3);
+  assert.ok(text(rate).includes(`USCIS decided ${fmt(total)} immediate-relative petitions`));
+  assert.ok(text(rate).includes(`about ${fmt(Math.round(total / 4 / 1000) * 1000)} a quarter`));
+  assert.ok(text(rate).includes(`about ${months} months`));
+  assert.doesNotMatch(text(section), /\(average\)/);
 });
 
 test('the page says how far out the pending-to-decisions sum has been', () => {
