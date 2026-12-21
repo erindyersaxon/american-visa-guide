@@ -823,7 +823,7 @@ dash.draw('esc-same', (el) => {
     const g = f.g.append('g');
     // Two lines, so no label runs past the edge at 375 px.
     g.append('text').attr('class', 'av-lbl').attr('y', row.y + 13).text(row.s);
-    g.append('text').attr('class', 'av-lbl-m av-num').attr('y', row.y + 13 + lh).text(`${row.m.members} people · median ${row.m.median_months} months`);
+    g.append('text').attr('class', 'av-lbl-m av-num').attr('y', row.y + 13 + lh).text(`${row.m.members} people${row.m.members < 10 ? ' (few cases)' : ''} · median ${row.m.median_months} months`);
     const st = sty[row.s];
     AV.hover(g.selectAll('circle').data(row.ps).join('circle').attr('cx', d => x(d.v)).attr('cy', d => row.cy + d.off).attr('r', rad)
       .style('fill', st.hollow ? 'var(--color-card)' : st.color).style('stroke', st.hollow ? st.color : 'var(--color-card)').style('stroke-width', st.hollow ? 1.75 : 1),
