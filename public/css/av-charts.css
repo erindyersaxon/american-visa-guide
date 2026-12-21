@@ -90,6 +90,7 @@
 .avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
 .avd-pill__nvc { flex-basis: 100%; margin-top: var(--cds-gap-xs); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--av-official); color: var(--color-ink); }
 .avd-pill__nvc:empty { display: none; }
+.av-sw.av-sw--hollow.av-sw--waiting { box-shadow: inset 0 0 0 2px var(--av-warn-mark); }
 .av-sw.av-sw--diamond { transform: rotate(45deg) scale(0.8); border-radius: 1px; }
 @media (max-width: 639px) { .avd-pill { max-width: none; } }
 

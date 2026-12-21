@@ -495,6 +495,16 @@ AV.nvcPace = (total, phases, nvc) => {
   }
   return +total + add;
 };
+// The members who have waited longest with no letter logged: the earliest DQ
+// month in awaiting_il, counted to the data's own date. A missing letter
+// doesn't prove a member is still waiting, so the label says "no letter logged".
+// Keep in step with waitingText in scripts/data-snapshots/refresh.mjs.
+AV.oldestWaiting = (awaiting, asOf) => {
+  const m = (awaiting || []).slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
+  if (!m || !asOf) return null;
+  const days = (d) => Math.round((AV.day(asOf) - AV.day(d)) / 864e5);
+  return {lo: days(m.newest_dq), hi: days(m.oldest_dq), n: +m.members_waiting, from: m.oldest_dq, to: m.newest_dq};
+};
 dash.draw('nvc-pace', (el) => {
   const nvc = AV.nvcNow(el), e = dash.data('end_to_end'), p = dash.data('phases');
   if (e.status === 'loading' || p.status === 'loading') return;
@@ -514,11 +524,17 @@ dash.draw('steps', (el) => {
   // NVC's own figure on its two rows, drawn as an official diamond.
   const nvc = AV.nvcNow(el);
   for (const d of rows) d.nvc = nvc && nvc.byStep[d.step] != null ? nvc.byStep[d.step] : null;
+  // On DQ to interview letter (step 5): how long the earliest still-waiting DQ month has waited so far.
+  const aw = dash.data('awaiting_il'), wait = aw.status === 'ok' ? AV.oldestWaiting(aw.data, AV.dataAsOf) : null;
+  for (const d of rows) d.wait = wait && d.step === 5 && wait.hi > Math.max(d.hi, d.med) ? wait : null;
+  const fewDays = (a, b) => a === b ? `${a} d` : `${a}\u2013${b} d`;
+  const waitTag = d => d.wait ? `No letter logged: ${fewDays(d.wait.lo, d.wait.hi)} so far` : '';
   const narrow = el.clientWidth < 640, indent = 18, lh = 15;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
   const tag = d => d === worst ? `${d.med} d · longest wait` : `${d.med} d`;
   const nvcTag = d => d.nvc == null ? '' : ` · NVC now ${d.nvc} d`;
-  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)), 'av-lbl') + 14;
+  // On a phone the no-letter label takes its own line under the row, so it doesn't widen the margin.
+  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)).concat(narrow ? [] : rows.map(waitTag)), 'av-lbl') + 14;
   for (const d of rows) d.tw = AV.measure(probe.svg, [tag(d)], 'av-lbl');
   const lw = narrow ? 10 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + indent + 16, probe.W * 0.4);
   // Wrap a label onto as many lines as it needs; never cut it short.
@@ -543,13 +559,13 @@ dash.draw('steps', (el) => {
     const t = tmp.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
     d.lines = wrap(t, labelMax(d)); t.remove();
     const lab = (d.lines - 1) * lh;
-    d.h = narrow ? 52 + lab : Math.max(34, 22 + lab);
+    d.h = (narrow ? 52 + lab : Math.max(34, 22 + lab)) + (narrow && d.wait ? 38 : 0);
     d.y = y; d.cy = narrow ? y + 32 + lab : y + d.h / 2; y += d.h;
   }
   const H = y;
   const f = AV.frame(el, H + 30, {t: 4, r: rw, b: 26, l: lw},
     `Median days for each step of a London case. Longest step: ${worst.label}, ${worst.med} days.`);
-  const end = d => Math.max(d.hi, d.med, d.nvc ?? 0);
+  const end = d => Math.max(d.hi, d.med, d.nvc ?? 0, d.wait ? d.wait.hi : 0);
   const x = d3.scaleLinear([0, d3.max(rows, end) * 1.02], [0, f.iw]).nice();
   const T = AV.tip(el);
   // Shaded band behind the medical steps.
@@ -580,7 +596,17 @@ dash.draw('steps', (el) => {
     .style('stroke', 'var(--av-official)').style('stroke-width', 1).style('stroke-dasharray', '2 3');
   nv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 90)).attr('transform', d => `translate(${x(d.nvc)},${d.cy})`)
     .style('fill', 'var(--av-official)').style('stroke', 'var(--color-card)').style('stroke-width', 1.5);
-  const lbl = g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(apart(d) ? mEnd(d) : end(d)) + 8).attr('y', d => d.cy).attr('dy', '0.35em');
+  // An open box for members with no letter logged, from the least to the most days waited so far.
+  const wv = g.filter(d => d.wait);
+  wv.filter(() => !narrow).append('line').attr('x1', d => x(mEnd(d)) + 8 + d.tw + 4).attr('x2', d => x(d.wait.lo) - 3).attr('y1', d => d.cy).attr('y2', d => d.cy)
+    .style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1).style('stroke-dasharray', '2 3');
+  // On a phone the box drops to a line of its own, with its label on the next.
+  const wy = d => narrow ? d.cy + 18 : d.cy;
+  wv.append('rect').attr('x', d => x(d.wait.lo)).attr('y', d => wy(d) - 6).attr('height', 12).attr('width', d => Math.max(4, x(d.wait.hi) - x(d.wait.lo))).attr('rx', 2)
+    .style('fill', 'var(--color-card)').style('stroke', 'var(--av-warn-mark)').style('stroke-width', 2);
+  wv.append('text').attr('class', 'av-lbl av-num').attr('x', d => narrow ? 0 : x(d.wait.hi) + 8).attr('y', d => narrow ? d.cy + 38 : d.cy).attr('dy', '0.35em')
+    .style('fill', 'var(--av-warn-mark)').text(waitTag);
+  const lbl = g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(apart(d) || d.wait ? mEnd(d) : end(d)) + 8).attr('y', d => d.cy).attr('dy', '0.35em');
   lbl.append('tspan').style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
   lbl.filter(d => d.nvc != null && !apart(d)).append('tspan').style('fill', 'var(--av-official)').text(nvcTag);
   nv.filter(apart).append('text').attr('class', 'av-lbl av-num').attr('x', d => x(d.nvc) + 9).attr('y', d => d.cy).attr('dy', '0.35em')
@@ -588,6 +614,7 @@ dash.draw('steps', (el) => {
   AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
     d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
       ...(d.sub ? ['Part of the interview letter to interview wait'] : []),
+      ...(d.wait ? [`No letter logged for ${d.wait.n} ${d.wait.n === 1 ? 'member' : 'members'} DQ\u2019d ${AV.fDay(AV.day(d.wait.from))}${d.wait.from === d.wait.to ? '' : ' to ' + AV.fDay(AV.day(d.wait.to))}: ${d.wait.lo === d.wait.hi ? d.wait.lo : d.wait.lo + ' to ' + d.wait.hi} days so far${d.wait.n < 10 ? ' (few cases)' : ''}`] : []),
       ...(d.nvc != null ? [`NVC\u2019s own figure: ${d.nvc} days behind (${d.step === 1 ? 'case creation' : 'document review'}, ${AV.fDay(AV.day(nvc.asof))})`] : [])]);
 });
 
@@ -1149,6 +1176,7 @@ dash.draw('states', (el) => {
   // body: {data, errors} from /api/dashboard or the page's snapshot.
   function apply(body) {
     const data = body.data || {}, errors = body.errors || {};
+    AV.dataAsOf = body.as_of || String(body.generated_at || '').slice(0, 10) || new Date().toISOString().slice(0, 10);
     for (const id of sources()) {
       if (id in errors) state[id] = { status: 'error', error: errors[id] };
       else if (id in data) state[id] = { status: 'ok', data: data[id] };
