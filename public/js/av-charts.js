@@ -1009,8 +1009,10 @@ dash.draw('esc-same', (el) => {
   for (const row of rows) {
     const g = f.g.append('g');
     // Two lines, so no label runs past the edge at 375 px.
-    g.append('text').attr('class', 'av-lbl').attr('y', row.y + 13).text(row.s);
-    g.append('text').attr('class', 'av-lbl-m av-num').attr('y', row.y + 13 + lh).text(`${row.m.members} people${row.m.members < 10 ? ' (few cases)' : ''} · median ${row.m.median_months} months`);
+    // A card-coloured outline keeps the gridlines from running through the words.
+    const halo = t => t.style('paint-order', 'stroke').style('stroke', 'var(--color-card)').style('stroke-width', 5).style('stroke-linejoin', 'round');
+    g.append('text').attr('class', 'av-lbl').attr('y', row.y + 13).text(row.s).call(halo);
+    g.append('text').attr('class', 'av-lbl-m av-num').attr('y', row.y + 13 + lh).text(`${row.m.members} people${row.m.members < 10 ? ' (few cases)' : ''} · median ${row.m.median_months} months`).call(halo);
     const st = sty[row.s];
     AV.hover(g.selectAll('circle').data(row.ps).join('circle').attr('cx', d => x(d.v)).attr('cy', d => row.cy + d.off).attr('r', rad)
       .style('fill', st.hollow ? 'var(--color-card)' : st.color).style('stroke', st.hollow ? st.color : 'var(--color-card)').style('stroke-width', st.hollow ? 1.75 : 1),
@@ -1032,7 +1034,7 @@ dash.draw('esc-wait', (el) => {
   const r = AV.ready(el, ['esc_wait']); if (!r) return;
   const step = el.dataset.step, of = d3.sum(r[0].filter(d => d.step === step), d => +d.approvals);
   const rows = r[0].filter(d => d.step === step).map(d => ({label: d.waited, value: +d.approvals, color: step === 'Demand letter' ? AV.C('m3') : AV.C('m4')}));
-  AV.hbars(el, rows, {aria: `${step}: how long members had waited since filing`, fmt: v => String(v), max: d3.max(r[0], d => +d.approvals), tip: d => [d.label, d.value + ' of ' + of + ' people']});
+  AV.hbars(el, rows, {aria: `${step}: how long members had waited since filing`, fmt: v => `${v} (${Math.round(100 * v / of)}%)`, max: d3.max(r[0], d => +d.approvals), tip: d => [d.label, d.value + ' of ' + of + ' people']});
 });
 
 dash.draw('esc-used', (el) => {
