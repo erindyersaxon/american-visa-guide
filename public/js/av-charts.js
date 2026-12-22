@@ -516,116 +516,84 @@ dash.draw('nvc-pace', (el) => {
   if (!nvc || !m || p.status !== 'ok') { el.textContent = ''; return; }
   const wait = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null;
   const total = AV.nvcPace(m.median_days, p.data, nvc, wait);
-  el.textContent = wait
-    ? `At today\u2019s pace on ${AV.fDay(AV.day(AV.dataAsOf))}: at least ${total} days. My estimate, using NVC\u2019s own figures and ${wait.hi} days with no IL drop since the earliest ${AV.fMonth(AV.day(wait.from))} DQ.`
-    : `At NVC\u2019s pace on ${AV.fDay(AV.day(nvc.asof))}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
+  // Just the figure: the footnote under the chart says how it is built.
+  el.textContent = `${wait ? 'at least' : 'about'} ${total} days`;
 });
-// One row per step, every bar from a shared 0. Bar = median, line = middle
-// half. The medical steps sit inside "Interview letter to interview", so they
-// share a shaded band and indent under it. The longest top-level step takes
-// the warning colour and says so in words.
+// How long each step takes after I-130 approval: then and now. One row per
+// step, every bar from a shared 0. "Then" is the members' median from regular
+// drops (bar = median, line = middle half). "Now" sits under it where there is
+// a current figure: NVC's own figure on its two rows (official colour), and on
+// DQ to interview letter the days the earliest still-waiting DQ month has
+// waited so far (striped, a floor). The medical steps happen inside
+// "Interview letter to interview", so they appear in its tooltip, not as rows.
+// Superscripts point to the footnotes under the chart.
+const STEP_NAMES = {1: 'NVC opens your case', 2: 'You pay the fees', 3: 'You send your documents', 4: 'NVC reviews them, to DQ',
+  5: 'Wait for an interview letter', 6: 'Letter to interview', 9: 'Interview to passport back'};
 dash.draw('steps', (el) => {
   const r = AV.ready(el, ['phases']); if (!r) return;
-  const rows = r[0].map(d => ({...d, step: +d.step, med: +d.median_days, lo: +d.p25_days, hi: +d.p75_days, sub: d.stage === 'Interview stage'}))
+  const all = r[0].map(d => ({...d, step: +d.step, med: +d.median_days, lo: +d.p25_days, hi: +d.p75_days, sub: d.stage === 'Interview stage'}))
     .filter(d => d.median_days != null).sort((a, b) => a.step - b.step);
-  const top = rows.filter(d => !d.sub), worst = top.reduce((a, d) => (d.med > a.med ? d : a), top[0]);
-  // NVC's own figure on its two rows, drawn as an official diamond.
+  const rows = all.filter(d => !d.sub), subs = all.filter(d => d.sub);
   const nvc = AV.nvcNow(el);
-  for (const d of rows) d.nvc = nvc && nvc.byStep[d.step] != null ? nvc.byStep[d.step] : null;
-  // On DQ to interview letter (step 5): how long the earliest still-waiting DQ month has waited so far.
   const aw = dash.data('awaiting_il'), wait = aw.status === 'ok' ? AV.oldestWaiting(aw.data, AV.dataAsOf) : null;
-  for (const d of rows) d.wait = wait && d.step === 5 && wait.hi > Math.max(d.hi, d.med) ? wait : null;
-  const fewDays = (a, b) => a === b ? `${a} d` : `${a}\u2013${b} d`;
-  const waitTag = d => !d.wait ? '' : narrow ? `No IL drop logged for ${d.wait.hi} d`
-    : `Earliest ${AV.fMonth(AV.day(d.wait.from))} DQ: no IL drop logged for ${d.wait.hi} d`;
-  const narrow = el.clientWidth < 640, indent = 18, lh = 15;
+  for (const d of rows) {
+    d.name = STEP_NAMES[d.step] || d.label;
+    d.formal = d.label;
+    d.now = nvc && nvc.byStep[d.step] != null ? {v: nvc.byStep[d.step], kind: 'nvc', fn: 3}
+      : wait && d.step === 5 && wait.hi > Math.max(d.hi, d.med) ? {v: wait.hi, kind: 'wait', fn: 4} : null;
+  }
+  const narrow = (el.clientWidth || 700) < 640, gap = 6;
+  const nowText = d => d.now.kind === 'nvc' ? `${d.now.v} d now` : `${d.now.v} d so far, no letter logged`;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const tag = d => d === worst ? `${d.med} d · longest wait` : `${d.med} d`;
-  const nvcTag = d => d.nvc == null ? '' : ` · NVC now ${d.nvc} d`;
-  // The no-IL label takes its own line under the row, so it doesn't widen the margin.
-  const rw = AV.measure(probe.svg, rows.map(d => tag(d) + nvcTag(d)), 'av-lbl') + 14;
-  for (const d of rows) d.ww = d.wait ? AV.measure(probe.svg, [waitTag(d)], 'av-lbl') : 0;
-  for (const d of rows) d.tw = AV.measure(probe.svg, [tag(d)], 'av-lbl');
-  const lw = narrow ? 10 : Math.min(AV.measure(probe.svg, rows.map(d => d.label), 'av-lbl') + indent + 16, probe.W * 0.4);
-  // Wrap a label onto as many lines as it needs; never cut it short.
-  const wrap = (t, max) => {
-    const words = t.text().split(' '); t.text(null);
-    let line = [], ts = t.append('tspan').attr('x', t.attr('x')), n = 1;
-    for (const w of words) {
-      line.push(w); ts.text(line.join(' '));
-      if (ts.node().getComputedTextLength() > max && line.length > 1) {
-        line.pop(); ts.text(line.join(' ')); line = [w]; n++;
-        ts = t.append('tspan').attr('x', t.attr('x')).attr('dy', lh).text(w);
-      }
-    }
-    return n;
-  };
-  const labelMax = d => narrow ? probe.W - lw - (d.sub ? indent : 0) : lw - 16 - (d.sub ? indent : 0);
+  const lw = narrow ? 0 : Math.min(Math.max(AV.measure(probe.svg, rows.map(d => d.name), 'av-lbl'), AV.measure(probe.svg, rows.map(d => d.formal), 'av-tick')) + 24, probe.W * 0.34);
+  const rw = AV.measure(probe.svg, rows.filter(d => d.now).map(nowText), 'av-lbl') + 22;
+  for (const d of rows) d.nw = d.now ? AV.measure(probe.svg, [nowText(d)], 'av-lbl') + 10 : 0;
+  const W = probe.W, m = {t: 4, r: narrow ? 6 : 8, b: 26, l: lw}, iw = W - m.l - m.r;
   probe.svg.remove();
-  // Lay rows out top to bottom; a row grows when its label wraps.
-  const tmp = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
+  const end = d => Math.max(d.hi, d.med, d.now ? d.now.v : 0);
+  const x = d3.scaleLinear([0, d3.max(rows, end)], [0, iw - (narrow ? 0 : rw)]).nice();
+  // A now-label that won't fit right of its bar goes on a line under it.
+  for (const d of rows) d.below = d.now && x(d.now.v) + gap + d.nw > iw;
+  // Row heights: phones put the step names on a line above the bars.
   let y = 0;
   for (const d of rows) {
-    const t = tmp.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
-    d.lines = wrap(t, labelMax(d)); t.remove();
-    const lab = (d.lines - 1) * lh;
-    d.h = (narrow ? 52 + lab : Math.max(34, 22 + lab)) + (d.wait ? (narrow ? 38 : 18) : 0);
-    d.y = y; d.cy = narrow ? y + 32 + lab : y + (d.h - (d.wait ? 18 : 0)) / 2; y += d.h;
+    d.y = y; const head = narrow ? 22 : 0, bars = d.now ? 34 : 18;
+    d.thenY = y + head + (narrow ? 4 : (d.now ? 6 : 10)); d.nowY = d.thenY + 16;
+    d.h = Math.max(narrow ? 0 : 44, head + bars + (narrow ? 14 : 12) + (d.below ? 16 : 0)); y += d.h;
   }
   const H = y;
-  const f = AV.frame(el, H + 30, {t: 4, r: rw, b: 26, l: lw},
-    `Median days for each step of a London case. Longest step: ${worst.label}, ${worst.med} days.`);
-  const end = d => Math.max(d.hi, d.med, d.nvc ?? 0, d.wait ? d.wait.hi : 0);
-  const x = d3.scaleLinear([0, d3.max(rows, end) * 1.02], [0, f.iw]).nice();
+  const said = rows.map(d => `${d.name}: ${d.med} days then` + (d.now ? (d.now.kind === 'nvc' ? `, ${d.now.v} days now by NVC\u2019s own figure` : `, now ${d.now.v} days so far with no letter logged`) : '')).join('. ');
+  const f = AV.frame(el, H + 30, m, `How long each step takes after I-130 approval, then and now, in days. ${said}.`);
   const T = AV.tip(el);
-  // Shaded band behind the medical steps.
-  const subs = rows.filter(d => d.sub);
-  if (subs.length) {
-    const y0 = subs[0].y, y1 = subs[subs.length - 1].y + subs[subs.length - 1].h;
-    f.g.append('rect').attr('x', -lw).attr('y', y0).attr('width', lw + f.iw + rw).attr('height', y1 - y0).attr('rx', 4).style('fill', 'var(--av-members-bg)');
-    f.g.append('line').attr('x1', -lw + 6).attr('x2', -lw + 6).attr('y1', y0 + 6).attr('y2', y1 - 6).style('stroke', 'var(--av-members)').style('stroke-width', 2);
-  }
-  const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${H})`),
-    d3.axisBottom(x).tickValues(x.ticks(narrow ? 3 : Math.max(3, Math.floor(f.iw / 80)))).tickSize(-H).tickFormat(d => d + ' d'));
-  ax.select('.domain').remove();
-  const g = f.g.selectAll('g.r').data(rows).join('g');
-  g.append('text').attr('class', 'av-lbl').attr('x', d => (narrow ? 0 : -lw) + (d.sub ? indent : 0))
-    .attr('y', d => narrow ? d.y + 14 : d.cy - (d.lines - 1) * lh / 2).attr('dy', narrow ? 0 : '0.35em')
-    .text(d => d.label).each(function (d) { wrap(d3.select(this), labelMax(d)); });
-  const fill = d => d === worst ? 'var(--av-warn-mark)' : 'var(--av-members)';
-  g.append('rect').attr('x', 0).attr('y', d => d.cy - 6).attr('height', 12).attr('width', d => Math.max(2, x(d.med))).attr('rx', 2).style('fill', fill);
-  g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', d => d.cy).attr('y2', d => d.cy).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
-  for (const k of ['lo', 'hi']) g.append('line').attr('x1', d => x(d[k])).attr('x2', d => x(d[k])).attr('y1', d => d.cy - 6).attr('y2', d => d.cy + 6).style('stroke', 'var(--color-fg)').style('stroke-width', 1.5);
-  // The members' label stays by its bar. NVC's label goes by its diamond,
-  // unless the diamond is so close that the two would collide: then one
-  // label follows whichever ends further right.
-  const mEnd = d => Math.max(d.hi, d.med);
-  const apart = d => d.nvc != null && x(d.nvc) - 7 > x(mEnd(d)) + 8 + d.tw;
-  const nv = g.filter(d => d.nvc != null);
-  nv.filter(apart).append('line').attr('x1', d => x(mEnd(d)) + 8 + d.tw + 4).attr('x2', d => x(d.nvc) - 7).attr('y1', d => d.cy).attr('y2', d => d.cy)
-    .style('stroke', 'var(--av-official)').style('stroke-width', 1).style('stroke-dasharray', '2 3');
-  nv.append('path').attr('d', d3.symbol(d3.symbolDiamond, 90)).attr('transform', d => `translate(${x(d.nvc)},${d.cy})`)
-    .style('fill', 'var(--av-official)').style('stroke', 'var(--color-card)').style('stroke-width', 1.5);
-  // An open box for members with no letter logged, from the least to the most days waited so far.
-  const wv = g.filter(d => d.wait);
-  wv.filter(() => !narrow).append('line').attr('x1', d => x(mEnd(d)) + 8 + d.tw + 4).attr('x2', d => x(d.wait.lo) - 3).attr('y1', d => d.cy).attr('y2', d => d.cy)
-    .style('stroke', 'var(--av-warn-mark)').style('stroke-width', 1).style('stroke-dasharray', '2 3');
-  // On a phone the box drops to a line of its own, with its label on the next.
-  const wy = d => narrow ? d.cy + 18 : d.cy;
-  wv.append('rect').attr('x', d => x(d.wait.lo)).attr('y', d => wy(d) - 6).attr('height', 12).attr('width', d => Math.max(4, x(d.wait.hi) - x(d.wait.lo))).attr('rx', 2)
-    .style('fill', 'var(--color-card)').style('stroke', 'var(--av-warn-mark)').style('stroke-width', 2);
-  wv.append('text').attr('class', 'av-lbl av-num').attr('x', d => narrow ? 0 : Math.max(0, x(d.wait.hi) - d.ww)).attr('y', d => narrow ? d.cy + 38 : d.cy + 20).attr('dy', '0.35em')
-    .style('fill', 'var(--av-warn-mark)').text(waitTag);
-  const lbl = g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(apart(d) || d.wait ? mEnd(d) : end(d)) + 8).attr('y', d => d.cy).attr('dy', '0.35em');
-  lbl.append('tspan').style('fill', d => d === worst ? 'var(--av-warn-mark)' : null).text(tag);
-  lbl.filter(d => d.nvc != null && !apart(d)).append('tspan').style('fill', 'var(--av-official)').text(nvcTag);
-  nv.filter(apart).append('text').attr('class', 'av-lbl av-num').attr('x', d => x(d.nvc) + 9).attr('y', d => d.cy).attr('dy', '0.35em')
-    .style('fill', 'var(--av-official)').text(d => `NVC now ${d.nvc} d`);
-  AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw + rw).attr('height', d => d.h).attr('fill', 'transparent'), T,
-    d => [d.label, `Median ${d.med} days`, `Middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
-      ...(d.sub ? ['Part of the interview letter to interview wait'] : []),
-      ...(d.wait ? [`No IL logged for ${d.wait.n} ${d.wait.n === 1 ? 'member' : 'members'} DQ\u2019d ${AV.fDay(AV.day(d.wait.from))}${d.wait.from === d.wait.to ? '' : ' to ' + AV.fDay(AV.day(d.wait.to))}: ${d.wait.lo === d.wait.hi ? d.wait.lo : d.wait.lo + ' to ' + d.wait.hi} days so far${d.wait.n < 10 ? ' (few cases)' : ''}`] : []),
-      ...(d.nvc != null ? [`NVC\u2019s own figure: ${d.nvc} days behind (${d.step === 1 ? 'case creation' : 'document review'}, ${AV.fDay(AV.day(nvc.asof))})`] : [])]);
+  const id = 'avd-now-' + Math.random().toString(36).slice(2, 8);
+  const p = f.svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
+  p.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--color-card)');
+  p.append('rect').attr('width', 2.5).attr('height', 6).style('fill', 'var(--av-warn-mark)');
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${H})`), d3.axisBottom(x).ticks(narrow ? 4 : 6).tickSize(-H).tickFormat(d => d + ' d'))
+    .call(a => { a.select('.domain').remove(); a.selectAll('.tick line').style('stroke', 'var(--color-border)').style('stroke-opacity', 0.6); });
+  const g = f.g.selectAll(null).data(rows).join('g');
+  // Step name, with the formal milestone pair beside it (wide) or after it (phone).
+  const name = g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -lw).attr('y', d => narrow ? d.y + 14 : d.thenY + 4).style('font-weight', 600).text(d => d.name);
+  if (!narrow) g.filter(d => d.formal !== d.name).append('text').attr('class', 'av-tick').attr('x', -lw).attr('y', d => d.thenY + 20).text(d => d.formal)
+    .each(function () { const t = d3.select(this); while (this.getComputedTextLength() > lw - 12 && t.text().length > 8) t.text(t.text().slice(0, -2).trimEnd() + '\u2026'); });
+  // Then: median bar and middle-half line.
+  g.append('rect').attr('x', 0).attr('y', d => d.thenY).attr('height', 10).attr('width', d => Math.max(2, x(d.med))).attr('rx', 2).style('fill', 'var(--av-members)');
+  g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', d => d.thenY + 5).attr('y2', d => d.thenY + 5).style('stroke', 'var(--color-fg)').style('stroke-width', 1.2);
+  for (const k of ['lo', 'hi']) g.append('line').attr('x1', d => x(d[k])).attr('x2', d => x(d[k])).attr('y1', d => d.thenY).attr('y2', d => d.thenY + 10).style('stroke', 'var(--color-fg)').style('stroke-width', 1.2);
+  g.append('text').attr('class', 'av-lbl av-num').attr('x', d => x(Math.max(d.med, d.hi)) + gap).attr('y', d => d.thenY + 9).style('fill', 'var(--av-members)').style('font-weight', 600).text(d => `${d.med} d`);
+  // Now: NVC's figure as a solid official bar; the letter wait so far striped.
+  const nw = g.filter(d => d.now);
+  nw.append('rect').attr('x', d => d.now.kind === 'wait' ? 0.5 : 0).attr('y', d => d.nowY).attr('height', 12).attr('width', d => x(d.now.v)).attr('rx', 2)
+    .style('fill', d => d.now.kind === 'wait' ? `url(#${id})` : 'var(--av-official)').style('stroke', d => d.now.kind === 'wait' ? 'var(--av-warn-mark)' : null);
+  const nl = nw.append('text').attr('class', 'av-lbl av-num').style('font-weight', 600).style('fill', d => d.now.kind === 'wait' ? 'var(--av-warn-mark)' : 'var(--av-official)');
+  nl.append('tspan').text(nowText);
+  nl.append('tspan').attr('dy', -5).style('font-size', '0.7em').text(d => d.now.fn);
+  nl.attr('x', d => d.below ? 0 : x(d.now.v) + gap).attr('y', d => d.below ? d.nowY + 27 : d.nowY + 10);
+  AV.hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T,
+    d => [d.name, d.label, `Then: median ${d.med} days, middle half ${d.lo} to ${d.hi} days`, `${d.n} completed reports`,
+      ...(d.step === 6 ? subs.map(s => `${s.label}: median ${s.med} days`) : []),
+      ...(d.now && d.now.kind === 'nvc' ? [`Now: NVC\u2019s own figure, ${d.now.v} days (${d.step === 1 ? 'case creation' : 'document review'}, ${AV.fDay(AV.day(nvc.asof))})`] : []),
+      ...(d.now && d.now.kind === 'wait' ? [`Now: ${wait.n} ${wait.n === 1 ? 'member' : 'members'} DQ\u2019d ${AV.fDay(AV.day(wait.from))}${wait.from === wait.to ? '' : ' to ' + AV.fDay(AV.day(wait.to))}, ${wait.lo === wait.hi ? wait.lo : wait.lo + ' to ' + wait.hi} days so far with no letter logged${wait.n < 10 ? ' (few cases)' : ''}`] : [])]);
 });
 
 // ---------- Interview letters ----------

@@ -175,12 +175,8 @@ export function nvcPaceText(data, attrs, asOf) {
     const p = phases.find((d) => +d.step === step);
     if (p && p.median_days != null) total += Math.max(0, v - +p.median_days);
   }
-  if (waited != null) {
-    const today = cellText({ x: asOf }, { source: 'x', fmt: 'day' }), month = MONTH_NAMES[+aw.oldest_dq.slice(5, 7) - 1];
-    return `At today\u2019s pace on ${today}: at least ${total} days. My estimate, using NVC\u2019s own figures and ${waited} days with no IL drop since the earliest ${month} DQ.`;
-  }
-  const asof = cellText({ x: attrs['nvc-asof'] }, { source: 'x', fmt: 'day' });
-  return `At NVC\u2019s pace on ${asof}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
+  // Just the figure: the footnote under the chart says how it is built (AV nvc-pace).
+  return `${waited != null ? 'at least' : 'about'} ${total} days`;
 }
 
 // The sentence dash.draw('il-front') writes: when the last regular drop went

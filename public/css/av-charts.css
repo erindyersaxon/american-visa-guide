@@ -83,16 +83,9 @@
 .av-num{font-variant-numeric:tabular-nums;font-weight:var(--cds-font-weight-medium)}
 
 /* Tabular figures in every chart, KPI and note so digits line up. */
-.avd svg text, .av-charts svg text, .avd .av-note, .av-charts .av-note, .avd .av-muted, .av-charts .av-muted, .avd .avd-pill, .av-charts .avd-pill, .avd .av-big { font-variant-numeric: tabular-nums; }
-.avd-pill { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--cds-gap-xs); max-width: 22rem; padding: var(--cds-pad-xs) var(--cds-pad-md); border: 1px solid var(--av-members); border-radius: var(--cds-radius); background: var(--av-members-bg); color: var(--color-ink); font-size: var(--cds-font-size-caption); }
-.avd-pill__v { font-family: var(--font-heading); font-size: 1.25rem; color: var(--av-members); }
-.avd-pill__v.dash-skeleton:empty { min-width: 5ch; }
-.avd-pill__s { flex-basis: 100%; color: var(--color-ink-muted); }
-.avd-pill__nvc { flex-basis: 100%; margin-top: var(--cds-gap-xs); padding-top: var(--cds-gap-xs); border-top: 1px solid var(--av-official); color: var(--color-ink); }
-.avd-pill__nvc:empty { display: none; }
+.avd svg text, .av-charts svg text, .avd .av-note, .av-charts .av-note, .avd .av-muted, .av-charts .av-muted, .avd .av-big { font-variant-numeric: tabular-nums; }
 .av-sw.av-sw--hollow.av-sw--waiting { box-shadow: inset 0 0 0 2px var(--av-warn-mark); }
 .av-sw.av-sw--diamond { transform: rotate(45deg) scale(0.8); border-radius: 1px; }
-@media (max-width: 639px) { .avd-pill { max-width: none; } }
 
 /* Current-wait row under the drops chart. Neutral until the wait passes the
    longest gap on record, then the site's danger colours. */
@@ -183,3 +176,24 @@
 /* "London is working on…": the plain-words answer above the letter charts. */
 .avd-front{font-size:1.125rem;font-weight:600;line-height:1.45;margin:1.25rem 0 1rem;max-width:62ch}
 .avd-front:empty{display:none}
+
+/* Then and now: two tiles over the steps chart. "Then" in the members'
+   colour, "now" in the warning colour, each with a footnote marker. */
+.avd-tn { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--cds-gap-sm); margin: var(--cds-gap-sm) 0 var(--cds-gap-md); }
+.avd-tn__tile { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: var(--cds-pad-sm) var(--cds-pad-md); border-radius: var(--cds-radius); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.avd-tn__tile--then { background: var(--av-members-bg); border-left: 4px solid var(--av-members); }
+.avd-tn__tile--now { background: var(--color-warn-bg); border-left: 4px solid var(--av-warn-mark); }
+.avd-tn__k { color: var(--color-ink); }
+.avd-tn__v { font-family: var(--font-heading); font-size: 1.6rem; line-height: 1.15; }
+.avd-tn__tile--then .avd-tn__v { color: var(--av-members); }
+.avd-tn__tile--now .avd-tn__v { color: var(--av-warn-mark); }
+.avd-tn__v.dash-skeleton:empty { min-width: 6ch; min-height: 1.6rem; }
+.avd-tn__s { color: var(--color-ink-muted); }
+.avd-tn sup a, .av-legend sup a { color: inherit; text-decoration: none; padding: 0 2px; }
+.av-legend sup { font-size: 0.7em; color: var(--color-ink-muted); }
+.av-legend span span { display: inline; }
+.av-sw.av-sw--striped { background: repeating-linear-gradient(45deg, var(--av-warn-mark) 0 2px, var(--color-card) 2px 5px); box-shadow: inset 0 0 0 1px var(--av-warn-mark); }
+/* Footnotes: the chart's notes, small and out of the way under it. */
+.av-footnotes { list-style: decimal outside; margin: var(--cds-gap-md) 0 0; padding: var(--cds-pad-sm) 0 0 1.4em; border-top: 1px solid var(--color-border); font-size: 0.8rem; line-height: 1.5; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.av-footnotes li { margin: 0 0 var(--cds-gap-xs); padding-left: 2px; }
+.av-footnotes li:target { background: var(--av-members-bg); }
