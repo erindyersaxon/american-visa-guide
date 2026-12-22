@@ -280,6 +280,19 @@ White House inquiry,27,179
 Review request,24,179
 Ombudsman,15,179
 `,
+  // 2026 spouse approvals: how long the member had waited when they sent a demand letter (no lawsuit) or filed a writ. Dated cases only.
+  esc_wait: `step,waited,approvals
+Demand letter,Under 16 months,22
+Demand letter,16 to 17 months,19
+Demand letter,17 to 18 months,16
+Demand letter,18 to 20 months,11
+Demand letter,20 months or more,8
+Writ of mandamus,Under 16 months,7
+Writ of mandamus,16 to 17 months,7
+Writ of mandamus,17 to 18 months,5
+Writ of mandamus,18 to 20 months,8
+Writ of mandamus,20 months or more,9
+`,
   // USCIS family-preference (F1 to F4) I-130 petitions received, approved and denied each quarter. Same figures as /data/i130-us.
   i130_pref: `quarter,fiscal_quarter,received,approved,denied
 Oct–Dec 2023,FY2024 Q1,61384,15781,13901

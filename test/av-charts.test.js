@@ -268,6 +268,12 @@ test('escalations snapshot matches the tables on the page', () => {
     assert.equal(num(r[1]), snap.esc_same.filter((d) => d.most_formal_step === r[0]).length, `${r[0]} dots`);
     assert.equal(num(r[2]), med.median_months, `${r[0]} median`);
   }
+  const when = rows('table-when').filter((r) => r[0] !== 'Median');
+  assert.equal(2 * when.length, snap.esc_wait.length);
+  for (const [band, letter, writ] of when) {
+    const n = (s) => +snap.esc_wait.find((d) => d.step === s && d.waited === band).approvals;
+    assert.deepEqual([+letter, +writ], [n('Demand letter'), n('Writ of mandamus')], band);
+  }
   const days = (s) => snap.esc_days.filter((d) => d.step === s).map((d) => +d.days_to_approval);
   const lag = rows('table-lag').filter((r) => /^\d/.test(r[0]));
   for (const r of lag) {

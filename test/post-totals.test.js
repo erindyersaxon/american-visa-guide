@@ -80,6 +80,28 @@ test('the totals agree with the case counts the pages give', () => {
   assert.match(plain('public/guide/us-entry.html'), new RegExp(`${total('first-entry').n} first entries`));
 });
 
+test('the escalation timing on the page and in the API matches the published totals', async () => {
+  const { STATIC } = await import('../api/_lib/dashboard-static.js');
+  const totals = parse(read('data/i130-approvals-2026-totals.csv'));
+  const low = (s) => s.toLowerCase();
+  for (const [step, measure] of [['Demand letter', 'demand_letter_sent_at'], ['Writ of mandamus', 'wom_filed_at']]) {
+    const shown = STATIC.esc_wait.filter((r) => r.step === step);
+    assert.equal(shown.length, 5, step);
+    for (const r of shown) assert.equal(+r.approvals, +totals.find((t) => t.measure === measure && t.answer === low(r.waited)).count, `${step} ${r.waited}`);
+  }
+  const html = read('public/data/escalations.html');
+  const row = (id, i) => [...html.slice(html.indexOf(`id="${id}"`)).split('</table>')[0].matchAll(/<tr><td>.*?<\/tr>/g)][i][0];
+  const check = (id, i, group, measures, unit) => measures.forEach((m) => {
+    const t = totals.find((x) => x.group === group && x.measure === m);
+    if (t.withheld === 'true') return;
+    assert.ok(row(id, i).includes(`${t.median} ${unit} (${t.n}`), `${id}: ${group} ${m} ${t.median} (${t.n})`);
+  });
+  ['spouse escalated before 18 months', 'spouse escalated at 18 months or later'].forEach((g, i) =>
+    check('table-eighteen', i, g, ['days_demand_letter_to_approval', 'days_wom_to_approval'], 'days'));
+  ['spouse filed before Mar 2025', 'spouse filed Mar-Apr 2025', 'spouse filed from May 2025'].forEach((g, i) =>
+    check('table-filed', i, g, ['months_to_demand_letter', 'months_to_wom'], 'months'));
+});
+
 test('pages link to the totals, and the methodology page says so', () => {
   const pages = { 'public/guide/nvc.html': 'nvc-timelines', 'public/data/escalations.html': 'i130-approvals', 'public/data/interviews.html': 'gc-ssn', 'public/guide/us-entry.html': 'first-entry' };
   for (const [p, n] of Object.entries(pages)) {
