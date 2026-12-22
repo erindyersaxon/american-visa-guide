@@ -284,15 +284,18 @@ test('the live dashboard and dated letters page describe the same regular drop r
   for (const id of ['il-dec7', 'il-dec15', 'il-external-dq']) {
     const note = new RegExp(`id="${id}">([^\n]*?)</(p|li)>`);
     assert.ok(dashboard.match(note), id);
-    assert.equal(dashboard.match(note)[1], letters.match(note)?.[1], id);
+    assert.equal(dashboard.match(note)[1], letters.match(note)?.[1].replace(/ <a class="fn-back".*?<\/a>/, ''), id);
   }
-  // The top says the last drop once, in il-front, and keeps its detail in footnotes.
+  // The top says the last drop once, in il-front. Only the rule its figures
+  // depend on sits under them; every other note is at the bottom of the page.
   const top = letters.slice(letters.indexOf('id="page-title"'), letters.indexOf('id="drops-hd"'));
-  assert.equal((top.match(/class="(av|metrics)-note/g) || []).length, 0, 'no note paragraphs');
+  assert.equal((top.match(/class="(av|metrics)-note/g) || []).length, 1, 'only the drop rule');
+  assert.ok(!top.includes('av-footnotes'), 'no footnotes at the top');
+  const notes = letters.slice(letters.indexOf('id="notes-hd"'), letters.indexOf('class="stage-prevnext"'));
   assert.equal((words(top).match(/14 Jul(y)? 2026/g) || []).length, 1, 'the last drop is said once');
   for (const [, id] of top.matchAll(/<sup>[^\n]*?<\/sup>/g).flatMap(([m]) => [...m.matchAll(/href="#([^"]+)"/g)]))
-    assert.ok(top.includes(`<li id="${id}">`), id);
-  assert.equal((top.match(/aria-label="Note \d"/g) || []).length, (top.match(/<li id="il-/g) || []).length, 'every footnote has a marker');
+    assert.ok(notes.includes(`<li id="${id}">`) && notes.includes(`href="#${id}-ref"`) && top.includes(`id="${id}-ref"`), id);
+  assert.equal((top.match(/aria-label="Note \d"/g) || []).length, (notes.match(/<li id="il-/g) || []).length, 'every footnote has a marker');
   assert.match(letters, /Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged/);
   for (const html of [dashboard, letters]) {
     assert.match(html, /excludes transfers into London and expedited letters/);
@@ -495,7 +498,7 @@ test('the letter line gives the last drop and the members\u2019 wait, not days b
   const html = read('data/interview-letters.html');
   const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
   const text = ilFrontText(snap.data, snap.as_of);
-  assert.match(text, /London hasn\u2019t sent a regular drop of interview letters since \d+ \w{3} \d{4}\. That drop reached cases DQ\u2019d by \d+ \w{3} \d{4}\./);
+  assert.match(text, /London hasn\u2019t sent a regular drop of interview letters \(ILs\) since \d+ \w{3} \d{4}\. If your DQ date is after \d+ \w{3} \d{4}, you\u2019re likely still waiting for your IL\./);
   assert.match(text, /have waited up to \d+ days with no letter logged\.$/);
   assert.doesNotMatch(text, /behind/);
   // The page carries the same sentence for readers without JavaScript.

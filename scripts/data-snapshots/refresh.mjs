@@ -189,7 +189,7 @@ export function ilFrontText(data, asOf) {
   const day = (v) => cellText({ x: String(v).slice(0, 10) }, { source: 'x', fmt: 'day' });
   const aw = (data.awaiting_il || []).slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
   const waited = aw ? Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(aw.oldest_dq + 'T00:00:00Z')) / 864e5) : null;
-  return `As of ${day(asOf)}, London hasn\u2019t sent a regular drop of interview letters since ${day(last)}. That drop reached cases DQ\u2019d by ${day(k.value)}. If your DQ date is later, no regular drop has reached it yet.`
+  return `As of ${day(asOf)}, London hasn\u2019t sent a regular drop of interview letters (ILs) since ${day(last)}. If your DQ date is after ${day(k.value)}, you\u2019re likely still waiting for your IL.`
     + (aw ? ` Members DQ\u2019d in ${MONTH_NAMES[+aw.oldest_dq.slice(5, 7) - 1]} ${aw.oldest_dq.slice(0, 4)} have waited up to ${waited} days with no letter logged.` : '');
 }
 
