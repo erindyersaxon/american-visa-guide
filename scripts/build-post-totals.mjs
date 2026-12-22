@@ -57,7 +57,7 @@ const step = (m) => (/M/.test(m) ? 'writ of mandamus' : /D/.test(m) ? 'demand le
   : /E/.test(m) ? 'expedite request' : /[CWOKFA]/.test(m) ? 'inquiry only' : 'none mentioned')
 
 // How long the member had waited when they escalated. Bands are wide enough to hold 5 members each.
-const band = (m) => (!given(m) ? '' : +m < 16 ? 'under 16 months' : +m < 17 ? '16 to 17 months' : +m < 18 ? '17 to 18 months'
+const band = (m) => (!given(m) ? '' : +m < 16 ? 'under 16 months' : +m < 18 ? '16 to 18 months'
   : +m < 20 ? '18 to 20 months' : '20 months or more')
 const filed = (r) => (r.priority_month < '2025-03' ? 'before Mar 2025' : r.priority_month < '2025-05' ? 'Mar-Apr 2025' : 'from May 2025')
 

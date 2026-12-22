@@ -367,13 +367,11 @@ Ombudsman,15,179
   // 2026 spouse approvals: how long the member had waited when they sent a demand letter (no lawsuit) or filed a writ. Dated cases only.
   esc_wait: `step,waited,approvals
 Demand letter,Under 16 months,22
-Demand letter,16 to 17 months,19
-Demand letter,17 to 18 months,16
+Demand letter,16 to 18 months,35
 Demand letter,18 to 20 months,11
 Demand letter,20 months or more,8
 Writ of mandamus,Under 16 months,7
-Writ of mandamus,16 to 17 months,7
-Writ of mandamus,17 to 18 months,5
+Writ of mandamus,16 to 18 months,12
 Writ of mandamus,18 to 20 months,8
 Writ of mandamus,20 months or more,9
 `,

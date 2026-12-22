@@ -31,7 +31,7 @@ worked out from the total.
 | `wait_months` | Priority date to approval, in months (days ÷ 30.44, 1 decimal). Where a post gave only a month, the 15th was assumed |
 | `days_demand_letter_to_approval`, `days_wom_to_approval` | Days from demand letter sent / WOM filed (or delivered / served, if that is all the post gave) to approval, where the post gave a date. The demand letter wait leaves out cases with a WOM |
 | `months_to_demand_letter`, `months_to_wom` | Priority date to demand letter sent / WOM filed, in months (days ÷ 30.44), where the post gave a date. The demand letter wait leaves out cases with a WOM |
-| `demand_letter_sent_at`, `wom_filed_at` | The same waits in five bands. `16 to 17 months` means 16 or more and under 17 |
+| `demand_letter_sent_at`, `wom_filed_at` | The same waits in four bands. `16 to 18 months` means 16 or more and under 18 |
 | `most_formal_step` | The most formal step the member mentioned, in this order: writ of mandamus, demand letter, review request, expedite request, inquiry only, none mentioned |
 | `petitioner_interview` | `yes` if a petitioner interview came before approval |
 | `rfe_or_noid_reported` | `yes` if the member said they had a Request for Evidence (RFE) or a Notice of Intent to Deny (NOID) at any point, `no` if they said they had none, left out if the post didn't say or couldn't be matched (52 cases) |
