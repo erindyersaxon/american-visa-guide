@@ -375,6 +375,17 @@ test('dq_quarters.csv carries the API quarters with their fiscal labels', async 
   const row = { quarter: 'Oct–Dec 2025', quarter_start: '2025-10-01', fiscal_year: 2026, fiscal_quarter: 1, members: 55,
     letters: 54, no_letter: 1, complete: true, median_days: 70.5, p25_days: 64, p75_days: 76 };
   const t = buildTables({ dq_quarters: [row, { ...row, quarter: 'Apr–Jun 2026', quarter_start: '2026-04-01', fiscal_quarter: 3, complete: false, median_days: null, p25_days: null, p75_days: null }] });
-  assert.deepEqual(t['dq_quarters.csv'][0], row);
+  assert.deepEqual(t['dq_quarters.csv'][0], { ...row, small_sample: false });
   assert.equal(t['dq_quarters.csv'][1].median_days, null);
+  assert.equal(t['dq_quarters.csv'][1].small_sample, null, 'no median, no flag');
+});
+
+// Rule 7: a median from fewer than 30 cases is flagged, as in phases.csv.
+test('dq_quarters.csv flags a median from fewer than 30 letters', async () => {
+  const { buildTables } = await lib();
+  const row = { quarter: 'Apr–Jun 2025', quarter_start: '2025-04-01', fiscal_year: 2025, fiscal_quarter: 3, members: 28,
+    letters: 28, no_letter: 0, complete: true, median_days: 42, p25_days: 16, p75_days: 47 };
+  const t = buildTables({ dq_quarters: [row, { ...row, members: 30, letters: 30 }] });
+  assert.equal(t['dq_quarters.csv'][0].small_sample, true);
+  assert.equal(t['dq_quarters.csv'][1].small_sample, false);
 });

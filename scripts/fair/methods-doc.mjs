@@ -57,7 +57,7 @@ ${list('member')}
 
 A survival curve would show the share of members with a letter by each day after DQ. That reads as if each person has some chance of a letter every day. London does not work that way: letters go out on set days, to most people DQ'd up to a certain date. How long someone waits depends mostly on their DQ date and when the next batch goes out.
 
-The method also assumes that members with no letter logged would wait as long as the rest. We cannot check that. So we give the median wait in each batch instead, as \`median_wait_days\` in \`interview_letter_drops.csv\`. It covers only members who got a letter in that batch.
+The method also assumes that members with no letter logged would wait as long as the rest. I cannot check that. So I give the median wait in each batch instead, as \`median_wait_days\` in \`interview_letter_drops.csv\`. It covers only members who got a letter in that batch.
 
 ## Past figures against what happened
 
@@ -67,28 +67,28 @@ The method also assumes that members with no letter logged would wait as long as
 2. Rebuild the median and middle half from letters sent before that batch, with the same window rules. Skip the batch if fewer than 10 members had finished.
 3. Compare that median with the median wait in the batch. A difference of less than 1 day counts as the same.
 
-It uses today's records, so it shows what the method would have said, not what we published at the time. We give no result with fewer than 5 comparisons.
+It uses today's records, so it shows what the method would have said, not what I published at the time. I give no result with fewer than 5 comparisons.
 
 The earlier median looks back, so it runs low while waits grow. It also counts only finished waits, which would pull it down if batches often skipped people. They rarely seem to: a batch usually goes out on one day and takes members up to a DQ date. Of 181 members with a letter in a regular batch after the first one, 13 (7%) had a DQ date that an earlier batch had already passed. That leaves out the member with the latest DQ date in each batch, because one case can run ahead of the rest. Counting those members too, it is 44. Both counts are as of 19 December 2026.
 
-## What we have checked
+## What I have checked
 
-- **Margins.** Automated tests check that each margin uses the same members as the median beside it, and that the same data always gives the same margin. We have not compared the margins with a published statistics package.
+- **Margins.** Automated tests check that each margin uses the same members as the median beside it, and that the same data always gives the same margin. I have not compared the margins with a published statistics package.
 
 ## Known weaknesses
 
-- **Who joins.** Members choose to take part. We cannot say how they differ from other London cases.
+- **Who joins.** Members choose to take part. I cannot say how they differ from other London cases.
 - **Few batches.** Margins for steps tied to the letter often rest on fewer than 10 batches, and may be too narrow. Read them with \`groups\` and the group check.
 - **Finished cases only.** Medians leave out members still waiting, so they can understate waits while a backlog grows.
 - **What a margin leaves out.** It covers chance only, not who joined, wrong dates or missing updates.
-- **Rules set after seeing the data.** We chose these rules in December 2026, after looking at the data. Later changes are logged with a new methods version.
+- **Rules set after seeing the data.** I chose these rules in December 2026, after looking at the data. Later changes are logged with a new methods version.
 - **Limits on checking.** The code is public, but individual records are private. Outsiders can check the code and the totals, but cannot rerun the code on the records.
 
 ## References
 
-1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. The comparison for our limits on small samples. It covers proportions, not medians. We read its standards.
-2. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. We read the abstract. It supports the approach, not the accuracy of our margins with few batches.
-3. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. We read the abstract. Its correction is for regression, so we do not use it.
+1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. The comparison for my limits on small samples. It covers proportions, not medians. I read its standards.
+2. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. I read the abstract. It supports the approach, not the accuracy of my margins with few batches.
+3. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. I read the abstract. Its correction is for regression, so I do not use it.
 
 Code: ${META.repository} (\`api/_lib/phases.js\` and \`api/_lib/uncertainty.js\`). Plain-language version: ${META.methodology_url}
 `

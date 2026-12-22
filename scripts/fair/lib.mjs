@@ -139,11 +139,12 @@ export const TABLES = {
       col('fiscal_quarter', 'integer', 'Quarter of the fiscal year, 1 to 4. Q1 is October to December.'),
       col('members', 'integer', `Standard (not expedited, not transferred) members with a DQ date in the quarter. Quarters with fewer than ${SMALL_CELL} are left out.`, 'members'),
       col('letters', 'integer', 'Of those, members who reported an interview letter.', 'members'),
-      col('no_letter', 'integer', 'Of those, members with no interview letter or later step logged. They may be waiting or may not have updated.', 'members'),
+      col('no_letter', 'integer', 'Of those, members with no interview letter or later step logged. They may be waiting or may not have updated. letters and no_letter can add up to less than members: the rest logged a later step with no letter date, or a letter date on or before their DQ date, which is left out as an entry error.', 'members'),
       col('complete', 'boolean', 'true once a regular letter batch has reached a DQ date on or after the last day of the quarter. Until then only the quickest cases have letters, so the median is withheld.'),
-      col('median_days', 'number', 'Median days from DQ to interview letter. Blank when the quarter is not complete or has fewer than 10 letters.', D),
+      col('median_days', 'number', 'Median days from DQ to interview letter. Blank when the quarter is not complete or has fewer than 10 letters. This table has no margin: the margins in phases.csv redraw letter batches, and I have not yet calculated them for each quarter.', D),
       col('p25_days', 'number', '25th percentile of the same. Blank under the same rules.', D),
       col('p75_days', 'number', '75th percentile of the same. Blank under the same rules.', D),
+      col('small_sample', 'boolean', 'true when the median rests on fewer than 30 letters. Blank when no median is given.'),
     ],
   },
   'backtest.csv': {
@@ -285,6 +286,8 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     quarter: q.quarter, quarter_start: q.quarter_start, fiscal_year: q.fiscal_year, fiscal_quarter: q.fiscal_quarter,
     members: q.members, letters: q.letters, no_letter: q.no_letter, complete: q.complete,
     median_days: q.median_days, p25_days: q.p25_days, p75_days: q.p75_days,
+    // Rule 7: a figure from fewer than 30 cases is flagged, as in phases.csv.
+    small_sample: q.median_days == null ? null : q.letters < 30,
   }))
 
   t['backtest.csv'] = api.methods?.backtest ? [{ figure: 'dq_to_il', ...api.methods.backtest }] : []
