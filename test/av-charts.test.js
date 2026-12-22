@@ -567,3 +567,13 @@ test('the denial rate chart has a plain title, with its formula as a footnote', 
     assert.ok(card.includes('<sup><a href="#denial-fn-1">1</a></sup>') && card.includes('id="denial-fn-1">Denial rate: denials divided by approvals plus denials'), p);
   }
 });
+
+// The chart says what it means for the reader, and names its dots on the first
+// row so no key lookup is needed on wider screens.
+test('the who-the-visa-is-for chart says member figures describe spouses', () => {
+  for (const p of ['data/dashboard.html', 'data/tracker-vs-uscis.html'])
+    assert.ok(read(p).includes('<h3>Member figures mostly describe husbands and wives</h3>'), p);
+  const cats = js.slice(js.indexOf("dash.draw('cats'"), js.indexOf('// ---------- UK-born'));
+  assert.match(cats, /names: \['of members', 'of all London'\]/);
+  assert.match(js, /const named = o\.names && !narrow/);
+});
