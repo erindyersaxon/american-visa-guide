@@ -13,7 +13,7 @@
 ## Data
 
 - [London family visa data](https://www.americanvisaguide.com/data)
-- [Interview letter batches from the US Embassy London](https://www.americanvisaguide.com/data/interview-letters): Each batch of interview letters London has sent, as members report them: the date, the range of documentarily qualified (DQ) dates covered, letters and interview dates reported, and members still waiting by DQ month.
+- [Interview letter (IL) drops from the US Embassy London](https://www.americanvisaguide.com/data/interview-letters): Each interview letter (IL) drop from London, as members report it: the date, the range of documentarily qualified (DQ) dates covered, letters and interview dates reported, and members still waiting by DQ month.
 - [London family visa wait times by step](https://www.americanvisaguide.com/data/wait-times): Median and interquartile days for each step of a London family immigrant visa case, from I-130 approval to passport return, from member timelines.
 - [London family visa interview outcomes and passport return](https://www.americanvisaguide.com/data/interviews): Interview outcomes members report (approved, 221(g) and later cleared, refused), milestone counts, passport return times, and where members settle and enter the US.
 - [Form I-130 receipts, decisions and processing times across the US](https://www.americanvisaguide.com/data/i130-us): USCIS figures for immediate-relative I-130 petitions: receipts, approvals, denials, pending cases and median processing months.

@@ -394,3 +394,13 @@ test('dqQuarters groups DQ dates by federal fiscal quarter and withholds unfinis
   const few = dqQuarters({ standard: many(8, '2025-08-10', 43), intervals, now })[0];
   assert.equal(few.median_days, null, 'the median needs 10 letters');
 });
+
+test('the drop list starts at the first confirmed batch, and keeps a new drop with one dated report', async () => {
+  const { listedBatches } = await load();
+  const il = (interview_letter) => ({ interview_letter });
+  const lone = il('2024-11-20T00:00:00+00:00'), timed = il('2025-03-17T15:46:00+00:00'), newest = il('2026-12-20T00:00:00+00:00');
+  assert.deepEqual(listedBatches([newest, lone, timed]), [[timed], [newest]]);
+  const pair = [il('2024-11-20T00:00:00+00:00'), il('2024-11-20T00:00:00+00:00')];
+  assert.deepEqual(listedBatches(pair), [pair]);
+  assert.deepEqual(listedBatches([lone]), []);
+});

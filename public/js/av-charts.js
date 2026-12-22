@@ -424,7 +424,7 @@ dash.draw('end-margin', (el) => {
   const m = source.status === 'ok' && source.data[0];
   if (!m) { el.textContent = 'Margin unavailable.'; return; }
   el.textContent = m.margin_low == null ? 'Too few members for a margin.'
-    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter drops are behind it' : ''}.`;
+    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few IL drops are behind it' : ''}.`;
 });
 
 // The wait from DQ to letter by federal fiscal quarter of DQ. The refresh
@@ -441,7 +441,7 @@ dash.draw('dq-quarters', (el) => {
 dash.draw('step-margins', (el) => {
   const r = AV.ready(el, ['step_margins']); if (!r) return;
   el.replaceChildren();
-  const unit = {'letter batch': 'letter drops', 'interview date': 'interview dates', member: 'members'};
+  const unit = {'letter batch': 'IL drops', 'interview date': 'interview dates', member: 'members'};
   AV.table(el, 'Median wait and margin for each step', ['Step', 'Median', 'Margin', 'Based on'], r[0].map(d => [d.label,
     d.median == null ? 'Too few members' : `${d.median} ${d.median === 1 ? 'day' : 'days'}`,
     d.low == null ? 'Too few to work out' : `${d.low} to ${d.high} days`,

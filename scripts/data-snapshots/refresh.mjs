@@ -139,7 +139,7 @@ export function endMarginText(data) {
   const m = data.end_to_end && data.end_to_end[0];
   if (!m) return 'Margin unavailable.';
   return m.margin_low == null ? 'Too few members for a margin.'
-    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few letter batches are behind it' : ''}.`;
+    : `Margin: ${m.margin_low} to ${m.margin_high} days${m.margin_approximate ? ', approximate because few IL drops are behind it' : ''}.`;
 }
 
 // The rows dash.draw('dq-quarters') writes. Keep the two in step.

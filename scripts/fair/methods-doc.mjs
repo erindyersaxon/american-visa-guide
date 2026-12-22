@@ -26,11 +26,11 @@ Members choose to share their dates, at any stage of their case. ${importNote(ME
 
 The README lists who is left out and how duplicate submissions are handled.
 
-## Letter batches
+## Interview letter (IL) drops
 
-London sends interview letters in batches. One decision sets the date for many members, so members in one batch are not independent. Treating them as independent would make the margins too narrow.
+London sends interview letters in groups, usually all on one day. Members call each one an IL drop. One decision sets the date for many members, so members in one IL drop are not independent. Treating them as independent would make the margins too narrow.
 
-Each letter dated no more than 2 days after the one before it joins the same batch. Batches are built from member reports, so a batch can be one person.
+Each letter dated no more than 2 days after the one before it joins the same IL drop. IL drops are built from member reports, so an IL drop can be one person.
 
 ## Margins
 
@@ -44,7 +44,7 @@ This is a cluster bootstrap percentile interval. The window of dates is held fix
 
 Groups by step:
 
-- Letter batch:
+- IL drop:
 ${list('letter batch')}
 - Interview date:
 ${list('interview date')}
@@ -55,21 +55,21 @@ ${list('member')}
 
 ## Why there is no survival curve
 
-A survival curve would show the share of members with a letter by each day after DQ. That reads as if each person has some chance of a letter every day. London does not work that way: letters go out on set days, to most people DQ'd up to a certain date. How long someone waits depends mostly on their DQ date and when the next batch goes out.
+A survival curve would show the share of members with a letter by each day after DQ. That reads as if each person has some chance of a letter every day. London does not work that way: letters go out on set days, to most people DQ'd up to a certain date. How long someone waits depends mostly on their DQ date and when the next IL drop goes out.
 
-The method also assumes that members with no letter logged would wait as long as the rest. I cannot check that. So I give the median wait in each batch instead, as \`median_wait_days\` in \`interview_letter_drops.csv\`. It covers only members who got a letter in that batch.
+The method also assumes that members with no letter logged would wait as long as the rest. I cannot check that. So I give the median wait in each IL drop instead, as \`median_wait_days\` in \`interview_letter_drops.csv\`. It covers only members who got a letter in that IL drop.
 
 ## Past figures against what happened
 
 \`backtest.csv\` checks one figure: the median wait from DQ to interview letter.
 
-1. Take each letter batch with at least 5 members.
-2. Rebuild the median and middle half from letters sent before that batch, with the same window rules. Skip the batch if fewer than 10 members had finished.
-3. Compare that median with the median wait in the batch. A difference of less than 1 day counts as the same.
+1. Take each IL drop with at least 5 members.
+2. Rebuild the median and middle half from letters sent before that IL drop, with the same window rules. Skip the IL drop if fewer than 10 members had finished.
+3. Compare that median with the median wait in the IL drop. A difference of less than 1 day counts as the same.
 
 It uses today's records, so it shows what the method would have said, not what I published at the time. I give no result with fewer than 5 comparisons.
 
-The earlier median looks back, so it runs low while waits grow. It also counts only finished waits, which would pull it down if batches often skipped people. They rarely seem to: a batch usually goes out on one day and takes members up to a DQ date. Of 181 members with a letter in a regular batch after the first one, 13 (7%) had a DQ date that an earlier batch had already passed. That leaves out the member with the latest DQ date in each batch, because one case can run ahead of the rest. Counting those members too, it is 44. Both counts are as of 19 December 2026.
+The earlier median looks back, so it runs low while waits grow. It also counts only finished waits, which would pull it down if IL drops often skipped people. They rarely seem to: an IL drop usually goes out on one day and takes members up to a DQ date. Of 181 members with a letter in a regular IL drop after the first one, 13 (7%) had a DQ date that an earlier IL drop had already passed. That leaves out the member with the latest DQ date in each IL drop, because one case can run ahead of the rest. Counting those members too, it is 44. Both counts are as of 19 December 2026.
 
 ## What I have checked
 
@@ -78,7 +78,7 @@ The earlier median looks back, so it runs low while waits grow. It also counts o
 ## Known weaknesses
 
 - **Who joins.** Members choose to take part. I cannot say how they differ from other London cases.
-- **Few batches.** Margins for steps tied to the letter often rest on fewer than 10 batches, and may be too narrow. Read them with \`groups\` and the group check.
+- **Few IL drops.** Margins for steps tied to the letter often rest on fewer than 10 IL drops, and may be too narrow. Read them with \`groups\` and the group check.
 - **Finished cases only.** Medians leave out members still waiting, so they can understate waits while a backlog grows.
 - **What a margin leaves out.** It covers chance only, not who joined, wrong dates or missing updates.
 - **Rules set after seeing the data.** I chose these rules in December 2026, after looking at the data. Later changes are logged with a new methods version.
@@ -87,7 +87,7 @@ The earlier median looks back, so it runs low while waits grow. It also counts o
 ## References
 
 1. Parker et al. (2017). *Vital and Health Statistics*, Series 2, No. 175. The comparison for my limits on small samples. It covers proportions, not medians. I read its standards.
-2. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. I read the abstract. It supports the approach, not the accuracy of my margins with few batches.
+2. Field and Welsh (2007). *Journal of the Royal Statistical Society, Series B*, 69(3), 369-390. Redrawing whole groups. I read the abstract. It supports the approach, not the accuracy of my margins with few IL drops.
 3. Cameron, Gelbach and Miller (2008). *Review of Economics and Statistics*, 90(3), 414-427. The warning that 5 to 30 groups is few. I read the abstract. Its correction is for regression, so I do not use it.
 
 Code: ${META.repository} (\`api/_lib/phases.js\` and \`api/_lib/uncertainty.js\`). Plain-language version: ${META.methodology_url}

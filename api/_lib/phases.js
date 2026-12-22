@@ -222,6 +222,17 @@ export const letterBatches = (rows) => {
   return batches
 }
 
+// The batches to list as London drops. A lone letter stored with no time (UTC
+// midnight) at the start of the record shows one member's date, not a drop that
+// anyone else confirms, and it gives the next drop a false gap. Only the oldest
+// end is trimmed: the first report of a new drop can look the same.
+export const listedBatches = (rows) => {
+  const batches = letterBatches(rows)
+  const unconfirmed = b => b.length === 1 && new Date(b[0].interview_letter).getTime() % 864e5 === 0
+  const first = batches.findIndex(b => !unconfirmed(b))
+  return first < 0 ? [] : batches.slice(first)
+}
+
 // Row -> a key shared by everyone in its letter batch.
 export const batchKeys = (standard) => {
   const keys = new Map()
