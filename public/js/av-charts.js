@@ -275,7 +275,12 @@ window.AV = (() => {
     const narrow = el.clientWidth < 520, lh = 15, r = 6;
     const probe = frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
     const W = probe.W;
-    const valW = measure(probe.svg, rows.flatMap(d => [d.a, d.b].filter(v => v != null).map(o.fmt)), 'av-lbl') + r + 8;
+    // o.names: [a, b] said after the first row's figures ("96% of members"),
+    // so the dots explain themselves without a key.
+    // Phones keep the bare figures: the names would squeeze the scale flat.
+    const named = o.names && !narrow;
+    const txt = (d, k, i) => o.fmt(d[k]) + (named && i === 0 ? ' ' + o.names[k === 'a' ? 0 : 1] : '');
+    const valW = measure(probe.svg, rows.flatMap((d, i) => ['a', 'b'].filter(k => d[k] != null).map(k => txt(d, k, i))), 'av-lbl') + r + 8;
     const lw = narrow ? 0 : Math.min(measure(probe.svg, rows.map(d => d.label), 'av-lbl') + 14, W * 0.38);
     for (const d of rows) {
       const t = probe.g.append('text').attr('class', 'av-lbl').attr('x', 0).text(d.label);
@@ -321,7 +326,7 @@ window.AV = (() => {
       const left = d => d[other] != null && (d[k] < d[other] || (d[k] === d[other] && k === 'a'));
       gk.append('text').attr('class', 'av-lbl av-num').style('fill', c).style('font-weight', 600)
         .attr('x', d => x(d[k]) + (left(d) ? -(r + 4) : r + 4)).attr('text-anchor', d => left(d) ? 'end' : 'start')
-        .attr('y', d => d.cy).attr('dy', '0.35em').text(d => o.fmt(d[k]));
+        .attr('y', d => d.cy).attr('dy', '0.35em').text(d => txt(d, k, rows.indexOf(d)));
     }
     hover(g.append('rect').attr('x', -lw).attr('y', d => d.y).attr('width', f.iw + lw).attr('height', d => d.h).attr('fill', 'transparent'), T, o.tip);
   }
@@ -1198,7 +1203,7 @@ const pctAsIs = v => v + '%';
 
 dash.draw('cats', (el) => {
   const r = AV.ready(el, ['category_shares']); if (!r) return;
-  AV.dumbbell(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: +d.members_pct, b: +d.all_london_pct})), {fmt: pct,
+  AV.dumbbell(el, r[0].map(d => ({label: d.who_the_visa_is_for, a: +d.members_pct, b: +d.all_london_pct})), {fmt: pct, names: ['of members', 'of all London'],
     aria: 'Share of members and of all London family visas by who the visa is for', tip: d => [d.label, 'Members: ' + d.a + '%', 'All London: ' + d.b + '%']});
 });
 
