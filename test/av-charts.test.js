@@ -428,11 +428,11 @@ test('the top of the dashboard is section links and one row of short figures', (
   assert.equal((top.match(/class="av-kpis"/g) || []).length, 1);
   const tiles = top.split('<div class="av-card av-kpi"').slice(1);
   assert.equal(tiles.length, 4);
-  // The letter wait counts only members with a letter, so it stays off the top
-  // and the steps chart says it understates the current wait.
+  // The letter wait counts only members with a letter, so it stays off the top;
+  // the steps chart sets it against today's wait, with its notes as footnotes.
   assert.ok(!top.includes('label=DQ to interview letter'), 'no letter-wait tile');
   const steps = html.slice(html.indexOf('id="steps-card"'), html.indexOf('id="sec-letters"'));
-  assert.ok(steps.includes('id="letter-wait-understated"'), 'steps chart notes the understated letter wait');
+  assert.ok(steps.includes('then and now</h3>') && steps.includes('id="steps-fn-4"'), 'steps chart compares then and now, with footnotes');
   for (const t of tiles) {
     assert.equal((t.match(/<p\b/g) || []).length, 1, 'one line of context a tile');
     assert.ok(words(t.slice(t.indexOf('>') + 1)).trim().split(' ').length <= 24, words(t));
@@ -496,4 +496,25 @@ test('the letter line gives the last drop and the members\u2019 wait, not days b
   for (const p of ['data/interview-letters.html', 'data/dashboard.html'])
     assert.ok(read(p).includes('data-draw="il-front" data-source="key_stats il_since awaiting_il"'), p);
   assert.doesNotMatch(read('js/av-charts.js').slice(read('js/av-charts.js').indexOf("dash.draw('il-front'"), read('js/av-charts.js').indexOf("dash.draw('dq-wait-bars'")), /days behind/);
+});
+
+// The steps chart compares each step then (members' medians from regular drops)
+// and now (NVC's own figures, the letter wait so far). Its notes are numbered
+// footnotes under the chart, each linked from a marker, with no wall of notes.
+test('the steps chart is then and now, with its notes as footnotes', () => {
+  for (const [p, id] of [['data/dashboard.html', 'steps-card'], ['data/wait-times.html', 'phase-cards']]) {
+    const html = read(p), at = html.indexOf(`id="${id}"`), card = html.slice(at, html.indexOf('</ol>', at));
+    assert.ok(card.includes('<h3>How long each step takes after I-130 approval: then and now</h3>'), p);
+    assert.ok(!card.includes('class="av-note"'), `${p}: notes are footnotes`);
+    const notes = [...card.matchAll(/<li id="steps-fn-(\d)">/g)].map(m => +m[1]);
+    assert.deepEqual(notes, [1, 2, 3, 4, 5], p);
+    for (const n of notes) assert.ok(card.includes(`<sup><a href="#steps-fn-${n}">${n}</a></sup>`), `${p}: marker ${n}`);
+    for (const a of ['data-draw="steps"', 'data-draw="nvc-pace"']) assert.ok(card.includes(a), `${p}: ${a}`);
+    // The weekly NVC update rewrites these attributes in place.
+    assert.equal((card.match(/data-nvc-asof="[^"]*" data-nvc-creation="[^"]*" data-nvc-review="[^"]*"/g) || []).length, 2, p);
+  }
+  // The snapshot page carries the estimate for readers without JavaScript.
+  assert.match(read('data/wait-times.html'), /data-draw="nvc-pace"[^>]*>(at least|about) \d+ days<\/strong>/);
+  const js = read('js/av-charts.js'), steps = js.slice(js.indexOf("dash.draw('steps'"), js.indexOf('// ---------- Interview letters'));
+  assert.doesNotMatch(steps, /mean|average/i);
 });
