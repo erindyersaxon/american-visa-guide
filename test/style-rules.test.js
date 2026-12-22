@@ -97,10 +97,9 @@ test('(f) folds outside tools are sources, history, templates, examples, tables 
 
 // (g) A bold label on its own line that introduces a list is a heading:
 // make it an H2 to H4 with an id (style guide, Bold; H4). T19 converted 25.
-// The two left are group labels inside the folded source list on
+// The one left is a group label inside the folded source list on
 // /public-charge/sources, where a heading would point the rail into a closed fold.
 const BOLD_LABEL_LISTS_ALLOWED = [
-  'public-charge/sources.html: Not published. Weigh claims that rest on these with care.',
   'public-charge/sources.html: Practitioner analysis of the cable.',
 ];
 test('(g) no bold label on its own line introduces a list', () => {
