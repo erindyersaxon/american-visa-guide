@@ -734,7 +734,7 @@ dash.draw('il-front', (el) => {
   const last = s.status === 'ok' && s.data[0] && s.data[0].last_drop;
   if (!front || !last || !AV.dataAsOf) { el.textContent = ''; return; }
   const w = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null, f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
-  el.textContent = `As of ${f(AV.dataAsOf)}, London hasn\u2019t sent a regular drop of interview letters since ${f(last)}. That drop reached cases DQ\u2019d by ${f(front)}. If your DQ date is later, no regular drop has reached it yet.`
+  el.textContent = `As of ${f(AV.dataAsOf)}, London hasn\u2019t sent a regular drop of interview letters (ILs) since ${f(last)}. If your DQ date is after ${f(front)}, you\u2019re likely still waiting for your IL.`
     + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have waited up to ${w.hi} days with no letter logged.` : '');
 });
 
