@@ -48,8 +48,16 @@ worked out from the total.
 
 Built by `node scripts/build-post-totals.mjs`, which needs the private rows.
 
+## Petitioner interview rates on /data/escalations
+
+These come from a separate reading of the same channel, on 22 Dec 2026, and are not in the totals file. They cover spouse
+approvals posted from 28 Sep 2026, when posts began answering the interview question, to 12 Dec 2026. Posts that gave no
+answer are left out, where `petitioner_interview` in the totals file counts them as `no`. An interview counts as after an
+escalation if the post says so or its dates show it.
+
 ## Changes
 
+- 22 Dec 2026: added how the petitioner interview rates on /data/escalations were counted. No totals changed.
 - 22 Dec 2026: added 1 spouse approval posted in December. /data/escalations was updated to match.
 - 21 Dec 2026: added 2 spouse approvals posted in December. /data/escalations was updated to match.
 - 19 Dec 2026: this file replaced a file with one coded row per member. Those rows had no usernames or exact
