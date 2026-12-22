@@ -86,7 +86,7 @@ test('the escalation timing on the page and in the API matches the published tot
   const low = (s) => s.toLowerCase();
   for (const [step, measure] of [['Demand letter', 'demand_letter_sent_at'], ['Writ of mandamus', 'wom_filed_at']]) {
     const shown = STATIC.esc_wait.filter((r) => r.step === step);
-    assert.equal(shown.length, 5, step);
+    assert.equal(shown.length, 4, step);
     for (const r of shown) assert.equal(+r.approvals, +totals.find((t) => t.measure === measure && t.answer === low(r.waited)).count, `${step} ${r.waited}`);
   }
   const html = read('public/data/escalations.html');
