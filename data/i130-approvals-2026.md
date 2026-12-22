@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026-totals.csv` holds totals from 575 I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 to 14 Dec 2026, read and coded by hand by
-American Visa Guide on 4, 9, 12, 13, 15 and 17 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
+`i130-approvals-2026-totals.csv` holds totals from 577 I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 to 21 Dec 2026, read and coded by hand by
+American Visa Guide on 4, 9, 12, 13, 15, 17 and 21 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
 
 The rows behind these totals are private. They hold no usernames.
 
@@ -50,5 +50,6 @@ Built by `node scripts/build-post-totals.mjs`, which needs the private rows.
 
 ## Changes
 
+- 21 Dec 2026: added 2 spouse approvals posted in December. /data/escalations was updated to match.
 - 19 Dec 2026: this file replaced a file with one coded row per member. Those rows had no usernames or exact
   dates, but some could have been matched to a post. The rows are now kept private.
