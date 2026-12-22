@@ -25,13 +25,13 @@
    the no-JavaScript fallback, so keep it roughly current too.
 */
 window.AVG_PT = {
-  checked: '2026-12-17',
+  checked: '2026-12-22',
 
   i130ir: {
     label: 'I-130, U.S. citizen filing for a spouse, parent, or child under 21',
 
     posted: {
-      months: 27.5, // 15 Dec 2026, unchanged on 17 Dec; was 29.5 on 10 Dec.
+      months: 27.5, // 15 Dec 2026, unchanged on 17 and 22 Dec; was 29.5 on 10 Dec.
       // For this category the tool offers only All Field Offices and the
       // National Benefits Center (no service centers), checked 17 Dec 2026.
       // The tool says to choose "the office that is processing your case".
@@ -46,7 +46,7 @@ window.AVG_PT = {
     // called this figure adoption-only; no USCIS source said so, and the
     // tool shows NBC times for every I-130 category (see corrections log).
     nbc: {
-      months: 50.5, // 17 Dec 2026; was 51.5 on 4 Dec.
+      months: 50.5, // 17 Dec 2026, unchanged on 22 Dec; was 51.5 on 4 Dec.
       office: 'National Benefits Center',
       measure: '80% of cases completed within',
     },

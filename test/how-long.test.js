@@ -243,3 +243,26 @@ test('the State Department scheduling month is never shown as letters going out'
   }
   assert.doesNotMatch(text(read('public/guide/waiting.html')), /London sent no interview letters/);
 });
+
+// NVC posts new figures every week. Every page that repeats them must match the
+// newest reading in data/official-stats/nvc_timeframes.csv.
+test('the NVC figures agree with the newest reading on every page', () => {
+  const rows = read('data/official-stats/nvc_timeframes.csv').trim().split(/\r?\n/).map((l) => l.split(','));
+  const review = rows.filter((r) => r[0] === 'Document review').at(-1), [, asOf, reviewing, days] = review;
+  assert.equal(last.nvc_review_days, days);
+  const t = text(html);
+  assert.ok(t.includes(`On ${longDate(asOf)}, NVC's document review was about ${days} days behind`));
+  assert.ok(t.includes(`About ${days} days for review`));
+  assert.ok(t.includes(`NVC timeframes , ${longDate(asOf)}`));
+  const short = longDate(reviewing).replace(/ \d{4}$/, '');
+  for (const p of ['data/wait-times', 'guide/nvc/dq'])
+    assert.match(text(read(`public/${p}.html`)), new RegExp(`${longDate(asOf)}, NVC (is|was) reviewing documents submitted on ${short}, a ${days}-day`), p);
+  for (const p of ['index', 'guide/nvc'])
+    assert.match(text(read(`public/${p}.html`)), new RegExp(`: ${days} days \\(as of ${longDate(asOf)} ?\\)`), p);
+});
+
+test('the low end needs the stated speed-up over the latest quarter', () => {
+  const four = quarters.slice(-4).map(decided).sort((p, q) => p - q);
+  const more = Math.round(((four[1] + four[2]) / 2 / decided(quarters.at(-1)) - 1) * 10) * 10;
+  assert.ok(text(html).includes(`about ${more}% more petitions a quarter`));
+});
