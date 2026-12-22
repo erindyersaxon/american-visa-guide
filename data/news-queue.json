@@ -1,50 +1,50 @@
 {
-  "lastRun": "2026-12-19T12:39:57.370Z",
+  "lastRun": "2026-12-22T14:29:24.294Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
-      "fetched": 67,
-      "queued": 0
+      "lastOk": "2026-12-22T14:29:24.294Z",
+      "fetched": 65,
+      "queued": 1
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
-      "fetched": 30,
-      "queued": 0
-    },
-    "docket-clinic-ca2": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 30,
       "queued": 1
+    },
+    "docket-clinic-ca2": {
+      "lastOk": "2026-12-22T14:29:24.294Z",
+      "fetched": 30,
+      "queued": 0
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -52,22 +52,55 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 30,
-      "queued": 6
+      "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-19T12:39:57.370Z",
+      "lastOk": "2026-12-22T14:29:24.294Z",
       "fetched": 30,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "cfacb45374",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "Yen News",
+      "type": "press",
+      "date": "2026-12-22",
+      "title": "UK spouse visa income requirements: What if your salary is not fixed?",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQVUdrMXdYLW5fZEJfdDFzbVptS1dLemFMN0YzWUtsWV80WFFEOEtJdThLbVcyZ1p6Q3FBdGRKMG9HRC1fRHhjckU1UHRITnQwbjZLT014bWdxcWpNRU1EYV9pdjlfZl9QSlRnUWxjdkdiaDdOcHV0N1pJQzN2LUtsOURCNXhvSGlLeEpFNWdBYzlQcmY1ay1Kc0hIb190U1ll?oc=5",
+      "summary": "UK spouse visa income requirements: What if your salary is not fixed? Yen News",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-22T14:29:24.294Z"
+    },
+    {
+      "id": "05bc569d6c",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-21",
+      "title": "CLINIC v. Rubio: Status Report",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-168",
+      "summary": "Status Report Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.168.0.pdf",
+      "matched": [
+        "status report"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-22T14:29:24.294Z"
+    },
     {
       "id": "20f6d57ab9",
       "status": "rejected",
