@@ -53,8 +53,8 @@ test('no rule claims more than the site and data support', async () => {
   assert.match(rule('small-samples').plain, /download[^.]*fewer than 30/);
   // Only the interview letter wait shows missing members on the site.
   assert.match(rule('missing').plain, /interview letter wait/);
-  // One chart on the site marks the mean.
-  assert.doesNotMatch(rule('median').technical, /No means for waits\./);
+  // No chart on the site shows a mean any more (checked 22 December 2026).
+  assert.match(rule('median').technical, /The site shows no means either\./);
 });
 
 test('METHODS.md states every dataset rule, the calculations, the weaknesses and the references', async () => {
@@ -68,8 +68,9 @@ test('METHODS.md states every dataset rule, the calculations, the weaknesses and
   assert.match(doc, /5,000/);
   assert.match(doc, /20261219/);
   for (const name of ['Parker', 'Field', 'Cameron']) assert.match(doc, new RegExp(name));
-  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'Why there is no survival curve', 'Past figures against what happened', 'What we have checked', 'Known weaknesses', 'References'])
+  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'Why there is no survival curve', 'Past figures against what happened', 'What I have checked', 'Known weaknesses', 'References'])
     assert.ok(doc.includes(`\n## ${h}\n`), h);
   for (const p of PHASES) assert.ok(doc.includes(`  - ${p.label}\n`), p.key);
   assert.doesNotMatch(doc, /\u2014|undefined|NaN/);
+  assert.doesNotMatch(doc, /marks the mean/, 'the site shows no means');
 });
