@@ -556,3 +556,14 @@ test('the passport chart shows how many members each row rests on', () => {
   assert.equal((p.match(/\.text\(many\)/g) || []).length, 2, 'beside the name on a phone, under it otherwise');
   assert.doesNotMatch(p, /avg_days/, 'medians only');
 });
+
+// Chart titles say what is shown in words; a formula belongs in a footnote.
+test('the denial rate chart has a plain title, with its formula as a footnote', () => {
+  for (const [p, id] of [['data/dashboard.html', 'denial-card'], ['data/i130-us.html', 'od-chart-denials']]) {
+    const html = read(p), at = html.indexOf(`id="${id}"`), card = html.slice(at, html.indexOf('</ol>', at));
+    const h3 = card.match(/<h3>([^<]*)<\/h3>/)[1];
+    assert.match(h3, /^Share of I-130 decisions that were denials/, p);
+    assert.doesNotMatch(h3, /÷|&#247;|\+/, `${p}: no formula in the title`);
+    assert.ok(card.includes('<sup><a href="#denial-fn-1">1</a></sup>') && card.includes('id="denial-fn-1">Denial rate: denials divided by approvals plus denials'), p);
+  }
+});
