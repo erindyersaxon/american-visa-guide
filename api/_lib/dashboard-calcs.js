@@ -310,7 +310,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('same_queue_medians', {
     inputs: ['esc_same'],
     title: 'Median months to approval by most formal step',
-    description: 'For spouses who filed February to April 2025 and were approved from August 2026.',
+    description: 'For all spouse approvals from August 2026, whatever the priority date, with urgent expedites included.',
     fn: (esc_same) => d3.groups(esc_same, r => r.most_formal_step).map(([step, rs]) => ({
       most_formal_step: step, members: rs.length, median_months: Math.round(10 * d3.median(rs, r => +r.months_waited)) / 10
     }))

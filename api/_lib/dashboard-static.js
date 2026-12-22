@@ -166,19 +166,51 @@ Writ of mandamus,74
 2026-11,6,9,19,15
 2026-12,3,7,12,6
 `,
-  // Months from filing to approval for approvals filed February to April 2025 and approved from August 2026, by most formal step.
+  // Months from filing to approval for every spouse approval from August 2026, by most formal step. Any priority date, urgent expedites included.
   esc_same: `most_formal_step,months_waited
 No escalation mentioned,17.0
 No escalation mentioned,18.2
+No escalation mentioned,19.2
 No escalation mentioned,20.4
 No escalation mentioned,20.6
 No escalation mentioned,20.8
 No escalation mentioned,20.8
 No escalation mentioned,21.2
 No escalation mentioned,21.4
+No escalation mentioned,21.7
 No escalation mentioned,21.8
+No escalation mentioned,23.5
+No escalation mentioned,32.6
+"Inquiries, expedite or review",5.6
+"Inquiries, expedite or review",6.3
+"Inquiries, expedite or review",8.5
+"Inquiries, expedite or review",10.3
+"Inquiries, expedite or review",10.6
+"Inquiries, expedite or review",11.0
+"Inquiries, expedite or review",11.3
+"Inquiries, expedite or review",11.8
+"Inquiries, expedite or review",12.0
+"Inquiries, expedite or review",12.9
+"Inquiries, expedite or review",13.1
+"Inquiries, expedite or review",13.3
+"Inquiries, expedite or review",13.3
+"Inquiries, expedite or review",13.5
+"Inquiries, expedite or review",13.7
+"Inquiries, expedite or review",13.9
+"Inquiries, expedite or review",14.5
+"Inquiries, expedite or review",14.8
+"Inquiries, expedite or review",15.0
+"Inquiries, expedite or review",15.2
+"Inquiries, expedite or review",15.3
+"Inquiries, expedite or review",15.6
+"Inquiries, expedite or review",16.2
+"Inquiries, expedite or review",16.2
+"Inquiries, expedite or review",16.7
+"Inquiries, expedite or review",17.1
 "Inquiries, expedite or review",17.2
 "Inquiries, expedite or review",17.3
+"Inquiries, expedite or review",17.4
+"Inquiries, expedite or review",17.6
 "Inquiries, expedite or review",17.7
 "Inquiries, expedite or review",18.0
 "Inquiries, expedite or review",18.0
@@ -188,20 +220,41 @@ No escalation mentioned,21.8
 "Inquiries, expedite or review",19.9
 "Inquiries, expedite or review",20.1
 "Inquiries, expedite or review",20.4
+"Inquiries, expedite or review",20.4
 "Inquiries, expedite or review",20.8
 "Inquiries, expedite or review",20.9
 "Inquiries, expedite or review",21.1
 "Inquiries, expedite or review",21.2
 "Inquiries, expedite or review",21.3
 "Inquiries, expedite or review",21.6
+Demand letter,10.0
+Demand letter,13.2
+Demand letter,13.2
+Demand letter,13.8
+Demand letter,13.8
+Demand letter,14.3
+Demand letter,14.3
+Demand letter,14.4
+Demand letter,15.4
+Demand letter,15.4
+Demand letter,15.6
+Demand letter,15.7
+Demand letter,16.1
 Demand letter,16.2
 Demand letter,16.3
 Demand letter,16.3
+Demand letter,16.3
+Demand letter,16.3
 Demand letter,16.4
+Demand letter,16.6
+Demand letter,16.7
 Demand letter,16.8
 Demand letter,16.8
 Demand letter,16.9
 Demand letter,16.9
+Demand letter,17.0
+Demand letter,17.0
+Demand letter,17.2
 Demand letter,17.2
 Demand letter,17.2
 Demand letter,17.3
@@ -214,7 +267,9 @@ Demand letter,17.5
 Demand letter,17.5
 Demand letter,17.5
 Demand letter,17.6
+Demand letter,17.6
 Demand letter,17.7
+Demand letter,17.9
 Demand letter,17.9
 Demand letter,17.9
 Demand letter,18.0
@@ -245,17 +300,36 @@ Demand letter,20.5
 Demand letter,20.5
 Demand letter,20.6
 Demand letter,20.8
+Demand letter,20.8
 Demand letter,20.9
 Demand letter,21.0
 Demand letter,21.2
+Demand letter,21.2
+Demand letter,21.4
+Demand letter,21.7
+Demand letter,22.0
+Demand letter,22.3
+Demand letter,24.1
+Demand letter,24.6
+Writ of mandamus,13.8
+Writ of mandamus,14.2
+Writ of mandamus,15.1
+Writ of mandamus,15.2
+Writ of mandamus,15.3
+Writ of mandamus,15.9
 Writ of mandamus,16.7
 Writ of mandamus,17.0
 Writ of mandamus,17.0
+Writ of mandamus,17.1
 Writ of mandamus,17.2
 Writ of mandamus,17.5
+Writ of mandamus,17.5
 Writ of mandamus,17.6
+Writ of mandamus,17.6
+Writ of mandamus,18.1
 Writ of mandamus,18.3
 Writ of mandamus,18.4
+Writ of mandamus,18.6
 Writ of mandamus,18.9
 Writ of mandamus,19.1
 Writ of mandamus,19.3
@@ -269,6 +343,16 @@ Writ of mandamus,20.6
 Writ of mandamus,21.0
 Writ of mandamus,21.0
 Writ of mandamus,21.6
+Writ of mandamus,22.0
+Writ of mandamus,23.4
+Writ of mandamus,23.6
+Writ of mandamus,23.7
+Writ of mandamus,23.8
+Writ of mandamus,25.1
+Writ of mandamus,25.4
+Writ of mandamus,26.6
+Writ of mandamus,26.8
+Writ of mandamus,29.2
 `,
   // August to December 2026 spouse approvals that mentioned each escalation step. People could mention more than one.
   esc_used: `step,approvals_mentioning,of_approvals
