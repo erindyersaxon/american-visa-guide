@@ -96,7 +96,7 @@ export const TABLES = {
       col('dq_from', 'date', 'Earliest DQ date among members who received a letter in this batch.'),
       col('dq_to', 'date', 'Latest DQ date among members who received a letter in this batch.'),
       col('dq_span_days', 'integer', 'Days between dq_from and dq_to, inclusive.', D),
-      col('letters_reported', 'integer', 'Members who reported a letter in this batch.', 'members'),
+      col('letters_reported', 'integer', 'Members with a DQ date who reported a letter in this batch. Members who reported a letter but no DQ date are not counted.', 'members'),
       col('median_wait_days', 'number', 'Median days from DQ to interview letter in this batch. Blank when fewer than 10 members.', D),
       col('interviews_from', 'date', 'Earliest interview date scheduled in this batch.'),
       col('interviews_to', 'date', 'Latest interview date scheduled in this batch.'),

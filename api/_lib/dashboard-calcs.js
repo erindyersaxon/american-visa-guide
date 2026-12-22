@@ -10,7 +10,7 @@
 // once per calculation. d3 needs sum, median, quantileSorted, groups and
 // ascending: api/dashboard.js passes the small stand-in from d3-lite.js.
 
-import { batchKeys, batchWait, buildPhases, dqQuarters, GROUPS, londonIntervals, phaseCases, withholdSmall } from './phases.js'
+import { batchKeys, batchWait, buildPhases, dqQuarters, GROUPS, listedBatches, londonIntervals, phaseCases, withholdSmall } from './phases.js'
 import { medianMargin } from './uncertainty.js'
 
 export function registerCalcs(dash, d3) {
@@ -100,17 +100,12 @@ export function registerCalcs(dash, d3) {
   dash.calc('il_drops', {
     inputs: ['member_rows'],
     title: 'Interview letter drops',
-    description: 'Standard (not expedited) members\' letter times, grouped into one drop wherever letters came within 2 days of the last. Each drop gets its first letter\'s date, the London time the community observed (or else the first letter\'s), the DQ dates its members reported (oldest, middle half and newest), the interview dates they reported, and the days since the previous drop. The middle wait from DQ to letter is null with fewer than 5 members.',
+    description: 'Standard (not expedited) members\' letter times, grouped into one drop wherever letters came within 2 days of the last. Members with no DQ date are not counted. A single letter with no time at the start of the record is left out. Each drop gets its first letter\'s date, the London time the community observed (or else the first letter\'s), the DQ dates its members reported (oldest, middle half and newest), the interview dates they reported, and the days since the previous drop. The middle wait from DQ to letter is null with fewer than 5 members.',
     fn: (member_rows) => {
       const day = 864e5, daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / day);
       const observed = {'2026-07-14': '14:53', '2026-06-29': '15:02', '2026-05-29': '14:52', '2026-05-28': '14:52', '2026-04-17': '16:02', '2026-03-31': '15:16', '2026-03-04': '14:08', '2026-02-13': '13:51', '2026-01-15': '13:53', '2026-01-01': '13:59', '2025-12-11': '13:55', '2025-11-26': '15:03', '2025-11-11': '14:02', '2025-10-10': '15:03', '2025-09-11': '15:38', '2025-09-10': '15:03', '2025-08-11': '15:09', '2025-07-21': '15:00', '2025-06-06': '15:31'};
       const ukTime = (d) => new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/London', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(d);
-      const withIL = member_rows.filter(r => r.standard && r.interview_letter && r.dq_date).sort((a, b) => new Date(a.interview_letter) - new Date(b.interview_letter));
-      const clusters = [];
-      for (const r of withIL) {
-        const t = new Date(r.interview_letter).getTime(), last = clusters[clusters.length - 1];
-        if (!last || t - last.latest > 2 * day) clusters.push({members: [r], latest: t}); else { last.members.push(r); last.latest = Math.max(last.latest, t); }
-      }
+      const clusters = listedBatches(member_rows.filter(r => r.standard && r.interview_letter && r.dq_date)).map(members => ({members}));
       const dates = clusters.map(c => new Date(Math.min(...c.members.map(r => new Date(r.interview_letter)))).toISOString().slice(0, 10));
       return clusters.map((c, i) => {
         const first = new Date(Math.min(...c.members.map(r => new Date(r.interview_letter))));
