@@ -217,7 +217,7 @@ window.AV = (() => {
     const yf = o.pct ? d3.format('.0%') : short;
     const lw = measure(probe.svg, y0.ticks(4).map(yf)) + 10;
     const cw = o.counts ? measure(probe.svg, data.map(d => F(d.tot)), 'av-lbl-m') : 0;
-    const f = frame(el, o.h || 240, {t: o.counts ? 24 : 10, r: o.rm || 12, b: 26, l: lw}, o.aria);
+    const f = frame(el, o.h || 240, {t: o.mt || (o.counts ? 24 : 10), r: o.rm || 12, b: 26, l: lw}, o.aria);
     const x = d3.scaleBand(data.map(d => d.k), [0, f.iw]).padding(0.18);
     const y = y0.range([f.ih, 0]);
     ygrid(f.g, y, f.iw, yf, 4);
@@ -1042,10 +1042,20 @@ dash.draw('denial', (el) => {
 dash.draw('office', (el) => {
   const r = AV.ready(el, ['i130_office']); if (!r) return;
   const count = el.dataset.scale === 'count';
-  AV.stack(el, r[0], {key: 'quarter', pct: !count, xfmt: AV.qShort, tipHead: d => AV.qLong(d.k), tipTotal: true, h: count ? 280 : 240,
+  const moved = ' A line marks April 2026, when USCIS began moving these petitions from service centers to field offices.';
+  const {f, x} = AV.stack(el, r[0], {key: 'quarter', pct: !count, xfmt: AV.qShort, tipHead: d => AV.qLong(d.k), tipTotal: true, h: count ? 300 : 260, mt: 30,
     keys: [{field: 'pending_service_centers', name: 'Service centers', color: AV.C('official2')}, {field: 'pending_field_offices', name: 'Field offices', color: AV.C('official')}],
-    aria: count ? 'Immediate-relative I-130 petitions waiting for a decision at the end of each quarter, at service centers and at field offices'
-      : 'Share of pending immediate-relative I-130 petitions at service centers and at field offices, each quarter'});
+    aria: (count ? 'Immediate-relative I-130 petitions waiting for a decision at the end of each quarter, at service centers and at field offices.'
+      : 'Share of pending immediate-relative I-130 petitions at service centers and at field offices, each quarter.') + moved});
+  // The service-center share collapses here because USCIS moved the petitions
+  // to field offices, not because it decided them: mark where the move began.
+  const MOVE = 'Apr\u2013Jun 2026';
+  if (x.domain().includes(MOVE)) {
+    const at = x(MOVE) - x.step() * x.paddingInner() / 2, narrow = (el.clientWidth || 600) < 480;
+    f.g.append('line').attr('x1', at).attr('x2', at).attr('y1', -18).attr('y2', f.ih).style('stroke', 'var(--cds-text-secondary)').attr('stroke-width', 1).attr('stroke-dasharray', '3 3').style('pointer-events', 'none');
+    f.g.append('text').attr('class', 'av-lbl-m').attr('text-anchor', 'end').attr('x', at - 6).attr('y', -10)
+      .text(narrow ? 'Moved to field offices' : 'April 2026: USCIS moves petitions to field offices');
+  }
 });
 
 // ---------- Family visas ----------

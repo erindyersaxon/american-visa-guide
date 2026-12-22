@@ -536,3 +536,15 @@ test('the letter-drops section says the last drop once, with its notes as footno
   assert.ok(sec.includes('data-draw="dq-wait-rest"'));
   assert.match(js, /dash\.draw\('dq-wait-rest'/);
 });
+
+// The service-center share collapses in April 2026 because USCIS moved the
+// petitions, not because it decided them. The chart marks the move, and the
+// dashboard card footnotes it, so nobody reads it as a collapse.
+test('the petitions-waiting chart marks and explains the move to field offices', () => {
+  const office = js.slice(js.indexOf("dash.draw('office'"), js.indexOf('// ---------- Family visas'));
+  assert.match(office, /const MOVE = 'Apr\\u2013Jun 2026'/);
+  assert.match(office, /USCIS moves petitions to field offices/);
+  const html = read('data/dashboard.html'), at = html.indexOf('id="office-card"'), card = html.slice(at, html.indexOf('</ol>', at));
+  assert.ok(card.includes('<sup><a href="#office-fn-1">1</a></sup>') && card.includes('id="office-fn-1"'));
+  assert.ok(card.includes('href="/data/i130-us#od-queue-hd"'));
+});
