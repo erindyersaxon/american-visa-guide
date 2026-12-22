@@ -56,6 +56,11 @@ const yesNo = (v) => ({ 1: 'yes', 0: 'no' })[v] ?? v
 const step = (m) => (/M/.test(m) ? 'writ of mandamus' : /D/.test(m) ? 'demand letter' : /Q/.test(m) ? 'review request'
   : /E/.test(m) ? 'expedite request' : /[CWOKFA]/.test(m) ? 'inquiry only' : 'none mentioned')
 
+// How long the member had waited when they escalated. Bands are wide enough to hold 5 members each.
+const band = (m) => (!given(m) ? '' : +m < 16 ? 'under 16 months' : +m < 17 ? '16 to 17 months' : +m < 18 ? '17 to 18 months'
+  : +m < 20 ? '18 to 20 months' : '20 months or more')
+const filed = (r) => (r.priority_month < '2025-03' ? 'before Mar 2025' : r.priority_month < '2025-05' ? 'Mar-Apr 2025' : 'from May 2025')
+
 // Groups are wide enough to hold at least 10 members each.
 export const SETS = {
   'nvc-timelines': {
@@ -70,7 +75,10 @@ export const SETS = {
   'i130-approvals': {
     // The wait after a demand letter leaves out cases that went on to a writ, as the page does.
     derive: (r) => ({ ...r, most_formal_step: step(r.methods),
-      days_demand_letter_to_approval: r.methods.includes('M') ? '' : r.days_demand_letter_to_approval }),
+      days_demand_letter_to_approval: r.methods.includes('M') ? '' : r.days_demand_letter_to_approval,
+      months_to_demand_letter: r.methods.includes('M') ? '' : r.months_to_demand_letter,
+      demand_letter_sent_at: r.methods.includes('M') ? '' : band(r.months_to_demand_letter),
+      wom_filed_at: band(r.months_to_wom) }),
     groups: (r) => {
       const spouse = r.category === 'spouse' && r.urgent_expedite_recent_pd === '0' && !r.period.startsWith('0')
       return [['spouse approvals 2026', spouse], ['spouse approvals Jan-mid Feb 2026', spouse && r.period.startsWith('1')],
@@ -79,9 +87,23 @@ export const SETS = {
     },
     counts: {
       all: ['category', 'rfe_or_noid_reported'],
-      'spouse approvals 2026': ['most_formal_step', 'petitioner_interview', 'rfe_response_before_approval'],
+      'spouse approvals 2026': ['most_formal_step', 'petitioner_interview', 'rfe_response_before_approval',
+        'demand_letter_sent_at', 'wom_filed_at'],
     },
     waits: ['wait_months', 'days_demand_letter_to_approval', 'days_wom_to_approval'],
+    // When members escalated: one measure for each group, so these add nothing to the groups above.
+    extra: (rows) => {
+      const spouse = rows.filter((r) => r.category === 'spouse' && r.urgent_expedite_recent_pd === '0' && !r.period.startsWith('0'))
+      const out = []
+      for (const [months, days] of [['months_to_demand_letter', 'days_demand_letter_to_approval'], ['months_to_wom', 'days_wom_to_approval']]) {
+        const dated = spouse.filter((r) => given(r[months]))
+        out.push(waitRow(dated, 'spouse approvals 2026', months))
+        for (const f of ['before Mar 2025', 'Mar-Apr 2025', 'from May 2025']) out.push(waitRow(dated.filter((r) => filed(r) === f), `spouse filed ${f}`, months))
+        out.push(waitRow(dated.filter((r) => +r[months] < 18), 'spouse escalated before 18 months', days))
+        out.push(waitRow(dated.filter((r) => +r[months] >= 18), 'spouse escalated at 18 months or later', days))
+      }
+      return out
+    },
   },
   'gc-ssn': {
     groups: (r) => [['entered before Apr 2026', r.period.startsWith('before')], ['entered from Apr 2026', r.period.startsWith('from')]],
@@ -114,6 +136,7 @@ export function buildTotals(raw, set) {
     }
     for (const m of set.waits) out.push(waitRow(rs, g, m))
   }
+  if (set.extra) out.push(...set.extra(rows))
   return out
 }
 

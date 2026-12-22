@@ -1027,6 +1027,14 @@ dash.draw('esc-ecdf', (el) => {
     {ref: 14, refLabel: '2 weeks', xlabel: 'Days from escalating to approval', aria: 'Time to approval among people who reported approval after escalating'});
 });
 
+// How long members had waited when they escalated: one chart per step (data-step), on one shared scale.
+dash.draw('esc-wait', (el) => {
+  const r = AV.ready(el, ['esc_wait']); if (!r) return;
+  const step = el.dataset.step, of = d3.sum(r[0].filter(d => d.step === step), d => +d.approvals);
+  const rows = r[0].filter(d => d.step === step).map(d => ({label: d.waited, value: +d.approvals, color: step === 'Demand letter' ? AV.C('m3') : AV.C('m4')}));
+  AV.hbars(el, rows, {aria: `${step}: how long members had waited since filing`, fmt: v => String(v), max: d3.max(r[0], d => +d.approvals), tip: d => [d.label, d.value + ' of ' + of + ' people']});
+});
+
 dash.draw('esc-used', (el) => {
   const r = AV.ready(el, ['esc_used']); if (!r) return;
   const rows = r[0].map(d => ({label: d.step, value: 100 * d.approvals_mentioning / d.of_approvals, n: +d.approvals_mentioning, of: +d.of_approvals})).sort((a, b) => b.value - a.value);
