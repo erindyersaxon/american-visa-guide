@@ -926,9 +926,10 @@ dash.draw('passport', (el) => {
   const rows = r[0].map(d => ({...d, med: +d.median_days, lo: +d.min_days, hi: +d.max_days}));
   const narrow = el.clientWidth < 460, rh = narrow ? 88 : 56;
   const probe = AV.frame(el, 10, {t: 0, r: 0, b: 0, l: 0}, '');
-  const lw = narrow ? 0 : AV.measure(probe.svg, rows.map(d => d.method), 'av-lbl') + 14;
+  const many = d => `${d.n} members`;
+  const lw = narrow ? 0 : Math.max(AV.measure(probe.svg, rows.map(d => d.method), 'av-lbl'), AV.measure(probe.svg, rows.map(many), 'av-tick')) + 14;
   const f = AV.frame(el, rows.length * rh + 26, {t: 4, r: 18, b: 22, l: lw},
-    'Days from interview to passport, by delivery method. ' + rows.map(d => `${d.method}: half of members within ${d.med} days, fastest ${d.lo}, slowest ${d.hi}.`).join(' '));
+    'Days from interview to passport, by delivery method. ' + rows.map(d => `${d.method}, ${d.n} members: half within ${d.med} days, fastest ${d.lo}, slowest ${d.hi}.`).join(' '));
   const x = d3.scaleLinear([0, d3.max(rows, d => d.hi)], [0, f.iw]).nice();
   const ax = AV.axis(f.g.append('g').attr('transform', `translate(0,${rows.length * rh})`), d3.axisBottom(x).ticks(Math.max(3, Math.floor(f.iw / 70))).tickFormat(d => d + ' d').tickSize(-rows.length * rh));
   ax.select('.domain').remove();
@@ -936,11 +937,17 @@ dash.draw('passport', (el) => {
   const T = AV.tip(el);
   const g = f.g.selectAll('g.r').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh})`);
   const cy = narrow ? 48 : 26;
-  g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -10).attr('y', narrow ? 13 : cy).attr('dy', narrow ? 0 : '0.35em').attr('text-anchor', narrow ? 'start' : 'end').text(d => d.method);
+  // Each row says how many members it rests on: beside the name on a phone, under it otherwise.
+  const name = g.append('text').attr('class', 'av-lbl').attr('x', narrow ? 0 : -10).attr('y', narrow ? 13 : cy - 2).attr('text-anchor', narrow ? 'start' : 'end');
+  name.append('tspan').text(d => d.method);
+  if (narrow) name.append('tspan').attr('class', 'av-tick').attr('dx', 6).text(many);
+  else g.append('text').attr('class', 'av-tick').attr('x', -10).attr('y', cy + 13).attr('text-anchor', 'end').text(many);
   g.append('line').attr('x1', d => x(d.lo)).attr('x2', d => x(d.hi)).attr('y1', cy).attr('y2', cy).style('stroke', 'var(--av-members)').attr('stroke-width', 2);
   g.append('circle').attr('cx', d => x(d.med)).attr('cy', cy).attr('r', 7).style('fill', 'var(--av-members)');
   g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.med)).attr('y', cy + 20).attr('text-anchor', 'start').text(d => `Half within ${d.med} d`);
-  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.hi)).attr('y', cy - 10).attr('text-anchor', 'end').text(d => `Slowest ${d.hi} d`);
+  g.append('text').attr('class', 'av-lbl-m av-num').attr('x', d => x(d.hi)).attr('y', cy - 10).attr('text-anchor', 'end').text(d => `Slowest ${d.hi} d`)
+    // On a short line, ending the label at the slowest point would push it off the left edge: start it at 0.
+    .each(function (d) { if (x(d.hi) - this.getComputedTextLength() < 0) d3.select(this).attr('x', 0).attr('text-anchor', 'start'); });
   AV.hover(g.append('rect').attr('x', -lw).attr('width', f.iw + lw).attr('height', rh).attr('fill', 'transparent'), T,
     d => [d.method, `Half of members had it back within ${d.med} days (median)`, `Fastest ${d.lo}, slowest ${d.hi} days`, `${d.n} members`]);
 });

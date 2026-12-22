@@ -548,3 +548,11 @@ test('the petitions-waiting chart marks and explains the move to field offices',
   assert.ok(card.includes('<sup><a href="#office-fn-1">1</a></sup>') && card.includes('id="office-fn-1"'));
   assert.ok(card.includes('href="/data/i130-us#od-queue-hd"'));
 });
+
+// Every member figure says how many cases it rests on, chart rows included.
+test('the passport chart shows how many members each row rests on', () => {
+  const p = js.slice(js.indexOf("dash.draw('passport'"), js.indexOf("dash.draw('airports'"));
+  assert.match(p, /const many = d => `\$\{d\.n\} members`/);
+  assert.equal((p.match(/\.text\(many\)/g) || []).length, 2, 'beside the name on a phone, under it otherwise');
+  assert.doesNotMatch(p, /avg_days/, 'medians only');
+});
