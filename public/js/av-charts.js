@@ -749,16 +749,20 @@ dash.draw('il-alert', (el) => {
   if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between recorded regular drops (${longest} days)` : `. The longest gap between recorded drops is ${longest} days`;
 });
 
-// "London is working on…": the furthest DQ date a regular drop has reached,
-// and how far behind the data's own date that is. Keep in step with
-// ilFrontText in scripts/data-snapshots/refresh.mjs.
+// The line over the letter charts: when the last regular drop went out, the
+// latest DQ date it reached, and how long the earliest members DQ'd after it
+// have waited with no letter logged. It says nothing about how far "behind"
+// London is: the wait is the members', measured from their own DQ dates.
+// Keep in step with ilFrontText in scripts/data-snapshots/refresh.mjs.
 dash.draw('il-front', (el) => {
-  const k = dash.data('key_stats');
-  if (k.status === 'loading') return;
+  const k = dash.data('key_stats'), s = dash.data('il_since'), a = dash.data('awaiting_il');
+  if ([k, s, a].some(d => d.status === 'loading')) return;
   const front = k.status === 'ok' && (k.data.find(r => r.metric === 'latest_dq_with_il') || {}).value;
-  if (!front || !AV.dataAsOf) { el.textContent = ''; return; }
-  const behind = Math.round((AV.day(AV.dataAsOf) - AV.day(String(front).slice(0, 10))) / 864e5);
-  el.textContent = `As of ${AV.fDay(AV.day(AV.dataAsOf))}, London\u2019s regular interview letter drops have reached cases DQ\u2019d by ${AV.fDay(AV.day(String(front).slice(0, 10)))}. That is ${behind} days behind. If your DQ date is later, no regular drop has reached it yet.`;
+  const last = s.status === 'ok' && s.data[0] && s.data[0].last_drop;
+  if (!front || !last || !AV.dataAsOf) { el.textContent = ''; return; }
+  const w = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null, f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
+  el.textContent = `As of ${f(AV.dataAsOf)}, London hasn\u2019t sent a regular drop of interview letters since ${f(last)}. That drop reached cases DQ\u2019d by ${f(front)}. If your DQ date is later, no regular drop has reached it yet.`
+    + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have waited up to ${w.hi} days with no letter logged.` : '');
 });
 
 // The wait from DQ to interview letter by the quarter members were DQ'd:

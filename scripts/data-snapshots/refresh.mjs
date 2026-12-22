@@ -183,15 +183,18 @@ export function nvcPaceText(data, attrs, asOf) {
   return `At NVC\u2019s pace on ${asof}: about ${total} days. My estimate, using NVC\u2019s own figures on its two rows.`;
 }
 
-// The sentence dash.draw('il-front') writes: the furthest DQ date a regular
-// IL drop has reached, and how many days behind the snapshot date that is.
+// The sentence dash.draw('il-front') writes: when the last regular drop went
+// out, the latest DQ date it reached, and how long the earliest members DQ'd
+// after it have waited with no letter logged (AV.oldestWaiting).
 export function ilFrontText(data, asOf) {
   const k = (data.key_stats || []).find((r) => r.metric === 'latest_dq_with_il');
-  if (!k || !k.value || !asOf) return '';
-  const front = String(k.value).slice(0, 10);
-  const behind = Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(front + 'T00:00:00Z')) / 864e5);
-  const day = (v) => cellText({ x: v }, { source: 'x', fmt: 'day' });
-  return `As of ${day(asOf)}, London\u2019s regular interview letter drops have reached cases DQ\u2019d by ${day(front)}. That is ${behind} days behind. If your DQ date is later, no regular drop has reached it yet.`;
+  const last = data.il_since && data.il_since[0] && data.il_since[0].last_drop;
+  if (!k || !k.value || !last || !asOf) return '';
+  const day = (v) => cellText({ x: String(v).slice(0, 10) }, { source: 'x', fmt: 'day' });
+  const aw = (data.awaiting_il || []).slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
+  const waited = aw ? Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(aw.oldest_dq + 'T00:00:00Z')) / 864e5) : null;
+  return `As of ${day(asOf)}, London hasn\u2019t sent a regular drop of interview letters since ${day(last)}. That drop reached cases DQ\u2019d by ${day(k.value)}. If your DQ date is later, no regular drop has reached it yet.`
+    + (aw ? ` Members DQ\u2019d in ${MONTH_NAMES[+aw.oldest_dq.slice(5, 7) - 1]} ${aw.oldest_dq.slice(0, 4)} have waited up to ${waited} days with no letter logged.` : '');
 }
 
 // Write each cell's figure, and each end-margin sentence, into the page,
