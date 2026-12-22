@@ -1,14 +1,14 @@
 group,measure,answer,count,n,median,p25,p75,withheld
-all,cases,,,220,,,,false
-all,nvc_rfe,no,155,220,,,,false
-all,nvc_rfe,yes,65,220,,,,false
-all,expedited,no,211,220,,,,false
-all,expedited,yes,9,220,,,,false
-all,last_milestone,interview,113,220,,,,false
-all,last_milestone,DQ,90,220,,,,false
-all,last_milestone,documents submitted,17,220,,,,false
-all,days_approval_to_welcome_letter,,,204,5,4,6,false
-all,days_welcome_letter_to_documents,,,204,13,7,30.3,false
+all,cases,,,221,,,,false
+all,nvc_rfe,no,156,221,,,,false
+all,nvc_rfe,yes,65,221,,,,false
+all,expedited,no,212,221,,,,false
+all,expedited,yes,9,221,,,,false
+all,last_milestone,interview,113,221,,,,false
+all,last_milestone,DQ,90,221,,,,false
+all,last_milestone,documents submitted,18,221,,,,false
+all,days_approval_to_welcome_letter,,,205,5,4,6,false
+all,days_welcome_letter_to_documents,,,205,13,7,30,false
 all,days_documents_to_dq,,,193,14,8,25,false
 all,days_dq_to_interview_letter,,,107,37,22.5,72,false
 all,days_interview_letter_to_interview,,,110,52.5,40,61,false
@@ -30,9 +30,9 @@ approved Apr-Jun 2026,days_welcome_letter_to_documents,,,15,12,6,20.5,false
 approved Apr-Jun 2026,days_documents_to_dq,,,16,42.5,29.3,52.3,false
 approved Apr-Jun 2026,days_dq_to_interview_letter,,,,,,,true
 approved Apr-Jun 2026,days_interview_letter_to_interview,,,,,,,true
-approved Jul-Nov 2026,cases,,,21,,,,false
-approved Jul-Nov 2026,days_approval_to_welcome_letter,,,21,4,4,5,false
-approved Jul-Nov 2026,days_welcome_letter_to_documents,,,21,13,9,27,false
+approved Jul-Nov 2026,cases,,,22,,,,false
+approved Jul-Nov 2026,days_approval_to_welcome_letter,,,22,4.5,4,5.8,false
+approved Jul-Nov 2026,days_welcome_letter_to_documents,,,22,13,9.3,27.8,false
 approved Jul-Nov 2026,days_documents_to_dq,,,7,,,,true
 approved Jul-Nov 2026,days_dq_to_interview_letter,,,0,,,,false
 approved Jul-Nov 2026,days_interview_letter_to_interview,,,0,,,,false

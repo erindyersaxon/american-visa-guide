@@ -1,8 +1,8 @@
 # NVC timelines 2026: member-reported dataset
 
-`nvc-timelines-2026-totals.csv` holds totals from 220 National Visa Center (NVC) timelines that members posted
-in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 15 Dec 2026, read and coded by hand by
-American Visa Guide on 12 and 15 Dec 2026. These are posts members wrote, not data released by
+`nvc-timelines-2026-totals.csv` holds totals from 221 National Visa Center (NVC) timelines that members posted
+in 2026 in the [Track My Visa](https://trackmyvisa.com) Discord NVC timelines channel, up to 22 Dec 2026, read and coded by hand by
+American Visa Guide on 12, 15 and 22 Dec 2026. These are posts members wrote, not data released by
 [Track My Visa](https://trackmyvisa.com).
 
 The rows behind these totals are private. They hold no usernames.
@@ -63,5 +63,6 @@ Built by `node scripts/build-post-totals.mjs`, which needs the private rows.
 
 ## Changes
 
+- 22 Dec 2026: added 1 timeline, documents submitted in December and no DQ yet. /guide/nvc was updated to match.
 - 19 Dec 2026: this file replaced a file with one coded row per member. Those rows had no usernames or exact
   dates, but some could have been matched to a post. The rows are now kept private.
