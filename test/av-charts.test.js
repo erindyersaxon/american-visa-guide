@@ -306,7 +306,7 @@ test('the live dashboard and dated letters page describe the same regular drop r
 
 test('the letter wait says how many members we cannot account for', () => {
   // Dated as the page's snapshot, which holds the count.
-  const missing = (p) => new RegExp(`Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
+  const missing = (p) => new RegExp(`Another 6 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
   assert.match(read('data/wait-times.html'), missing('data/wait-times.html'));
   assert.match(read('data/interview-letters.html'), missing('data/interview-letters.html'));
   const html = read('data/dashboard.html'), at = html.indexOf('id="dq-wait-card"'), card = html.slice(at, html.indexOf('</ol>', at));
@@ -333,11 +333,10 @@ test('the margin and track record in words match the wait times snapshot', () =>
   const { median_days: median, n } = phases.find(p => p.label === m.label);
   for (const s of [`Margin: ${m.low} to ${m.high} days.`, `The ${median} days comes from ${n} members in only ${m.groups} drops`,
     `the ${b.batches} regular drops of 5 or more members sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
-    `In ${b.longer}, the drop’s middle wait was longer`, `In the other ${b.same}, it was within a day`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
+    `In ${b.longer}, the drop’s middle wait was longer`, `In ${b.same}, it was within a day, and in ${b.shorter} it was shorter`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
     `longer than ${median} days`, 'This is not a forecast', 'covers chance only', asOfWords('data/wait-times.html')])
     assert.ok(text.includes(s), s);
-  assert.equal(b.shorter, 0); // the words say no batch came in under the figure
-  assert.equal(b.longer + b.same, b.batches);
+  assert.equal(b.longer + b.same + b.shorter, b.batches);
   assert.equal(step_margins.length, phases.length);
   assert.doesNotMatch(text, BANNED);
 });
