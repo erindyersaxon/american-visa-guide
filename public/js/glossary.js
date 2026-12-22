@@ -82,7 +82,7 @@
     { term: 'Petitioner', full: '', def: 'The US citizen or permanent resident who files the I-130.' },
     { term: 'Beneficiary', full: '', def: 'The family member immigrating to the US.' },
     { term: 'Joint sponsor', full: '', def: 'A second US citizen or permanent resident who files their own I-864 when the petitioner\'s income is not enough.' },
-    { term: 'Drop', full: '', def: 'Community word for a batch of interview letters sent out at once.' },
+    { term: 'IL drop', full: 'Interview letter drop', def: 'What members call a group of interview letters London sends out at once.' },
     { term: 'The line', full: '', def: 'The oldest priority date USCIS is still deciding. Cases behind it wait their turn.' },
     { term: 'Wet signature', full: '', def: 'Signed by hand in ink, then scanned. The I-864 needs one.' },
     { term: 'Tax return transcript', full: '', def: 'An IRS summary of a filed tax return. London expects one for every sponsor.' },

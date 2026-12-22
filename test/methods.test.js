@@ -68,7 +68,7 @@ test('METHODS.md states every dataset rule, the calculations, the weaknesses and
   assert.match(doc, /5,000/);
   assert.match(doc, /20261219/);
   for (const name of ['Parker', 'Field', 'Cameron']) assert.match(doc, new RegExp(name));
-  for (const h of ['Who is in the data', 'Letter batches', 'Margins', 'Why there is no survival curve', 'Past figures against what happened', 'What I have checked', 'Known weaknesses', 'References'])
+  for (const h of ['Who is in the data', 'Interview letter (IL) drops', 'Margins', 'Why there is no survival curve', 'Past figures against what happened', 'What I have checked', 'Known weaknesses', 'References'])
     assert.ok(doc.includes(`\n## ${h}\n`), h);
   for (const p of PHASES) assert.ok(doc.includes(`  - ${p.label}\n`), p.key);
   assert.doesNotMatch(doc, /\u2014|undefined|NaN/);

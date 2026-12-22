@@ -306,7 +306,7 @@ test('the Zenodo README states the live rules, the import and the methods versio
     assert.ok(readme.includes('The site counts each of them separately: https://www.americanvisaguide.com/data/interviews.'));
     // Most members counted as censored for passport return stopped logging: they are not waiting.
     assert.ok(readme.includes('For `interview_to_passport`, `censored` counts members who reported no passport date, most of whom did not come back to log it.'));
-    assert.ok(readme.includes('The tables still show how many members were waiting by DQ month and how many letters each batch had, even when the count is below 5.'));
+    assert.ok(readme.includes('The tables still show how many members were waiting by DQ month and how many letters each IL drop had, even when the count is below 5.'));
     assert.match(readme, /Department of Homeland Security/);
     assert.doesNotMatch(readme, /plausibility cap, as entry errors|flag follows the minimum sample size/);
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
@@ -329,7 +329,7 @@ test('phases.csv gives each margin, and none where the median is withheld', asyn
   const [a, b] = buildTables(API)['phases.csv'];
   const pick = (r) => [r.margin_low_days, r.margin_high_days, r.groups, r.group_type, r.margin_approximate];
   assert.deepEqual(pick(a), [4.3, 6, 40, 'member', false]);
-  assert.deepEqual(pick(b), [null, null, 6, 'letter batch', null]);
+  assert.deepEqual(pick(b), [null, null, 6, 'IL drop', null]);
 });
 
 test('method_checks.csv gives the group check for published medians only, and names no batch or date', async () => {
@@ -356,7 +356,8 @@ test('the export asks the API for the margins, whatever address it is given', as
 
 test('backtest.csv gives the result in one row, and an API without it stops the export', async () => {
   const { buildTables, checkMethods } = await lib();
-  assert.deepEqual(buildTables(API)['backtest.csv'], [{ figure: 'dq_to_il', ...API.methods.backtest }]);
+  assert.deepEqual(buildTables(API)['backtest.csv'], [{ figure: 'dq_to_il', il_drops: 14, longer: 11, same: 3, shorter: 0,
+    typical_miss_days: 12.5, members: 164, in_middle_half: 55, first_il_drop: '2025-07-21', last_il_drop: '2026-07-14' }]);
   assert.deepEqual(buildTables({ ...API, methods: { ...API.methods, backtest: null } })['backtest.csv'], []);
   assert.throws(() => checkMethods({ ...API, methods: { ...API.methods, backtest: undefined } }), /Deploy the current/);
   assert.doesNotThrow(() => checkMethods({ ...API, methods: { ...API.methods, backtest: null } }));

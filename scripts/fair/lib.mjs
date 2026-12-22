@@ -40,9 +40,12 @@ const STAT_COLS = [
   col('small_sample', 'boolean', 'true when n < 30; read with caution.'),
 ]
 
+// The API says 'letter batch' for what members and this dataset call an IL drop.
+const groupLabel = (key) => groupType(key).replace('letter batch', 'IL drop')
+
 const GROUP_COLS = [
-  col('groups', 'integer', 'Independent groups behind the median. Members in one letter batch share one London decision, so they count as one group.', 'groups'),
-  col('group_type', 'string', 'What a group is: letter batch (letters no more than 2 days apart), interview date, or member.'),
+  col('groups', 'integer', 'Independent groups behind the median. Members in one IL drop share one London decision, so they count as one group.', 'groups'),
+  col('group_type', 'string', 'What a group is: IL drop (letters no more than 2 days apart), interview date, or member.'),
 ]
 
 export const TABLES = {
@@ -88,19 +91,19 @@ export const TABLES = {
     ],
   },
   'interview_letter_drops.csv': {
-    title: 'Interview letter batches sent by US Embassy London',
+    title: 'Interview letter (IL) drops from US Embassy London',
     columns: [
-      col('drop_date', 'date', 'Date the batch of interview letters arrived (ISO 8601).'),
+      col('drop_date', 'date', 'Date of the IL drop: the day the interview letters arrived (ISO 8601).'),
       col('first_report_time_uk', 'string', 'UK time of the earliest member report that day (HH:MM, Europe/London).'),
-      col('gap_days', 'integer', 'Days since the previous batch.', D),
-      col('dq_from', 'date', 'Earliest DQ date among members who received a letter in this batch.'),
-      col('dq_to', 'date', 'Latest DQ date among members who received a letter in this batch.'),
+      col('gap_days', 'integer', 'Days since the previous IL drop.', D),
+      col('dq_from', 'date', 'Earliest DQ date among members who received a letter in this IL drop.'),
+      col('dq_to', 'date', 'Latest DQ date among members who received a letter in this IL drop.'),
       col('dq_span_days', 'integer', 'Days between dq_from and dq_to, inclusive.', D),
-      col('letters_reported', 'integer', 'Members with a DQ date who reported a letter in this batch. Members who reported a letter but no DQ date are not counted.', 'members'),
-      col('median_wait_days', 'number', 'Median days from DQ to interview letter in this batch. Blank when fewer than 10 members.', D),
-      col('interviews_from', 'date', 'Earliest interview date scheduled in this batch.'),
-      col('interviews_to', 'date', 'Latest interview date scheduled in this batch.'),
-      col('interviews_reported', 'integer', 'Members who reported an interview date from this batch.', 'members'),
+      col('letters_reported', 'integer', 'Members with a DQ date who reported a letter in this IL drop. Members who reported a letter but no DQ date are not counted.', 'members'),
+      col('median_wait_days', 'number', 'Median days from DQ to interview letter in this IL drop. Blank when fewer than 10 members.', D),
+      col('interviews_from', 'date', 'Earliest interview date scheduled in this IL drop.'),
+      col('interviews_to', 'date', 'Latest interview date scheduled in this IL drop.'),
+      col('interviews_reported', 'integer', 'Members who reported an interview date from this IL drop.', 'members'),
       col('dates_suppressed', 'boolean', `true when fewer than ${SMALL_CELL} members stand behind the DQ dates, the interview dates or both, and those dates are withheld.`),
     ],
   },
@@ -140,26 +143,26 @@ export const TABLES = {
       col('members', 'integer', `Standard (not expedited, not transferred) members with a DQ date in the quarter. Quarters with fewer than ${SMALL_CELL} are left out.`, 'members'),
       col('letters', 'integer', 'Of those, members who reported an interview letter.', 'members'),
       col('no_letter', 'integer', 'Of those, members with no interview letter or later step logged. They may be waiting or may not have updated. letters and no_letter can add up to less than members: the rest logged a later step with no letter date, or a letter date on or before their DQ date, which is left out as an entry error.', 'members'),
-      col('complete', 'boolean', 'true once a regular letter batch has reached a DQ date on or after the last day of the quarter. Until then only the quickest cases have letters, so the median is withheld.'),
-      col('median_days', 'number', 'Median days from DQ to interview letter. Blank when the quarter is not complete or has fewer than 10 letters. This table has no margin: the margins in phases.csv redraw letter batches, and I have not yet calculated them for each quarter.', D),
+      col('complete', 'boolean', 'true once a regular IL drop has reached a DQ date on or after the last day of the quarter. Until then only the quickest cases have letters, so the median is withheld.'),
+      col('median_days', 'number', 'Median days from DQ to interview letter. Blank when the quarter is not complete or has fewer than 10 letters. This table has no margin: the margins in phases.csv redraw IL drops, and I have not yet calculated them for each quarter.', D),
       col('p25_days', 'number', '25th percentile of the same. Blank under the same rules.', D),
       col('p75_days', 'number', '75th percentile of the same. Blank under the same rules.', D),
       col('small_sample', 'boolean', 'true when the median rests on fewer than 30 letters. Blank when no median is given.'),
     ],
   },
   'backtest.csv': {
-    title: 'How past letter waits compared with the batch that came next',
+    title: 'How past letter waits compared with the IL drop that came next',
     columns: [
       col('figure', 'string', 'The figure checked: dq_to_il, the median wait from DQ to interview letter.'),
-      col('batches', 'integer', 'Letter batches compared: at least 5 members, and an earlier median from at least 10.', 'batches'),
-      col('longer', 'integer', 'Batches whose median wait was at least 1 day longer than the earlier figure.', 'batches'),
-      col('same', 'integer', 'Batches within 1 day of the earlier figure.', 'batches'),
-      col('shorter', 'integer', 'Batches whose median wait was at least 1 day shorter.', 'batches'),
+      col('il_drops', 'integer', 'IL drops compared: at least 5 members, and an earlier median from at least 10.', 'IL drops'),
+      col('longer', 'integer', 'IL drops whose median wait was at least 1 day longer than the earlier figure.', 'IL drops'),
+      col('same', 'integer', 'IL drops within 1 day of the earlier figure.', 'IL drops'),
+      col('shorter', 'integer', 'IL drops whose median wait was at least 1 day shorter.', 'IL drops'),
       col('typical_miss_days', 'number', 'Median size of the difference, in either direction.', D),
-      col('members', 'integer', 'Members in the batches compared.', 'members'),
+      col('members', 'integer', 'Members in the IL drops compared.', 'members'),
       col('in_middle_half', 'integer', 'Those whose wait fell inside the earlier middle half. About half would if waits held steady.', 'members'),
-      col('first_batch', 'date', 'First batch compared.'),
-      col('last_batch', 'date', 'Last batch compared.'),
+      col('first_il_drop', 'date', 'First IL drop compared.'),
+      col('last_il_drop', 'date', 'Last IL drop compared.'),
     ],
   },
   'method_checks.csv': {
@@ -278,7 +281,7 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     return {
       phase: p.key, group: p.group, label: p.label, ...stats, still_waiting: p.still_waiting, unaccounted: p.unaccounted ?? null, over_limit: p.over_limit ?? null,
       margin_low_days: shown ? round1(m.low) : null, margin_high_days: shown ? round1(m.high) : null,
-      groups: m.groups ?? null, group_type: groupType(p.key), margin_approximate: shown ? m.approximate : null,
+      groups: m.groups ?? null, group_type: groupLabel(p.key), margin_approximate: shown ? m.approximate : null,
     }
   })
 
@@ -290,12 +293,14 @@ export function buildTables(api, { exportedAt = new Date().toISOString() } = {})
     small_sample: q.median_days == null ? null : q.letters < 30,
   }))
 
-  t['backtest.csv'] = api.methods?.backtest ? [{ figure: 'dq_to_il', ...api.methods.backtest }] : []
+  const { batches, first_batch, last_batch, ...bt } = api.methods?.backtest || {}
+  t['backtest.csv'] = api.methods?.backtest
+    ? [{ figure: 'dq_to_il', il_drops: batches, ...bt, first_il_drop: first_batch, last_il_drop: last_batch }] : []
 
   t['method_checks.csv'] = (api.phases || []).filter(p => !p.suppressed && margins[p.key]).map(p => {
     const m = margins[p.key]
     return {
-      figure: p.key, value: p.median, n: p.n, groups: m.groups, group_type: groupType(p.key),
+      figure: p.key, value: p.median, n: p.n, groups: m.groups, group_type: groupLabel(p.key),
       margin_low: round1(m.low), margin_high: round1(m.high), drop_one_low: round1(m.drop_low), drop_one_high: round1(m.drop_high),
       runs: api.methods.runs, seed: api.methods.seed,
     }

@@ -51,7 +51,7 @@ export function registerCalcs(dash, d3) {
   dash.calc('dq_quarters', {
     inputs: ['member_rows'],
     title: 'Wait for an interview letter, by fiscal quarter of DQ',
-    description: 'Standard cases grouped by the federal fiscal quarter of their DQ date (the year starts on 1 October, so Oct–Dec 2025 is FY2026 Q1). Median and middle half of days from DQ to interview letter. A quarter is complete once a regular batch has reached a DQ date on or after its last day; until then its median is null, because only the quickest cases have letters. Quarters with fewer than 5 members are left out, and the median needs 10 letters. The same rows as /api/data dq_quarters.',
+    description: 'Standard cases grouped by the federal fiscal quarter of their DQ date (the year starts on 1 October, so Oct–Dec 2025 is FY2026 Q1). Median and middle half of days from DQ to interview letter. A quarter is complete once a regular IL drop has reached a DQ date on or after its last day; until then its median is null, because only the quickest cases have letters. Quarters with fewer than 5 members are left out, and the median needs 10 letters. The same rows as /api/data dq_quarters.',
     fn: (member_rows) => {
       const deduped = member_rows, standard = member_rows.filter(r => r.standard), now = new Date();
       return dqQuarters({standard, intervals: londonIntervals({deduped, standard, now}), now});
