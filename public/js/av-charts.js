@@ -797,6 +797,27 @@ dash.draw('dq-wait-bars', (el) => {
   });
 });
 
+// The bars and the waiting count must agree. The API leaves out quarters with
+// fewer than 5 members, so members still waiting from such a quarter get no
+// bar: this sentence says how many, and from which months.
+dash.draw('dq-wait-rest', (el) => {
+  const r = AV.ready(el, ['dq_quarters', 'awaiting_il']); if (!r) return;
+  const [qs, waiting] = r, ym = d3.utcFormat('%Y-%m'), shown = new Set();
+  for (const q of qs) for (let i = 0; i < 3; i++) shown.add(ym(d3.utcMonth.offset(AV.day(q.quarter_start), i)));
+  const total = d3.sum(waiting, m => +m.members_waiting);
+  const rest = waiting.filter(m => !shown.has(m.dq_month)).sort((a, b) => a.dq_month.localeCompare(b.dq_month));
+  const n = d3.sum(rest, m => +m.members_waiting);
+  if (!total) { el.textContent = ''; return; }
+  if (!n) { el.textContent = `The bars include all ${total} members DQ\u2019d after the last drop\u2019s reach with no letter logged.`; return; }
+  // "November and December 2026": month names, each year said once.
+  const byYear = d3.groups(rest, m => m.dq_month.slice(0, 4)).map(([y, ms]) => {
+    const names = [...new Set(ms.map(m => AV.fMonth(AV.day(m.dq_month + '-01'))))];
+    return (names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]) + ' ' + y;
+  });
+  el.textContent = `The bars show ${total - n} of the ${total} members DQ\u2019d after the last drop\u2019s reach with no letter logged. `
+    + `The other ${n}, DQ\u2019d in ${byYear.join(' and ')}, get no bar: a quarter needs at least 5 members to have one.`;
+});
+
 // Records are grouped by document-complete month. The cutoff count is not
 // a scheduling order or confirmation that a case is still waiting.
 dash.draw('awaiting', (el) => {

@@ -280,15 +280,16 @@ test('escalations snapshot matches the tables on the page', () => {
 test('the live dashboard and dated letters page describe the same regular drop rule', () => {
   const dashboard = read('data/dashboard.html');
   const letters = read('data/interview-letters.html');
+  // The same wording on both pages, as a paragraph there and a list item here.
   for (const id of ['il-dec7', 'il-dec15', 'il-external-dq']) {
-    const note = new RegExp(`id="${id}">[^\n]*</p>`);
+    const note = new RegExp(`id="${id}">([^\n]*?)</(p|li)>`);
     assert.ok(dashboard.match(note), id);
-    assert.equal(dashboard.match(note)[0], letters.match(note)?.[0], id);
+    assert.equal(dashboard.match(note)[1], letters.match(note)?.[1], id);
   }
+  assert.match(letters, /Last regular London drop recorded by the tracker/);
+  assert.match(letters, /Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged/);
   for (const html of [dashboard, letters]) {
-    assert.match(html, /Last regular London drop recorded by the tracker/);
     assert.match(html, /excludes transfers into London and expedited letters/);
-    assert.match(html, /Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged/);
     assert.doesNotMatch(html, /next in line|queue position/i);
   }
   assert.doesNotMatch(js, /next in line|Share the tracker saw/i);
@@ -299,8 +300,8 @@ test('the letter wait says how many members we cannot account for', () => {
   const missing = (p) => new RegExp(`Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
   assert.match(read('data/wait-times.html'), missing('data/wait-times.html'));
   assert.match(read('data/interview-letters.html'), missing('data/interview-letters.html'));
-  const card = read('data/dashboard.html').match(/id="letter-wait-card">[\s\S]*?<!-- \/letter-wait-card -->/)[0];
-  assert.match(card, /data-field="median_days"/, 'the card shows the figure it explains');
+  const html = read('data/dashboard.html'), at = html.indexOf('id="dq-wait-card"'), card = html.slice(at, html.indexOf('</ol>', at));
+  assert.match(card, /data-field="median_days"/, 'the footnote gives the figure it explains');
   const cell = card.match(/<span[^>]*data-field="unaccounted"[^>]*>/)[0];
   for (const a of ['data-source="phases"', 'data-where="label=DQ to interview letter"', 'data-unavailable="Unavailable"'])
     assert.ok(cell.includes(a), a);
@@ -517,4 +518,21 @@ test('the steps chart is then and now, with its notes as footnotes', () => {
   assert.match(read('data/wait-times.html'), /data-draw="nvc-pace"[^>]*>(at least|about) \d+ days<\/strong>/);
   const js = read('js/av-charts.js'), steps = js.slice(js.indexOf("dash.draw('steps'"), js.indexOf('// ---------- Interview letters'));
   assert.doesNotMatch(steps, /mean|average/i);
+});
+
+// The letter-drops section says when the last regular drop went out once, in
+// the line above the charts; its notes are footnotes, and the quarter chart's
+// footnote accounts for every member still waiting, bar or no bar.
+test('the letter-drops section says the last drop once, with its notes as footnotes', () => {
+  const html = read('data/dashboard.html');
+  const sec = html.slice(html.indexOf('id="sec-letters"'), html.indexOf('id="sec-interviews"'));
+  assert.equal((sec.match(/class="av-note"/g) || []).length, 0, 'no note paragraphs');
+  assert.equal((sec.match(/data-field="last_drop"/g) || []).length, 0, 'the last drop is said once, by il-front');
+  assert.ok(sec.includes('data-draw="il-front"'));
+  assert.ok(!sec.includes('id="awaiting-card"') && !sec.includes('id="letter-wait-card"'));
+  for (const [id, n] of [['letters-fn', 3], ['drops-fn', 1]])
+    for (let i = 1; i <= n; i++) assert.ok(sec.includes(`id="${id}-${i}"`), `${id}-${i}`);
+  for (const id of ['letters-fn-1', 'drops-fn-1']) assert.ok(sec.includes(`href="#${id}"`), `marker for ${id}`);
+  assert.ok(sec.includes('data-draw="dq-wait-rest"'));
+  assert.match(js, /dash\.draw\('dq-wait-rest'/);
 });
