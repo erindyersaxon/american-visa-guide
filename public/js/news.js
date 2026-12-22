@@ -44,6 +44,47 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "05bc569d6c",
+      "date": "2026-12-21",
+      "type": "official",
+      "source": "CLINIC v. Rubio (S.D.N.Y.)",
+      "title": "First weekly report: 7,499 pause refusals decided again by 20 December",
+      "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.168.0.pdf",
+      "note": "The State Department told the court that officers had decided 7,499 pause refusals again by 20 December: 4,821 approved for issuance and 2,678 refused. The court ordered it to take all reasonable steps to decide the rest by 19 March 2027. If the pause was your only refusal reason, keep your medical and police certificate in date and answer any embassy request fast. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
+      "points": [
+        {
+          "label": "What changed since 3 December",
+          "text": "Officers decided 1,393 more cases in 17 days. The approved total rose by 889 and the refused total by 504. A case refused earlier and approved later moves from one total to the other."
+        },
+        {
+          "label": "Pace against the deadline",
+          "text": "About 36,775 of roughly 44,274 pause refusals were still waiting on 20 December. Officers decided about 570 a week after 3 December; finishing by 19 March 2027 would take about 2,900 a week. This is my arithmetic from the government's figures, not the court's."
+        },
+        {
+          "label": "What the counts leave out",
+          "text": "\"Approved for issuance\" does not mean the visa has printed. \"Refused\" includes 221(g) refusals for missing documents, updated medicals or extra vetting. The report gives worldwide totals only, with no London figure."
+        },
+        {
+          "label": "The next report",
+          "text": "The Department says holiday schedules at embassies may lower the next counts. On 19 December both sides asked the judge to start the weekly reports on 4 January 2027 instead (ECF 167). I found no ruling on that request as of 22 December, so the next report may not come until then."
+        }
+      ],
+      "sources": [
+        {
+          "label": "First weekly status report (ECF 168, 21 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.168.0.pdf"
+        },
+        {
+          "label": "Joint request to move the reporting date (ECF 167, 19 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.167.0.pdf"
+        },
+        {
+          "label": "Declaration with the 3 December counts (ECF 147-1)",
+          "url": "https://www.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.147.1.pdf"
+        }
+      ]
+    },
+    {
       "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
       "date": "2026-12-18",
       "type": "press",
@@ -61,7 +102,10 @@
       "url": "https://uk.usembassy.gov/routine-message-u-s-embassy-london-united-kingdom-holiday-hours/",
       "note": "The embassy in London and the consulates in Edinburgh, Belfast and Hamilton offer no routine consular services from 23 to 28 December 2026 and from 30 December 2026 to 1 January 2027. They open for routine services on 29 December. The embassy says it will contact you to rebook any routine appointment on those dates. In the US, Executive Order 14444 closes federal executive departments and agencies, which include USCIS and the State Department, on Thursday 24 December. Agency heads can keep some offices open.",
       "sources": [
-        { "label": "White House: Executive Order 14444 (11 December 2026)", "url": "https://whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026" }
+        {
+          "label": "White House: Executive Order 14444 (11 December 2026)",
+          "url": "https://whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026"
+        }
       ]
     },
     {
