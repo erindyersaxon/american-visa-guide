@@ -1,27 +1,27 @@
 group,measure,answer,count,n,median,p25,p75,withheld
-all,cases,,,575,,,,false
-all,category,spouse,528,575,,,,false
-all,category,parent,25,575,,,,false
-all,category,child,22,575,,,,false
-all,rfe_or_noid_reported,no,409,523,,,,false
-all,rfe_or_noid_reported,yes,114,523,,,,false
-all,wait_months,,,575,15.1,12.7,18.6,false
+all,cases,,,577,,,,false
+all,category,spouse,530,577,,,,false
+all,category,parent,25,577,,,,false
+all,category,child,22,577,,,,false
+all,rfe_or_noid_reported,no,411,525,,,,false
+all,rfe_or_noid_reported,yes,114,525,,,,false
+all,wait_months,,,577,15.2,12.7,18.6,false
 all,days_demand_letter_to_approval,,,82,35,10,58,false
-all,days_wom_to_approval,,,38,33.5,20.3,49.8,false
-spouse approvals 2026,cases,,,519,,,,false
-spouse approvals 2026,most_formal_step,none mentioned,300,519,,,,false
-spouse approvals 2026,most_formal_step,demand letter,98,519,,,,false
-spouse approvals 2026,most_formal_step,writ of mandamus,47,519,,,,false
-spouse approvals 2026,most_formal_step,inquiry only,39,519,,,,false
-spouse approvals 2026,most_formal_step,expedite request,21,519,,,,false
-spouse approvals 2026,most_formal_step,review request,14,519,,,,false
-spouse approvals 2026,petitioner_interview,no,468,519,,,,false
-spouse approvals 2026,petitioner_interview,yes,51,519,,,,false
-spouse approvals 2026,rfe_response_before_approval,no,474,519,,,,false
-spouse approvals 2026,rfe_response_before_approval,yes,45,519,,,,false
-spouse approvals 2026,wait_months,,,519,15.2,12.7,18.5,false
+all,days_wom_to_approval,,,39,32,20,49.5,false
+spouse approvals 2026,cases,,,521,,,,false
+spouse approvals 2026,most_formal_step,none mentioned,300,521,,,,false
+spouse approvals 2026,most_formal_step,demand letter,99,521,,,,false
+spouse approvals 2026,most_formal_step,writ of mandamus,48,521,,,,false
+spouse approvals 2026,most_formal_step,inquiry only,39,521,,,,false
+spouse approvals 2026,most_formal_step,expedite request,21,521,,,,false
+spouse approvals 2026,most_formal_step,review request,14,521,,,,false
+spouse approvals 2026,petitioner_interview,no,469,521,,,,false
+spouse approvals 2026,petitioner_interview,yes,52,521,,,,false
+spouse approvals 2026,rfe_response_before_approval,no,476,521,,,,false
+spouse approvals 2026,rfe_response_before_approval,yes,45,521,,,,false
+spouse approvals 2026,wait_months,,,521,15.2,12.7,18.5,false
 spouse approvals 2026,days_demand_letter_to_approval,,,75,36,9,58,false
-spouse approvals 2026,days_wom_to_approval,,,35,35,20,49.5,false
+spouse approvals 2026,days_wom_to_approval,,,36,33.5,19.5,49.3,false
 spouse approvals Jan-mid Feb 2026,cases,,,211,,,,false
 spouse approvals Jan-mid Feb 2026,wait_months,,,211,12.7,12.4,13.1,false
 spouse approvals Jan-mid Feb 2026,days_demand_letter_to_approval,,,0,,,,false
@@ -30,7 +30,7 @@ spouse approvals mid Feb-Jul 2026,cases,,,132,,,,false
 spouse approvals mid Feb-Jul 2026,wait_months,,,132,16.8,14.4,20,false
 spouse approvals mid Feb-Jul 2026,days_demand_letter_to_approval,,,12,11,6.5,21.3,false
 spouse approvals mid Feb-Jul 2026,days_wom_to_approval,,,,,,,true
-spouse approvals from Aug 2026,cases,,,176,,,,false
-spouse approvals from Aug 2026,wait_months,,,176,18,16.7,20.4,false
+spouse approvals from Aug 2026,cases,,,178,,,,false
+spouse approvals from Aug 2026,wait_months,,,178,18,16.7,20.4,false
 spouse approvals from Aug 2026,days_demand_letter_to_approval,,,63,39,11.5,60,false
-spouse approvals from Aug 2026,days_wom_to_approval,,,31,39,20.5,52.5,false
+spouse approvals from Aug 2026,days_wom_to_approval,,,32,37,20,51.3,false
