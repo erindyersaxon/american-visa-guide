@@ -306,7 +306,7 @@ test('the live dashboard and dated letters page describe the same regular drop r
 
 test('the letter wait says how many members we cannot account for', () => {
   // Dated as the page's snapshot, which holds the count.
-  const missing = (p) => new RegExp(`Another 7 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
+  const missing = (p) => new RegExp(`Another 6 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
   assert.match(read('data/wait-times.html'), missing('data/wait-times.html'));
   assert.match(read('data/interview-letters.html'), missing('data/interview-letters.html'));
   const html = read('data/dashboard.html'), at = html.indexOf('id="dq-wait-card"'), card = html.slice(at, html.indexOf('</ol>', at));
