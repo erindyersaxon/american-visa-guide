@@ -333,11 +333,10 @@ test('the margin and track record in words match the wait times snapshot', () =>
   const { median_days: median, n } = phases.find(p => p.label === m.label);
   for (const s of [`Margin: ${m.low} to ${m.high} days.`, `The ${median} days comes from ${n} members in only ${m.groups} drops`,
     `the ${b.batches} regular drops of 5 or more members sent from ${longDay(b.first_batch)} to ${longDay(b.last_batch)}`,
-    `In ${b.longer}, the drop’s middle wait was longer`, `In the other ${b.same}, it was within a day`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
+    `In ${b.longer}, the drop’s middle wait was longer`, `In ${b.same}, it was within a day, and in ${b.shorter} it was shorter`, `Only ${b.in_middle_half} of the ${b.members} members`, 'uses today’s records', 'runs low while waits are growing', 'usually all on one day', `typical miss was ${b.typical_miss_days} days`,
     `longer than ${median} days`, 'This is not a forecast', 'covers chance only', asOfWords('data/wait-times.html')])
     assert.ok(text.includes(s), s);
-  assert.equal(b.shorter, 0); // the words say no batch came in under the figure
-  assert.equal(b.longer + b.same, b.batches);
+  assert.equal(b.longer + b.same + b.shorter, b.batches);
   assert.equal(step_margins.length, phases.length);
   assert.doesNotMatch(text, BANNED);
 });
