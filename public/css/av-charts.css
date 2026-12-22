@@ -176,6 +176,9 @@
 /* "London is working on…": the plain-words answer above the letter charts. */
 .avd-front{font-size:1.125rem;font-weight:600;line-height:1.45;margin:1.25rem 0 1rem;max-width:62ch}
 .avd-front:empty{display:none}
+/* The short context under it: smaller than the answer, with even gaps. */
+.avd-context{font-size:1rem;line-height:1.55;margin:var(--cds-gap-md) 0 0;max-width:65ch}
+.avd-context sup,.avd-alert sup{white-space:nowrap;line-height:0}
 
 /* Then and now: two tiles over the steps chart. "Then" in the members'
    colour, "now" in the warning colour, each with a footnote marker. */

@@ -280,13 +280,19 @@ test('escalations snapshot matches the tables on the page', () => {
 test('the live dashboard and dated letters page describe the same regular drop rule', () => {
   const dashboard = read('data/dashboard.html');
   const letters = read('data/interview-letters.html');
-  // The same wording on both pages, as a paragraph there and a list item here.
+  // The same wording on both pages.
   for (const id of ['il-dec7', 'il-dec15', 'il-external-dq']) {
     const note = new RegExp(`id="${id}">([^\n]*?)</(p|li)>`);
     assert.ok(dashboard.match(note), id);
     assert.equal(dashboard.match(note)[1], letters.match(note)?.[1], id);
   }
-  assert.match(letters, /Last regular London drop recorded by the tracker/);
+  // The top says the last drop once, in il-front, and keeps its detail in footnotes.
+  const top = letters.slice(letters.indexOf('id="page-title"'), letters.indexOf('id="drops-hd"'));
+  assert.equal((top.match(/class="(av|metrics)-note/g) || []).length, 0, 'no note paragraphs');
+  assert.equal((words(top).match(/14 Jul(y)? 2026/g) || []).length, 1, 'the last drop is said once');
+  for (const [, id] of top.matchAll(/<sup>[^\n]*?<\/sup>/g).flatMap(([m]) => [...m.matchAll(/href="#([^"]+)"/g)]))
+    assert.ok(top.includes(`<li id="${id}">`), id);
+  assert.equal((top.match(/aria-label="Note \d"/g) || []).length, (top.match(/<li id="il-/g) || []).length, 'every footnote has a marker');
   assert.match(letters, /Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged/);
   for (const html of [dashboard, letters]) {
     assert.match(html, /excludes transfers into London and expedited letters/);

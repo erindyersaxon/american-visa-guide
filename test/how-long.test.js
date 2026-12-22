@@ -238,7 +238,9 @@ test('the State Department scheduling month is never shown as letters going out'
     const t = text(read(`public/${p}.html`));
     assert.ok(t.includes('NVC will schedule London immediate-relative cases that were documentarily complete as of June 2026, when appointments are available.'), p);
     assert.ok(t.includes('This does not mean letters are going out.'), p);
-    assert.match(t, /last regular drop members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
+    // The letters page gives the last drop once, in the line at the top.
+    assert.match(t, p === 'data/interview-letters' ? /regular drop of interview letters since 14 Jul 2026\. That drop reached cases DQ'd by 14 Apr 2026/
+      : /last regular drop members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
     assert.doesNotMatch(t, /dates London is scheduling/, p);
   }
   assert.doesNotMatch(text(read('public/guide/waiting.html')), /London sent no interview letters/);

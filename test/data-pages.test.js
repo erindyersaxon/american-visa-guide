@@ -285,8 +285,8 @@ test('critique: interview letters are named the same way across the section', ()
   assert.match(hub, />See every interview letter drop</);
   assert.match(hub, /It reached cases Documentarily Qualified \(DQ\), meaning NVC had accepted all their documents, by 14 April 2026\./, 'no-JS status text has the cut-off');
   const letters = read('data/interview-letters.html');
-  assert.match(letters, /Last regular London drop recorded by the tracker/);
-  assert.match(letters, /Latest Documentarily Qualified \(DQ\) date reached/);
+  assert.match(letters, /No regular drop recorded for/);
+  assert.match(letters, /Documentarily Qualified \(DQ\)/);
   assert.ok(letters.indexOf('Documentarily Qualified (DQ)') < letters.indexOf('data-draw="drops"'), 'DQ spelled out before the drops chart');
 });
 
