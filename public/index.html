@@ -30,12 +30,12 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/tokens.css?v=20261208white">
+  <link rel="stylesheet" href="/css/tokens.css?v=20261223calm">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202h">
-  <link rel="stylesheet" href="/css/home.css?v=20261210t14">
+  <link rel="stylesheet" href="/css/home.css?v=20261223calm">
   <script src="/js/nav.js?v=20261210noid" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
@@ -46,91 +46,8 @@
     });
   </script>
 
-  <style>
-    /* Nav cards grid */
-    .home-nav {
-      padding-block: var(--space-10);
-    }
-    .home-nav__label {
-      font-size: var(--text-sm);
-      font-weight: var(--font-semibold);
-      color: var(--color-text-muted);
-      margin-bottom: var(--space-5);
-    }
-    .home-nav__lead { margin-bottom: var(--space-5); }
-    .nav-cards {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-4);
-    }
-    @media (min-width: 560px) {
-      .nav-cards { grid-template-columns: 1fr 1fr; }
-    }
-    @media (min-width: 900px) {
-      .nav-cards { grid-template-columns: repeat(3, 1fr); }
-      .nav-card--wide { grid-column: span 2; }
-    }
-
-    .nav-card {
-      display: flex;
-      flex-direction: column;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: var(--space-6);
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.15s ease;
-    }
-    .nav-card:hover {
-      border-color: var(--color-border-strong, var(--color-border-strong));
-      text-decoration: none;
-    }
-    .nav-card:focus-visible {
-      outline: 2px solid var(--color-primary);
-      outline-offset: 2px;
-    }
-
-    .nav-card__icon {
-      width: 44px; height: 44px;
-      border-radius: var(--radius-md);
-      display: flex; align-items: center; justify-content: center;
-      background: var(--color-primary-subtle);
-      color: var(--color-primary);
-      margin-bottom: var(--space-4);
-      flex-shrink: 0;
-    }
-    .nav-card--data .nav-card__icon   { background: var(--color-accent-subtle); color: var(--color-accent); }
-    .nav-card--life .nav-card__icon   { background: var(--color-success-subtle); color: var(--color-success); }
-
-    .nav-card__title {
-      font-family: var(--font-display);
-      font-size: var(--text-xl);
-      font-weight: var(--font-semibold);
-      color: var(--color-text);
-      margin-bottom: var(--space-2);
-    }
-    .nav-card__desc {
-      font-size: var(--text-sm);
-      color: var(--color-text-secondary);
-      line-height: var(--leading-relaxed);
-      flex: 1;
-      margin-bottom: var(--space-4);
-    }
-    .nav-card__link {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-1);
-      font-size: var(--text-sm);
-      font-weight: var(--font-semibold);
-      color: var(--color-primary);
-      text-decoration: none;
-    }
-    .nav-card--data .nav-card__link  { color: var(--color-accent); }
-    .nav-card--life .nav-card__link  { color: var(--color-success); }
-
-  </style>
 <link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
+<link rel="stylesheet" href="/css/calm.css?v=20261223calm7">
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -144,20 +61,15 @@
 
     <!-- HERO -->
     <section class="home-hero" aria-labelledby="home-title">
-      <div class="home-wrap home-hero__banner">
+      <div class="home-wrap">
           <div class="tg-banner">
-            <div class="tg-title" role="img" aria-label="The American Visa Guide, by Erin, with a lot of help from members in London">
+            <div class="tg-title" role="img" aria-label="The American Visa Guide">
               <svg class="tg-sparkles" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
               <span class="tg-word" aria-hidden="true">The</span><span class="tg-caret" aria-hidden="true"><svg viewBox="0 0 20 28" preserveAspectRatio="none"><polyline points="1,1 10,27 19,1"/></svg><span class="tg-note">American Visa</span></span><span class="tg-word" aria-hidden="true">Guide</span>
               <svg class="tg-sparkles tg-sparkles--right" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
             </div>
-            <div class="tg-route" aria-hidden="true"><span>London</span><span class="tg-route-line"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i></i></span><span>USA</span></div>
-            <p class="tg-credit" aria-hidden="true">by Erin, with a lot of help from members in London</p>
           </div>
-      </div>
-      <div class="home-band">
-        <div class="home-wrap home-band__in">
-          <div class="home-band__main">
+
             <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
             <p class="page-dates">Last reviewed <time datetime="2026-12-22">22 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-23">23 December 2026</time> <span aria-hidden="true">·</span> General information, not legal advice</p>
             <form class="home-search" action="/search" method="get" role="search">
@@ -167,168 +79,63 @@
                 <button type="submit">Search</button>
               </div>
             </form>
-            <p class="home-band__lede">Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
-          </div>
-          <nav class="home-band__quick" aria-labelledby="home-quick-hd">
-            <h2 id="home-quick-hd">Popular pages</h2>
-            <ul role="list">
-              <li><a class="home-chip" href="/tools/interview-dates">Interview date checker</a></li>
-              <li><a class="home-chip" href="/guide/after-interview/221g">I got a 221(g)</a></li>
-              <li><a class="home-chip" href="/tools/i864-household">Do I need a joint sponsor?</a></li>
-              <li><a class="home-chip" href="/data/how-long">How long will it take?</a></li>
-              <li><a class="home-chip" href="/tools/checklist-nvc">NVC document checklist</a></li>
-              <li><a class="home-chip" href="/guide/interview/questions">Interview questions</a></li>
-            </ul>
-            <p class="home-band__data">Data reviewed <time datetime="2026-12-22">22 December 2026</time>. <a href="/data/methodology">Method</a></p>
-          </nav>
-        </div>
+            <p class="home-hero__lede">Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
       </div>
     </section>
 
-    <section class="home-stages" aria-labelledby="stages-title">
+    <section class="home-sec" aria-labelledby="stages-title">
+      <div class="home-wrap">
+        <div class="home-sec-hd"><h2 id="stages-title">Where are you in the process?</h2></div>
+        <p class="home-sec-lead">Pick the line that matches your situation.</p>
+        <ul class="sits" role="list">
+          <li><a href="/guide">Just starting</a><span class="sit__stage">Stage 1: USCIS / I-130</span></li>
+          <li><a href="/guide/nvc">I-130 approved, NVC emailed me</a><span class="sit__stage">Stage 2: National Visa Center (NVC)</span></li>
+          <li><a href="/guide/waiting">DQ’d, waiting for a letter</a><span class="sit__stage">Stage 3: Waiting for the interview letter</span></li>
+          <li><a href="/guide/interview-letter">My interview letter arrived</a><span class="sit__stage">Stage 4: Interview letter (IL) received</span></li>
+          <li><a href="/guide/interview#action-list-title">I have an interview date</a><span class="sit__stage">Stage 6: Embassy interview</span></li>
+          <li><a href="/guide/interview/reinterview">I have been called back after a 221(g)</a><span class="sit__stage">Stage 6: Embassy interview</span></li>
+          <li><a href="/guide/after-interview/221g">I was handed a 221(g)</a><span class="sit__stage">Stage 7: After the interview</span></li>
+          <li><a href="/guide/before-you-leave">Visa in my passport</a><span class="sit__stage">Stage 8: Before you leave the UK</span></li>
+          <li><a href="/life">Just landed</a><span class="sit__stage">Stage 9: US entry</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-sec" aria-labelledby="home-quick-hd">
+      <div class="home-wrap">
+        <div class="home-sec-hd"><h2 id="home-quick-hd">Popular pages</h2></div>
+        <ul class="home-quick" role="list">
+          <li><a href="/tools/interview-dates">Interview date checker</a></li>
+          <li><a href="/guide/after-interview/221g">I got a 221(g)</a></li>
+          <li><a href="/tools/i864-household">Do I need a joint sponsor?</a></li>
+          <li><a href="/data/how-long">How long will it take?</a></li>
+          <li><a href="/tools/checklist-nvc">NVC document checklist</a></li>
+          <li><a href="/guide/interview/questions">Interview questions</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="home-sec" aria-labelledby="all-stages-title">
       <div class="home-wrap">
         <div class="home-sec-hd">
-          <h2 id="stages-title">Where are you in the process?</h2>
+          <h2 id="all-stages-title">All nine stages</h2>
           <a href="/guide">Open the full guide</a>
         </div>
-        <p class="home-sec-lead">Nine stages from the I-130 petition to US entry. Pick the line that matches your situation, or open a stage for its action list, tools and checks.</p>
-        <ol class="route">
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">1</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/i130"><span class="sr-only">Stage 1: </span>USCIS / I-130</a>
-                <ul class="route-sit" aria-label="Stage 1 situations">
-                  <li><a href="/guide">Just starting</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>Moving slowly after a nine-month stall. In November 2026 USCIS reached petitions with priority dates around 6 March 2025.</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">2</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/nvc"><span class="sr-only">Stage 2: </span>National Visa Center (NVC)</a>
-                <ul class="route-sit" aria-label="Stage 2 situations">
-                  <li><a href="/guide/nvc">I-130 approved, NVC emailed me</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>NVC review queue (from submitting your documents in the CEAC system to becoming Documentarily Qualified (DQ)): 74 days (as of 21 December 2026)</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">3</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/waiting"><span class="sr-only">Stage 3: </span>Waiting for the interview letter</a>
-                <ul class="route-sit" aria-label="Stage 3 situations">
-                  <li><a href="/guide/waiting">DQ’d, waiting for a letter</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>Median DQ to letter: 77 days, for letters sent 15 January to 14 July 2026 (member-reported, 103 cases). In flux until the next letter drop. <a href="/data#data-status">Latest interview letters</a></p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">4</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/interview-letter"><span class="sr-only">Stage 4: </span>Interview letter (IL) received</a>
-                <ul class="route-sit" aria-label="Stage 4 situations">
-                  <li><a href="/guide/interview-letter">My interview letter arrived</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>Case moves formally to the US Embassy London. Interviews are roughly 2 months after receiving the letter.</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">5</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/medical"><span class="sr-only">Stage 5: </span>Medical exam</a>
-              </div>
-              <div class="route-stop__meta">
-                <p>One day in London, at least 10 working days before the interview.</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">6</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/interview"><span class="sr-only">Stage 6: </span>Embassy interview</a>
-                <ul class="route-sit" aria-label="Stage 6 situations">
-                  <li><a href="/guide/interview#action-list-title">I have an interview date</a></li>
-                  <li><a href="/guide/interview/reinterview">I have been called back after a 221(g)</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>20 to 40 minutes with the officer; 1.5 to 4.5 hours in the embassy.</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">7</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/after-interview"><span class="sr-only">Stage 7: </span>After the interview</a>
-                <ul class="route-sit" aria-label="Stage 7 situations">
-                  <li><a href="/guide/after-interview/221g">I was handed a 221(g)</a></li>
-                  <li><a href="/guide/interview/reinterview">Called back after a 221(g)</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>Possible outcomes:</p>
-                <ul class="route-out" aria-label="Possible interview outcomes">
-                  <li><strong>Approved.</strong> Passport back in a median of 4 days by pick-up, 6 by delivery (member data). <a href="/guide/after-interview">After the interview</a></li>
-                  <li><strong>221(g).</strong> Case paused until you send what the ticked boxes ask for. <a href="/guide/after-interview/221g">221(g) guide</a></li>
-                  <li><strong>212(a)(4) refusal.</strong> A public charge finding; no waiver exists. <a href="/public-charge/refused">If the officer refuses under 212(a)(4)</a></li>
-                  <li><strong>Avoid it:</strong> prepare your sponsor evidence early. <a href="/public-charge">Public charge guide</a></li>
-                </ul>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">8</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/before-you-leave"><span class="sr-only">Stage 8: </span>Before you leave the UK</a>
-                <ul class="route-sit" aria-label="Stage 8 situations">
-                  <li><a href="/guide/before-you-leave">Visa in my passport</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>HMRC, student loans, National Insurance and ISAs.</p>
-              </div>
-            </div>
-          </li>
-          <li class="route-stop">
-            <div class="route-stop__row">
-              <span class="route-stop__n" aria-hidden="true">9</span>
-              <div class="route-stop__main">
-                <a class="route-stop__title" href="/guide/us-entry"><span class="sr-only">Stage 9: </span>US entry</a>
-                <ul class="route-sit" aria-label="Stage 9 situations">
-                  <li><a href="/life">Just landed</a></li>
-                </ul>
-              </div>
-              <div class="route-stop__meta">
-                <p>Port of entry; the green card arrives within about 90 days.</p>
-              </div>
-            </div>
-          </li>
+        <ol class="home-stages">
+          <li><a href="/guide/i130"><span class="sr-only">Stage 1: </span>USCIS / I-130</a></li>
+          <li><a href="/guide/nvc"><span class="sr-only">Stage 2: </span>National Visa Center (NVC)</a></li>
+          <li><a href="/guide/waiting"><span class="sr-only">Stage 3: </span>Waiting for the interview letter</a></li>
+          <li><a href="/guide/interview-letter"><span class="sr-only">Stage 4: </span>Interview letter (IL) received</a></li>
+          <li><a href="/guide/medical"><span class="sr-only">Stage 5: </span>Medical exam</a></li>
+          <li><a href="/guide/interview"><span class="sr-only">Stage 6: </span>Embassy interview</a></li>
+          <li><a href="/guide/after-interview"><span class="sr-only">Stage 7: </span>After the interview</a></li>
+          <li><a href="/guide/before-you-leave"><span class="sr-only">Stage 8: </span>Before you leave the UK</a></li>
+          <li><a href="/guide/us-entry"><span class="sr-only">Stage 9: </span>US entry</a></li>
         </ol>
       </div>
     </section>
 
-    <section class="home-data" aria-labelledby="data-title">
+    <section class="home-sec" aria-labelledby="data-title">
       <div class="home-wrap">
         <div class="home-sec-hd">
           <h2 id="data-title">How long each phase takes</h2>
@@ -372,7 +179,17 @@
       </div>
     </section>
 
-    <section class="home-week" aria-labelledby="week-hd">
+    <!-- EMBASSY AND VISA NEWS: newest three headlines, each linking to its
+         full entry on /news. Items live in /js/news.js. -->
+    <section class="home-sec" aria-labelledby="news-hd">
+      <div class="home-wrap">
+        <div class="home-sec-hd"><h2 id="news-hd">Embassy and visa news</h2></div>
+        <p class="home-sec-lead">The latest announcements, rule changes and community reports, checked by hand. Your own emails from the embassy or NVC come first.</p>
+        <div data-news data-news-limit="3" data-news-compact></div>
+      </div>
+    </section>
+
+    <section class="home-sec" aria-labelledby="week-hd">
       <div class="home-wrap">
         <div class="home-sec-hd">
           <h2 id="week-hd">This week in the community</h2>
@@ -382,7 +199,7 @@
         <noscript><p class="home-sec-lead">This list needs JavaScript, which isn&rsquo;t running in your browser. The latest member figures are written out, each with its date, on <a href="/data/wait-times">Wait times and calculator</a>, <a href="/data/interview-letters">Interview letters</a> and <a href="/data/interviews">Interviews and passports</a>.</p></noscript>
 
         <div class="week-group">
-          <h3 class="week-group__label home-mono">Coming up · week of <span id="week-upcoming-label">…</span></h3>
+          <h3 class="week-group__label">Coming up · week of <span id="week-upcoming-label">…</span></h3>
           <p class="week-group__empty" hidden>No medicals, interviews or flights reported yet.</p>
           <div class="week-grid" role="list" aria-label="Upcoming community milestones">
             <div class="week-card" role="listitem">
@@ -408,7 +225,7 @@
         </div>
 
         <div class="week-group">
-          <h3 class="week-group__label home-mono">Just happened · week of <span id="week-previous-label">…</span></h3>
+          <h3 class="week-group__label">Just happened · week of <span id="week-previous-label">…</span></h3>
           <p class="week-group__empty" hidden>No DQs or I-130 approvals reported.</p>
           <div class="week-grid" role="list" aria-label="Recent community milestones">
             <div class="week-card" role="listitem">
@@ -429,95 +246,47 @@
       </div>
     </section>
 
-    <!-- EMBASSY AND VISA NEWS: newest three headlines, each linking to its
-         full entry on /news. Items live in /js/news.js. -->
-    <section class="content-section" aria-labelledby="news-hd">
-      <div class="container">
-        <div class="section-hd">
-          <h2 class="section-hd__title" id="news-hd">Embassy and visa news</h2>
-          <p class="section-hd__sub">The latest announcements, rule changes and community reports, checked by hand. Your own emails from the embassy or NVC come first.</p>
-        </div>
-        <div data-news data-news-limit="3" data-news-compact></div>
+    <section class="home-sec" aria-labelledby="explore-label">
+      <div class="home-wrap">
+        <div class="home-sec-hd"><h2 id="explore-label">Browse by section</h2></div>
+        <ul class="home-browse" role="list">
+          <li>
+            <a href="/guide">Guide</a>
+            <p>A step-by-step walkthrough of every stage, from filing the I-130 to landing in the US. Plain language, no jargon, London-specific throughout.</p>
+          </li>
+          <li>
+            <a href="/guide/interview">Embassy interview</a>
+            <p>Stage 6 in order: prepare, rehearse the questions, the day itself and a call-back after a 221(g), with the date checker and the question bank.</p>
+          </li>
+          <li>
+            <a href="/data">Data</a>
+            <p>Real wait times from more than 250 community members. See how long each stage takes, track IL drops, and understand what outcomes look like.</p>
+          </li>
+          <li>
+            <a href="/tools">Tools</a>
+            <p>Document checklists for I-130, NVC, the medical, and your interview. Downloadable templates and worksheets to keep your paperwork organized.</p>
+          </li>
+          <li>
+            <a href="/life">Life in the USA</a>
+            <p>What happens after you land: Social Security, driving licenses, healthcare, banking, and settling in as a new permanent resident.</p>
+          </li>
+          <li>
+            <a href="/naturalization">Naturalization</a>
+            <p>When you can apply for US citizenship, filing the N-400, the civics and English test, and the oath ceremony.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- NAVIGATION CARDS -->
-    <section class="home-nav" aria-labelledby="explore-label">
-      <div class="container">
-        <p class="home-nav__label" id="explore-label">Browse by section</p>
-        <p class="home-nav__lead">Filing now? See <a href="/data/how-long">how long it will take</a>.</p>
-
-        <div class="nav-cards" role="list">
-
-          <!-- Guide -->
-          <a href="/guide" class="nav-card" role="listitem" aria-label="Guide: step-by-step walkthrough of the London process">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
-            </div>
-            <div class="nav-card__title">Guide</div>
-            <p class="nav-card__desc">A step-by-step walkthrough of every stage, from filing the I-130 to landing in the US. Plain language, no jargon, London-specific throughout.</p>
-            <span class="nav-card__link" aria-hidden="true">Read the guide <span>→</span></span>
-          </a>
-
-          <!-- Interview -->
-          <a href="/guide/interview" class="nav-card" role="listitem" aria-label="Embassy interview: Stage 6 of the guide">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><polyline points="9 16 11 18 15 14"/></svg>
-            </div>
-            <div class="nav-card__title">Embassy interview</div>
-            <p class="nav-card__desc">Stage 6 in order: prepare, rehearse the questions, the day itself and a call-back after a 221(g), with the date checker and the question bank.</p>
-            <span class="nav-card__link" aria-hidden="true">Read Stage 6 <span>→</span></span>
-          </a>
-
-          <!-- Data -->
-          <a href="/data" class="nav-card nav-card--data" role="listitem" aria-label="Data: real wait times from community members">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-            </div>
-            <div class="nav-card__title">Data</div>
-            <p class="nav-card__desc">Real wait times from more than 250 community members. See how long each stage takes, track IL drops, and understand what outcomes look like.</p>
-            <span class="nav-card__link" aria-hidden="true">View the data <span>→</span></span>
-          </a>
-
-          <!-- Tools -->
-          <a href="/tools" class="nav-card" role="listitem" aria-label="Tools: checklists, worksheets and templates for each stage">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
-            </div>
-            <div class="nav-card__title">Tools</div>
-            <p class="nav-card__desc">Document checklists for I-130, NVC, the medical, and your interview. Downloadable templates and worksheets to keep your paperwork organized.</p>
-            <span class="nav-card__link" aria-hidden="true">Browse tools <span>→</span></span>
-          </a>
-
-          <!-- Life in the USA -->
-          <a href="/life" class="nav-card nav-card--life" role="listitem" aria-label="Life in the USA: what to expect after you arrive">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div class="nav-card__title">Life in the USA</div>
-            <p class="nav-card__desc">What happens after you land: Social Security, driving licenses, healthcare, banking, and settling in as a new permanent resident.</p>
-            <span class="nav-card__link" aria-hidden="true">Explore <span>→</span></span>
-          </a>
-
-          <!-- Naturalization -->
-          <a href="/naturalization" class="nav-card" role="listitem" aria-label="Naturalization: becoming a US citizen, step by step">
-            <div class="nav-card__icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>
-            </div>
-            <div class="nav-card__title">Naturalization</div>
-            <p class="nav-card__desc">When you can apply for US citizenship, filing the N-400, the civics and English test, and the oath ceremony.</p>
-            <span class="nav-card__link" aria-hidden="true">Become a citizen <span>→</span></span>
-          </a>
-
-        </div>
-      </div>
-    </section>
+    <div class="home-wrap home-sec">
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 23 December 2026, layout: a calmer style that starts with your situation, then the nine stages. The timing beside each stage moved off this page; the stage pages and the data pages have those figures.</p>
+    </div>
 
   </main>
 
   <div id="footer-placeholder"></div>
 
-  <script src="/js/news.js?v=20261223taxcredits"></script>
+  <script src="/js/news.js?v=20261223month"></script>
   <script src="/js/main.js?v=20261202a"></script>
 
   <script type="module">

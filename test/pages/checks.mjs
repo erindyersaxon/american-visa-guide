@@ -143,12 +143,11 @@ export function unfinishedCharts() {
   return found;
 }
 
-// On a page in the Calm style, text uses only the sizes on its list (test/calm.test.js
+// Text in the main area uses only the Calm style's sizes (test/calm.test.js
 // checks the stylesheet; this checks what the page shows, folded parts included).
-// Leaves out chart drawings and the small raised numbers that link to footnotes.
+// Leaves out chart drawings, the homepage wordmark and the small raised numbers that link to footnotes.
 export function textSizes() {
   const { where, visible, quote } = window.pageCheck;
-  if (!document.body.classList.contains('calm')) return [];
   const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
   const folded = [...document.querySelectorAll('main details:not([open])')];
   for (const d of folded) d.open = true;
@@ -156,7 +155,7 @@ export function textSizes() {
   const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
-    if (!node.data.trim() || el.closest('svg, sup, script, style, noscript, template, option') || !visible(el)) continue;
+    if (!node.data.trim() || el.closest('svg, .tg-title, sup, script, style, noscript, template, option') || !visible(el)) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     if (SIZES.some((s) => Math.abs(s - size) < 0.1)) continue;
     const key = where(el) + size;

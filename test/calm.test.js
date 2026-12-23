@@ -1,5 +1,5 @@
-// The Calm style: one stylesheet, one short list of sizes and gaps, and the sections
-// that use it so far. Add a section to onCalm when it moves over.
+// The Calm style: one stylesheet on every page, and one short list of sizes and gaps.
+// The size values are the --main-* list in tokens.css.
 // Specs: docs/superpowers/specs/2026-12-22-calm-style-design.md (the style) and
 // docs/superpowers/specs/2026-12-23-calm-rollout-design.md (the rollout)
 const { test } = require('node:test');
@@ -8,7 +8,6 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const onCalm = (f) => /^(guide|public-charge|life|naturalization|data|tools)(\/|\.html$)/.test(f);
 const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
 const GAPS = [0, 8, 12, 20, 24, 40, 64];
 
@@ -28,34 +27,34 @@ function splitList(sel) {
   return out;
 }
 
-test('the sections on Calm, and no others, load calm.css after every other stylesheet', () => {
-  const using = [];
+test('every page loads calm.css after every other stylesheet', () => {
   const versions = new Set();
   for (const f of pages) {
     const html = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
-    const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
-    const calm = sheets.findIndex((s) => s.startsWith('/css/calm.css'));
-    const classed = /<body class="[^"]*\bcalm\b/.test(html);
-    assert.equal(classed, calm >= 0, `${f}: the calm class and calm.css go together`);
-    if (calm < 0) continue;
-    using.push(f.split(path.sep).join('/'));
-    versions.add(sheets[calm]);
-    assert.equal(calm, sheets.length - 1, `${f}: calm.css loads last`);
+    const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"[^>]*>/g)];
+    const last = links.at(-1);
+    assert.ok(last && last[1].startsWith('/css/calm.css'), `${f}: calm.css loads last`);
+    versions.add(last[1]);
+    // Tools pages print in their older style
+    const tools = /<body class="[^"]*\bcalm-tools\b/.test(html);
+    assert.equal(last[0].includes('media="screen"'), tools, `${f}: calm-tools and media="screen" go together`);
   }
-  assert.deepEqual(using.sort(), pages.map((f) => f.split(path.sep).join('/')).filter(onCalm).sort());
   assert.equal(versions.size, 1, `every page loads the same version: ${[...versions].join(', ')}`);
 });
 
-test('every calm.css rule applies only under body.calm', () => {
+test('every calm.css rule outranks the older stylesheets the same way', () => {
   for (const m of css().matchAll(/([^{}]+)\{/g)) {
     const sel = m[1].trim();
     if (sel.startsWith('@')) continue;
-    for (const s of splitList(sel)) assert.match(s.trim(), /^body\.calm\b/, `unscoped: ${s.trim()}`);
+    for (const s of splitList(sel)) assert.match(s.trim(), /^(:root body[ .]|body\.calm-tools )/, `unscoped: ${s.trim()}`);
   }
 });
 
-test('calm.css uses only the listed sizes and gaps', () => {
-  for (const m of css().matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)) {
+test('calm.css, home.css and the --main sizes use only the listed sizes and gaps', () => {
+  const text = (f) => fs.readFileSync(path.join(PUBLIC, 'css', f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const main = [...text('tokens.css').matchAll(/--main-(text-[\w-]+: [^;]+;)/g)].map((m) => `--${m[1]}`);
+  assert.ok(main.length >= 9, 'the --main sizes are in tokens.css');
+  for (const m of (css() + text('home.css') + main.join('\n')).matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)) {
     const [, prop, value] = m;
     const size = /^font-size$|^--text-/.test(prop);
     const gap = /^(margin|padding|gap|row-gap|column-gap)/.test(prop) || /^--(cds-)?(gap|pad)-/.test(prop);
@@ -94,7 +93,7 @@ function backToBack(html) {
     .map((m) => html.slice(0, m.index).split('\n').length);
 }
 
-test('no page on Calm puts two warnings back to back', () => {
+test('no page puts two warnings back to back', () => {
   const box = (kind) => `<div class="callout callout-${kind}"><div>Text</div></div>`;
   assert.equal(backToBack(`${box('warn')}<!-- x -->\n${box('alert')}`).length, 1);
   assert.equal(backToBack(`${box('warn')}<p>Text</p>${box('warn')}${box('info')}`).length, 0);
@@ -104,7 +103,7 @@ test('no page on Calm puts two warnings back to back', () => {
   assert.equal(backToBack(banner('warning-box') + banner('warning-box')).length, 1);
   assert.equal(backToBack(banner('warning-banner') + banner('warning-banner')).length, 1);
   assert.equal(backToBack(banner('warning-banner warning-banner--note') + banner('warning-banner')).length, 0);
-  const found = pages.filter((f) => onCalm(f.split(path.sep).join('/')))
+  const found = pages
     .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((line) => `${f}:${line}`));
   assert.equal(found.length, 0, `Keep the one that can cost the reader most as a warning\n  ${found.join('\n  ')}`);
 });

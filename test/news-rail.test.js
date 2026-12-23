@@ -26,6 +26,10 @@ test('the homepage list stays compact, with no rail', () => {
   assert.doesNotMatch(limitBranch, /buildRail/);
 });
 
+test('month links are named by the word they show, plus the year', () => {
+  assert.match(js, /a\.setAttribute\('aria-label', `\$\{a\.textContent\} \$\{m\.key\.slice\(0, 4\)\}`\)/);
+});
+
 test('/news and / load the same news.js version', () => {
   const v = (html) => (html.match(/\/js\/news\.js\?v=([\w.-]+)/) || [])[1];
   assert.ok(v(read('news.html')), 'news.html loads news.js');
