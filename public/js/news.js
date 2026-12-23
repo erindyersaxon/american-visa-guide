@@ -44,6 +44,51 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "irs-prwora-tax-credits-2026-12-21",
+      "date": "2026-12-21",
+      "type": "official",
+      "source": "IRS",
+      "title": "New rule limits four tax credit refunds by immigration status; green card holders still qualify",
+      "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens",
+      "note": "From tax year 2026, you can receive the refunded portion of four tax credits only if you are a US citizen, a US national or a \"qualified alien\". Green card holders are on the qualified list, so the rule does not take these refunds from you if you hold a green card on the day you file and meet each credit's own rules. The four are the child tax credit, the earned income tax credit, the American opportunity tax credit and the adoption credit. For more on filing, see [tax after you move](/life/tax).",
+      "points": [
+        {
+          "label": "If you file jointly",
+          "text": "Only one spouse needs to be a US citizen, US national or qualified alien. The rule then treats the other spouse as qualified too. If you file separately, a spouse who is none of these cannot receive the refunded portion of the child tax credit."
+        },
+        {
+          "label": "The date that counts",
+          "text": "The IRS looks at your status on the day you file the return that first claims the credit. If you claim it before you become a permanent resident, amending the return later does not bring the refunded portion back. If you first claim it on an amended return after you become one, you can receive it."
+        },
+        {
+          "label": "A new declaration",
+          "text": "You declare your status under penalty of perjury. The rule says the IRS has developed a new Schedule 3-A to file with Form 1040 for this."
+        },
+        {
+          "label": "What the rule leaves alone",
+          "text": "It limits only the part of a credit paid out beyond the income tax you owe. A filer who is not qualified can still use the credits to reduce that tax."
+        },
+        {
+          "label": "The five-year wait",
+          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I searched the rule's text and found no mention of that law or of a five-year wait. The IRS does not address the question directly, so ask a tax professional if you are in your first five years."
+        }
+      ],
+      "sources": [
+        {
+          "label": "Final rule, public inspection copy (Federal Register document 2026-26208, PDF)",
+          "url": "https://public-inspection.federalregister.gov/2026-26208.pdf"
+        },
+        {
+          "label": "8 U.S.C. 1641: who is a \"qualified alien\"",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+        },
+        {
+          "label": "8 U.S.C. 1613: the five-year wait for means-tested benefits",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1613"
+        }
+      ]
+    },
+    {
       "id": "05bc569d6c",
       "date": "2026-12-21",
       "type": "official",
