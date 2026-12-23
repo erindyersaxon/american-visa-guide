@@ -20,3 +20,6 @@ fingerprints.private.json
 
 # Coded member posts, one row per member: only the totals are public
 data/private/
+
+# Screenshots from failed page checks (npm run test:pages)
+test-results/
