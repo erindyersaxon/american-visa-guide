@@ -47,7 +47,7 @@ test('the I-864 pages link to the USCIS tool', () => {
 
 test('every page that gives the I-865 deadline gives both: 10 days for non-citizens, 30 for US citizens', () => {
   for (const f of ['guide/nvc/financial.html', 'guide/us-entry.html', 'life/first-30-days.html', 'tools/worksheet-i864.html']) {
-    const text = read(f).split(/id="(?:notes-title|page-history)"/)[0].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+    const text = read(f).split(/id="(?:notes-title|page-history)"/)[0].split(/<[^>]+>/).join('').replace(/\s+/g, ' ');
     const at = [...text.matchAll(/30 days/g)].map(m => text.slice(Math.max(0, m.index - 260), m.index + 120)).filter(t => /I-865|sponsor/.test(t));
     assert.ok(at.length, `${f} gives the deadline`);
     for (const t of at) assert.match(t, /10 days/, `${f}: ${t}`);
