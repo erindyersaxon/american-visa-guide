@@ -75,8 +75,12 @@
       ],
       "sources": [
         {
-          "label": "Final rule, public inspection copy (Federal Register document 2026-26208, PDF)",
-          "url": "https://public-inspection.federalregister.gov/2026-26208.pdf"
+          "label": "Final rule (Federal Register document 2026-26208)",
+          "url": "https://www.federalregister.gov/public-inspection/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-to-the-refunded"
+        },
+        {
+          "label": "IRS: refundable tax credits, with the rules for each credit",
+          "url": "https://www.irs.gov/credits-deductions/individuals/refundable-tax-credits"
         },
         {
           "label": "Draft Schedule 3-A for 2026 (IRS, PDF)",
