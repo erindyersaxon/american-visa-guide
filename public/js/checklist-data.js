@@ -1706,7 +1706,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "cond"
    },
-   "note": "Only if the sponsor counts your income on the I-864: a lease, utility bill or council tax bill in your name at that address.",
+   "note": "Not needed for a spouse. Only if the sponsor is another relative, such as your parent or child, and counts your income on the I-864: a lease, utility bill or council tax bill in your name at that address.",
    "items": []
   },
   {
