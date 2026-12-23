@@ -1,0 +1,63 @@
+// The Calm trial: one stylesheet, two pages, one short list of sizes and gaps.
+// Spec: docs/superpowers/specs/2026-12-22-calm-style-design.md
+const { test } = require('node:test');
+const assert = require('node:assert');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const PUBLIC = path.join(__dirname, '..', 'public');
+const TRIAL = ['data/dashboard.html', 'guide/nvc/financial.html'];
+const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
+const GAPS = [0, 8, 12, 20, 24, 40, 64];
+
+const css = () => fs.readFileSync(path.join(PUBLIC, 'css', 'calm.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const pages = fs.readdirSync(PUBLIC, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+
+// Split a selector list on its outer commas, not the ones inside :is() or :not()
+function splitList(sel) {
+  const out = [''];
+  let depth = 0;
+  for (const c of sel) {
+    if (c === '(') depth += 1;
+    if (c === ')') depth -= 1;
+    if (c === ',' && depth === 0) out.push('');
+    else out[out.length - 1] += c;
+  }
+  return out;
+}
+
+test('only the two trial pages load calm.css, after every other stylesheet', () => {
+  const using = [];
+  for (const f of pages) {
+    const html = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
+    const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
+    const calm = sheets.findIndex((s) => s.startsWith('/css/calm.css'));
+    const classed = /<body class="[^"]*\bcalm\b/.test(html);
+    assert.equal(classed, calm >= 0, `${f}: the calm class and calm.css go together`);
+    if (calm < 0) continue;
+    using.push(f.split(path.sep).join('/'));
+    assert.equal(calm, sheets.length - 1, `${f}: calm.css loads last`);
+  }
+  assert.deepEqual(using.sort(), TRIAL);
+});
+
+test('every calm.css rule applies only under body.calm', () => {
+  for (const m of css().matchAll(/([^{}]+)\{/g)) {
+    const sel = m[1].trim();
+    if (sel.startsWith('@')) continue;
+    for (const s of splitList(sel)) assert.match(s.trim(), /^body\.calm\b/, `unscoped: ${s.trim()}`);
+  }
+});
+
+test('calm.css uses only the listed sizes and gaps', () => {
+  for (const m of css().matchAll(/([\w-]+)\s*:\s*([^;{}]+);/g)) {
+    const [, prop, value] = m;
+    const size = /^font-size$|^--text-/.test(prop);
+    const gap = /^(margin|padding|gap|row-gap|column-gap)/.test(prop) || /^--(cds-)?(gap|pad)-/.test(prop);
+    if (!size && !gap) continue;
+    assert.doesNotMatch(value, /\d(rem|em|vw|ch|%)/, `${prop}: ${value}`);
+    for (const n of value.matchAll(/(-?[\d.]+)px/g)) {
+      assert.ok((size ? SIZES : GAPS).includes(Number(n[1])), `${prop}: ${n[0]} is not on the list`);
+    }
+  }
+});

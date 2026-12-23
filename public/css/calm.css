@@ -1,0 +1,109 @@
+/*
+   Calm: a two-page trial of a quieter reading style (22 December 2026).
+   Loaded last, on /guide/nvc/financial and /data/dashboard only.
+   Sizes and gaps come from two short lists, checked by test/calm.test.js.
+   Spec: docs/superpowers/specs/2026-12-22-calm-style-design.md
+ */
+
+/* Shared values: most rules on these pages read them */
+body.calm #main-content,
+body.calm .srail {
+  --text-meta: 16px;
+  --text-xs: 16px;
+  --text-sm: 16px;
+  --text-body: 18px;
+  --text-body-wide: 19px;
+  --text-lead: 20px;
+  --text-h3: 20px;
+  --text-h2: 25px;
+  --text-h1: 30px;
+  --weight-heading: 700;
+  --tracking-heading: normal;
+  --measure: 66ch;
+}
+@media (min-width: 800px) {
+  body.calm #main-content {
+    --text-body: 19px;
+    --text-lead: 23px;
+    --text-h3: 23px;
+    --text-h2: 32px;
+    --text-h1: 44px;
+  }
+}
+
+/* Text */
+body.calm #main-content { font-size: var(--text-body); line-height: 1.6; }
+body.calm #main-content h1 { font-size: var(--text-h1); line-height: 1.2; margin: 0 0 20px; text-wrap: balance; }
+body.calm #main-content h2 { font-size: var(--text-h2); line-height: 1.25; margin: 64px 0 12px; }
+body.calm #main-content h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: normal; margin: 40px 0 12px; }
+body.calm #main-content h4 { font-size: var(--text-body); line-height: 1.4; font-weight: 700; margin: 24px 0 8px; }
+body.calm #main-content h2 + h3 { margin-top: 24px; }
+body.calm #main-content :is(p, li, dd) { max-width: 66ch; }
+body.calm #main-content strong { font-weight: 700; }
+
+/* Small text: dates, breadcrumbs, notes, contents lists */
+body.calm #main-content :is(.avg-crumbs, .avg-partof, .page-dates, .stage-eyebrow, .otp__hd, .otp li, .related-tools__name, .related-tools__desc, .page-notes > p, .footnotes, .src__kind, .text-small, .text-note, .article-cta, .dsx-how, .dsx-how *, .av-footnotes, .av-footnotes li, .glossary *, .prev, .next, .prev small, .next small),
+body.calm :is(.snav-rail, .snav-fold) :is(a, p, li, summary),
+body.calm .srail :is(a, p, li, span, .srail-hd) { font-size: var(--text-meta); }
+body.calm .srail .srail-hd { font-weight: 700; }
+
+body.calm #main-content .page-dates { max-width: none; }
+
+/* Guide page */
+body.calm #main-content .child-lead { font-size: var(--text-lead); line-height: 1.5; }
+body.calm #main-content .article-header .page-dates { margin: 0 0 24px; }
+body.calm #main-content .stage-content :is(p, ul, ol) { margin: 0 0 20px; }
+body.calm #main-content .stage-content li { margin-bottom: 8px; }
+body.calm #main-content .stage-content li > :is(ul, ol) { margin: 8px 0 0; }
+body.calm #main-content .page-notes { margin-top: 64px; padding-top: 24px; }
+body.calm #main-content .page-notes h2 { margin-top: 0; }
+body.calm #main-content .footnotes li { margin-bottom: 8px; }
+
+/* Callouts: information and good news read as normal text under their
+   heading. Warnings and alerts keep a colored edge, and no panel. */
+body.calm #main-content .callout { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
+body.calm #main-content .callout .callout-title { display: block; margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
+body.calm #main-content .callout > :last-child { margin-bottom: 0; }
+body.calm #main-content .callout-warn,
+body.calm #main-content .callout-alert { padding-left: 24px; border-left: 6px solid var(--color-warn); }
+body.calm #main-content .callout-alert { border-left-color: var(--color-danger); }
+
+/* Dashboard */
+body.calm #main-content .av {
+  --cds-gap-xs: 8px;
+  --cds-gap-sm: 12px;
+  --cds-gap-md: 20px;
+  --cds-gap-lg: 24px;
+  --cds-gap-xl: 64px;
+  --cds-pad-sm: 8px;
+  --cds-pad-md: 12px;
+  --cds-pad-lg: 20px;
+}
+body.calm #main-content .av-sec-head { padding-top: 24px; margin-bottom: 12px; }
+body.calm #main-content .av-sec-head h2 { margin: 0; }
+body.calm #main-content .av p { margin: 0; }
+body.calm #main-content .av p + p:not(.avd-tn__tile) { margin-top: 12px; }
+body.calm #main-content :is(.dsx-hero .dsx-source, .av > header > .av-muted, .av-sec > .av-muted, .avd-front) { font-size: var(--text-body); color: var(--color-ink-soft); }
+body.calm #main-content .avd-front { color: var(--color-ink); margin: 20px 0 0; }
+body.calm #main-content .av-grid { gap: 64px 40px; margin-top: 40px; }
+body.calm #main-content .av-card { padding: 0; border: 0; border-radius: 0; background: none; }
+body.calm #main-content .av-card h3 { margin: 0 0 8px; }
+body.calm #main-content .av-kpis { gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1200px) {
+  body.calm #main-content .av-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+body.calm #main-content .av-kpi h3 { font-size: var(--text-body); }
+body.calm #main-content .av-kpi .av-big { font-size: var(--text-h2); margin: 8px 0; }
+body.calm #main-content .avd-tn { gap: 40px; margin: 12px 0 20px; }
+body.calm #main-content .avd-tn__tile { padding: 0; border: 0; background: none; }
+body.calm #main-content .avd-tn__v { font-size: var(--text-h2); }
+body.calm #main-content .avd-alert { padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-danger); border-radius: 0; background: none; margin-top: 24px; }
+body.calm #main-content .avd-tier { border-width: 0 0 0 6px; border-radius: 0; }
+body.calm #main-content .avd-tier__hd b { font-size: var(--text-lead); }
+/* Text inside chart drawings keeps its size */
+body.calm #main-content .av svg { --cds-font-size-caption: 0.9375rem; }
+
+@media print {
+  body.calm #main-content .callout-warn,
+  body.calm #main-content .callout-alert { border: 0; border-left: 6px solid #000; }
+}
