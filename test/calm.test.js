@@ -1,12 +1,14 @@
-// The Calm trial: one stylesheet, two pages, one short list of sizes and gaps.
-// Spec: docs/superpowers/specs/2026-12-22-calm-style-design.md
+// The Calm style: one stylesheet, one short list of sizes and gaps, and the sections
+// that use it so far. Add a section to onCalm when it moves over.
+// Specs: docs/superpowers/specs/2026-12-22-calm-style-design.md (the style) and
+// docs/superpowers/specs/2026-12-23-calm-rollout-design.md (the rollout)
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const TRIAL = ['data/dashboard.html', 'guide/nvc/financial.html'];
+const onCalm = (f) => f === 'data/dashboard.html' || /^guide(\/|\.html$)/.test(f);
 const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
 const GAPS = [0, 8, 12, 20, 24, 40, 64];
 
@@ -26,8 +28,9 @@ function splitList(sel) {
   return out;
 }
 
-test('only the two trial pages load calm.css, after every other stylesheet', () => {
+test('the sections on Calm, and no others, load calm.css after every other stylesheet', () => {
   const using = [];
+  const versions = new Set();
   for (const f of pages) {
     const html = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
     const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
@@ -36,9 +39,11 @@ test('only the two trial pages load calm.css, after every other stylesheet', () 
     assert.equal(classed, calm >= 0, `${f}: the calm class and calm.css go together`);
     if (calm < 0) continue;
     using.push(f.split(path.sep).join('/'));
+    versions.add(sheets[calm]);
     assert.equal(calm, sheets.length - 1, `${f}: calm.css loads last`);
   }
-  assert.deepEqual(using.sort(), TRIAL);
+  assert.deepEqual(using.sort(), pages.map((f) => f.split(path.sep).join('/')).filter(onCalm).sort());
+  assert.equal(versions.size, 1, `every page loads the same version: ${[...versions].join(', ')}`);
 });
 
 test('every calm.css rule applies only under body.calm', () => {

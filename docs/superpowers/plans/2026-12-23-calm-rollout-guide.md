@@ -21,7 +21,7 @@
 - Tables at 390px and 1366px with larger text: no sideways scroll, no word cut.
 - Folded parts (source lists, templates, the escalation steps): open text is on the size list too.
 - Old links to a callout or a section still land.
-- "On this page" lists the same entries as before.
+- "On this page" lists the same entries as before. One page differs: `/guide/nvc/dq` has two sections, so its list also shows H3s, and callout titles now count.
 - Warnings still show an edge in print.
 
 ## Task 1: The section list, scope and components
@@ -30,26 +30,26 @@
 
 **Produces:** in `calm.test.js`, `const onCalm = (f) => f === 'data/dashboard.html' || /^guide(\/|\.html$)/.test(f)`. In `checks.mjs`, `export function textSizes()`, which returns `{ check: 'text-size', where, detail }` for visible HTML text on a `body.calm` page that is not a listed size.
 
-- [ ] Change the page test to compare the pages that load `calm.css` with `pages.filter(onCalm)`. Add a test that every stylesheet link uses one `?v=` value. Run it: fails, 30 pages missing.
-- [ ] Add `textSizes()` and run it with the other checks, with folded parts opened. Text in chart drawings is exempt.
-- [ ] Widen the scope and add the component rules.
+- [x] Change the page test to compare the pages that load `calm.css` with `pages.filter(onCalm)`. Add a test that every stylesheet link uses one `?v=` value. Run it: fails, 30 pages missing.
+- [x] Add `textSizes()` and run it with the other checks, with folded parts opened. Text in chart drawings is exempt.
+- [x] Widen the scope and add the component rules.
 
 ## Task 2: The pages
 
 **Files:** modify `public/guide.html` and `public/guide/**/*.html`.
 
-- [ ] On 30 pages, add the stylesheet last and the `calm` class. Bump the version on the two trial pages.
-- [ ] Turn callout titles into headings by the spec's rule, and move headings inside a callout down to fit.
-- [ ] Add one page history entry per page.
-- [ ] Compare text, links and ids with `origin/main`: identical apart from history.
-- [ ] Look at every page at both widths. Fix what the checks can't see.
-- [ ] Run `npm test` and the page checks. Commit.
+- [x] On 30 pages, add the stylesheet last and the `calm` class. Bump the version on the two trial pages.
+- [x] Turn callout titles into headings by the spec's rule, and move headings inside a callout down to fit.
+- [x] Add one page history entry per page.
+- [x] Compare text, links and ids with `origin/main`: identical apart from history.
+- [x] Look at every page at both widths. Fix what the checks can't see.
+- [x] Run `npm test` and the page checks. Commit.
 
 ## Task 3: The rules
 
 **Files:** modify `docs/style-guide.md`, `CLAUDE.md`, `test/pages/known-issues.mjs`.
 
-- [ ] Style guide: sizes, gaps and callout looks for pages on Calm, and which sections still wait.
-- [ ] `CLAUDE.md`: homepage weekly lists keep usernames.
-- [ ] Known issues: limit the passport entry to phone; mark the `/news` headline cut permanent.
-- [ ] Run `npm test`. Commit.
+- [x] Style guide: sizes, gaps and callout looks for pages on Calm, and which sections still wait.
+- [x] `CLAUDE.md`: homepage weekly lists keep usernames.
+- [x] Known issues: limit the passport entry to phone; mark the `/news` headline cut permanent.
+- [x] Run `npm test`. Commit.

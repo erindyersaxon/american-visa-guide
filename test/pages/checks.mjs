@@ -142,3 +142,26 @@ export function unfinishedCharts() {
   }
   return found;
 }
+
+// On a page in the Calm style, text uses only the sizes on its list (test/calm.test.js
+// checks the stylesheet; this checks what the page shows, folded parts included).
+// Leaves out chart drawings and the small raised numbers that link to footnotes.
+export function textSizes() {
+  const { where, visible, quote } = window.pageCheck;
+  if (!document.body.classList.contains('calm')) return [];
+  const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
+  const folded = [...document.querySelectorAll('main details:not([open])')];
+  for (const d of folded) d.open = true;
+  const found = new Map();
+  const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const el = node.parentElement;
+    if (!node.data.trim() || el.closest('svg, sup, script, style, noscript, template, option') || !visible(el)) continue;
+    const size = parseFloat(getComputedStyle(el).fontSize);
+    if (SIZES.some((s) => Math.abs(s - size) < 0.1)) continue;
+    const key = where(el) + size;
+    if (!found.has(key)) found.set(key, { check: 'text-size', where: where(el), detail: `${quote(node.data)} is ${size}px, which is not a Calm size` });
+  }
+  for (const d of folded) d.open = false;
+  return [...found.values()];
+}
