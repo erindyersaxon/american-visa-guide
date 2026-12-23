@@ -42,7 +42,7 @@
       ['f3', 'Pay the fee, or attach Form I-912', 'Do not send a fee with a waiver request: USCIS will take the payment and ignore the waiver.'],
       ['f5', 'If you file online, submit within 30 days of your last edit', 'USCIS saves an online draft for 30 days from the last time you worked on it. A draft is not filed until you submit and pay. ' + link('https://www.uscis.gov/policy-manual/volume-1-part-b-chapter-6', '[USCIS Policy Manual Vol. 1 Part B Ch. 6]')],
       ['f6', 'Name and combine your uploads so the officer can follow them', 'One PDF per document type, numbered and named for what it is, for example 01_GreenCard.pdf, 02_Tax_Transcripts.pdf, 03_Marriage_Certificate.pdf. Criminal and court records must be complete, official copies.'],
-      ['f4', 'Save a PDF of the submitted N-400 and your receipt notice (I-797C)', 'Reread it before your interview. The officer will go through it with you line by line. The receipt notice also extends your green card for 2 years from the "Card Expires" date printed on it, so keep it with your card.'],
+      ['f4', 'Save a PDF of the submitted N-400 and your receipt notice (I-797C)', 'Reread it before your interview. The officer will go through it with you line by line. The receipt notice also extends your green card for 24 months from the "Card Expires" date on it, so keep it with your card.'],
     ]},
     { key: 'after', title: 'While your case is pending', items: [
       ['a1', 'Attend your biometrics appointment', 'If USCIS schedules you, go even if you gave biometrics before. Bring the appointment notice and a valid, unexpired photo ID. If you cannot go, ask to reschedule: USCIS can deny your application as abandoned if you miss a required appointment. See <a href="/naturalization/biometrics">step 4: biometrics</a>. ' + link('https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20251212-PhotographReuse.pdf', '[USCIS policy alert, 12 December 2025]')],
@@ -61,7 +61,7 @@
     { key: 'oath', title: 'Oath ceremony and after', items: [
       ['o1', 'Complete the questionnaire on your oath notice (Form N-445) on the day, before you arrive', 'It asks about anything that has happened since your interview.'],
       ['o2', 'Hand in your green card at the ceremony', 'You receive your Certificate of Naturalization. Check it for errors before you leave.'],
-      ['o3', 'Apply for a US passport', 'Using Form DS-11 and your original naturalization certificate. See ' + link('https://travel.state.gov/content/travel/en/passports.html', 'travel.state.gov') + '.'],
+      ['o3', 'Apply for a US passport', 'In person with Form DS-11 and your original naturalization certificate. Some new citizens can apply online. See ' + link('https://travel.state.gov/en/passports/apply/adults.html', 'travel.state.gov') + '.'],
       ['o4', 'Update your Social Security record', 'So employers can verify your citizenship. See ' + link('https://www.ssa.gov/', 'ssa.gov') + '.'],
       ['o5', 'Register to vote', 'At ' + link('https://vote.gov/', 'vote.gov') + '.'],
       ['o6', 'Check your children\'s status', 'Your biological or adopted children under 18 who are permanent residents living with you may become citizens automatically. Stepchildren do not. See <a href="/life/citizenship#life-cca">Child Citizenship Act</a>.'],
