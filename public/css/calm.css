@@ -307,6 +307,11 @@ body.calm-tools :is(#main-content, #main) .sheet .checklist li { font-size: var(
 /* Text inside chart drawings keeps its size */
 :root body :is(#main-content, #main) :is(.av, .av-charts) svg { --cds-font-size-caption: 0.9375rem; }
 
+/* Page history: one closed line at the foot of the page (nav.js opens it for "What changed") */
+:root body :is(#main-content, #main) details.page-history { margin: 40px 0 24px; padding: 0; border: 0; background: none; color: var(--color-ink-muted); font-size: var(--text-meta); }
+:root body :is(#main-content, #main) details.page-history > summary { padding: 8px 0; cursor: pointer; font-size: var(--text-meta); font-weight: 600; color: var(--color-ink); }
+:root body :is(#main-content, #main) details.page-history > p { margin: 0 0 12px; font-size: var(--text-meta); }
+
 @media print {
   :root body :is(#main-content, #main) :is(.callout-warn, .calc-warning),
   :root body :is(#main-content, #main) .natz-tool .info-card.warning,
