@@ -186,6 +186,7 @@
   vertical-align: top;
 }
 :where(html[data-tool="married-son-daughter-example"], html[data-tool="parent-example"], html[data-tool="permanent-resident-spouse-example"], html[data-tool="unmarried-son-daughter-example"]) .petitions th {
+  white-space: normal;
   font-family: var(--font-ui);
   font-size: 0.85rem;
   background: var(--surface-alt);

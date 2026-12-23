@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/checklists.css?v=20261210t7b">
   <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261210noid" defer></script>
-<link rel="stylesheet" href="/css/readability.css?v=20261221pace">
+<link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261220toc3">
 <link rel="stylesheet" href="/css/tool-utils.css?v=20261210t7">
 <script src="/js/section-nav.js?v=20261220toc3" data-section="tools" defer></script>
@@ -32,7 +32,7 @@
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">I-864 worksheet</li></ol></nav>
         <p class="avg-partof">Part of <a href="/guide/nvc">Stage 2: NVC</a></p>
         <h1 class="ws-title">I-864 Affidavit of Support worksheet</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-22">22 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
         <p class="ws-subtitle">For petitioner and joint sponsor</p>
       </header>
       <div class="privacy-warning"><strong>Privacy Notice (cannot be dismissed):</strong> This is a personal planning tool. It is not connected to USCIS, NVC, or any official system. Do not submit it, share it, or send it to anyone. Your answers are only stored in your current browser tab: if you close or refresh this tab, your answers are gone. Save your work using the Print or Copy buttons below before closing.</div>
@@ -70,26 +70,26 @@
         </section>
         <section class="ws-section">
           <h2 id="part-1-about-the-sponsor" class="ws-section-title">Part 1: About the sponsor</h2>
-          <div class="ws-field-group"><label class="ws-label">Full legal name *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Mailing address *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Is physical address the same?</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="physicalSame"> Yes</label></div><div class="tu-mt-2 tu-d-none" id="physicalAddr"><input type="text" class="ws-input" placeholder="Physical address" autocomplete="off"></div></div>
-          <div class="ws-field-group"><label class="ws-label">Date of birth MM/DD/YYYY *</label><input type="text" class="ws-input" placeholder="01/15/1960" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Place of birth (country) *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Country of domicile *</label><input type="text" class="ws-input" value="United States" autocomplete="off" required><span class="ws-hint">Usually United States</span></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f1">Full legal name *</label><input id="aos-f1" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f2">Mailing address *</label><input id="aos-f2" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label">Is physical address the same?</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="physicalSame"> Yes</label></div><div class="tu-mt-2 tu-d-none" id="physicalAddr"><input type="text" class="ws-input" placeholder="Physical address" autocomplete="off" aria-label="Is physical address the same?: physical address"></div></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f3">Date of birth MM/DD/YYYY *</label><input id="aos-f3" type="text" class="ws-input" placeholder="01/15/1960" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f4">Place of birth (country) *</label><input id="aos-f4" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f5">Country of domicile *</label><input id="aos-f5" type="text" class="ws-input" value="United States" autocomplete="off" required><span class="ws-hint">Usually United States</span></div>
           <div class="ws-field-group"><label class="ws-label">US status *</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="radio" name="usStatus" value="Citizen" required> US Citizen</label><label class="ws-checkbox-label"><input type="radio" name="usStatus" value="National"> US National</label><label class="ws-checkbox-label"><input type="radio" name="usStatus" value="LPR"> Lawful Permanent Resident</label></div></div>
-          <div class="ws-field-group"><label class="ws-label">Social Security Number *</label><input type="text" class="ws-input" autocomplete="new-password" required></div>
-          <div class="ws-field-group"><label class="ws-label">A-Number (if any)</label><input type="text" class="ws-input" autocomplete="off"></div>
-          <div class="ws-field-group"><label class="ws-label">USCIS Online Account Number (if any)</label><input type="text" class="ws-input" autocomplete="off"><span class="ws-hint">12 digits, not your IOE receipt number. Leave blank if you have none. <a href="/guide/nvc/financial#uscis-online-account-number">How to find it</a></span></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f6">Social Security Number *</label><input id="aos-f6" type="text" class="ws-input" autocomplete="new-password" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f7">A-Number (if any)</label><input id="aos-f7" type="text" class="ws-input" autocomplete="off"></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f8">USCIS Online Account Number (if any)</label><input id="aos-f8" type="text" class="ws-input" autocomplete="off"><span class="ws-hint">12 digits, not your IOE receipt number. Leave blank if you have none. <a href="/guide/nvc/financial#uscis-online-account-number">How to find it</a></span></div>
           <div class="ws-field-group"><label class="ws-label">Active duty in US Armed Forces?</label><div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="radio" name="activeDuty" value="Yes"> Yes</label><label class="ws-checkbox-label"><input type="radio" name="activeDuty" value="No" checked> No</label></div></div>
         </section>
         <section class="ws-section">
           <h2 id="part-2-about-the-immigrant-being-sponsor" class="ws-section-title">Part 2: About the immigrant being sponsored</h2>
-          <div class="ws-field-group"><label class="ws-label">Full legal name *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Date of birth MM/DD/YYYY *</label><input type="text" class="ws-input" placeholder="MM/DD/YYYY" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Country of birth *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">Mailing address *</label><input type="text" class="ws-input" autocomplete="off" required></div>
-          <div class="ws-field-group"><label class="ws-label">A-Number (if any)</label><input type="text" class="ws-input" autocomplete="off"></div>
-          <div class="ws-field-group"><label class="ws-label">Relationship to sponsor *</label><select class="ws-select" required><option value="">Select…</option><option value="Spouse">Spouse</option><option value="Child">Child</option><option value="Parent">Parent</option><option value="Sibling">Sibling</option><option value="Other">Other</option></select></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f9">Full legal name *</label><input id="aos-f9" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f10">Date of birth MM/DD/YYYY *</label><input id="aos-f10" type="text" class="ws-input" placeholder="MM/DD/YYYY" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f11">Country of birth *</label><input id="aos-f11" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f12">Mailing address *</label><input id="aos-f12" type="text" class="ws-input" autocomplete="off" required></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f13">A-Number (if any)</label><input id="aos-f13" type="text" class="ws-input" autocomplete="off"></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f14">Relationship to sponsor *</label><select id="aos-f14" class="ws-select" required><option value="">Select…</option><option value="Spouse">Spouse</option><option value="Child">Child</option><option value="Parent">Parent</option><option value="Sibling">Sibling</option><option value="Other">Other</option></select></div>
         </section>
         <section class="ws-section">
           <h2 id="part-3-household-size" class="ws-section-title">Part 3: Household size</h2>
@@ -133,8 +133,8 @@
         </section>
         <section class="ws-section">
           <h2 id="part-5-joint-sponsor-if-required" class="ws-section-title">Part 5: Joint sponsor (if required)</h2>
-          <div class="ws-field-group"><label class="ws-label">Joint sponsor full legal name</label><input type="text" class="ws-input" autocomplete="off"></div>
-          <div class="ws-field-group"><label class="ws-label">Joint sponsor SSN</label><input type="text" class="ws-input" autocomplete="new-password"></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f15">Joint sponsor full legal name</label><input id="aos-f15" type="text" class="ws-input" autocomplete="off"></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f16">Joint sponsor SSN</label><input id="aos-f16" type="text" class="ws-input" autocomplete="new-password"></div>
           <div class="ws-field-group"><label class="ws-label" for="jsSize">Joint sponsor's household size</label><input type="number" class="ws-input" id="jsSize" value="0" min="0" oninput="updateJointSponsor()"></div>
           <div class="ws-field-group"><label class="ws-label" for="jsIncome">Joint sponsor's annual income</label><input type="text" class="ws-input" id="jsIncome" placeholder="$" autocomplete="off" oninput="updateJointSponsor()"></div>
           <div class="ws-field-group"><label class="ws-label"><strong>Joint sponsor's 125% threshold:</strong> <span class="ws-inline-calc" id="jsThreshold">n/a</span></label></div>
@@ -189,7 +189,7 @@
             <p class="tu-mb-2">You may keep a credit or security freeze. The form warns that it may stop the government reading your file, and asks you to respond quickly to any request to lift it. Lift any freeze before signing, or be ready to lift it quickly when asked.</p>
             <p class="tu-mb-0">The authorization lasts for the life of the case, including any 221(g) administrative processing. For how long it runs and what happens to adverse information, see <a href="/public-charge/sponsors#credit-check">what the I-864 does and does not settle</a>.</p>
           </div>
-          <div class="ws-field-group"><label class="ws-label">Who is this check for?</label><input type="text" class="ws-input" placeholder="e.g. petitioner, or joint sponsor's name" autocomplete="off"></div>
+          <div class="ws-field-group"><label class="ws-label" for="aos-f17">Who is this check for?</label><input id="aos-f17" type="text" class="ws-input" placeholder="e.g. petitioner, or joint sponsor's name" autocomplete="off"></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr1"> Checked for a freeze or lock at <strong>Equifax</strong></label></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr2"> Checked for a freeze or lock at <strong>Experian</strong></label></div>
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cr3"> Checked for a freeze or lock at <strong>TransUnion</strong></label></div>
@@ -216,7 +216,7 @@
           <div class="ws-checkbox-group"><label class="ws-checkbox-label"><input type="checkbox" name="cl11"> If self-employed: professional/trade license included (if applicable)</label></div>
         </section>
       </form>
-      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 10 December 2026, copy pass: we split five long notes and turned the joint sponsor documents and the income evidence by scenario into bulleted lists. This was wording only; the facts, figures and sources did not change. 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026, later: the physical address field now shows unless you tick that it is the same as your mailing address; before, it stayed hidden. 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 22 December 2026: every field and question now has a name that screen readers read out. The wording is unchanged. 10 December 2026, copy pass: we split five long notes and turned the joint sponsor documents and the income evidence by scenario into bulleted lists. This was wording only; the facts, figures and sources did not change. 10 December 2026, last: an &ldquo;On this page&rdquo; list near the top links to each section. The wording is unchanged. 10 December 2026, later: the physical address field now shows unless you tick that it is the same as your mailing address; before, it stayed hidden. 10 December 2026: the income note says non-US-sourced income counts as $0 in practice and cites 9 FAM 601.14-6(a)(2); the asset rule cites 9 FAM 601.14-6(d)(2)–(3).</p>
     </div>
   </main>
   <div id="footer-placeholder"></div>
