@@ -24,3 +24,6 @@ data/private/
 # External link check: lychee's cache and report
 .lycheecache
 lychee-report.json
+
+# Screenshots from failed page checks (npm run test:pages)
+test-results/

@@ -123,6 +123,6 @@ Every content page shows its dates straight after the H1, in the `article-header
 ## 9. Before you publish
 
 1. `npm test` passes, apart from known failures listed in the PR. GitHub also runs it on every pull request.
-2. Render the page at 1366px and on a phone: no overlap with the rail, nothing clipped, no sideways scroll.
+2. Render the page at 1366px and on a phone: no overlap with the rail, nothing clipped, no sideways scroll. `npm run test:pages` checks ten main pages for clipped text and sideways scroll, among other things (run `npx playwright install chromium` once first). GitHub also runs it on every pull request.
 3. Every `?v=` is bumped for the files you changed.
 4. Anchor ids are unchanged, or the old ones redirect.

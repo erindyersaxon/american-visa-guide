@@ -1,0 +1,47 @@
+# Opens the main pages in a real browser on every pull request and checks for
+# sideways scroll, cut-off or overlapping text, charts that never load, script
+# errors and accessibility faults. Known problems are listed in
+# test/pages/known-issues.mjs. When a page fails, its screenshot is attached to
+# the run for 14 days. Like test.yml, it only reports: it doesn't block a merge.
+name: Page checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: page-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pages:
+    name: npm run test:pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Chromium only, in the small build that runs without a window.
+      - run: npx playwright install --with-deps --only-shell chromium
+
+      - run: npm run test:pages
+
+      - name: Upload screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-check-screenshots
+          path: test-results/**/*.png
+          if-no-files-found: ignore
+          retention-days: 14
