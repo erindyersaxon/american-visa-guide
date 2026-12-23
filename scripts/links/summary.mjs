@@ -33,15 +33,30 @@ export function suspectRedirect(from, to) {
   return null;
 }
 
-// Returns { dead, manual }: lists of { url, reason, pages }, one entry a link.
+// Returns { dead, suspect, manual }: lists of { url, reason, pages }, one
+// entry a link. "suspect" links look wrong but did not say they were gone.
 export async function sortLinks(report, exists = hostExists) {
+  const RANK = { dead: 0, suspect: 1, manual: 2 };
   const links = new Map();
   const add = (kind, url, reason, page) => {
-    const key = `${kind} ${url}`;
-    if (!links.has(key)) links.set(key, { kind, url, reason, pages: new Set() });
-    links.get(key).pages.add(page);
+    const link = links.get(url) ?? { kind, url, reason, pages: new Set() };
+    // A link used twice is asked for once. The repeat says "(cached)" and can
+    // lack the reason, so the fuller answer wins.
+    const better = RANK[kind] < RANK[link.kind]
+      || (RANK[kind] === RANK[link.kind] && /\(cached\)/.test(link.reason));
+    if (better) Object.assign(link, { kind, reason });
+    link.pages.add(page);
+    links.set(url, link);
   };
   const each = (map) => Object.entries(map ?? {}).flatMap(([file, rows]) => rows.map((row) => ({ file, row })));
+  const at = (file, span) => (span?.line ? `${file}:${span.line}` : file);
+
+  // How many different pages each site served, to spot the one it refused.
+  const served = new Map();
+  for (const url of new Set(each(report.success_map).map(({ row }) => row.url))) {
+    const { hostname } = new URL(url);
+    served.set(hostname, (served.get(hostname) ?? 0) + 1);
+  }
 
   const hosts = new Map();
   const known = (host) => {
@@ -49,44 +64,58 @@ export async function sortLinks(report, exists = hostExists) {
     return hosts.get(host);
   };
 
-  for (const { file, row } of each(report.error_map)) {
-    const { url, status, span } = row;
-    const page = span?.line ? `${file}:${span.line}` : file;
-    if (status.code === undefined && /^https?:/.test(url) && !(await known(new URL(url).hostname))) {
+  for (const { file, row: { url, status, span } } of each(report.error_map)) {
+    const page = at(file, span);
+    const reason = status.text.replace(/^Rejected status code: /, '');
+    const host = /^https?:/.test(url) ? new URL(url).hostname : null;
+    if (DEAD_CODES.has(status.code)) {
+      add('dead', url, reason, page);
+    } else if (status.code === undefined && host && !/\(cached\)/.test(reason) && !(await known(host))) {
       add('dead', url, 'The site name no longer exists (DNS failure)', page);
-      continue;
+    } else if (status.code === 403 && served.get(host) >= 5) {
+      // USCIS answers 403, not 404, for pages it has taken down.
+      add('suspect', url, `403 Forbidden, but ${served.get(host)} other pages on this site worked`, page);
+    } else {
+      add('manual', url, reason, page);
     }
-    add(DEAD_CODES.has(status.code) ? 'dead' : 'manual', url, status.text, page);
   }
   for (const { file, row } of each(report.timeout_map)) {
-    add('manual', row.url, 'Timed out', row.span?.line ? `${file}:${row.span.line}` : file);
+    add('manual', row.url, 'Timed out', at(file, row.span));
   }
-  const failed = new Set([...links.values()].map((l) => l.url));
+  const failed = new Set(links.keys());
   for (const { file, row } of each(report.redirect_map)) {
     const end = row.redirects.at(-1)?.url;
     const why = end && !failed.has(row.origin) && suspectRedirect(row.origin, end);
-    if (why) add('manual', row.origin, `Works, but ${why}`, file);
+    if (why) add('suspect', row.origin, `Works, but ${why}`, file);
   }
 
   const list = (kind) => [...links.values()]
     .filter((l) => l.kind === kind)
     .map(({ url, reason, pages }) => ({ url, reason, pages: [...pages].sort() }))
     .sort((a, b) => a.url.localeCompare(b.url));
-  return { dead: list('dead'), manual: list('manual') };
+  return { dead: list('dead'), suspect: list('suspect'), manual: list('manual') };
 }
 
 const section = (links) => links
   .map(({ url, reason, pages }) => `- <${url}>\n  - ${reason}\n${pages.map((p) => `  - \`${p}\``).join('\n')}`)
   .join('\n');
 
-export function toMarkdown(report, { dead, manual }) {
+// The long list, one heading a site, the site with most links first.
+function bySite(links) {
+  const sites = Map.groupBy(links, ({ url }) => (URL.canParse(url) ? new URL(url).hostname : 'Other'));
+  return [...sites].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+    .map(([site, rows]) => `### ${site} (${rows.length})\n\n${section(rows)}`)
+    .join('\n\n');
+}
+
+export function toMarkdown(report, { dead, suspect, manual }) {
   const checked = new Set([report.success_map, report.error_map, report.timeout_map]
     .flatMap((map) => Object.values(map ?? {}).flat().map((row) => row.url)));
   const out = [
     '# External link check',
     '',
     `Checked ${checked.size} different addresses. `
-      + `**${dead.length} likely dead**, **${manual.length} need a manual look**.`,
+      + `**${dead.length} likely dead**, **${suspect.length + manual.length} need a manual look**.`,
     '',
     'These are leads. Open each link in a browser before you change a page.',
     '',
@@ -98,9 +127,15 @@ export function toMarkdown(report, { dead, manual }) {
     '',
     '## Needs a manual look',
     '',
-    'The site refused the check (403 or 429), was slow or had an error, or sent the link somewhere unexpected. Many government sites refuse automated checks, so most of these work in a browser.',
+    'The site refused the check (403 or 429), was slow or had an error, or sent the link somewhere unexpected.',
     '',
-    manual.length ? section(manual) : 'None.',
+    '### Look at these first',
+    '',
+    suspect.length ? section(suspect) : 'None.',
+    '',
+    'Many government sites refuse every automated check, so most of the rest work in a browser. The check cannot see a dead page on those sites.',
+    '',
+    manual.length ? bySite(manual) : 'None.',
     '',
   ];
   if (report.cached) {

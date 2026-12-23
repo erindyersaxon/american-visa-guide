@@ -82,6 +82,29 @@ test('404, 410 and a missing site name are likely dead; the rest need a look', a
   assert.deepEqual(manual.map((l) => l.url), ['https://refuses.example/', 'https://slow.gov/', 'https://x.gov/blocked', 'https://x.gov/broken', 'https://x.gov/busy']);
 });
 
+test('a repeated link keeps its real reason and appears once', async () => {
+  const { sortLinks } = await load();
+  const { dead, manual } = await sortLinks(report({
+    error_map: {
+      'a.html': [row('https://x.gov/a', { text: 'Error (cached)', details: 'Error (cached)' }), row('https://x.gov/b', { text: 'Error (cached)', code: 404 })],
+      'b.html': [row('https://x.gov/a', { text: 'Rejected status code: 403 Forbidden', code: 403 }), row('https://x.gov/b', { text: 'Rejected status code: 404 Not Found', code: 404 })],
+    },
+  }), async () => false);
+  assert.deepEqual(manual, [{ url: 'https://x.gov/a', reason: '403 Forbidden', pages: ['a.html:1', 'b.html:1'] }]);
+  assert.deepEqual(dead, [{ url: 'https://x.gov/b', reason: '404 Not Found', pages: ['a.html:1', 'b.html:1'] }]);
+});
+
+test('a 403 from a site that served its other pages is listed first', async () => {
+  const { sortLinks } = await load();
+  const forbidden = { text: '403 Forbidden', code: 403 };
+  const { suspect, manual } = await sortLinks(report({
+    success_map: { 'a.html': [1, 2, 3, 4, 5].map((n) => row(`https://open.gov/${n}`, { text: '200 OK', code: 200 })) },
+    error_map: { 'a.html': [row('https://open.gov/gone', forbidden), row('https://shut.gov/a', forbidden)] },
+  }));
+  assert.deepEqual(suspect.map((l) => l.url), ['https://open.gov/gone']);
+  assert.deepEqual(manual.map((l) => l.url), ['https://shut.gov/a']);
+});
+
 test('a redirect to a homepage or an error page needs a look; others do not', async () => {
   const { suspectRedirect } = await load();
   assert.ok(suspectRedirect('https://x.gov/forms/a', 'https://www.x.gov/'));
