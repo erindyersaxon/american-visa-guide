@@ -161,3 +161,33 @@
 .lf-pl-20px { padding-left: 20px !important; }
 .lf-td-none { text-decoration: none !important; }
 .lf-ws-nowrap { white-space: nowrap !important; }
+
+/* Previous and next page links, matching the public charge section */
+.guide-article .stage-prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 48px 0 24px;
+}
+.guide-article .stage-prevnext a {
+  display: block;
+  padding: 12px 16px;
+  background: var(--ga-surface);
+  border: 1px solid var(--ga-border);
+  border-radius: var(--ga-radius);
+  font-weight: 700;
+  text-decoration: none;
+}
+.guide-article .stage-prevnext a:hover { border-color: var(--ga-text); }
+.guide-article .stage-prevnext small {
+  display: block;
+  font-family: var(--ga-font-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ga-muted);
+}
+.guide-article .stage-prevnext .next { grid-column: 2; text-align: right; }
+@media (max-width: 600px) {
+  .guide-article .stage-prevnext { grid-template-columns: 1fr; }
+  .guide-article .stage-prevnext .next { grid-column: 1; }
+}
