@@ -586,3 +586,12 @@ body main dd {
   .tablewrap:has(> .stack-table),
   .table-wrap:has(> .stack-table) { overflow-x: visible; }
 }
+
+/* On paper: tables can't scroll sideways, so wrap their text to fit the page */
+@media print {
+  main :is(.table-wrapper, .tablewrap, .table-wrap) { overflow: visible !important; }
+  main :is(.table-wrapper, .tablewrap, .table-wrap, .av-chart) table { min-width: 0 !important; }
+  main :is(.table-wrapper, .tablewrap, .table-wrap, .av-chart) :is(th, td) { white-space: normal !important; padding: 4px 6px !important; font-size: 12px !important; line-height: 1.35 !important; }
+  main :is(.table-wrapper, .tablewrap, .table-wrap, .av-chart) :is(th, td) * { font-size: inherit !important; }
+  main :is(.table-wrapper, .tablewrap, .table-wrap, .av-chart) tr { break-inside: avoid; }
+}

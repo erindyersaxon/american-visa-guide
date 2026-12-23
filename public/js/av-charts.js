@@ -574,7 +574,7 @@ dash.draw('steps', (el) => {
   const p = f.svg.append('defs').append('pattern').attr('id', id).attr('patternUnits', 'userSpaceOnUse').attr('width', 6).attr('height', 6).attr('patternTransform', 'rotate(45)');
   p.append('rect').attr('width', 6).attr('height', 6).style('fill', 'var(--color-card)');
   p.append('rect').attr('width', 2.5).attr('height', 6).style('fill', 'var(--av-warn-mark)');
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${H})`), d3.axisBottom(x).ticks(narrow ? 4 : 6).tickSize(-H).tickFormat(d => d + ' d'))
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${H})`), d3.axisBottom(x).ticks(Math.max(3, Math.min(narrow ? 4 : 6, Math.floor(x.range()[1] / 60)))).tickSize(-H).tickFormat(d => d + ' d'))
     .call(a => { a.select('.domain').remove(); a.selectAll('.tick line').style('stroke', 'var(--color-border)').style('stroke-opacity', 0.6); });
   const g = f.g.selectAll(null).data(rows).join('g');
   // Step name, with the formal milestone pair beside it (wide) or after it (phone).
@@ -1004,7 +1004,11 @@ dash.draw('esc-same', (el) => {
     return row;
   });
   const f = AV.frame(el, top + 24, {t: 4, r: 12, b: 22, l: 8}, 'Months from filing to I-130 approval by most formal escalation step, one dot per person');
-  AV.axis(f.g.append('g').attr('transform', `translate(0,${top})`), d3.axisBottom(x).tickValues(x.ticks(Math.max(3, Math.floor(f.iw / 64))).filter(Number.isInteger)).tickFormat(d => d + ' mo').tickSize(-top)).select('.domain').remove();
+  // Fewer month labels where they would touch ("12 mo14 mo").
+  let nt = Math.max(3, Math.floor(f.iw / 64));
+  const room = t => x(t[1]) - x(t[0]);
+  while (nt > 3 && room(x.ticks(nt).filter(Number.isInteger)) < 50) nt--;
+  AV.axis(f.g.append('g').attr('transform', `translate(0,${top})`), d3.axisBottom(x).tickValues(x.ticks(nt).filter(Number.isInteger)).tickFormat(d => d + ' mo').tickSize(-top)).select('.domain').remove();
   const T = AV.tip(el);
   for (const row of rows) {
     const g = f.g.append('g');
@@ -1287,6 +1291,9 @@ dash.draw('states', (el) => {
       el.replaceChildren();
       const p = document.createElement('p'); p.className = 'av-err'; p.textContent = 'This chart couldn’t be drawn.'; el.appendChild(p);
     }
+    // With a viewBox the print styles can shrink a drawing that is wider than the
+    // paper instead of cutting off its right side.
+    el.querySelectorAll(':scope > svg:not([viewBox])').forEach(svg => svg.setAttribute('viewBox', `0 0 ${svg.getAttribute('width')} ${svg.getAttribute('height')}`));
     widths.set(el, el.clientWidth);
   }
   function drawAll() {
@@ -1349,13 +1356,35 @@ dash.draw('states', (el) => {
     }
 
     let t;
-    window.addEventListener('resize', () => {
+    const refit = () => {
       clearTimeout(t);
       t = setTimeout(() => {
         document.querySelectorAll('[data-draw]').forEach(el => {
           if (el.querySelector('svg') && widths.get(el) !== el.clientWidth) drawOne(el);
         });
       }, 150);
+    };
+    window.addEventListener('resize', refit);
+
+    // Redraw wide charts a little wider than a sheet of paper, the narrowest that keeps
+    // two-part charts side by side. The print styles shrink the rest. Then put the
+    // screen version back.
+    const PAPER = 768, printed = new Set();
+    window.addEventListener('beforeprint', () => {
+      document.querySelectorAll('[data-draw]').forEach(el => {
+        if (el.clientWidth <= PAPER || !el.querySelector(':scope > svg')) return;
+        printed.add(el);
+        // The reduced-motion styles give everything a tiny transition, which would
+        // leave the old width in place while the chart is measured.
+        el.style.transition = 'none';
+        el.style.width = PAPER + 'px';
+        drawOne(el);
+      });
+    });
+    window.addEventListener('afterprint', () => {
+      printed.forEach(el => { el.style.removeProperty('width'); drawOne(el); el.style.removeProperty('transition'); });
+      printed.clear();
+      refit(); // the page can still be settling back to its screen width
     });
 
     // Axis labels are spaced by measured text width. A chart drawn before the
