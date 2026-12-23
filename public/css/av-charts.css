@@ -207,3 +207,10 @@
 .av-footnotes.av-dated { margin-top: 0; padding-top: 0; border-top: 0; font-size: var(--cds-font-size-caption); color: var(--color-ink); }
 .av-dated li { padding-left: 0; margin-bottom: var(--cds-gap-sm); }
 .avd-alert p:only-child { margin: 0; }
+
+/* On paper: shrink a chart drawn for a wide screen, and print the colors in its key */
+@media print {
+  .av-chart { width: 100% !important; min-height: 0 !important; }
+  .av-chart > svg { max-width: 100%; height: auto; }
+  .av-sw, .avd-dot, .avd-queue__fill { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

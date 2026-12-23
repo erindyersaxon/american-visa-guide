@@ -40,7 +40,7 @@ Put styles in a stylesheet, never in a `style` attribute. When only one section 
 
 ### Sizes and gaps: the Calm style
 
-Erin chose the Calm style on 22 December 2026, and every page uses it since 23 December 2026. `calm.css` loads last on each page. The sizes are the `--main-*` values in `tokens.css`; `calm.css` applies them to the main area, so the header and footer keep their own. Tools pages carry `calm-tools` on `<body>` and load `calm.css` with `media="screen"`, so a checklist or worksheet prints as it did before. The homepage (`home.css`) opens with the reader's own situation, then popular pages and the nine stages.
+Erin chose the Calm style on 22 December 2026, and every page uses it since 23 December 2026. `calm.css` loads last on each page. The sizes are the `--main-*` values in `tokens.css`; `calm.css` applies them to the main area, so the header and footer keep their own. Tools pages carry `calm-tools` on `<body>` and load `calm.css` with `media="screen"`, so a checklist or worksheet prints as it did before. On the data pages, `av-charts.js` redraws wide charts for paper and the print rules in `av-charts.css` and `data-section.css` fit charts and tables to the page; `test/pages/print.spec.mjs` checks it. The homepage (`home.css`) opens with the reader's own situation, then popular pages and the nine stages.
 
 | Use | Phone | From 800px | Weight |
 |---|---|---|---|
