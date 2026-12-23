@@ -197,7 +197,7 @@
       html += '<li>3 years as a permanent resident on ' + fmt(three) + '. You can file up to 90 days before that, from <strong>' + fmt(threeParts.threeEarly) + '</strong></li>';
       html += '<li>3 years of marriage on <strong>' + fmt(threeParts.m3) + '</strong>. This period has no 90-day early filing.</li>';
       html += '<li>Your spouse was either born a US citizen or was a US citizen for 3 years on <strong>' + fmt(threeParts.s3) + '</strong>. This period has no 90-day early filing.</li>';
-      html += '<li>The latest of these three dates is your earliest filing date. You must still be married to, and living with, your spouse on the day you file and until you take the oath. ' + link('https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-2', '[Policy Manual Vol. 12 Part G Ch. 2]') + '</li>';
+      html += '<li>The latest of these three dates is your earliest filing date. You must be married to, and living with, your spouse on the day you file. You must stay legally married until you take the oath. ' + link('https://www.uscis.gov/policy-manual/volume-12-part-g-chapter-2', '[Policy Manual Vol. 12 Part G Ch. 2]') + '</li>';
     } else {
       html += '<li>5 years as a permanent resident on ' + fmt(five) + '. You can file up to 90 days before that, from <strong>' + fmt(fiveEarly) + '</strong> ' + link('https://www.uscis.gov/policy-manual/volume-12-part-d-chapter-6', '[Policy Manual Vol. 12 Part D Ch. 6]') + '</li>';
       if (married && threeDate) {
@@ -223,7 +223,7 @@
       html += tlItem(anniversary <= now, fmt(anniversary), years + ' years as a permanent resident', 'The end of the statutory period. Continuous residence must continue from filing until the oath.');
     }
     const fileRef = canFileNow ? now : earliest;
-    html += tlItem(false, 'A few weeks after filing', 'Biometrics appointment', 'Fingerprints and a new photo at an Application Support Center. Every N-400 applicant attends, even if you gave biometrics for your green card: USCIS does not reuse earlier photos for naturalization. The date is on your appointment notice.');
+    html += tlItem(false, 'After filing', 'Biometrics appointment', 'If USCIS schedules you, it sends a notice with the date, time and address. Go even if you gave biometrics for your green card: USCIS requires a new photo for the N-400.');
     html += tlItem(false, 'About ' + fmt(addMonths(fileRef, 6)) + ' to ' + fmt(addMonths(fileRef, 12)),
       'Interview, with the English and civics tests', 'Estimate: 6 to 12 months after filing (if you file on ' + fmt(fileRef) + '). Times vary a lot by field office, so check ' + link('https://egov.uscis.gov/processing-times/', 'USCIS processing times') + ' for yours.');
     html += tlItem(false, 'Same day to a few months after approval', 'Oath ceremony', 'You become a US citizen when you take the Oath of Allegiance, not at the interview.');
@@ -268,7 +268,7 @@
     // Selective Service: anyone who was a permanent resident at any point between 18 and 26
     const age26 = addYears(dob, 26);
     if (lpr < age26 && age18 <= now) {
-      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must register with ' + link('https://www.sss.gov/register/', 'Selective Service') + '. If you are now 26 or older and did not register, USCIS may ask you to show it was not knowing and willful, usually with a Status Information Letter from Selective Service. Get advice before filing.']);
+      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must be registered. The Selective Service System registers almost all men born on or after 18 December 2000 automatically. Men born earlier had to register themselves. Check your status at ' + link('https://www.sss.gov/verify/', 'sss.gov') + '. If you had to register and did not, get advice before filing: USCIS may ask you to show it was not knowing and willful.']);
     }
     // Never two warnings in a row: the first one costs the reader most
     notes.forEach(function (n, i) {
@@ -306,11 +306,11 @@
     }
     if (conditional && i751 === 'pending') html += '<li>I-751 receipt notice (Form I-797C) <span class="pill pill-req">Required</span></li>';
     html += '<li>Certified court dispositions, arrest reports and proof you completed any sentence, for every arrest, citation or charge anywhere in the world <span class="pill pill-if">If you were ever arrested or cited</span></li>';
-    html += '<li>Evidence of continuous residence for any trip of more than 6 months: IRS tax return transcripts, pay stubs, rent or mortgage records, bank and credit card statements, car registration and insurance, and passport stamps <span class="pill pill-if">If any trip was over 6 months</span></li>';
+    html += '<li>Evidence of continuous residence for any trip of more than 6 months but less than 1 year: IRS tax return transcripts, pay stubs, rent or mortgage records, bank and credit card statements, car registration and insurance, and passport stamps <span class="pill pill-if">If you took a trip that long</span></li>';
     html += '<li>Legal proof of any name change: marriage certificate, divorce decree, court order <span class="pill pill-if">If your name changed</span></li>';
     html += '<li>IRS tax account transcripts and proof of full payment, plus a written explanation of any penalty or late payment. If you are still on a payment plan, talk to an attorney before you file <span class="pill pill-if">If you owed tax or paid late</span> <a href="/naturalization/good-moral-character">See Taxes</a></li>';
     html += '<li>The support order and proof you have paid it, such as canceled checks, receipts, court or agency payment records, or wage garnishment records <span class="pill pill-if">If you pay child or spousal support, or have children who do not live with you</span></li>';
-    html += '<li>A Selective Service Status Information Letter and your written explanation of why you did not register <span class="pill pill-if">If you are a man who did not register between 18 and 26</span></li>';
+    html += '<li>A statement of why you did not register with Selective Service. USCIS also still lists a status information letter ' + link('https://www.uscis.gov/sites/default/files/document/forms/n-400instr.pdf', '[Form N-400 instructions, pages 24 and 25]') + ', but Selective Service stopped issuing it as of 30 June 2026 ' + link('https://www.sss.gov/faq/', '[Selective Service FAQ]') + ' <span class="pill pill-if">If you are a man who had to register and did not</span></li>';
     html += '<li>A full English translation of every document not in English, with the translator\'s signed statement that it is complete and accurate and that they are competent to translate. Anyone fluent except you can translate ' + link('https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-103/subpart-A/section-103.2', '[8 CFR 103.2(b)(3)]') + ' <span class="pill pill-if">If any document is not in English</span></li>';
     html += '</ul>';
     html += '<p><strong>Bring to the interview:</strong> your appointment notice, green card, state-issued ID, every passport and travel document you have used since becoming a resident, and the originals of everything you sent in' + (path === '3' ? ', plus your spouse\'s proof of citizenship and the marriage evidence above' : '') + '.</p>';
