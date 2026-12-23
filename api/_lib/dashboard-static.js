@@ -112,6 +112,7 @@ Demand letter,108
 Demand letter,112
 Demand letter,124
 Writ of mandamus,1
+Writ of mandamus,6
 Writ of mandamus,7
 Writ of mandamus,7
 Writ of mandamus,9
@@ -164,7 +165,7 @@ Writ of mandamus,74
 2026-09,0,5,20,4
 2026-10,2,10,13,10
 2026-11,6,9,19,15
-2026-12,3,7,12,6
+2026-12,3,7,12,7
 `,
   // Months from filing to approval for every spouse approval from August 2026, by most formal step. Any priority date, urgent expedites included.
   esc_same: `most_formal_step,months_waited
@@ -330,6 +331,7 @@ Writ of mandamus,18.1
 Writ of mandamus,18.3
 Writ of mandamus,18.4
 Writ of mandamus,18.6
+Writ of mandamus,18.7
 Writ of mandamus,18.9
 Writ of mandamus,19.1
 Writ of mandamus,19.3
@@ -356,13 +358,13 @@ Writ of mandamus,29.2
 `,
   // August to December 2026 spouse approvals that mentioned each escalation step. People could mention more than one.
   esc_used: `step,approvals_mentioning,of_approvals
-Congressional or Senate inquiry,111,179
-Demand letter,109,179
-Writ of mandamus,42,179
-Expedite request,33,179
-White House inquiry,27,179
-Review request,24,179
-Ombudsman,15,179
+Congressional or Senate inquiry,111,180
+Demand letter,110,180
+Writ of mandamus,43,180
+Expedite request,34,180
+White House inquiry,27,180
+Review request,24,180
+Ombudsman,15,180
 `,
   // 2026 spouse approvals: how long the member had waited when they sent a demand letter (no lawsuit) or filed a writ. Dated cases only.
   esc_wait: `step,waited,approvals
@@ -372,7 +374,7 @@ Demand letter,18 to 20 months,11
 Demand letter,20 months or more,8
 Writ of mandamus,Under 16 months,7
 Writ of mandamus,16 to 18 months,12
-Writ of mandamus,18 to 20 months,8
+Writ of mandamus,18 to 20 months,9
 Writ of mandamus,20 months or more,9
 `,
   // USCIS family-preference (F1 to F4) I-130 petitions received, approved and denied each quarter. Same figures as /data/i130-us.
