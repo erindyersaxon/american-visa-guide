@@ -268,7 +268,7 @@
     // Selective Service: anyone who was a permanent resident at any point between 18 and 26
     const age26 = addYears(dob, 26);
     if (lpr < age26 && age18 <= now) {
-      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must register with ' + link('https://www.sss.gov/register/', 'Selective Service') + '. If you are now 26 or older and did not register, USCIS may ask you to show it was not knowing and wilful, usually with a Status Information Letter from Selective Service. Get advice before filing.']);
+      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must register with ' + link('https://www.sss.gov/register/', 'Selective Service') + '. If you are now 26 or older and did not register, USCIS may ask you to show it was not knowing and willful, usually with a Status Information Letter from Selective Service. Get advice before filing.']);
     }
     // Never two warnings in a row: the first one costs the reader most
     notes.forEach(function (n, i) {
