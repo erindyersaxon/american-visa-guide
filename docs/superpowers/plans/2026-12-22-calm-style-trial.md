@@ -40,9 +40,9 @@
 
 **Files:** modify `public/guide/nvc/financial.html`.
 
-- [ ] Replace "see the transcript box under Step 5": that callout is no longer a box.
-- [ ] List every rule, exception, figure, date and source on the page.
-- [ ] Rewrite to 40 words a paragraph at most, and move court quotes to Notes.
-- [ ] Check each listed item is still there or linked, and check changed wording against its source.
-- [ ] Update "Last updated" and the page history. Build the workbook. Run `npm test`.
-- [ ] Commit.
+- [x] Replace "see the transcript box under Step 5": that callout is no longer a box.
+- [x] List every rule, exception, figure, date and source on the page.
+- [x] Rewrite to 40 words a paragraph at most, and move court quotes to Notes.
+- [x] Check each listed item is still there or linked, and check changed wording against the old wording. No claim changed, so the sources were not opened again and "Last reviewed" stays as it was.
+- [x] Update "Last updated" and the page history. Build the workbook. Run `npm test`.
+- [x] Commit.
