@@ -131,6 +131,43 @@ body.calm :is(#main-content, #main) .map-section { padding: 24px; }
 body.calm :is(#main-content, #main) .map-header-left > :is(h2, h3) { font-size: var(--text-h3); margin: 0 0 12px; }
 body.calm :is(#main-content, #main) :is(.pc-cta, .info-card) > .callout-title { display: block; font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; }
 
+/* Naturalization (loaded with naturalization.css; the English test page has its own <style>) */
+body.calm :is(#main-content, #main) .natz-tool { line-height: 1.6; }
+body.calm :is(#main-content, #main) .natz-tool :is(.content-section, .info-card, .community, .result) :is(p, ul, ol, li):not(.dyk, .source, .natz-soon) { line-height: 1.6; color: var(--color-ink); }
+body.calm :is(#main-content, #main) .natz-tool .content-section { margin-bottom: 64px; }
+body.calm :is(#main-content, #main) .natz-tool .content-section > :is(p, ul, ol):not(.steps),
+body.calm :is(#main-content, #main) .natz-tool.section > :is(p, ul, ol):not(.natz-steps),
+body.calm :is(#main-content, #main) .natz-tool .result > :is(p, ul),
+body.calm :is(#main-content, #main) .natz-tool .info-card > :is(p, ul, ol),
+body.calm :is(#main-content, #main) .checklist-container > .section > :is(p, ul, ol) { margin-bottom: 20px; }
+body.calm :is(#main-content, #main) .natz-tool :is(.content-section, .result, .info-card) > :is(ul, ol):not(.tl, .steps) > li + li { margin-top: 8px; }
+body.calm :is(#main-content, #main) .natz-tool .section-intro { max-width: 66ch; font-size: var(--text-body); padding-bottom: 0; border-bottom: 0; }
+body.calm :is(#main-content, #main) .natz-tool .section-label { margin: 64px 0 8px; }
+body.calm :is(#main-content, #main) .natz-tool .section-label + h2 { margin-top: 0; }
+body.calm :is(#main-content, #main) .natz-tool .info-card { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
+body.calm :is(#main-content, #main) .natz-tool .info-card.warning { padding-left: 24px; border-left: 6px solid var(--color-warn); }
+body.calm :is(#main-content, #main) .natz-tool .info-card .info-card-head { margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
+body.calm :is(#main-content, #main) .natz-tool .info-card h4.info-card-head { font-size: var(--text-body); margin-bottom: 8px; }
+body.calm :is(#main-content, #main) .natz-tool .info-card > :last-child { margin-bottom: 0; }
+body.calm :is(#main-content, #main) :is(.natz-tool table, .natz-tool th, .natz-tool td, .vocab-table, .vocab-table th, .vocab-table td, .natz-tool .tl-what, .natz-tool .tl-note, .natz-tool .res-name, .natz-tool .res-desc, .natz-tool .fc-list li) { font-size: var(--text-body); }
+body.calm :is(#main-content, #main) :is(.source, .source a, .vocab-label, .vocab-sub, .vocab-words span, .downloads .btn, .back-link, .natz-tool .section-label, .natz-tool .natz-soon, .natz-tool .ctrl, .natz-tool .prep-count, .natz-tool .prep-list small, .natz-tool .btn-link, .natz-tool .btn-primary, .natz-tool .btn-known, .natz-tool .btn-review, .natz-tool .calc-error, .natz-tool .result-kicker, .natz-tool .result-sub, .natz-tool .tl-when, .natz-tool .pill, .natz-tool .res-tag, .natz-tool .reviewed, .natz-tool .sources li, .natz-tool .field input[type="date"], .natz-tool .fc-check, .natz-tool .fc-meta, .natz-tool .fc-eyebrow, .natz-tool .fc-hint, .natz-tool .fc-answers li, .natz-tool .fc-uscis, .natz-tool .fc-note, .natz-tool .fc-star, .natz-tool .fc-status, .natz-tool .fc-empty, .natz-tool .fc-list summary) { font-size: var(--text-meta); }
+body.calm :is(#main-content, #main) .natz-tool :is(.steps, .natz-steps) > li::before { font-size: var(--text-meta); }
+body.calm :is(#main-content, #main) .source { color: var(--color-ink-muted); }
+body.calm :is(#main-content, #main) .subtitle { font-size: var(--text-lead); line-height: 1.5; }
+body.calm :is(#main-content, #main) .natz-tool .result-date { font-size: var(--text-h2); }
+body.calm :is(#main-content, #main) .natz-tool :is(.fc-card, .fc-inner) { min-height: 440px; }
+body.calm :is(#main-content, #main) .natz-tool .fc-face { padding: 20px; }
+body.calm :is(#main-content, #main) .natz-tool .fc-answers li { line-height: 1.4; }
+body.calm :is(#main-content, #main) .natz-tool .fc-q { font-size: var(--text-h3); }
+body.calm :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 24px; margin-bottom: 24px; }
+body.calm :is(#main-content, #main) :is(.natz-tool .prep-head, .vocab-card) :is(h2, h3) { margin-top: 0; }
+body.calm :is(#main-content, #main) :is(.natz-tool .res-grid, .vocab-grid) { margin-bottom: 20px; }
+body.calm :is(#main-content, #main) .natz-tool .natz-steps > li { padding-bottom: 40px; }
+body.calm :is(#main-content, #main) .natz-tool .natz-steps h3 { margin: 0 0 8px; }
+@media (max-width: 600px) {
+  body.calm :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 20px; }
+}
+
 /* Dashboard */
 body.calm :is(#main-content, #main) .av {
   --cds-gap-xs: 8px;
@@ -168,6 +205,7 @@ body.calm :is(#main-content, #main) .av svg { --cds-font-size-caption: 0.9375rem
 
 @media print {
   body.calm :is(#main-content, #main) .callout-warn,
+  body.calm :is(#main-content, #main) .natz-tool .info-card.warning,
   body.calm :is(#main-content, #main) .stage-alert,
   body.calm :is(#main-content, #main) .callout-alert { border: 0; border-left: 6px solid #000; }
 }
