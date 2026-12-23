@@ -115,6 +115,22 @@ body.calm :is(#main-content, #main) .callout-warn,
 body.calm :is(#main-content, #main) .callout-alert { padding-left: 24px; border-left: 6px solid var(--color-warn); }
 body.calm :is(#main-content, #main) .callout-alert { border-left-color: var(--color-danger); }
 
+/* Public charge and Life in the USA (loaded with public-charge.css, life.css or
+   tools.css, whose one-declaration classes use !important) */
+body.calm :is(#main-content, #main).guide-article > h2 { padding-bottom: 0; border-bottom: 0; }
+body.calm :is(#main-content, #main).guide-article > :is(p, ul, ol),
+body.calm :is(#main-content, #main) :is(.callout, .pc-cta, .template-details, .info-card) > :is(p, ul, ol) { margin-bottom: 20px; }
+body.calm :is(#main-content, #main) :is(p, ul, ol):is(.lf-m-0, .lf-mb-6px, .lf-mb-8px, .lf-mb-12px) { margin-bottom: 20px !important; }
+body.calm :is(#main-content, #main) :is(.callout, .info-card) > :is(p, ul, ol):last-child { margin-bottom: 0 !important; }
+body.calm :is(#main-content, #main) :is(.callout, .pc-cta, .info-card, .guide-article) > :is(ul, ol) > li + li { margin-top: 8px; }
+body.calm :is(#main-content, #main) :is(.lf-fs-14px, .lf-fs-14px *) { font-size: var(--text-meta) !important; }
+body.calm :is(#main-content, #main) :is(.figure-centred figcaption, .due-tag, .pc-tag, .tl-btn, .tl-shown, .tl-stat-label, .tl-stat-meta, .snap-l, .map-legend-label, .map-source, .state-pick label, .state-pick select, .state-panel, .state-join, .state-none, .state-official, .rank-name, .rank-n, .rank-empty, .rank-more, .chat-region, .chat-join, .people-actions a, .pc-cta__alt, .pc-cell-note, .pc-bar, .pc-bar a, .email-template, .article-table caption, .tool legend, .field label, .field .hint, .field input, .field select, .field textarea, .check, .btn, .output, .stage-prevnext small) { font-size: var(--text-meta); }
+body.calm :is(#main-content, #main) :is(.snap-n, .tl-stat-val) { font-size: var(--text-h3); }
+body.calm :is(#main-content, #main) :is(.data-take, .people-card p, .map-header-left p, .tracker-memo p) { font-size: var(--text-body); }
+body.calm :is(#main-content, #main) .map-section { padding: 24px; }
+body.calm :is(#main-content, #main) .map-header-left > :is(h2, h3) { font-size: var(--text-h3); margin: 0 0 12px; }
+body.calm :is(#main-content, #main) :is(.pc-cta, .info-card) > .callout-title { display: block; font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; }
+
 /* Dashboard */
 body.calm :is(#main-content, #main) .av {
   --cds-gap-xs: 8px;
