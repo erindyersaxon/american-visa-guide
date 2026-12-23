@@ -21,7 +21,7 @@ Read docs/style-guide.md before editing site copy. It is the authority on layout
 
 ## Privacy
 
-- Use "Erin" only. Never put member usernames or personal details on a public page, including in the page source.
+- Use "Erin" only. Never put member usernames or personal details on a public page, including in the page source. One exception, decided by Erin on 23 December 2026: the weekly lists on the homepage show usernames, as the privacy policy says. Don't flag or remove those.
 
 ## Git and deploy
 

@@ -4,7 +4,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test as base, expect } from '@playwright/test';
 import { createRequire } from 'node:module';
-import { chartLabels, clippedText, installHelpers, sidewaysScroll, unfinishedCharts } from './checks.mjs';
+import { chartLabels, clippedText, installHelpers, sidewaysScroll, textSizes, unfinishedCharts } from './checks.mjs';
 import { NOW } from './fixture-data.mjs';
 import { KNOWN_ISSUES, matches } from './known-issues.mjs';
 import { startServer } from './server.mjs';
@@ -43,7 +43,7 @@ for (const path of PAGES) {
     // Charts get 5 seconds to draw. Whatever is unfinished after that is a finding.
     await expect.poll(() => page.evaluate(unfinishedCharts), { timeout: 5000 }).toEqual([]).catch(() => {});
 
-    for (const check of [unfinishedCharts, sidewaysScroll, clippedText, chartLabels]) findings.push(...await page.evaluate(check));
+    for (const check of [unfinishedCharts, sidewaysScroll, clippedText, chartLabels, textSizes]) findings.push(...await page.evaluate(check));
     const axe = await new AxeBuilder({ page }).withTags(WCAG_22_AA).analyze();
     for (const rule of axe.violations) {
       for (const node of rule.nodes) findings.push({ check: `axe:${rule.id}`, where: node.target.flat().join(' '), detail: `${rule.help}: ${node.html.slice(0, node.html.indexOf('>') + 1)}` });

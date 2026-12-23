@@ -210,8 +210,10 @@ test('the page says how far out the pending-to-decisions sum has been', () => {
     const later = quarters[i + Math.round(months / 3)];
     return later?.ir_median_months ? [Math.abs(Number(later.ir_median_months) - months)] : [];
   });
-  const mean = misses.reduce((a, b) => a + b, 0) / misses.length;
-  assert.ok(text(html).includes(`Across ${misses.length} quarters, it was about ${Math.round(mean)} months out on average and ${Math.round(Math.max(...misses))} at worst.`));
+  // Medians only, never averages.
+  const sorted = misses.slice().sort((a, b) => a - b), mid = Math.floor(sorted.length / 2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+  assert.ok(text(html).includes(`Across ${misses.length} quarters, the median miss was about ${Math.round(median)} months and the largest was ${Math.round(Math.max(...misses))}.`));
 });
 
 test('the homepage and the filing guide repeat the same range', () => {

@@ -1,12 +1,14 @@
-// The Calm trial: one stylesheet, two pages, one short list of sizes and gaps.
-// Spec: docs/superpowers/specs/2026-12-22-calm-style-design.md
+// The Calm style: one stylesheet, one short list of sizes and gaps, and the sections
+// that use it so far. Add a section to onCalm when it moves over.
+// Specs: docs/superpowers/specs/2026-12-22-calm-style-design.md (the style) and
+// docs/superpowers/specs/2026-12-23-calm-rollout-design.md (the rollout)
 const { test } = require('node:test');
 const assert = require('node:assert');
 const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const TRIAL = ['data/dashboard.html', 'guide/nvc/financial.html'];
+const onCalm = (f) => f === 'data/dashboard.html' || /^guide(\/|\.html$)/.test(f);
 const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
 const GAPS = [0, 8, 12, 20, 24, 40, 64];
 
@@ -26,8 +28,9 @@ function splitList(sel) {
   return out;
 }
 
-test('only the two trial pages load calm.css, after every other stylesheet', () => {
+test('the sections on Calm, and no others, load calm.css after every other stylesheet', () => {
   const using = [];
+  const versions = new Set();
   for (const f of pages) {
     const html = fs.readFileSync(path.join(PUBLIC, f), 'utf8');
     const sheets = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
@@ -36,9 +39,11 @@ test('only the two trial pages load calm.css, after every other stylesheet', () 
     assert.equal(classed, calm >= 0, `${f}: the calm class and calm.css go together`);
     if (calm < 0) continue;
     using.push(f.split(path.sep).join('/'));
+    versions.add(sheets[calm]);
     assert.equal(calm, sheets.length - 1, `${f}: calm.css loads last`);
   }
-  assert.deepEqual(using.sort(), TRIAL);
+  assert.deepEqual(using.sort(), pages.map((f) => f.split(path.sep).join('/')).filter(onCalm).sort());
+  assert.equal(versions.size, 1, `every page loads the same version: ${[...versions].join(', ')}`);
 });
 
 test('every calm.css rule applies only under body.calm', () => {
@@ -60,4 +65,38 @@ test('calm.css uses only the listed sizes and gaps', () => {
       assert.ok((size ? SIZES : GAPS).includes(Number(n[1])), `${prop}: ${n[0]} is not on the list`);
     }
   }
+});
+
+// Where the div that starts at `from` ends; comments are skipped, not read as tags
+function divEnd(html, from) {
+  let depth = 0;
+  for (const m of html.slice(from).matchAll(/<!--[\s\S]*?-->|<(\/?)div\b[^>]*>/g)) {
+    if (m[1] === undefined) continue;
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return from + m.index + m[0].length;
+  }
+  return html.length;
+}
+
+// What follows position `at`, past any spaces and comments
+function nextTag(html, at) {
+  let rest = html.slice(at).trimStart();
+  while (rest.startsWith('<!--')) rest = rest.slice(rest.indexOf('-->') + 3).trimStart();
+  return rest.slice(0, rest.indexOf('>') + 1);
+}
+
+// The line number of each warning that has another warning straight after it
+function backToBack(html) {
+  return [...html.matchAll(/<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b[^>]*>/g)]
+    .filter((m) => /^<div\b.*\bcallout-(?:warn|alert)\b/.test(nextTag(html, divEnd(html, m.index))))
+    .map((m) => html.slice(0, m.index).split('\n').length);
+}
+
+test('no page on Calm puts two warnings back to back', () => {
+  const box = (kind) => `<div class="callout callout-${kind}"><div>Text</div></div>`;
+  assert.equal(backToBack(`${box('warn')}<!-- x -->\n${box('alert')}`).length, 1);
+  assert.equal(backToBack(`${box('warn')}<p>Text</p>${box('warn')}${box('info')}`).length, 0);
+  const found = pages.filter((f) => onCalm(f.split(path.sep).join('/')))
+    .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((line) => `${f}:${line}`));
+  assert.equal(found.length, 0, `Keep the one that can cost the reader most as a warning\n  ${found.join('\n  ')}`);
 });

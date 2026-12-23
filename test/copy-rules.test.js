@@ -70,7 +70,7 @@ const none = (found, rule) => assert.equal(found.length, 0, `${rule}\n  ${found.
 // A name inside another link (a Discord channel, a source title) cannot hold a second link.
 const outsideLinks = (html) => readText(html, false);
 const TMV = /Track\s+My\s+Visa/g;
-const COMMUNITY_AVERAGE = /\b(?:community|member|members'|our|my) averages?\b|\baverage (?:member|community)\b/gi;
+const COMMUNITY_AVERAGE = /\b(?:community|member|members'|our|my) averages?\b|\baverage (?:member|community)\b|\b(?:DQ|IL|letter|interview)-to-\w+ averages?\b/gi;
 // "Driving licence" is the official name of the UK document, so it stays.
 const UK_SPELLING = /\b(?:colours?|coloured|favours?|favourites?|favourable|behaviours?|organis(?:e|es|ed|ing|ations?)|recognis(?:e|es|ed|ing)|apologis(?:e|es|ed|ing)|(?<!driving )licences?|cheques?|judgement|whilst|enrolment)\b/gi;
 
@@ -92,6 +92,7 @@ test('the copy checks catch bad copy and leave good copy alone', () => {
   assert.equal(finds(page(`<p>${link} says. Track My Visa adds.</p>`), TMV, outsideLinks).length, 1);
   assert.equal(finds(page(`<p>${link}</p>`), TMV, outsideLinks).length, 0);
   assert.equal(finds(page('<p>See community averages.</p>'), COMMUNITY_AVERAGE).length, 1);
+  assert.equal(finds(page('<p>Current DQ-to-IL averages.</p>'), COMMUNITY_AVERAGE).length, 1);
   assert.equal(finds(page('<p>The GAO found an average of 75 days.</p>'), COMMUNITY_AVERAGE).length, 0);
   assert.equal(finds(page('<p>The colour of your licence.</p>'), UK_SPELLING).length, 2);
   assert.equal(finds(page('<!-- colour --><script>"colour"</script><p id="page-history">colour</p><p>color</p>'), UK_SPELLING).length, 0);

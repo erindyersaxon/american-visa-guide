@@ -38,6 +38,25 @@ Say who a page is for near the top when it isn't everyone.
 
 Put styles in a stylesheet, never in a `style` attribute. When only one section uses a component, it goes in that section's stylesheet (`public-charge.css` is the model). Every change to a file in `/css` or `/js` needs a new `?v=` on every page that loads it, because Vercel serves those folders as immutable.
 
+### Sizes and gaps: the Calm style
+
+Erin chose the Calm style on 22 December 2026, and it is moving across the site one section at a time. The guide (`/guide` and every page under it) and `/data/dashboard` use it. Other pages keep the older style until their section moves; the list is `onCalm` in `test/calm.test.js`.
+
+| Use | Phone | From 800px | Weight |
+|---|---|---|---|
+| H1 | 30px | 44px | 700 |
+| H2, large figures | 25px | 32px | 700 |
+| H3, callout titles | 20px | 23px | 700 |
+| Lead paragraph | 20px | 23px | 400 |
+| Body, lists, tables, steps | 18px | 19px | 400 |
+| Dates, captions, notes, labels, menus | 16px | 16px | 400 |
+
+- Use gaps of 8, 12, 20, 24, 40 or 64px only. **(test)**
+- Set sizes and gaps in `public/css/calm.css`, never on a page. Chart lettering and footnote numbers are the exceptions. **(test)**
+- A page on Calm has `calm` in its body class and loads `calm.css` last. **(test)**
+- A heading inside a small panel, such as "Tools for this stage", uses the H3 size with no gap above it.
+- Never put two warnings back to back. **(test)** Keep the one that can cost the reader most as a warning, and make the other `callout-info`. If both only describe something, make both `callout-info`.
+
 ## 3. Headings
 
 - **Sentence case** for every heading, label, button and link text: "Interview letter (IL) received", not "Interview Letter (IL) Received". Proper nouns keep their capitals (H12; GOV.UK style guide, "Headings").
@@ -85,7 +104,9 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 | Warning | `callout callout-warn` | Amber panel | A risk to the case that the reader can avoid |
 | Alert | `callout callout-alert` | Red panel | A change or rule that refuses cases now |
 
-- Start each callout with `<span class="callout-title">`. Title 55 characters at most, body 300 (H1).
+- **On a page in the Calm style** no callout has a panel. Information and good news read as normal text under their title, a warning has a 6px amber rule on the left, and an alert has a red one.
+- On those pages the title is a heading one level under the heading it follows: `<h3 class="callout-title">` in an H2 section, `<h4 class="callout-title">` in an H3 section. A callout before the first H2 keeps `<span class="callout-title">`, so no level is skipped.
+- On other pages, start each callout with `<span class="callout-title">`. On every page: title 55 characters at most, body 300 (H1).
 - Information and good news stay unboxed; only warnings and alerts get a panel (fewer boxes).
 - **Open sections:** no closed accordions and no "Expand all". Fold content in a `<details>` only for source lists, worked examples, templates and page history. A rule the reader must see stays open (page length rule). **(test)**
 
