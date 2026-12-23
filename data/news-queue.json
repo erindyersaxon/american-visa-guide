@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-22T14:29:24.294Z",
+  "lastRun": "2026-12-23T14:12:54.598Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 65,
-      "queued": 1
+      "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 30,
-      "queued": 1
+      "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,17 +52,17 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 4
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-22T14:29:24.294Z",
+      "lastOk": "2026-12-23T14:12:54.598Z",
       "fetched": 30,
       "queued": 0
     }
@@ -84,6 +84,54 @@
       ],
       "score": 4,
       "foundAt": "2026-12-22T14:29:24.294Z"
+    },
+    {
+      "id": "07b4fac210",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-22",
+      "title": "New York v. DHS: BRIEF re: 101 MOTION for Summary Judgment . /Brief of Amici Curiae National Housing Law Project, Colorado Center on Law and Policy,…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-126",
+      "summary": "BRIEF re: 101 MOTION for Summary Judgment . /Brief of Amici Curiae National Housing Law Project, Colorado Center on Law and Policy, Grassroots Impact, Housing Justice Center, Impact for Equity, Maryland Legal Aid, National Homeless Law Center, and Public Justice Center in Support of Plaintiffs. Document filed by Colorado Center on Law and Policy, Grassroots Impact, Housing Justice Center, Impact f",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-23T14:12:54.598Z"
+    },
+    {
+      "id": "53516c8e04",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-22",
+      "title": "New York v. DHS: MEMORANDUM OF LAW in Support re: 101 MOTION for Summary Judgment . (Amicus Brief). Document filed by The Center for Public…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-124",
+      "summary": "MEMORANDUM OF LAW in Support re: 101 MOTION for Summary Judgment . (Amicus Brief). Document filed by The Center for Public Representation, Justice in Aging, Judge David L. Bazelon Center for Mental Health Law, Legal Council for Health Justice, National Council on Independent Living, American Association of People with Disabilities..(Winters, Daniel) (Entered: 12/22/2026) Document: https://ecf.nysd",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-23T14:12:54.598Z"
+    },
+    {
+      "id": "85a9fe5d90",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-22",
+      "title": "New York v. DHS: MEMORANDUM OF LAW in Support re: 101 MOTION for Summary Judgment . . Document filed by AiArthritis, Blood Cancer United, Cancer Nation,…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-123",
+      "summary": "MEMORANDUM OF LAW in Support re: 101 MOTION for Summary Judgment . . Document filed by AiArthritis, Blood Cancer United, Cancer Nation, the American Diabetes Association, the Legal Action Center, the Muscular Dystrophy Association,, the National Patient Advocate Foundation..(Morgenstern, Saul) (Entered: 12/22/2026) Document: https://ecf.nysd.uscourts.gov/doc1/127040992712?caseid=672664",
+      "matched": [
+        "memorandum"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-23T14:12:54.598Z"
     },
     {
       "id": "05bc569d6c",
@@ -133,6 +181,22 @@
         }
       ],
       "decidedAt": "2026-12-22T15:34:58.313Z"
+    },
+    {
+      "id": "6a606d0473",
+      "status": "pending",
+      "source": "docket-ny-dhs-sdny",
+      "sourceName": "State of New York v. DHS (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-21",
+      "title": "New York v. DHS: ORDER granting 106 Motion to File Amicus Brief; granting 110 Motion to File Amicus Brief; granting 114 Motion to File Amicus Brief;…",
+      "url": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/?order_by=desc#entry-121",
+      "summary": "ORDER granting 106 Motion to File Amicus Brief; granting 110 Motion to File Amicus Brief; granting 114 Motion to File Amicus Brief; granting 115 Motion to File Amicus Brief; granting 118 Motion to File Amicus Brief The Court is in receipt of requests for leave to file amicus curiae briefs, with the consent of the parties, by: The American Civil Liberties Union, New York Civil Liberties Union, Impa",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-23T14:12:54.598Z"
     },
     {
       "id": "20f6d57ab9",
