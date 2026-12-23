@@ -268,10 +268,12 @@
     // Selective Service: anyone who was a permanent resident at any point between 18 and 26
     const age26 = addYears(dob, 26);
     if (lpr < age26 && age18 <= now) {
-      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must register with ' + link('https://www.sss.gov/register/', 'Selective Service') + '. If you are now 26 or older and did not register, USCIS may ask you to show it was not knowing and wilful, usually with a Status Information Letter from Selective Service. Get advice before filing.']);
+      notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must register with ' + link('https://www.sss.gov/register/', 'Selective Service') + '. If you are now 26 or older and did not register, USCIS may ask you to show it was not knowing and willful, usually with a Status Information Letter from Selective Service. Get advice before filing.']);
     }
-    notes.forEach(function (n) {
-      html += '<div class="info-card ' + n[0] + '"><div class="info-card-head">' + n[1] + '</div><p>' + n[2] + '</p></div>';
+    // Never two warnings in a row: the first one costs the reader most
+    notes.forEach(function (n, i) {
+      const kind = n[0] === 'warning' && i && notes[i - 1][0] === 'warning' ? '' : n[0];
+      html += '<div class="info-card ' + kind + '"><h3 class="info-card-head">' + n[1] + '</h3><p>' + n[2] + '</p></div>';
     });
 
     // Forms and fees
@@ -289,7 +291,7 @@
     html += row('N-336', 'Request a hearing if the N-400 is denied. File within 30 days of the decision, or 33 days if USCIS mailed it', 'if',
       money(FEES.n336Online) + ' online<br>' + money(FEES.n336Paper) + ' paper', 'https://www.uscis.gov/n-336');
     html += '</tbody></table></div>';
-    html += '<p style="font-size:14px;color:var(--muted);">Fees from the ' + link('https://www.uscis.gov/g-1055', 'USCIS fee schedule (G-1055)') + '. Biometrics are included in the N-400 fee. Check the ' + link('https://www.uscis.gov/feecalculator', 'USCIS fee calculator') + ' on the day you file.</p>';
+    html += '<p class="source">Fees from the ' + link('https://www.uscis.gov/g-1055', 'USCIS fee schedule (G-1055)') + '. Biometrics are included in the N-400 fee. Check the ' + link('https://www.uscis.gov/feecalculator', 'USCIS fee calculator') + ' on the day you file.</p>';
 
     // Documents
     html += '<h3>Documents</h3>';
@@ -313,7 +315,7 @@
     html += '</ul>';
     html += '<p><strong>Bring to the interview:</strong> your appointment notice, green card, state-issued ID, every passport and travel document you have used since becoming a resident, and the originals of everything you sent in' + (path === '3' ? ', plus your spouse\'s proof of citizenship and the marriage evidence above' : '') + '.</p>';
     html += '<p>Upload only the documents that apply to you. The N-400 instructions list further evidence for other bases of eligibility not covered here: military service (INA 328 and 329), spouses of US citizens employed abroad (INA 319(b)), and VAWA self-petitioners.</p>';
-    html += '<p style="font-size:14px;color:var(--muted);">Source: ' + link('https://www.uscis.gov/n-400', 'Form N-400 instructions and Document Checklist (M-477)') + '.</p>';
+    html += '<p class="source">Source: ' + link('https://www.uscis.gov/n-400', 'Form N-400 instructions and Document Checklist (M-477)') + '.</p>';
 
     render(html);
   }
@@ -327,7 +329,7 @@
       row('N-600', 'Certificate of Citizenship. Optional: it proves citizenship but does not grant it', 'if', money(FEES.n600Online) + ' online<br>' + money(FEES.n600Paper) + ' paper', 'https://www.uscis.gov/n-600') +
       row('DS-11', 'US passport application, using the green card, foreign passport and the parent\'s proof of citizenship', 'if', 'See State Department fees', 'https://travel.state.gov/content/travel/en/passports/need-passport/under-16.html') +
       '</tbody></table></div>' +
-      '<p style="font-size:14px;color:var(--muted);">Sources: ' + link('https://www.uscis.gov/policy-manual/volume-12-part-h-chapter-4', 'USCIS Policy Manual Vol. 12 Part H Ch. 4') + '; ' + link('https://www.uscis.gov/policy-manual/volume-12-part-h-chapter-2', 'Ch. 2: Definition of Child') + '; ' + link('https://www.uscis.gov/g-1055', 'USCIS fee schedule (G-1055)') + '.</p>';
+      '<p class="source">Sources: ' + link('https://www.uscis.gov/policy-manual/volume-12-part-h-chapter-4', 'USCIS Policy Manual Vol. 12 Part H Ch. 4') + '; ' + link('https://www.uscis.gov/policy-manual/volume-12-part-h-chapter-2', 'Ch. 2: Definition of Child') + '; ' + link('https://www.uscis.gov/g-1055', 'USCIS fee schedule (G-1055)') + '.</p>';
   }
 
   function tlItem(done, when, what, note) {

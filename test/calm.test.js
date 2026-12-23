@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const onCalm = (f) => f === 'data/dashboard.html' || /^(guide|public-charge|life)(\/|\.html$)/.test(f);
+const onCalm = (f) => f === 'data/dashboard.html' || /^(guide|public-charge|life|naturalization)(\/|\.html$)/.test(f);
 const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
 const GAPS = [0, 8, 12, 20, 24, 40, 64];
 
@@ -87,8 +87,8 @@ function nextTag(html, at) {
 
 // The line number of each warning that has another warning straight after it
 function backToBack(html) {
-  return [...html.matchAll(/<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b[^>]*>/g)]
-    .filter((m) => /^<div\b.*\bcallout-(?:warn|alert)\b/.test(nextTag(html, divEnd(html, m.index))))
+  return [...html.matchAll(/<div\b[^>]*class="[^"]*\b(?:callout-(?:warn|alert)|info-card warning)\b[^>]*>/g)]
+    .filter((m) => /^<div\b.*\b(?:callout-(?:warn|alert)|info-card warning)\b/.test(nextTag(html, divEnd(html, m.index))))
     .map((m) => html.slice(0, m.index).split('\n').length);
 }
 
@@ -96,6 +96,8 @@ test('no page on Calm puts two warnings back to back', () => {
   const box = (kind) => `<div class="callout callout-${kind}"><div>Text</div></div>`;
   assert.equal(backToBack(`${box('warn')}<!-- x -->\n${box('alert')}`).length, 1);
   assert.equal(backToBack(`${box('warn')}<p>Text</p>${box('warn')}${box('info')}`).length, 0);
+  const card = '<div class="info-card warning"><p>Text</p></div>';
+  assert.equal(backToBack(card + box('warn')).length, 1);
   const found = pages.filter((f) => onCalm(f.split(path.sep).join('/')))
     .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((line) => `${f}:${line}`));
   assert.equal(found.length, 0, `Keep the one that can cost the reader most as a warning\n  ${found.join('\n  ')}`);
