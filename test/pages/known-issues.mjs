@@ -10,33 +10,6 @@
 // Keep `where` narrow, so a second problem of the same kind still fails.
 // When a run says an entry was not found, check it is fixed and delete it.
 
-// Cards on /tools whose hidden label ("Master workbook: View workbook") replaces the
-// text on the card. One line each, so a new card with the same fault fails.
-const TOOL_CARDS = [
-  '/tools/master-checklist',
-  '/tools/workbook',
-  '/tools/checklist-i130',
-  '/tools/relationship-evidence',
-  '/tools/relationship-evidence/example',
-  '/tools/case-data-reader',
-  '/guide/delayed-i130',
-  '/tools/checklist-nvc',
-  '/tools/i864-household',
-  '/tools/worksheet-i864',
-  '/tools/worksheet-ds260',
-  '/tools/checklist-medical',
-  '/tools/checklist-binder',
-  '/tools/checklist-interview',
-  '/tools/interview-day-sheet',
-  '/public-charge/statement',
-  '/public-charge/template#template',
-  '/guide/interview/questions#questions',
-  '/tools/interview-dates',
-  '/tools/interview-emails',
-  '/tools/green-sheet',
-  '/tools/history-worksheet',
-];
-
 // A label drawn past the edge of its chart, into the space beside it. All are still
 // readable today; they would be cut off, or run into other text, in a tighter layout.
 const pastEdge = (page, width, draw, label, reason) => ({ page, width, check: 'clipped-label', where: `[data-draw="${draw}"]: "${label}`, reason });
@@ -55,8 +28,6 @@ export const KNOWN_ISSUES = [
     reason: 'The "News by date" list cuts long headlines to two lines on purpose. The full headline is in the main list.' },
   { page: '/news', width: 'phone', check: 'axe:label-content-name-mismatch', where: ' data-month="',
     reason: 'The month links show "Dec" but are named "December 2026", so a voice command using the visible word may not match.' },
-  ...TOOL_CARDS.map((href) => ({ page: '/tools', check: 'axe:label-content-name-mismatch', where: `<a href="${href}" class="tool-card-link"`,
-    reason: 'The hidden label leaves out the description shown on the card, so screen readers never read it and voice commands using it may fail.' })),
 ];
 
 export const matches = (issue, page, width, finding) => issue.page === page && (!issue.width || issue.width === width)
