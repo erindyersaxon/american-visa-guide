@@ -118,6 +118,10 @@
           "text": "About 36,775 of roughly 44,274 pause refusals were still waiting on 20 December. Officers decided about 570 a week after 3 December; finishing by 19 March 2027 would take about 2,900 a week. This is my arithmetic from the government's figures, not the court's."
         },
         {
+          "label": "The date may not hold",
+          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The court's docket showed no ruling on 23 December 2026."
+        },
+        {
           "label": "What the counts leave out",
           "text": "\"Approved for issuance\" does not mean the visa has printed. \"Refused\" includes 221(g) refusals for missing documents, updated medicals or extra vetting. The report gives worldwide totals only, with no London figure."
         },
@@ -138,6 +142,10 @@
         {
           "label": "Order moving the next report to 4 January 2027 (ECF 169, 22 December 2026)",
           "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-169"
+        },
+        {
+          "label": "Government's motion to the Second Circuit (ECF 62, 18 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.62.0.pdf"
         },
         {
           "label": "Declaration with the 3 December counts (ECF 147-1)",
@@ -344,6 +352,10 @@
           "text": "In October the Second Circuit paused the part of the judgment that set aside individual refusals, but left the vacatur of the policy in force. The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed. With the policy gone, the Department has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
         },
         {
+          "label": "The date may not hold",
+          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The court's docket showed no ruling on 23 December 2026."
+        },
+        {
           "label": "What the court refused",
           "text": "The plaintiffs asked the court to make officers decide these cases under the procedures in place before the public charge overhaul. The judge said no: that would intrude on consular decisions and go beyond the August judgment while the appeal is pending. Officers can use the public charge worksheet and new training on these cases."
         },
@@ -360,6 +372,10 @@
         {
           "label": "Opinion and Order (ECF 150, 9 December 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf"
+        },
+        {
+          "label": "Government's motion to the Second Circuit (ECF 62, 18 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.62.0.pdf"
         },
         {
           "label": "CLINIC v. Rubio docket",
