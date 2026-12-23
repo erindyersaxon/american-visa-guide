@@ -66,3 +66,29 @@ test('calm.css uses only the listed sizes and gaps', () => {
     }
   }
 });
+
+// Where the div that starts at `from` ends
+function divEnd(html, from) {
+  let depth = 0;
+  for (const m of html.slice(from).matchAll(/<(\/?)div\b[^>]*>/g)) {
+    depth += m[1] ? -1 : 1;
+    if (depth === 0) return from + m.index + m[0].length;
+  }
+  return html.length;
+}
+
+function backToBack(raw) {
+  const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+  return [...html.matchAll(/<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b[^>]*>/g)]
+    .filter((m) => /^\s*<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b/.test(html.slice(divEnd(html, m.index))))
+    .map((m) => html.slice(m.index + m[0].length).replace(/<[^>]+>/g, '').trim().split('\n')[0].slice(0, 60));
+}
+
+test('no page on Calm puts two warnings back to back', () => {
+  const box = (kind) => `<div class="callout callout-${kind}"><div>Text</div></div>`;
+  assert.equal(backToBack(`${box('warn')}<!-- x -->\n${box('alert')}`).length, 1);
+  assert.equal(backToBack(`${box('warn')}<p>Text</p>${box('warn')}${box('info')}`).length, 0);
+  const found = pages.filter((f) => onCalm(f.split(path.sep).join('/')))
+    .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((t) => `${f}: "${t}"`));
+  assert.equal(found.length, 0, `Keep the one that can cost the reader most as a warning\n  ${found.join('\n  ')}`);
+});

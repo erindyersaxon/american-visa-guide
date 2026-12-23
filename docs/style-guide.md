@@ -55,7 +55,7 @@ Erin chose the Calm style on 22 December 2026, and it is moving across the site 
 - Set sizes and gaps in `public/css/calm.css`, never on a page. Chart lettering and footnote numbers are the exceptions. **(test)**
 - A page on Calm has `calm` in its body class and loads `calm.css` last. **(test)**
 - A heading inside a small panel, such as "Tools for this stage", uses the H3 size with no gap above it.
-- Try not to put two warnings back to back.
+- Never put two warnings back to back. **(test)** Keep the one that can cost the reader most as a warning, and make the other `callout-info`. If both only describe something, make both `callout-info`.
 
 ## 3. Headings
 
