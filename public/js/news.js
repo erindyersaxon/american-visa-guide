@@ -66,7 +66,7 @@
         },
         {
           "label": "The next report",
-          "text": "The Department says holiday schedules at embassies may lower the next counts. On 19 December both sides asked the judge to start the weekly reports on 4 January 2027 instead (ECF 167). I found no ruling on that request as of 22 December, so the next report may not come until then."
+          "text": "The Department says holiday schedules at embassies may lower the next counts. On 19 December 2026 both sides asked the judge for more time (ECF 167). The judge granted it on 22 December 2026, so the next report is due on 4 January 2027 (ECF 169)."
         }
       ],
       "sources": [
@@ -77,6 +77,10 @@
         {
           "label": "Joint request to move the reporting date (ECF 167, 19 December 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.167.0.pdf"
+        },
+        {
+          "label": "Order moving the next report to 4 January 2027 (ECF 169, 22 December 2026)",
+          "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-169"
         },
         {
           "label": "Declaration with the 3 December counts (ECF 147-1)",
