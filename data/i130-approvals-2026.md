@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026-totals.csv` holds totals from 578 I-130 approvals that members posted in the
-[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 to 21 Dec 2026, read and coded by hand by
-American Visa Guide on 4, 9, 12, 13, 15, 17, 21 and 22 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
+`i130-approvals-2026-totals.csv` holds totals from 579 I-130 approvals that members posted in the
+[Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 to 23 Dec 2026, read and coded by hand by
+American Visa Guide on 4, 9, 12, 13, 15, 17, 21, 22 and 23 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
 
 The rows behind these totals are private. They hold no usernames.
 
@@ -59,6 +59,7 @@ escalation if the post says so or its dates show it.
 
 ## Changes
 
+- 23 Dec 2026: added 1 spouse approval posted in December. /data/escalations was updated to match.
 - 22 Dec 2026: added how long spouse petitioners had waited when they escalated: 76 dated demand letters and 36 dated writs, by band and by filing period, and the days to approval before and after 18 months. No other totals changed.
 - 22 Dec 2026: added how the petitioner interview rates on /data/escalations were counted. No totals changed.
 - 22 Dec 2026: added 1 spouse approval posted in December. /data/escalations was updated to match.
