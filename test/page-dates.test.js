@@ -71,3 +71,17 @@ test('every page history is one closed fold', () => {
     assert.doesNotMatch(html, /<p\b[^>]*>\s*Page history:/, `${rel} has a history outside the fold`);
   }
 });
+
+// One paragraph for each dated entry. A date inside a citation, such as
+// "(D.D.C. 7 December 2026)", is not an entry.
+const ENTRY = /[.!?)>\u201d;]\s+(?:(?:Later on|Updated|On|Also on|Corrected|Reviewed|Reviewed again|Earlier on|Added) )?\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December) 20\d\d\b/;
+test('each dated entry in a page history has its own line', () => {
+  for (const f of walk(PUB)) {
+    const fold = fs.readFileSync(f, 'utf8').match(/<details class="page-history[\s\S]*?<\/details>/);
+    if (!fold) continue;
+    for (const [, body] of fold[0].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+      const hit = body.replace(/\([^)]*\)/g, '()').match(ENTRY);
+      assert.equal(hit, null, `${path.relative(PUB, f)}: "${hit && hit[0]}" starts a second entry in one paragraph`);
+    }
+  }
+});
