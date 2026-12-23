@@ -20,3 +20,7 @@ fingerprints.private.json
 
 # Coded member posts, one row per member: only the totals are public
 data/private/
+
+# External link check: lychee's cache and report
+.lycheecache
+lychee-report.json

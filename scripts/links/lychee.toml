@@ -1,0 +1,65 @@
+# Settings for the weekly external link check (.github/workflows/link-check.yml).
+# The files to read are listed in that workflow. Written for lychee v0.24.2.
+
+# --- What to check -----------------------------------------------------------
+
+# Links inside the site ("/guide", "#sources") become full addresses here, so
+# the first exclude rule skips them. npm test already checks those.
+base_url = "https://www.americanvisaguide.com"
+
+# Web links only. This leaves out mailto: and tel: links.
+scheme = ["https", "http"]
+include_mail = false
+exclude_loopback = true
+
+exclude = [
+  # The site itself
+  '^https?://(www\.)?americanvisaguide\.com',
+  # Fonts, analytics and the Ko-fi widget script
+  '^https?://fonts\.(googleapis|gstatic)\.com',
+  '^https?://([^/]+\.)?(clarity\.ms|google-analytics\.com|googletagmanager\.com)',
+  '^https?://storage\.ko-fi\.com',
+  # Addresses that are names, not pages a reader opens
+  '^https?://(www\.)?schema\.org',
+  '^http://www\.w3\.org/',
+  # USCIS account addresses the case reader finishes with a receipt number.
+  # They only work when signed in.
+  '^https://my\.uscis\.gov/(account/case-service|secure-messaging)/api/',
+]
+
+# Built at deploy time, so it can exist on a laptop but holds no new links.
+exclude_path = ['(^|/)pagefind/']
+
+# JS and JSON files write links as href=\"...\". This removes the backslashes,
+# which lychee would otherwise read as part of the address.
+preprocess = { command = "scripts/links/unescape.sh" }
+
+# --- Be polite ---------------------------------------------------------------
+
+# One request at a time to each site, two seconds apart.
+host_concurrency = 1
+host_request_interval = "2s"
+max_concurrency = 8
+
+timeout = 30
+max_retries = 2
+retry_wait_time = 10
+max_redirects = 10
+
+# Says what it is. A site that refuses it goes on the "manual look" list; do
+# not swap in a browser's user agent to get past a block.
+user_agent = "Mozilla/5.0 (compatible; lychee link checker)"
+
+# Working links are remembered for three days, so a second run by hand does not
+# ask every site again. The weekly run always checks afresh.
+cache = true
+max_cache_age = "3d"
+
+# --- Result ------------------------------------------------------------------
+
+# 403 and 429 are not accepted, so they reach the "manual look" list.
+accept = ["200..=299"]
+
+# "info" makes the report include redirects, which the summary needs.
+verbose = "info"
+no_progress = true
