@@ -85,3 +85,18 @@ test('each dated entry in a page history has its own line', () => {
     }
   }
 });
+
+test('page history entries run newest first', () => {
+  for (const f of walk(PUB)) {
+    const fold = fs.readFileSync(f, 'utf8').match(/<details class="page-history[\s\S]*?<\/details>/);
+    if (!fold) continue;
+    let last = Infinity;
+    for (const [, body] of fold[0].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)) {
+      const day = body.replace(/<[^>]+>/g, '').slice(0, 70).match(/\d{1,2} [A-Z][a-z]+ 20\d\d/);
+      if (!day) continue; // a subheading, such as "Earlier changes to the overview"
+      const time = Date.parse(`${day[0]} UTC`);
+      assert.ok(time <= last, `${path.relative(PUB, f)}: the entry for ${day[0]} sits under an older one`);
+      last = time;
+    }
+  }
+});
