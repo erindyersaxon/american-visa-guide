@@ -127,6 +127,7 @@ Every content page shows its dates straight after the H1, in the `article-header
 - **Last reviewed:** the date you checked the page against its sources. Change it only after that check.
 - **Last updated:** the date the content last changed. A wording change moves it; a fix to a wrong fact also goes in the corrections log.
 - **What changed:** optional. If present, it points at `id="page-history"`. **(test)**
+- **Page history:** one closed `<details class="page-history" id="page-history">` near the foot of the page, with the summary "Page history". Newest entry first. `nav.js` opens it when a reader follows "What changed". **(test)**
 - Both dates use `<time datetime>`, and the reviewed date is on or before the updated date. **(test)**
 - The line ends with `<span aria-hidden="true">·</span> General information, not legal advice`. Every page with a page-dates line carries it, so the disclaimer sits under the H1 and adds no notice above it. **(test)**
 

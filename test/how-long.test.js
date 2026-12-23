@@ -137,7 +137,7 @@ test('the wording does not contradict the numbers', () => {
   assert.ok(t.includes('it needs every phase to go at its faster figure'));
   assert.doesNotMatch(t, /filings ahead/);
   // Erin chose the 28 to 42 month headline on 2026-12-19. The 42 is not a ceiling.
-  assert.doesNotMatch(t.slice(0, t.indexOf('Page history:')), /up to about 42/);
+  assert.doesNotMatch(t.slice(0, t.lastIndexOf('Page history')), /up to about 42/);
   assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
   assert.ok(t.includes('27.5 months for 8 in 10 cases'));
 });

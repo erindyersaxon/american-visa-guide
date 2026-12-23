@@ -340,4 +340,18 @@
     s.defer = true;
     document.head.appendChild(s);
   }
+
+  /* The page history at the foot of a page is folded. Open it for a link that
+     points at it, such as "What changed" under the title. A second click on
+     the same link sends no hashchange, so listen for the click as well. */
+  const openHistory = (hash) => {
+    const el = /history$/.test(hash) && document.getElementById(hash.slice(1));
+    if (el && el.matches('details.page-history')) el.open = true;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openHistory(a.hash);
+  });
+  window.addEventListener('hashchange', () => openHistory(location.hash));
+  openHistory(location.hash);
 })();

@@ -76,7 +76,7 @@ holdsRule('(e) no closed accordions or Expand all outside tools',
 // method note. A rule the reader must see stays open. T10 opened the rest.
 const FOLD_KINDS = [
   ['sources', (a) => /class="sources"/.test(a)],
-  ['page history', (a, s) => /id="(?:page|overview)-history"/.test(a) || /^What changed/.test(s)],
+  ['page history', (a, s) => /class="page-history/.test(a) && s === 'Page history'],
   ['source list', (a, s) => /^Published authorities/.test(s)],
   ['template', (a) => /id="template-[a-z]+"/.test(a)],
   ['worked example', (a) => /id="(?:london-account|timeline)"/.test(a)],
@@ -127,7 +127,7 @@ const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|exp
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
     .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
-    .replace(/<details\b[^>]*id="(?:page-history|overview-history|template-[a-z]+)"[\s\S]*?<\/details>/g, '');
+    .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);
