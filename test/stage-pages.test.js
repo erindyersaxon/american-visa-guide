@@ -51,7 +51,7 @@ for (const page of PAGES) {
   });
 }
 
-// /css is served immutable: every page must ask for the same build of each stylesheet.
+// Browsers keep /css files by address: every page must ask for the same build of each stylesheet.
 test('stage pages share one version of each stylesheet', () => {
   for (const file of ['guide-article.css', 'stage.css']) {
     const versions = new Set(PAGES.map(p => version(fs.readFileSync(path.join(PUBLIC, p), 'utf8'), file)));
