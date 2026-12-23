@@ -67,21 +67,23 @@ test('calm.css uses only the listed sizes and gaps', () => {
   }
 });
 
-// Where the div that starts at `from` ends
+// Where the div that starts at `from` ends; comments are skipped, not read as tags
 function divEnd(html, from) {
   let depth = 0;
-  for (const m of html.slice(from).matchAll(/<(\/?)div\b[^>]*>/g)) {
+  for (const m of html.slice(from).matchAll(/<!--[\s\S]*?-->|<(\/?)div\b[^>]*>/g)) {
+    if (m[1] === undefined) continue;
     depth += m[1] ? -1 : 1;
     if (depth === 0) return from + m.index + m[0].length;
   }
   return html.length;
 }
 
-function backToBack(raw) {
-  const html = raw.replace(/<!--[\s\S]*?-->/g, '');
+// The line number of each warning that has another warning straight after it
+function backToBack(html) {
+  const next = /^(?:\s|<!--[\s\S]*?-->)*<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b/;
   return [...html.matchAll(/<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b[^>]*>/g)]
-    .filter((m) => /^\s*<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b/.test(html.slice(divEnd(html, m.index))))
-    .map((m) => html.slice(m.index + m[0].length).replace(/<[^>]+>/g, '').trim().split('\n')[0].slice(0, 60));
+    .filter((m) => next.test(html.slice(divEnd(html, m.index))))
+    .map((m) => html.slice(0, m.index).split('\n').length);
 }
 
 test('no page on Calm puts two warnings back to back', () => {
@@ -89,6 +91,6 @@ test('no page on Calm puts two warnings back to back', () => {
   assert.equal(backToBack(`${box('warn')}<!-- x -->\n${box('alert')}`).length, 1);
   assert.equal(backToBack(`${box('warn')}<p>Text</p>${box('warn')}${box('info')}`).length, 0);
   const found = pages.filter((f) => onCalm(f.split(path.sep).join('/')))
-    .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((t) => `${f}: "${t}"`));
+    .flatMap((f) => backToBack(fs.readFileSync(path.join(PUBLIC, f), 'utf8')).map((line) => `${f}:${line}`));
   assert.equal(found.length, 0, `Keep the one that can cost the reader most as a warning\n  ${found.join('\n  ')}`);
 });
