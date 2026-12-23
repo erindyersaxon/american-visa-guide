@@ -62,7 +62,7 @@
         },
         {
           "label": "A new declaration",
-          "text": "You declare your status under penalty of perjury. The rule says the IRS has developed a new Schedule 3-A to file with Form 1040 for this."
+          "text": "You declare your status under penalty of perjury. The IRS has posted a draft of the new form for this, Schedule 3-A, which you attach to Form 1040 if you claim the refundable part of any of the four credits. Do not file the draft; wait for the final version."
         },
         {
           "label": "What the rule leaves alone",
@@ -70,13 +70,21 @@
         },
         {
           "label": "The five-year wait",
-          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I searched the rule's text and found no mention of that law or of a five-year wait. The IRS does not address the question directly, so ask a tax professional if you are in your first five years."
+          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I found no mention of that law or of a five-year wait in the rule. The IRS's draft 2026 Form 1040 instructions (24 November 2026, page 122) list permanent residents as generally eligible and give no waiting period. The draft can change, so check the final instructions before you file."
         }
       ],
       "sources": [
         {
           "label": "Final rule, public inspection copy (Federal Register document 2026-26208, PDF)",
           "url": "https://public-inspection.federalregister.gov/2026-26208.pdf"
+        },
+        {
+          "label": "Draft Schedule 3-A for 2026 (IRS, PDF)",
+          "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf"
+        },
+        {
+          "label": "Draft 2026 Form 1040 instructions, pages 122 to 124 (IRS, PDF)",
+          "url": "https://www.irs.gov/pub/irs-dft/i1040gi--dft.pdf"
         },
         {
           "label": "8 U.S.C. 1641: who is a \"qualified alien\"",
