@@ -114,6 +114,19 @@ test('a redirect to a homepage or an error page needs a look; others do not', as
   assert.equal(suspectRedirect('https://x.gov/a', 'https://x.gov/terrors-of-tax'), null);
 });
 
+test('a redirect to a block page counts as a refusal, not a suspect', async () => {
+  const { sortLinks } = await load();
+  const to = (origin, url) => ({ origin, redirects: [{ url, code: 302 }] });
+  const { suspect, manual } = await sortLinks(report({
+    redirect_map: { 'a.html': [
+      to('https://www.ecfr.gov/current/title-8/section-103.2', 'https://unblock.federalregister.gov/'),
+      to('https://x.gov/forms/a', 'https://x.gov/'),
+    ] },
+  }));
+  assert.deepEqual(manual.map((l) => l.url), ['https://www.ecfr.gov/current/title-8/section-103.2']);
+  assert.deepEqual(suspect.map((l) => l.url), ['https://x.gov/forms/a']);
+});
+
 test('a check that did not work is reported as a fault, not as a clean result', async () => {
   const { faultIn, sortLinks, toMarkdown } = await load();
   assert.equal(faultIn(report(), 0), null);
