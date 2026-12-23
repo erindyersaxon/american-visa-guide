@@ -1083,7 +1083,7 @@ dash.draw('office', (el) => {
 // ---------- Family visas ----------
 dash.draw('london', (el) => {
   const r = AV.ready(el, ['london_monthly', 'london_median']); if (!r) return;
-  const {f, y} = AV.stack(el, r[0], {key: 'month', xfmt: k => AV.fMonS(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)), tipTotal: true, rm: 70,
+  const {f, y} = AV.stack(el, r[0], {key: 'month', xfmt: k => AV.fMonS(AV.mon(k)), tipHead: d => AV.fMon(AV.mon(d.k)), tipTotal: true, rm: 96,
     keys: [{field: 'ir1', name: 'IR1', color: AV.C('official')}, {field: 'cr1', name: 'CR1', color: AV.C('official2')}],
     aria: 'IR1 and CR1 visas issued at the US Embassy London each month'});
   const m = r[1];
@@ -1259,11 +1259,25 @@ dash.draw('states', (el) => {
   const { state, draws, listeners } = window.dashInternal;
   const widths = new WeakMap();
 
+  // The first and last axis labels are centered on their ticks, so half of one
+  // can sit past the edge of the drawing. Move it back inside. Set x, since a
+  // page can switch transforms off for readers who ask for less motion.
+  function keepInside(el) {
+    el.querySelectorAll(':scope > svg').forEach(svg => {
+      const s = svg.getBoundingClientRect();
+      svg.querySelectorAll('.av-tick').forEach(t => {
+        const r = t.getBoundingClientRect();
+        const by = r.left < s.left ? s.left - r.left : r.right > s.right ? s.right - r.right : 0;
+        if (r.width && by) t.setAttribute('x', (+t.getAttribute('x') || 0) + by);
+      });
+    });
+  }
   function drawOne(el) {
     const fn = draws.get(el.dataset.draw);
     if (!fn) return;
     try {
       fn(el);
+      keepInside(el);
       // data-aria: a page's own description of the chart, in the words of
       // its prose, in place of the renderer's generic one.
       const svg = el.dataset.aria && el.querySelector(':scope > svg');
