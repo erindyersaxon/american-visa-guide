@@ -60,11 +60,13 @@
     "d-results",
     "medical",
     "rules",
+    "page-history",
     "footer-placeholder"
   ],
   "tools/interview-day-sheet.html": [
     "nav-placeholder",
     "main",
+    "page-history",
     "footer-placeholder"
   ],
   "tools/interview-emails.html": [
@@ -79,6 +81,7 @@
     "upload",
     "statement",
     "221g",
+    "page-history",
     "footer-placeholder"
   ],
   "guide/delayed-i130/mandamus.html": [

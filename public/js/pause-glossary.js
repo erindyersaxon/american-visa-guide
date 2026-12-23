@@ -12,7 +12,7 @@
     {
       term: 'Interview cancellations',
       what: 'London immigrant visa interviews booked for September 2026 were canceled so officers could take the new public charge training. Same-day document checks were canceled with them.',
-      status: 'Mostly rebooked. London has emailed new dates since October 2026, and members reported it still working through them on 26 November 2026. Not a refusal. On 7 December 2026, a member reported the first new interview letter since July.',
+      status: 'Mostly rebooked. London has emailed new dates since October 2026, and members reported it still working through them on 26 November 2026. Not a refusal. On 7 December 2026, a member reported the first new interview letter since July. Same-day document checks are back: a member reported one on 18 December 2026.',
       uk: 'Yes: every London immigrant visa applicant, whatever their nationality.',
       link: '/news',
       linkText: 'Embassy and visa news',

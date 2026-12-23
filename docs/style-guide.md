@@ -40,7 +40,7 @@ Put styles in a stylesheet, never in a `style` attribute. When only one section 
 
 ### Sizes and gaps: the Calm style
 
-Erin chose the Calm style on 22 December 2026, and it is moving across the site one section at a time. The guide (`/guide` and every page under it), Public charge, Life in the USA, Naturalization and Data (`/data` and every page under it) use it. Other pages keep the older style until their section moves; the list is `onCalm` in `test/calm.test.js`.
+Erin chose the Calm style on 22 December 2026, and it is moving across the site one section at a time. The guide (`/guide` and every page under it), Public charge, Life in the USA, Naturalization, Data (`/data` and every page under it) and Tools use it. Tools pages load it with `media="screen"`, so a checklist or worksheet prints as it did before. Other pages keep the older style until their section moves; the list is `onCalm` in `test/calm.test.js`.
 
 | Use | Phone | From 800px | Weight |
 |---|---|---|---|
