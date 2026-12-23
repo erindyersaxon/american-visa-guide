@@ -241,7 +241,7 @@ function englishDocHtml() {
     <h2>Writing vocabulary</h2>
     <p>You write one of up to three sentences the officer reads, for example "Washington was the first President."</p>
     ${vocabTable('writing')}
-    <p><i>Sources: USCIS, <a href="https://www.uscis.gov/sites/default/files/document/flash-cards/reading_vocab.pdf">Reading Vocabulary</a> and <a href="https://www.uscis.gov/sites/default/files/document/flash-cards/writing_vocab.pdf">Writing Vocabulary</a> for the Naturalization Test; Self-Test 2 teacher guide, <a href="https://www.uscis.gov/citizenship">USCIS Citizenship Resource Center</a>.</i></p>
+    <p><i>Sources: USCIS, <a href="https://www.uscis.gov/sites/default/files/document/guides/reading_vocab.pdf">Reading Vocabulary</a> and <a href="https://www.uscis.gov/sites/default/files/document/guides/writing_vocab.pdf">Writing Vocabulary</a> for the Naturalization Test; Self-Test 2 teacher guide, <a href="https://www.uscis.gov/citizenship">USCIS Citizenship Resource Center</a>.</i></p>
   </body></html>`;
 }
 
