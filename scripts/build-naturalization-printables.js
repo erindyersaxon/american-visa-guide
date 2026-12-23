@@ -13,6 +13,9 @@
 //   public/js/naturalization-test.js  (the 2025 civics questions)
 //   public/js/english-test.js         (reading/writing vocabulary, interview words)
 //
+// The dates come from the "Last reviewed" and "Last updated" line of checklist.html,
+// test.html and english-test.html in public/naturalization/, so rerun it when those move.
+//
 // Usage (Playwright is not a site dependency, so install it on demand):
 //   npx -y -p playwright node scripts/build-naturalization-printables.js
 // If that fails with "Cannot find module 'playwright'" (npx does not set NODE_PATH),
@@ -32,7 +35,25 @@ const ROOT = path.join(__dirname, '..');
 const OUT_PDF = path.join(ROOT, 'public', 'downloads');
 const OUT_DOC = path.join(ROOT, 'build', 'printables');
 const SITE = 'https://www.americanvisaguide.com';
-const REVIEWED = '11 November 2026';
+
+// Each printable shows the review and update dates of its own web page, so the
+// two cannot drift apart. test/printables-dates.test.js checks the built PDFs.
+function pageDates(page) {
+  const html = fs.readFileSync(path.join(ROOT, 'public', page), 'utf8');
+  const date = (label) => {
+    const m = html.match(new RegExp(label + ' <time datetime="[^"]+">([^<]+)</time>'));
+    if (!m) throw new Error(label + ' date not found in ' + page);
+    return m[1];
+  };
+  return 'Last reviewed ' + date('Last reviewed') + ' · Last updated ' + date('Last updated');
+}
+const DATES = {
+  checklist: pageDates('naturalization/checklist.html'),
+  civics: pageDates('naturalization/test.html'),
+  english: pageDates('naturalization/english-test.html'),
+};
+// The title goes into the PDF's metadata, where the test reads it (plain ASCII).
+const pdfTitle = (title, dates) => '<title>' + title + ' (' + dates.replace(' · ', ', ') + ')</title>';
 
 // ---------- load site data ----------
 function loadWindowScript(file) {
@@ -91,7 +112,7 @@ function checklistPdfHtml() {
     <table class="ck">${g.items.map((i) => `
       <tr><td class="box"><span></span></td><td><strong>${i[0]}</strong><div class="det">${i[1]}</div></td></tr>`).join('')}
     </table>`).join('');
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${PRINT_CSS}
+  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8">${pdfTitle('Naturalization Checklist: Form N-400', DATES.checklist)}<style>${PRINT_CSS}
     .ck { width: 100%; border-collapse: collapse; }
     .ck tr { break-inside: avoid; }
     .ck td { padding: 5pt 4pt; border-bottom: 1px solid #e6e0d5; vertical-align: top; }
@@ -102,16 +123,16 @@ function checklistPdfHtml() {
     <div class="brand">AMERICAN VISA GUIDE · NATURALIZATION</div>
     <h1>Naturalization Checklist: Form N-400</h1>
     <p class="lead">From deciding to file through to the oath ceremony. Your N-400 answers must match your tax, travel and court records, and USCIS can deny an application that is missing required evidence without first asking for it.</p>
-    <p class="meta">Filing date calculator, fees and documents for your visa category: ${SITE.replace('https://', '')}/naturalization · Last reviewed ${REVIEWED}</p>
+    <p class="meta">Filing date calculator, fees and documents for your visa category: ${SITE.replace('https://', '')}/naturalization · ${DATES.checklist}</p>
     ${groups}
     <p class="foot">Based on the Form N-400 instructions and the USCIS Policy Manual, Vol. 12. This is not legal advice. If you have ever been arrested, spent more than 6 months abroad in one trip, owe tax, or did not register for Selective Service, talk to an immigration attorney or DOJ-accredited representative before you file.</p>
   </body></html>`;
 }
 function checklistDocHtml() {
-  return `<html><body>
+  return `<html><head><meta charset="utf-8"></head><body>
     <h1>Naturalization Checklist: Form N-400</h1>
     <p>From deciding to file through to the oath ceremony. Your N-400 answers must match your tax, travel and court records, and USCIS can deny an application that is missing required evidence without first asking for it.</p>
-    <p>Filing date calculator, fees and documents for your visa category: <a href="${SITE}/naturalization">americanvisaguide.com/naturalization</a>. Last reviewed ${REVIEWED}.</p>
+    <p>Filing date calculator, fees and documents for your visa category: <a href="${SITE}/naturalization">americanvisaguide.com/naturalization</a>. ${DATES.checklist}.</p>
     ${PREP.map((g) => `<h2>${esc(g.title)}</h2>
     <table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">
       <tr><td style="width:8%"><b>Done</b></td><td style="width:35%"><b>Task</b></td><td><b>Details</b></td></tr>
@@ -161,15 +182,15 @@ const CARD_CSS = `
   .lines { margin-top: 8pt; border-bottom: 1px solid #a39c8e; height: 18pt; }
   .cover { break-after: page; }
 `;
-function flashcardPdfHtml(title, lead, instructions, cards) {
-  return `<!doctype html><html><head><meta charset="utf-8"><style>${PRINT_CSS}${CARD_CSS}</style></head><body>
+function flashcardPdfHtml(title, dates, lead, instructions, cards) {
+  return `<!doctype html><html lang="en-US"><head><meta charset="utf-8">${pdfTitle(title, dates)}<style>${PRINT_CSS}${CARD_CSS}</style></head><body>
     <div class="cover">
       <div class="brand">AMERICAN VISA GUIDE · NATURALIZATION</div>
       <h1>${esc(title)}</h1>
       <p class="lead">${lead}</p>
       <h2>How to print</h2>
       <ul>${instructions.map((i) => '<li>' + i + '</li>').join('')}</ul>
-      <p class="meta">Last reviewed ${REVIEWED} · ${SITE.replace('https://', '')}</p>
+      <p class="meta">${dates} · ${SITE.replace('https://', '')}</p>
     </div>
     ${cardPages(cards)}
   </body></html>`;
@@ -193,10 +214,10 @@ function civicsCards() {
 }
 const CIVICS_LEAD = `All 128 questions and answers of the 2025 civics test, word for word from USCIS, "128 Civics Questions and Answers (2025 version)" (M-1778, 09/25). It applies to every N-400 filed on or after 20 October 2025. The officer asks up to 20 questions and you need 12 correct. Give one listed answer, or as many as the question asks for. Questions marked * are the 20 for applicants aged 65 or older with 20 or more years as a permanent resident. Study notes naming current officials are not part of the official answer: check <a href="https://www.uscis.gov/citizenship/testupdates">uscis.gov/citizenship/testupdates</a> the week before your interview.`;
 function civicsDocHtml() {
-  return `<html><body>
+  return `<html><head><meta charset="utf-8"></head><body>
     <h1>2025 Civics Test Flashcards</h1>
     <p>${CIVICS_LEAD}</p>
-    <p>To use as flashcards: fold each page down the middle so the questions are on one side and the answers on the other. Last reviewed ${REVIEWED}.</p>
+    <p>To use as flashcards: fold each page down the middle so the questions are on one side and the answers on the other. ${DATES.civics}.</p>
     ${CIVICS.topics.map((t) => `<h2>${esc(t.label)}</h2>
     <table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">
       <tr><td style="width:50%"><b>Question</b></td><td><b>Accepted answers</b></td></tr>
@@ -226,10 +247,10 @@ function englishDocHtml() {
       <tr><td style="width:30%"><b>Group</b></td><td><b>Words</b></td></tr>
       ${ENGLISH.VOCAB[key].map((g) => `<tr><td>${esc(g.group)}</td><td>${g.words.map(esc).join(', ')}</td></tr>`).join('')}
     </table>`;
-  return `<html><body>
+  return `<html><head><meta charset="utf-8"></head><body>
     <h1>Naturalization English Test Flashcards</h1>
     <p>${ENGLISH_LEAD}</p>
-    <p>To use as flashcards: fold the interview word table down the middle so the words are on one side and the meanings on the other. Last reviewed ${REVIEWED}.</p>
+    <p>To use as flashcards: fold the interview word table down the middle so the words are on one side and the meanings on the other. ${DATES.english}.</p>
     <h2>N-400 interview words</h2>
     <table border="1" cellpadding="6" style="border-collapse:collapse;width:100%">
       <tr><td style="width:50%"><b>You may hear</b></td><td><b>It means</b></td></tr>
@@ -258,8 +279,8 @@ async function main() {
 
   const pdfs = {
     'naturalization-checklist.pdf': checklistPdfHtml(),
-    'naturalization-civics-flashcards.pdf': flashcardPdfHtml('2025 Civics Test Flashcards', CIVICS_LEAD, PRINT_STEPS, civicsCards()),
-    'naturalization-english-flashcards.pdf': flashcardPdfHtml('Naturalization English Test Flashcards', ENGLISH_LEAD, PRINT_STEPS, englishCards()),
+    'naturalization-civics-flashcards.pdf': flashcardPdfHtml('2025 Civics Test Flashcards', DATES.civics, CIVICS_LEAD, PRINT_STEPS, civicsCards()),
+    'naturalization-english-flashcards.pdf': flashcardPdfHtml('Naturalization English Test Flashcards', DATES.english, ENGLISH_LEAD, PRINT_STEPS, englishCards()),
   };
   const { chromium } = require('playwright');
   // CHROMIUM_PATH=<any Chrome/Chromium binary> skips Playwright's own browser download
