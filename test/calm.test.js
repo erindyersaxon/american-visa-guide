@@ -78,11 +78,17 @@ function divEnd(html, from) {
   return html.length;
 }
 
+// What follows position `at`, past any spaces and comments
+function nextTag(html, at) {
+  let rest = html.slice(at).trimStart();
+  while (rest.startsWith('<!--')) rest = rest.slice(rest.indexOf('-->') + 3).trimStart();
+  return rest.slice(0, rest.indexOf('>') + 1);
+}
+
 // The line number of each warning that has another warning straight after it
 function backToBack(html) {
-  const next = /^(?:\s|<!--[\s\S]*?-->)*<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b/;
   return [...html.matchAll(/<div\b[^>]*class="[^"]*\bcallout-(?:warn|alert)\b[^>]*>/g)]
-    .filter((m) => next.test(html.slice(divEnd(html, m.index))))
+    .filter((m) => /^<div\b.*\bcallout-(?:warn|alert)\b/.test(nextTag(html, divEnd(html, m.index))))
     .map((m) => html.slice(0, m.index).split('\n').length);
 }
 
