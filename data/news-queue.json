@@ -70,7 +70,7 @@
   "items": [
     {
       "id": "cfacb45374",
-      "status": "pending",
+      "status": "rejected",
       "source": "gnews-family",
       "sourceName": "Yen News",
       "type": "press",
@@ -83,11 +83,12 @@
         "visa"
       ],
       "score": 4,
-      "foundAt": "2026-12-22T14:29:24.294Z"
+      "foundAt": "2026-12-22T14:29:24.294Z",
+      "decidedAt": "2026-12-23T23:20:13.489Z"
     },
     {
       "id": "07b4fac210",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -99,11 +100,12 @@
         "brief"
       ],
       "score": 3,
-      "foundAt": "2026-12-23T14:12:54.598Z"
+      "foundAt": "2026-12-23T14:12:54.598Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "53516c8e04",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -115,11 +117,12 @@
         "memorandum"
       ],
       "score": 3,
-      "foundAt": "2026-12-23T14:12:54.598Z"
+      "foundAt": "2026-12-23T14:12:54.598Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "85a9fe5d90",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -131,7 +134,8 @@
         "memorandum"
       ],
       "score": 3,
-      "foundAt": "2026-12-23T14:12:54.598Z"
+      "foundAt": "2026-12-23T14:12:54.598Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "05bc569d6c",
@@ -184,7 +188,7 @@
     },
     {
       "id": "6a606d0473",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -196,7 +200,8 @@
         "order"
       ],
       "score": 3,
-      "foundAt": "2026-12-23T14:12:54.598Z"
+      "foundAt": "2026-12-23T14:12:54.598Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "20f6d57ab9",
@@ -219,7 +224,7 @@
     },
     {
       "id": "1ba31ccf5d",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-ca2",
       "sourceName": "CLINIC v. Rubio (2d Cir.)",
       "type": "official",
@@ -231,11 +236,12 @@
         "motion"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "3edbe71b58",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -247,11 +253,12 @@
         "brief"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "02298017b1",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -263,11 +270,12 @@
         "brief"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "67776cb5d9",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -279,7 +287,8 @@
         "brief"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "4775d48d67",
@@ -336,7 +345,7 @@
     },
     {
       "id": "e4d7aac3bb",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -348,11 +357,12 @@
         "declaration"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "e3b3c89694",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -364,11 +374,12 @@
         "motion"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "ce2c7aafe6",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-ny-dhs-sdny",
       "sourceName": "State of New York v. DHS (S.D.N.Y.)",
       "type": "official",
@@ -380,7 +391,8 @@
         "motion"
       ],
       "score": 3,
-      "foundAt": "2026-12-19T12:39:57.370Z"
+      "foundAt": "2026-12-19T12:39:57.370Z",
+      "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
       "id": "bb04f48b0a",
