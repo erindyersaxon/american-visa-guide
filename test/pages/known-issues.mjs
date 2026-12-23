@@ -10,20 +10,7 @@
 // Keep `where` narrow, so a second problem of the same kind still fails.
 // When a run says an entry was not found, check it is fixed and delete it.
 
-// A label drawn past the edge of its chart, into the space beside it. All are still
-// readable today; they would be cut off, or run into other text, in a tighter layout.
-const pastEdge = (page, width, draw, label, reason) => ({ page, width, check: 'clipped-label', where: `[data-draw="${draw}"]: "${label}`, reason });
-
 export const KNOWN_ISSUES = [
-  pastEdge('/data/dashboard', 'phone', 'steps', '0 d"', 'The first axis label is centered on the left edge of the chart, so half of it sits outside.'),
-  pastEdge('/data/wait-times', 'phone', 'steps', '0 d"', 'Same chart as on the dashboard: half of the first axis label sits outside the left edge.'),
-  pastEdge('/data/dashboard', 'phone', 'passport', '0 d"', 'Half of the first axis label sits outside the left edge.'),
-  pastEdge('/data/dashboard', undefined, 'dq-wait-bars', '180"', 'The last axis label is centered near the right edge. Shows only when the longest wait puts a tick there.'),
-  pastEdge('/data/dashboard', undefined, 'london', 'median ', 'The label for the median line is wider than the margin kept for it on the right.'),
-  pastEdge('/data/dashboard', undefined, 'coverage', "Oct '26\"", 'The last month label is centered near the right edge.'),
-  pastEdge('/data/dashboard', 'phone', 'office', 'FY26 Q4"', 'The last quarter label is centered near the right edge.'),
-  pastEdge('/data/dashboard', 'phone', 'world', "Feb '26\"", 'The last month label is centered near the right edge.'),
-  pastEdge('/data/dashboard', 'phone', 'waits', "Jan '27\"", 'The last month label is centered near the right edge.'),
   { page: '/news', width: 'desktop', check: 'clipped-text', where: 'aside.news-rail > ol > li > a > span: ',
     reason: 'The "News by date" list cuts long headlines to two lines on purpose. The full headline is in the main list. Permanent: Erin kept it, 23 December 2026.' },
   { page: '/news', width: 'phone', check: 'axe:label-content-name-mismatch', where: ' data-month="',

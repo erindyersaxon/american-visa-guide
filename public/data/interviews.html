@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261220toc3">
 <link rel="stylesheet" href="/css/av-charts.css?v=20261222a11y">
+<link rel="stylesheet" href="/css/calm.css?v=20261223calm4">
 <script src="/js/section-nav.js?v=20261220toc3" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
@@ -106,7 +107,7 @@
 </script>
 <!-- /fair:jsonld -->
 </head>
-<body class="has-snav">
+<body class="calm has-snav">
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <div id="nav-placeholder"></div>
@@ -238,7 +239,7 @@
     </div>
 
     <div class="container">
-      <p class="text-small text-muted article-reviewed" id="page-history">Page history: Later on 22 December 2026, wording: mentions of Track My Visa in the text now link to its site. No facts or figures changed. 22 December 2026, update: the chart of days from interview to passport now shows how many members each row rests on (46 for Mail Boxes Etc pick-up, 50 for Royal Mail delivery, as of this update). The figures did not change. 21 December 2026, update: the passport chart now shows medians only, on a plain day scale, without the average, and says the figures in words. Terms are explained where they first appear, and a &ldquo;Terms on this page&rdquo; list links the glossary. The figures did not change. 21 December 2026, data update: refreshed the snapshot to 21 December 2026. No new data had come out, so only the date changed. 21 December 2026, update: the figures in this page&rsquo;s text are now written into the page itself, so they show without JavaScript. They are the same figures as before, from the same dated snapshot. 21 December 2026, wording: the page now speaks as &ldquo;I&rdquo; (Erin) where it said &ldquo;we&rdquo;, and says &ldquo;members&rdquo; where it meant the people who share their timelines. This was wording only; the facts, figures, sources and rules did not change. 21 December 2026, wording: &ldquo;U.S.&rdquo; is now &ldquo;US&rdquo;, as in the style guide. Report titles and legal citations quoted word for word keep &ldquo;U.S.&rdquo;. This was wording only; the facts, figures and sources did not change. Later on 19 December 2026, the data download now holds totals, not one coded row per member. The figures did not change. 19 December 2026, removed the middle half from the green card rows with fewer than 10 members, to protect their privacy. 19 December 2026, added the reported-outcome count to the interview chart. 19 December 2026: the ports of entry chart now names only ports 5 or more members used and adds the rest together, so a small count can&rsquo;t point to one family. We also took a new snapshot: 201 interview outcomes, up from 194. A case that two people reported now counts once. 12 December 2026: added <a href="#after-entry-hd">green card and SSN after you arrive</a>, from 121 timelines members posted in the <a href="https://trackmyvisa.com">Track My Visa</a> Discord. This is new data; the other sections did not change.</p>
+      <p class="text-small text-muted article-reviewed" id="page-history">Page history: 23 December 2026, layout: a calmer style, with larger text and more space between sections. No facts or figures changed. Later on 22 December 2026, wording: mentions of Track My Visa in the text now link to its site. No facts or figures changed. 22 December 2026, update: the chart of days from interview to passport now shows how many members each row rests on (46 for Mail Boxes Etc pick-up, 50 for Royal Mail delivery, as of this update). The figures did not change. 21 December 2026, update: the passport chart now shows medians only, on a plain day scale, without the average, and says the figures in words. Terms are explained where they first appear, and a &ldquo;Terms on this page&rdquo; list links the glossary. The figures did not change. 21 December 2026, data update: refreshed the snapshot to 21 December 2026. No new data had come out, so only the date changed. 21 December 2026, update: the figures in this page&rsquo;s text are now written into the page itself, so they show without JavaScript. They are the same figures as before, from the same dated snapshot. 21 December 2026, wording: the page now speaks as &ldquo;I&rdquo; (Erin) where it said &ldquo;we&rdquo;, and says &ldquo;members&rdquo; where it meant the people who share their timelines. This was wording only; the facts, figures, sources and rules did not change. 21 December 2026, wording: &ldquo;U.S.&rdquo; is now &ldquo;US&rdquo;, as in the style guide. Report titles and legal citations quoted word for word keep &ldquo;U.S.&rdquo;. This was wording only; the facts, figures and sources did not change. Later on 19 December 2026, the data download now holds totals, not one coded row per member. The figures did not change. 19 December 2026, removed the middle half from the green card rows with fewer than 10 members, to protect their privacy. 19 December 2026, added the reported-outcome count to the interview chart. 19 December 2026: the ports of entry chart now names only ports 5 or more members used and adds the rest together, so a small count can&rsquo;t point to one family. We also took a new snapshot: 201 interview outcomes, up from 194. A case that two people reported now counts once. 12 December 2026: added <a href="#after-entry-hd">green card and SSN after you arrive</a>, from 121 timelines members posted in the <a href="https://trackmyvisa.com">Track My Visa</a> Discord. This is new data; the other sections did not change.</p>
     </div>
 
   <!-- fair:cite -->
@@ -257,7 +258,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
   <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs, then reread the prose. -->
   <script type="application/json" id="av-snapshot">{"as_of":"2026-12-21","data":{"entry_airports":[{"airport":"Dublin pre-clearance (DUB)","members":11},{"airport":"Boston (BOS)","members":8},{"airport":"Los Angeles (LAX)","members":7},{"airport":"22 other ports, fewer than 5 members each","members":42,"other":true}],"outcomes":[{"outcome":"Approved at interview","members":179},{"outcome":"221(g), later approved","members":11},{"outcome":"221(g), not yet approved","members":5},{"outcome":"Refused under 212(a)(4), public charge","members":1},{"outcome":"Held by the visa pause","members":3},{"outcome":"Refused","members":2}],"passport_return":[{"method":"Mail Boxes Etc pick-up","median_days":4,"avg_days":5,"min_days":2,"max_days":20,"n":46},{"method":"Royal Mail delivery","median_days":6,"avg_days":9,"min_days":2,"max_days":83,"n":50}]}}</script>
-  <script src="/js/av-charts.js?v=20261222share" defer></script>
+  <script src="/js/av-charts.js?v=20261223calm" defer></script>
 <script src="/js/glossary.js?v=20261222ildrop" defer></script>
 </body>
 </html>

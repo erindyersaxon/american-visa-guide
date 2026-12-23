@@ -8,7 +8,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const onCalm = (f) => f === 'data/dashboard.html' || /^(guide|public-charge|life|naturalization)(\/|\.html$)/.test(f);
+const onCalm = (f) => /^(guide|public-charge|life|naturalization|data)(\/|\.html$)/.test(f);
 const SIZES = [16, 18, 19, 20, 23, 25, 30, 32, 44];
 const GAPS = [0, 8, 12, 20, 24, 40, 64];
 

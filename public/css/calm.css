@@ -168,8 +168,49 @@ body.calm :is(#main-content, #main) .natz-tool .natz-steps h3 { margin: 0 0 8px;
   body.calm :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 20px; }
 }
 
+/* Data pages (loaded with data-section.css). The dashboard's own rules follow. */
+body.calm :is(#main-content, #main) .content-section { padding-block: 0; border-top: 0; }
+body.calm :is(#main-content, #main) .section-hd { margin-bottom: 20px; }
+body.calm :is(#main-content, #main) :is(.page-hero-sub, .section-hd__sub, .od-text, .od-list, .od-list li, .trend-note, .trend-note p, .dsx-group > p, .esc > p, .esc section p, .esc section li, .esc dl.terms, .esc .callout, .tvu p, .tvu section li, .tvu .callout, .avd-context, .pipeline-row__name, .pipeline-row__summary, .pipeline-row__summary p, .calc-warning, .calc-card__desc, .calc-result__sub, .dmeth .content-section p, .dmeth .content-section li, .stat .label) { font-size: var(--text-body); color: var(--color-ink); }
+body.calm :is(#main-content, #main) :is(.dsx-tag, .dsx-desc, .dsx-when, .note, .note a, .metrics-note, .od-chartnote, .od-fy, .od-details summary, .av-table-details summary, .esc details, .tvu details, .esc table, .tvu table, .dmeth table, .av-charts .table, .od-details .table, .content-section .table, .esc .sources li, .tvu .sources li, .tvu .qsub, .tvu footer, .stat .help, .stat-block__label, .stat-block__note, .freshness-badge, .calc-card__badge, .calc-label, .calc-field, .calc-btn, .calc-result__label, .calc-disclaimer, .av-asof, .pace-chart figcaption, .pace-chart figcaption *, .pace-chart__n, .pace-chart__q, .pace-chart__k) { font-size: var(--text-meta); }
+body.calm :is(#main-content, #main) :is(.esc table, .tvu table, .dmeth table, .content-section .table) :is(th, td, caption, tfoot *) { font-size: var(--text-meta); }
+body.calm :is(#main-content, #main) :is(.note, .metrics-note, .od-chartnote) { color: var(--color-ink-muted); }
+body.calm :is(#main-content, #main) :is(.stat b, .stat-block__value) { font-size: var(--text-h2); font-weight: 700; }
+body.calm :is(#main-content, #main) :is(.calc-card__title, .calc-result__date) { font-size: var(--text-h3); margin: 0 0 12px; }
+body.calm :is(#main-content, #main) :is(.od-text, .od-list, .od-chartnote, .metrics-note, .section-hd__sub) { margin-bottom: 20px; }
+body.calm :is(#main-content, #main) .od-list li { margin-bottom: 8px; }
+body.calm :is(#main-content, #main) :is(.od-chartnote, .metrics-note) { margin-top: 20px; }
+/* Pages laid out as a column take their gaps from the column */
+body.calm :is(#main-content, #main) :is(.esc, .tvu) { gap: 20px; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) > :is(section, .stats, .toc) { margin-top: 40px; }
+body.calm :is(#main-content, #main) .tvu #quarter-table { margin-top: 40px; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) section { gap: 20px; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) h2 { margin: 0; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) h3 { margin: 20px 0 0; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) :is(.av-card, .card) h3 { margin: 0 0 8px; }
+body.calm :is(#main-content, #main) :is(.esc, .tvu) .callout { margin: 0; }
+body.calm :is(#main-content, #main) .tvu .card { padding: 0; border: 0; border-radius: 0; background: none; }
+body.calm :is(#main-content, #main) .av-charts .container > .av-card { margin-top: 40px; }
+/* Notes read as normal text; the one warning keeps its colored edge */
+body.calm :is(#main-content, #main) .trend-note { margin: 24px 0; padding: 0; border: 0; background: none; }
+body.calm :is(#main-content, #main) .calc-warning { margin: 0 0 40px; padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-warn); border-radius: 0; background: none; }
+body.calm :is(#main-content, #main) .in-short { padding: 24px; }
+body.calm :is(#main-content, #main) .in-short h2 { font-size: var(--text-h3); line-height: 1.3; margin: 0 0 12px; }
+/* The contents box lines up with the text beside it */
+body.calm :is(#main-content, #main):not(.guide-article) > .toc.otp { margin-inline: 24px; }
+@media (max-width: 480px) {
+  body.calm :is(#main-content, #main) .pace-chart__bars li { grid-template-columns: 112px 1fr 64px; }
+  body.calm :is(#main-content, #main) .pipeline-row__head { flex-wrap: wrap; gap: 8px; }
+  body.calm :is(#main-content, #main) .pipeline-row__badge { margin-left: 0; }
+}
+body.calm :is(#main-content, #main) .av-chart > .table :is(th, td) { padding-inline: 8px; }
+/* The list of data pages */
+body.calm :is(#main-content, #main) .dsx-pages a { font-size: var(--text-body); }
+body.calm :is(#main-content, #main) .dsx-pages .dsx-desc a { display: inline; min-height: 0; font: inherit; color: inherit; }
+body.calm :is(#main-content, #main) .dsx-group + .dsx-group { margin-top: 64px; }
+
 /* Dashboard */
-body.calm :is(#main-content, #main) .av {
+body.calm :is(#main-content, #main) :is(.av, .av-charts) {
   --cds-gap-xs: 8px;
   --cds-gap-sm: 12px;
   --cds-gap-md: 20px;
@@ -192,6 +233,9 @@ body.calm :is(#main-content, #main) .av-kpis { gap: 40px; grid-template-columns:
 @media (min-width: 1200px) {
   body.calm :is(#main-content, #main) .av-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+@media (max-width: 340px) {
+  body.calm :is(#main-content, #main) .av-kpis { grid-template-columns: minmax(0, 1fr); }
+}
 body.calm :is(#main-content, #main) .av-kpi h3 { font-size: var(--text-body); }
 body.calm :is(#main-content, #main) .av-kpi .av-big { font-size: var(--text-h2); margin: 8px 0; }
 body.calm :is(#main-content, #main) .avd-tn { gap: 40px; margin: 12px 0 20px; }
@@ -201,10 +245,10 @@ body.calm :is(#main-content, #main) .avd-alert { padding: 0 0 0 24px; border: 0;
 body.calm :is(#main-content, #main) .avd-tier { border-width: 0 0 0 6px; border-radius: 0; }
 body.calm :is(#main-content, #main) .avd-tier__hd b { font-size: var(--text-lead); }
 /* Text inside chart drawings keeps its size */
-body.calm :is(#main-content, #main) .av svg { --cds-font-size-caption: 0.9375rem; }
+body.calm :is(#main-content, #main) :is(.av, .av-charts) svg { --cds-font-size-caption: 0.9375rem; }
 
 @media print {
-  body.calm :is(#main-content, #main) .callout-warn,
+  body.calm :is(#main-content, #main) :is(.callout-warn, .calc-warning),
   body.calm :is(#main-content, #main) .natz-tool .info-card.warning,
   body.calm :is(#main-content, #main) .stage-alert,
   body.calm :is(#main-content, #main) .callout-alert { border: 0; border-left: 6px solid #000; }
