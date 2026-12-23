@@ -1582,7 +1582,8 @@
       p.append(el('b', null, y));
       ms.forEach((m) => {
         const a = el('a', { href: '#month-' + m.key, 'data-month': m.key }, MONTHS[Number(m.key.slice(5)) - 1].slice(0, 3));
-        a.setAttribute('aria-label', monthLabel(m.key));
+        // The name starts with the visible "Dec", so a voice command finds it
+        a.setAttribute('aria-label', `${a.textContent} ${m.key.slice(0, 4)}`);
         p.append(a);
       });
       jump.append(p);

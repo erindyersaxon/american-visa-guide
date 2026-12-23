@@ -261,8 +261,7 @@ test('the NVC figures agree with the newest reading on every page', () => {
   const short = longDate(reviewing).replace(/ \d{4}$/, '');
   for (const p of ['data/wait-times', 'guide/nvc/dq'])
     assert.match(text(read(`public/${p}.html`)), new RegExp(`${longDate(asOf)}, NVC (is|was) reviewing documents submitted on ${short}, a ${days}-day`), p);
-  for (const p of ['index', 'guide/nvc'])
-    assert.match(text(read(`public/${p}.html`)), new RegExp(`: ${days} days \\(as of ${longDate(asOf)} ?\\)`), p);
+  assert.match(text(read('public/guide/nvc.html')), new RegExp(`: ${days} days \\(as of ${longDate(asOf)} ?\\)`));
 });
 
 test('the low end needs the stated speed-up over the latest quarter', () => {

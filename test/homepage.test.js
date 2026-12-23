@@ -15,26 +15,33 @@ test('the headline is the agreed one, with no eyebrow above it', () => {
   assert.doesNotMatch(h1, /<em|<i\b/);
 });
 
-test('one route list covers all nine stages', () => {
-  assert.equal((html.match(/class="route-stop"/g) || []).length, 9);
+test('one list covers all nine stages', () => {
   assert.equal((html.match(/Where are you in the process\?/g) || []).length, 1);
-  assert.doesNotMatch(html, /home-routes__group/);
-  const titles = [...html.matchAll(/class="route-stop__title" href="([^"]+)">(?:<span class="sr-only">[^<]*<\/span>)?([^<]+)</g)]
+  const titles = [...html.match(/<ol class="home-stages">([\s\S]*?)<\/ol>/)[1].matchAll(/<a href="([^"]+)"><span class="sr-only">[^<]*<\/span>([^<]+)</g)]
     .map((m) => [m[1], m[2]]);
   assert.deepEqual(titles.map((t) => t[1]), ['USCIS / I-130', 'National Visa Center (NVC)',
     'Waiting for the interview letter', 'Interview letter (IL) received', 'Medical exam', 'Embassy interview',
     'After the interview', 'Before you leave the UK', 'US entry']);
 });
 
-test('stage lines carry the agreed wording', () => {
-  const t = text(html);
-  // The figure and its as-of date change with each data update; the wording does not.
-  assert.match(t, new RegExp('NVC review queue \\(from submitting your documents in the CEAC system to becoming '
-    + 'Documentarily Qualified \\(DQ\\)\\): \\d+ days \\(as of \\d{1,2} [A-Z][a-z]+ \\d{4}\\)'));
-  assert.ok(t.includes('Case moves formally to the US Embassy London. Interviews are roughly 2 months after receiving the letter.'));
-  assert.ok(t.includes('Possible outcomes:'));
-  for (const href of ['/public-charge/refused', '/public-charge', '/guide/after-interview/221g'])
-    assert.match(html, new RegExp(`class="route-out"[\\s\\S]*href="${href}"`), href);
+// Option B (Erin, 23 December 2026): the reader's own situation comes first.
+test('nine situations come first, each naming its stage', () => {
+  const list = html.match(/<ul class="sits"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const items = [...list.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><span class="sit__stage">Stage (\d): ([^<]+)<\/span><\/li>/g)];
+  assert.deepEqual(items.map((m) => [m[2], m[1]]), [
+    ['Just starting', '/guide'],
+    ['I-130 approved, NVC emailed me', '/guide/nvc'],
+    ['DQ’d, waiting for a letter', '/guide/waiting'],
+    ['My interview letter arrived', '/guide/interview-letter'],
+    ['I have an interview date', '/guide/interview#action-list-title'],
+    ['I have been called back after a 221(g)', '/guide/interview/reinterview'],
+    ['I was handed a 221(g)', '/guide/after-interview/221g'],
+    ['Visa in my passport', '/guide/before-you-leave'],
+    ['Just landed', '/life'],
+  ]);
+  for (const [, , , n, name] of items)
+    assert.ok(html.includes(`<span class="sr-only">Stage ${n}: </span>${name}</a>`), `Stage ${n} is named as in the stage list`);
+  assert.ok(html.indexOf('class="sits"') < html.indexOf('class="home-stages"'));
 });
 
 test('phase durations come before the community week, and link to the forecast', () => {
@@ -66,16 +73,16 @@ test('community dates are written the US way', () => {
   assert.match(html, /toLocaleDateString\('en-US'/);
 });
 
-test('the search band sits under the banner and searches the whole site', () => {
+test('the search box sits under the banner and searches the whole site', () => {
   const banner = html.indexOf('class="tg-banner"');
-  const band = html.indexOf('class="home-band"');
-  assert.ok(banner > -1 && band > banner, 'band after the banner');
+  const search = html.indexOf('class="home-search"');
+  assert.ok(banner > -1 && search > banner, 'search after the banner');
   const form = html.match(/<form class="home-search"[^>]*>([\s\S]*?)<\/form>/);
   assert.ok(form, 'search form');
   assert.match(form[0], /action="\/search"/);
   assert.match(form[1], /<label[^>]*for="home-q"/);
   assert.match(form[1], /<input id="home-q" name="q" type="search"/);
-  for (const [, href] of html.matchAll(/class="home-chip" href="([^"]+)"/g)) {
+  for (const [, href] of html.match(/<ul class="home-quick"[^>]*>([\s\S]*?)<\/ul>/)[1].matchAll(/href="([^"]+)"/g)) {
     assert.ok(fs.existsSync(path.join(ROOT, 'public', href.slice(1) + '.html')), `${href} exists`);
   }
 });

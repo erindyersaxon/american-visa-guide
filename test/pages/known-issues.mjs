@@ -13,8 +13,6 @@
 export const KNOWN_ISSUES = [
   { page: '/news', width: 'desktop', check: 'clipped-text', where: 'aside.news-rail > ol > li > a > span: ',
     reason: 'The "News by date" list cuts long headlines to two lines on purpose. The full headline is in the main list. Permanent: Erin kept it, 23 December 2026.' },
-  { page: '/news', width: 'phone', check: 'axe:label-content-name-mismatch', where: ' data-month="',
-    reason: 'The month links show "Dec" but are named "December 2026", so a voice command using the visible word may not match.' },
 ];
 
 export const matches = (issue, page, width, finding) => issue.page === page && (!issue.width || issue.width === width)

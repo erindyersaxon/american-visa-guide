@@ -120,7 +120,7 @@
   /* Accents */
   --color-mark:          #991b1b;  /* the one accent */
   --color-mark-on-ink:   #f87171;
-  --color-brand-blue:    #2e4a7d;  /* header, footer, home band */
+  --color-brand-blue:    #2e4a7d;  /* header, footer */
   --color-blue-raised:   #3b5a91;  /* hover and active on blue */
   --color-blue-deep:     #243b64;  /* policy strip above the header */
   --color-blue-line:     #5a75a6;  /* hairlines on blue */
@@ -167,3 +167,29 @@ body { background-color: var(--color-paper); }
 
 code, kbd, samp, .ref-code { font-family: var(--font-mono); }
 .num, td.duration, td.date { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Sizes for the main area of each page (the Calm style). calm.css applies
+   them; the header, footer and printed tools keep the list above. */
+:root {
+  --main-text-meta: 16px;
+  --main-text-xs: 16px;
+  --main-text-sm: 16px;
+  --main-text-body: 18px;
+  --main-text-body-wide: 19px;
+  --main-text-lead: 20px;
+  --main-text-h3: 20px;
+  --main-text-h2: 25px;
+  --main-text-h1: 30px;
+  --main-weight-heading: 700;
+  --main-tracking-heading: normal;
+  --main-measure: 66ch;
+}
+@media (min-width: 800px) {
+  :root {
+    --main-text-body: 19px;
+    --main-text-lead: 23px;
+    --main-text-h3: 23px;
+    --main-text-h2: 32px;
+    --main-text-h1: 44px;
+  }
+}

@@ -1,171 +1,171 @@
 /*
-   Calm: a quieter reading style, moving across the site one section at a
-   time from 23 December 2026. Loaded last, on pages with <body class="calm">.
-   Sizes and gaps come from two short lists, checked by test/calm.test.js,
-   which also lists the sections that use it.
+   Calm: the site's reading style, chosen by Erin on 22 December 2026. Every
+   page loads this file last. Its sizes come from tokens.css (--main-*), and
+   sizes and gaps stay on two short lists, checked by test/calm.test.js.
+   Each rule starts ":root body" so it outranks the older stylesheets.
+   "calm-tools" on <body> marks the Tools pages, which load this file for
+   screens only, so checklists print as they did before.
    Specs: docs/superpowers/specs/2026-12-22-calm-style-design.md
           docs/superpowers/specs/2026-12-23-calm-rollout-design.md
  */
 
-/* Shared values: most rules on these pages read them */
-body.calm :is(#main-content, #main),
-body.calm .srail {
-  --text-meta: 16px;
-  --text-xs: 16px;
-  --text-sm: 16px;
+/* The main area reads these sizes; the values are the --main-* list in tokens.css */
+:root body :is(#main-content, #main),
+:root body .srail {
+  --text-meta: var(--main-text-meta);
+  --text-xs: var(--main-text-xs);
+  --text-sm: var(--main-text-sm);
+  --text-body: var(--main-text-body);
+  --text-body-wide: var(--main-text-body-wide);
+  --text-lead: var(--main-text-lead);
+  --text-h3: var(--main-text-h3);
+  --text-h2: var(--main-text-h2);
+  --text-h1: var(--main-text-h1);
+  --weight-heading: var(--main-weight-heading);
+  --tracking-heading: var(--main-tracking-heading);
+  --measure: var(--main-measure);
+}
+:root body .srail {
   --text-body: 18px;
-  --text-body-wide: 19px;
   --text-lead: 20px;
   --text-h3: 20px;
   --text-h2: 25px;
   --text-h1: 30px;
-  --weight-heading: 700;
-  --tracking-heading: normal;
-  --measure: 66ch;
-}
-@media (min-width: 800px) {
-  body.calm :is(#main-content, #main) {
-    --text-body: 19px;
-    --text-lead: 23px;
-    --text-h3: 23px;
-    --text-h2: 32px;
-    --text-h1: 44px;
-  }
 }
 
 /* Text */
-body.calm :is(#main-content, #main) { font-size: var(--text-body); line-height: 1.6; }
-body.calm :is(#main-content, #main) h1 { font-size: var(--text-h1); line-height: 1.2; margin: 0 0 20px; text-wrap: balance; }
-body.calm :is(#main-content, #main) h2 { font-size: var(--text-h2); line-height: 1.25; margin: 64px 0 12px; }
-body.calm :is(#main-content, #main) h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: normal; margin: 40px 0 12px; }
-body.calm :is(#main-content, #main) :is(h4, h5) { font-size: var(--text-body); line-height: 1.4; font-weight: 700; margin: 24px 0 8px; }
-body.calm :is(#main-content, #main) h2 + h3 { margin-top: 24px; }
-body.calm :is(#main-content, #main) :is(p, li, dd) { max-width: 66ch; }
-body.calm :is(#main-content, #main) strong { font-weight: 700; }
+:root body :is(#main-content, #main) { font-size: var(--text-body); line-height: 1.6; }
+:root body :is(#main-content, #main) h1 { font-size: var(--text-h1); line-height: 1.2; margin: 0 0 20px; text-wrap: balance; }
+:root body :is(#main-content, #main) h2 { font-size: var(--text-h2); line-height: 1.25; margin: 64px 0 12px; }
+:root body :is(#main-content, #main) h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 700; letter-spacing: normal; margin: 40px 0 12px; }
+:root body :is(#main-content, #main) :is(h4, h5) { font-size: var(--text-body); line-height: 1.4; font-weight: 700; margin: 24px 0 8px; }
+:root body :is(#main-content, #main) h2 + h3 { margin-top: 24px; }
+:root body :is(#main-content, #main) :is(p, li, dd) { max-width: 66ch; }
+:root body :is(#main-content, #main) strong { font-weight: 700; }
 /* Long addresses and links wrap, so the smallest phones never scroll sideways */
-body.calm :is(#main-content, #main) :is(p, li, dd, h1, h2, h3, h4, .email-mock-head) { overflow-wrap: anywhere; }
-body.calm :is(#main-content, #main) :is(td, th) { overflow-wrap: break-word; }
+:root body :is(#main-content, #main) :is(p, li, dd, h1, h2, h3, h4, .email-mock-head) { overflow-wrap: anywhere; }
+:root body :is(#main-content, #main) :is(td, th) { overflow-wrap: break-word; }
 
 /* Small text: dates, breadcrumbs, notes, contents lists */
-body.calm :is(#main-content, #main) :is(.avg-crumbs, .avg-partof, .page-dates, .stage-eyebrow, .otp__hd, .otp li, .related-tools__name, .related-tools__desc, .page-notes > p, .footnotes, .src__kind, .text-small, .text-note, .article-cta, .dsx-how, .dsx-how *, .av-footnotes, .av-footnotes li, .glossary *, .prev, .next, .prev small, .next small),
-body.calm.has-snav :is(.snav-rail, .snav-fold) :is(a, p, li, summary, span),
-body.calm .srail :is(a, p, li, span, .srail-hd) { font-size: var(--text-meta); }
-body.calm .srail .srail-hd { font-weight: 700; }
+:root body :is(#main-content, #main) :is(.avg-crumbs, .avg-partof, .page-dates, .stage-eyebrow, .otp__hd, .otp li, .related-tools__name, .related-tools__desc, .page-notes > p, .footnotes, .src__kind, .text-small, .text-note, .article-cta, .dsx-how, .dsx-how *, .av-footnotes, .av-footnotes li, .glossary *, .prev, .next, .prev small, .next small),
+:root body.has-snav :is(.snav-rail, .snav-fold) :is(a, p, li, summary, span),
+:root body .srail :is(a, p, li, span, .srail-hd) { font-size: var(--text-meta); }
+:root body .srail .srail-hd { font-weight: 700; }
 
-body.calm :is(#main-content, #main) .page-dates { max-width: none; }
+:root body :is(#main-content, #main) .page-dates { max-width: none; }
 
 /* Guide and article pages: instructions, tables and step text are body size */
-body.calm :is(#main-content, #main) :is(.article-table, .fee-table, .hub-toc-table, .article-table th, .fee-table th, .step-title, .step-desc, .prep-label, .prep-detail, .accom-name, .accom-desc, .stage-alert p, .stage-alert ul, .stage-alert__head, .chooser-card b, .chooser-card span, .action-jump, .topic-key, .stage-docs li, .article-actions li, .checklist li, .hub-stages__stage, .hub-list, .hub-docs, .hub-docs dt, .pause-glossary *, .email-mock, .step-card-title, .remedy-title, .tl-text, .voice-what, .qb-list, .qb-list p, .keydate b, .panel-title, .stage-jump-label) { font-size: var(--text-body); }
+:root body :is(#main-content, #main) :is(.article-table, .fee-table, .hub-toc-table, .article-table th, .fee-table th, .step-title, .step-desc, .prep-label, .prep-detail, .accom-name, .accom-desc, .stage-alert p, .stage-alert ul, .stage-alert__head, .chooser-card b, .chooser-card span, .action-jump, .topic-key, .stage-docs li, .article-actions li, .checklist li, .hub-stages__stage, .hub-list, .hub-docs, .hub-docs dt, .pause-glossary *, .email-mock, .step-card-title, .remedy-title, .tl-text, .voice-what, .qb-list, .qb-list p, .keydate b, .panel-title, .stage-jump-label) { font-size: var(--text-body); }
 
 /* Labels, captions, source lists and buttons are the small size */
-body.calm :is(#main-content, #main) :is(.sources ol, .sources ul, .sources p, .sources .sources-hint, .src, .london-only, code, .topic, .voice-who, .step-num, .step-pill, .step-link, .stage-pill, .tl-pill, .remedy-step, .badge, .template-block, .copy-btn, .guide-return, .to-contents, .toc-title, .related-tools__all, .related-tools__all a, .hub-stages__tools, .article-reviewed, .provenance, .dyk, .email-mock-head, .panel-subhead, .keydate span, .prep-link, .stat-box__source, .article-eyebrow, .qb-tip, .qb-btn, .qb-mode-btn, .hint, .calc-checked, .calc-error, .calc label, .calc select, .calc input, .calc button, .result-kicker, .result-sub, .remedy-chevron) { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) .stat-box__value { font-size: var(--text-h2); }
-body.calm :is(#main-content, #main) .article-lead { font-size: var(--text-lead); line-height: 1.5; }
+:root body :is(#main-content, #main) :is(.sources ol, .sources ul, .sources p, .sources .sources-hint, .src, .london-only, code, .topic, .voice-who, .step-num, .step-pill, .step-link, .stage-pill, .tl-pill, .remedy-step, .badge, .template-block, .copy-btn, .guide-return, .to-contents, .toc-title, .related-tools__all, .related-tools__all a, .hub-stages__tools, .article-reviewed, .provenance, .dyk, .email-mock-head, .panel-subhead, .keydate span, .prep-link, .stat-box__source, .article-eyebrow, .qb-tip, .qb-btn, .qb-mode-btn, .hint, .calc-checked, .calc-error, .calc label, .calc select, .calc input, .calc button, .result-kicker, .result-sub, .remedy-chevron) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) .stat-box__value { font-size: var(--text-h2); }
+:root body :is(#main-content, #main) .article-lead { font-size: var(--text-lead); line-height: 1.5; }
 @media (max-width: 600px) {
-  body.calm :is(#main-content, #main) td[data-label]::before { font-size: var(--text-meta); }
+  :root body :is(#main-content, #main) td[data-label]::before { font-size: var(--text-meta); }
 }
 
 /* A heading inside a small panel takes the H3 size, with no gap over it */
-body.calm :is(#main-content, #main) :is(.stage-docs, .related-tools) h2 { font-size: var(--text-h3); line-height: 1.3; margin: 0 0 12px; }
-body.calm :is(#main-content, #main) .stage-docs { padding: 20px 24px; margin-bottom: 40px; }
-body.calm :is(#main-content, #main) .stage-docs li:last-child { margin-bottom: 0; }
+:root body :is(#main-content, #main) :is(.stage-docs, .related-tools) h2 { font-size: var(--text-h3); line-height: 1.3; margin: 0 0 12px; }
+:root body :is(#main-content, #main) .stage-docs { padding: 20px 24px; margin-bottom: 40px; }
+:root body :is(#main-content, #main) .stage-docs li:last-child { margin-bottom: 0; }
 
 /* No extra space after the last line in a box */
-body.calm :is(#main-content, #main) :is(.step-card, .stat-box, .article-prompt, .voice, .panel, .toc, .remedy-body, .stage-alert, .email-mock, .article-summary) > :last-child { margin-bottom: 0; }
-body.calm :is(#main-content, #main) .article-prompt { margin: 0 0 24px; }
-body.calm :is(#main-content, #main) table + :is(p, ul, ol) { margin-top: 20px; }
+:root body :is(#main-content, #main) :is(.step-card, .stat-box, .article-prompt, .voice, .panel, .toc, .remedy-body, .stage-alert, .email-mock, .article-summary) > :last-child { margin-bottom: 0; }
+:root body :is(#main-content, #main) .article-prompt { margin: 0 0 24px; }
+:root body :is(#main-content, #main) table + :is(p, ul, ol) { margin-top: 20px; }
 @media (max-width: 400px) {
-  body.calm :is(#main-content, #main) :is(.step-pill, .tl-pill) { white-space: normal; }
-  body.calm :is(#main-content, #main) .tl-item { flex-wrap: wrap; }
-  body.calm :is(#main-content, #main) .tl-text { min-width: 0; }
-  body.calm :is(#main-content, #main) .qb-field { width: 100%; min-width: 0; }
-  body.calm :is(#main-content, #main) .qb-field :is(select, input) { width: 100%; min-width: 0; }
+  :root body :is(#main-content, #main) :is(.step-pill, .tl-pill) { white-space: normal; }
+  :root body :is(#main-content, #main) .tl-item { flex-wrap: wrap; }
+  :root body :is(#main-content, #main) .tl-text { min-width: 0; }
+  :root body :is(#main-content, #main) .qb-field { width: 100%; min-width: 0; }
+  :root body :is(#main-content, #main) .qb-field :is(select, input) { width: 100%; min-width: 0; }
 }
-body.calm :is(#main-content, #main) .nowrap { white-space: nowrap; }
+:root body :is(#main-content, #main) .nowrap { white-space: nowrap; }
 
 /* The guide hub has no .stage-content wrapper, so it takes the same gaps here */
-body.calm :is(#main-content, #main).guide-hub .hub-sec > :is(p, ul, ol) { margin-bottom: 20px; }
-body.calm :is(#main-content, #main).guide-hub .hub-sec > :is(ul, ol) > li + li { margin-top: 8px; }
+:root body :is(#main-content, #main).guide-hub .hub-sec > :is(p, ul, ol) { margin-bottom: 20px; }
+:root body :is(#main-content, #main).guide-hub .hub-sec > :is(ul, ol) > li + li { margin-top: 8px; }
 
 /* The action list is a section of its own */
-body.calm :is(#main-content, #main) .article-actions-section { margin: 64px 0 40px; }
-body.calm :is(#main-content, #main) .article-actions-section > h2 { margin: 0 0 12px; }
-body.calm :is(#main-content, #main) .article-actions-section h3 { font-size: var(--text-h3); margin: 24px 0 12px; }
-body.calm :is(#main-content, #main) .article-actions-section .article-actions li + li { margin-top: 8px; }
+:root body :is(#main-content, #main) .article-actions-section { margin: 64px 0 40px; }
+:root body :is(#main-content, #main) .article-actions-section > h2 { margin: 0 0 12px; }
+:root body :is(#main-content, #main) .article-actions-section h3 { font-size: var(--text-h3); margin: 24px 0 12px; }
+:root body :is(#main-content, #main) .article-actions-section .article-actions li + li { margin-top: 8px; }
 
 /* Guide page */
-body.calm :is(#main-content, #main) .child-lead { font-size: var(--text-lead); line-height: 1.5; }
-body.calm :is(#main-content, #main) .article-header .page-dates { margin: 0 0 24px; }
-body.calm :is(#main-content, #main) .stage-content :is(p, ul, ol) { margin: 0 0 20px; }
-body.calm :is(#main-content, #main) .stage-content li { margin-bottom: 8px; }
-body.calm :is(#main-content, #main) .stage-content li > :is(ul, ol) { margin: 8px 0 0; }
-body.calm :is(#main-content, #main) .page-notes { margin-top: 64px; padding-top: 24px; }
-body.calm :is(#main-content, #main) .page-notes h2 { margin-top: 0; }
-body.calm :is(#main-content, #main) .footnotes li { margin-bottom: 8px; }
+:root body :is(#main-content, #main) .child-lead { font-size: var(--text-lead); line-height: 1.5; }
+:root body :is(#main-content, #main) .article-header .page-dates { margin: 0 0 24px; }
+:root body :is(#main-content, #main) .stage-content :is(p, ul, ol) { margin: 0 0 20px; }
+:root body :is(#main-content, #main) .stage-content li { margin-bottom: 8px; }
+:root body :is(#main-content, #main) .stage-content li > :is(ul, ol) { margin: 8px 0 0; }
+:root body :is(#main-content, #main) .page-notes { margin-top: 64px; padding-top: 24px; }
+:root body :is(#main-content, #main) .page-notes h2 { margin-top: 0; }
+:root body :is(#main-content, #main) .footnotes li { margin-bottom: 8px; }
 
 /* Callouts: information and good news read as normal text under their
    heading. Warnings and alerts keep a colored edge, and no panel. */
-body.calm :is(#main-content, #main) .callout { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .callout .callout-title { display: block; margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
-body.calm :is(#main-content, #main) .callout :is(h4, h5).callout-title { font-size: var(--text-body); margin-bottom: 8px; }
-body.calm :is(#main-content, #main) .callout > :last-child:not(.callout-title) { margin-bottom: 0; }
-body.calm :is(#main-content, #main) .stage-alert { margin: 40px 0; padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-danger); border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .stage-alert__head { font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; color: var(--color-ink); }
-body.calm :is(#main-content, #main) .callout-warn,
-body.calm :is(#main-content, #main) .callout-alert { padding-left: 24px; border-left: 6px solid var(--color-warn); }
-body.calm :is(#main-content, #main) .callout-alert { border-left-color: var(--color-danger); }
+:root body :is(#main-content, #main) .callout { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .callout .callout-title { display: block; margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
+:root body :is(#main-content, #main) .callout :is(h4, h5).callout-title { font-size: var(--text-body); margin-bottom: 8px; }
+:root body :is(#main-content, #main) .callout > :last-child:not(.callout-title) { margin-bottom: 0; }
+:root body :is(#main-content, #main) .stage-alert { margin: 40px 0; padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-danger); border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .stage-alert__head { font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; color: var(--color-ink); }
+:root body :is(#main-content, #main) .callout-warn,
+:root body :is(#main-content, #main) .callout-alert { padding-left: 24px; border-left: 6px solid var(--color-warn); }
+:root body :is(#main-content, #main) .callout-alert { border-left-color: var(--color-danger); }
 
 /* Public charge and Life in the USA (loaded with public-charge.css, life.css or
    tools.css, whose one-declaration classes use !important) */
-body.calm :is(#main-content, #main).guide-article > h2 { padding-bottom: 0; border-bottom: 0; }
-body.calm :is(#main-content, #main).guide-article > :is(p, ul, ol),
-body.calm :is(#main-content, #main) :is(.callout, .pc-cta, .template-details, .info-card) > :is(p, ul, ol) { margin-bottom: 20px; }
-body.calm :is(#main-content, #main) :is(p, ul, ol):is(.lf-m-0, .lf-mb-6px, .lf-mb-8px, .lf-mb-12px) { margin-bottom: 20px !important; }
-body.calm :is(#main-content, #main) :is(.callout, .info-card) > :is(p, ul, ol):last-child { margin-bottom: 0 !important; }
-body.calm :is(#main-content, #main) :is(.callout, .pc-cta, .info-card, .guide-article) > :is(ul, ol) > li + li { margin-top: 8px; }
-body.calm :is(#main-content, #main) :is(.lf-fs-14px, .lf-fs-14px *) { font-size: var(--text-meta) !important; }
-body.calm :is(#main-content, #main) :is(.figure-centred figcaption, .due-tag, .pc-tag, .tl-btn, .tl-shown, .tl-stat-label, .tl-stat-meta, .snap-l, .map-legend-label, .map-source, .state-pick label, .state-pick select, .state-panel, .state-join, .state-none, .state-official, .rank-name, .rank-n, .rank-empty, .rank-more, .chat-region, .chat-join, .people-actions a, .pc-cta__alt, .pc-cell-note, .pc-bar, .pc-bar a, .email-template, .article-table caption, .tool legend, .field label, .field .hint, .field input, .field select, .field textarea, .check, .btn, .output, .stage-prevnext small) { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) :is(.snap-n, .tl-stat-val) { font-size: var(--text-h3); }
-body.calm :is(#main-content, #main) :is(.data-take, .people-card p, .map-header-left p, .tracker-memo p) { font-size: var(--text-body); }
-body.calm :is(#main-content, #main) .map-section { padding: 24px; }
-body.calm :is(#main-content, #main) .map-header-left > :is(h2, h3) { font-size: var(--text-h3); margin: 0 0 12px; }
-body.calm :is(#main-content, #main) :is(.pc-cta, .info-card) > .callout-title { display: block; font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; }
+:root body :is(#main-content, #main).guide-article > h2 { padding-bottom: 0; border-bottom: 0; }
+:root body :is(#main-content, #main).guide-article > :is(p, ul, ol),
+:root body :is(#main-content, #main) :is(.callout, .pc-cta, .template-details, .info-card) > :is(p, ul, ol) { margin-bottom: 20px; }
+:root body :is(#main-content, #main) :is(p, ul, ol):is(.lf-m-0, .lf-mb-6px, .lf-mb-8px, .lf-mb-12px) { margin-bottom: 20px !important; }
+:root body :is(#main-content, #main) :is(.callout, .info-card) > :is(p, ul, ol):last-child { margin-bottom: 0 !important; }
+:root body :is(#main-content, #main) :is(.callout, .pc-cta, .info-card, .guide-article) > :is(ul, ol) > li + li { margin-top: 8px; }
+:root body :is(#main-content, #main) :is(.lf-fs-14px, .lf-fs-14px *) { font-size: var(--text-meta) !important; }
+:root body :is(#main-content, #main) :is(.figure-centred figcaption, .due-tag, .pc-tag, .tl-btn, .tl-shown, .tl-stat-label, .tl-stat-meta, .snap-l, .map-legend-label, .map-source, .state-pick label, .state-pick select, .state-panel, .state-join, .state-none, .state-official, .rank-name, .rank-n, .rank-empty, .rank-more, .chat-region, .chat-join, .people-actions a, .pc-cta__alt, .pc-cell-note, .pc-bar, .pc-bar a, .email-template, .article-table caption, .tool legend, .field label, .field .hint, .field input, .field select, .field textarea, .check, .btn, .output, .stage-prevnext small) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) :is(.snap-n, .tl-stat-val) { font-size: var(--text-h3); }
+:root body :is(#main-content, #main) :is(.data-take, .people-card p, .map-header-left p, .tracker-memo p) { font-size: var(--text-body); }
+:root body :is(#main-content, #main) .map-section { padding: 24px; }
+:root body :is(#main-content, #main) .map-header-left > :is(h2, h3) { font-size: var(--text-h3); margin: 0 0 12px; }
+:root body :is(#main-content, #main) :is(.pc-cta, .info-card) > .callout-title { display: block; font-size: var(--text-h3); line-height: 1.4; margin: 0 0 12px; }
 
 /* Naturalization (loaded with naturalization.css; the English test page has its own <style>) */
-body.calm :is(#main-content, #main) .natz-tool { line-height: 1.6; }
-body.calm :is(#main-content, #main) .natz-tool :is(.content-section, .info-card, .community, .result) :is(p, ul, ol, li):not(.dyk, .source, .natz-soon) { line-height: 1.6; color: var(--color-ink); }
-body.calm :is(#main-content, #main) .natz-tool .content-section { margin-bottom: 64px; }
-body.calm :is(#main-content, #main) .natz-tool .content-section > :is(p, ul, ol):not(.steps),
-body.calm :is(#main-content, #main) .natz-tool.section > :is(p, ul, ol):not(.natz-steps),
-body.calm :is(#main-content, #main) .natz-tool .result > :is(p, ul),
-body.calm :is(#main-content, #main) .natz-tool .info-card > :is(p, ul, ol),
-body.calm :is(#main-content, #main) .checklist-container > .section > :is(p, ul, ol) { margin-bottom: 20px; }
-body.calm :is(#main-content, #main) .natz-tool :is(.content-section, .result, .info-card) > :is(ul, ol):not(.tl, .steps) > li + li { margin-top: 8px; }
-body.calm :is(#main-content, #main) .natz-tool .section-intro { max-width: 66ch; font-size: var(--text-body); padding-bottom: 0; border-bottom: 0; }
-body.calm :is(#main-content, #main) .natz-tool .section-label { margin: 64px 0 8px; }
-body.calm :is(#main-content, #main) .natz-tool .section-label + h2 { margin-top: 0; }
-body.calm :is(#main-content, #main) .natz-tool .info-card { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .natz-tool .info-card.warning { padding-left: 24px; border-left: 6px solid var(--color-warn); }
-body.calm :is(#main-content, #main) .natz-tool .info-card .info-card-head { margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
-body.calm :is(#main-content, #main) .natz-tool .info-card h4.info-card-head { font-size: var(--text-body); margin-bottom: 8px; }
-body.calm :is(#main-content, #main) .natz-tool .info-card > :last-child { margin-bottom: 0; }
-body.calm :is(#main-content, #main) :is(.natz-tool table, .natz-tool th, .natz-tool td, .vocab-table, .vocab-table th, .vocab-table td, .natz-tool .tl-what, .natz-tool .tl-note, .natz-tool .res-name, .natz-tool .res-desc, .natz-tool .fc-list li) { font-size: var(--text-body); }
-body.calm :is(#main-content, #main) :is(.source, .source a, .vocab-label, .vocab-sub, .vocab-words span, .downloads .btn, .back-link, .natz-tool .section-label, .natz-tool .natz-soon, .natz-tool .ctrl, .natz-tool .prep-count, .natz-tool .prep-list small, .natz-tool .btn-link, .natz-tool .btn-primary, .natz-tool .btn-known, .natz-tool .btn-review, .natz-tool .calc-error, .natz-tool .result-kicker, .natz-tool .result-sub, .natz-tool .tl-when, .natz-tool .pill, .natz-tool .res-tag, .natz-tool .reviewed, .natz-tool .sources li, .natz-tool .field input[type="date"], .natz-tool .fc-check, .natz-tool .fc-meta, .natz-tool .fc-eyebrow, .natz-tool .fc-hint, .natz-tool .fc-answers li, .natz-tool .fc-uscis, .natz-tool .fc-note, .natz-tool .fc-star, .natz-tool .fc-status, .natz-tool .fc-empty, .natz-tool .fc-list summary) { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) .natz-tool :is(.steps, .natz-steps) > li::before { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) .source { color: var(--color-ink-muted); }
-body.calm :is(#main-content, #main) .subtitle { font-size: var(--text-lead); line-height: 1.5; }
-body.calm :is(#main-content, #main) .natz-tool .result-date { font-size: var(--text-h2); }
-body.calm :is(#main-content, #main) .natz-tool :is(.fc-card, .fc-inner) { min-height: 440px; }
-body.calm :is(#main-content, #main) .natz-tool .fc-face { padding: 20px; }
-body.calm :is(#main-content, #main) .natz-tool .fc-answers li { line-height: 1.4; }
-body.calm :is(#main-content, #main) .natz-tool .fc-q { font-size: var(--text-h3); }
-body.calm :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 24px; margin-bottom: 24px; }
-body.calm :is(#main-content, #main) :is(.natz-tool .prep-head, .vocab-card) :is(h2, h3) { margin-top: 0; }
-body.calm :is(#main-content, #main) :is(.natz-tool .res-grid, .vocab-grid) { margin-bottom: 20px; }
-body.calm :is(#main-content, #main) .natz-tool .natz-steps > li { padding-bottom: 40px; }
-body.calm :is(#main-content, #main) .natz-tool .natz-steps h3 { margin: 0 0 8px; }
+:root body :is(#main-content, #main) .natz-tool { line-height: 1.6; }
+:root body :is(#main-content, #main) .natz-tool :is(.content-section, .info-card, .community, .result) :is(p, ul, ol, li):not(.dyk, .source, .natz-soon) { line-height: 1.6; color: var(--color-ink); }
+:root body :is(#main-content, #main) .natz-tool .content-section { margin-bottom: 64px; }
+:root body :is(#main-content, #main) .natz-tool .content-section > :is(p, ul, ol):not(.steps),
+:root body :is(#main-content, #main) .natz-tool.section > :is(p, ul, ol):not(.natz-steps),
+:root body :is(#main-content, #main) .natz-tool .result > :is(p, ul),
+:root body :is(#main-content, #main) .natz-tool .info-card > :is(p, ul, ol),
+:root body :is(#main-content, #main) .checklist-container > .section > :is(p, ul, ol) { margin-bottom: 20px; }
+:root body :is(#main-content, #main) .natz-tool :is(.content-section, .result, .info-card) > :is(ul, ol):not(.tl, .steps) > li + li { margin-top: 8px; }
+:root body :is(#main-content, #main) .natz-tool .section-intro { max-width: 66ch; font-size: var(--text-body); padding-bottom: 0; border-bottom: 0; }
+:root body :is(#main-content, #main) .natz-tool .section-label { margin: 64px 0 8px; }
+:root body :is(#main-content, #main) .natz-tool .section-label + h2 { margin-top: 0; }
+:root body :is(#main-content, #main) .natz-tool .info-card { margin: 40px 0; padding: 0; border: 0; border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .natz-tool .info-card.warning { padding-left: 24px; border-left: 6px solid var(--color-warn); }
+:root body :is(#main-content, #main) .natz-tool .info-card .info-card-head { margin: 0 0 12px; font-size: var(--text-h3); line-height: 1.4; color: var(--color-ink); }
+:root body :is(#main-content, #main) .natz-tool .info-card h4.info-card-head { font-size: var(--text-body); margin-bottom: 8px; }
+:root body :is(#main-content, #main) .natz-tool .info-card > :last-child { margin-bottom: 0; }
+:root body :is(#main-content, #main) :is(.natz-tool table, .natz-tool th, .natz-tool td, .vocab-table, .vocab-table th, .vocab-table td, .natz-tool .tl-what, .natz-tool .tl-note, .natz-tool .res-name, .natz-tool .res-desc, .natz-tool .fc-list li) { font-size: var(--text-body); }
+:root body :is(#main-content, #main) :is(.source, .source a, .vocab-label, .vocab-sub, .vocab-words span, .downloads .btn, .back-link, .natz-tool .section-label, .natz-tool .natz-soon, .natz-tool .ctrl, .natz-tool .prep-count, .natz-tool .prep-list small, .natz-tool .btn-link, .natz-tool .btn-primary, .natz-tool .btn-known, .natz-tool .btn-review, .natz-tool .calc-error, .natz-tool .result-kicker, .natz-tool .result-sub, .natz-tool .tl-when, .natz-tool .pill, .natz-tool .res-tag, .natz-tool .reviewed, .natz-tool .sources li, .natz-tool .field input[type="date"], .natz-tool .fc-check, .natz-tool .fc-meta, .natz-tool .fc-eyebrow, .natz-tool .fc-hint, .natz-tool .fc-answers li, .natz-tool .fc-uscis, .natz-tool .fc-note, .natz-tool .fc-star, .natz-tool .fc-status, .natz-tool .fc-empty, .natz-tool .fc-list summary) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) .natz-tool :is(.steps, .natz-steps) > li::before { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) .source { color: var(--color-ink-muted); }
+:root body :is(#main-content, #main) .subtitle { font-size: var(--text-lead); line-height: 1.5; }
+:root body :is(#main-content, #main) .natz-tool .result-date { font-size: var(--text-h2); }
+:root body :is(#main-content, #main) .natz-tool :is(.fc-card, .fc-inner) { min-height: 440px; }
+:root body :is(#main-content, #main) .natz-tool .fc-face { padding: 20px; }
+:root body :is(#main-content, #main) .natz-tool .fc-answers li { line-height: 1.4; }
+:root body :is(#main-content, #main) .natz-tool .fc-q { font-size: var(--text-h3); }
+:root body :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 24px; margin-bottom: 24px; }
+:root body :is(#main-content, #main) :is(.natz-tool .prep-head, .vocab-card) :is(h2, h3) { margin-top: 0; }
+:root body :is(#main-content, #main) :is(.natz-tool .res-grid, .vocab-grid) { margin-bottom: 20px; }
+:root body :is(#main-content, #main) .natz-tool .natz-steps > li { padding-bottom: 40px; }
+:root body :is(#main-content, #main) .natz-tool .natz-steps h3 { margin: 0 0 8px; }
 @media (max-width: 600px) {
-  body.calm :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 20px; }
+  :root body :is(#main-content, #main) .natz-tool :is(.prep-group, .calc) { padding: 20px; }
 }
 
 /* Tools (print styles stay as they were: tools pages load this file for screens only) */
@@ -229,48 +229,48 @@ body.calm-tools :is(#main-content, #main) .sheet h2:first-child { margin-top: 20
 body.calm-tools :is(#main-content, #main) .sheet .checklist li { font-size: var(--text-meta); }
 
 /* Data pages (loaded with data-section.css). The dashboard's own rules follow. */
-body.calm :is(#main-content, #main) .content-section { padding-block: 0; border-top: 0; }
-body.calm :is(#main-content, #main) .section-hd { margin-bottom: 20px; }
-body.calm :is(#main-content, #main) :is(.page-hero-sub, .section-hd__sub, .od-text, .od-list, .od-list li, .trend-note, .trend-note p, .dsx-group > p, .esc > p, .esc section p, .esc section li, .esc dl.terms, .esc .callout, .tvu p, .tvu section li, .tvu .callout, .avd-context, .pipeline-row__name, .pipeline-row__summary, .pipeline-row__summary p, .calc-warning, .calc-card__desc, .calc-result__sub, .dmeth .content-section p, .dmeth .content-section li, .stat .label) { font-size: var(--text-body); color: var(--color-ink); }
-body.calm :is(#main-content, #main) :is(.dsx-tag, .dsx-desc, .dsx-when, .note, .note a, .metrics-note, .od-chartnote, .od-fy, .od-details summary, .av-table-details summary, .esc details, .tvu details, .esc table, .tvu table, .dmeth table, .av-charts .table, .od-details .table, .content-section .table, .esc .sources li, .tvu .sources li, .tvu .qsub, .tvu footer, .stat .help, .stat-block__label, .stat-block__note, .freshness-badge, .calc-card__badge, .calc-label, .calc-field, .calc-btn, .calc-result__label, .calc-disclaimer, .av-asof, .pace-chart figcaption, .pace-chart figcaption *, .pace-chart__n, .pace-chart__q, .pace-chart__k) { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) :is(.esc table, .tvu table, .dmeth table, .content-section .table) :is(th, td, caption, tfoot *) { font-size: var(--text-meta); }
-body.calm :is(#main-content, #main) :is(.note, .metrics-note, .od-chartnote) { color: var(--color-ink-muted); }
-body.calm :is(#main-content, #main) :is(.stat b, .stat-block__value) { font-size: var(--text-h2); font-weight: 700; }
-body.calm :is(#main-content, #main) :is(.calc-card__title, .calc-result__date) { font-size: var(--text-h3); margin: 0 0 12px; }
-body.calm :is(#main-content, #main) :is(.od-text, .od-list, .od-chartnote, .metrics-note, .section-hd__sub) { margin-bottom: 20px; }
-body.calm :is(#main-content, #main) .od-list li { margin-bottom: 8px; }
-body.calm :is(#main-content, #main) :is(.od-chartnote, .metrics-note) { margin-top: 20px; }
+:root body :is(#main-content, #main) .content-section { padding-block: 0; border-top: 0; }
+:root body :is(#main-content, #main) .section-hd { margin-bottom: 20px; }
+:root body :is(#main-content, #main) :is(.page-hero-sub, .section-hd__sub, .od-text, .od-list, .od-list li, .trend-note, .trend-note p, .dsx-group > p, .esc > p, .esc section p, .esc section li, .esc dl.terms, .esc .callout, .tvu p, .tvu section li, .tvu .callout, .avd-context, .pipeline-row__name, .pipeline-row__summary, .pipeline-row__summary p, .calc-warning, .calc-card__desc, .calc-result__sub, .dmeth .content-section p, .dmeth .content-section li, .stat .label) { font-size: var(--text-body); color: var(--color-ink); }
+:root body :is(#main-content, #main) :is(.dsx-tag, .dsx-desc, .dsx-when, .note, .note a, .metrics-note, .od-chartnote, .od-fy, .od-details summary, .av-table-details summary, .esc details, .tvu details, .esc table, .tvu table, .dmeth table, .av-charts .table, .od-details .table, .content-section .table, .esc .sources li, .tvu .sources li, .tvu .qsub, .tvu footer, .stat .help, .stat-block__label, .stat-block__note, .freshness-badge, .calc-card__badge, .calc-label, .calc-field, .calc-btn, .calc-result__label, .calc-disclaimer, .av-asof, .pace-chart figcaption, .pace-chart figcaption *, .pace-chart__n, .pace-chart__q, .pace-chart__k) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) :is(.esc table, .tvu table, .dmeth table, .content-section .table) :is(th, td, caption, tfoot *) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) :is(.note, .metrics-note, .od-chartnote) { color: var(--color-ink-muted); }
+:root body :is(#main-content, #main) :is(.stat b, .stat-block__value) { font-size: var(--text-h2); font-weight: 700; }
+:root body :is(#main-content, #main) :is(.calc-card__title, .calc-result__date) { font-size: var(--text-h3); margin: 0 0 12px; }
+:root body :is(#main-content, #main) :is(.od-text, .od-list, .od-chartnote, .metrics-note, .section-hd__sub) { margin-bottom: 20px; }
+:root body :is(#main-content, #main) .od-list li { margin-bottom: 8px; }
+:root body :is(#main-content, #main) :is(.od-chartnote, .metrics-note) { margin-top: 20px; }
 /* Pages laid out as a column take their gaps from the column */
-body.calm :is(#main-content, #main) :is(.esc, .tvu) { gap: 20px; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) > :is(section, .stats, .toc) { margin-top: 40px; }
-body.calm :is(#main-content, #main) .tvu #quarter-table { margin-top: 40px; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) section { gap: 20px; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) h2 { margin: 0; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) h3 { margin: 20px 0 0; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) :is(.av-card, .card) h3 { margin: 0 0 8px; }
-body.calm :is(#main-content, #main) :is(.esc, .tvu) .callout { margin: 0; }
-body.calm :is(#main-content, #main) .tvu .card { padding: 0; border: 0; border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .av-charts .container > .av-card { margin-top: 40px; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) { gap: 20px; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) > :is(section, .stats, .toc) { margin-top: 40px; }
+:root body :is(#main-content, #main) .tvu #quarter-table { margin-top: 40px; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) section { gap: 20px; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) h2 { margin: 0; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) h3 { margin: 20px 0 0; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) :is(.av-card, .card) h3 { margin: 0 0 8px; }
+:root body :is(#main-content, #main) :is(.esc, .tvu) .callout { margin: 0; }
+:root body :is(#main-content, #main) .tvu .card { padding: 0; border: 0; border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .av-charts .container > .av-card { margin-top: 40px; }
 /* Notes read as normal text; the one warning keeps its colored edge */
-body.calm :is(#main-content, #main) .trend-note { margin: 24px 0; padding: 0; border: 0; background: none; }
-body.calm :is(#main-content, #main) .calc-warning { margin: 0 0 40px; padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-warn); border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .in-short { padding: 24px; }
-body.calm :is(#main-content, #main) .in-short h2 { font-size: var(--text-h3); line-height: 1.3; margin: 0 0 12px; }
+:root body :is(#main-content, #main) .trend-note { margin: 24px 0; padding: 0; border: 0; background: none; }
+:root body :is(#main-content, #main) .calc-warning { margin: 0 0 40px; padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-warn); border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .in-short { padding: 24px; }
+:root body :is(#main-content, #main) .in-short h2 { font-size: var(--text-h3); line-height: 1.3; margin: 0 0 12px; }
 /* The contents box lines up with the text beside it */
-body.calm :is(#main-content, #main):not(.guide-article) > .toc.otp { margin-inline: 24px; }
+:root body :is(#main-content, #main):not(.guide-article) > .toc.otp { margin-inline: 24px; }
 @media (max-width: 480px) {
-  body.calm :is(#main-content, #main) .pace-chart__bars li { grid-template-columns: 112px 1fr 64px; }
-  body.calm :is(#main-content, #main) .pipeline-row__head { flex-wrap: wrap; gap: 8px; }
-  body.calm :is(#main-content, #main) .pipeline-row__badge { margin-left: 0; }
+  :root body :is(#main-content, #main) .pace-chart__bars li { grid-template-columns: 112px 1fr 64px; }
+  :root body :is(#main-content, #main) .pipeline-row__head { flex-wrap: wrap; gap: 8px; }
+  :root body :is(#main-content, #main) .pipeline-row__badge { margin-left: 0; }
 }
-body.calm :is(#main-content, #main) .av-chart > .table :is(th, td) { padding-inline: 8px; }
+:root body :is(#main-content, #main) .av-chart > .table :is(th, td) { padding-inline: 8px; }
 /* The list of data pages */
-body.calm :is(#main-content, #main) .dsx-pages a { font-size: var(--text-body); }
-body.calm :is(#main-content, #main) .dsx-pages .dsx-desc a { display: inline; min-height: 0; font: inherit; color: inherit; }
-body.calm :is(#main-content, #main) .dsx-group + .dsx-group { margin-top: 64px; }
+:root body :is(#main-content, #main) .dsx-pages a { font-size: var(--text-body); }
+:root body :is(#main-content, #main) .dsx-pages .dsx-desc a { display: inline; min-height: 0; font: inherit; color: inherit; }
+:root body :is(#main-content, #main) .dsx-group + .dsx-group { margin-top: 64px; }
 
 /* Dashboard */
-body.calm :is(#main-content, #main) :is(.av, .av-charts) {
+:root body :is(#main-content, #main) :is(.av, .av-charts) {
   --cds-gap-xs: 8px;
   --cds-gap-sm: 12px;
   --cds-gap-md: 20px;
@@ -280,36 +280,84 @@ body.calm :is(#main-content, #main) :is(.av, .av-charts) {
   --cds-pad-md: 12px;
   --cds-pad-lg: 20px;
 }
-body.calm :is(#main-content, #main) .av-sec-head { padding-top: 24px; margin-bottom: 12px; }
-body.calm :is(#main-content, #main) .av-sec-head h2 { margin: 0; }
-body.calm :is(#main-content, #main) .av p { margin: 0; }
-body.calm :is(#main-content, #main) .av p + p:not(.avd-tn__tile) { margin-top: 12px; }
-body.calm :is(#main-content, #main) :is(.dsx-hero .dsx-source, .av > header > .av-muted, .av-sec > .av-muted, .avd-front) { font-size: var(--text-body); color: var(--color-ink-soft); }
-body.calm :is(#main-content, #main) .avd-front { color: var(--color-ink); margin: 20px 0 0; }
-body.calm :is(#main-content, #main) .av-grid { gap: 64px 40px; margin-top: 40px; }
-body.calm :is(#main-content, #main) .av-card { padding: 0; border: 0; border-radius: 0; background: none; }
-body.calm :is(#main-content, #main) .av-card h3 { margin: 0 0 8px; }
-body.calm :is(#main-content, #main) .av-kpis { gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+:root body :is(#main-content, #main) .av-sec-head { padding-top: 24px; margin-bottom: 12px; }
+:root body :is(#main-content, #main) .av-sec-head h2 { margin: 0; }
+:root body :is(#main-content, #main) .av p { margin: 0; }
+:root body :is(#main-content, #main) .av p + p:not(.avd-tn__tile) { margin-top: 12px; }
+:root body :is(#main-content, #main) :is(.dsx-hero .dsx-source, .av > header > .av-muted, .av-sec > .av-muted, .avd-front) { font-size: var(--text-body); color: var(--color-ink-soft); }
+:root body :is(#main-content, #main) .avd-front { color: var(--color-ink); margin: 20px 0 0; }
+:root body :is(#main-content, #main) .av-grid { gap: 64px 40px; margin-top: 40px; }
+:root body :is(#main-content, #main) .av-card { padding: 0; border: 0; border-radius: 0; background: none; }
+:root body :is(#main-content, #main) .av-card h3 { margin: 0 0 8px; }
+:root body :is(#main-content, #main) .av-kpis { gap: 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 1200px) {
-  body.calm :is(#main-content, #main) .av-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  :root body :is(#main-content, #main) .av-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 340px) {
-  body.calm :is(#main-content, #main) .av-kpis { grid-template-columns: minmax(0, 1fr); }
+  :root body :is(#main-content, #main) .av-kpis { grid-template-columns: minmax(0, 1fr); }
 }
-body.calm :is(#main-content, #main) .av-kpi h3 { font-size: var(--text-body); }
-body.calm :is(#main-content, #main) .av-kpi .av-big { font-size: var(--text-h2); margin: 8px 0; }
-body.calm :is(#main-content, #main) .avd-tn { gap: 40px; margin: 12px 0 20px; }
-body.calm :is(#main-content, #main) .avd-tn__tile { padding: 0; border: 0; background: none; }
-body.calm :is(#main-content, #main) .avd-tn__v { font-size: var(--text-h2); }
-body.calm :is(#main-content, #main) .avd-alert { padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-danger); border-radius: 0; background: none; margin-top: 24px; }
-body.calm :is(#main-content, #main) .avd-tier { border-width: 0 0 0 6px; border-radius: 0; }
-body.calm :is(#main-content, #main) .avd-tier__hd b { font-size: var(--text-lead); }
+:root body :is(#main-content, #main) .av-kpi h3 { font-size: var(--text-body); }
+:root body :is(#main-content, #main) .av-kpi .av-big { font-size: var(--text-h2); margin: 8px 0; }
+:root body :is(#main-content, #main) .avd-tn { gap: 40px; margin: 12px 0 20px; }
+:root body :is(#main-content, #main) .avd-tn__tile { padding: 0; border: 0; background: none; }
+:root body :is(#main-content, #main) .avd-tn__v { font-size: var(--text-h2); }
+:root body :is(#main-content, #main) .avd-alert { padding: 0 0 0 24px; border: 0; border-left: 6px solid var(--color-danger); border-radius: 0; background: none; margin-top: 24px; }
+:root body :is(#main-content, #main) .avd-tier { border-width: 0 0 0 6px; border-radius: 0; }
+:root body :is(#main-content, #main) .avd-tier__hd b { font-size: var(--text-lead); }
 /* Text inside chart drawings keeps its size */
-body.calm :is(#main-content, #main) :is(.av, .av-charts) svg { --cds-font-size-caption: 0.9375rem; }
+:root body :is(#main-content, #main) :is(.av, .av-charts) svg { --cds-font-size-caption: 0.9375rem; }
 
 @media print {
-  body.calm :is(#main-content, #main) :is(.callout-warn, .calc-warning),
-  body.calm :is(#main-content, #main) .natz-tool .info-card.warning,
-  body.calm :is(#main-content, #main) .stage-alert,
-  body.calm :is(#main-content, #main) .callout-alert { border: 0; border-left: 6px solid #000; }
+  :root body :is(#main-content, #main) :is(.callout-warn, .calc-warning),
+  :root body :is(#main-content, #main) .natz-tool .info-card.warning,
+  :root body :is(#main-content, #main) .stage-alert,
+  :root body :is(#main-content, #main) .callout-alert { border: 0; border-left: 6px solid #000; }
 }
+
+/* News: the full list on /news and the headlines on the homepage (news.js) */
+:root body :is(#main-content, #main) :is(.news-filters button, .news-meta, .news-tag, .news-sources, .news-jump, .embassy-note, .embassy-note *),
+:root body .news-rail :is(a, time, .news-rail-month, .news-rail-hd) { font-size: var(--text-meta); }
+:root body .news-rail :is(.news-rail-month, .news-rail-hd) { letter-spacing: normal; text-transform: none; }
+:root body :is(#main-content, #main) .news-item { padding: 24px 0; }
+:root body :is(#main-content, #main) .news-item:first-child { padding-top: 0; }
+:root body :is(#main-content, #main) .news-title { font-size: 20px; font-weight: 700; margin: 8px 0; }
+:root body :is(#main-content, #main) .news-meta { margin: 0; }
+:root body :is(#main-content, #main) .news-sources { margin: 12px 0 0; }
+:root body :is(#main-content, #main) .news-points { margin: 12px 0 0; }
+:root body :is(#main-content, #main) .news-points li { margin: 0 0 8px; }
+:root body :is(#main-content, #main) .news-month + .news-month { margin-top: 64px; }
+:root body :is(#main-content, #main) .news-month-hd { margin: 0 0 20px; }
+:root body :is(#main-content, #main) .news-filters { margin: 0 0 40px; }
+:root body :is(#main-content, #main) .news-jump { margin: 0 0 40px; padding: 0; background: none; }
+:root body :is(#main-content, #main) .news-jump-hd { font-size: var(--text-h3); margin: 0 0 8px; }
+:root body :is(#main-content, #main) .pg-intro { font-size: var(--text-body); }
+:root body :is(#main-content, #main) .pg-intro p { margin-bottom: 20px; }
+:root body :is(#main-content, #main) .pg-header { margin-bottom: 24px; padding-bottom: 0; border-bottom: 0; }
+
+/* Glossary page: definitions are the page's text, so they take the body size */
+:root body :is(#main-content, #main) div.glossary { border: 0; border-radius: 0; margin: 24px 0 0; }
+:root body :is(#main-content, #main) div.glossary .glossary__list { border-top: 0; }
+:root body :is(#main-content, #main) div.glossary .glossary__row { padding: 12px 0; max-width: none; }
+:root body :is(#main-content, #main) div.glossary :is(.glossary__term, .glossary__body, .glossary__body *) { font-size: var(--text-body); }
+
+/* Corrections log */
+:root body :is(#main-content, #main) :is(.correction__meta, .correction__meta *, .correction dt) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) .correction { padding: 24px 0; }
+
+/* Privacy policy */
+:root body :is(#main-content, #main) :is(.privacy-header, .privacy-section h2) { padding-bottom: 0; border-bottom: 0; }
+:root body :is(#main-content, #main) .privacy-header { margin-bottom: 24px; }
+:root body :is(#main-content, #main) :is(.privacy-intro, .privacy-section) { font-size: var(--text-body); margin-bottom: 0; }
+:root body :is(#main-content, #main) .privacy-intro { margin-bottom: 24px; }
+:root body :is(#main-content, #main) .privacy-section :is(p, ul, ol) { margin-bottom: 20px; }
+:root body :is(#main-content, #main) .privacy-section li { margin-bottom: 8px; }
+:root body :is(#main-content, #main) .privacy-section :is(ul, ol) { margin-left: 0; padding-left: 24px; }
+:root body :is(#main-content, #main) .contact-info { margin: 24px 0 0; padding: 0; border: 0; background: none; }
+
+/* 404 and search */
+:root body :is(#main-content, #main) .nf-wrap { padding: 64px 24px; }
+:root body :is(#main-content, #main) .nf-lead { font-size: var(--text-body); margin: 0 auto 24px; }
+:root body :is(#main-content, #main) :is(.nf-eyebrow, .nf-tried, .search-common__label, .search-common button, .search-fallback, .search-fallback a) { font-size: var(--text-meta); }
+:root body :is(#main-content, #main) #search :is(.pagefind-ui__result-title, .pagefind-ui__result-title a) { font-size: 20px; }
+:root body :is(#main-content, #main) #search .pagefind-ui__result-nested a { font-size: var(--text-body); }
+:root body :is(#main-content, #main) #search :is(.pagefind-ui__result-excerpt, .pagefind-ui__result-excerpt mark, .pagefind-ui__message, .pagefind-ui__button, .pagefind-ui__search-clear) { font-size: var(--text-meta); }
