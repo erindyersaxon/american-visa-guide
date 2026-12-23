@@ -71,7 +71,9 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 - **No em dashes** in page text (D5). **(test)** Use a full stop, a colon or a semicolon. Lists of links read "link: description".
 - **Lists:** order by sequence or by risk, never alphabetically by default.
 - **Dates:** "7 December 2026": day, month, year.
-- **Spelling:** American ("color", "organization", "license"). Write "US", not "U.S.", except inside an official name or title quoted word for word, such as a form title or a source's headline.
+- **Spelling:** American ("color", "organization", "license"). Write "US", not "U.S.", except inside an official name or title quoted word for word, such as a form title or a source's headline. "Driving licence" stays, as the UK document's official name. **(test)**
+- **Medians:** member figures are medians. Never call them averages. **(test)**
+- **Track My Visa:** every mention in body copy and news notes links to trackmyvisa.com. **(test)**
 - **London only:** a step, address or report that holds only for cases at the US Embassy London starts with `<span class="london-only">London only</span>`. A page that uses the label explains it once, in `<p class="london-key">` at the end of the article header. A heading that starts "London:" covers its section and needs no label. Use the words, never a flag: a flag reads as nationality, while the label is about where the case is processed, and Windows shows flag emoji as letters (decided 21 December 2026).
 
 ## 5. Callouts and folded sections
@@ -120,7 +122,7 @@ Every content page shows its dates straight after the H1, in the `article-header
 
 ## 9. Before you publish
 
-1. `npm test` passes, apart from known failures listed in the PR.
+1. `npm test` passes, apart from known failures listed in the PR. GitHub also runs it on every pull request.
 2. Render the page at 1366px and on a phone: no overlap with the rail, nothing clipped, no sideways scroll.
 3. Every `?v=` is bumped for the files you changed.
 4. Anchor ids are unchanged, or the old ones redirect.
