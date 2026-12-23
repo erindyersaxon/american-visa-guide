@@ -20,6 +20,10 @@ async function hostExists(host) {
   }
 }
 
+// eCFR and the Federal Register send automated checks here instead of answering
+// 403. It says nothing about the page.
+const BLOCK_PAGES = new Set(['unblock.federalregister.gov']);
+
 // A page that has gone often redirects to the site's homepage or an error
 // page, which answers 200. Returns why the end point looks wrong, or null.
 export function suspectRedirect(from, to) {
@@ -85,7 +89,12 @@ export async function sortLinks(report, exists = hostExists) {
   const failed = new Set(links.keys());
   for (const { file, row } of each(report.redirect_map)) {
     const end = row.redirects.at(-1)?.url;
-    const why = end && !failed.has(row.origin) && suspectRedirect(row.origin, end);
+    if (!end || failed.has(row.origin)) continue;
+    if (BLOCK_PAGES.has(new URL(end).hostname)) {
+      add('manual', row.origin, `The site refused the check (sent it to ${end})`, file);
+      continue;
+    }
+    const why = suspectRedirect(row.origin, end);
     if (why) add('suspect', row.origin, `Works, but ${why}`, file);
   }
 
