@@ -320,7 +320,7 @@
 
     if (s.accessDenied) {
       target.appendChild(box('warn', 'USCIS said "Access Denied"', [
-        'Since about 22 November 2026, members report these links return "Access Denied", even when signed in. Make sure you are signed in to my.uscis.gov in this same browser and try again later.',
+        'From about 22 November 2026, some members got "Access Denied" from these links, even when signed in. Make sure you are signed in to my.uscis.gov in this same browser and try again later.',
         'The myUSCIS case page still has to load this data to show your case, so it may still appear in your browser\'s developer tools (Network tab). I have not confirmed this.',
       ]));
     } else if (s.errors.length) {
