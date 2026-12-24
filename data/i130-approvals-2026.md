@@ -1,8 +1,8 @@
 # I-130 approvals 2026: escalation dataset
 
-`i130-approvals-2026-totals.csv` holds totals from 579 I-130 approvals that members posted in the
+`i130-approvals-2026-totals.csv` holds totals from 580 I-130 approvals that members posted in the
 [Track My Visa](https://trackmyvisa.com) Discord approvals channel, approved 19 Nov 2025 to 23 Dec 2026, read and coded by hand by
-American Visa Guide on 4, 9, 12, 13, 15, 17, 21, 22 and 23 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
+American Visa Guide on 4, 9, 12, 13, 15, 17, 21, 22, 23 and 24 Dec 2026. This is not data released by [Track My Visa](https://trackmyvisa.com).
 
 The rows behind these totals are private. They hold no usernames.
 
@@ -34,7 +34,7 @@ worked out from the total.
 | `demand_letter_sent_at`, `wom_filed_at` | The same waits in four bands. `16 to 18 months` means 16 or more and under 18 |
 | `most_formal_step` | The most formal step the member mentioned, in this order: writ of mandamus, demand letter, review request, expedite request, inquiry only, none mentioned |
 | `petitioner_interview` | `yes` if a petitioner interview came before approval |
-| `rfe_or_noid_reported` | `yes` if the member said they had a Request for Evidence (RFE) or a Notice of Intent to Deny (NOID) at any point, `no` if they said they had none, left out if the post didn't say or couldn't be matched (52 cases) |
+| `rfe_or_noid_reported` | `yes` if the member said they had a Request for Evidence (RFE) or a Notice of Intent to Deny (NOID) at any point, `no` if they said they had none, left out if the post didn't say or couldn't be matched (53 cases) |
 | `rfe_response_before_approval` | `yes` if approval came soon after an RFE/NOID response |
 
 ## Caveats
@@ -59,6 +59,7 @@ escalation if the post says so or its dates show it.
 
 ## Changes
 
+- 24 Dec 2026: added 1 spouse approval posted in December. /data/escalations was updated to match.
 - 23 Dec 2026: added 1 spouse approval posted in December. /data/escalations was updated to match.
 - 22 Dec 2026: added how long spouse petitioners had waited when they escalated: 76 dated demand letters and 36 dated writs, by band and by filing period, and the days to approval before and after 18 months. No other totals changed.
 - 22 Dec 2026: added how the petitioner interview rates on /data/escalations were counted. No totals changed.
