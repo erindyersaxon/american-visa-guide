@@ -848,13 +848,13 @@ dash.draw('awaiting', (el) => {
 });
 
 // ---------- Interviews ----------
-// The six outcomes in three tiers. Each keeps its own mark: the check for
+// The seven outcomes in three tiers. Each keeps its own mark: the check for
 // 221(g) later approved, stripes for 221(g) not yet approved, an outline for
-// 212(a)(4) refusals, so colour is never the only cue.
+// 212(a)(4) refusals, a cross for the travel ban, so colour is never the only cue.
 const OUTCOME_TIERS = [
   {tier: 'Approved', cls: 'approved', items: [['Approved at interview', {fill: 'var(--av-members)'}], ['221(g), later approved', {fill: 'var(--av-later)', mark: 'check'}]]},
   {tier: 'Pending or paused', cls: 'pending', items: [['221(g), not yet approved', {fill: 'var(--av-warn-mark)', mark: 'hatch'}], ['Held by the visa pause', {fill: 'var(--av-warn-mark)'}]]},
-  {tier: 'Refused', cls: 'refused', items: [['Refused', {fill: 'var(--av-refused)'}], ['Refused under 212(a)(4), public charge', {hollow: 'var(--av-refused)'}]]},
+  {tier: 'Refused', cls: 'refused', items: [['Refused', {fill: 'var(--av-refused)'}], ['Refused under 212(a)(4), public charge', {hollow: 'var(--av-refused)'}], ['Refused under 212(f), travel ban', {fill: 'var(--av-refused)', mark: 'cross'}]]},
 ];
 function outcomeMark(svg, g, sz, s) {
   if (s.mark === 'hatch') {
@@ -872,7 +872,9 @@ function outcomeMark(svg, g, sz, s) {
   if (s.hollow) return g.append('rect').attr('x', 1).attr('y', 1).attr('width', sz - 2).attr('height', sz - 2).attr('rx', 2)
     .style('fill', 'none').style('stroke', s.hollow).style('stroke-width', 2);
   g.append('rect').attr('width', sz).attr('height', sz).attr('rx', 2).style('fill', s.fill);
-  if (s.mark === 'check') g.append('path').attr('d', `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`)
+  const d = s.mark === 'check' ? `M${sz * 0.24} ${sz * 0.52}L${sz * 0.42} ${sz * 0.7}L${sz * 0.77} ${sz * 0.31}`
+    : s.mark === 'cross' ? `M${sz * 0.28} ${sz * 0.28}L${sz * 0.72} ${sz * 0.72}M${sz * 0.72} ${sz * 0.28}L${sz * 0.28} ${sz * 0.72}` : null;
+  if (d) g.append('path').attr('d', d)
     .style('fill', 'none').style('stroke', 'var(--color-card)').style('stroke-width', Math.max(1.5, sz * 0.12)).style('stroke-linecap', 'round').style('stroke-linejoin', 'round');
 }
 const outcomeCounts = (rows) => {

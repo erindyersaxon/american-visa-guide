@@ -136,11 +136,12 @@ export function registerCalcs(dash, d3) {
   dash.calc('outcomes', {
     inputs: ['member_rows'],
     title: 'Interview outcomes',
-    description: 'Members by the outcome status the database derives from their interview and resolution answers. Members not approved whose answers cite INA 212(a)(4) or public charge are counted on their own.',
+    description: 'Members by the outcome status the database derives from their interview and resolution answers. Members not approved whose answers cite INA 212(a)(4) or public charge, or the travel ban under INA 212(f), are counted on their own.',
     fn: (member_rows) => {
       const pc = r => (r.public_charge === true || r.public_charge === 'true') && (r.outcome_status === 'not_approved' || r.outcome_status === 'denied');
-      return [['approved', 'Approved at interview'], ['cleared', '221(g), later approved'], ['not_approved', '221(g), not yet approved'], ['public_charge', 'Refused under 212(a)(4), public charge'], ['visa_pause', 'Held by the visa pause'], ['denied', 'Refused']]
-        .map(([k, outcome]) => ({outcome, members: member_rows.filter(r => k === 'public_charge' ? pc(r) : r.outcome_status === k && !pc(r)).length}));
+      const tb = r => !pc(r) && (r.travel_ban === true || r.travel_ban === 'true') && ['visa_pause', 'not_approved', 'denied'].includes(r.outcome_status);
+      return [['approved', 'Approved at interview'], ['cleared', '221(g), later approved'], ['not_approved', '221(g), not yet approved'], ['public_charge', 'Refused under 212(a)(4), public charge'], ['visa_pause', 'Held by the visa pause'], ['travel_ban', 'Refused under 212(f), travel ban'], ['denied', 'Refused']]
+        .map(([k, outcome]) => ({outcome, members: member_rows.filter(r => k === 'public_charge' ? pc(r) : k === 'travel_ban' ? tb(r) : r.outcome_status === k && !pc(r) && !tb(r)).length}));
     }
   });
 

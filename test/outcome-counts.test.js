@@ -12,7 +12,7 @@ const { KEYS, view } = sandbox.module.exports
 
 const data = (over = {}, at = '2026-12-31T23:30:00Z') => ({
   meta: { last_updated: at },
-  outcomes: { approved: 180, cleared: 12, not_approved: 4, visa_pause: 3, denied: 2, public_charge: 1, total: 202, approval_pct: 95, ...over },
+  outcomes: { approved: 180, cleared: 12, not_approved: 4, visa_pause: 2, denied: 2, public_charge: 1, travel_ban: 1, total: 202, approval_pct: 95, ...over },
 })
 
 test('gives every count and the London date', () => {

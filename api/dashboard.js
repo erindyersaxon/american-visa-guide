@@ -27,6 +27,8 @@ const MEMBER_COLUMNS = [
 
 // Same test as /api/data: a refusal whose answers cite INA 212(a)(4).
 const PUBLIC_CHARGE = /212\s*\(\s*a\s*\)\s*\(\s*4\s*\)|public charge/i
+// And the same test for a refusal under the travel ban, INA 212(f).
+const TRAVEL_BAN = /212\s*\(\s*f\s*\)|travel ban/i
 
 const iso = (v) => (v ? new Date(v).toISOString().slice(0, 19) + 'Z' : null)
 
@@ -48,6 +50,7 @@ export function toMembers(rows) {
       interview_change_type: r.interview_change_type, new_interview_at: iso(r.new_interview_at),
       has_outcome: r.interview_outcome != null, outcome_status: r.outcome_status,
       public_charge: PUBLIC_CHARGE.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' ')),
+      travel_ban: TRAVEL_BAN.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' ')),
       passport_delivery_method: r.passport_delivery_method, passport_in_hand: r.passport_in_hand,
       visa_approval_date: r.visa_approval_date, entry_location: r.entry_location,
       us_state: r.us_state, visa_category: r.visa_category,
