@@ -96,6 +96,7 @@
 
   <details class="page-history article-reviewed" id="page-history">
     <summary>Page history</summary>
+    <p class="text-small text-muted">Later on 25 December 2026: the to-do list now says to upload and email your documents as soon as you have them all, where it said to wait for the embassy&rsquo;s email. This is a change of advice.</p>
     <p class="text-small text-muted">Corrected 25 December 2026: removed the 180-day wait before asking about administrative processing, which the State Department no longer gives. See the <a href="/about/corrections#c-2026-12-25-ap-180">corrections log</a>.</p>
     <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
     <p class="text-small text-muted">23 December 2026, layout: a calmer style, with larger text and more space between sections. No facts, figures or steps changed, and printed pages look the same.</p>
@@ -146,7 +147,7 @@
       if (b) html.push('<li class="info"><b>' + b[0] + '</b>' + b[1] + '</li>');
     });
     if ((type === 'evidence' || type === 'both') && picked.filter(function (k) { return k !== 'returned' && k !== '212a'; }).length) {
-      html.push('<li class="ok"><b>How to submit</b>Wait for the follow-up email (usually within 1 to 2 days). Then send everything together, not piecemeal, exactly the way that email instructs and by no other route. Send only what is ticked. <a href="/tools/interview-emails#221g">Email template</a>.</li>');
+      html.push('<li class="ok"><b>How to submit</b>Once you have everything, upload it to CEAC, then email the same files to LNDIVSubmissions@state.gov. Send it all together, and only what is ticked. London\'s sheet says to wait for an email first, so this is my advice, not the embassy\'s. If that email names another route, use it too. <a href="/tools/interview-emails#221g">Email template</a>.</li>');
     }
     var d = document.getElementById('g-date').value;
     if (d) {
