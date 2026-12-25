@@ -413,15 +413,6 @@ export function citationText(meta, { year, version } = {}) {
   return `${authors} (${y}). ${meta.title}${v} [Data set]. ${meta.publisher}. ${where}`
 }
 
-const person = (c) => ({
-  '@type': 'Person',
-  name: `${c.given} ${c.family}`,
-  givenName: c.given,
-  familyName: c.family,
-  ...(c.orcid ? { '@id': `https://orcid.org/${c.orcid}`, sameAs: `https://orcid.org/${c.orcid}` } : {}),
-  ...(c.affiliation ? { affiliation: { '@type': 'Organization', name: c.affiliation } } : {}),
-})
-
 const sourceRefs = (meta, files) =>
   meta.official_sources
     .filter(s => files.some(f => f === `official/${s.file}`))
@@ -445,8 +436,10 @@ export function jsonLdFor(meta, path, { dateModified, columnsOf = () => [] } = {
   const page = meta.pages[path]
   const url = `${meta.site}${path}`
   const license = meta.license.url
-  const creator = meta.creators.map(person)
   const publisher = { '@type': 'Organization', name: meta.publisher, url: meta.site }
+  // Pages credit the publisher, not a person. The author is named only in the
+  // citation (citationText), CITATION.cff and the Zenodo record.
+  const creator = publisher
   // The concept DOI resolves to the latest version, so it wins when both exist.
   const doi = meta.concept_doi || meta.doi
   const identifier = doi ? doiUrl(doi) : undefined

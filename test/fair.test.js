@@ -189,6 +189,16 @@ test('the methodology page is in the sitemap, the data sidebar and the footer', 
   assert.match(read('public/data.html'), /href="\/data\/methodology"/);
 });
 
+test('page structured data credits the publisher and names no person', () => {
+  const c = META.creators[0];
+  for (const p of Object.keys(META.pages)) {
+    const html = fs.readFileSync(path.join(ROOT, 'public', `${p.slice(1)}.html`), 'utf8');
+    const block = html.match(/<!-- fair:jsonld -->[\s\S]*?<!-- \/fair:jsonld -->/)[0];
+    for (const word of [c.family, c.given, c.orcid, c.affiliation, '"Person"']) assert.ok(!block.includes(word), `${p}: ${word}`);
+    assert.ok(block.includes('American Visa Guide'), p);
+  }
+});
+
 test('the creator carries a valid ORCID iD', () => {
   const orcid = META.creators[0].orcid;
   assert.match(orcid, /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/);
