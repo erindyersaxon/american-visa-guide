@@ -58,7 +58,7 @@
       "points": [
         {
           "label": "Interview letters and scheduling",
-          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026. An applicant with an expedited case (category not stated) was given 6 January 2027, but at 9pm, and is trying to correct the time. Continuing: the IR-1 applicant DQ’d in late May 2026, reported in an earlier roundup, posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member’s, so I count that as an IL drop day. EB-3 applicants DQ’d in July and October 2026 are still waiting."
+          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026. An applicant with an expedited case (CR-1 or IR-1) was given 6 January 2027, but at 9pm, and is trying to correct the time. Continuing: the IR-1 applicant DQ’d in late May 2026, reported in an earlier roundup, posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member’s, so I count that as an IL drop day. EB-3 applicants DQ’d in July and October 2026 are still waiting."
         },
         {
           "label": "Booking and reschedules",
