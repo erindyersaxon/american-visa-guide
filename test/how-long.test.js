@@ -138,7 +138,7 @@ test('the wording does not contradict the numbers', () => {
   assert.doesNotMatch(t, /filings ahead/);
   // Erin chose the 28 to 42 month headline on 2026-12-19. The 42 is not a ceiling.
   assert.doesNotMatch(t.slice(0, t.lastIndexOf('Page history')), /up to about 42/);
-  assert.ok(t.includes('NVC, then London. No one can estimate London until letters restart.'));
+  assert.ok(t.includes('NVC, then London. No one can estimate London until drops are regular again.'));
   assert.ok(t.includes('27.5 months for 8 in 10 cases'));
 });
 
@@ -241,8 +241,8 @@ test('the State Department scheduling month is never shown as letters going out'
     assert.ok(t.includes('NVC will schedule London immediate-relative cases that were documentarily complete as of June 2026, when appointments are available.'), p);
     assert.ok(t.includes('This does not mean letters are going out.'), p);
     // The letters page gives the last drop once, in the line at the top.
-    assert.match(t, p === 'data/interview-letters' ? /regular drop of interview letters \(ILs\) since 14 Jul 2026\. If your DQ date is after 14 Apr 2026/
-      : /last regular drop members reported was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
+    assert.match(t, p === 'data/interview-letters' ? /drop in these charts was on 14 Jul 2026, for cases DQ'd up to 14 Apr 2026\. London sent another drop on 7 Dec 2026/
+      : /London sent a drop on 7 December 2026.*The drop before it was on 14 July 2026, for cases DQ'd up to 14 April 2026/, p);
     assert.doesNotMatch(t, /dates London is scheduling/, p);
   }
   assert.doesNotMatch(text(read('public/guide/waiting.html')), /London sent no interview letters/);

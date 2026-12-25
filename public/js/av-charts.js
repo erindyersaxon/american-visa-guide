@@ -719,7 +719,7 @@ dash.draw('il-alert', (el) => {
   const days = since.data[0].days_since, ctx = el.querySelector('.avd-alert__ctx');
   const over = longest != null && days > longest;
   el.classList.toggle('avd-alert--over', over);
-  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between recorded regular drops (${longest} days)` : `. The longest gap between recorded drops is ${longest} days`;
+  if (ctx) ctx.textContent = longest == null ? '' : over ? `, longer than any gap between charted drops (${longest} days)` : `. The longest gap between charted drops is ${longest} days`;
 });
 
 // The line over the letter charts: when the last regular drop went out, the
@@ -727,6 +727,9 @@ dash.draw('il-alert', (el) => {
 // have waited with no letter logged. It says nothing about how far "behind"
 // London is: the wait is the members', measured from their own DQ dates.
 // Keep in step with ilFrontText in scripts/data-snapshots/refresh.mjs.
+// London sent a drop on DEC_DROP that no member in its regular queue has logged,
+// so the data can't show it. The line says so until the data holds that drop.
+const DEC_DROP = '2026-12-07';
 dash.draw('il-front', (el) => {
   const k = dash.data('key_stats'), s = dash.data('il_since'), a = dash.data('awaiting_il');
   if ([k, s, a].some(d => d.status === 'loading')) return;
@@ -734,7 +737,8 @@ dash.draw('il-front', (el) => {
   const last = s.status === 'ok' && s.data[0] && s.data[0].last_drop;
   if (!front || !last || !AV.dataAsOf) { el.textContent = ''; return; }
   const w = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null, f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
-  el.textContent = `As of ${f(AV.dataAsOf)}, London hasn\u2019t sent a regular drop of interview letters (ILs) since ${f(last)}. If your DQ date is after ${f(front)}, you\u2019re likely still waiting for your IL.`
+  el.textContent = `As of ${f(AV.dataAsOf)}, the last interview letter (IL) drop in these charts was on ${f(last)}, for cases DQ\u2019d up to ${f(front)}.`
+    + (last < DEC_DROP ? ` London sent another drop on ${f(DEC_DROP)}, but no regular-queue member has logged it.` : '')
     + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have waited up to ${w.hi} days with no letter logged.` : '');
 });
 

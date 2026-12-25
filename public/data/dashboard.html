@@ -43,7 +43,7 @@
         <h1 id="page-title" class="dsx-h1">London family visa dashboard</h1>
         <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from US Citizenship and Immigration Services (USCIS), the State Department and the Department of Homeland Security (DHS).</p>
         <div data-glossary></div>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-24">24 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-25">25 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
       </div>
     </section>
 
@@ -120,7 +120,7 @@
         <ol class="av-footnotes">
           <li id="letters-fn-1">Member-reported, counted to the date of the data. A quarter gets a median once a regular drop has reached its last day. Until then only the quickest members have letters, so its bar shows the members still waiting instead. <span data-draw="dq-wait-rest" data-source="dq_quarters awaiting_il"></span> A missing letter doesn&#8217;t prove a member is still waiting.</li>
           <li id="letters-fn-2">Overall, members DQ&#8217;d <span data-draw="phase-window" data-source="phases">–</span> waited a median of <strong data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days" data-unavailable="Unavailable">–</strong> for a letter (<span data-draw="cell" data-source="phases" data-field="n" data-where="label=DQ to interview letter" data-fmt="int" data-unavailable="Unavailable">–</span> members; middle half <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">–</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">–</span> days). Another <span data-draw="cell" data-source="phases" data-field="unaccounted" data-where="label=DQ to interview letter" data-fmt="int" data-unavailable="Unavailable">–</span> in that window have no letter or later step logged. I don&#8217;t know if they are still waiting.</li>
-          <li id="letters-fn-3"><span data-draw="letter-margin" data-source="letter_margin">Loading…</span> Before you plan around it, see <a href="/data/wait-times#letter-margin">how past figures did</a>. These figures are in flux until London sends the next regular drop. There may have been a drop on 7 December 2026, but too few members reported a letter that day to count it reliably. Calculated <time data-dashboard-date>–</time>. <a href="/data/methodology">Methodology</a>.</li>
+          <li id="letters-fn-3"><span data-draw="letter-margin" data-source="letter_margin">Loading…</span> Before you plan around it, see <a href="/data/wait-times#letter-margin">how past figures did</a>. These figures are in flux until members log letters from a newer drop. London sent a drop on 7 December 2026, but no tracker member from its regular queue has logged a letter from it, so it isn&#8217;t counted here. Calculated <time data-dashboard-date>–</time>. <a href="/data/methodology">Methodology</a>.</li>
         </ol>
       </div>
       <div class="av-card av-wide" id="drops-card">
@@ -128,7 +128,7 @@
         <p class="av-muted">Each row is one regular drop, oldest at the top.<sup><a href="#drops-fn-1">1</a></sup> Left: the DQ dates it reached, with a solid bar for the middle half and lines out to the oldest and newest. Right: how many letters members reported from it. Hover or tap a row for interview dates.</p>
         <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops il_since" data-open-gap-label="No regular drop recorded by the tracker"></div>
         <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since" role="status">
-          <p>No regular drop recorded for <span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int" data-unavailable="Unavailable">–</span> days<span class="avd-alert__ctx"></span>.</p>
+          <p>No letter logged from London&#8217;s regular queue for <span data-draw="cell" data-source="il_since" data-field="days_since" data-row="0" data-fmt="int" data-unavailable="Unavailable">–</span> days<span class="avd-alert__ctx"></span>.</p>
         </div>
         <ol class="av-footnotes">
           <li id="drops-fn-1">A regular drop groups member-reported letters sent no more than two days apart. The tracker excludes transfers into London and expedited letters. <a href="#other-letters-card">Other letters</a> lists them. Reports from outside the tracker appear separately.</li>
@@ -137,7 +137,7 @@
       <div class="av-card" id="state-card">
         <h3>What the State Department says about London</h3>
         <p>As of <time datetime="2026-12-08">8 December 2026</time>, the State Department says NVC will schedule London immediate-relative cases that were documentarily complete as of June 2026, when appointments are available. For family preference cases it says March 2026, and a visa must also be available.</p>
-        <p><strong>This does not mean letters are going out.</strong> The last regular drop members reported was on 14 July 2026, for cases DQ’d up to 14 April 2026.</p>
+        <p><strong>This does not mean letters are going out.</strong> London sent a drop on 7 December 2026, and I know of one letter from it in the regular queue, for a case DQ’d in late May 2026. The drop before it was on 14 July 2026, for cases DQ’d up to 14 April 2026.</p>
         <ol class="av-footnotes av-footnotes--plain">
           <li><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/iv-wait-times.html">Latest State Department scheduling status</a>. Besides first interviews, London is also working through cases refused under the visa pause that <a href="https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/" target="_blank" rel="noopener noreferrer">CLINIC v. Rubio</a> vacated, second interviews after 221(g) and 212(a)(4) refusals, and backlogs in other visa types.</li>
         </ol>
@@ -145,9 +145,9 @@
       <div class="av-card" id="other-letters-card">
         <h3>Other letters and moved interviews</h3>
         <ul class="av-footnotes av-footnotes--plain av-dated">
-          <li id="il-dec7">On 7 December 2026, a tracker member reported an interview letter for a case transferred to London from another post. Transfers into London are excluded from regular drops.</li>
+          <li id="il-dec7">London sent an IL drop on 7 December 2026. A tracker member got a letter that day for a case transferred to London from another post (member-reported, 1 case). The charts leave out transfers into London.</li>
           <li id="il-dec15">On 15 December 2026, a tracker member reported a letter after a medical expedite. Expedited letters are excluded from regular drops.</li>
-          <li id="il-external-dq">A separate <a href="https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/" target="_blank" rel="noopener noreferrer">Reddit report</a> described a 7 December letter for a case apparently documentarily qualified around May 2026. One external report cannot establish a regular drop.</li>
+          <li id="il-external-dq">An applicant on <a href="https://www.reddit.com/r/NationalVisaCenter/comments/1yf6a32/london_interview_movement_ir1_first_interview_date/" target="_blank" rel="noopener noreferrer">Reddit</a> got a letter the same day for a case DQ&#8217;d in late May 2026. The two together are why I count 7 December as a drop. The charts count tracker members only, so this letter isn&#8217;t in them.</li>
           <li id="il-rescheduled">Members also reported 11 canceled interviews from late August. London rebooked 10 of them for dates between 9 September and 16 November 2026, and 1 member is still waiting for a date (member-reported, 11 cases, as of 19 December 2026).</li>
           <li id="il-why">In August the State Department moved immigrant visa appointments for public charge training. <a href="/2026-timeline">What happened in 2026</a>.</li>
         </ul>
@@ -340,6 +340,7 @@
 
 <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">Corrected 25 December 2026: the section on interview letters said the last regular drop was on 14 July 2026. London sent one on 7 December 2026. The charts and medians did not change, because no tracker member from the regular queue has logged a letter from it.</p>
   <p class="text-small text-muted">24 December 2026, data update: the I-130 escalation charts now include one more spouse approval that a member posted, 187 since August 2026 (was 186).</p>
   <p class="text-small text-muted">Later on 23 December 2026, data update: the I-130 escalation charts now include one more spouse approval that a member posted on 23 December, 186 since August 2026 (was 185).</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
@@ -399,7 +400,7 @@
 
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261223print" defer></script>
+  <script src="/js/av-charts.js?v=20261225dec7" defer></script>
 <script src="/js/glossary.js?v=20261222ildrop" defer></script>
 </body>
 </html>
