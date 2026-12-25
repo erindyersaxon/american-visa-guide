@@ -37,10 +37,12 @@
      and other backlogs make the next drop impossible to estimate. Set HOLD
      to null to go back to the window states. On 19 December 2026 the note
      added that one of the two letters went to a case transferred from
-     another embassy; /api/data leaves that case out of the drops. */
+     another embassy; /api/data leaves that case out of the drops. On
+     25 December 2026 Erin confirmed 7 December as a drop day: the other
+     letter went to a case DQ'd in late May 2026, reported on Reddit. */
   const HOLD = {
     from: '2026-12-07',
-    note: 'Two applicants reported London interview letters sent on 7 December 2026. One went to a case transferred from another embassy.',
+    note: 'London sent a drop of interview letters on 7 December 2026. One went to a case Documentarily Qualified (DQ), meaning NVC had accepted all its documents, in late May 2026.',
   };
   const NO_ESTIMATE = "I can't estimate the next drop yet.";
 
@@ -52,10 +54,9 @@
       if (n <= 7) return { lead: 'New interview letters went out on ' + long(lastDate) + '.', rest: NO_ESTIMATE };
       return { lead: NO_ESTIMATE, rest: 'London last sent letters on ' + long(lastDate) + ', ' + n + (n === 1 ? ' day ago.' : ' days ago.') };
     }
-    // The last regular drop's reach is known even while the next one can't be estimated.
+    // The drop before the held one: its reach is known from the tracker.
     const dq = parse(last && last.dq_date_to);
-    const reach = dq ? ' It reached cases Documentarily Qualified (DQ), meaning NVC had accepted all their documents, by ' + long(dq) + '.' : '';
-    return { lead: NO_ESTIMATE, rest: hold.note + (lastDate ? ' The last regular drop was on ' + long(lastDate) + '.' + reach : '') };
+    return { lead: NO_ESTIMATE, rest: hold.note + (!lastDate ? '' : dq ? ' The drop before it, on ' + long(lastDate) + ', reached DQ dates up to ' + long(dq) + '.' : ' The drop before it was on ' + long(lastDate) + '.') };
   }
 
   function statusLine(drops, stats, today, hold) {

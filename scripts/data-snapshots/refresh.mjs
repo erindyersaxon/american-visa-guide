@@ -182,6 +182,8 @@ export function nvcPaceText(data, attrs, asOf) {
 // The sentence dash.draw('il-front') writes: when the last regular drop went
 // out, the latest DQ date it reached, and how long the earliest members DQ'd
 // after it have waited with no letter logged (AV.oldestWaiting).
+// Keep DEC_DROP in step with js/av-charts.js.
+const DEC_DROP = '2026-12-07';
 export function ilFrontText(data, asOf) {
   const k = (data.key_stats || []).find((r) => r.metric === 'latest_dq_with_il');
   const last = data.il_since && data.il_since[0] && data.il_since[0].last_drop;
@@ -189,7 +191,8 @@ export function ilFrontText(data, asOf) {
   const day = (v) => cellText({ x: String(v).slice(0, 10) }, { source: 'x', fmt: 'day' });
   const aw = (data.awaiting_il || []).slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
   const waited = aw ? Math.round((Date.parse(asOf + 'T00:00:00Z') - Date.parse(aw.oldest_dq + 'T00:00:00Z')) / 864e5) : null;
-  return `As of ${day(asOf)}, London hasn\u2019t sent a regular drop of interview letters (ILs) since ${day(last)}. If your DQ date is after ${day(k.value)}, you\u2019re likely still waiting for your IL.`
+  return `As of ${day(asOf)}, the last interview letter (IL) drop in these charts was on ${day(last)}, for cases DQ\u2019d up to ${day(k.value)}.`
+    + (last < DEC_DROP ? ` London sent another drop on ${day(DEC_DROP)}, but no regular-queue member has logged it.` : '')
     + (aw ? ` Members DQ\u2019d in ${MONTH_NAMES[+aw.oldest_dq.slice(5, 7) - 1]} ${aw.oldest_dq.slice(0, 4)} have waited up to ${waited} days with no letter logged.` : '');
 }
 
