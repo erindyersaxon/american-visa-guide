@@ -1,0 +1,38 @@
+group,measure,answer,count,n,median,p25,p75,withheld
+all,cases,,,221,,,,false
+all,nvc_rfe,no,156,221,,,,false
+all,nvc_rfe,yes,65,221,,,,false
+all,expedited,no,212,221,,,,false
+all,expedited,yes,9,221,,,,false
+all,last_milestone,interview,113,221,,,,false
+all,last_milestone,DQ,90,221,,,,false
+all,last_milestone,documents submitted,18,221,,,,false
+all,days_approval_to_welcome_letter,,,205,5,4,6,false
+all,days_welcome_letter_to_documents,,,205,13,7,30,false
+all,days_documents_to_dq,,,193,14,8,25,false
+all,days_dq_to_interview_letter,,,107,37,22.5,72,false
+all,days_interview_letter_to_interview,,,110,52.5,40,61,false
+approved before 2026,cases,,,79,,,,false
+approved before 2026,days_approval_to_welcome_letter,,,77,5,4,6,false
+approved before 2026,days_welcome_letter_to_documents,,,75,21,8,60.5,false
+approved before 2026,days_documents_to_dq,,,76,16.5,10.8,26,false
+approved before 2026,days_dq_to_interview_letter,,,53,57,26,104,false
+approved before 2026,days_interview_letter_to_interview,,,53,56,46,63,false
+approved Jan-Mar 2026,cases,,,98,,,,false
+approved Jan-Mar 2026,days_approval_to_welcome_letter,,,91,5,4,6,false
+approved Jan-Mar 2026,days_welcome_letter_to_documents,,,90,10,6,18.8,false
+approved Jan-Mar 2026,days_documents_to_dq,,,91,9,7,15,false
+approved Jan-Mar 2026,days_dq_to_interview_letter,,,47,32,16,42,false
+approved Jan-Mar 2026,days_interview_letter_to_interview,,,50,51,40,57.8,false
+approved Apr-Jun 2026,cases,,,16,,,,false
+approved Apr-Jun 2026,days_approval_to_welcome_letter,,,15,6,4,8,false
+approved Apr-Jun 2026,days_welcome_letter_to_documents,,,15,12,6,20.5,false
+approved Apr-Jun 2026,days_documents_to_dq,,,16,42.5,29.3,52.3,false
+approved Apr-Jun 2026,days_dq_to_interview_letter,,,,,,,true
+approved Apr-Jun 2026,days_interview_letter_to_interview,,,,,,,true
+approved Jul-Nov 2026,cases,,,22,,,,false
+approved Jul-Nov 2026,days_approval_to_welcome_letter,,,22,4.5,4,5.8,false
+approved Jul-Nov 2026,days_welcome_letter_to_documents,,,22,13,9.3,27.8,false
+approved Jul-Nov 2026,days_documents_to_dq,,,7,,,,true
+approved Jul-Nov 2026,days_dq_to_interview_letter,,,0,,,,false
+approved Jul-Nov 2026,days_interview_letter_to_interview,,,0,,,,false
