@@ -373,7 +373,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "cond"
    },
-   "note": "Only if you count a household member&rsquo;s income. A joint sponsor files their own I-864, not an I-864A.",
+   "note": "Only if you count a household member&rsquo;s income or assets. A joint sponsor files their own I-864, not an I-864A.",
    "items": []
   },
   {
