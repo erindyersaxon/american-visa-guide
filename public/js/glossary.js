@@ -50,7 +50,7 @@
     { term: 'NOID', full: 'Notice of Intent to Deny', def: 'USCIS says it plans to deny the petition and explains why. You can answer before it decides.', match: 'NOID' },
     { term: 'DQ', full: 'Documentarily Qualified', def: 'NVC has reviewed and accepted everything it needs. Sending your documents is not enough: DQ comes when NVC accepts them. The State Department also says documentarily complete. The case joins the London queue for an interview letter. "DQ\'d" means you reached it.', match: 'DQ' },
     { term: 'IL', full: 'Interview Letter', def: 'The email from National_Visa_Center@state.gov with your interview date.', match: 'IL' },
-    { term: 'AP', full: 'Administrative processing', def: 'Further checks after the interview. Short AP after an approval is routine and is not the same as a 221(g).', match: 'AP' },
+    { term: 'AP', full: 'Administrative processing', def: 'Further checks after a 221(g) refusal. CEAC can also show it for a few days after an approval, while the visa prints.', match: 'AP' },
     { term: 'PD', full: 'Priority date', def: 'The date USCIS received your I-130. Sets your place in the queue.', match: 'PD' },
 
     // Visa categories and routes
