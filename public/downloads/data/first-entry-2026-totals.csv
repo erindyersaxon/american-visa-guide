@@ -1,0 +1,21 @@
+group,measure,answer,count,n,median,p25,p75,withheld
+all,cases,,,144,,,,false
+all,entry_mode,air,130,144,,,,false
+all,entry_mode,preclearance,9,144,,,,false
+all,entry_mode,land,5,144,,,,false
+all,secondary,yes,94,143,,,,false
+all,secondary,no,49,143,,,,false
+all,documents_asked,passport only,121,138,,,,false
+all,documents_asked,marriage certificate,12,138,,,,false
+all,documents_asked,other,5,138,,,,false
+all,cr1_after_two_years,stamped IR1,,17,,,,true
+all,cr1_after_two_years,stamped CR1,,17,,,,true
+all,global_entry_lane,no,136,144,,,,false
+all,global_entry_lane,yes,8,144,,,,false
+all,minutes_queue_to_exit,,,134,15,7.5,30,false
+entered before 2026,cases,,,58,,,,false
+entered before 2026,minutes_queue_to_exit,,,56,15,6.5,30,false
+entered Jan-Jun 2026,cases,,,56,,,,false
+entered Jan-Jun 2026,minutes_queue_to_exit,,,50,15,7.5,28.8,false
+entered Jul-Dec 2026,cases,,,30,,,,false
+entered Jul-Dec 2026,minutes_queue_to_exit,,,28,15,10,26.3,false
