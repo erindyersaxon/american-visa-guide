@@ -1,6 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import handler, { toMembers, officialDatasets } from '../api/dashboard.js'
+import { registerCalcs } from '../api/_lib/dashboard-calcs.js'
 
 const row = (o) => ({
   username_raw: 'Alice', submitted_at: '2026-10-01T00:00:00Z', dq_date: '2026-01-10',
@@ -23,6 +24,24 @@ test('toMembers flags refusals under 212(a)(4)', () => {
     row({ username_raw: 'c', interview_outcome: 'Refused', not_approved_reason: '221(g)' }),
   ])
   assert.deepEqual([a.public_charge, b.public_charge, c.public_charge], [true, true, false])
+})
+
+test('a 212(f) travel ban refusal is counted apart from the visa pause', () => {
+  const members = toMembers([
+    row({ username_raw: 'a', interview_outcome: 'Not Approved', outcome_status: 'visa_pause', not_approved_reason: 'Ineligible under INA 212(f)' }),
+    row({ username_raw: 'b', interview_outcome: 'Visa Pause', outcome_status: 'visa_pause' }),
+    row({ username_raw: 'c', interview_outcome: 'Not Approved', outcome_status: 'cleared', not_approved_reason: 'INA 212(f)' }),
+    row({ username_raw: 'd', interview_outcome: 'Not Approved', outcome_status: 'not_approved', not_approved_reason: 'INA 212(a)(4)' }),
+  ])
+  assert.deepEqual(members.map(m => m.travel_ban), [true, false, true, false])
+  let calc
+  registerCalcs({ calc: (id, c) => { if (id === 'outcomes') calc = c } })
+  const by = Object.fromEntries(calc.fn(members).map(r => [r.outcome, r.members]))
+  assert.equal(by['Refused under 212(f), travel ban'], 1)
+  assert.equal(by['Held by the visa pause'], 1)
+  assert.equal(by['221(g), later approved'], 1)
+  assert.equal(by['Refused under 212(a)(4), public charge'], 1)
+  assert.equal(Object.values(by).reduce((a, b) => a + b, 0), 4)
 })
 
 test('officialDatasets returns an empty series for each dataset when there are no rows', () => {

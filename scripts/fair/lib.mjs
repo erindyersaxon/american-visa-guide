@@ -79,7 +79,7 @@ export const TABLES = {
   'outcomes.csv': {
     title: 'Interview outcomes members report',
     columns: [
-      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); paused_or_refused (visa pause, denied, or refused as a public charge, combined because each count is small); total.'),
+      col('outcome', 'string', 'approved; cleared (221(g) later approved); not_approved (221(g) pending); paused_or_refused (visa pause, denied, or refused as a public charge or under the travel ban, combined because each count is small); total.'),
       col('count', 'integer', 'Members reporting this outcome.', 'members'),
     ],
   },
@@ -220,9 +220,9 @@ const countRows = (obj, keyName) =>
 // members, and min/max describe one person each. None of them are exported.
 // The outcome categories /api/data reports, in export order. approval_pct is
 // derived from them, so it is not exported.
-export const OUTCOMES = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge']
+export const OUTCOMES = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge', 'travel_ban']
 // Each of these is a handful of members, so the export gives one combined row.
-const COMBINED = ['visa_pause', 'denied', 'public_charge']
+const COMBINED = ['visa_pause', 'denied', 'public_charge', 'travel_ban']
 const combinedCount = (o) => COMBINED.reduce((n, k) => n + (o[k] || 0), 0)
 
 // /api/data counts total from members with interview outcome text, and each

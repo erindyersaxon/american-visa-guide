@@ -8,7 +8,7 @@
 (function (root) {
   'use strict';
 
-  const KEYS = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge'];
+  const KEYS = ['approved', 'cleared', 'not_approved', 'visa_pause', 'denied', 'public_charge', 'travel_ban'];
 
   // { counts, iso, label }, or null to keep the numbers already on the page.
   // The total must equal its parts, so a new category cannot go unlisted.

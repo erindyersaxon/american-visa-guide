@@ -161,9 +161,17 @@ export default async function handler(req, res) {
   const isPublicCharge = r =>
     ['not_approved', 'denied'].includes(r.outcome_status) &&
     PUBLIC_CHARGE.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' '))
-  const tally = { approved: 0, cleared: 0, not_approved: 0, visa_pause: 0, denied: 0, public_charge: 0 }
+  // Nor has it one for the travel ban, INA 212(f): a row whose notes mention the
+  // visa pause is filed as visa_pause. The ban is a separate ground that the
+  // ruling on the 75-country pause did not touch, so count it on its own.
+  const TRAVEL_BAN = /212\s*\(\s*f\s*\)|travel ban/i
+  const isTravelBan = r => !isPublicCharge(r) &&
+    ['visa_pause', 'not_approved', 'denied'].includes(r.outcome_status) &&
+    TRAVEL_BAN.test([r.interview_outcome, r.resolution_outcome, r.not_approved_reason].filter(Boolean).join(' '))
+  const tally = { approved: 0, cleared: 0, not_approved: 0, visa_pause: 0, denied: 0, public_charge: 0, travel_ban: 0 }
   for (const r of deduped) {
     if (isPublicCharge(r)) tally.public_charge++
+    else if (isTravelBan(r)) tally.travel_ban++
     else if (r.outcome_status && tally[r.outcome_status] !== undefined) tally[r.outcome_status]++
   }
   const approved   = tally.approved
@@ -172,6 +180,7 @@ export default async function handler(req, res) {
   const visaPause  = tally.visa_pause
   const denied     = tally.denied
   const publicCharge = tally.public_charge
+  const travelBan = tally.travel_ban
 
   // --- Passport by method ---
   const pickupDays = deduped
@@ -550,7 +559,8 @@ export default async function handler(req, res) {
         // The re-interview reason comes from the first interview's outcome,
         // not the form, so the two can't disagree.
         const change = String(r.interview_change_type || '').toLowerCase()
-        const reason = r.outcome_status === 'visa_pause' ? ' (visa pause)'
+        const reason = isTravelBan(r) ? ' (travel ban)'
+          : r.outcome_status === 'visa_pause' ? ' (visa pause)'
           : ['not_approved', 'cleared'].includes(r.outcome_status) ? ' (221(g))' : ''
         const note = change === 'rescheduled' ? 'Rescheduled interview'
           : change === 're-interview' ? `Second interview${reason}` : undefined
@@ -643,6 +653,7 @@ export default async function handler(req, res) {
       visa_pause:   visaPause,
       denied,
       public_charge: publicCharge,
+      travel_ban: travelBan,
       total: withOutcome.length,
       approval_pct: withOutcome.length
         ? Math.round(((approved + cleared) / withOutcome.length) * 100)

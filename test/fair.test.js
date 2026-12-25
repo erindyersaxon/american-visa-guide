@@ -19,7 +19,7 @@ const API = {
   ],
   intervals: { dq_to_il: { n: 74, median: 85, p25: 69, p75: 96, p90: 101, min: 18, max: 105, suppressed: false, small_sample: false, window_days: 90, window_end: '2026-04-14', censored: 12 } },
   trends: { dq_to_il: { all_time: { avg: 66, median: 68, n: 182 }, last_1m: { avg: null, median: null, n: 2 } } },
-  outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 3, denied: 2, public_charge: 1, total: 195, approval_pct: 95 },
+  outcomes: { approved: 173, cleared: 11, not_approved: 5, visa_pause: 2, denied: 2, public_charge: 1, travel_ban: 1, total: 195, approval_pct: 95 },
   stage_counts: { dq: 205 },
   il_schedule: { recent_drops: [{ date: '2026-07-14', time: '14:53', gap: 15, dq_from: '2026-04-03', dq_to: '2026-04-14', dq_days: 12, il_count: 5, median_wait: 96, iv_from: '2026-09-02', iv_to: '2026-09-16', iv_count: 5 }] },
   awaiting_il: { months: [{ month: '2026-08', count: 3, dq_from: '2026-08-06', dq_to: '2026-08-24' }] },
@@ -57,14 +57,14 @@ test('outcomes.csv combines the three smallest outcomes, and its rows add up to 
   const parts = rows.filter(r => r.outcome !== 'total').reduce((sum, r) => sum + r.count, 0);
   assert.equal(parts, rows.find(r => r.outcome === 'total').count);
   const desc = TABLES['outcomes.csv'].columns.find(c => c.name === 'outcome').description;
-  assert.match(desc, /paused_or_refused \(visa pause, denied, or refused as a public charge/);
+  assert.match(desc, /paused_or_refused \(visa pause, denied, or refused as a public charge or under the travel ban/);
 });
 
 test('the export stops when the combined outcome is small enough to point to a family', async () => {
   const { checkOutcomes } = await lib();
-  const few = { ...API.outcomes, visa_pause: 2, denied: 1, public_charge: 1, total: 193 };
+  const few = { ...API.outcomes, visa_pause: 2, denied: 1, public_charge: 1, travel_ban: 0, total: 193 };
   assert.throws(() => checkOutcomes(few), /paused_or_refused.*fewer than 5/s);
-  assert.doesNotThrow(() => checkOutcomes({ ...API.outcomes, visa_pause: 0, denied: 0, public_charge: 0, total: 189 }));
+  assert.doesNotThrow(() => checkOutcomes({ ...API.outcomes, visa_pause: 0, denied: 0, public_charge: 0, travel_ban: 0, total: 189 }));
 });
 
 test('checkOutcomes refuses outcomes that do not add up to the total', async () => {

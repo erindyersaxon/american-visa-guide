@@ -30,7 +30,7 @@ const STATES = ['California', 'Texas', 'New York', 'Florida', 'Massachusetts', '
 const PORTS = ['Dublin (DUB)', 'New York (JFK)', 'Boston (BOS)', 'Washington (IAD)', 'Chicago (ORD)', 'Seattle (SEA)', 'Denver (DEN)', 'Miami (MIA)',
   'Tampa (TPA)', 'Phoenix (PHX)', 'Austin (AUS)', 'Portland (PDX)'];
 // Every outcome the site shows, including the rare ones.
-const OUTCOMES = [...Array(8).fill('cleared'), ...Array(4).fill('not_approved'), ...Array(3).fill('visa_pause'), 'denied', 'denied', 'public_charge'];
+const OUTCOMES = [...Array(8).fill('cleared'), ...Array(4).fill('not_approved'), ...Array(3).fill('visa_pause'), 'denied', 'denied', 'public_charge', 'travel_ban'];
 
 function memberRows() {
   const random = randomFrom(20261222);
@@ -59,8 +59,8 @@ function memberRows() {
       const issued = status === 'approved' || status === 'cleared';
       const passport = addDays(interview, between(2, 14) + (status === 'cleared' ? 30 : 0));
       add({ ...before(dq), dq_date: dq, interview_letter: `${letter}T14:0${k % 10}:00Z`, medical: addDays(interview, -between(7, 25)), interview,
-        outcome_status: status === 'public_charge' ? 'not_approved' : status, interview_outcome: status,
-        not_approved_reason: status === 'public_charge' ? 'INA 212(a)(4)' : null,
+        outcome_status: status === 'public_charge' ? 'not_approved' : status === 'travel_ban' ? 'visa_pause' : status, interview_outcome: status,
+        not_approved_reason: status === 'public_charge' ? 'INA 212(a)(4)' : status === 'travel_ban' ? 'INA 212(f)' : null,
         visa_approval_date: issued ? interview : null, passport_in_hand: issued ? passport : null,
         passport_delivery_method: k % 2 ? 'pick-up' : 'mail', entry_location: issued ? pick(PORTS) : null });
     }
