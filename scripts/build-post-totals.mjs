@@ -4,7 +4,8 @@
 //   node scripts/build-post-totals.mjs [folder with the private row files]
 //
 // The row files hold one line per member, so they stay in data/private/
-// (gitignored). Only data/*-2026-totals.csv is public. Small counts follow the
+// (gitignored). Only data/*-2026-totals.csv is public, with a copy in
+// public/downloads/data/ for the site to serve. Small counts follow the
 // site's rule: a count below 5 is withheld, with enough of the next smallest
 // answers that it can't be worked out from the total.
 import fs from 'node:fs'
@@ -154,6 +155,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const rows = buildTotals(parse(fs.readFileSync(path.join(dir, `${name}-2026.csv`), 'utf8')), set)
     const csv = [COLUMNS, ...rows.map((r) => COLUMNS.map((c) => r[c]))].map((l) => l.join(',')).join('\n') + '\n'
     fs.writeFileSync(path.join(ROOT, `data/${name}-2026-totals.csv`), csv)
+    fs.writeFileSync(path.join(ROOT, `public/downloads/data/${name}-2026-totals.csv`), csv)
+    // The site serves the column notes too, for the pages that link to them.
+    const notes = path.join(ROOT, `public/downloads/data/${name}-2026-columns.txt`)
+    if (fs.existsSync(notes)) fs.copyFileSync(path.join(ROOT, `data/${name}-2026.md`), notes)
     console.log(`${name}: ${rows.length} rows of totals`)
   }
 }

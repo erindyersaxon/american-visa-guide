@@ -1,0 +1,56 @@
+group,measure,answer,count,n,median,p25,p75,withheld
+all,cases,,,580,,,,false
+all,category,spouse,533,580,,,,false
+all,category,parent,25,580,,,,false
+all,category,child,22,580,,,,false
+all,rfe_or_noid_reported,no,413,527,,,,false
+all,rfe_or_noid_reported,yes,114,527,,,,false
+all,wait_months,,,580,15.2,12.7,18.7,false
+all,days_demand_letter_to_approval,,,83,36,10,58,false
+all,days_wom_to_approval,,,40,32,19.5,49.3,false
+spouse approvals 2026,cases,,,524,,,,false
+spouse approvals 2026,most_formal_step,none mentioned,301,524,,,,false
+spouse approvals 2026,most_formal_step,demand letter,100,524,,,,false
+spouse approvals 2026,most_formal_step,writ of mandamus,49,524,,,,false
+spouse approvals 2026,most_formal_step,inquiry only,39,524,,,,false
+spouse approvals 2026,most_formal_step,expedite request,21,524,,,,false
+spouse approvals 2026,most_formal_step,review request,14,524,,,,false
+spouse approvals 2026,petitioner_interview,no,472,524,,,,false
+spouse approvals 2026,petitioner_interview,yes,52,524,,,,false
+spouse approvals 2026,rfe_response_before_approval,no,479,524,,,,false
+spouse approvals 2026,rfe_response_before_approval,yes,45,524,,,,false
+spouse approvals 2026,demand_letter_sent_at,16 to 18 months,35,76,,,,false
+spouse approvals 2026,demand_letter_sent_at,under 16 months,22,76,,,,false
+spouse approvals 2026,demand_letter_sent_at,18 to 20 months,11,76,,,,false
+spouse approvals 2026,demand_letter_sent_at,20 months or more,8,76,,,,false
+spouse approvals 2026,wom_filed_at,16 to 18 months,12,37,,,,false
+spouse approvals 2026,wom_filed_at,20 months or more,9,37,,,,false
+spouse approvals 2026,wom_filed_at,18 to 20 months,9,37,,,,false
+spouse approvals 2026,wom_filed_at,under 16 months,7,37,,,,false
+spouse approvals 2026,wait_months,,,524,15.3,12.7,18.6,false
+spouse approvals 2026,days_demand_letter_to_approval,,,76,36,9.5,58,false
+spouse approvals 2026,days_wom_to_approval,,,37,32,18,49,false
+spouse approvals Jan-mid Feb 2026,cases,,,211,,,,false
+spouse approvals Jan-mid Feb 2026,wait_months,,,211,12.7,12.4,13.1,false
+spouse approvals Jan-mid Feb 2026,days_demand_letter_to_approval,,,0,,,,false
+spouse approvals Jan-mid Feb 2026,days_wom_to_approval,,,,,,,true
+spouse approvals mid Feb-Jul 2026,cases,,,132,,,,false
+spouse approvals mid Feb-Jul 2026,wait_months,,,132,16.8,14.4,20,false
+spouse approvals mid Feb-Jul 2026,days_demand_letter_to_approval,,,12,11,6.5,21.3,false
+spouse approvals mid Feb-Jul 2026,days_wom_to_approval,,,,,,,true
+spouse approvals from Aug 2026,cases,,,181,,,,false
+spouse approvals from Aug 2026,wait_months,,,181,18.1,16.7,20.5,false
+spouse approvals from Aug 2026,days_demand_letter_to_approval,,,64,40,12.3,62.3,false
+spouse approvals from Aug 2026,days_wom_to_approval,,,33,35,20,50,false
+spouse approvals 2026,months_to_demand_letter,,,76,16.9,15.5,17.9,false
+spouse filed before Mar 2025,months_to_demand_letter,,,22,19.5,17.9,21.9,false
+spouse filed Mar-Apr 2025,months_to_demand_letter,,,35,16.9,16.4,17.4,false
+spouse filed from May 2025,months_to_demand_letter,,,19,14.4,13.3,15.3,false
+spouse escalated before 18 months,days_demand_letter_to_approval,,,57,36,8,58,false
+spouse escalated at 18 months or later,days_demand_letter_to_approval,,,19,36,17.5,55.5,false
+spouse approvals 2026,months_to_wom,,,37,17.6,16.8,19.7,false
+spouse filed before Mar 2025,months_to_wom,,,12,22.2,19.7,25.4,false
+spouse filed Mar-Apr 2025,months_to_wom,,,15,17.6,16.9,18.5,false
+spouse filed from May 2025,months_to_wom,,,10,16.3,14.4,16.9,false
+spouse escalated before 18 months,days_wom_to_approval,,,19,35,19,52.5,false
+spouse escalated at 18 months or later,days_wom_to_approval,,,18,30,15.5,45.5,false

@@ -106,10 +106,29 @@ test('pages link to the totals, and the methodology page says so', () => {
   const pages = { 'public/guide/nvc.html': 'nvc-timelines', 'public/data/escalations.html': 'i130-approvals', 'public/data/interviews.html': 'gc-ssn', 'public/guide/us-entry.html': 'first-entry' };
   for (const [p, n] of Object.entries(pages)) {
     const html = read(p);
-    assert.ok(html.includes(`data/${n}-2026-totals.csv"`), p);
+    assert.ok(html.includes(`href="/downloads/data/${n}-2026-totals.csv"`), p);
     assert.ok(!html.includes(`data/${n}-2026.csv"`), `${p} links the removed rows`);
     assert.doesNotMatch(html, /Download the anonymised data/, p);
   }
   assert.match(plain('public/data/methodology.html'), /I publish totals and statistics only, never names or individual timelines\. That includes the Discord posts I read and coded myself\./);
   assert.match(read('public/about/corrections.html'), /id="c-2026-12-19-row-files"/);
+});
+
+test('the site serves current copies of the totals and column notes', () => {
+  const again = 'copy it from data/ or run scripts/build-post-totals.mjs';
+  for (const n of NAMES) {
+    assert.equal(read(`public/downloads/data/${n}-2026-totals.csv`), read(`data/${n}-2026-totals.csv`), `${n} totals: ${again}`);
+    const notes = `public/downloads/data/${n}-2026-columns.txt`;
+    if (fs.existsSync(path.join(ROOT, notes))) assert.equal(read(notes), read(`data/${n}-2026.md`), `${n} notes: ${again}`);
+  }
+  for (const [p, n] of [['data/escalations', 'i130-approvals'], ['data/interviews', 'gc-ssn'], ['guide/nvc', 'nvc-timelines']]) {
+    assert.ok(read(`public/${p}.html`).includes(`href="/downloads/data/${n}-2026-columns.txt"`), p);
+    assert.ok(fs.existsSync(path.join(ROOT, `public/downloads/data/${n}-2026-columns.txt`)), n);
+  }
+});
+
+test('no public file links to the GitHub account', () => {
+  const files = fs.readdirSync(path.join(ROOT, 'public'), { recursive: true }).filter((f) => /\.(html|js|css|json|txt|xml|csv|md|svg)$/.test(f));
+  assert.ok(files.length > 50);
+  for (const f of files) assert.doesNotMatch(read(`public/${f}`), /erindyersaxon/i, f);
 });
