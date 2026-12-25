@@ -182,6 +182,31 @@ test('each data page has valid Dataset or catalog JSON-LD and a cite note', () =
   }
 });
 
+// Google Search Console flags any Dataset without a description, license or
+// creator, including the ones listed inside the /data catalog.
+test('every Dataset, including those inside the catalog, has a description, license and creator', () => {
+  const datasets = (node) => {
+    if (!node || typeof node !== 'object') return [];
+    const inside = Object.values(node).flatMap(datasets);
+    return node['@type'] === 'Dataset' ? [node, ...inside] : inside;
+  };
+  const datasetPages = Object.values(META.pages).filter((p) => !['catalog', 'methodology'].includes(p.kind)).length;
+  for (const [url, page] of Object.entries(META.pages)) {
+    const m = read(pageFile(url)).match(/<script type="application\/ld\+json">\n([\s\S]*?)\n<\/script>/);
+    const found = datasets(JSON.parse(m[1]));
+    if (page.kind === 'catalog') assert.equal(found.length, datasetPages, `${url}: one entry for each dataset page`);
+    else if (page.kind !== 'methodology') assert.ok(found.length > 0, `${url}: no Dataset found`);
+    for (const d of found) {
+      const label = `${url}: ${d.name}`;
+      assert.ok(d.description?.length >= 50 && d.description.length <= 5000, `${label}: description of 50 to 5,000 characters`);
+      assert.equal(d.license, 'https://creativecommons.org/licenses/by/4.0/', `${label}: license`);
+      // schema.org allows one creator or a list.
+      const creators = [d.creator].flat();
+      assert.ok(creators.length > 0 && creators.every((c) => c?.name), `${label}: creator`);
+    }
+  }
+});
+
 test('the methodology page is in the sitemap, the data sidebar and the footer', () => {
   assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/data\/methodology<\/loc>/);
   assert.match(read('public/js/section-nav.js'), /href: '\/data\/methodology'/);
