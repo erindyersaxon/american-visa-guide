@@ -44,6 +44,59 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "2b5558c6f6",
+      "date": "2026-12-24",
+      "type": "community",
+      "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
+      "title": "London this week: 14–24 December. More interview letters reported, for late January 2027",
+      "url": "",
+      "note": "Applicants reported a few more interview letters, including an IR-1 case DQ’d in May 2026, but most people who book their own slot still see none. These are member reports, not an embassy announcement.",
+      "period": {
+        "from": "2026-12-14",
+        "to": "2026-12-24"
+      },
+      "points": [
+        {
+          "label": "Interview letters and scheduling",
+          "text": "New: on 20 December 2026 an IR-1 applicant DQ’d in May 2026 said a first interview letter had come by email within the past week, for the last week of January 2027. On 16 December 2026 a CR-1 applicant also reported a date in the last week of January 2027. These could overlap with each other or with the May 2026 case in an earlier roundup. A K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026. An applicant with an expedited case (category not stated) was given 6 January 2027, but at 9pm, and is trying to correct the time. Continuing: EB-3 applicants DQ’d in July and October 2026 are still waiting."
+        },
+        {
+          "label": "Booking and reschedules",
+          "text": "Continuing: K-1, CR-1 and EB-3 follow-to-join applicants say the booking site shows no appointments, some after two or three months of checking. An IR-1 applicant DQ’d in April 2026 whose interview was canceled still has no new date. New, but secondhand: a commenter says someone whose 23 December 2026 slot was canceled has since been emailed a date in February 2027."
+        },
+        {
+          "label": "221(g) and administrative processing",
+          "text": "No visas were reported issued this week. New: an IR-5 applicant interviewed on 6 November 2026 sent the one document requested the same day, and the case still shows Refused. An IR-1 family say they sent everything over a month ago and have heard nothing since the embassy confirmed receipt. Continuing: the applicant interviewed on 29 June 2026, who sent proof of plans to live in the US on 14 July 2026, has no decision after almost six months. They say the embassy now answers emails with a standard reply about public charge refusals, although theirs was a 221(g)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "London IR1 Visa Interviews",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1ypbf9f/london_ir1_visa_interviews/"
+        },
+        {
+          "label": "No IV Appointments in London",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1ylg207/no_iv_appointments_in_london/"
+        },
+        {
+          "label": "London K-1 Visa: CEAC Ready for 7 Weeks, Still No Interview Instructions",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1yqclrm/london_k1_visa_ceac_ready_for_7_weeks_still_no/"
+        },
+        {
+          "label": "K1 fiancé Visa: London embassy booking",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1yrbiyf/k1_fiancé_visa_london_embassy_booking/"
+        },
+        {
+          "label": "London embassy: 221(g) Administrative processing",
+          "url": "https://www.reddit.com/r/USCIS/comments/1ynybff/london_embassy_221g_administrative_processing/"
+        },
+        {
+          "label": "London EB3",
+          "url": "https://www.reddit.com/r/EB3VisaJourney/comments/1ym57ff/london_eb3/"
+        }
+      ]
+    },
+    {
       "id": "irs-prwora-tax-credits-2026-12-21",
       "date": "2026-12-21",
       "type": "official",
