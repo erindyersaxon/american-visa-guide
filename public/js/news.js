@@ -932,11 +932,11 @@
     {
       "id": "london-pause-approval",
       "date": "2026-10-02",
-      "type": "official",
-      "source": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "community",
+      "source": "Member report",
       "title": "London approves a pause case refused in May",
-      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/",
-      "note": "A London pause case refused on 15 May 2026, was approved after being called back, as reported in the CLINIC filings."
+      "url": "",
+      "note": "A member refused under the pause in May 2026 was called back to London and approved (member-reported, 1 case). This is not an embassy announcement."
     },
     {
       "id": "ca2-stay-motion",
