@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const D = require('../public/js/embassy-data.js');
+const { answer, isFresh } = require('../public/js/embassy-finder.js');
 
 test('the lists are whole', () => {
   assert.equal(Object.keys(D.places).length, 233);
@@ -36,4 +37,54 @@ test('five embassies carry a notice, each linked to an official site, with no pr
 
 test('no full instruction address is stored', () => {
   assert.doesNotMatch(JSON.stringify(D), /Supplements_by_Post/);
+});
+
+const codes = (l, n) => { const a = answer(D, l, n); return [a.live?.codes, a.nat?.codes ?? null]; };
+
+test('residence first, then nationality', () => {
+  assert.deepEqual(codes('Zambia', 'Ukraine'), [['JHN'], ['KEV']]);
+  assert.deepEqual(codes('Ghana', ''), [['ACC'], null]);
+  assert.deepEqual(codes('Ghana', 'Ghana'), [['ACC'], null]);
+  assert.equal(answer(D, 'Norway', 'Finland').same, true);
+  assert.equal(answer(D, '', 'Ghana').live, null);
+});
+
+test('several embassies, and the unlisted', () => {
+  assert.deepEqual(codes('India', '')[0], ['BMB', 'NWD']);
+  assert.deepEqual(codes('Iran', '')[0], ['ANK', 'YRV']);
+  assert.equal(answer(D, '?', 'Brazil').live.kind, 'unlisted');
+});
+
+test('Palestinian territories', () => {
+  assert.deepEqual(codes('Palestinian territories', '')[0], ['JRS']);
+  assert.equal(answer(D, 'Israel', 'Palestinian territories').nat.kind, 'ask-nvc');
+  assert.equal(answer(D, 'Israel', 'Palestinian territories').same, false);
+});
+
+test('exactly 39 nationalities get the firm warning', () => {
+  const hit = Object.keys(D.places).filter((n) => answer(D, 'United Kingdom', n).flag?.kind === 'nationality');
+  assert.deepEqual(hit.sort(), [...D.ban].sort());
+});
+
+test('the other flags', () => {
+  const kind = (l, n) => answer(D, l, n).flag?.kind ?? null;
+  assert.equal(kind('Nigeria', ''), 'residence');
+  assert.equal(kind('Nigeria', 'Ghana'), 'other-nationality');
+  assert.equal(kind('Jordan', 'Palestinian territories'), 'documents');
+  assert.equal(kind('Palestinian territories', 'Syria'), 'nationality');
+  assert.equal(kind('Ghana', 'France'), null);
+});
+
+test('an embassy with a notice can come up through nationality', () =>
+  assert.deepEqual(codes('Belgium', 'Republic of the Congo')[1], ['KIN']));
+
+test('hides after 60 days, or when any date is missing', () => {
+  const D60 = { ...D, checked: { list: '2026-12-26', ban: '2026-12-26', notices: '2026-12-26' } };
+  const on = (d) => isFresh(D60, new Date(d));
+  assert.equal(on('2027-02-24T12:00:00Z'), true);
+  assert.equal(on('2027-02-25T00:00:01Z'), false);
+  assert.equal(isFresh({ ...D60, checked: { ...D60.checked, ban: '2026-10-01' } }, new Date('2026-12-27')), false);
+  assert.equal(isFresh({ ...D60, checked: { ...D60.checked, ban: 'soon' } }, new Date('2026-12-27')), false);
+  assert.equal(isFresh({ ...D60, checked: undefined }, new Date('2026-12-27')), false);
+  assert.equal(isFresh({ ...D60, checked: { list: '2026-12-26' } }, new Date('2026-12-27')), false);
 });
