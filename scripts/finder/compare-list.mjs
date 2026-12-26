@@ -13,21 +13,31 @@ import { pathToFileURL } from 'node:url';
 const LAST = path.join(import.meta.dirname, '../../data/embassy-list.json');
 const READER = path.join(import.meta.dirname, 'read-list.js');
 
-const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const distinct = (list) => [...new Set(list)].sort();
+export const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
-// Each entry on the list ends with its embassy's code: "Angola - Luanda (LUA)".
+// One row for each country: "Angola - Luanda (LUA)". A second embassy follows a
+// comma, and stays in its country's row: "Iran - See Turkey - Ankara (ANK),
+// Armenia - Yerevan (YRV)". On its own it would look like Armenia's row.
 export function entries(cols) {
-  return distinct([...cols.join('\n').matchAll(/([\s\S]*?)\(([A-Z]{3})\)/g)]
-    .map(([, text, code]) => `${plain(text).replace(/^.*\bembassy or consulate [a-z] /, '')} ${code}`));
+  const rows = [];
+  for (const [, text, code] of cols.join('\n').matchAll(/([\s\S]*?)\(([A-Z]{3})\)/g)) {
+    const entry = `${plain(text).replace(/^.*\bembassy or consulate [a-z] /, '')} ${code}`;
+    if (rows.length && /^\s*(?:[,;&]|(?:and|or)\b)/.test(text)) rows.push(`${rows.pop()} ${entry}`);
+    else rows.push(entry);
+  }
+  return rows.sort();
 }
 
 export function pages(links) {
-  return distinct(links.map((url) => url.match(/\/Supplements_by_Post\/([^/?#]+)/)?.[1]).filter(Boolean));
+  return [...new Set(links.map((url) => url.match(/\/Supplements_by_Post\/([^/?#]+)/)?.[1]).filter(Boolean))].sort();
 }
 
 export function compare(last, next) {
-  const missing = (from, to) => from.filter((x) => !to.includes(x));
+  // Counts repeats: a row there twice, then once, is one row gone.
+  const missing = (from, to) => {
+    const left = [...to];
+    return from.filter((x) => (left.includes(x) ? (left.splice(left.indexOf(x), 1), false) : true));
+  };
   return {
     added: missing(next.entries, last.entries),
     removed: missing(last.entries, next.entries),

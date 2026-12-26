@@ -13,7 +13,7 @@ The State Department and embassy sites refuse automated reading, so a person ope
    npm run finder:compare -- "path/to/list.pdf"
    ```
 
-   Fix `places` and `posts` in `public/js/embassy-data.js` for each change it prints. Then run it again with `--accept` and today's date, such as `--accept 2027-01-26`, to save the new list.
+   Fix `places` and `posts` in `public/js/embassy-data.js` for each change it prints. Then run it again with `--accept` and today's date, such as `--accept 2027-01-26`, to save the new list. `npm test` then fails if `places` and the list disagree. It can't match six places by name, so look at those by eye: they are listed in `test/embassy-list.test.js`.
 3. **Check the travel ban.** Open the State Department's [suspension page](https://travel.state.gov/en/newsroom/visas/2026/suspension-of-visa-issuance-to-foreign-nationals-to-protect-the-security-of-the-united-states.html). Confirm it is still in effect and names the same 39 countries as `ban`.
 4. **Check the five warnings.** Open each embassy's newest alert and read "Operational Status". The links below are the ones last used, so look on the same site for a newer one. Update or remove its entry in `notices`. Look at the [newsroom](https://travel.state.gov/en/newsroom.html) for other embassies that need one.
 
