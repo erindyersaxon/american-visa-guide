@@ -34,7 +34,7 @@ test('names the embassy for where they live, then for nationality', async ({ pag
   const out = await ask(page, 'Zambia', 'Ukraine');
   await expect(out.locator('strong')).toHaveText(['Johannesburg, South Africa', 'Kyiv, Ukraine']);
   await expect(out.locator('li a').nth(0)).toHaveAttribute('href', `${POST}JHN-Johannesburg.html`);
-  await expect(out.locator('li a').nth(1)).toHaveAttribute('href', new RegExp(`^${POST}K[A-Z]{2}-Kyiv\\.html$`));
+  await expect(out.locator('li a').nth(1)).toHaveAttribute('href', `${POST}KEV-Kyiv.html`);
 });
 
 test('sends the UK to this guide', async ({ page, site }) => {
