@@ -19,7 +19,7 @@ The State Department and embassy sites refuse automated reading, so a person ope
 
    | Embassy | Start here |
    |---|---|
-   | Abu Dhabi | [1 September alert](https://ae.usembassy.gov/security-alert-u-s-embassy-abu-dhabi-united-arab-emirates-september-1-2026/), and its [notice about visa services resuming](https://ae.usembassy.gov/important-notice-resumption-of-routine-visa-services/) |
+   | Abu Dhabi | [1 September alert](https://ae.usembassy.gov/security-alert-u-s-embassy-abu-dhabi-united-arab-emirates-september-1-2026/), and its [notice about visa services resuming](https://ae.usembassy.gov/important-notice-resumption-of-routine-visa-services/). On 26 December 2026 the notice, dated 8 August 2026, said only that "limited visa processing is available" |
    | Baghdad | [Visas page](https://iq.usembassy.gov/visas/) |
    | Kinshasa | [Pause notice](https://travel.state.gov/en/newsroom/visas/2026/temporary-pause-of-visa-operations.html) |
    | Muscat | [11 December alert](https://om.usembassy.gov/security-alert-u-s-embassy-muscat-december-11-2026/) |

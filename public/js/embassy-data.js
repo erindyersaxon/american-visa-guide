@@ -440,9 +440,9 @@
     // stopped. Say only what the notice says, with its date.
     notices: {
       ABD: {
-        text: 'On 1 September 2026, Abu Dhabi said all its immigrant visa services were still suspended. Its 22 December 2026 alert didn’t mention immigrant visas.',
+        text: 'On 1 September 2026, Abu Dhabi said all its immigrant visa services were still suspended. Its website says limited visa processing is available, but neither that notice nor its 22 December 2026 alert mentions immigrant visas.',
         url: 'https://ae.usembassy.gov/security-alert-u-s-embassy-abu-dhabi-united-arab-emirates-september-1-2026/',
-        link: 'Read the notice, then check for a newer one',
+        link: 'Read the September alert, then check for a newer one',
       },
       BGH: {
         text: 'On 26 December 2026, Baghdad’s website said routine visa processing wasn’t available in Iraq.',
