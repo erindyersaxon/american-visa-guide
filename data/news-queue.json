@@ -139,7 +139,7 @@
     },
     {
       "id": "b6674a9b15",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -151,7 +151,8 @@
         "order"
       ],
       "score": 3,
-      "foundAt": "2026-12-26T13:37:02.569Z"
+      "foundAt": "2026-12-26T13:37:02.569Z",
+      "decidedAt": "2026-12-26T19:02:28.073Z"
     },
     {
       "id": "05bc569d6c",
@@ -308,7 +309,7 @@
     },
     {
       "id": "7d95c6245b",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-sdny",
       "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
       "type": "official",
@@ -320,7 +321,8 @@
         "administrative record"
       ],
       "score": 3,
-      "foundAt": "2026-12-26T13:37:02.569Z"
+      "foundAt": "2026-12-26T13:37:02.569Z",
+      "decidedAt": "2026-12-26T19:02:28.074Z"
     },
     {
       "id": "4775d48d67",
@@ -428,7 +430,7 @@
     },
     {
       "id": "1bf9bac80f",
-      "status": "pending",
+      "status": "rejected",
       "source": "docket-clinic-ca2",
       "sourceName": "CLINIC v. Rubio (2d Cir.)",
       "type": "official",
@@ -440,7 +442,8 @@
         "motion"
       ],
       "score": 3,
-      "foundAt": "2026-12-26T13:37:02.569Z"
+      "foundAt": "2026-12-26T13:37:02.569Z",
+      "decidedAt": "2026-12-26T19:02:28.074Z"
     },
     {
       "id": "bb04f48b0a",
