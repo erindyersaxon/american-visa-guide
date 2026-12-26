@@ -1,50 +1,50 @@
 {
-  "lastRun": "2026-12-23T14:12:54.598Z",
+  "lastRun": "2026-12-26T13:37:02.569Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
-      "fetched": 65,
+      "lastOk": "2026-12-26T13:37:02.569Z",
+      "fetched": 81,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 2
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 1
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -52,17 +52,17 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 30,
-      "queued": 4
+      "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-23T14:12:54.598Z",
+      "lastOk": "2026-12-26T13:37:02.569Z",
       "fetched": 30,
       "queued": 0
     }
@@ -136,6 +136,22 @@
       "score": 3,
       "foundAt": "2026-12-23T14:12:54.598Z",
       "decidedAt": "2026-12-23T23:20:13.491Z"
+    },
+    {
+      "id": "b6674a9b15",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-22",
+      "title": "CLINIC v. Rubio: ORDER granting 167 Letter Motion for Extension of Time. The Parties request for an extension of the deadline to submit weekly status…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-169",
+      "summary": "ORDER granting 167 Letter Motion for Extension of Time. The Parties request for an extension of the deadline to submit weekly status reports is GRANTED, nunc pro tunc. The next weekly status report shall be submitted on January 4, 2027. (HEREBY ORDERED by Judge Jeannette A. Vargas)(Text Only Order) (Yin-Olowu, Tammy) (Entered: 12/22/2026) Document: https://ecf.nysd.uscourts.gov/cgi-bin/show_case_d",
+      "matched": [
+        "order"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-26T13:37:02.569Z"
     },
     {
       "id": "05bc569d6c",
@@ -291,6 +307,22 @@
       "decidedAt": "2026-12-23T23:20:13.491Z"
     },
     {
+      "id": "7d95c6245b",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-18",
+      "title": "CLINIC v. Rubio: NOTICE of Notice of Supplemental Certified Administrative Record (Redacted) re: 63 Notice (Other). Document filed by Marco Rubio, United…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-166",
+      "summary": "NOTICE of Notice of Supplemental Certified Administrative Record (Redacted) re: 63 Notice (Other). Document filed by Marco Rubio, United States Department of State. (Attachments: # 1 Affidavit Certification, # 2 Supplement Privilege Log).(Nam, Amos) (Entered: 12/18/2026) Document: https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.166.0.pdf",
+      "matched": [
+        "administrative record"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-26T13:37:02.569Z"
+    },
+    {
       "id": "4775d48d67",
       "status": "approved",
       "source": "uscis-news",
@@ -393,6 +425,22 @@
       "score": 3,
       "foundAt": "2026-12-19T12:39:57.370Z",
       "decidedAt": "2026-12-23T23:20:13.491Z"
+    },
+    {
+      "id": "1bf9bac80f",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-17",
+      "title": "CLINIC v. Rubio appeal: MOTION ORDER, granting Government's motion for an extension of time to file brief by 12/28/2026, at docket entry 59, on behalf of…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-60",
+      "summary": "MOTION ORDER, granting Government's motion for an extension of time to file brief by 12/28/2026, at docket entry 59, on behalf of Appellants Marco Rubio, United States Department of State, by WJN, FILED. [Entered: 12/17/2026 09:13 AM] Document: https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.60.0.pd",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-26T13:37:02.569Z"
     },
     {
       "id": "bb04f48b0a",
