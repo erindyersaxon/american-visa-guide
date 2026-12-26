@@ -4,7 +4,7 @@
 
 ## What it is for
 
-A family can find out which US embassy handles their IR or CR case, and open that embassy's own instructions, in two questions. It extends [the brief for helping people beyond London](2026-12-26-beyond-london-design-brief.md) and sits at the top of the "Not interviewing in London?" page.
+A family can find out which US embassy handles their IR or CR case, and open that embassy's own instructions, in two questions. It extends the brief for helping people beyond London (kept private) and sits at the top of the "Not interviewing in London?" page.
 
 - **Goals:** name the right embassy, link to the official page, and stay correct without Erin knowing anything about the country.
 - **Not goals:** explaining an embassy's rules, covering other visa types, predicting waits, or deciding whether someone is eligible.
