@@ -16,6 +16,7 @@
     "build:fair": "node scripts/fair/build-fair.mjs",
     "export:data": "node scripts/fair/export-dataset.mjs",
     "zenodo": "node --env-file-if-exists=.env scripts/fair/publish-zenodo.mjs",
+    "finder:compare": "node scripts/finder/compare-list.mjs",
     "fingerprint": "node scripts/fingerprint/check.mjs",
     "test:pages": "playwright test"
   },
