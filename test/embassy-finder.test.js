@@ -88,3 +88,8 @@ test('hides after 60 days, or when any date is missing', () => {
   assert.equal(isFresh({ ...D60, checked: undefined }, new Date('2026-12-27')), false);
   assert.equal(isFresh({ ...D60, checked: { list: '2026-12-26' } }, new Date('2026-12-27')), false);
 });
+
+// A year typed wrong would keep the finder showing long after its last check.
+test('no check date is in the future', () => {
+  for (const [name, date] of Object.entries(D.checked)) assert.ok(Date.parse(date) <= Date.now() + 864e5, `${name}: ${date}`);
+});

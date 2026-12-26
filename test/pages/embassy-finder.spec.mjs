@@ -71,6 +71,14 @@ test('every answer ends with what to check next', async ({ page, site }) => {
   }
 });
 
+test('writes "the Republic of the Congo" in a sentence', async ({ page, site }) => {
+  await open(page, site);
+  await ask(page, 'France', 'Republic of the Congo');
+  await expect(page.locator('#f-flag')).toContainText('nationals of the Republic of the Congo, including');
+  await ask(page, 'Republic of the Congo', 'France');
+  await expect(page.locator('#f-flag')).toContainText('nationals of the Republic of the Congo. It goes');
+});
+
 test('asks for a country when none is chosen', async ({ page, site }) => {
   await open(page, site);
   await expect(await ask(page, '')).toHaveText('Choose where they live first.');
@@ -146,4 +154,15 @@ test('the print button prints', async ({ page, site }) => {
   await open(page, site);
   await page.locator('#print-worksheet').click();
   expect(await page.evaluate(() => window.printed)).toBe(true);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('shows the questions, and no button that cannot work', async ({ page, site }) => {
+    await page.route((url) => url.origin !== site, (route) => route.abort());
+    await page.goto(`${site}/guide/other-embassies`);
+    await expect(page.locator('#ask')).toBeVisible();
+    await expect(page.locator('#finder')).toBeHidden();
+    await expect(page.locator('#print-worksheet')).toBeHidden();
+  });
 });

@@ -60,6 +60,13 @@ test('refuses a broken page', async () => {
   assert.throws(() => assertWhole(last, { entries: last.entries, pages: [] }));
 });
 
+test('accepts only a real date, today or earlier', async () => {
+  const { isPastDate } = await load();
+  const now = new Date('2027-03-05T12:00:00Z');
+  for (const ok of ['2027-03-05', '2026-12-26']) assert.equal(isPastDate(ok, now), true, ok);
+  for (const bad of ['2062-01-26', '2027-02-31', '26 January 2027', '', undefined]) assert.equal(isPastDate(bad, now), false, String(bad));
+});
+
 test('the site data uses the same pages as the last list compared', () => {
   assert.equal(last.pages.length, 114);
   assert.deepEqual(Object.values(D.posts).map((p) => p.page).sort(), [...last.pages].sort());

@@ -166,10 +166,12 @@ export function faultIn(report, exitCode) {
 // The embassy finder on /guide/other-embassies hides itself 60 days after its
 // oldest check. This asks for a new check from day 31; before that it is empty.
 export function finderReminder(checked, now) {
-  const oldest = Object.values(checked).sort()[0];
+  // The three dates the finder itself needs. One missing or unreadable hides it.
+  const dates = ['list', 'ban', 'notices'].map((k) => checked[k]);
+  const oldest = dates.some((d) => Number.isNaN(Date.parse(d))) ? '' : dates.sort()[0];
   const days = Math.floor(now.getTime() / 864e5) - Date.parse(oldest) / 864e5;
   if (days <= 30) return '';
-  const date = Number.isNaN(days) ? 'on an unreadable date' : `on ${new Date(oldest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}, ${days} days ago`;
+  const date = Number.isNaN(days) ? 'on a date that is missing or unreadable' : `on ${new Date(oldest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}, ${days} days ago`;
   return `> **The embassy finder needs its monthly check.** It was last checked ${date}, and hides itself after 60 days. Follow \`docs/embassy-finder.md\`.\n`;
 }
 

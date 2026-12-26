@@ -55,9 +55,15 @@ export function assertWhole(last, next) {
   }
 }
 
+// 2027-02-31 parses as 3 March, so the date has to come back unchanged.
+export function isPastDate(date, now) {
+  const time = /^\d{4}-\d\d-\d\d$/.test(date) ? Date.parse(date) : NaN;
+  return time <= now.getTime() && new Date(time).toISOString().startsWith(date);
+}
+
 function main([file, flag, date]) {
-  if (!file || (flag && (flag !== '--accept' || !/^\d{4}-\d\d-\d\d$/.test(date) || Number.isNaN(Date.parse(date))))) {
-    throw new Error('Usage: npm run finder:compare -- <list.pdf> [--accept YYYY-MM-DD]');
+  if (!file || (flag && (flag !== '--accept' || !isPastDate(date, new Date())))) {
+    throw new Error('Usage: npm run finder:compare -- <list.pdf> [--accept YYYY-MM-DD], a date up to today');
   }
   const { cols, links } = JSON.parse(execFileSync('osascript', ['-l', 'JavaScript', READER, path.resolve(file)], { encoding: 'utf8', maxBuffer: 1 << 26 }));
   const last = JSON.parse(fs.readFileSync(LAST, 'utf8'));

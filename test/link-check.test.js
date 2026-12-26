@@ -145,5 +145,8 @@ test('the summary asks for the embassy finder check after 30 days', async () => 
   const text = finderReminder(checked, new Date('2027-01-26T01:00:00Z'));
   assert.match(text, /docs\/embassy-finder\.md/);
   assert.match(text, /26 December 2026/);
-  assert.match(finderReminder({ list: '' }, new Date('2027-01-10')), /docs\/embassy-finder\.md/);
+  // The finder hides itself for each of these, so the reminder has to speak up.
+  for (const bad of [{ list: '' }, { ...checked, ban: 'soon' }, { list: checked.list }]) {
+    assert.match(finderReminder(bad, new Date('2027-01-10')), /docs\/embassy-finder\.md/);
+  }
 });

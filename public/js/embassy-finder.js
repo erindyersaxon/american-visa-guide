@@ -63,7 +63,10 @@
 
   // The worksheet prints whether or not the finder can run.
   const print = document.getElementById('print-worksheet');
-  if (print) print.addEventListener('click', function () { window.print(); });
+  if (print) {
+    print.hidden = false;
+    print.addEventListener('click', function () { window.print(); });
+  }
 
   // The finder starts hidden, and stays so without its data or a recent check.
   const data = window.EMBASSY_DATA;
@@ -98,16 +101,17 @@
 
   function showFlag(flag) {
     if (!flag) return;
+    const country = flag.place.replace(/^Republic /, 'the Republic ');
     if (flag.kind === 'other-nationality') {
-      flagBox.append(el('p', 'The travel ban covers nationals of ' + flag.place + '. It goes by nationality, so living there doesn’t bring them under it.'));
+      flagBox.append(el('p', 'The travel ban covers nationals of ' + country + '. It goes by nationality, so living there doesn’t bring them under it.'));
       return;
     }
     const family = ', including the spouses, children and parents of US citizens. ';
     const dual = 'A dual national can apply on the passport of a country that isn’t on the list.';
     const says = {
-      nationality: 'It suspends immigrant visas for nationals of ' + flag.place + family + dual,
+      nationality: 'It suspends immigrant visas for nationals of ' + country + family + dual,
       documents: 'It suspends immigrant visas for anyone traveling on a document issued or endorsed by the Palestinian Authority' + family + dual,
-      residence: 'It suspends immigrant visas for nationals of ' + flag.place + family + 'It goes by nationality, not by where they live. Choose their nationality above to check.',
+      residence: 'It suspends immigrant visas for nationals of ' + country + family + 'It goes by nationality, not by where they live. Choose their nationality above to check.',
     };
     const title = el('h3', flag.kind === 'nationality' ? 'This nationality is affected by the travel ban' : 'They may be affected by the travel ban');
     title.className = 'callout-title';
