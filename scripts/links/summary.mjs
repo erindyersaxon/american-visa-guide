@@ -6,6 +6,7 @@
 // link is a lead for a person to open, not a failure.
 import { readFile } from 'node:fs/promises';
 import { lookup } from 'node:dns/promises';
+import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 
 const DEAD_CODES = new Set([404, 410]);
@@ -162,7 +163,23 @@ export function faultIn(report, exitCode) {
   return null;
 }
 
+// The embassy finder on /guide/other-embassies hides itself 60 days after its
+// oldest check. This asks for a new check from day 31; before that it is empty.
+export function finderReminder(checked, now) {
+  // The three dates the finder itself needs. One missing or unreadable hides it.
+  const dates = ['list', 'ban', 'notices'].map((k) => checked[k]);
+  const oldest = dates.some((d) => Number.isNaN(Date.parse(d))) ? '' : dates.sort()[0];
+  const days = Math.floor(now.getTime() / 864e5) - Date.parse(oldest) / 864e5;
+  if (days <= 30) return '';
+  const date = Number.isNaN(days) ? 'on a date that is missing or unreadable' : `on ${new Date(oldest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}, ${days} days ago`;
+  return `> **The embassy finder needs its monthly check.** It was last checked ${date}, and hides itself after 60 days. Follow \`docs/embassy-finder.md\`.\n`;
+}
+
 async function main([file, code = '0']) {
+  const { checked } = createRequire(import.meta.url)('../../public/js/embassy-data.js');
+  const reminder = finderReminder(checked, new Date());
+  if (reminder) console.log(reminder);
+
   let report = null;
   try {
     report = JSON.parse(await readFile(file, 'utf8'));

@@ -9,7 +9,7 @@ import { NOW } from './fixture-data.mjs';
 import { KNOWN_ISSUES, matches } from './known-issues.mjs';
 import { startServer } from './server.mjs';
 
-const PAGES = ['/', '/guide', '/guide/nvc/financial', '/guide/medical', '/public-charge',
+const PAGES = ['/', '/guide', '/guide/nvc/financial', '/guide/medical', '/public-charge', '/guide/other-embassies',
   '/data/dashboard', '/data/wait-times', '/data/interview-letters', '/tools', '/news'];
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 

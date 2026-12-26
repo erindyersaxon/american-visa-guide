@@ -19,7 +19,7 @@ const PAGES = ['guide.html', ...['after-interview', 'before-you-leave', 'crba', 
   // Child pages split from Stage 6 on 9 December 2026
   'interview/prepare', 'interview/questions', 'interview/on-the-day', 'interview/experiences',
   // Moved into the guide from /interview on 9 December 2026
-  'interview/reinterview', 'after-interview/221g', 'after-interview/administrative-processing', 'domicile'].map(p => `guide/${p}.html`)];
+  'interview/reinterview', 'after-interview/221g', 'after-interview/administrative-processing', 'domicile', 'other-embassies'].map(p => `guide/${p}.html`)];
 const OLD = ['info-card', 'info-card-head', 'stage-h1', 'stage-meta', 'stage-bottomline', 'stage-actions',
   'warning', 'tip']; // old .info-card modifiers: callouts use callout-warn / callout-good
 

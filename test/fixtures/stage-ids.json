@@ -844,5 +844,28 @@
     "page-history",
     "footer-placeholder",
     "back-top"
+  ],
+  "guide/other-embassies.html": [
+    "nav-placeholder",
+    "main-content",
+    "finder",
+    "find",
+    "finder-form",
+    "f-live",
+    "f-nat",
+    "f-flag",
+    "f-out",
+    "f-checked",
+    "ask",
+    "print-worksheet",
+    "faster",
+    "move",
+    "use",
+    "nationality",
+    "more",
+    "sources",
+    "page-history",
+    "footer-placeholder",
+    "back-top"
   ]
 }
