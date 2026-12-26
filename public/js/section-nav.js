@@ -74,6 +74,7 @@
           links: [
             { href: '/2026-timeline', text: 'What happened in 2026' },
             { href: '/guide/domicile', text: 'Petitioner domicile' },
+            { href: '/guide/other-embassies', text: 'Not interviewing in London?' },
             { href: '/public-charge', text: 'Public charge' },
             { href: '/tools', text: 'Tools' },
             { href: '/glossary', text: 'Glossary' },
@@ -388,6 +389,7 @@
     // Stage 7, the domicile topic and the interview tools
     '/guide/after-interview/221g': ['/tools/green-sheet', '/tools/interview-emails', '/tools/history-worksheet', '/tools/interview-dates'],
     '/guide/after-interview/administrative-processing': ['/tools/history-worksheet', '/tools/interview-emails', '/tools/green-sheet'],
+    '/guide/other-embassies': ['/tools/relationship-evidence', '/tools/worksheet-ds260', '/tools/worksheet-i864'],
     '/guide/domicile': ['/tools/green-sheet', '/tools/interview-emails', '/tools/worksheet-i864'],
     '/tools/green-sheet': ['/tools/history-worksheet', '/tools/interview-emails', '/tools/worksheet-i864'],
     '/tools/history-worksheet': ['/tools/green-sheet', '/tools/worksheet-ds260', '/tools/interview-emails'],
@@ -600,7 +602,8 @@
       const label = isAcc ? el.querySelector('.sub-sec-title, .sub-acc-label') : el;
       if (!label) return;
       const text = label.textContent.replace(/\s+/g, ' ').trim();
-      if (!text || RAIL_SKIP.test(text) || el.closest('.snav-fold, .related-tools')) return;
+      // A hidden section can't be jumped to (the embassy finder hides itself).
+      if (!text || RAIL_SKIP.test(text) || el.closest('.snav-fold, .related-tools, [hidden]')) return;
       if (!el.id) {
         let id = slug(text);
         while (document.getElementById(id)) id += '-2';
