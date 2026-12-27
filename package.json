@@ -14,6 +14,8 @@
     "build:search": "node scripts/build-search.mjs",
     "build:news": "node scripts/news/fill.mjs",
     "build:checklists": "node scripts/fill-checklists.mjs",
+    "build:lists": "node scripts/fill-lists.mjs",
+    "build:contents": "node scripts/fill-contents.mjs",
     "build:workbook": "node scripts/build-workbook.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",
     "export:data": "node scripts/fair/export-dataset.mjs",

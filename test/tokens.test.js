@@ -81,7 +81,8 @@ const pages = walk(path.join(ROOT, 'public')).map((f) => [path.relative(ROOT, f)
 test('page styles take palette colors from tokens.css', () => {
   for (const [f, html] of pages) {
     if (/relationship-evidence\/.*example/.test(f)) continue;
-    const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>|\sstyle="([^"]*)"|\s(?:fill|stroke)="([^"]*)"/g)]
+    // The glossary's style is a copy of the one in glossary.js.
+    const styles = [...html.replace(/<style id="glossary-css">[\s\S]*?<\/style>/, '').matchAll(/<style[^>]*>([\s\S]*?)<\/style>|\sstyle="([^"]*)"|\s(?:fill|stroke)="([^"]*)"/g)]
       .map((m) => m[1] || m[2] || m[3]).join('\n');
     assert.deepEqual(hexIn(styles), [], f);
   }
