@@ -111,7 +111,7 @@
     const says = {
       nationality: 'It suspends immigrant visas for nationals of ' + country + family + dual,
       documents: 'It suspends immigrant visas for anyone traveling on a document issued or endorsed by the Palestinian Authority' + family + dual,
-      residence: 'It suspends immigrant visas for nationals of ' + country + family + 'It goes by nationality, not by where they live. Choose their nationality above to check.',
+      residence: 'It suspends immigrant visas for nationals of ' + country + family + 'It goes by nationality, not by where they live. Choose their nationality to check.',
     };
     const title = el('h3', flag.kind === 'nationality' ? 'This nationality is affected by the travel ban' : 'They may be affected by the travel ban');
     title.className = 'callout-title';
