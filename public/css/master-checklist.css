@@ -209,3 +209,5 @@ h2 {
   .legend { display: none; }
   body::before { display: none; }
 }
+/* The Ko-fi line on checklists and worksheets stays off paper. */
+@media print { .tool-support { display: none; } }

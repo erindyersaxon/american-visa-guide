@@ -269,3 +269,9 @@ test('the low end needs the stated speed-up over the latest quarter', () => {
   const more = Math.round(((four[1] + four[2]) / 2 / decided(quarters.at(-1)) - 1) * 10) * 10;
   assert.ok(text(html).includes(`about ${more}% more petitions a quarter`));
 });
+
+test('the one-page summary repeats the same ranges', () => {
+  const t = text(read('public/tools/process-summary.html'));
+  assert.ok(t.includes(`${last.range_low}–${last.range_high} months from filing to interview`));
+  for (const i of [0, 1, 2]) assert.ok(t.includes(cells[i][1]), cells[i][1]);
+});
