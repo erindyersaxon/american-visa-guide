@@ -55,8 +55,42 @@ test('every stage checklist checkbox sits in its own checklist item', () => {
     const html = fs.readFileSync(path.join(dir, f), 'utf8');
     const ids = [...html.matchAll(/<input type="checkbox" id="([^"]+)"/g)].map(m => m[1]);
     for (const id of ids) {
-      const re = new RegExp(`<div class="checklist-item" data-item-id="${id}">\\s*<input type="checkbox" id="${id}"`);
+      const re = new RegExp(`<div class="(?:checklist|content)-item"(?: data-doc-item="${id}")? data-item-id="${id}">\\s*<input type="checkbox" id="${id}"`);
       assert.match(html, re, `${f}: ${id}`);
     }
   }
+});
+
+// The rows used to be empty until checklist-data.js filled them, which pushed
+// the page down while people were reading (26 December 2026).
+const STAGE_LISTS = ['binder', 'i130', 'interview', 'medical', 'nvc'];
+const readTool = name => require('node:fs').readFileSync(
+  require('node:path').join(__dirname, '..', 'public/tools', `checklist-${name}.html`), 'utf8');
+
+test('document rows are in the page and match the master list', async () => {
+  const { fillRows } = await import('../scripts/fill-checklists.mjs');
+  for (const name of STAGE_LISTS) {
+    const html = readTool(name);
+    assert.ok(html.includes('data-doc-item='), name);
+    assert.doesNotMatch(html, /<div[^>]*data-doc-item="[^"]*"[^>]*><\/div>/, `${name}: empty row`);
+    assert.ok(fillRows(html) === html, `${name}: rows differ from checklist-data.js, run npm run build:checklists`);
+  }
+});
+
+test('fillRows updates a changed label and rejects an unknown document', async () => {
+  const { fillRows } = await import('../scripts/fill-checklists.mjs');
+  const html = readTool('nvc');
+  const label = /(<label for="nvc-8">)[\s\S]*?(<\/label>)/;
+  assert.match(html, label);
+  assert.ok(fillRows(html.replace(label, '$1old wording$2')) === html);
+  assert.throws(() => fillRows('<div class="checklist-item" data-doc-item="nope"></div>'), /nope/);
+});
+
+test('stage checklists do not load the script that fills the master checklist', () => {
+  for (const name of STAGE_LISTS) assert.doesNotMatch(readTool(name), /checklist-data\.js/, name);
+});
+
+test('a click anywhere on a checklist row reaches its label', () => {
+  const css = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public/css/checklists.css'), 'utf8');
+  assert.match(css, /:is\(\.checklist-item, \.content-item\) > label::before \{[^}]*position: absolute;[^}]*inset: 0;[^}]*z-index: -1;/);
 });

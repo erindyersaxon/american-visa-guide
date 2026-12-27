@@ -620,3 +620,15 @@
 :where(html[data-tool="checklist-i130"], html[data-tool="checklist-medical"], html[data-tool="checklist-nvc"], html[data-tool="checklist-interview"]) .reference-box a:hover {
   text-decoration: underline;
 }
+/* The label's ::before fills the row, so a click anywhere on a row checks it.
+   It sits behind the text, so links and text selection still work. */
+:where(html[data-tool^="checklist-"]) :is(.checklist-item, .content-item) {
+  position: relative;
+  isolation: isolate;
+}
+:where(html[data-tool^="checklist-"]) :is(.checklist-item, .content-item) > label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}

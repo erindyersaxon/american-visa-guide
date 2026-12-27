@@ -3,11 +3,11 @@
 
    Single source for every document the guide asks you to gather. The
    master checklist (/tools/master-checklist) renders its tables from DOCS, and
-   each stage checklist renders its document items from the same entries:
-   a stage page holds an empty <div data-doc-item="ID"> where the item
-   goes, and this script fills in the checkbox and label.
+   each stage checklist holds the same entries as <div data-doc-item="ID">
+   rows, written into the page by scripts/fill-checklists.mjs.
 
-   To change a document, edit it here. Each entry has:
+   To change a document, edit it here, then run npm run build:checklists.
+   Each entry has:
      need   which stages need it: yes, cond (depends on your case) or no.
             A stage left out counts as no. The stages are listed once, in
             AVG_DOCS.stages: I-130, NVC, Medical, Interview and Move (getting
@@ -21,7 +21,7 @@
    Steps that are not documents (fill in a form, check names match, go to
    the Pass Back window) stay written on their own stage page.
 
-   Load as a classic script after the page content and before checklist.js.
+   Load as a classic script after the page content (master checklist only).
  */
 var AVG_DOCS = {
  "stages": [
@@ -416,7 +416,7 @@ var AVG_DOCS = {
     {
      "list": "nvc",
      "id": "nvc-9",
-     "label": "IRS Tax Return Transcript via IRS.gov/ID.me for every sponsor (a 1040 with W-2s meets NVC's minimum only, see warning above)"
+     "label": "IRS Tax Return Transcript via IRS.gov/ID.me for every sponsor (a 1040 with W-2s meets NVC's minimum only, see the warning in this section)"
     },
     {
      "list": "binder",
@@ -1848,20 +1848,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { AVG_DOCS
     cond: '<span class="stage-badge conditional">*</span>',
     no: '<span class="stage-badge no">n/a</span>'
   };
-
-  var byItem = {};
-  AVG_DOCS.docs.forEach(function (doc) {
-    doc.items.forEach(function (it) { byItem[it.id] = it; });
-  });
-
-  // Stage checklists: fill each placeholder with its checkbox and label
-  document.querySelectorAll('[data-doc-item]').forEach(function (el) {
-    var id = el.getAttribute('data-doc-item');
-    var it = byItem[id];
-    if (!it) { console.warn('No master document item for', id); return; }
-    el.setAttribute('data-item-id', id);
-    el.innerHTML = '<input type="checkbox" id="' + id + '" />\n<label for="' + id + '">' + it.label + '</label>';
-  });
 
   // Master checklist: one table per group
   var master = document.getElementById('master-docs');
