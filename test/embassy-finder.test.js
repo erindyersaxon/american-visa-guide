@@ -93,3 +93,13 @@ test('hides after 60 days, or when any date is missing', () => {
 test('no check date is in the future', () => {
   for (const [name, date] of Object.entries(D.checked)) assert.ok(Date.parse(date) <= Date.now() + 864e5, `${name}: ${date}`);
 });
+
+// Style guide, section 4. The site-wide copy test can't see text a script
+// writes, and a table has no columns to point at once it stacks on a phone.
+test('the page and the finder never point at a place on the screen', () => {
+  const read = (f) => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public', f), 'utf8');
+  const script = read('js/embassy-finder.js').replace(/^\s*(?:\/\/|\/?\*).*$/gm, '');
+  for (const text of [script, read('guide/other-embassies.html').replace(/<[^>]+>/g, ' ')]) {
+    assert.doesNotMatch(text, /\b(?:above|below|(?:first|middle|last|left|right) column)\b/i);
+  }
+});
