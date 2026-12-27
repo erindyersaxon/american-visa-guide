@@ -105,6 +105,22 @@ html {
   .site-banner { display: none; }
 }
 
+/* The empty slot nav.js replaces with the header. It has the header's height
+   and color, so the page doesn't move down when the header arrives. */
+#nav-placeholder:empty,
+nav[aria-label="Main navigation"]:empty {
+  box-sizing: border-box;
+  height: 64px;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-raised);
+}
+
+/* Without JavaScript the header never arrives, so don't hold its place. */
+@media (scripting: none) {
+  #nav-placeholder:empty,
+  nav[aria-label="Main navigation"]:empty { display: none; }
+}
+
 .site-nav {
   position: sticky;
   top: 0;

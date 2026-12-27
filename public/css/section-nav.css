@@ -18,6 +18,7 @@
   /* Room the rail takes from the page: width + left gap + breathing room */
   --snav-rail-space: 320px;
   --snav-font: var(--font-body);
+  --snav-fold-room: calc(47px + 1.5rem);
 }
 
 /* Shared list styles (used in both the rail and the fold-out) */
@@ -170,6 +171,21 @@ body.has-snav .wrap {
   .snav-fold {
     display: none;
   }
+  body.has-snav:not(.has-srail) { --snav-fold-room: 0px; }
+}
+
+/* Hold the fold-out's place under the breadcrumb (or its "Part of" line)
+   until section-nav.js adds it, so the page doesn't move down. The room is
+   the closed fold-out's height plus its bottom margin. */
+body.has-snav .avg-crumbs:not(:has(+ .avg-partof, + .snav-fold))::after,
+body.has-snav .avg-crumbs + .avg-partof:not(:has(+ .snav-fold))::after {
+  content: '';
+  display: block;
+  height: var(--snav-fold-room);
+}
+
+@media (scripting: none) {
+  body.has-snav.has-snav { --snav-fold-room: 0px; }
 }
 
 /* Narrower screens: "In this section" fold-out under the breadcrumb */
