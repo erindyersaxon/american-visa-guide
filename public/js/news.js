@@ -63,16 +63,36 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026. An applicant with an expedited case (CR-1 or IR-1) was given 6 January 2027, but at 9pm, and is trying to correct the time. Continuing: the IR-1 applicant DQ’d in late May 2026, reported in an earlier roundup, posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member’s, so I count that as an IL drop day. EB-3 applicants DQ’d in July and October 2026 are still waiting."
+          "label": "A K-1 appointment letter",
+          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026."
+        },
+        {
+          "label": "An expedited case",
+          "text": "New: an applicant with an expedited case (CR-1 or IR-1) was given 6 January 2027, but at 9pm, and is trying to correct the time."
+        },
+        {
+          "label": "An IR-1 interview in January 2027",
+          "text": "Continuing: the IR-1 applicant DQ'd in late May 2026, reported in [an earlier roundup](/news#9d49d76786), posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member's, so I count that as an IL drop day."
+        },
+        {
+          "label": "Still waiting for a letter",
+          "text": "EB-3 applicants DQ'd in July and October 2026 are still waiting."
         },
         {
           "label": "Booking and reschedules",
           "text": "Continuing: K-1, CR-1 and EB-3 follow-to-join applicants say the booking site shows no appointments, some after two or three months of checking. An IR-1 applicant DQ’d in April 2026 whose interview was canceled still has no new date."
         },
         {
-          "label": "221(g) and administrative processing",
-          "text": "No visas were reported issued this week. New: an IR-5 applicant interviewed on 6 November 2026 sent the one document requested the same day, and the case still shows Refused. An IR-1 family say they sent everything over a month ago and have heard nothing since the embassy confirmed receipt. Continuing: the applicant interviewed on 29 June 2026, who sent proof of plans to live in the US on 14 July 2026, has no decision after almost six months. They say the embassy now answers emails with a standard reply about public charge refusals, although theirs was a 221(g)."
+          "label": "Visas issued",
+          "text": "No visas were reported issued this week."
+        },
+        {
+          "label": "221(g) after sending documents",
+          "text": "New: an IR-5 applicant interviewed on 6 November 2026 sent the one document requested the same day, and the case still shows Refused. An IR-1 family say they sent everything over a month ago and have heard nothing since the embassy confirmed receipt."
+        },
+        {
+          "label": "Almost six months in 221(g)",
+          "text": "Continuing: the applicant interviewed on 29 June 2026, who sent proof of plans to live in the US on 14 July 2026, has no decision after almost six months. They say the embassy now answers emails with a standard reply about public charge refusals, although theirs was a 221(g)."
         }
       ],
       "sources": [
@@ -137,7 +157,11 @@
         },
         {
           "label": "The five-year wait",
-          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I found no mention of that law or of a five-year wait in the rule. The IRS's draft 2026 Form 1040 instructions (24 November 2026, page 122) list permanent residents as generally eligible and give no waiting period. The draft can change, so check the final instructions before you file."
+          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I found no mention of that law or of a five-year wait in the rule."
+        },
+        {
+          "label": "What the draft instructions say",
+          "text": "The IRS's draft 2026 Form 1040 instructions (24 November 2026, page 122) list permanent residents as generally eligible and give no waiting period. The draft can change, so check the final instructions before you file."
         }
       ],
       "sources": [
@@ -295,15 +319,43 @@
         },
         {
           "label": "One standard for every embassy",
-          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". The Department sets this standard for every post. Meeting 125% is required, and it is not enough on its own at London, Lagos, Mumbai or anywhere else. Officers worldwide fill in the same worksheet. The State manual still calls a sufficient I-864 \"normally sufficient\"; the Department says officers follow its cables where the two differ, until the manual is updated."
+          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". The Department sets this standard for every post, and officers worldwide fill in the same worksheet."
         },
         {
-          "label": "What the worksheet asks",
-          "text": "The worksheet is dated 31 July 2026 and went to posts on 15 August. It asks the officer to list every condition in the panel physician's report, each cash account balance, whether you can sell co-owned assets alone, your English, past use of charity including food banks, and how many immigrants a joint sponsor has sponsored before. It ends in one of three results: a 221(g) for more evidence, approval, or a 212(a)(4) refusal."
+          "label": "Meeting 125%",
+          "text": "It is required, and it is not enough on its own at London, Lagos, Mumbai or anywhere else."
+        },
+        {
+          "label": "Where the State manual differs",
+          "text": "The manual still calls a sufficient I-864 \"normally sufficient\". The Department says officers follow its cables where the two differ, until the manual is updated."
+        },
+        {
+          "label": "The worksheet",
+          "text": "It is dated 31 July 2026 and went to posts on 15 August 2026. It ends in one of three results: a 221(g) for more evidence, approval, or a 212(a)(4) refusal."
+        },
+        {
+          "label": "What it asks about you",
+          "text": "The officer lists every condition in the panel physician's report, your English, and past use of charity including food banks."
+        },
+        {
+          "label": "What it asks about money",
+          "text": "The officer lists each cash account balance, and whether you can sell co-owned assets alone."
+        },
+        {
+          "label": "What it asks about a joint sponsor",
+          "text": "The officer lists how many immigrants they have sponsored before."
         },
         {
           "label": "What happens after approval",
-          "text": "The officer print-authorizes the case, a manager reviews it, and the manager submits it to a Visa Integrity Unit through a tool called IVAR. The post files the unit's report as \"USCIS recommendations\" and must read it within a week. The Department says the review \"is not a barrier to issuance\", so the visa may print first. If the report puts eligibility in question, an unprinted visa is refused and an issued one revoked."
+          "text": "The officer print-authorizes the case and a manager reviews it. The manager then submits it to a Visa Integrity Unit through a tool called IVAR."
+        },
+        {
+          "label": "The unit's report",
+          "text": "The post files it as \"USCIS recommendations\" and must read it within a week."
+        },
+        {
+          "label": "The visa may print first",
+          "text": "The Department says the review \"is not a barrier to issuance\". If the report puts eligibility in question, an unprinted visa is refused and an issued one revoked."
         },
         {
           "label": "Posts will not tell you",
@@ -490,11 +542,31 @@
         },
         {
           "label": "Why the judge set a deadline",
-          "text": "The judge found that the government's delays \"indicate an intent to frustrate this Court's judgment.\" She listed four: posts got written guidance only on 10 September, interviews worldwide stopped within hours of the August ruling, few cases were decided in the first month, and the government told the court on 31 August it would not redo the public charge analysis, then reversed course on 8 September. As of 3 December the Department had decided 6,106 of 44,274 pause refusals. The court puts that at fewer than 2,000 a month, a pace that would take close to two years."
+          "text": "The judge found that the government's delays \"indicate an intent to frustrate this Court's judgment.\" She listed four."
+        },
+        {
+          "label": "Slow guidance and stopped interviews",
+          "text": "Posts got written guidance only on 10 September 2026, and interviews worldwide stopped within hours of the August 2026 ruling."
+        },
+        {
+          "label": "Few decisions and a reversal",
+          "text": "Few cases were decided in the first month. The government also told the court on 31 August 2026 it would not redo the public charge analysis, then reversed course on 8 September 2026."
+        },
+        {
+          "label": "The pace so far",
+          "text": "As of 3 December 2026 the Department had decided 6,106 of 44,274 pause refusals. The court puts that at fewer than 2,000 a month, a pace that would take close to two years."
         },
         {
           "label": "How this fits with the appeal",
-          "text": "In October the Second Circuit paused the part of the judgment that set aside individual refusals, but left the vacatur of the policy in force. The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed. With the policy gone, the Department has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+          "text": "In October 2026 the Second Circuit [paused the part of the judgment](/news#ca2-stay) that set aside individual refusals, but left the vacatur of the policy in force. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+        },
+        {
+          "label": "Why these cases are still open",
+          "text": "The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed."
+        },
+        {
+          "label": "What the Department must do",
+          "text": "With the policy gone, it has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions."
         },
         {
           "label": "The date may not hold",
@@ -543,11 +615,23 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2026 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. No members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
+          "text": "An IR-1 case DQ'd at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ'd in February 2026 and transferred to London got a letter the same day, for 13 January 2027."
         },
         {
-          "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told me by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
+          "label": "Which cases they reach",
+          "text": "The letters appear to reach cases DQ'd around May 2026. No members were DQ'd in May 2026, and June 2026 DQs have nothing yet, so the site's scheduling dates are unchanged."
+        },
+        {
+          "label": "Booking",
+          "text": "K-1 applicants still find no portal slots. Two 23 December 2026 slots booked on 30 November 2026 were canceled the next day without a reason."
+        },
+        {
+          "label": "Reschedules",
+          "text": "Rebooking continues; one commenter says some new dates now run to March 2027."
+        },
+        {
+          "label": "Second interviews",
+          "text": "An applicant approved verbally in August 2026 got a re-interview for February 2027, and told me by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August 2026 interview reported a second interview on 4 March 2027."
         },
         {
           "label": "Outcomes",
@@ -626,16 +710,64 @@
           "text": "Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category."
         },
         {
-          "label": "How the F categories work",
-          "text": "US citizens and green card holders can sponsor some relatives through five family preference categories. F1: unmarried sons and daughters (21 or over) of citizens. F2A: spouses and children under 21 of green card holders. F2B: unmarried sons and daughters (21 or over) of green card holders. F3: married sons and daughters of citizens. F4: brothers and sisters of adult citizens. Congress limits family preference visas to 226,000 a year, and no single country can use more than 7% of the total. When more families apply than the limit allows, they wait in line. China (mainland born), India, Mexico and the Philippines have so many applicants that each gets its own column with longer waits. Everyone else shares the worldwide column. Spouses, parents and unmarried children under 21 of US citizens are immediate relatives (IR1/CR1, IR5, IR2/CR2). They have no annual limit and no wait in the visa bulletin."
+          "label": "The F categories",
+          "text": "US citizens and green card holders can sponsor some relatives through five family preference categories: F1, F2A, F2B, F3 and F4."
         },
         {
-          "label": "Priority dates and \"current\"",
-          "text": "Your place in line is your priority date, the date USCIS received your I-130. Each month the visa bulletin gives a cut-off date for each category and country, in two charts. Once your priority date is earlier than the Dates for Filing cut-off, NVC invites you to pay fees and submit documents. Once it is earlier than the Final Action Date, a visa can be issued and the embassy can schedule your interview. \"Current\" (shown as \"C\") means that chart has no line this month: any priority date qualifies. The State Department moves dates forward when it expects spare visas and backwards (\"retrogression\") when demand outruns the limit."
+          "label": "Sponsored by a US citizen",
+          "text": "F1 is for unmarried sons and daughters (21 or over), F3 for married sons and daughters, and F4 for brothers and sisters of adult citizens."
         },
         {
-          "label": "What moved, July to December final action dates",
-          "text": "Worldwide column (China matches it): F1 1 February 2018 to 22 January 2021; F2A 1 January 2025 to 22 November 2026; F2B 22 November 2017 to 22 August 2020; F3 15 April 2012 to 22 October 2015; F4 1 January 2009 to 22 October 2012. India matched the worldwide column for F1 to F3; its F4 moved about three months, from 1 November 2006 to 15 February 2007. Mexico's F2A moved to 22 May 2026, its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 April 2001. The Philippines matched the worldwide F2A date; its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each. F2A Dates for Filing has been current for every country since April, so any approved F2A case can start at NVC straight away."
+          "label": "Sponsored by a green card holder",
+          "text": "F2A is for spouses and children under 21, and F2B for unmarried sons and daughters (21 or over)."
+        },
+        {
+          "label": "Why there is a line",
+          "text": "Congress limits family preference visas to 226,000 a year, and no single country can use more than 7% of the total. When more families apply than the limit allows, they wait in line."
+        },
+        {
+          "label": "Countries with their own column",
+          "text": "China (mainland born), India, Mexico and the Philippines have so many applicants that each gets its own column with longer waits. Everyone else shares the worldwide column."
+        },
+        {
+          "label": "Who has no line",
+          "text": "Spouses, parents and unmarried children under 21 of US citizens are immediate relatives (IR1/CR1, IR5, IR2/CR2). They have no annual limit and no wait in the visa bulletin."
+        },
+        {
+          "label": "Priority date",
+          "text": "Your place in line is your priority date, the date USCIS received your I-130."
+        },
+        {
+          "label": "The two cut-off dates",
+          "text": "Each month the visa bulletin gives a cut-off date for each category and country, in two charts. Once your priority date is earlier than the Dates for Filing cut-off, NVC invites you to pay fees and submit documents. Once it is earlier than the Final Action Date, a visa can be issued and the embassy can schedule your interview."
+        },
+        {
+          "label": "What \"current\" means",
+          "text": "\"Current\" (shown as \"C\") means that chart has no line this month: any priority date qualifies."
+        },
+        {
+          "label": "Why dates move",
+          "text": "The State Department moves dates forward when it expects spare visas and backwards (\"retrogression\") when demand outruns the limit."
+        },
+        {
+          "label": "What moved, July to December 2026",
+          "text": "Final action dates in the worldwide column, which China matches: F1 1 February 2018 to 22 January 2021; F2A 1 January 2025 to 22 November 2026; F2B 22 November 2017 to 22 August 2020; F3 15 April 2012 to 22 October 2015; F4 1 January 2009 to 22 October 2012."
+        },
+        {
+          "label": "India",
+          "text": "It matched the worldwide column for F1 to F3. Its F4 moved about three months, from 1 November 2006 to 15 February 2007."
+        },
+        {
+          "label": "Mexico",
+          "text": "Its F2A moved to 22 May 2026. Its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 April 2001."
+        },
+        {
+          "label": "The Philippines",
+          "text": "It matched the worldwide F2A date. Its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each."
+        },
+        {
+          "label": "F2A filing dates",
+          "text": "F2A Dates for Filing has been current for every country since April 2026, so any approved F2A case can start at NVC straight away."
         },
         {
           "label": "When it moved",
@@ -647,11 +779,23 @@
         },
         {
           "label": "What NVC's numbers show",
-          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, and by 21 December, 8 October. The case creation lag grew from 9 days to 35 days by 7 December. NVC has just reached the first weeks of submissions from newly eligible applicants."
+          "text": "On 26 October 2026, NVC was reviewing documents submitted on 18 August 2026, just after the September 2026 bulletin came out. NVC has just reached the first weeks of submissions from newly eligible applicants."
+        },
+        {
+          "label": "How far the review has moved",
+          "text": "By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, and by 21 December, 8 October (all 2026)."
         },
         {
           "label": "USCIS is still sending cases",
-          "text": "On 30 November and again on 7 December, NVC was creating cases USCIS sent on 2 November. Case creation did not move that week, so the lag grew from 28 to 35 days. By 14 December, NVC had reached cases USCIS sent on 1 December, and the lag fell to 13 days. By 21 December it had reached cases sent on 14 December, 7 days behind."
+          "text": "On 30 November 2026 and again on 7 December 2026, NVC was creating cases USCIS sent on 2 November 2026."
+        },
+        {
+          "label": "The case creation lag",
+          "text": "It grew from 9 days to 35 days by 7 December 2026. Case creation did not move in the week to 7 December 2026, so the lag grew from 28 to 35 days."
+        },
+        {
+          "label": "Case creation has caught up",
+          "text": "By 14 December 2026, NVC had reached cases USCIS sent on 1 December 2026, and the lag fell to 13 days. By 21 December 2026 it had reached cases sent on 14 December 2026, 7 days behind."
         },
         {
           "label": "What to watch",
@@ -692,11 +836,27 @@
         },
         {
           "label": "How courts judge a delay",
-          "text": "Judges weigh six factors from a 1984 case known as TRAC. In visa cases the two that matter most are how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line. Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
+          "text": "Judges weigh six factors from a 1984 case known as TRAC. Two matter most in visa cases: how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line."
+        },
+        {
+          "label": "When the clock starts",
+          "text": "Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
         },
         {
           "label": "Waits courts called reasonable",
-          "text": "In the rulings I read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
+          "text": "In the rulings I read, every recent family visa delay suit in Washington, DC was dismissed."
+        },
+        {
+          "label": "Waiting for an interview",
+          "text": "Just over 5 months after medicals ([Al Ibrahim v. Rubio](/news#665b4b62b8), November 2026), and 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024)."
+        },
+        {
+          "label": "Waiting after a refusal or an interview",
+          "text": "9 months after a 221(g) refusal (Sharov v. Rubio, March 2026), 17 months after an interview (Motevali v. Blinken, March 2025), and 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026)."
+        },
+        {
+          "label": "In administrative processing",
+          "text": "18 months (this case), 29 months (Shaheen v. Rubio, August 2026), and about 3 years after a 2018 interview (Dastagir v. Pompeo, July 2021)."
         },
         {
           "label": "The rule of thumb judges quote",
@@ -704,7 +864,15 @@
         },
         {
           "label": "When families got further",
-          "text": "The cases that survived the government's motion to dismiss did so on something other than length. In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order; the oldest case was only 25 months old. In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver. Surviving dismissal means the case continues, not that the family won."
+          "text": "The cases that survived the government's motion to dismiss did so on something other than length. Surviving dismissal means the case continues, not that the family won."
+        },
+        {
+          "label": "A dispute over priority order",
+          "text": "In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order. The oldest case was only 25 months old."
+        },
+        {
+          "label": "A wait for a waiver decision",
+          "text": "In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver."
         },
         {
           "label": "What this means for London families",
@@ -794,20 +962,56 @@
           "text": "This overlaps with the 16–26 November 2026 roundup, so the points say what is new."
         },
         {
-          "label": "Interview letters and scheduling",
-          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November had the case sent to London that day. On 30 November the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available. A direct consular filing applicant with an approved I-130 says the portal has shown the same message every day for over a month. Mixed for K-1s, who book their own slots: most still see none, but one commenter says they found one by checking on a Wednesday at 1pm, and another in a UK thread has a December interview after the case went in transit in October (embassy not stated). Continuing: an applicant DQ'd in July 2026 is still waiting. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases."
+          "label": "The expedited case",
+          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November 2026 had the case sent to London that day. On 30 November 2026 the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available."
+        },
+        {
+          "label": "Direct consular filing",
+          "text": "An applicant with an approved I-130 says the portal has shown the same message every day for over a month."
+        },
+        {
+          "label": "K-1 slots",
+          "text": "Mixed for K-1s, who book their own. Most still see none, but one commenter says they found one by checking on a Wednesday at 1pm. Another in a UK thread has a December 2026 interview after the case went in transit in October 2026 (embassy not stated)."
+        },
+        {
+          "label": "Still waiting for a letter",
+          "text": "Continuing: an applicant DQ'd in July 2026 is still waiting."
+        },
+        {
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
         },
         {
           "label": "Reschedules",
-          "text": "New: one commenter says some November and December interviews have been moved to February; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October interview moved to December. Also new: an F2A applicant whose 27 August interview was canceled heard nothing from the Visa Information Unit for over a month, then emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
+          "text": "New: one commenter says some November and December 2026 interviews have been moved to February 2027; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October 2026 interview moved to December 2026."
         },
         {
-          "label": "Outcomes",
-          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November and told they were approved. CEAC stayed on Ready, showed Administrative Processing on 20 November and Issued on 21 November, and the passport arrived on 27 November. The applicant said the officer hit a technical problem submitting the approval, as happened with others. Continuing: K-1 applicants with November interviews report visas issued, including one interviewed on 13 November."
+          "label": "A new date after an email",
+          "text": "New: an F2A applicant whose 27 August 2026 interview was canceled heard nothing from the Visa Information Unit for over a month. They emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "New: a second K-1 applicant at London was refused under 221(g), around 23 November, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process; no result had been reported by 29 November. The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring. One 221(g) case has now waited over 140 days, and a lawyer is trying to find the right embassy address for an inquiry."
+          "label": "An F2A approval",
+          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November 2026 and told they were approved. The applicant said the officer hit a technical problem submitting the approval, as happened with others."
+        },
+        {
+          "label": "What CEAC showed",
+          "text": "It stayed on Ready, showed Administrative Processing on 20 November 2026 and Issued on 21 November 2026. The passport arrived on 27 November 2026."
+        },
+        {
+          "label": "K-1 visas",
+          "text": "Continuing: K-1 applicants with November 2026 interviews report visas issued, including one interviewed on 13 November 2026."
+        },
+        {
+          "label": "A second K-1 refused under 221(g)",
+          "text": "New: this London applicant was refused around 23 November 2026, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process. No result had been reported by 29 November 2026."
+        },
+        {
+          "label": "The first K-1",
+          "text": "The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring."
+        },
+        {
+          "label": "Over 140 days in 221(g)",
+          "text": "One case has now waited that long, and a lawyer is trying to find the right embassy address for an inquiry."
         }
       ],
       "sources": [
@@ -851,8 +1055,20 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "Still no reports of a first interview letter. Applicants DQ'd in June and July 2026 posted on 20 and 25 November that they are still waiting. K-1 cases newly sent to London (shown as Ready in CEAC from 13 November) have no dates, and one commenter passed on a report that there are no new appointment slots through February; that is unconfirmed. One applicant said NVC is taking about 70 days to DQ. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases."
+          "label": "First interview letters",
+          "text": "Still no reports of one. Applicants DQ'd in June and July 2026 posted on 20 and 25 November 2026 that they are still waiting."
+        },
+        {
+          "label": "K-1 slots",
+          "text": "K-1 cases newly sent to London (shown as Ready in CEAC from 13 November 2026) have no dates. One commenter passed on a report that there are no new appointment slots through February 2027; that is unconfirmed."
+        },
+        {
+          "label": "NVC review",
+          "text": "One applicant said NVC is taking about 70 days to DQ."
+        },
+        {
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
         },
         {
           "label": "Reschedules",
@@ -860,11 +1076,27 @@
         },
         {
           "label": "Outcomes",
-          "text": "Approvals continue for rebooked interviews, including a spouse visa on 17 November (collected from the courier three days later) and K-1 visas issued around 24 and 25 November. After approval, CEAC often flips between Administrative Processing and Approved for several days before Issued: one 13 November interview showed Issued about a week later. One applicant who resent their passport on 10 November after a 221(g) was still in administrative processing nine days later."
+          "text": "Approvals continue for rebooked interviews, including a spouse visa on 17 November 2026 (collected from the courier three days later) and K-1 visas issued around 24 and 25 November 2026."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer. A K-1 was refused under 221(g) around 24 November for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals. Cases held in 221(g) since June still have no decision, and some expect a second interview under the new rules."
+          "label": "What CEAC shows after approval",
+          "text": "It often flips between Administrative Processing and Approved for several days before Issued. One 13 November 2026 interview showed Issued about a week later."
+        },
+        {
+          "label": "After a 221(g)",
+          "text": "One applicant who resent their passport on 10 November 2026 after a 221(g) was still in administrative processing nine days later."
+        },
+        {
+          "label": "What officers ask",
+          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer."
+        },
+        {
+          "label": "Refusals",
+          "text": "A K-1 was refused under 221(g) around 24 November 2026 for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals."
+        },
+        {
+          "label": "Still in 221(g)",
+          "text": "Cases held since June 2026 still have no decision, and some expect a second interview under the new rules."
         }
       ],
       "sources": [
@@ -962,20 +1194,44 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "London has not sent new interview letters since 14 July 2026, and no one reported one this week for a case waiting at NVC. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June DQs for immediate relatives. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases. Some direct consular filing petitioners guess London will clear its rebooking backlog before it takes new filings; that is their guess, not an embassy statement."
+          "label": "Interview letters",
+          "text": "London has not sent new interview letters since 14 July 2026, and no one reported one this week for a case waiting at NVC. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June 2026 DQs for immediate relatives."
         },
         {
-          "label": "Reschedules and cancellations",
-          "text": "Several K-1 and spousal applicants whose September interviews had been rebooked for 12 or 13 November were emailed, a day or two before, that the date had moved again to early January 2027. Others with 13 November dates still had their interviews and said only one window was open. Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
+        },
+        {
+          "label": "Direct consular filing",
+          "text": "Some petitioners guess London will clear its rebooking backlog before it takes new filings; that is their guess, not an embassy statement."
+        },
+        {
+          "label": "Interviews moved again",
+          "text": "Several K-1 and spousal applicants whose September 2026 interviews had been rebooked for 12 or 13 November 2026 were emailed, a day or two before, that the date had moved again to early January 2027."
+        },
+        {
+          "label": "Interviews that went ahead",
+          "text": "Others with 13 November 2026 dates still had their interviews and said only one window was open."
+        },
+        {
+          "label": "Leave time for your medical results",
+          "text": "Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
         },
         {
           "label": "Outcomes",
           "text": "Applicants with rebooked September interviews reported approvals this week, including an IR-1 on 9 November. Approved cases typically spend 2 to 5 working days in administrative processing before CEAC shows Issued. One applicant interviewed on 6 November had their passport posted on 12 November."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "Officers are asking about housing plans, health insurance, savings and work plans. One IR-1 applicant was approved with only a savings statement. At least two applicants were refused on public charge grounds (212(a)(4)), including an IR-1 family of five relying on a joint sponsor near the minimum. One K-1 was given a 221(g) for insurance and job-search evidence. Cases put in 221(g) in June to August report little movement after 4 to 5 months, though one August K-1 was automatically scheduled for a re-interview in late November."
+          "label": "What officers ask",
+          "text": "Officers are asking about housing plans, health insurance, savings and work plans. One IR-1 applicant was approved with only a savings statement."
+        },
+        {
+          "label": "Refusals",
+          "text": "At least two applicants were refused on public charge grounds (212(a)(4)), including an IR-1 family of five relying on a joint sponsor near the minimum. One K-1 was given a 221(g) for insurance and job-search evidence."
+        },
+        {
+          "label": "Still in 221(g)",
+          "text": "Cases put in 221(g) in June to August 2026 report little movement after 4 to 5 months, though one August 2026 K-1 was automatically scheduled for a re-interview in late November 2026."
         }
       ],
       "sources": [
@@ -1032,27 +1288,55 @@
         },
         {
           "label": "Dates for Filing (DFF)",
-          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you. December: F2A is \"C\" for every country; F2B 1 September 2020 (Mexico 22 March 2011, Philippines 1 October 2014). Relatives already in the US who are applying to adjust status check uscis.gov/visabulletininfo, where USCIS says each month which of the two charts it accepts."
+          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you."
+        },
+        {
+          "label": "Filing dates in December 2026",
+          "text": "F2A is \"C\" for every country. F2B is 1 September 2020 (Mexico 22 March 2011, Philippines 1 October 2014)."
+        },
+        {
+          "label": "Relatives already in the US",
+          "text": "If they are applying to adjust status, check [uscis.gov/visabulletininfo](https://www.uscis.gov/visabulletininfo), where USCIS says each month which of the two charts it accepts."
         },
         {
           "label": "Current (\"C\")",
           "text": "\"C\" means there is no waiting line in that chart this month: any priority date qualifies. Because F2A filing dates are current, every F2A case can start its NVC paperwork as soon as the I-130 is approved."
         },
         {
-          "label": "Chargeability and ROW",
-          "text": "Which column you use is set by the beneficiary's country of birth, not their nationality or where they live. This is called chargeability. Only China (mainland born), India, Mexico and the Philippines have their own columns. Everyone else uses the column headed \"All Chargeability Areas Except Those Listed\", which forums call ROW (rest of world). Someone born in the UK uses ROW."
+          "label": "Chargeability",
+          "text": "Which column you use is set by the beneficiary's country of birth, not their nationality or where they live. This is called chargeability."
+        },
+        {
+          "label": "ROW (rest of world)",
+          "text": "Only China (mainland born), India, Mexico and the Philippines have their own columns. Everyone else uses the column headed \"All Chargeability Areas Except Those Listed\", which forums call ROW. Someone born in the UK uses ROW."
         },
         {
           "label": "Exempt from and subject to the per-country limit",
-          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count toward it (subject). In December, applicants from every country can use the exempt numbers if their priority date is before 22 May 2026. Applicants from every country except Mexico can also use the remaining numbers up to 22 November 2026. That is why Mexico's F2A date is earlier."
+          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count toward it (subject)."
+        },
+        {
+          "label": "Why Mexico's F2A date is earlier",
+          "text": "In December 2026, applicants from every country can use the exempt numbers if their priority date is before 22 May 2026. Applicants from every country except Mexico can also use the remaining numbers up to 22 November 2026."
         },
         {
           "label": "Retrogression",
-          "text": "When a date moves backwards. The bulletin says dates were moved forward in recent months because fewer immigrant visas are being issued under Proclamations 10949 and 10998, and that retrogression may be needed in the coming months. A case that is current one month can fall behind the next, so being current is not a promise of a visa. If your date is current, finish your NVC documents promptly."
+          "text": "When a date moves backwards. A case that is current one month can fall behind the next, so being current is not a promise of a visa. If your date is current, finish your NVC documents promptly."
+        },
+        {
+          "label": "Why it may happen",
+          "text": "The bulletin says dates were moved forward in recent months because fewer immigrant visas are being issued under Proclamations 10949 and [10998](/news#proclamation-10998-2026-01). It says retrogression may be needed in the coming months."
         },
         {
           "label": "If you become a US citizen",
-          "text": "When a green card holder naturalizes, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait; children listed only as derivatives on a spouse's F2A petition need their own I-130. An F2B son or daughter moves to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December, F1 (22 January 2021) is ahead of F2B (22 August 2020) for ROW."
+          "text": "When a green card holder naturalizes, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait."
+        },
+        {
+          "label": "Children on a spouse's petition",
+          "text": "Children listed only as derivatives on a spouse's F2A petition need their own I-130."
+        },
+        {
+          "label": "F2B sons and daughters",
+          "text": "They move to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December 2026, F1 (22 January 2021) is ahead of F2B (22 August 2020) for ROW."
         }
       ],
       "sources": [
