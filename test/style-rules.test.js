@@ -128,8 +128,8 @@ function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
     .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
     .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '')
-    // News items: Erin's own notes, checked one by one in the news review.
-    .replace(/<!-- news list:[\s\S]*?<!-- \/news list -->/, '');
+    // The year labels in the "Jump to a month" menu on /news are not sentences.
+    .replace(/<nav class="news-jump"[\s\S]*?<\/nav>/, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);

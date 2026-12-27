@@ -19,7 +19,7 @@
 .news-title a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
 .news-meta a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
 .news-note { margin:0; line-height:1.55; max-width:none; }
-.news-note a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
+.news-note a, .news-points a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
 .news-points { margin:0.5rem 0 0; padding-left:1.25rem; line-height:1.55; }
 .news-points li { margin:0 0 0.35rem; }
 .news-sources { margin:0.5rem 0 0; font-size:14px; color:#334155; line-height:1.55; }

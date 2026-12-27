@@ -64,7 +64,8 @@ if (dir.errors.length) fail(dir.errors.join('\n'));
 const news = readNews();
 for (const item of news) {
   const points = (item.points || []).map((p) => `${p.label ? p.label + ': ' : ''}${p.text}`);
-  const content = [item.title, item.note || '', ...points].join('\n');
+  // Links are written [label](address); search needs only the label.
+  const content = [item.title, item.note || '', ...points].join('\n').replace(/\[([^\]]+)\]\([^)\s]*\)/g, '$1');
   const r = await index.addCustomRecord({
     url: '/news#' + item.id,
     content,
