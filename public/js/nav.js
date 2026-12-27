@@ -327,20 +327,6 @@
     mount();
   }
 
-  /* Reader survey banner, on the homepage and /news only: one notice
-     above the content at most (EDITORIAL_STANDARDS_REVIEW.md, H1). It lives in
-     its own file, which decides whether to show (closed already, past its
-     end date) and where. To stop it everywhere, set SURVEY_BANNER_SRC to ''. */
-  const SURVEY_BANNER_SRC = '/js/survey-banner.js?v=20261205d';
-  const SURVEY_PAGES = ['/', '/index', '/news'];
-  const surveyHere = SURVEY_PAGES.includes(location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/');
-  if (SURVEY_BANNER_SRC && surveyHere && !document.querySelector('script[src*="/js/survey-banner.js"]')) {
-    const s = document.createElement('script');
-    s.src = SURVEY_BANNER_SRC;
-    s.defer = true;
-    document.head.appendChild(s);
-  }
-
   /* The page history at the foot of a page is folded. Open it for a link that
      points at it, such as "What changed" under the title. A second click on
      the same link sends no hashchange, so listen for the click as well. */

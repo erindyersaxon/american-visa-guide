@@ -59,11 +59,15 @@ test('D3: no page mounts or loads the retired live notice', () => {
   }
 });
 
-// D4: the survey banner loads on the homepage and /news only.
-test('D4: nav.js loads the survey on / and /news only', () => {
-  const nav = read('js/nav.js');
-  assert.match(nav, /const SURVEY_PAGES = \['\/', '\/index', '\/news'\];/);
-  assert.match(nav, /SURVEY_BANNER_SRC && surveyHere &&/);
+// D4: the reader survey is closed. Its banner showed on the homepage and
+// /news until Erin closed the survey on 26 December 2026.
+test('D4: no page mounts, loads or links to the closed survey', () => {
+  assert.doesNotMatch(read('js/nav.js'), /survey-banner/);
+  for (const { url, html } of ALL) {
+    assert.doesNotMatch(html, /data-survey-banner/, `${url}: no survey mount`);
+    assert.doesNotMatch(html, /\/js\/survey-banner\.js/, `${url}: no survey-banner.js`);
+    assert.doesNotMatch(html, /i4gG2NKMryus/, `${url}: no survey link`);
+  }
 });
 
 // D5: no em dashes in page text. Data tables may still use one as an

@@ -114,7 +114,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 
 - One notice above the H1 at most, the cookie dialog included (H1).
 - No London live notice. It showed on Stages 3 to 7 until 20 December 2026; London news lives in the weekly roundups on `/news` (D3). **(test)**
-- The survey banner shows on `/` and `/news` only (D4). **(test)**
+- No survey banner. The reader survey closed on 26 December 2026 (D4). **(test)**
 
 ## 7. Dates and review
 
