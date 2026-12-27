@@ -50,6 +50,7 @@ const { index, errors } = await pagefind.createIndex({
     '.avg-partof',
     '[data-live-notice]',
     '[data-news]', // each item has its own record, below
+    '.glossary__list', // so does each glossary term
     '.toc',
     '.snav-fold',
     '.back-top',
