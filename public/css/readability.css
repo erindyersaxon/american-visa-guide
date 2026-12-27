@@ -338,11 +338,11 @@ ol.footnotes li:target { background: var(--color-card); outline: 1px solid var(-
 .pace-chart__bars li { display: grid; grid-template-columns: 7.5rem 1fr 5rem; align-items: center; gap: 0.75rem; padding: 0.3rem 0; margin: 0; }
 .pace-chart__q { font-size: 0.9rem; }
 .pace-chart__track { position: relative; height: 1.4rem; }
-.pace-chart__bar { display: block; height: 100%; background: var(--official, #7A4A12); border-radius: 2px; }
+.pace-chart__bar { display: block; height: 100%; background: var(--chart-1, #257de0); border-radius: 2px; }
 .pace-chart__track::after { content: ""; position: absolute; left: var(--m); top: -0.35rem; bottom: -0.35rem; border-left: 2px dashed var(--color-ink); box-shadow: 1px 0 0 var(--color-paper), -1px 0 0 var(--color-paper); }
 .pace-chart__n { font-variant-numeric: tabular-nums; font-size: 0.9rem; text-align: right; }
 .pace-chart__key { font-size: 0.85rem; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.5rem; }
-.pace-chart__swatch { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--official, #7A4A12); border-radius: 2px; }
+.pace-chart__swatch { display: inline-block; width: 0.9rem; height: 0.9rem; background: var(--chart-1, #257de0); border-radius: 2px; }
 .pace-chart__swatch--median { width: 0; height: 1rem; background: none; border-left: 2px dashed var(--color-ink); margin-left: 0.6rem; border-radius: 0; }
 .pace-rate { margin: 1rem 0 1.5rem; border: 1px solid var(--color-border); border-radius: 6px; padding: 0.75rem 1rem; }
 .pace-rate summary { cursor: pointer; font-weight: 600; }
