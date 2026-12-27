@@ -19,9 +19,9 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261223print">
-  <link rel="stylesheet" href="/css/av-charts.css?v=20261223print">
-  <link rel="stylesheet" href="/css/dashboard.css?v=20261219top">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261227color">
+  <link rel="stylesheet" href="/css/av-charts.css?v=20261227color">
+  <link rel="stylesheet" href="/css/dashboard.css?v=20261227color">
   <link rel="stylesheet" href="/css/nav.css?v=20261226steady">
   <script src="/js/nav.js?v=20261226survey" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
@@ -43,7 +43,7 @@
         <h1 id="page-title" class="dsx-h1">London family visa dashboard</h1>
         <p class="dsx-source">Every chart from the data pages on one page. Member figures update live from the tracker; official figures come from US Citizenship and Immigration Services (USCIS), the State Department and the Department of Homeland Security (DHS).</p>
         <div data-glossary></div>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-25">25 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-27">27 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
       </div>
     </section>
 
@@ -92,12 +92,13 @@
     <p class="av-muted">The median is the middle wait: half of members waited less and half longer. The middle half leaves out the quickest quarter and the slowest quarter.</p>
     <div class="av-card" id="steps-card">
       <h3>How long each step takes after I-130 approval: then and now</h3>
+      <p class="av-from"><span class="av-tag">Members and official: NVC</span></p>
       <div class="avd-tn">
         <p class="avd-tn__tile avd-tn__tile--then"><span class="avd-tn__k">Then: before the July stall<sup><a href="#steps-fn-1">1</a></sup></span> <strong class="avd-tn__v dash-skeleton" data-draw="cell" data-source="end_to_end" data-field="median_days" data-row="0" data-fmt="days"></strong> <span class="avd-tn__s">Typical wait, I-130 approval to passport back. Median of <span data-draw="cell" data-source="end_to_end" data-field="n" data-row="0" data-fmt="int">–</span> members.</span></p>
         <p class="avd-tn__tile avd-tn__tile--now"><span class="avd-tn__k">Now, at today&#8217;s pace<sup><a href="#steps-fn-2">2</a></sup></span> <strong class="avd-tn__v dash-skeleton" data-draw="nvc-pace" data-source="end_to_end phases awaiting_il" data-nvc-asof="2026-12-21" data-nvc-creation="7" data-nvc-review="74"></strong> <span class="avd-tn__s">My estimate, from the same steps with today&#8217;s figures.</span></p>
       </div>
       <div class="av-chart av-h360 dash-skeleton" data-draw="steps" data-source="phases awaiting_il" data-nvc-asof="2026-12-21" data-nvc-creation="7" data-nvc-review="74"></div>
-      <div class="av-legend"><span><i class="av-sw" data-swatch="members"></i><span>Then: members&#8217; median, line = middle half<sup><a href="#steps-fn-5">5</a></sup></span></span><span><i class="av-sw" data-swatch="official"></i><span>Now: NVC&#8217;s own figure<sup><a href="#steps-fn-3">3</a></sup></span></span><span><i class="av-sw av-sw--striped"></i><span>Now: no letter logged, days so far<sup><a href="#steps-fn-4">4</a></sup></span></span></div>
+      <div class="av-legend"><span><i class="av-sw" data-swatch="c1"></i><span>Then: members&#8217; median, line = middle half<sup><a href="#steps-fn-5">5</a></sup></span></span><span><i class="av-sw" data-swatch="c2"></i><span>Now: NVC&#8217;s own figure<sup><a href="#steps-fn-3">3</a></sup></span></span><span><i class="av-sw av-sw--striped"></i><span>Now: no letter logged, days so far<sup><a href="#steps-fn-4">4</a></sup></span></span></div>
       <ol class="av-footnotes">
         <li id="steps-fn-1">Then: members&#8217; medians from regular London drops, with interview letters up to <span data-draw="cell" data-source="phases" data-field="window_end" data-where="step=6" data-fmt="day">–</span> for cases DQ&#8217;d up to <span data-draw="cell" data-source="phases" data-field="window_end" data-where="step=5" data-fmt="day">–</span>. The typical wait is the median of each member&#8217;s own total, for members who reported both dates (passports back <span data-draw="cell" data-source="end_to_end" data-field="first_back" data-row="0" data-fmt="day">–</span> to <span data-draw="cell" data-source="end_to_end" data-field="last_back" data-row="0" data-fmt="day">–</span>). The middle half took <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p25_days" data-row="0">–</span> to <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="p75_days" data-row="0" data-fmt="days">–</span>. <span data-draw="end-margin" data-source="end_to_end">Loading…</span> Adding up the step medians gives <span class="av-num" data-draw="cell" data-source="end_to_end" data-field="sum_of_step_medians" data-row="0" data-fmt="days">–</span> instead, because a different group of members reported each step.</li>
         <li id="steps-fn-2">Now: my estimate. It takes the typical wait and, on the three steps marked &#8220;now&#8221;, adds however much longer today&#8217;s figure is than the members&#8217; median. Members are still waiting for letters, so it says &#8220;at least&#8221;. Neither figure includes the wait for USCIS to approve the I-130, which comes first and usually takes far longer. See <a href="/data/how-long">how long to plan for</a>.</li>
@@ -115,6 +116,7 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="dq-wait-card">
         <h3>How long members waited for an interview letter, by when they were DQ&#8217;d</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Each bar is the median wait for members DQ&#8217;d in that quarter, and the pale band is the middle half of them. Striped bars are members still waiting, with the days they have waited so far.<sup><a href="#letters-fn-1">1</a></sup></p>
         <div class="av-chart dash-skeleton" data-draw="dq-wait-bars" data-source="dq_quarters awaiting_il"></div>
         <ol class="av-footnotes">
@@ -125,6 +127,7 @@
       </div>
       <div class="av-card av-wide" id="drops-card">
         <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Each row is one regular drop, oldest at the top.<sup><a href="#drops-fn-1">1</a></sup> Left: the DQ dates it reached, with a solid bar for the middle half and lines out to the oldest and newest. Right: how many letters members reported from it. Hover or tap a row for interview dates.</p>
         <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops il_since" data-open-gap-label="No regular drop recorded by the tracker"></div>
         <div class="avd-alert" data-draw="il-alert" data-source="il_drops il_since" role="status">
@@ -160,6 +163,7 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="outcomes-card">
         <h3>Outcomes reported by tracker members</h3>
+          <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">One square per reported outcome. Total reported outcomes: <span data-draw="cell" data-source="outcomes" data-field="members" data-agg="sum" data-fmt="int" data-unavailable="Unavailable">Loading…</span>.</p>
         <div class="avd-waffle">
           <div class="av-chart dash-skeleton" data-draw="waffle" data-source="outcomes"></div>
@@ -168,11 +172,13 @@
       </div>
       <div class="av-card" id="passport-card">
         <h3>Days from interview to passport in hand</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Each line runs from the fastest member to the slowest. The dot is the median: half of members had their passport back by then.</p>
         <div class="av-chart av-h120 dash-skeleton" data-draw="passport" data-source="passport_return"></div>
       </div>
       <div class="av-card" id="airports-card">
         <h3>Where members entered the US</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Ports of entry used by 5 or more members, pre-clearance airports included. I add together the ports that fewer than 5 members used. Shares are of all members who named a port (n&nbsp;=&nbsp;<span class="av-num" data-draw="cell" data-source="entry_airports" data-field="members" data-agg="sum" data-fmt="int">–</span>).</p>
         <div class="av-chart av-h120 dash-skeleton" data-draw="airports" data-source="entry_airports"></div>
       </div>
@@ -185,23 +191,27 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="esc-monthly-card">
         <h3>Share of each month's approvals, by most formal step</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-monthly" data-source="esc_monthly" data-counts="true"></div>
-        <div class="av-legend"><span><i class="av-sw av-sw--hollow"></i>No escalation mentioned</span><span><i class="av-sw" data-swatch="m2"></i>Inquiries, expedite or review</span><span><i class="av-sw" data-swatch="m3"></i>Demand letter</span><span><i class="av-sw" data-swatch="m4"></i>Writ of mandamus</span></div>
+        <div class="av-legend"><span><i class="av-sw av-sw--stripe" data-swatch="c4"></i>No escalation mentioned</span><span><i class="av-sw" data-swatch="c3"></i>Inquiries, expedite or review</span><span><i class="av-sw" data-swatch="c2"></i>Demand letter</span><span><i class="av-sw" data-swatch="c1"></i>Writ of mandamus</span></div>
         <p class="av-note">Before August the approvals template didn't ask about escalation, so "no escalation mentioned" in those months may include people who escalated.</p>
       </div>
       <div class="av-card" id="esc-same-card">
         <h3>Months from filing to approval, by most formal step</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">All 187 spouse approvals since August 2026, whatever the priority date. One dot per person; the bar marks each group's median. This can't show <a href="/data/escalations#same-queue">how much time a demand letter saves</a>: the groups filed at different times, and only 14 people mentioned no escalation.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-same" data-source="esc_same same_queue_medians"></div>
       </div>
       <div class="av-card" id="esc-ecdf-card">
         <h3>Time to approval among people who reported approval after escalating</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Counted from the day the letter went out or the lawsuit was filed. To estimate how often escalation leads to approval, I would need to follow everyone who escalated, including people still waiting.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-ecdf" data-source="esc_days"></div>
-        <div class="av-legend"><span><i class="av-sw av-line" data-swatch="m3"></i>Demand letter, no lawsuit</span><span><i class="av-sw av-line av-line--dash" data-swatch="m4"></i>Writ of mandamus (dashed)</span></div>
+        <div class="av-legend"><span><i class="av-sw av-line av-line--dash" data-swatch="c2"></i>Demand letter, no lawsuit, dashed</span><span><i class="av-sw av-line" data-swatch="c1"></i>Writ of mandamus</span></div>
       </div>
       <div class="av-card av-wide" id="esc-used-card">
         <h3>Steps people mentioned, August to December 2026</h3>
+        <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Share of spouse approvals that mentioned each step. People could mention more than one.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="esc-used" data-source="esc_used"></div>
       </div>
@@ -214,12 +224,14 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="ir-flow-card">
         <h3>Immediate-relative petitions received, approved and denied</h3>
-        <p class="av-muted">Each line is named at its right end. Denied is the dashed line.</p>
+        <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
+        <p class="av-muted">Each line is named at its right end. Received is dashed and Denied is dotted.</p>
         <p class="av-muted">Approved in the latest quarter: <span data-draw="cell" data-source="ir_latest" data-field="approved" data-row="0" data-fmt="int" data-unavailable="Unavailable">Loading…</span>, <span data-draw="cell" data-source="ir_latest" data-field="change_pct" data-row="0" data-fmt="signedpct">–</span> vs <span data-draw="cell" data-source="ir_latest" data-field="year_ago_quarter" data-row="0">–</span>, immediate relatives, all US.</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="ir-flow" data-source="i130_ir"></div>
       </div>
       <div class="av-card" id="denial-card">
         <h3>Share of I-130 decisions that were denials</h3>
+        <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
         <p class="av-muted">Each quarter, for immediate relatives (spouses, parents and children of US citizens) and for family preference cases (F1 to F4), which have always run far higher.<sup><a href="#denial-fn-1">1</a></sup></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates"></div>
         <ol class="av-footnotes">
@@ -228,9 +240,10 @@
       </div>
       <div class="av-card" id="office-card">
         <h3>Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</h3>
+        <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
         <p class="av-muted">Petitions waiting at the end of each quarter, by the kind of USCIS office holding them. The service-center share shrinks from April 2026 because USCIS moved the petitions, not because it decided them.<sup><a href="#office-fn-1">1</a></sup></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="office" data-source="i130_office" data-scale="count"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Field offices and National Benefits Center</span><span><i class="av-sw" data-swatch="official2"></i>Service centers</span></div>
+        <div class="av-legend"><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>Field offices and National Benefits Center</span><span><i class="av-sw" data-swatch="c1"></i>Service centers</span></div>
         <ol class="av-footnotes">
           <li id="office-fn-1">USCIS quarterly I-130 figures. Between April and September 2026, USCIS moved almost all immediate-relative petitions from its service centers to field offices, which also interview applicants and decide green cards and citizenship. It now sends almost every new petition there too. USCIS had not announced or explained the move when I checked on 27 November 2026. The figures don&#8217;t show how many petitions are for London. <a href="/data/i130-us#od-queue-hd">More on the move</a>.</li>
         </ol>
@@ -243,18 +256,21 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="london-card">
         <h3>Spouse visas issued in London each month</h3>
+        <p class="av-from"><span class="av-tag">Official: State Department</span></p>
         <p class="av-muted">Median month: <span class="av-num" data-draw="cell" data-source="london_median" data-fmt="int">–</span> visas. The State Department has published nothing after February 2026.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="london" data-source="london_monthly london_median"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>IR1</span><span><i class="av-sw" data-swatch="official2"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="c1"></i>IR1</span><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>CR1</span><span><i class="av-sw av-dash"></i>Median month</span></div>
       </div>
       <div class="av-card" id="world-card">
         <h3>Family visas issued worldwide, by nationality</h3>
+        <p class="av-from"><span class="av-tag">Official: State Department</span></p>
         <p class="av-muted">Shaded: the 75-country pause, in effect from 21 January 2026.</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="world" data-source="worldwide"></div>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>75 pause countries</span><span><i class="av-sw" data-swatch="official2"></i>All other nationals</span></div>
+        <div class="av-legend"><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>75 pause countries</span><span><i class="av-sw" data-swatch="c1"></i>All other nationals</span></div>
       </div>
       <div class="av-card" id="fy-card">
         <h3>London over 10 fiscal years</h3>
+        <p class="av-from"><span class="av-tag">Official: State Department</span></p>
         <p class="av-muted">Two different counts: every immigrant visa London issued (&#8220;London, all visas&#8221;), and UK-born husbands, wives, parents and children of US citizens at any embassy (&#8220;UK-born relatives&#8221;).</p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="fy" data-source="london_fy"></div>
       </div>
@@ -266,8 +282,9 @@
     <div class="av-grid">
       <div class="av-card av-wide" id="waits-card">
         <h3>I-130 waits were close until March 2026, then split</h3>
+        <p class="av-from"><span class="av-tag">Members and official: USCIS</span></p>
         <p class="av-muted">Median months from filing to decision, by quarter. The shaded band covers the middle half of members.</p>
-        <p class="avd-key"><span><i class="avd-line avd-line--members"></i>Members: approvals for London cases</span><span><i class="avd-line avd-line--few"></i>Fewer than 10 members</span><span><i class="avd-line avd-line--official"></i>USCIS: every spouse, parent and child case it decided</span></p>
+        <p class="avd-key"><span><i class="avd-line avd-line--1"></i>Members: approvals for London cases</span><span><i class="avd-line avd-line--few"></i>Fewer than 10 members</span><span><i class="avd-line avd-line--2"></i>USCIS: every spouse, parent and child case it decided</span></p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="waits" data-source="tracker_quarters uscis_median"></div>
         <h4 id="waits-why">Why USCIS&rsquo;s figure fell</h4>
         <p class="av-note">USCIS&rsquo;s figure mixes consular cases like members&rsquo; with families already in the US, and leaves out everyone still waiting. Since April 2026, USCIS has decided fewer cases while more wait.</p>
@@ -275,13 +292,15 @@
       </div>
       <div class="av-card" id="coverage-card">
         <h3>London spouse visa issuances and member-reported visa approvals</h3>
+        <p class="av-from"><span class="av-tag">Members and official: State Department</span></p>
         <p class="av-muted">The State Department counts IR1 and CR1 visas issued at London. The tracker counts visa approvals reported by members. These events may fall in different months, so the counts alone cannot measure tracker coverage.</p>
         <div class="av-chart av-h300 dash-skeleton" data-draw="coverage" data-source="coverage"></div>
       </div>
       <div class="av-card" id="cats-card">
         <h3>Member figures mostly describe husbands and wives</h3>
+        <p class="av-from"><span class="av-tag">Members and official: State Department</span></p>
         <p class="av-muted">Who the visa is for, as a share of members and of every family visa London issued from <span data-draw="cell" data-source="london_visa_categories" data-field="from_month" data-row="0">–</span> to <span data-draw="cell" data-source="london_visa_categories" data-field="to_month" data-row="0">–</span>. Parents, children and the F1 to F4 queues are barely in the tracker.</p>
-        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Members</span><span><i class="avd-dot avd-dot--official"></i>All London family visas</span></p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--1"></i>Members</span><span><i class="avd-dot avd-dot--2"></i>All London family visas</span></p>
         <div class="av-chart av-h180 dash-skeleton" data-draw="cats" data-source="category_shares"></div>
       </div>
     </div>
@@ -293,30 +312,35 @@
     <div class="av-grid">
       <div class="av-card" id="uk-years-card">
         <h3>UK-born new green cards and new citizens</h3>
+        <p class="av-from"><span class="av-tag">Official: DHS</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-years" data-source="uk_yearly"></div>
       </div>
       <div class="av-card" id="uk-cats-card">
         <h3>How they qualified, fiscal year 2024</h3>
+        <p class="av-from"><span class="av-tag">Official: DHS</span></p>
         <p class="av-muted">Each dot is a percentage of that group&rsquo;s new green cards: UK-born or all countries.</p>
-        <p class="avd-key"><span><i class="avd-dot avd-dot--official-solid"></i>UK-born</span><span><i class="avd-dot avd-dot--official2"></i>All countries</span></p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--1"></i>UK-born</span><span><i class="avd-dot avd-dot--2"></i>All countries</span></p>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-cats" data-source="uk_categories"></div>
       </div>
       <div class="av-card" id="uk-route-card">
         <h3>Most UK-born family members of US citizens got their green card from inside the US</h3>
+        <p class="av-from"><span class="av-tag">Official: DHS</span></p>
         <p class="av-muted">Number of UK-born spouses, parents and children of US citizens who got a green card each fiscal year, 2015 to 2024.</p>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Came on an immigrant visa (consular processing)</span><span><i class="av-sw" data-swatch="official2"></i>Already in the US (adjustment of status)</span></div>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="c1"></i>Came on an immigrant visa (consular processing)</span><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>Already in the US (adjustment of status)</span></div>
         <div class="av-chart av-h240 dash-skeleton" data-draw="uk-route" data-source="uk_route"></div>
         <p class="av-note">In fiscal year 2024, 27% of these UK-born family members came on an immigrant visa, against 40% for family members from all countries. <a href="/data/uk-born#route-hd">What these figures can&rsquo;t show</a>.</p>
       </div>
       <div class="av-card" id="route-rel-card">
         <h3>How family members came, all countries, fiscal year 2025</h3>
-        <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Immigrant visa (consular processing)</span><span><i class="av-sw" data-swatch="official2"></i>Already in the US (adjustment of status)</span></div>
+        <p class="av-from"><span class="av-tag">Official: DHS</span></p>
+        <div class="av-legend"><span><i class="av-sw" data-swatch="c1"></i>Immigrant visa (consular processing)</span><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>Already in the US (adjustment of status)</span></div>
         <div class="av-chart av-h240 dash-skeleton" data-draw="route-rel" data-source="route_by_relationship"></div>
       </div>
       <div class="av-card av-wide" id="states-card">
         <h3>Where they settle: share by state</h3>
+        <p class="av-from"><span class="av-tag">Members and official: DHS</span></p>
         <p class="av-muted">Tracker members by the state they moved to, against UK-born new green card holders in fiscal year 2024. The 12 states with the most UK-born green cards, largest first. States with fewer than 5 members show no member dot.</p>
-        <p class="avd-key"><span><i class="avd-dot avd-dot--members"></i>Tracker members</span><span><i class="avd-dot avd-dot--official"></i>UK-born new green cards</span></p>
+        <p class="avd-key"><span><i class="avd-dot avd-dot--1"></i>Tracker members</span><span><i class="avd-dot avd-dot--2"></i>UK-born new green cards</span></p>
         <div class="av-chart av-h360 dash-skeleton" data-draw="states" data-source="state_shares"></div>
       </div>
     </div>
@@ -340,6 +364,7 @@
 
 <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">27 December 2026, charts: every chart now uses the same colors, with dashes and stripes so they are easier to read with color blindness. Color no longer shows where figures come from. A label above each chart does. No facts or figures changed.</p>
   <p class="text-small text-muted">Corrected 25 December 2026: the outcomes chart now counts a travel ban refusal, INA 212(f), apart from the visa pause, which is 2 members, not 3. See the <a href="/about/corrections#c-2026-12-25-travel-ban-outcome">corrections log</a>.</p>
   <p class="text-small text-muted">Corrected 25 December 2026: the section on interview letters said the last regular drop was on 14 July 2026. London sent one on 7 December 2026. The charts and medians did not change, because no tracker member from the regular queue has logged a letter from it.</p>
   <p class="text-small text-muted">24 December 2026, data update: the I-130 escalation charts now include one more spouse approval that a member posted, 187 since August 2026 (was 186).</p>
@@ -401,7 +426,7 @@
 
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261225ban" defer></script>
+  <script src="/js/av-charts.js?v=20261227color" defer></script>
 <script src="/js/glossary.js?v=20261225ap" defer></script>
 </body>
 </html>

@@ -56,7 +56,7 @@ test('a page with a snapshot draws from it and says how old it is', () => {
 
 test('chart variables apply on the dashboard and inside any .av-charts wrapper', () => {
   assert.match(css, /^\.avd, \.av-charts \{/m);
-  for (const v of ['--av-members', '--av-official', '--av-warn-mark', '--av-later', '--av-refused']) assert.match(css, new RegExp(v + ':'));
+  for (const v of ['--av-1', '--av-2', '--av-3', '--av-4', '--av-neutral', '--av-wait', '--av-later', '--av-refused']) assert.match(css, new RegExp(v + ':'));
 });
 
 // WCAG 2.2 1.4.11: chart marks need 3:1 against the white card they sit on.
@@ -68,7 +68,7 @@ const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y
 
 test('every data-mark colour has 3:1 contrast on white', () => {
   const ds = read('css/data-section.css');
-  for (const name of ['members', 'members-1', 'members-2', 'members-3', 'members-4', 'official', 'official-secondary', 'warning', 'approved-later', 'refused']) {
+  for (const name of ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-neutral', 'approved-later', 'refused']) {
     let m = ds.match(new RegExp('--' + name + ':\\s*(#[0-9A-Fa-f]{6}|var\\(--[a-z-]+\\))'));
     // A mark may point at another mark here or at a tokens.css colour; resolve it.
     if (m && m[1].startsWith('var(')) m = ds.match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})')) || read('css/tokens.css').match(new RegExp(m[1].slice(4, -1) + ':\\s*(#[0-9A-Fa-f]{6})'));
@@ -122,24 +122,72 @@ test('snapshot pages show their figures without JavaScript', async () => {
   assert.ok(cells >= 10, 'snapshot pages have cells');
 });
 
-// Teal is for tracker members only: official renderers name official marks.
-test('official charts never use the members teal', () => {
-  const js = read('js/av-charts.js');
-  const block = (start, end) => { const i = js.indexOf(start), j = js.indexOf(end, i); assert.ok(i > 0 && j > i, start); return js.slice(i, j); };
-  const official = [
-    block('// ---------- I-130s across the US ----------', '// ---------- Members vs USCIS ----------'),
-    block("dash.draw('uk-years'", "dash.draw('states'"),
-  ].join('\n');
-  for (const name of ['ir-flow', 'denial', 'office', 'london', 'world', 'fy', 'uk-years', 'uk-cats', 'uk-route', 'route-rel']) assert.match(official, new RegExp(`dash.draw\\('${name}'`), name);
-  assert.doesNotMatch(official, /AV\.C\(\d|av-members|'members'/, 'no teal or palette index in official renderers');
-  assert.match(js, /official2: 'var\(--av-official-2\)'/);
-  assert.match(read('css/av-charts.css'), /--av-official-2: var\(--official-secondary\)/);
-  // Dashboard legends for these charts name the official marks too.
-  const dash = read('data/dashboard.html');
-  for (const id of ['sec-i130', 'sec-visas', 'sec-ukborn']) {
-    const s = dash.slice(dash.indexOf(`id="${id}"`), dash.indexOf('</section>', dash.indexOf(`id="${id}"`)));
-    assert.doesNotMatch(s, /data-swatch="\d/, `${id}: legend uses named swatches`);
+// One set of colors for every chart, in a fixed order: blue, orange, green,
+// amber, with gray for "denied". Color no longer says where a figure is from,
+// so each chart says it in words (see the source label test).
+test('charts draw with the shared chart colors only', () => {
+  assert.doesNotMatch(js, /av-members|av-official|av-warn-mark|C\('(members|official2?|m[1-4])'\)|\b(members|official2?): 'var/, 'av-charts.js: no source colors');
+  assert.doesNotMatch(css, /--av-(members|official|warn-mark)|var\(--(members|official|warning)/, 'av-charts.css: no source colors');
+  assert.match(js, /colors: \['var\(--av-1\)', 'var\(--av-2\)', 'var\(--av-3\)', 'var\(--av-4\)'\]/);
+  for (const [name, html] of pages) {
+    assert.doesNotMatch(html, /data-swatch="(members|official2?|m[1-4]|\d)"/, `${name}: legends name the shared colors`);
+    assert.doesNotMatch(html, /avd-(dot|line)--(members|official|official2|official-solid)"/, `${name}: keys name the shared colors`);
   }
+});
+
+// Color is never the only cue: each second series is dashed or striped too.
+test('a second line is dashed and a second stacked part is striped', () => {
+  const block = (name) => { const i = js.indexOf(`dash.draw('${name}'`), j = js.indexOf('\n});', i); assert.ok(i > 0 && j > i, name); return js.slice(i, j); };
+  for (const name of ['ir-flow', 'denial', 'fy', 'uk-years']) {
+    const second = block(name).match(/\{[^{}]*AV\.C\('c2'\)[^{}]*\}/);
+    assert.match(second[0], /dash: '6 4'/, name);
+  }
+  for (const name of ['office', 'london', 'world', 'uk-route']) {
+    const second = block(name).match(/\{[^{}]*AV\.C\('c2'\)[^{}]*\}/);
+    assert.match(second[0], /stripe: true/, name);
+  }
+  assert.match(block('ir-flow'), /name: 'Denied', color: AV\.C\('neutral'\), dash: '2 3'/);
+  assert.match(block('esc-ecdf'), /name: 'Demand letter', color: AV\.C\('c2'\), dash:/);
+  const esc = js.slice(js.indexOf('const ESC = ['), js.indexOf('];', js.indexOf('const ESC = [')));
+  for (const [step, c] of [['Writ of mandamus', 'c1'], ['Demand letter', 'c2'], ['Inquiries, expedite or review', 'c3'], ['No escalation mentioned', 'c4']]) {
+    assert.match(esc, new RegExp(`name: '${step}', color: AV\\.C\\('${c}'\\)`), step);
+  }
+  assert.match(esc, /AV\.C\('c4'\), stripe: true/, 'no escalation is striped');
+});
+
+// A legend shows the same pattern as the mark it names.
+test('legends for striped and dashed marks show the pattern', () => {
+  for (const [name, html] of pages) {
+    for (const m of html.matchAll(/<div class="av-legend">[\s\S]*?<\/div>/g)) {
+      for (const [, cls] of m[0].matchAll(/<i class="([^"]*)" data-swatch="c4"/g)) assert.match(cls, /av-sw--stripe/, `${name}: amber is striped`);
+    }
+    if (/data-draw="esc-ecdf"/.test(html)) assert.match(html, /av-line--dash" data-swatch="c2"><\/i>Demand letter/, `${name}: demand letter is dashed`);
+    for (const d of ['office', 'london', 'world', 'uk-route', 'route-rel']) {
+      const i = html.indexOf(`data-draw="${d}"`);
+      if (i > 0) assert.match(html.slice(i, html.indexOf('data-draw=', i + 10) + 1 || undefined) + html.slice(html.lastIndexOf('<h3', i), i), /av-sw--stripe" data-swatch="c2"/, `${name}: ${d}`);
+    }
+  }
+});
+
+test('every chart says in words where its figures come from', () => {
+  let n = 0;
+  for (const [name, html] of pages) {
+    for (const m of html.matchAll(/<div class="av-chart[^>]*data-draw="([a-z-]+)"/g)) {
+      const card = html.lastIndexOf('class="av-card', m.index), plain = html.lastIndexOf('class="card"', m.index);
+      const before = html.slice(Math.max(card, plain), m.index);
+      const label = before.match(/<p class="av-from"><span class="av-tag">([^<]+)<\/span><\/p>/);
+      assert.ok(label, `${name}: ${m[1]} has a source label`);
+      assert.match(label[1], /^(Members|Official: (USCIS|State Department|DHS)|Members and official: (NVC|USCIS|State Department|DHS))$/, `${name}: ${m[1]}`);
+      n++;
+    }
+  }
+  assert.ok(n >= 40, `${n} charts checked`);
+});
+
+test('a fall is an arrow and a word, not a minus sign', () => {
+  assert.match(js, /'▼'/);
+  assert.match(js, /'▲'/);
+  assert.match(js, /sr-only/);
 });
 
 // Official pages: each snapshot must hold the same figures as the tables printed on the page.
@@ -207,28 +255,23 @@ test('the UK-born route chart shows numbers of people, with a key and the all-co
     const html = read(file), i = html.indexOf('data-draw="uk-route"');
     const card = html.slice(html.lastIndexOf('<div class="av-card"', i), html.indexOf('</p>', i));
     assert.match(card, /got their green card from inside the US<\/h3>/, file);
-    assert.match(card, /data-swatch="official"><\/i>Came on an immigrant visa[\s\S]*data-swatch="official2"><\/i>Already in the US/, file);
+    assert.match(card, /data-swatch="c1"><\/i>Came on an immigrant visa[\s\S]*data-swatch="c2"><\/i>Already in the US/, file);
     assert.match(card, /27% of these UK-born family members came on an immigrant visa, against 40% for family members from all countries/, file);
   }
 });
 
-// Escalations are tracker data: the four-step teal scale only, with a hollow
-// "no escalation" mark, and no brown, navy or purple anywhere.
-test('escalation charts use the members teal scale only', () => {
+// One named color per step, the same in every escalation chart and legend.
+test('escalation charts keep one color per step', () => {
   const i = js.indexOf('// ---------- Escalations ----------'), j = js.indexOf("dash.draw('esc-used'", i);
   const esc = js.slice(i, j);
   for (const name of ['esc-monthly', 'esc-same', 'esc-ecdf']) assert.match(esc, new RegExp(`dash.draw\\('${name}'`), name);
-  assert.doesNotMatch(esc, /AV\.C\(\d|official|#[0-9A-Fa-f]{3,6}\b/, 'no palette index, official colour or hex');
-  for (const k of ['m2', 'm3', 'm4']) assert.match(esc, new RegExp(`AV\\.C\\('${k}'\\)`), k);
-  assert.match(esc, /AV\.C\('m1'\), hollow: true/, 'no escalation is hollow');
-  const palette = js.match(/colors: \[([^\]]*)\]/)[1];
-  assert.doesNotMatch(palette, /#/, 'the numbered palette holds teal tokens, not hex');
-  assert.match(palette, /^'var\(--av-members[^']*'(, 'var\(--av-members-\d\)')*$/, 'the numbered palette is teal only');
+  assert.doesNotMatch(esc, /AV\.C\(\d|#[0-9A-Fa-f]{3,6}\b/, 'no palette index or hex');
+  for (const k of ['c1', 'c2', 'c3', 'c4']) assert.match(esc, new RegExp(`AV\\.C\\('${k}'\\)`), k);
   for (const [file, from] of [['data/escalations.html', 'id="mix"'], ['data/dashboard.html', 'id="sec-escalations"']]) {
     const html = read(file);
     const sec = html.slice(html.indexOf(from), html.indexOf(file.includes('dashboard') ? '</section>' : 'id="not-approval"', html.indexOf(from)));
     assert.doesNotMatch(sec, /data-swatch="\d/, `${file}: legends name the scale steps`);
-    assert.match(sec, /av-sw--hollow/, `${file}: hollow key for no escalation`);
+    assert.match(sec, /av-sw--stripe" data-swatch="c4"/, `${file}: striped key for no escalation`);
   }
   const page = read('data/escalations.html');
   assert.doesNotMatch(page, /const MONTHLY|--s-(none|other|dl|wom)/, 'the old inline charts and colours are gone');
@@ -427,9 +470,9 @@ test('a refresh builds every page before it writes one', async () => {
 
 test('in the waits chart a dashed line only ever means too few members', () => {
   const draw = js.slice(js.indexOf("dash.draw('waits'"), js.indexOf("dash.draw('coverage'"));
-  assert.match(draw, /const uSeg = seg\(uq, 'var\(--av-official\)', 'u', 7, null\)/);
+  assert.match(draw, /const uSeg = seg\(uq, 'var\(--av-2\)', 'u', 7, null\)/);
   assert.match(draw, /USCIS moves petitions/);
-  assert.doesNotMatch(read('css/av-charts.css').match(/\.avd-line--official \{[^}]*\}/)[0], /dashed/);
+  assert.doesNotMatch(read('css/av-charts.css').match(/\.avd-line--2 \{[^}]*\}/)[0], /dashed/);
   for (const f of ['data/tracker-vs-uscis.html', 'data/dashboard.html']) assert.match(read(f), /avd-line--few"><\/i>Fewer than 10 members/, f);
 });
 

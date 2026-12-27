@@ -19,13 +19,13 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261223print">
+  <link rel="stylesheet" href="/css/data-section.css?v=20261227color">
   <link rel="stylesheet" href="/css/nav.css?v=20261226steady">
   <script src="/js/nav.js?v=20261226survey" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
 <link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261226steady">
-<link rel="stylesheet" href="/css/av-charts.css?v=20261223print">
+<link rel="stylesheet" href="/css/av-charts.css?v=20261227color">
 <link rel="stylesheet" href="/css/calm.css?v=20261223history">
 <script src="/js/section-nav.js?v=20261226embassy" data-section="data" defer></script>
 <!-- fair:jsonld -->
@@ -183,7 +183,7 @@
 
         <span class="dsx-tag dsx-tag--official"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21h18M4 10h16M12 3 3.5 8h17L12 3z"/><path d="M6 10v8M10 10v8M14 10v8M18 10v8"/></svg>From official reports</span>
         <h1 id="page-title" class="dsx-h1">I-130s across the US</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-22">22 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-17">17 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-27">27 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
         <p class="dsx-source">The I-130 is the petition a US citizen files to start a relative&rsquo;s visa. These figures are from US Citizenship and Immigration Services (USCIS) quarterly reports. The latest covers July to September 2026; USCIS published it on 16 December 2026.</p>
         <p class="av-asof">Snapshot taken <time data-av-asof datetime="2026-12-21">21 December 2026</time></p>
         <div data-glossary></div>
@@ -210,11 +210,13 @@
         <div class="av-grid">
           <div class="av-card av-wide" id="od-chart-approvals">
             <h3>Petitions received, approved and denied each quarter</h3>
-            <p class="av-muted">Each line is named at its right end. Denied is the dashed line.</p>
+            <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
+            <p class="av-muted">Each line is named at its right end. Received is dashed and Denied is dotted.</p>
             <div class="av-chart av-h300 dash-skeleton" data-draw="ir-flow" data-source="i130_ir" data-aria="Line chart of immediate-relative I-130 petitions USCIS received, approved and denied each quarter, October 2023 to September 2026. Approvals ran between about 127,000 and 233,000 a quarter until March 2026, then fell to 82,636 in April to June 2026 and 74,626 in July to September 2026, the lowest in the period. Receipts fell from 203,682 in January to March 2025 to 126,417 in April to June 2026, then rose to 132,586. Denials stayed between about 9,800 and 17,500 a quarter."></div>
           </div>
           <div class="av-card av-wide" id="od-chart-denials">
             <h3>Share of I-130 decisions that were denials, each quarter</h3>
+            <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
             <p class="av-muted">Family preference petitions (F1 to F4) have always run far higher; their figures are in the table further down.<sup><a href="#denial-fn-1">1</a></sup></p>
             <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates" data-aria="Line chart of the I-130 denial rate each quarter, October 2023 to September 2026. Immediate relatives: between 6.7% and 10% until December 2025, then 11.5% in January to March 2026, 16.8% in April to June 2026 and 17.0% in July to September 2026. Family preference: between 28% and 57% in every quarter."></div>
             <ol class="av-footnotes">
@@ -268,8 +270,9 @@
         <p class="od-text">USCIS used to decide most of these petitions at its service centers. Between April and September 2026 it moved almost all of them to field offices, which also interview applicants and decide green cards and citizenship. It now sends almost every new petition there too. USCIS has not announced or explained the move. Checked 27 November 2026.</p>
         <div class="av-card" id="od-chart-queue">
           <h3>Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</h3>
+          <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
           <div class="av-chart av-h300 dash-skeleton" data-draw="office" data-scale="count" data-source="i130_office" data-aria="Stacked bar chart of immediate-relative I-130 petitions pending at the end of each quarter, October 2023 to September 2026, split by service centers and field offices. Service centers held between about 431,000 and 584,000 until March 2026, then 62,418 in June 2026 and 20,510 in September 2026. Field offices held between about 265,000 and 318,000, then 724,305 in June 2026 and 817,937 in September 2026."></div>
-          <div class="av-legend"><span><i class="av-sw" data-swatch="official"></i>Field offices and the National Benefits Center</span><span><i class="av-sw" data-swatch="official2"></i>Service centers</span></div>
+          <div class="av-legend"><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>Field offices and the National Benefits Center</span><span><i class="av-sw" data-swatch="c1"></i>Service centers</span></div>
         </div>
         <p class="od-chartnote">Quarters are USCIS fiscal quarters: Q1 is October to December and Q4 is July to September. Hover or tap a column for exact figures.</p>
 
@@ -458,6 +461,7 @@
 
   <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">27 December 2026, charts: every chart now uses the same colors, with dashes and stripes so they are easier to read with color blindness. Color no longer shows where figures come from. A label above each chart does. No facts or figures changed.</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: charts and tables now fit the paper when you print this page. No facts or figures changed.</p>
   <p class="text-small text-muted">23 December 2026, layout: a calmer style, with larger text and more space between sections. No facts or figures changed.</p>
@@ -492,7 +496,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
   <!-- Chart snapshot: refresh with scripts/data-snapshots/refresh.mjs; a test checks it against the tables on this page. -->
   <script type="application/json" id="av-snapshot">{"as_of":"2026-12-21","data":{"denial_rates":[{"quarter":"Oct–Dec 2023","fiscal_quarter":"FY2024 Q1","immediate_relative_pct":10,"preference_pct":46.8},{"quarter":"Jan–Mar 2024","fiscal_quarter":"FY2024 Q2","immediate_relative_pct":7,"preference_pct":31.5},{"quarter":"Apr–Jun 2024","fiscal_quarter":"FY2024 Q3","immediate_relative_pct":8.6,"preference_pct":57.4},{"quarter":"Jul–Sep 2024","fiscal_quarter":"FY2024 Q4","immediate_relative_pct":7,"preference_pct":40},{"quarter":"Oct–Dec 2024","fiscal_quarter":"FY2025 Q1","immediate_relative_pct":7.2,"preference_pct":28.4},{"quarter":"Jan–Mar 2025","fiscal_quarter":"FY2025 Q2","immediate_relative_pct":8,"preference_pct":37.3},{"quarter":"Apr–Jun 2025","fiscal_quarter":"FY2025 Q3","immediate_relative_pct":6.7,"preference_pct":53.1},{"quarter":"Jul–Sep 2025","fiscal_quarter":"FY2025 Q4","immediate_relative_pct":6.7,"preference_pct":41.6},{"quarter":"Oct–Dec 2025","fiscal_quarter":"FY2026 Q1","immediate_relative_pct":8.7,"preference_pct":34.3},{"quarter":"Jan–Mar 2026","fiscal_quarter":"FY2026 Q2","immediate_relative_pct":11.5,"preference_pct":43.2},{"quarter":"Apr–Jun 2026","fiscal_quarter":"FY2026 Q3","immediate_relative_pct":16.8,"preference_pct":52.8},{"quarter":"Jul–Sep 2026","fiscal_quarter":"FY2026 Q4","immediate_relative_pct":17,"preference_pct":45.8}],"i130_ir":[{"quarter":"Oct–Dec 2023","fiscal_quarter":"FY2024 Q1","received":174092,"approved":157913,"denied":17537},{"quarter":"Jan–Mar 2024","fiscal_quarter":"FY2024 Q2","received":200048,"approved":161529,"denied":12239},{"quarter":"Apr–Jun 2024","fiscal_quarter":"FY2024 Q3","received":183488,"approved":166002,"denied":15618},{"quarter":"Jul–Sep 2024","fiscal_quarter":"FY2024 Q4","received":171974,"approved":167137,"denied":12663},{"quarter":"Oct–Dec 2024","fiscal_quarter":"FY2025 Q1","received":193443,"approved":126933,"denied":9833},{"quarter":"Jan–Mar 2025","fiscal_quarter":"FY2025 Q2","received":203682,"approved":147093,"denied":12734},{"quarter":"Apr–Jun 2025","fiscal_quarter":"FY2025 Q3","received":188381,"approved":211975,"denied":15209},{"quarter":"Jul–Sep 2025","fiscal_quarter":"FY2025 Q4","received":173595,"approved":232609,"denied":16679},{"quarter":"Oct–Dec 2025","fiscal_quarter":"FY2026 Q1","received":146726,"approved":167401,"denied":15913},{"quarter":"Jan–Mar 2026","fiscal_quarter":"FY2026 Q2","received":126666,"approved":132960,"denied":17243},{"quarter":"Apr–Jun 2026","fiscal_quarter":"FY2026 Q3","received":126417,"approved":82636,"denied":16661},{"quarter":"Jul–Sep 2026","fiscal_quarter":"FY2026 Q4","received":132586,"approved":74626,"denied":15238}],"i130_office":[{"quarter":"Oct–Dec 2023","fiscal_quarter":"FY2024 Q1","pending_service_centers":430958,"pending_field_offices":312626,"pending":743584,"received_service_centers":109115,"received_field_offices":64969},{"quarter":"Jan–Mar 2024","fiscal_quarter":"FY2024 Q2","pending_service_centers":464655,"pending_field_offices":308838,"pending":773493,"received_service_centers":129960,"received_field_offices":70088},{"quarter":"Apr–Jun 2024","fiscal_quarter":"FY2024 Q3","pending_service_centers":493663,"pending_field_offices":293735,"pending":787398,"received_service_centers":110968,"received_field_offices":72517},{"quarter":"Jul–Sep 2024","fiscal_quarter":"FY2024 Q4","pending_service_centers":519297,"pending_field_offices":264982,"pending":784279,"received_service_centers":108863,"received_field_offices":63108},{"quarter":"Oct–Dec 2024","fiscal_quarter":"FY2025 Q1","pending_service_centers":567683,"pending_field_offices":284437,"pending":852120,"received_service_centers":119678,"received_field_offices":73758},{"quarter":"Jan–Mar 2025","fiscal_quarter":"FY2025 Q2","pending_service_centers":584481,"pending_field_offices":317974,"pending":902455,"received_service_centers":123006,"received_field_offices":80676},{"quarter":"Apr–Jun 2025","fiscal_quarter":"FY2025 Q3","pending_service_centers":564087,"pending_field_offices":307653,"pending":871740,"received_service_centers":109879,"received_field_offices":78502},{"quarter":"Jul–Sep 2025","fiscal_quarter":"FY2025 Q4","pending_service_centers":524979,"pending_field_offices":276766,"pending":801745,"received_service_centers":98506,"received_field_offices":75089},{"quarter":"Oct–Dec 2025","fiscal_quarter":"FY2026 Q1","pending_service_centers":497422,"pending_field_offices":274812,"pending":772234,"received_service_centers":89261,"received_field_offices":57465},{"quarter":"Jan–Mar 2026","fiscal_quarter":"FY2026 Q2","pending_service_centers":480881,"pending_field_offices":280757,"pending":761638,"received_service_centers":75381,"received_field_offices":51285},{"quarter":"Apr–Jun 2026","fiscal_quarter":"FY2026 Q3","pending_service_centers":62418,"pending_field_offices":724305,"pending":786723,"received_service_centers":4095,"received_field_offices":122322},{"quarter":"Jul–Sep 2026","fiscal_quarter":"FY2026 Q4","pending_service_centers":20510,"pending_field_offices":817937,"pending":838447,"received_service_centers":9,"received_field_offices":132577}]}}</script>
-  <script src="/js/av-charts.js?v=20261225ban" defer></script>
+  <script src="/js/av-charts.js?v=20261227color" defer></script>
 <script src="/js/glossary.js?v=20261225ap" defer></script>
 </body>
 </html>
