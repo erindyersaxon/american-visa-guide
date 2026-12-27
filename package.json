@@ -12,6 +12,7 @@
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",
     "build:search": "node scripts/build-search.mjs",
+    "build:news": "node scripts/news/fill.mjs",
     "build:checklists": "node scripts/fill-checklists.mjs",
     "build:workbook": "node scripts/build-workbook.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",

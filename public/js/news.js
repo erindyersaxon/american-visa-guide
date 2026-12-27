@@ -16,7 +16,13 @@
      Use `add` for things no feed can reach: Reddit threads, Instagram
      posts, emails members forward.
 
+   HOW THEY REACH THE PAGES
+     The list is written into news.html and index.html, so it is there when
+     the page opens. Approving or adding an item does that for you, and so
+     does every deploy.
+
    EDITING BY HAND
+     Run `npm run build:news` afterwards. A test fails if you forget.
      The ITEMS block below is rewritten by review.mjs, so it must stay
      valid JSON (double quotes, no trailing commas). Fields:
        id      any unique string
@@ -1372,82 +1378,6 @@
     community: { label: 'Community', hint: 'Reported by applicants; not confirmed by the embassy' },
   };
 
-  const CSS = `
-    .news-filters { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1.25rem; }
-    .news-filters button { font:inherit; font-size:15px; padding:0.35rem 0.85rem; border-radius:var(--radius-md, 0.375rem); border:1px solid #cbd5e1; background:#fff; color:#1e293b; cursor:pointer; }
-    .news-filters button[aria-pressed="true"] { background:#1e293b; border-color:#1e293b; color:#fff; }
-    .news-list { list-style:none; margin:0; padding:0; }
-    .news-item { padding:1rem 0; border-bottom:1px solid #e3ddd0; }
-    .news-item:first-child { padding-top:0; }
-    .news-item { scroll-margin-top:5rem; }
-    .news-item--target { background:#fdf8e8; box-shadow:0 0 0 0.6rem #fdf8e8; border-radius:2px; }
-    .news-meta { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; font-size:14px; color:#334155; margin:0 0 0.3rem; }
-    .news-tag { font-size:13px; font-weight:700; padding:0.1rem 0.5rem; border-radius:4px; }
-    .news-tag--official { background:#e1ecf2; color:#24485a; }
-    .news-tag--press { background:#efe9dc; color:#5a4a26; }
-    .news-tag--community { background:#ece4f2; color:#4d2f6b; }
-    .news-title { font-size:17px; font-weight:600; line-height:1.4; margin:0 0 0.3rem; }
-    .news-title a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-note { margin:0; line-height:1.55; max-width:none; }
-    .news-note a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-points { margin:0.5rem 0 0; padding-left:1.25rem; line-height:1.55; }
-    .news-points li { margin:0 0 0.35rem; }
-    .news-sources { margin:0.5rem 0 0; font-size:14px; color:#334155; line-height:1.55; }
-    .news-sources a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-empty { color:#334155; }
-    .news-more { margin:1rem 0 0; }
-    .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    .news-month { scroll-margin-top:5rem; }
-    .news-month + .news-month { margin-top:2rem; }
-    .news-month-hd { font-size:20px; font-weight:700; color:var(--color-ink, #1c1f23); margin:0 0 0.75rem; padding-bottom:0.4rem; border-bottom:2px solid var(--color-ink, #1c1f23); }
-
-    /* Phones and tablets: jump to a month. The rail takes over at 1100px. */
-    .news-jump { margin:0 0 1.5rem; padding:0.85rem 1rem; background:var(--color-tint, #f1f4f8); border-radius:0.5rem; font-size:15px; line-height:1.7; }
-    .news-jump-hd { font-size:15px; font-weight:700; margin:0 0 0.25rem; color:var(--color-ink, #1c1f23); }
-    .news-jump p { margin:0; display:flex; flex-wrap:wrap; column-gap:0.6rem; }
-    .news-jump b { font-weight:600; margin-right:0.1rem; }
-    .news-jump a { color:var(--color-ink, #1c1f23); text-decoration:underline; text-underline-offset:2px; }
-    .news-jump a[hidden] { display:none; }
-
-    /* Wide screens: text on the left, a "News by date" rail on the right,
-       on the same frame as the stage pages' rail (section-nav.css, .srail). */
-    .news-rail { display:none; }
-    @media (min-width:1100px) {
-      body.has-news-rail { --nrail-width:300px; --nrail-gap:56px; --nrail-frame:min(1120px, calc(100vw - 48px)); }
-      body.has-news-rail main > .container { max-width:none; padding-inline:0; }
-      body.has-news-rail .pg-container {
-        margin-left:calc((100vw - var(--nrail-frame)) / 2); margin-right:0;
-        max-width:min(68ch, calc(var(--nrail-frame) - var(--nrail-width) - var(--nrail-gap)));
-      }
-      .news-jump { display:none; }
-      .news-rail {
-        display:block; position:fixed; z-index:10;
-        top:calc(var(--sticky-offset, 64px) + 40px);
-        right:calc((100vw - var(--nrail-frame)) / 2);
-        width:var(--nrail-width);
-        max-height:calc(100vh - var(--sticky-offset, 64px) - 56px);
-        overflow-y:auto; overscroll-behavior:contain;
-        padding:2px 6px 2px 2px; box-sizing:border-box;
-        transition:opacity 0.2s ease, visibility 0.2s;
-      }
-      .news-rail--hidden { opacity:0; visibility:hidden; }
-    }
-    .news-rail-hd { font-size:15px; font-weight:700; margin:0 0 10px; color:var(--color-ink, #1c1f23); }
-    @media (min-width:1100px) { .news-rail-hd { position:sticky; top:-2px; z-index:1; padding:2px 0 8px; margin-bottom:2px; background:var(--color-surface, #fff); } }
-    .news-rail-month { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-ink-muted, #4d5560); margin:16px 0 4px; }
-    .news-rail-month:first-of-type { margin-top:0; }
-    .news-rail ol { list-style:none; margin:0; padding:0; border-left:1px solid color-mix(in srgb, var(--color-ink, #1c1f23) 12%, transparent); }
-    .news-rail li[hidden] { display:none; }
-    .news-rail a { display:block; margin-left:-1px; padding:5px 0 5px 12px; border-left:3px solid transparent; font-size:14px; line-height:1.35; color:var(--color-ink-muted, #4d5560); text-decoration:none; }
-    .news-rail a time { display:block; font-size:12px; font-weight:600; color:var(--color-ink-muted, #4d5560); }
-    .news-rail a span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .news-rail a:hover { color:var(--color-ink, #1c1f23); }
-    .news-rail a:hover span { text-decoration:underline; }
-    .news-rail a[aria-current="true"] { border-left-color:var(--color-mark, #991b1b); color:var(--color-ink, #1c1f23); font-weight:600; }
-    .news-rail a:focus-visible, .news-jump a:focus-visible { outline:3px solid var(--color-ink, #1c1f23); outline-offset:2px; }
-    @media print { .news-rail, .news-jump { display:none !important; } }
-    @media (prefers-reduced-motion: reduce) { .news-rail { transition:none; } }`;
-
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
 
@@ -1501,6 +1431,17 @@
     return p;
   }
 
+  // The source's name. Every mention of Track My Visa links to its site.
+  function sourceNode(source) {
+    const span = el('span');
+    source.split(/(Track My Visa)/).filter(Boolean).forEach((part) => {
+      span.append(part === 'Track My Visa'
+        ? el('a', { href: 'https://trackmyvisa.com/', target: '_blank', rel: 'noopener noreferrer' }, part)
+        : document.createTextNode(part));
+    });
+    return span;
+  }
+
   function itemNode(item, compact) {
     const type = TYPES[item.type] || TYPES.press;
     // The id lets other pages link to one item: /news#<id>.
@@ -1515,7 +1456,7 @@
       ...extra.map(t => el('span', { class: `news-tag news-tag--${t}`, title: `Also covered: ${TYPES[t].hint.toLowerCase()}` }, TYPES[t].label)),
       el('time', { datetime: item.date }, item.period ? formatRange(item.period) : formatDate(item.date)),
       document.createTextNode('·'),
-      el('span', null, item.source)
+      sourceNode(item.source)
     );
 
     const title = el('p', { class: 'news-title' });
@@ -1559,30 +1500,25 @@
     return li;
   }
 
-  function render(mount) {
+  // The list as nodes, with no behaviour. scripts/news/fill.mjs runs this too,
+  // to write the list into the pages, so it may only create elements: no
+  // reading of the page here.
+  function build(limit, compact) {
     // data-news-limit="3" shows the newest three, without filters, plus a
     // link to the full list (the homepage). No limit: everything (/news).
     // data-news-compact shows headlines only.
-    const limit = parseInt(mount.dataset.newsLimit, 10) || 0;
     const all = ITEMS.slice().sort((a, b) => b.date.localeCompare(a.date));
     const items = limit ? all.slice(0, limit) : all;
-    const compact = mount.hasAttribute('data-news-compact');
-    mount.replaceChildren();
 
-    if (!items.length) {
-      mount.append(el('p', { class: 'news-empty' }, 'No news yet.'));
-      return;
-    }
+    if (!items.length) return { list: [el('p', { class: 'news-empty' }, 'No news yet.')], rail: null };
 
     const list = el('ul', { class: 'news-list' });
     items.forEach(i => list.append(itemNode(i, compact)));
 
     if (limit) {
-      mount.append(list);
       const more = el('p', { class: 'news-more' });
       more.append(el('a', { href: '/news' }, all.length > limit ? `All ${all.length} news items →` : 'Embassy and visa news →'));
-      mount.append(more);
-      return;
+      return { list: [list, more], rail: null };
     }
 
     // Full list: one section per month, newest first, so the rail and the
@@ -1603,33 +1539,20 @@
       body.append(sec);
     });
 
-    const rail = buildRail(months);
-    const applyFilter = (t) => {
-      body.querySelectorAll('.news-item').forEach(li => {
-        li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
-      });
-      body.querySelectorAll('.news-month').forEach(sec => {
-        sec.hidden = !sec.querySelector('.news-item:not([hidden])');
-      });
-      rail.sync();
-    };
-
     const present = Object.keys(TYPES).filter(t => items.some(i => i.type === t || (i.tags || []).includes(t)));
+    const out = [];
     if (present.length > 1) {
       const bar = el('div', { class: 'news-filters', role: 'group', 'aria-label': 'Filter by source' });
       ['all', ...present].forEach(t => {
         const btn = el('button', { type: 'button', 'data-filter': t, 'aria-pressed': String(t === 'all') },
           t === 'all' ? 'All' : TYPES[t].label);
-        btn.addEventListener('click', () => {
-          bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          applyFilter(t);
-        });
         bar.append(btn);
       });
-      mount.append(bar);
+      out.push(bar);
     }
-    mount.append(rail.jump, body);
-    rail.mount(body);
+    const { jump, aside } = buildRail(months);
+    out.push(jump, body);
+    return { list: out, rail: aside };
   }
 
   /* The date index, article-rail style. Wide screens: a fixed rail on the right,
@@ -1673,13 +1596,20 @@
       });
       aside.append(label, ol);
     });
+    return { jump, aside };
+  }
+
+  // The full list's behaviour: the filters, and the rail following the page.
+  function wire(mount) {
+    const body = mount.querySelector('.news-months');
+    const jump = mount.querySelector('.news-jump');
+    const aside = document.querySelector('.news-rail');
+    if (!body || !jump || !aside) return; // the homepage's short list
 
     let pairs = [];
-    let body = null;
 
     // Show only what the filter leaves on the page.
     function sync() {
-      if (!body) return;
       aside.querySelectorAll('li[data-for]').forEach((li) => {
         const item = document.getElementById(li.dataset.for);
         li.hidden = !item || item.hidden;
@@ -1739,22 +1669,29 @@
 
     let queued = false;
     function onScroll() {
-      if (queued || !body) return;
+      if (queued) return;
       queued = true;
       requestAnimationFrame(() => { queued = false; place(); spy(); clearFooter(); });
     }
 
-    function mount(listBody) {
-      body = listBody;
-      document.body.classList.add('has-news-rail');
-      // After <main> in the reading and tab order; CSS fixes it in place.
-      (document.querySelector('main') || listBody).insertAdjacentElement('afterend', aside);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
+    const buttons = mount.querySelectorAll('.news-filters button');
+    const applyFilter = (t) => {
+      body.querySelectorAll('.news-item').forEach(li => {
+        li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
+      });
+      body.querySelectorAll('.news-month').forEach(sec => {
+        sec.hidden = !sec.querySelector('.news-item:not([hidden])');
+      });
       sync();
-    }
+    };
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter(btn.dataset.filter);
+    }));
 
-    return { jump, mount, sync };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    sync();
   }
 
   // Move the highlight to the item a rail link (or any /news#<id> link) opens.
@@ -1771,21 +1708,14 @@
   function init() {
     const mounts = document.querySelectorAll('[data-news]');
     if (!mounts.length) return;
-    if (!document.getElementById('news-css')) {
-      const st = el('style', { id: 'news-css' });
-      st.textContent = CSS;
-      document.head.append(st);
-    }
-    mounts.forEach(render);
-    // Items render after load, so the browser's own jump to /news#<id>
-    // has already happened (and missed). Do it now.
-    const target = markTarget() ||
-      (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))));
-    if (target && target.closest('[data-news]')) target.scrollIntoView();
+    // The list is already in the page (scripts/news/fill.mjs), so the browser's
+    // own jump to /news#<id> works; this only marks the item.
+    mounts.forEach(wire);
+    markTarget();
     window.addEventListener('hashchange', markTarget);
   }
 
-  window.AVG_NEWS = { items: ITEMS, render: init };
+  window.AVG_NEWS = { items: ITEMS, build };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

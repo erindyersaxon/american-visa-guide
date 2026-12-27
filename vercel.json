@@ -1,6 +1,6 @@
 {
   "framework": null,
-  "buildCommand": "node scripts/build-workbook.mjs && node scripts/build-search.mjs",
+  "buildCommand": "node scripts/news/fill.mjs && node scripts/build-workbook.mjs && node scripts/build-search.mjs",
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
