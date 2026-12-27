@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/css/tokens.css?v=20261223b">
     <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
-    <link rel="stylesheet" href="/css/checklists.css?v=20261210t7b">
+    <link rel="stylesheet" href="/css/checklists.css?v=20261226rows">
     <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261223history" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
@@ -220,7 +220,10 @@
 
             <section class="checklist-section">
               <h2>5. Before leaving medical</h2>
-              <div class="checklist-item" data-doc-item="med-17"></div>
+              <div class="checklist-item" data-doc-item="med-17" data-item-id="med-17">
+                <input type="checkbox" id="med-17" />
+                <label for="med-17">Receive pink checklist slip (REQUIRED for embassy)</label>
+              </div>
             </section>
 
             <section class="checklist-section">
@@ -233,12 +236,18 @@
                 <input type="checkbox" id="med-18" />
                 <label for="med-18">Bring passport, pink slip, DS-260, civil documents</label>
               </div>
-              <div class="checklist-item" data-doc-item="med-21"></div>
+              <div class="checklist-item" data-doc-item="med-21" data-item-id="med-21">
+                <input type="checkbox" id="med-21" />
+                <label for="med-21">1 US-style 2x2in passport photo (for embassy submission)</label>
+              </div>
               <div class="checklist-item" data-item-id="med-19">
                 <input type="checkbox" id="med-19" />
                 <label for="med-19">Go to the Pass Back window: south pavilion entrance, just behind the security booth (skip the main visa queue)</label>
               </div>
-              <div class="checklist-item" data-doc-item="med-20"></div>
+              <div class="checklist-item" data-doc-item="med-20" data-item-id="med-20">
+                <input type="checkbox" id="med-20" />
+                <label for="med-20">Receive sealed interview packet</label>
+              </div>
             </section>
 
             <div class="info-box">
@@ -252,6 +261,7 @@
 
           <details class="page-history article-reviewed" id="page-history">
             <summary>Page history</summary>
+            <p class="text-small text-muted">26 December 2026, layout: the document rows now load with the page instead of appearing after it, and you can click or tap anywhere on a row to check it. No wording changed, and your saved checkmarks stay.</p>
             <p class="text-small text-muted">Corrected 25 December 2026: removed &ldquo;most common: 1.5 hours&rdquo; from the medical time, because I have no count. See the <a href="/about/corrections#c-2026-12-25-most-common">corrections log</a>.</p>
             <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
             <p class="text-small text-muted">23 December 2026, update: same-day document checks are back, so the checklist no longer says London has paused them.</p>
@@ -268,7 +278,6 @@
 
     <footer></footer>
     <script src="/js/shared.js?v=20260612"></script>
-    <script src="/js/checklist-data.js?v=20261225b"></script>
 <script src="/js/checklist.js?v=20261208t16"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {

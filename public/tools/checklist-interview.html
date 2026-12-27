@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="/css/tokens.css?v=20261223b">
     <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
     <link rel="stylesheet" href="/css/print.css?v=20261025a" media="print" />
-    <link rel="stylesheet" href="/css/checklists.css?v=20261210t7b">
+    <link rel="stylesheet" href="/css/checklists.css?v=20261226rows">
     <link rel="stylesheet" href="/css/nav.css?v=20261210noid">
   <script src="/js/nav.js?v=20261223history" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261222a11y">
@@ -94,11 +94,26 @@
 
             <section class="checklist-section">
               <h2>2. What to bring</h2>
-              <div class="checklist-item" data-doc-item="int-1"></div>
-              <div class="checklist-item" data-doc-item="int-2"></div>
-              <div class="checklist-item" data-doc-item="int-3"></div>
-              <div class="checklist-item" data-doc-item="int-5"></div>
-              <div class="checklist-item" data-doc-item="int-6"></div>
+              <div class="checklist-item" data-doc-item="int-1" data-item-id="int-1">
+                <input type="checkbox" id="int-1" />
+                <label for="int-1">Sealed interview packet (from document check), includes your 2x2in passport photo submitted at doc check. <strong>No document check?</strong> There is no packet: bring every original document and one passport photo instead (<a href="/guide/interview/on-the-day#no-document-check">what London asks for</a>)</label>
+              </div>
+              <div class="checklist-item" data-doc-item="int-2" data-item-id="int-2">
+                <input type="checkbox" id="int-2" />
+                <label for="int-2">Passport, valid for at least six months beyond your intended date of entry into the US (London's instruction)</label>
+              </div>
+              <div class="checklist-item" data-doc-item="int-3" data-item-id="int-3">
+                <input type="checkbox" id="int-3" />
+                <label for="int-3">Any documents requested by embassy</label>
+              </div>
+              <div class="checklist-item" data-doc-item="int-5" data-item-id="int-5">
+                <input type="checkbox" id="int-5" />
+                <label for="int-5">Petitioner's US domicile evidence, and re-domicile evidence if the petitioner lives abroad, even if it was already uploaded at NVC. Domicile is a ticked box on the embassy's 221(g) sheet, so bring the originals rather than relying on the file</label>
+              </div>
+              <div class="checklist-item" data-doc-item="int-6" data-item-id="int-6">
+                <input type="checkbox" id="int-6" />
+                <label for="int-6"><strong>If you have visited the US:</strong> a printout of your <a href="https://i94.cbp.dhs.gov/home" target="_blank" rel="noopener noreferrer">CBP I-94 travel history</a> (View Travel History) for each passport, so your visit dates match your DS-260 and I-130. Optional; London does not list it</label>
+              </div>
               <div class="checklist-item" data-item-id="int-4">
                 <input type="checkbox" id="int-4" />
                 <label for="int-4">Do not break open sealed packet</label>
@@ -150,6 +165,7 @@
       </div>
         <details class="page-history article-reviewed" id="page-history">
           <summary>Page history</summary>
+          <p class="text-small text-muted">26 December 2026, layout: the document rows now load with the page instead of appearing after it, and you can click or tap anywhere on a row to check it. No wording changed, and your saved checkmarks stay.</p>
           <p class="text-small text-muted">Updated 25 December 2026: the 221(g) line now gives a member count, where it said &ldquo;most common&rdquo;.</p>
           <p class="text-small text-muted">25 December 2026: for a 221(g), the page now says to upload and email the documents, where it said to wait for the follow-up email. This is a change of advice.</p>
           <p class="text-small text-muted">Corrected 24 December 2026: the checklist said a denial leaves you with limited recourse. New evidence can overcome some refusals, including a public charge refusal. The interview length now reads 10 to 40 minutes, not 20 to 40. See the <a href="/about/corrections">corrections log</a>.</p>
@@ -165,7 +181,6 @@
 
     <footer></footer>
     <script src="/js/shared.js?v=20260612"></script>
-    <script src="/js/checklist-data.js?v=20261225b"></script>
 <script src="/js/checklist.js?v=20261208t16"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {
