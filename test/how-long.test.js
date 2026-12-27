@@ -269,3 +269,9 @@ test('the low end needs the stated speed-up over the latest quarter', () => {
   const more = Math.round(((four[1] + four[2]) / 2 / decided(quarters.at(-1)) - 1) * 10) * 10;
   assert.ok(text(html).includes(`about ${more}% more petitions a quarter`));
 });
+
+test('the quarter chart uses the same blue as the other data charts', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public/css/readability.css'), 'utf8');
+  const blue = fs.readFileSync(path.join(__dirname, '..', 'public/css/data-section.css'), 'utf8').match(/--chart-1: (#[0-9a-f]{6})/)[1];
+  for (const part of ['bar', 'swatch']) assert.match(css, new RegExp(`\\.pace-chart__${part} \\{[^}]*background: var\\(--chart-1, ${blue}\\)`), part);
+});
