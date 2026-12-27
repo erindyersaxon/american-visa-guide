@@ -99,3 +99,15 @@ test('stage pages end with a short action list grouped by role', async () => {
     assert.ok(words <= 25, `${p.url}: ${words.toFixed(1)} words an item`);
   });
 });
+
+// Erin, 26 December 2026: a UK filer can find how to ask for an expedite at
+// every stage where an office still holds the case.
+test('each stage with a pending case says how to ask for an expedite', () => {
+  const read = (p) => fs.readFileSync(path.join(__dirname, '..', 'public', 'guide', `${p}.html`), 'utf8');
+  for (const p of ['i130', 'delayed-i130', 'nvc', 'nvc/dq', 'waiting', 'interview-letter', 'after-interview']) {
+    assert.match(read(p), /id="expedite"/, `${p} has no expedite section`);
+  }
+  for (const p of ['medical', 'interview']) {
+    assert.match(read(p), /href="\/guide\/interview-letter#expedite"/, `${p} does not link to London's route`);
+  }
+});
