@@ -6,7 +6,7 @@
 // - every page's <main data-pagefind-body> (404 and redirect stubs have no
 //   marker, so they are skipped). Breadcrumbs, live notices, contents boxes
 //   and the section fold-out are left out so results show page content.
-// - news items, which news.js draws in the browser: one record each,
+// - news items, from the list in news.js: one record each,
 //   linking to /news#<id>.
 // - glossary terms, which glossary.js draws in the browser: one record each,
 //   linking to that term's anchor on /glossary (Pagefind keeps one record
@@ -49,6 +49,7 @@ const { index, errors } = await pagefind.createIndex({
     '.avg-crumbs',
     '.avg-partof',
     '[data-live-notice]',
+    '[data-news]', // each item has its own record, below
     '.toc',
     '.snav-fold',
     '.back-top',

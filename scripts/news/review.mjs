@@ -9,12 +9,13 @@
      npm run news:review -- add --type community --source "..." \
          --title "..." --url "https://..." --date YYYY-MM-DD [--note "..."]
 
-   Approving or adding rewrites the ITEMS block in news.js. Commit and
-   push both files to publish (push = deploy).
+   Approving or adding rewrites the ITEMS block in news.js and the list in
+   news.html and index.html. Commit and push them to publish (push = deploy).
 */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { writePages } from './fill.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const QUEUE_PATH = join(ROOT, 'data', 'news-queue.json');
@@ -70,6 +71,7 @@ async function saveNews({ src }, items) {
   items.sort((a, b) => b.date.localeCompare(a.date));
   const json = JSON.stringify(items, null, 2).replace(/\n/g, '\n  ');
   await writeFile(NEWS_PATH, src.replace(BLOCK, (_, a, __, c) => a + json + c));
+  writePages(); // the list in news.html and index.html
 }
 
 function list(queue) {

@@ -63,8 +63,10 @@ test('the phase band matches the forecast page', () => {
   assert.deepEqual(got, want);
   // Each kind of date matches the same kind on the forecast page.
   const date = (label) => hl.match(new RegExp(`Last ${label} <time datetime="([^"]+)">`))[1];
-  const dates = [...html.matchAll(/(reviewed|updated) <time datetime="([^"]+)">/gi)];
-  assert.equal(dates.length, html.match(/<time datetime=/g).length);
+  // News items carry their own dates.
+  const own = html.replace(/<!-- news list:[\s\S]*?<!-- \/news list -->/, '');
+  const dates = [...own.matchAll(/(reviewed|updated) <time datetime="([^"]+)">/gi)];
+  assert.equal(dates.length, own.match(/<time datetime=/g).length);
   for (const [, label, iso] of dates) assert.equal(iso, date(label.toLowerCase()), label);
 });
 

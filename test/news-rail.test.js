@@ -15,14 +15,15 @@ test('news.js groups the full list by month and builds the date rail', () => {
   assert.match(js, /class: 'news-month', id: 'month-' \+ m\.key/);
   assert.match(js, /'News by date'/);
   assert.match(js, /'Jump to a month'/);
-  assert.match(js, /\.news-rail \{\s*display:block; position:fixed/);
-  assert.match(js, /@media \(min-width:1100px\)/, 'rail breakpoint matches the stage-page rail');
+  const css = read('css/news.css');
+  assert.match(css, /\.news-rail \{\s*display:block; position:fixed/);
+  assert.match(css, /@media \(min-width:1100px\)/, 'rail breakpoint matches the stage-page rail');
 });
 
 test('the homepage list stays compact, with no rail', () => {
   // The limit branch returns before the month sections and the rail are built.
   const limitBranch = js.slice(js.indexOf('if (limit) {'), js.indexOf('const months = [];'));
-  assert.match(limitBranch, /return;/);
+  assert.match(limitBranch, /return \{ list: \[list, more\], rail: null \};/);
   assert.doesNotMatch(limitBranch, /buildRail/);
 });
 
