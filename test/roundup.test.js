@@ -269,3 +269,15 @@ test('the page closes with thanks and a happy New Year', () => {
 test('the headline is the one Erin chose', () => {
   assert.match(page, /<h1>2026: The year that consular processing for families came to a near halt<\/h1>/);
 });
+test('the escalation comparison matches the escalations page and claims no time saved', () => {
+  const plan = section(page, 'plan'); const t = text(plan);
+  const rows = (html) => Object.fromEntries([...html.matchAll(/<tr><t[hd][^>]*>([^<]+)<\/t[hd]><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)<\/td><td[^>]*>([^<]+)<\/td><\/tr>/g)].map((m) => [m[1], m.slice(2).join('|')]));
+  const source = rows(read('public/data/escalations.html').match(/<table[^>]*id="table-same">[\s\S]*?<\/table>/)[0]);
+  assert.equal(Object.keys(source).length, 4);
+  assert.deepEqual(rows(plan.match(/<table[\s\S]*?<\/table>/)[0]), source);
+  // The fair match is the USCIS part of the range, not filing to interview.
+  const uscis = text(read('public/data/how-long.html')).match(/I-130 \(USCIS\) about 13 months (\d+–\d+) months/)[1];
+  assert.ok(t.includes(`${uscis} months`), uscis);
+  for (const v of ['24 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
+  assert.match(plan, /href="\/data\/escalations#same-queue"/);
+});

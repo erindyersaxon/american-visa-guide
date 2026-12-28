@@ -44,3 +44,12 @@ test('without JavaScript every chart and download still shows, and no dead butto
   await expect(page.locator('[data-credit]:visible')).toHaveCount(0);
   await context.close();
 });
+
+test('no table column is cut off', async ({ page }) => {
+  await open(page);
+  const cut = await page.locator('.roundup .table-card').evaluateAll((els) => els.filter((e) => {
+    const box = e.getBoundingClientRect();
+    return e.scrollWidth > e.clientWidth + 1 || [...e.querySelectorAll('th, td')].some((c) => c.getBoundingClientRect().right > box.right + 1);
+  }).length);
+  expect(cut).toBe(0);
+});

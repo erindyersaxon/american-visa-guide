@@ -3,6 +3,8 @@
 .roundup .stage-content figure { margin: 40px 0; max-width: 760px; }
 .roundup figcaption { font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0 0 20px; color: var(--color-ink); text-align: left; }
 :root body #main-content.roundup .roundup-src { font-size: 16px; line-height: 1.5; color: var(--color-ink-muted); margin: 12px 0 0; }
+:root body #main-content.roundup .table-card { max-width: 760px; }
+:root body #main-content.roundup .table-card + .roundup-src { margin-bottom: 24px; }
 .roundup-kind { font-weight: 700; color: var(--color-ink); }
 .roundup-range { margin: 0 0 20px; }
 :root body #main-content.roundup .roundup-range strong { display: block; font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--color-brand-blue); margin-bottom: 8px; }
