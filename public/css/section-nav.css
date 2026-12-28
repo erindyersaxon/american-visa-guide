@@ -60,6 +60,8 @@
   text-decoration: none;
 }
 
+.snav-form { white-space: nowrap; }
+
 .snav-list a:hover {
   color: var(--snav-strong);
   background: var(--snav-hover);

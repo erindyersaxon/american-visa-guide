@@ -55,17 +55,16 @@ test('no table column is cut off', async ({ page }) => {
 });
 
 // The terms box and /glossary are both written by glossary.js. This checks that
-// no form name can wrap, so it holds at every screen width. The section menu
-// (.snav-fold) is the site's own and is left out.
+// no form name can wrap, so it holds at every screen width.
 for (const path of ['/data/2026-review', '/glossary']) {
   test(`${path}: a form name like I-130 never splits across two lines`, async ({ page }) => {
     await open(page, path);
     await expect(page.locator('main .glossary')).toContainText('DS-260');
+    if (path !== '/glossary') await expect(page.locator('main .snav-fold')).toContainText('I-130');
     const canSplit = await page.locator('main').evaluate((main) => {
       const found = [];
       const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       for (let node; (node = walk.nextNode());) {
-        if (node.parentElement.closest('.snav-fold')) continue;
         if (/\b[A-Z]{1,3}-\d/.test(node.data) && getComputedStyle(node.parentElement).whiteSpace !== 'nowrap') found.push(node.data.trim().slice(0, 60));
       }
       return found;
