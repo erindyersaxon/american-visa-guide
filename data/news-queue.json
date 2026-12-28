@@ -1,48 +1,48 @@
 {
-  "lastRun": "2026-12-26T13:37:02.569Z",
+  "lastRun": "2026-12-28T17:08:04.089Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
-      "fetched": 81,
+      "lastOk": "2026-12-28T17:08:04.089Z",
+      "fetched": 77,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 30,
-      "queued": 2
+      "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 30,
       "queued": 1
     },
@@ -52,22 +52,38 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-26T13:37:02.569Z",
+      "lastOk": "2026-12-28T17:08:04.089Z",
       "fetched": 30,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "48cdf61f81",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-24",
+      "title": "CLINIC v. Rubio appeal: BRIEF, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/24/2026 by ACMS.…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-64",
+      "summary": "BRIEF, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/24/2026 by ACMS. [Entered: 12/24/2026 03:04 PM] Document: https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.64.0.pdf",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-28T17:08:04.089Z"
+    },
     {
       "id": "cfacb45374",
       "status": "rejected",
