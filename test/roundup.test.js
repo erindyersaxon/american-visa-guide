@@ -279,5 +279,7 @@ test('the escalation comparison matches the escalations page and claims no time 
   const uscis = text(read('public/data/how-long.html')).match(/I-130 \(USCIS\) about 13 months (\d+–\d+) months/)[1];
   assert.ok(t.includes(`${uscis} months`), uscis);
   for (const v of ['24 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
-  assert.match(plan, /href="\/data\/escalations#same-queue"/);
+  // The link to the detail comes straight after the table, before the cautions.
+  const link = plan.indexOf('<a href="/data/escalations">I-130 escalations and outcomes</a>');
+  assert.ok(link > plan.indexOf('</table>') && link < plan.indexOf('Only approvals are here'));
 });
