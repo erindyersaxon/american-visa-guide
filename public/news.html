@@ -8,6 +8,7 @@
     <meta name="description" content="News about US Embassy London and family immigrant visas: official announcements, rule changes, press coverage and what applicants are reporting, each with a note on what it means for you." />
     <link rel="canonical" href="https://www.americanvisaguide.com/news" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/atom+xml" title="American Visa Guide: embassy and visa news" href="/news.xml">
     <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
     <link rel="stylesheet" href="/css/design-system.css?v=20261202d" />
@@ -35,12 +36,17 @@
           <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Embassy and visa news</li></ol></nav>
           <header class="pg-header">
             <h1 class="pg-title">Embassy and visa news</h1>
-            <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-26">26 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+            <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-28">28 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
             <div class="pg-intro">
               <p>Announcements from US Embassy London and the US government, press coverage, and what applicants are reporting, newest first. Each item links to the original. Where it helps, there is a short note on what it means for a family visa case at London.</p>
               <p style="margin-bottom: 0;"><strong>Official</strong> items come from a US government source. <strong>Press</strong> items come from news outlets. <strong>Community</strong> items are what applicants have reported; the embassy has not confirmed them.</p>
             </div>
           </header>
+
+          <div class="callout callout-info" data-pagefind-ignore>
+            <span class="callout-title">Follow the news</span>
+            <p>See new items in a feed reader, an app that checks sites for you. Copy this address into yours: <a href="/news.xml">www.americanvisaguide.com/news.xml</a>. You don&rsquo;t give me your email address or any other details.</p>
+          </div>
 
           <div data-news><!-- news list: written by npm run build:news -->
 <div class="news-filters" role="group" aria-label="Filter by source"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="official" aria-pressed="false">Official</button><button type="button" data-filter="press" aria-pressed="false">Press</button><button type="button" data-filter="community" aria-pressed="false">Community</button></div>
@@ -351,6 +357,7 @@
 
           <details class="page-history" id="page-history">
             <summary>Page history</summary>
+            <p class="text-small text-muted">28 December 2026, update: you can now follow this page in a feed reader. No news items changed.</p>
             <p class="text-small text-muted">Later on 26 December 2026, layout: 33 long bullets in 11 news items are now split into shorter ones, with years added to dates that had none and links to related news items. No facts or figures changed.</p>
             <p class="text-small text-muted">Later on 26 December 2026, update: 27 longer notes now start with what the news means for you, with the details in short points. The 30 November item on the judge&rsquo;s six questions no longer says nothing has changed for applicants, because the court has since set a deadline. The 21 August item on the 75-country pause now says an appeals court later put part of the ruling on hold. No figures changed.</p>
             <p class="text-small text-muted">Later on 26 December 2026, layout: the news list now loads with the page, so the page no longer moves as it opens. Where <a href="https://trackmyvisa.com/" target="_blank" rel="noopener noreferrer">Track My Visa</a> is named as a source, the name is now a link. No facts or figures changed.</p>
@@ -459,7 +466,7 @@
 <!-- /news dates -->
 
     <footer></footer>
-        <script src="/js/news.js?v=20261226bullets"></script>
+        <script src="/js/news.js?v=20261228feed"></script>
     <script src="/js/shared.js?v=20260612"></script>
     <script>
       document.addEventListener('DOMContentLoaded', function() {

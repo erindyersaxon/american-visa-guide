@@ -9,8 +9,8 @@
      npm run news:review -- add --type community --source "..." \
          --title "..." --url "https://..." --date YYYY-MM-DD [--note "..."]
 
-   Approving or adding rewrites the ITEMS block in news.js and the list in
-   news.html and index.html. Commit and push them to publish (push = deploy).
+   Approving or adding rewrites the ITEMS block in news.js, the list in
+   news.html and index.html, and the feed in news.xml. Commit and push them to publish (push = deploy).
 */
 import { readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -37,6 +37,9 @@ function parseArgs(argv) {
   }
   return { cmd: pos[0] || 'list', ids: pos.slice(1), opts };
 }
+
+// The time a story goes on the site, which dates it in the feed.
+const stamp = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
 
 const fail = (msg) => {
   console.error(msg);
@@ -71,7 +74,7 @@ async function saveNews({ src }, items) {
   items.sort((a, b) => b.date.localeCompare(a.date));
   const json = JSON.stringify(items, null, 2).replace(/\n/g, '\n  ');
   await writeFile(NEWS_PATH, src.replace(BLOCK, (_, a, __, c) => a + json + c));
-  writePages(); // the list in news.html and index.html
+  writePages(); // the list in news.html and index.html, and the feed
 }
 
 function list(queue) {
@@ -113,6 +116,7 @@ async function main() {
     const item = {
       id: q.id,
       date: q.date,
+      added: stamp(),
       type: q.type,
       source: q.sourceName,
       title: typeof opts.title === 'string' ? opts.title : q.title,
@@ -140,7 +144,7 @@ async function main() {
     if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date)) fail('--date must be YYYY-MM-DD');
     const news = await loadNews();
     const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40).replace(/-$/, '');
-    const item = { id: `${type}-${date}-${slug}`, date, type, source, title, url };
+    const item = { id: `${type}-${date}-${slug}`, date, added: stamp(), type, source, title, url };
     if (typeof note === 'string') item.note = note;
     await saveNews(news, [...news.items, item]);
     return console.log(`Added ${item.id}. Bump ?v= on news.js in news.html and index.html, then commit and push to publish.`);

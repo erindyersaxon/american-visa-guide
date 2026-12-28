@@ -25,8 +25,14 @@
      Run `npm run build:news` afterwards. A test fails if you forget.
      The ITEMS block below is rewritten by review.mjs, so it must stay
      valid JSON (double quotes, no trailing commas). Fields:
-       id      any unique string
+       id      any unique string. Never change it: the feed relies on it
        date    YYYY-MM-DD, the date the source published it
+       added   when it went on this site, in UTC: "2026-12-28T15:00:00Z".
+               review.mjs fills it in; add it yourself when editing by hand.
+               It dates the item in the feed, /news.xml
+       updated optional, same format: set it only for a correction or a
+               policy change, never for rewording, because some feed
+               readers then show the item as new again
        type    'official' | 'press' | 'community'
        source  who published it, e.g. "US Embassy London"
        title   headline, as published
@@ -52,6 +58,7 @@
     {
       "id": "2b5558c6f6",
       "date": "2026-12-24",
+      "added": "2026-12-25T03:35:48Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 14–24 December. K-1 appointment letter reported, but most still see no slots",
@@ -125,6 +132,7 @@
     {
       "id": "irs-prwora-tax-credits-2026-12-21",
       "date": "2026-12-21",
+      "added": "2026-12-23T14:03:45Z",
       "type": "official",
       "source": "IRS",
       "title": "New rule limits four tax credit refunds by immigration status; green card holders still qualify",
@@ -194,6 +202,7 @@
     {
       "id": "05bc569d6c",
       "date": "2026-12-21",
+      "added": "2026-12-22T16:07:56Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "First weekly report: 7,499 pause refusals decided again by 20 December",
@@ -255,6 +264,7 @@
     {
       "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
       "date": "2026-12-18",
+      "added": "2026-12-18T11:59:00Z",
       "type": "press",
       "source": "Politico",
       "title": "Trump's top aide set up special units in Europe to deny visa applications",
@@ -278,6 +288,7 @@
     {
       "id": "official-2026-12-18-u-s-embassy-london-united-kingdom-holida",
       "date": "2026-12-18",
+      "added": "2026-12-21T13:03:12Z",
       "type": "official",
       "source": "US Embassy London",
       "title": "U.S. Embassy London, United Kingdom: Holiday Hours",
@@ -303,6 +314,7 @@
     {
       "id": "clinic-ecf165-worksheet-viu",
       "date": "2026-12-17",
+      "added": "2026-12-18T14:27:14Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "The State Department makes its public charge worksheet public, and says a sufficient I-864 is only a threshold",
@@ -384,6 +396,7 @@
     {
       "id": "uscis-n400-edition-2026-12-17",
       "date": "2026-12-17",
+      "added": "2026-12-18T19:08:47Z",
       "type": "official",
       "source": "USCIS",
       "title": "New Form N-400 edition required from 19 January 2027",
@@ -411,6 +424,7 @@
     {
       "id": "uscis-fy26-q4-2026-12-16",
       "date": "2026-12-16",
+      "added": "2026-12-17T15:29:23Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS's July to September figures are out, and the news isn't great",
@@ -460,6 +474,7 @@
     {
       "id": "uscis-k3-page-2026-12-10",
       "date": "2026-12-10",
+      "added": "2026-12-13T02:45:29Z",
       "type": "official",
       "source": "USCIS",
       "title": "K-3/K-4 Nonimmigrant Visas (page updated)",
@@ -485,6 +500,7 @@
     {
       "id": "uscis-pa-2026-19-address",
       "date": "2026-12-09",
+      "added": "2026-12-09T18:44:26Z",
       "type": "official",
       "source": "USCIS Policy Alert PA-2026-19",
       "title": "USCIS restates the 10-day change of address rule and drops the blanket ESTA exemption",
@@ -522,6 +538,7 @@
     {
       "id": "clinic-dec9-deadline",
       "date": "2026-12-09",
+      "added": "2026-12-09T18:39:22Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the State Department to decide pause refusals by 19 March 2027",
@@ -603,6 +620,7 @@
     {
       "id": "9d49d76786",
       "date": "2026-12-07",
+      "added": "2026-12-07T17:58:50Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 30 November – 7 December. First interview letters reported since July",
@@ -660,6 +678,7 @@
     {
       "id": "af094891fb",
       "date": "2026-12-04",
+      "added": "2026-12-05T22:11:58Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Government tells the court how far reconsideration of pause refusals has got",
@@ -691,6 +710,7 @@
     {
       "id": "nvc-slowdown-2026-12",
       "date": "2026-12-01",
+      "added": "2026-12-01T15:40:58Z",
       "type": "official",
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
@@ -820,6 +840,7 @@
     {
       "id": "75ba5ddaea",
       "date": "2026-12-01",
+      "added": "2026-12-04T20:05:46Z",
       "type": "official",
       "source": "Cordahi v. Rowlands (D.D.C.)",
       "title": "Court dismisses a family's lawsuit over 18 months in administrative processing",
@@ -883,6 +904,7 @@
     {
       "id": "fae42f7d2f",
       "date": "2026-11-30",
+      "added": "2026-11-30T23:45:01Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the government to report under oath on reconsidered pause refusals",
@@ -914,6 +936,7 @@
     {
       "id": "cis-ombudsman-settlement-2026-11",
       "date": "2026-11-30",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "CIS Ombudsman lawsuit: settlement talks continue",
@@ -943,6 +966,7 @@
     {
       "id": "d5acbd1c6c",
       "date": "2026-11-30",
+      "added": "2026-12-03T02:51:55Z",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
       "title": "London: 23–30 November. Expedited case reaches London but gets no interview date",
@@ -1044,6 +1068,7 @@
     {
       "id": "c21373f918",
       "date": "2026-11-26",
+      "added": "2026-11-26T15:36:40Z",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter",
       "title": "London: 16–26 November. Rebooked interviews keep getting approved; no first interview letters yet",
@@ -1129,6 +1154,7 @@
     {
       "id": "8065982780",
       "date": "2026-11-23",
+      "added": "2026-11-26T15:36:40Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC plaintiffs ask the court to pause the public charge cables while the case goes on",
@@ -1156,6 +1182,7 @@
     {
       "id": "i130-signs-of-recovery",
       "date": "2026-11-16",
+      "added": "2026-11-16T20:09:34Z",
       "type": "community",
       "source": "Track My Visa",
       "title": "I-130 Immediate Relative Consular Processing shows signs of recovery",
@@ -1183,6 +1210,7 @@
     {
       "id": "8d5f5a83f1",
       "date": "2026-11-15",
+      "added": "2026-11-15T19:36:47Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 8–15 November. Some rebooked interviews pushed again to January",
@@ -1264,6 +1292,7 @@
     {
       "id": "visa-bulletin-2026-12",
       "date": "2026-11-13",
+      "added": "2026-11-27T23:56:13Z",
       "type": "official",
       "source": "US Department of State",
       "title": "Visa Bulletin for December 2026",
@@ -1353,6 +1382,7 @@
     {
       "id": "665b4b62b8",
       "date": "2026-11-12",
+      "added": "2026-12-04T20:05:46Z",
       "type": "official",
       "source": "Al Ibrahim v. Rubio (D.D.C.)",
       "title": "Court dismisses a family's lawsuit over a five-month wait for an interview",
@@ -1380,6 +1410,7 @@
     {
       "id": "i130-renewed-activity",
       "date": "2026-11-11",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Track My Visa",
       "title": "Early signs of renewed I-130 activity at the front of the line",
@@ -1403,6 +1434,7 @@
     {
       "id": "34a0db3234",
       "date": "2026-11-06",
+      "added": "2026-11-15T20:00:19Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC lawsuit now challenges the public charge cables behind interview delays",
@@ -1434,6 +1466,7 @@
     {
       "id": "reddit-2026-10-23-reschedules",
       "date": "2026-10-23",
+      "added": "2026-10-23T19:06:51Z",
       "type": "community",
       "source": "r/NationalVisaCenter",
       "title": "London emails new dates for interviews canceled in September and October",
@@ -1443,6 +1476,7 @@
     {
       "id": "clinic-defer",
       "date": "2026-10-23",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Department asks the court to hold off on deadlines",
@@ -1452,6 +1486,7 @@
     {
       "id": "london-pc-refusal",
       "date": "2026-10-22",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Applicant report",
       "title": "London issues a public charge refusal under 212(a)(4)",
@@ -1461,6 +1496,7 @@
     {
       "id": "ca2-stay",
       "date": "2026-10-19",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (2d Cir.)",
       "title": "Second Circuit temporarily stays the order on individual refusals",
@@ -1470,6 +1506,7 @@
     {
       "id": "clinic-deadline-hearing",
       "date": "2026-10-14",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court hears argument on a deadline for pause cases",
@@ -1479,6 +1516,7 @@
     {
       "id": "pause-resumed",
       "date": "2026-10-05",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "All posts have resumed pause cases, which skip in-person training",
@@ -1488,6 +1526,7 @@
     {
       "id": "london-pause-approval",
       "date": "2026-10-02",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Member report",
       "title": "London approves a pause case refused in May",
@@ -1497,6 +1536,7 @@
     {
       "id": "ca2-stay-motion",
       "date": "2026-09-28",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (2d Cir.)",
       "title": "Government asks the Second Circuit for a stay",
@@ -1506,6 +1546,7 @@
     {
       "id": "clinic-no-pause",
       "date": "2026-09-25",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court refuses to pause its judgment and asks about deadlines",
@@ -1515,6 +1556,7 @@
     {
       "id": "london-first-pause-callback",
       "date": "2026-09-23",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Applicant reports",
       "title": "London emails the first reported pause case an interview date",
@@ -1524,6 +1566,7 @@
     {
       "id": "pause-queue",
       "date": "2026-09-21",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Visa Office",
       "title": "Queue order set for pause cases",
@@ -1533,6 +1576,7 @@
     {
       "id": "uscis-processing-times-gap-2026-09",
       "date": "2026-09-17",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "mandamus.live",
       "title": "USCIS republishes processing times after about 60 days without updates",
@@ -1552,6 +1596,7 @@
     {
       "id": "pause-rescinded",
       "date": "2026-09-10",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 88862",
       "title": "State Department rescinds the pause; government appeals",
@@ -1575,6 +1620,7 @@
     {
       "id": "pause-43000",
       "date": "2026-09-08",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Department reports more than 43,000 pause refusals",
@@ -1584,6 +1630,7 @@
     {
       "id": "training-cable",
       "date": "2026-09-01",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 86164",
       "title": "Every consular section must finish in-person public charge training",
@@ -1593,6 +1640,7 @@
     {
       "id": "clinic-aug31",
       "date": "2026-08-31",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Status conference: remanded cases should not face new public charge requirements",
@@ -1602,6 +1650,7 @@
     {
       "id": "official-2026-08-27-house-members-press-uscis-over-inaccurat",
       "date": "2026-08-27",
+      "added": "2026-12-01T03:34:47Z",
       "type": "official",
       "source": "Rep. Bill Foster and 71 House members",
       "title": "House members press USCIS over inaccurate and generic replies to congressional inquiries",
@@ -1611,6 +1660,7 @@
     {
       "id": "clinic-enforce",
       "date": "2026-08-26",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Plaintiffs ask the court to enforce the judgment",
@@ -1620,6 +1670,7 @@
     {
       "id": "clinic-vacated",
       "date": "2026-08-21",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court strikes down the 75-country immigrant visa pause",
@@ -1639,6 +1690,7 @@
     {
       "id": "pc-worksheet",
       "date": "2026-08-15",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 80666",
       "title": "Public charge worksheet made mandatory; interviews canceled for training",
@@ -1665,6 +1717,7 @@
     {
       "id": "uscis-rfe-policy-2026-08",
       "date": "2026-08-05",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS lets officers deny for missing evidence without asking first",
@@ -1698,6 +1751,7 @@
     {
       "id": "i130-field-office-move-2026-06",
       "date": "2026-06-30",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS moves most spouse petitions to field offices without notice",
@@ -1720,6 +1774,7 @@
     {
       "id": "cis-ombudsman-funding-2026-05",
       "date": "2026-05-12",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS tells the court the CIS Ombudsman runs on a reduced budget",
@@ -1757,6 +1812,7 @@
     {
       "id": "official-2026-05-06-representative-tran-raises-alarm-on-cong",
       "date": "2026-05-06",
+      "added": "2026-12-01T03:34:47Z",
       "type": "official",
       "source": "Rep. Derek Tran (CA-45)",
       "title": "Representative Tran raises alarm on congressional immigration casework delays",
@@ -1766,6 +1822,7 @@
     {
       "id": "i130-stall-2026-02",
       "date": "2026-02-15",
+      "added": "2026-12-02T15:58:27Z",
       "type": "community",
       "source": "Track My Visa; USCIS",
       "title": "USCIS nearly stops deciding I-130s for couples abroad",
@@ -1791,6 +1848,7 @@
     {
       "id": "uscis-staff-to-ice-2026-01",
       "date": "2026-01-23",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Valley News",
       "title": "USCIS moves staff to support ICE enforcement",
@@ -1800,6 +1858,7 @@
     {
       "id": "pause-announced",
       "date": "2026-01-14",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Department of State",
       "title": "State Department announces a 75-country immigrant visa pause",
@@ -1809,6 +1868,7 @@
     {
       "id": "proclamation-10998-2026-01",
       "date": "2026-01-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "Travel ban grows to 39 countries and drops the spouse exception",
@@ -1834,6 +1894,7 @@
     {
       "id": "uscis-hold-expanded-2026-01",
       "date": "2026-01-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS extends its case hold to the added travel-ban countries",
@@ -1852,6 +1913,7 @@
     {
       "id": "uscis-hold-19-countries-2025-12",
       "date": "2025-12-02",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS holds pending cases for nationals of 19 travel-ban countries",
@@ -1870,6 +1932,7 @@
     {
       "id": "uscis-family-interviews-2025-08",
       "date": "2025-08-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS sets when family petitions need an interview",
@@ -1892,6 +1955,7 @@
     {
       "id": "state-rif-2025-07",
       "date": "2025-07-11",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Associated Press",
       "title": "State Department lays off about 1,350 staff, including more than 100 in Consular Affairs",
@@ -1911,6 +1975,7 @@
     {
       "id": "proclamation-10949-2025-06",
       "date": "2025-06-04",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "Travel ban on 19 countries (Proclamation 10949)",
@@ -1933,6 +1998,7 @@
     {
       "id": "cis-ombudsman-stoppage-2025-03",
       "date": "2025-03-21",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS stops the work of the CIS Ombudsman",
@@ -1962,6 +2028,7 @@
     {
       "id": "uscis-probationary-firings-2025-02",
       "date": "2025-02-14",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Bailey Immigration",
       "title": "DHS fires about 50 USCIS probationary employees",
@@ -1981,6 +2048,7 @@
     {
       "id": "hiring-freeze-2025-01",
       "date": "2025-01-20",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "President freezes federal civilian hiring",
