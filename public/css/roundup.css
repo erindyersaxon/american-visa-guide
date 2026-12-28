@@ -14,6 +14,16 @@
   .roundup .roundup-dates li { grid-template-columns: 1fr; }
 }
 
+/* How the guide grew: the number reads first, its label under it */
+.roundup .roundup-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; margin: 32px 0 16px; max-width: 760px; }
+.roundup .roundup-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; border-top: 1px solid var(--color-border-mid); padding-top: 16px; }
+.roundup .roundup-stats dt { font-weight: 400; color: var(--color-ink); }
+.roundup .roundup-stats dd { margin: 0 0 4px; font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--color-brand-blue); }
+:root body #main-content.roundup .roundup-signoff { font-size: 20px; font-weight: 700; color: var(--color-ink); }
+@media (max-width: 600px) {
+  .roundup .roundup-stats { grid-template-columns: 1fr; }
+}
+
 /* Download and Copy credit, under each chart */
 :root body #main-content.roundup .roundup-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 8px 0 0; font-size: 16px; max-width: none; }
 .roundup .roundup-share a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -245,3 +245,21 @@ test('the charts claim no more than their data shows', () => {
   assert.match(words('visas', data).title, /than a year before/);
   assert.doesNotMatch(page, /Every step is dated|If you made it to the US this year/);
 });
+test('the guide section says how it grew, with dated figures', () => {
+  const s = section(page, 'guide-year'); const t = text(s);
+  for (const v of ['Google Docs', 'spreadsheet', 'by hand', 'May 2026', 'As of 28 December 2026']) assert.ok(t.includes(v), v);
+  const stat = (n) => Number(s.match(new RegExp(`data-stat="${n}">([\\d,]+)<`))[1].replace(',', ''));
+  // From the live tracker (/api/data) on 28 December 2026.
+  assert.equal(stat('members'), 302);
+  assert.ok(text(read('public/data/methodology.html')).includes(`${stat('moved')} of the `));
+  // Both keep growing, so the dated figures may fall behind but never run ahead.
+  assert.ok(stat('pages') > 0 && stat('pages') <= (read('public/sitemap.xml').match(/<loc>/g) || []).length);
+  assert.ok(stat('corrections') > 0 && stat('corrections') <= (read('public/about/corrections.html').match(/What the site said/g) || []).length);
+});
+test('the page closes with thanks and a happy New Year', () => {
+  const t = text(section(page, 'thanks'));
+  assert.match(t, /Thank you/); assert.match(t, /timeline/); assert.match(t, /feedback/); assert.match(t, /Happy New Year/);
+  assert.ok(page.indexOf('id="thanks"') > page.indexOf('id="guide-year"'));
+  assert.ok(page.indexOf('id="guide-year"') > page.indexOf('id="next"'));
+  assert.ok(page.indexOf('id="thanks"') < page.indexOf('id="notes"'));
+});
