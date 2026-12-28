@@ -447,11 +447,6 @@
      line without a marker. */
   const NUMBERED = /^(\d+): (.+)$/;
 
-  // Keeps a form name such as I-130 on one line.
-  function keepForms(text) {
-    return text.replace(/\b[A-Z]{1,3}-\d+[A-Z]?s?\b/g, '<span class="snav-form">$&</span>');
-  }
-
   function listHTML(section, here) {
     return section.groups.map(function (group) {
       const stops = group.route
@@ -461,7 +456,7 @@
       const first = stops[0];
       const last = stops[stops.length - 1];
       const items = group.links.map(function (link, i) {
-        if (link.group) return '<li class="snav-group">' + keepForms(link.group) + '</li>';
+        if (link.group) return '<li class="snav-group">' + link.group + '</li>';
         const isCurrent = clean(link.href) === here;
         const current = isCurrent ? ' aria-current="page"' : '';
         const classes = [];
@@ -479,10 +474,10 @@
           classes.push('snav-online');
         }
         const cls = classes.length ? ' class="' + classes.join(' ') + '"' : '';
-        return '<li' + cls + '><a href="' + link.href + '"' + current + '>' + keepForms(text) + '</a></li>';
+        return '<li' + cls + '><a href="' + link.href + '"' + current + '>' + text + '</a></li>';
       }).join('');
       const heading = group.heading
-        ? '<p class="snav-heading">' + keepForms(group.heading) + '</p>'
+        ? '<p class="snav-heading">' + group.heading + '</p>'
         : '';
       const listCls = group.route ? 'snav-list snav-route' : 'snav-list';
       return heading + '<ul class="' + listCls + '" role="list">' + items + '</ul>';

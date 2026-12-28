@@ -44,6 +44,8 @@ export async function drawnBox(page, site, path) {
     ['id', 'tabindex', 'aria-labelledby'].forEach((a) => el.removeAttribute(a));
     el.setAttribute('aria-label', 'On this page');
     el.querySelector('.otp__hd').removeAttribute('id');
+    // nav.js marks form names when a page opens, so they are saved as plain text.
+    el.querySelectorAll('avg-form').forEach((form) => form.replaceWith(form.textContent));
     return el.outerHTML.replace(/<(li|\/ol)>/g, '\n<$1>');
   });
 }

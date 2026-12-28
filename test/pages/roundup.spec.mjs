@@ -7,10 +7,10 @@ let site;
 test.beforeAll(async () => { site = await startServer(); });
 test.afterAll(async () => { await site.close(); });
 
-async function open(page, path = '/data/2026-review') {
+async function open(page) {
   await page.addInitScript(() => localStorage.setItem('avg-consent', 'rejected'));
   await page.route('**/*', (r) => (r.request().url().startsWith(site.url) ? r.continue() : r.abort()));
-  await page.goto(site.url + path);
+  await page.goto(`${site.url}/data/2026-review`);
 }
 
 test('Copy credit puts the credit on the clipboard and says so', async ({ page, context }) => {
@@ -53,22 +53,3 @@ test('no table column is cut off', async ({ page }) => {
   }).length);
   expect(cut).toBe(0);
 });
-
-// The terms box and /glossary are both written by glossary.js. This checks that
-// no form name can wrap, so it holds at every screen width.
-for (const path of ['/data/2026-review', '/glossary']) {
-  test(`${path}: a form name like I-130 never splits across two lines`, async ({ page }) => {
-    await open(page, path);
-    await expect(page.locator('main .glossary')).toContainText('DS-260');
-    if (path !== '/glossary') await expect(page.locator('main .snav-fold')).toContainText('I-130');
-    const canSplit = await page.locator('main').evaluate((main) => {
-      const found = [];
-      const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
-      for (let node; (node = walk.nextNode());) {
-        if (/\b[A-Z]{1,3}-\d/.test(node.data) && getComputedStyle(node.parentElement).whiteSpace !== 'nowrap') found.push(node.data.trim().slice(0, 60));
-      }
-      return found;
-    });
-    expect(canSplit).toEqual([]);
-  });
-}

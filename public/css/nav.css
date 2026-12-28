@@ -27,6 +27,9 @@ html {
   scroll-padding-top: 5rem; /* anchors land below the 64px sticky nav (WCAG 2.4.11) */
 }
 
+/* A form name such as I-130 stays on one line. nav.js adds the element. */
+avg-form { white-space: nowrap; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after {

@@ -24,15 +24,12 @@ const linked = (s) => s
   .replace('Track My Visa (trackmyvisa.com)', out('https://trackmyvisa.com/', 'Track My Visa'))
   .replace('read by American Visa Guide', 'read by me');
 
-// Keeps a form name such as I-130 on one line, in text only, never in an attribute.
-const keepForms = (html) => html.replace(/>[^<]+/g, (t) => t.replace(/\b[A-Z]{1,3}-\d+[A-Z]?s?\b/g, '<span class="nowrap">$&</span>'));
-
 function figureHtml(name, data, images) {
   const w = words(name, data);
-  return keepForms(`<figcaption>${w.caption}</figcaption>
+  return `<figcaption>${w.caption}</figcaption>
 ${chart(name, data)}
 <p class="roundup-src"><span class="roundup-kind">${data[name].label}.</span> ${linked(w.source)} As of ${longDate(data[name].as_of)}.</p>
-<p class="roundup-share"><a href="${images[name].file}" download>Download image<span class="sr-only">: ${NAMES[name]}</span></a> <button type="button" class="roundup-copy" data-credit="${CREDIT}" hidden>Copy credit<span class="sr-only">: ${NAMES[name]}</span></button> <span class="roundup-status" role="status"></span></p>`);
+<p class="roundup-share"><a href="${images[name].file}" download>Download image<span class="sr-only">: ${NAMES[name]}</span></a> <button type="button" class="roundup-copy" data-credit="${CREDIT}" hidden>Copy credit<span class="sr-only">: ${NAMES[name]}</span></button> <span class="roundup-status" role="status"></span></p>`;
 }
 
 // The link preview, and the license details search engines read for each image.
