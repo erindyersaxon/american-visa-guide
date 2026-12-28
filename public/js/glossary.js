@@ -103,6 +103,7 @@
     .glossary__term { font-weight:700; color:#0f172a; }
     .glossary__full { display:block; font-weight:600; color:#475569; }
     .glossary__body { margin:0; color:#0f172a; }
+    .glossary__form { white-space:nowrap; }
     .glossary a { color:#1e293b; font-weight:600; }
     .glossary__more { padding:0.6rem 1.1rem; margin:0; border-top:1px solid #e2e8f0; }
     abbr.gl-abbr { text-decoration:underline dotted; text-underline-offset:2px; cursor:help; }
@@ -156,12 +157,15 @@
     return 'term-' + t.term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
 
+  // Keeps a form name such as DS-260 on one line.
+  const keepForms = s => s.replace(/\b[A-Z]{1,3}-\d+[A-Z]?s?\b/g, '<span class="glossary__form">$&</span>');
+
   function row(t, withId) {
-    const full = t.full ? `<span class="glossary__full">${t.full}</span>` : '';
+    const full = t.full ? `<span class="glossary__full">${keepForms(t.full)}</span>` : '';
     const link = (t.link ? ` <a href="${t.link}">More</a>` : '') +
       (t.official ? ` <a href="${t.official}" target="_blank" rel="noopener noreferrer">DHS definition</a>` : '');
     const id = withId ? ` id="${slug(t)}"` : '';
-    return `<li class="glossary__row"${id}><div class="glossary__term">${t.term}${full}</div><p class="glossary__body">${t.def}${link}</p></li>`;
+    return `<li class="glossary__row"${id}><div class="glossary__term">${keepForms(t.term)}${full}</div><p class="glossary__body">${keepForms(t.def)}${link}</p></li>`;
   }
 
   function termsOnPage(root) {

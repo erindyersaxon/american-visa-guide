@@ -7,10 +7,10 @@ let site;
 test.beforeAll(async () => { site = await startServer(); });
 test.afterAll(async () => { await site.close(); });
 
-async function open(page) {
+async function open(page, path = '/data/2026-review') {
   await page.addInitScript(() => localStorage.setItem('avg-consent', 'rejected'));
   await page.route('**/*', (r) => (r.request().url().startsWith(site.url) ? r.continue() : r.abort()));
-  await page.goto(`${site.url}/data/2026-review`);
+  await page.goto(site.url + path);
 }
 
 test('Copy credit puts the credit on the clipboard and says so', async ({ page, context }) => {
@@ -54,26 +54,22 @@ test('no table column is cut off', async ({ page }) => {
   expect(cut).toBe(0);
 });
 
-// The "Terms on this page" box is written by glossary.js for the whole site, so it is left out.
-test('a form name like I-130 never splits across two lines', async ({ page }) => {
-  await open(page);
-  const split = [];
-  for (const width of [320, 344, 360, 375, 390, 412, 430, 768, 1366]) {
-    await page.setViewportSize({ width, height: 812 });
-    split.push(...await page.locator('main').evaluate((main, w) => {
+// The terms box and /glossary are both written by glossary.js. This checks that
+// no form name can wrap, so it holds at every screen width. The section menu
+// (.snav-fold) is the site's own and is left out.
+for (const path of ['/data/2026-review', '/glossary']) {
+  test(`${path}: a form name like I-130 never splits across two lines`, async ({ page }) => {
+    await open(page, path);
+    await expect(page.locator('main .glossary')).toContainText('DS-260');
+    const canSplit = await page.locator('main').evaluate((main) => {
       const found = [];
       const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT);
       for (let node; (node = walk.nextNode());) {
-        if (node.parentElement.closest('.glossary')) continue;
-        for (const m of node.data.matchAll(/\b[A-Z]{1,2}-\d+s?/g)) {
-          const range = document.createRange();
-          range.setStart(node, m.index);
-          range.setEnd(node, m.index + m[0].length);
-          if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) found.push(`${w}: ${node.data.trim().slice(0, 60)}`);
-        }
+        if (node.parentElement.closest('.snav-fold')) continue;
+        if (/\b[A-Z]{1,3}-\d/.test(node.data) && getComputedStyle(node.parentElement).whiteSpace !== 'nowrap') found.push(node.data.trim().slice(0, 60));
       }
       return found;
-    }, width));
-  }
-  expect(split).toEqual([]);
-});
+    });
+    expect(canSplit).toEqual([]);
+  });
+}
