@@ -267,5 +267,5 @@ test('the page closes with thanks and a happy New Year', () => {
   assert.ok(page.indexOf('id="thanks"') < page.indexOf('id="notes"'));
 });
 test('the headline is the one Erin chose', () => {
-  assert.match(page, /<h1>2026: The year that immigration came to a near halt<\/h1>/);
+  assert.match(page, /<h1>2026: The year that consular processing for families came to a near halt<\/h1>/);
 });
