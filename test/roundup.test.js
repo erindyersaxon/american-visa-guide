@@ -280,6 +280,6 @@ test('the escalation comparison matches the escalations page and claims no time 
   assert.ok(t.includes(`${uscis} months`), uscis);
   for (const v of ['24 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
   // The link to the detail comes straight after the table, before the cautions.
-  const link = plan.indexOf('<a href="/data/escalations">I-130 escalations and outcomes</a>');
+  const link = plan.indexOf('<a href="/data/escalations"><span class="nowrap">I-130</span> escalations and outcomes</a>');
   assert.ok(link > plan.indexOf('</table>') && link < plan.indexOf('Only approvals are here'));
 });
