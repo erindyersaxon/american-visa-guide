@@ -14,10 +14,18 @@ const csv = (p) => {
 };
 const snapshot = (p) => JSON.parse(read(p).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
 
-let data, CHARTS, chart, words;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const figure = (html, name) => html.match(new RegExp(`<figure[^>]*id="chart-${name}"[\\s\\S]*?</figure>`))[0];
+const section = (html, id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))[0];
+
+let data, page, CHARTS, chart, words, fillPage;
 test.before(async () => {
   data = JSON.parse(read('data/roundup-2026.json'));
+  page = read('public/data/2026-review.html');
   ({ CHARTS, chart, words } = await import('../scripts/roundup/charts.mjs'));
+  ({ fillPage } = await import('../scripts/roundup/fill-page.mjs'));
 });
 
 test('the approvals match the collected USCIS file', () => {
@@ -86,4 +94,53 @@ test('each chart describes itself to screen readers with its figures', () => {
   assert.match(label('visas'), /16,663[\s\S]*372/);
   assert.match(label('london'), /24 on 29 May/);
   assert.match(label('greencards'), /40 days[\s\S]*18 days/);
+});
+
+test('the page holds the charts the data file makes', () => {
+  assert.equal(fillPage(page, data), page, 'run npm run build:roundup');
+  for (const name of CHARTS) assert.match(page, new RegExp(`<figure[^>]*id="chart-${name}"`));
+});
+test('each chart says where its figures come from, beside it', () => {
+  for (const name of CHARTS) {
+    const fig = figure(page, name);
+    assert.ok(fig.includes(data[name].label), name);
+    assert.ok(text(fig).includes(longDate(data[name].as_of)), `${name}: as-of date`);
+  }
+});
+test('readers can find the page', () => {
+  assert.match(read('public/data.html'), /href="\/data\/2026-review"/);
+  assert.match(read('public/2026-timeline.html'), /href="\/data\/2026-review"/);
+  assert.match(page, /href="\/2026-timeline"/);
+  assert.match(read('public/llms.txt'), /\/data\/2026-review/);
+  assert.match(read('public/sitemap.xml'), /<loc>https:\/\/www\.americanvisaguide\.com\/data\/2026-review<\/loc>/);
+});
+test('the text uses the same figures as the charts', () => {
+  const n = (v) => v.toLocaleString('en-US');
+  const has = (id, list) => { const t = text(section(page, id)); for (const v of list) assert.ok(t.includes(v), `${id}: ${v}`); };
+  const { y2025: a, y2026: b } = data.approvals.queue, last = data.approvals.quarters.at(-1);
+  const down = (x, y) => Math.round(100 * (1 - y / x));
+  const denied = (q, approved) => (100 * (q.decided - approved) / q.decided).toFixed(1) + '%';
+  has('uscis', [n(last.y2025), n(last.y2026), n(a.pending), n(b.pending), n(a.decided), n(b.decided),
+    `${down(last.y2025, last.y2026)}% fewer`, `${down(a.received, b.received)}% fewer`, `${down(a.decided, b.decided)}% fewer`,
+    `only ${Math.round(100 * (b.pending / a.pending - 1))}% more`, denied(a, last.y2025), denied(b, last.y2026), 'about 10 months', 'about 28 months']);
+  has('pause', ['About 44,000']);
+  has('london', ['146 days']);
+  has('better', [`${data.greencards.since.days} days`, `${data.greencards.before.days} days`]);
+});
+test('the planning range is the one on /data/how-long', () => {
+  const range = (html) => html.match(/(\d+)(?:–| to )(\d+) months/).slice(1);
+  assert.deepEqual(range(section(page, 'plan')), range(read('public/data/how-long.html')));
+});
+test('every link to this site from the page lands on a page and, if named, a spot on it', () => {
+  const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+  for (const [, href] of main.matchAll(/href="(\/[^"]*|#[^"]*)"/g)) {
+    const [url, id] = href.split('#');
+    const file = url === '' ? 'data/2026-review.html' : url === '/' ? 'index.html' : /\.\w+$/.test(url) ? url : `${url}.html`;
+    assert.ok(fs.existsSync(path.join(ROOT, 'public', file)), href);
+    if (id) assert.match(read(`public/${file}`), new RegExp(`id="${id}"`), href);
+  }
+});
+test('the timeline says what its colors mean', () => {
+  const html = chart('timeline', data);
+  for (const who of ['USCIS and State Department', 'London', 'Good news']) assert.match(html, new RegExp(`rd-key__item[^\\n]*?<span>${who}</span>`));
 });

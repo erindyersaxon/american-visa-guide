@@ -57,7 +57,7 @@ export function words(name, data) {
 const bar = (label, value, max, kind, { mark = false, unit = '' } = {}) =>
   `<div class="rd-row"><span class="rd-row__label">${label}</span><span class="rd-row__track"><i class="rd-bar rd-bar--${kind}" style="--w:${pct(100 * value / max)}"></i><span class="rd-row__n${mark ? ' rd-row__n--mark' : ''}">${n(value)}${unit}</span></span></div>`;
 const years = ([a, b], max, mark) => bar('2025', a, max, 'before') + bar('2026', b, max, 'now', { mark });
-const heading = (s) => `<p class="rd-h">${s}</p>`;
+const heading = (s) => `<div class="rd-h">${s}</div>`;
 
 // Two drawings of one chart: CSS shows the one that fits, so the text stays readable.
 function londonSvg(d, gap, { W, H, bar: bw, size, big, short }) {
@@ -81,8 +81,9 @@ const DRAW = {
   timeline: (d) => ({
     plot: `<div class="rd-months">${MONTHS.map((m) => `<span>${m[0]}<em>${m.slice(1, 3)}</em></span>`).join('')}</div>` + d.bars.map((b) => {
       const from = 100 * share(b.from), to = b.to ? 100 * share(b.to) : 100;
-      return `<div class="rd-lane"><p class="rd-lane__name"><b>${b.text}</b> <span>${b.when}</span></p><div class="rd-lane__track"><i class="rd-bar rd-bar--${b.kind}${b.to ? '' : ' rd-bar--on'}" style="--x:${pct(from)};--w:${pct(to - from)}"></i></div></div>`;
+      return `<div class="rd-lane"><div class="rd-lane__name"><b>${b.text}</b> <span>${b.when}</span></div><div class="rd-lane__track"><i class="rd-bar rd-bar--${b.kind}${b.to ? '' : ' rd-bar--on'}" style="--x:${pct(from)};--w:${pct(to - from)}"></i></div></div>`;
     }).join(''),
+    under: `<div class="rd-key rd-key--row">${[['', 'USCIS and State Department'], [' rd-sw--london', 'London'], [' rd-sw--better', 'Good news']].map(([cls, who]) => `<div class="rd-key__item"><i class="rd-sw${cls}"></i><span>${who}</span></div>`).join('')}</div>`,
   }),
   approvals: (d) => {
     const max = Math.max(...d.quarters.flatMap((q) => [q.y2025, q.y2026]));
@@ -90,10 +91,10 @@ const DRAW = {
   },
   pause: (d, f) => {
     const kind = (i) => (i < f.approved100 ? '' : i < f.approved100 + f.again100 ? ' rd-sq--again' : ' rd-sq--wait');
-    const key = (cls, count, text) => `<li><i class="rd-sw${cls}"></i><span><b>${count}</b> ${text}</span></li>`;
+    const key = (cls, count, text) => `<div class="rd-key__item"><i class="rd-sw${cls}"></i><span><b>${count}</b> ${text}</span></div>`;
     return {
       plot: `<div class="rd-grid">${Array.from({ length: 100 }, (_, i) => `<i class="rd-sq${kind(i)}"></i>`).join('')}</div>`,
-      under: `<ul class="rd-key">${key('', n(d.approved), 'approved for issuance')}${key(' rd-sw--again', n(d.refused_again), 'refused again')}${key(' rd-sw--wait', `About ${n(f.waiting)}`, 'still waiting')}</ul>`,
+      under: `<div class="rd-key">${key('', n(d.approved), 'approved for issuance')}${key(' rd-sw--again', n(d.refused_again), 'refused again')}${key(' rd-sw--wait', `About ${n(f.waiting)}`, 'still waiting')}</div>`,
     };
   },
   visas: (d, f) => {

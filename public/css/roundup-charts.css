@@ -1,17 +1,16 @@
 /* Charts for the 2026 roundup: /data/2026-review and its share images.
    scripts/roundup/charts.mjs writes the markup. A change here means the
    images must be made again: npm run build:roundup-images.
-   Sizes are variables so the images can use larger ones. */
+   Sizes are variables so the images can use larger ones. Load tokens.css first. */
 .rd {
   --rd-text: 16px; --rd-bar: 24px; --rd-lane: 20px; --rd-gap: 8px; --rd-value: 72px;
   --rd-1: var(--chart-1, #257de0); --rd-2: var(--chart-2, #ea6d2e); --rd-3: var(--chart-3, #00a584); --rd-4: var(--chart-4, #c48600); --rd-n: var(--chart-neutral, #6b7280);
-  --rd-ink: var(--color-ink, #1c1f23); --rd-muted: var(--color-ink-muted, #4d5560); --rd-line: var(--color-border-mid, #c7cfda); --rd-mark: var(--color-mark, #991b1b);
-  --rd-stripes: repeating-linear-gradient(45deg, var(--rd-4) 0 3px, #fff 3px 6px);
+  --rd-ink: var(--color-ink); --rd-muted: var(--color-ink-muted); --rd-line: var(--color-border-mid); --rd-mark: var(--color-mark);
+  --rd-stripes: repeating-linear-gradient(45deg, var(--rd-4) 0 3px, var(--color-card) 3px 6px);
   container-type: inline-size; color: var(--rd-ink); font-size: var(--rd-text); line-height: 1.35;
 }
-.rd p, .rd ul { margin: 0; padding: 0; font-size: inherit; line-height: inherit; max-width: none; }
-.rd .rd-h { font-weight: 700; margin: 12px 0 8px; }
-.rd .rd-h:first-child { margin-top: 0; }
+.rd-h { font-weight: 700; margin: 12px 0 8px; }
+.rd-h:first-child { margin-top: 0; }
 
 /* Bars. The track leaves room at the end for the longest bar's figure. */
 .rd-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 8px; }
@@ -41,17 +40,20 @@
 .rd-sq, .rd-sw { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--rd-1); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .rd-sq--again, .rd-sw--again { background: var(--rd-n); }
 .rd-sq--wait, .rd-sw--wait { background: var(--rd-stripes); box-shadow: inset 0 0 0 1.5px var(--rd-4); }
-.rd .rd-key { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
-.rd .rd-key li { display: flex; align-items: center; gap: 12px; margin: 0; }
+.rd-key { display: grid; gap: 8px; margin-top: 12px; }
+.rd-key__item { display: flex; align-items: center; gap: 12px; }
 .rd-sw { flex: none; width: 1.1em; }
+.rd-sw--london { background: var(--rd-2); }
+.rd-sw--better { background: var(--rd-3); }
+.rd-key--row { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
 /* London */
 .rd-svg { display: block; width: 100%; height: auto; font-family: inherit; }
 .rd-svg--wide { display: none; }
 .rd-svg__bar { fill: var(--rd-2); }
-.rd-svg__open { fill: #fff; stroke: var(--rd-2); stroke-width: 2.5; }
-.rd-svg__gap { fill: var(--color-warn-bg, #fbf5ec); }
-.rd-svg__base { stroke: var(--color-border-strong, #5f6874); stroke-width: 1.5; }
+.rd-svg__open { fill: var(--color-card); stroke: var(--rd-2); stroke-width: 2.5; }
+.rd-svg__gap { fill: var(--color-warn-bg); }
+.rd-svg__base { stroke: var(--color-border-strong); stroke-width: 1.5; }
 .rd-svg__n, .rd-svg__end { fill: var(--rd-ink); }
 .rd-svg__m { fill: var(--rd-muted); }
 .rd-svg__n, .rd-svg__m, .rd-svg__big { text-anchor: middle; }

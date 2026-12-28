@@ -1,0 +1,15 @@
+/* /data/2026-review, apart from its charts (roundup-charts.css). Kept separate
+   so a change here doesn't mean making the share images again. */
+.roundup .stage-content figure { margin: 40px 0; max-width: 760px; }
+.roundup figcaption { font-weight: 700; font-size: 18px; line-height: 1.4; margin: 0 0 20px; color: var(--color-ink); text-align: left; }
+:root body #main-content.roundup .roundup-src { font-size: 16px; line-height: 1.5; color: var(--color-ink-muted); margin: 12px 0 0; }
+.roundup-kind { font-weight: 700; color: var(--color-ink); }
+.roundup-range { margin: 0 0 20px; }
+:root body #main-content.roundup .roundup-range strong { display: block; font-size: 44px; line-height: 1.1; font-weight: 800; color: var(--color-brand-blue); margin-bottom: 8px; }
+.roundup .roundup-dates { list-style: none; padding: 0; }
+.roundup .roundup-dates li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 20px; padding: 12px 0; border-bottom: 1px solid var(--color-border-mid); }
+.roundup .roundup-dates time { font-weight: 700; }
+.roundup .roundup-when { color: var(--color-ink-muted); }
+@media (max-width: 600px) {
+  .roundup .roundup-dates li { grid-template-columns: 1fr; }
+}

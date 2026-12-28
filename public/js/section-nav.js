@@ -283,6 +283,7 @@
             { href: '/data', text: 'Data overview' },
             { href: '/data/dashboard', text: 'Every chart on one page' },
             { href: '/data/how-long', text: 'How long will it take?' },
+            { href: '/data/2026-review', text: '2026 roundup' },
           ],
         },
         {
