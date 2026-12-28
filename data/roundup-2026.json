@@ -3,8 +3,8 @@
   "timeline": {
     "title": "How the US family visa delays overlapped in 2026",
     "caption": "How the delays overlapped in 2026",
-    "label": "Members and official: State Department",
-    "source": "Also court filings, and Track My Visa (trackmyvisa.com) for I-130s. London and green card dates are member reports. An arrow means it continues into 2027.",
+    "label": "Official and member-reported",
+    "source": "State Department, court filings, and Track My Visa (trackmyvisa.com) for I-130s. London and green card dates are from members. An arrow means it continues into 2027.",
     "as_of": "2026-12-28",
     "alt": "Timeline of 2026. {bars}.",
     "bars": [
@@ -59,7 +59,7 @@
   "london": {
     "title": "US Embassy London went {gap} days between interview letter drops",
     "caption": "Interview letters members logged from each London drop in 2026",
-    "label": "Members",
+    "label": "Member-reported",
     "source": "{letters} letters in {drops} drops. The 7 December 2026 drop is outlined: {letters_in_gap_drop_note}.",
     "as_of": "2026-12-28",
     "alt": "Letters members logged from each London drop in 2026: {list}. Then no drop that I know of for {gap} days, until 7 December.",
@@ -82,7 +82,7 @@
   "greencards": {
     "title": "Since April 2026, half of members had a green card within {since} days of landing",
     "caption": "Median days from US entry to green card in hand",
-    "label": "Members",
+    "label": "Member-reported",
     "source": "{members} timelines members posted in the Track My Visa Discord (trackmyvisa.com), read by American Visa Guide. Every embassy. The newest figure may run low.",
     "as_of": "2026-12-12",
     "alt": "Median days from US entry to green card in hand: {before} days for {membersBefore} members who entered from June 2025 to March 2026, and {since} days for {membersSince} who entered from April to November 2026.",

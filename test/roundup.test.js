@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
@@ -20,12 +21,17 @@ const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').rep
 const figure = (html, name) => html.match(new RegExp(`<figure[^>]*id="chart-${name}"[\\s\\S]*?</figure>`))[0];
 const section = (html, id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s\\S]*?</section>`))[0];
 
-let data, page, CHARTS, chart, words, fillPage;
+const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
+
+let data, page, images, css, CHARTS, chart, words, fillPage, cardHtml, cardCss, fingerprint, nextVersion;
 test.before(async () => {
   data = JSON.parse(read('data/roundup-2026.json'));
   page = read('public/data/2026-review.html');
   ({ CHARTS, chart, words } = await import('../scripts/roundup/charts.mjs'));
   ({ fillPage } = await import('../scripts/roundup/fill-page.mjs'));
+  ({ cardHtml, cardCss, fingerprint, nextVersion } = await import('../scripts/roundup/make-images.mjs'));
+  css = cardCss();
+  images = JSON.parse(read('data/roundup-2026-images.json'));
 });
 
 test('the approvals match the collected USCIS file', () => {
@@ -143,4 +149,42 @@ test('every link to this site from the page lands on a page and, if named, a spo
 test('the timeline says what its colors mean', () => {
   const html = chart('timeline', data);
   for (const who of ['USCIS and State Department', 'London', 'Good news']) assert.match(html, new RegExp(`rd-key__item[^\\n]*?<span>${who}</span>`));
+});
+test('the images were made from the figures on the page', () => {
+  for (const name of [...CHARTS, 'preview'])
+    assert.equal(images[name].fingerprint, fingerprint(cardHtml(name, data), css), `${name}: run npm run build:roundup-images`);
+});
+test('each image names the site in its address, and is the file that was made', () => {
+  for (const name of [...CHARTS, 'preview']) {
+    const { file, version, width, height, sha256 } = images[name];
+    assert.equal(file, `/images/roundup-2026/americanvisaguide-com-2026-${name}-v${version}.png`);
+    const png = fs.readFileSync(path.join(ROOT, 'public', file));
+    assert.equal(sha(png), sha256);
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width, height]);
+    assert.deepEqual([width, height], name === 'preview' ? [1200, 630] : [1080, 1350]);
+    const info = png.toString('latin1');
+    for (const s of ['American Visa Guide', 'https://www.americanvisaguide.com/data/2026-review', 'CC BY 4.0']) assert.ok(info.includes(s), `${name}: ${s}`);
+  }
+});
+test('each image carries the credit at the top, under the chart and at the bottom', () => {
+  for (const name of CHARTS) {
+    const card = cardHtml(name, data);
+    assert.match(card, /<header>[\s\S]*American Visa Guide[\s\S]*<\/header>/);
+    assert.match(card.match(/<main>[\s\S]*<\/main>/)[0], /americanvisaguide\.com/);
+    assert.match(card.match(/<footer>[\s\S]*<\/footer>/)[0], /americanvisaguide\.com[\s\S]*CC BY 4\.0/);
+  }
+});
+test('each image says where its figures come from and their date', () => {
+  for (const name of CHARTS) {
+    const card = text(cardHtml(name, data));
+    assert.ok(card.includes(data[name].label), name);
+    assert.ok(card.includes(longDate(data[name].as_of)), name);
+  }
+});
+test('a published image that is remade gets a new address', () => {
+  const old = { version: 1, fingerprint: 'a' };
+  assert.equal(nextVersion(old, 'a', true), 1, 'nothing changed');
+  assert.equal(nextVersion(old, 'b', true), 2, 'changed after it was published');
+  assert.equal(nextVersion(old, 'b', false), 1, 'changed while still a draft');
+  assert.equal(nextVersion(undefined, 'a', false), 1);
 });

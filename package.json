@@ -16,6 +16,7 @@
     "build:checklists": "node scripts/fill-checklists.mjs",
     "build:lists": "node scripts/fill-lists.mjs",
     "build:roundup": "node scripts/roundup/fill-page.mjs",
+    "build:roundup-images": "node scripts/roundup/make-images.mjs",
     "build:contents": "node scripts/fill-contents.mjs",
     "build:workbook": "node scripts/build-workbook.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",

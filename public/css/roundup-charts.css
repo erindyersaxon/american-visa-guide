@@ -18,7 +18,7 @@
 .rd-row__label:empty + .rd-row__track { grid-column: 1 / -1; }
 .rd-row__label { color: var(--rd-muted); font-variant-numeric: tabular-nums; }
 .rd-row__track { display: flex; align-items: center; gap: 8px; padding-right: var(--rd-value); }
-.rd-row__n { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rd-row__n { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rd-row__n--mark { font-weight: 700; color: var(--rd-mark); }
 .rd-bar { display: block; flex: none; width: var(--w); height: var(--rd-bar); border-radius: 0 4px 4px 0; background: var(--rd-1); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 .rd-bar--before { background: var(--rd-n); }
