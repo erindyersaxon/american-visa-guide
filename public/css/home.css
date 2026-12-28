@@ -150,12 +150,7 @@
 :root body #main-content :is(.week-group__empty, .week-quiet) { margin: 0; color: var(--color-ink-soft); }
 .week-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; }
 .week-card__value, .week-card__label { display: inline; font-weight: 700; font-variant-numeric: tabular-nums; }
-.week-card__list { list-style: none; margin: 8px 0 0; padding: 0; font-size: var(--text-meta); line-height: 1.5; color: var(--color-ink-muted); }
-:root body #main-content .week-card__list li { display: flex; justify-content: space-between; gap: 8px; max-width: none; margin: 0; padding: 8px 0; border-bottom: 1px solid var(--color-border); }
-.week-card__list .wm-name { min-width: 0; color: var(--color-ink); }
-.week-card__list .wm-date { white-space: nowrap; flex-shrink: 0; }
-.week-card__list .wm-note { display: block; color: var(--color-ink-muted); }
-:root body #main-content .week-card__sublabel { margin: 12px 0 0; font-size: var(--text-meta); color: var(--color-ink-muted); }
+:root body #main-content .week-card__sublabel { margin: 8px 0 0; font-size: var(--text-meta); color: var(--color-ink-muted); }
 :root body #main-content .week-note { margin: 24px 0 0; font-size: var(--text-meta); color: var(--color-ink-muted); }
 .skel { display: inline-block; width: 1em; height: 1em; vertical-align: middle; background: var(--color-tint); border-radius: 4px; }
 
