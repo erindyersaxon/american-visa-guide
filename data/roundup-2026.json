@@ -4,7 +4,7 @@
     "title": "How the US family visa delays overlapped in 2026",
     "caption": "How the delays overlapped in 2026",
     "label": "Official and member-reported",
-    "source": "State Department, court filings, and Track My Visa (trackmyvisa.com) for I-130s. London and green card dates are from members. An arrow means it continues into 2027.",
+    "source": "State Department, court filings, and Track My Visa (trackmyvisa.com) for I-130s, which USCIS hasn’t confirmed. London and green cards: members. Arrows continue into 2027.",
     "as_of": "2026-12-28",
     "alt": "Timeline of 2026. {bars}.",
     "bars": [
@@ -14,7 +14,7 @@
       { "text": "Public charge worksheet required", "when": "from 15 August 2026", "from": "2026-08-15", "to": null, "kind": "official" },
       { "text": "No London interview letter drops", "when": "14 July to 7 December 2026", "from": "2026-07-14", "to": "2026-12-07", "kind": "london" },
       { "text": "London cancels and rebooks", "when": "late August to November 2026", "from": "2026-08-26", "to": "2026-11-16", "kind": "london" },
-      { "text": "Faster green cards after entry", "when": "from April 2026", "from": "2026-04-01", "to": null, "kind": "better" }
+      { "text": "Faster green cards after entry", "when": "April to November 2026", "from": "2026-04-01", "to": "2026-11-30", "kind": "better" }
     ]
   },
   "approvals": {
@@ -38,7 +38,7 @@
     "title": "{waiting100} of every 100 visa pause refusals still waited for a new decision",
     "caption": "About {refused} refusals under the 75-country pause. Each square is 1 in 100",
     "label": "Official: State Department",
-    "source": "Reports to the court, CLINIC v. Rubio, ECF 147-1 and 168. Worldwide. “Waiting” is my subtraction. “Refused” includes missing documents.",
+    "source": "Reports to the court, CLINIC v. Rubio, ECF 147-1 and 168. Worldwide. {refused} is as of 3 December 2026. “Waiting” is my subtraction. “Refused again” includes missing documents.",
     "as_of": "2026-12-20",
     "alt": "Of every 100 pause refusals, {approved100} were approved for issuance, {again100} were refused again and {waiting100} were still waiting.",
     "refused": 44274,
@@ -47,7 +47,7 @@
     "refused_again": 2678
   },
   "visas": {
-    "title": "US family visas for 75 countries fell {pauseDrop}% in the first full month of the visa pause",
+    "title": "In the visa pause’s first full month, 75 countries got {pauseDrop}% fewer US family visas than a year before",
     "caption": "Family immigrant visas issued worldwide in February",
     "label": "Official: State Department",
     "source": "Monthly immigrant visa issuances. February 2026 was the latest month published when I last checked.",
@@ -80,10 +80,10 @@
     "letters_in_gap_drop_note": "two letters were reported, neither in the regular member queue"
   },
   "greencards": {
-    "title": "Since April 2026, half of members had a green card within {since} days of landing",
+    "title": "Since April 2026, half of members who reported a green card had it within {since} days of landing",
     "caption": "Median days from US entry to green card in hand",
     "label": "Member-reported",
-    "source": "{members} timelines members posted in the Track My Visa Discord (trackmyvisa.com), read by American Visa Guide. Every embassy. The newest figure may run low.",
+    "source": "{members} timelines members posted in the Track My Visa Discord (trackmyvisa.com), read by American Visa Guide. Every embassy. Most people post once the card arrives, so the newest figure may run low.",
     "as_of": "2026-12-12",
     "alt": "Median days from US entry to green card in hand: {before} days for {membersBefore} members who entered from June 2025 to March 2026, and {since} days for {membersSince} who entered from April to November 2026.",
     "before": { "days": 40, "members": 68 },

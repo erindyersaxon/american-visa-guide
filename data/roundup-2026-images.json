@@ -2,8 +2,8 @@
   "timeline": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-timeline-v1.png",
     "version": 1,
-    "fingerprint": "f3ab99979563c9993d6118e798352b35509bc48d5b9e830c64472206e3a0f2e3",
-    "sha256": "01199468bc9b3b4da77025c36cd63c978cc5e3e3d4d78adebb826fe64f2ed2f8",
+    "fingerprint": "19c2ba439d2d7532d629023cdf11bf396ea43ec5b6361cac6edf2cec619ce0bb",
+    "sha256": "571cda0495983881261eb4b90a9d5d3a345e11139d6d34ba71d3fa1ea6cb14a4",
     "width": 1080,
     "height": 1350
   },
@@ -18,16 +18,16 @@
   "pause": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-pause-v1.png",
     "version": 1,
-    "fingerprint": "22bb1c00590073c4fd5e1fe6fc35e31f2c0d860f959a5b9f1c798549c2a3e0d5",
-    "sha256": "e9874559de026791b6fc621c7237b70eddca231d25e7c501eccad061732a8f44",
+    "fingerprint": "62cf30dc2a9a01dc7443856f52fef12feaf345577d39a6c26a40693fb634bc8d",
+    "sha256": "0395ed16c9165a4460c925190784048a87cfd174f6c4f45f6531b1037e46f0f8",
     "width": 1080,
     "height": 1350
   },
   "visas": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-visas-v1.png",
     "version": 1,
-    "fingerprint": "d03f4a64a8a2faa1a6ae93e3e574d3a71a508358103bcf99b37e92eb2034800e",
-    "sha256": "70e899023edcbd574c8c2e2fe21cbc984645ae957e6494afeec476bfa4fd80a7",
+    "fingerprint": "62fcb71c18b472f35d76146cf55ba4d675e0c10ab3e72e495858a0de4b4be612",
+    "sha256": "bd30e1ae14058f39824638d5b24537dda7612fd361cea2e3eeb7b0bc70c689a2",
     "width": 1080,
     "height": 1350
   },
@@ -42,16 +42,16 @@
   "greencards": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-greencards-v1.png",
     "version": 1,
-    "fingerprint": "dae35c230fc1b2c92fc07a4ebd1a0ee15c1dc6b166bc538ff9e0a37110dd3f71",
-    "sha256": "d5858c476ee426582d4a6a03cf33a090163d6c28f50cf9a3db48e00a3e6858dc",
+    "fingerprint": "11b60d88d989b04b693e1bc215a68eb34c660289f75dd17194d07c14f4ba61f9",
+    "sha256": "b514a617b97f2032c32bc6512f70ad002322da97b01faf497e2eaf3be85d8403",
     "width": 1080,
     "height": 1350
   },
   "preview": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-preview-v1.png",
     "version": 1,
-    "fingerprint": "222871e4dbea617caaa207ffcb78de4b2145f7cfae65674ecbff103a635d8f28",
-    "sha256": "d62faac71c187987f6d33fb9347de901637bc33cc1ad3daa20373478aa632ac7",
+    "fingerprint": "91df28cefb103cd190c6abf88bfab7744d9b01a07c87850b9969823ba5965f76",
+    "sha256": "96b33646676957e1a7bdaeb244b39ec711c4caf4f2d42fb76a13a0d9e00f0235",
     "width": 1200,
     "height": 630
   }

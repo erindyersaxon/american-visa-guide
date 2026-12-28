@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { execFileSync } = require('node:child_process');
 const crypto = require('node:crypto');
 
 const ROOT = path.join(__dirname, '..');
@@ -23,13 +24,13 @@ const section = (html, id) => html.match(new RegExp(`<section[^>]*id="${id}"[\\s
 
 const sha = (b) => crypto.createHash('sha256').update(b).digest('hex');
 
-let data, page, images, css, CHARTS, chart, words, fillPage, cardHtml, cardCss, fingerprint, nextVersion;
+let data, page, images, css, CHARTS, chart, words, fillPage, cardHtml, cardCss, fingerprint, nextVersion, publishedRecord, changedInPlace;
 test.before(async () => {
   data = JSON.parse(read('data/roundup-2026.json'));
   page = read('public/data/2026-review.html');
   ({ CHARTS, chart, words } = await import('../scripts/roundup/charts.mjs'));
   ({ fillPage } = await import('../scripts/roundup/fill-page.mjs'));
-  ({ cardHtml, cardCss, fingerprint, nextVersion } = await import('../scripts/roundup/make-images.mjs'));
+  ({ cardHtml, cardCss, fingerprint, nextVersion, publishedRecord, changedInPlace } = await import('../scripts/roundup/make-images.mjs'));
   css = cardCss();
   images = JSON.parse(read('data/roundup-2026-images.json'));
 });
@@ -86,7 +87,7 @@ test('every chart names its source and date, and only a share image carries the 
 test('headlines take their figures from the data, so they change with it', () => {
   assert.match(words('approvals', data).title, /68% fewer/);
   assert.match(words('pause', data).title, /^83 of every 100/);
-  assert.match(words('visas', data).title, /fell 98%/);
+  assert.match(words('visas', data).title, /98% fewer/);
   assert.match(words('london', data).title, /146 days/);
   assert.match(words('greencards', data).title, /within 18 days/);
   const changed = structuredClone(data);
@@ -210,4 +211,37 @@ test('the page states the license to readers and to search engines', () => {
   assert.deepEqual(pics.map((p) => p.contentUrl), CHARTS.map((n) => `https://www.americanvisaguide.com${images[n].file}`));
   for (const tag of ['property="og:image"', 'name="twitter:image"'])
     assert.ok(page.includes(`<meta ${tag} content="https://www.americanvisaguide.com${images.preview.file}">`), tag);
+});
+// Browsers keep an image for a year, so a published file may never change in place.
+const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+test('no image on the live site was changed without a new address', (t) => {
+  let live;
+  try { live = publishedRecord(git); } catch (e) {
+    if (process.env.CI) throw e;
+    return t.skip('no origin/main here to compare with');
+  }
+  assert.deepEqual(changedInPlace(live, images), []);
+});
+test('a published image remade at its old address is caught', () => {
+  const live = { london: { file: '/a-v1.png', sha256: 'old' } };
+  assert.deepEqual(changedInPlace(live, { london: { file: '/a-v1.png', sha256: 'new' } }), ['london']);
+  assert.deepEqual(changedInPlace(live, { london: { file: '/a-v2.png', sha256: 'new' } }), []);
+  assert.deepEqual(changedInPlace(live, { london: { file: '/a-v1.png', sha256: 'old' } }), []);
+});
+test('not knowing what is published is an error, not a no', () => {
+  assert.throws(() => publishedRecord(() => { throw new Error('no such ref'); }), /no such ref/);
+  assert.deepEqual(publishedRecord(() => ''), {}, 'main has no images yet');
+});
+test('the checks on GitHub can see what is published', () => {
+  assert.match(read('.github/workflows/test.yml'), /git fetch [^\n]*origin main:refs\/remotes\/origin\/main/);
+});
+test('the charts claim no more than their data shows', () => {
+  const card = data.timeline.bars.find((b) => /green cards/.test(b.text));
+  assert.ok(card.to && card.to <= data.greencards.as_of, 'the green card bar ends with its data');
+  assert.match(words('timeline', data).source, /USCIS hasn’t confirmed/);
+  assert.match(words('greencards', data).source, /once the card arrives/);
+  assert.match(words('greencards', data).title, /reported a green card/);
+  assert.match(words('pause', data).source, /3 December 2026[\s\S]*“Refused again” includes/);
+  assert.match(words('visas', data).title, /than a year before/);
+  assert.doesNotMatch(page, /Every step is dated|If you made it to the US this year/);
 });

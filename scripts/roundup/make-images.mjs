@@ -147,9 +147,25 @@ function overruns() {
   return found;
 }
 
-const isPublished = (path) => {
-  try { execFileSync('git', ['cat-file', '-e', `origin/main:public${path}`], { cwd: file('.'), stdio: 'ignore' }); return true; } catch { return false; }
-};
+// The images on the live site, from origin/main. Throws if that can't be read:
+// guessing "not published" would let a new image replace one people have seen.
+export function publishedRecord(git) {
+  return git('ls-tree', 'origin/main', '--', RECORD) ? JSON.parse(git('show', `origin/main:${RECORD}`)) : {};
+}
+
+export function changedInPlace(live, now) {
+  return Object.keys(live).filter((name) => now[name]?.file === live[name].file && now[name].sha256 !== live[name].sha256);
+}
+
+function readPublished() {
+  const git = (...args) => execFileSync('git', args, { cwd: file('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    git('fetch', '--quiet', 'origin', 'main:refs/remotes/origin/main');
+    return publishedRecord(git);
+  } catch (e) {
+    throw new Error(`Can't tell which images are already published, so none was saved. Check the connection and try again.\n  ${e.message}`);
+  }
+}
 
 async function main() {
   const data = JSON.parse(readFileSync(file('data/roundup-2026.json'), 'utf8'));
@@ -163,6 +179,7 @@ async function main() {
     else todo.push({ name, html, print, old });
   }
   if (!todo.length) return;
+  const live = readPublished();
 
   const { chromium } = await import('@playwright/test');
   const font = readFileSync(file('public/fonts/rethink-sans-latin-wght-normal.woff2')).toString('base64');
@@ -183,7 +200,7 @@ async function main() {
       if (over.length) throw new Error(`${name}: text doesn't fit, so no image was saved\n  ${over.slice(0, 5).join('\n  ')}`);
       const title = words(name === 'preview' ? 'timeline' : name, data).title;
       const png = withDetails(await page.screenshot(), title);
-      const version = nextVersion(old, print, Boolean(old) && isPublished(old.file));
+      const version = nextVersion(old, print, live[name]?.file === old?.file);
       made.push({ name, png, entry: { file: `${DIR}/americanvisaguide-com-2026-${name}-v${version}.png`, version, fingerprint: print, sha256: sha256(png), ...size(name) } });
       await page.close();
     }
