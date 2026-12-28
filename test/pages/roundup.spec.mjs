@@ -1,0 +1,46 @@
+// The Copy credit buttons and download links on /data/2026-review.
+import { test, expect } from '@playwright/test';
+import { startServer } from './server.mjs';
+
+const CREDIT = 'Chart: American Visa Guide, https://www.americanvisaguide.com/data/2026-review (CC BY 4.0)';
+let site;
+test.beforeAll(async () => { site = await startServer(); });
+test.afterAll(async () => { await site.close(); });
+
+async function open(page) {
+  await page.addInitScript(() => localStorage.setItem('avg-consent', 'rejected'));
+  await page.route('**/*', (r) => (r.request().url().startsWith(site.url) ? r.continue() : r.abort()));
+  await page.goto(`${site.url}/data/2026-review`);
+}
+
+test('Copy credit puts the credit on the clipboard and says so', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: site.url });
+  await open(page);
+  const chart = page.locator('#chart-timeline');
+  await chart.getByRole('button', { name: /^Copy credit/ }).click();
+  await expect(chart.getByRole('status')).toHaveText('Credit copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(CREDIT);
+});
+
+test('if the browser refuses to copy, the credit is shown and selected', async ({ page }) => {
+  await page.addInitScript(() => { Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('no')) } }); });
+  await open(page);
+  const chart = page.locator('#chart-timeline');
+  await chart.getByRole('button', { name: /^Copy credit/ }).click();
+  await expect(chart.getByRole('status')).toContainText('Copy this credit');
+  await expect(chart.getByText(CREDIT)).toBeVisible();
+  expect(await page.evaluate(() => getSelection().toString())).toBe(CREDIT);
+});
+
+test('without JavaScript every chart and download still shows, and no dead button does', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.route('**/*', (r) => (r.request().url().startsWith(site.url) ? r.continue() : r.abort()));
+  await page.goto(`${site.url}/data/2026-review`);
+  await expect(page.locator('figure .rd-plot')).toHaveCount(6);
+  for (const plot of await page.locator('figure .rd-plot').all()) await expect(plot).toBeVisible();
+  for (const link of await page.locator('figure a[download]').all()) await expect(link).toBeVisible();
+  await expect(page.locator('figure a[download]')).toHaveCount(6);
+  await expect(page.locator('[data-credit]:visible')).toHaveCount(0);
+  await context.close();
+});

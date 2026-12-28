@@ -13,3 +13,13 @@
 @media (max-width: 600px) {
   .roundup .roundup-dates li { grid-template-columns: 1fr; }
 }
+
+/* Download and Copy credit, under each chart */
+:root body #main-content.roundup .roundup-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin: 8px 0 0; font-size: 16px; max-width: none; }
+.roundup .roundup-share a { display: inline-flex; align-items: center; min-height: 44px; }
+.roundup .roundup-copy { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: 6px; background: var(--color-card); color: var(--color-ink); cursor: pointer; }
+.roundup .roundup-copy[hidden] { display: none; }
+.roundup .roundup-copy:hover { border-color: var(--color-ink); }
+.roundup .roundup-copy:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+.roundup .roundup-status { overflow-wrap: anywhere; }
+@media print { .roundup .roundup-share { display: none !important; } }

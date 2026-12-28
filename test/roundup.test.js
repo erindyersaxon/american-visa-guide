@@ -103,7 +103,7 @@ test('each chart describes itself to screen readers with its figures', () => {
 });
 
 test('the page holds the charts the data file makes', () => {
-  assert.equal(fillPage(page, data), page, 'run npm run build:roundup');
+  assert.equal(fillPage(page, data, images), page, 'run npm run build:roundup');
   for (const name of CHARTS) assert.match(page, new RegExp(`<figure[^>]*id="chart-${name}"`));
 });
 test('each chart says where its figures come from, beside it', () => {
@@ -187,4 +187,27 @@ test('a published image that is remade gets a new address', () => {
   assert.equal(nextVersion(old, 'b', true), 2, 'changed after it was published');
   assert.equal(nextVersion(old, 'b', false), 1, 'changed while still a draft');
   assert.equal(nextVersion(undefined, 'a', false), 1);
+});
+const CREDIT = 'Chart: American Visa Guide, https://www.americanvisaguide.com/data/2026-review (CC BY 4.0)';
+test('each chart offers its image and its credit', () => {
+  for (const name of CHARTS) {
+    const fig = figure(page, name);
+    assert.match(fig, new RegExp(`<a[^>]*href="${images[name].file}"[^>]*\\bdownload\\b`), name);
+    assert.ok(fig.includes(`data-credit="${CREDIT}"`), name);
+  }
+});
+test('the page states the license to readers and to search engines', () => {
+  assert.match(section(page, 'share'), /<a href="https:\/\/creativecommons\.org\/licenses\/by\/4\.0\/" rel="license">/);
+  const ld = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const pics = ld['@graph'].filter((x) => x['@type'] === 'ImageObject');
+  assert.equal(pics.length, 6);
+  for (const p of pics) {
+    assert.equal(p.license, 'https://creativecommons.org/licenses/by/4.0/');
+    assert.equal(p.creditText, 'American Visa Guide');
+    assert.equal(p.creator.name, 'American Visa Guide');
+    assert.equal(p.acquireLicensePage, 'https://www.americanvisaguide.com/data/2026-review#share');
+  }
+  assert.deepEqual(pics.map((p) => p.contentUrl), CHARTS.map((n) => `https://www.americanvisaguide.com${images[n].file}`));
+  for (const tag of ['property="og:image"', 'name="twitter:image"'])
+    assert.ok(page.includes(`<meta ${tag} content="https://www.americanvisaguide.com${images.preview.file}">`), tag);
 });
