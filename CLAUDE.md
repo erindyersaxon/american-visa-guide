@@ -21,7 +21,7 @@ Read docs/style-guide.md before editing site copy. It is the authority on layout
 
 ## Privacy
 
-- Use "Erin" only. Never put member usernames or personal details on a public page, including in the page source. One exception, decided by Erin on 23 December 2026: the weekly lists on the homepage show usernames, as the privacy policy says. Don't flag or remove those.
+- Use "Erin" only. Never put member usernames or personal details on a public page, including in the page source. No exceptions: on 28 December 2026 Erin ended the one for the homepage weekly lists, which now show counts. `/api/data` is public too, so it carries counts only. Erin gets the names in the weekly London report.
 
 ## Git and deploy
 

@@ -75,9 +75,13 @@ const mention = (row) => `@${row.username_raw || 'unknown'}`
 
 // Rows whose `field` falls in the window, sorted by date then username, one
 // entry per username (a member can have duplicate rows).
+// A member who asks to be left off keeps their timeline: replace username_raw
+// with off-list-<row id>. The statistics still count the row; this report skips it.
+const OFF_LIST = /^off-list-\d+$/i
 const pick = (rows, field, w) => {
   const seen = new Set()
   return rows
+    .filter(r => !OFF_LIST.test(String(r.username_raw || '').trim()))
     .filter(r => inWindow(r[field], w))
     .map(r => ({ date: String(r[field]).slice(0, 10), who: mention(r) }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.who.localeCompare(b.who))

@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
   <link rel="stylesheet" href="/css/nav.css?v=20261226steady">
   <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202h">
-  <link rel="stylesheet" href="/css/home.css?v=20261223b">
+  <link rel="stylesheet" href="/css/home.css?v=20261228a">
   <script src="/js/nav.js?v=20261226survey" defer></script>
 
   <!-- Prefetch community data early so the "This Week in the Community" section can render -->
@@ -202,7 +202,7 @@
           <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Reached a milestone? Add your dates</a>
         </div>
         <p class="home-sec-lead" id="week-cta-text">Upcoming appointments and recent milestones that members reported to the community tracker.</p>
-        <noscript><p class="home-sec-lead">This list needs JavaScript, which isn&rsquo;t running in your browser. The latest member figures are written out, each with its date, on <a href="/data/wait-times">Wait times and calculator</a>, <a href="/data/interview-letters">Interview letters</a> and <a href="/data/interviews">Interviews and passports</a>.</p></noscript>
+        <noscript><p class="home-sec-lead">These counts need JavaScript, which isn&rsquo;t running in your browser. The latest member figures are written out, each with its date, on <a href="/data/wait-times">Wait times and calculator</a>, <a href="/data/interview-letters">Interview letters</a> and <a href="/data/interviews">Interviews and passports</a>.</p></noscript>
 
         <div class="week-group">
           <h3 class="week-group__label">Coming up · week of <span id="week-upcoming-label">…</span></h3>
@@ -211,21 +211,15 @@
             <div class="week-card" role="listitem">
               <div class="week-card__value" id="w-medicals"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Medicals</div>
-              <ul class="week-card__list" id="wl-medicals" aria-label="Members with a medical this week"></ul>
             </div>
             <div class="week-card" role="listitem">
               <div class="week-card__value" id="w-interviews"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Interviews</div>
-              <ul class="week-card__list" id="wl-interviews" aria-label="Members with an interview this week"></ul>
-              <div id="wl-interviews-next-wrap" hidden>
-                <p class="week-card__sublabel">Next week · <span id="week-next-label">…</span></p>
-                <ul class="week-card__list" id="wl-interviews-next" aria-label="Members with an interview next week"></ul>
-              </div>
+              <p class="week-card__sublabel" id="week-next" hidden><span id="week-next-count"></span> more the week after (<span id="week-next-label">…</span>)</p>
             </div>
             <div class="week-card" role="listitem">
               <div class="week-card__value" id="w-flights"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Flights</div>
-              <ul class="week-card__list" id="wl-flights" aria-label="Members with a flight this week"></ul>
             </div>
           </div>
         </div>
@@ -237,12 +231,10 @@
             <div class="week-card" role="listitem">
               <div class="week-card__value" id="w-dq"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">Documentarily qualified (DQ)</div>
-              <ul class="week-card__list" id="wl-dq" aria-label="Members documentarily qualified last week"></ul>
             </div>
             <div class="week-card" role="listitem">
               <div class="week-card__value" id="w-i130"><span class="skel" aria-hidden="true"></span></div>
               <div class="week-card__label">I-130 approvals</div>
-              <ul class="week-card__list" id="wl-i130" aria-label="Members with an I-130 approval last week"></ul>
             </div>
           </div>
         </div>
@@ -307,16 +299,10 @@
        head. FB is a frozen last-known snapshot in the same shape, shown only
        if /api/data is unreachable. */
     const FB = {
-      this_week: { upcoming_week_of:'2026-06-14', previous_week_of:'2026-06-07', interviews:[], medicals:[], flights:[], dqs:[], approved:[] },
+      this_week: { upcoming_week_of:'2026-06-14', previous_week_of:'2026-06-07', interviews:0, medicals:0, flights:0, dqs:0, approved:0 },
     };
 
     /* Helpers */
-    function fmtShort(s) {
-      if (!s) return '';
-      const d = new Date(s.length === 10 ? s + 'T00:00:00Z' : s);
-      return d.toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' });
-    }
-    function set(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
     function txt(id, t)    { const el = document.getElementById(id); if (el) el.textContent = t; }
 
     /* Sunday ISO -> "Jun 14–20" (or "Jun 28 – Jul 4" across a month boundary) */
@@ -335,44 +321,35 @@
       if (previousISO) txt('week-previous-label', fmtWeekRange(previousISO));
     }
 
-    /* Two-window community widget: each card shows its count plus the members
-       (name + date) who reached that milestone this week. */
+    /* Two-window community widget: each card shows how many members reached
+       that milestone. Counts only: the feed carries no usernames or dates. */
     function renderWeek(tw) {
       if (!tw) return;
       setWeekLabels(tw.upcoming_week_of, tw.previous_week_of);
-      const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const cards = [
-        ['w-medicals',   'wl-medicals',   tw.medicals],
-        ['w-interviews', 'wl-interviews', tw.interviews],
-        ['w-flights',    'wl-flights',    tw.flights],
-        ['w-dq',         'wl-dq',         tw.dqs],
-        ['w-i130',       'wl-i130',       tw.approved],
+        ['w-medicals',   tw.medicals,   'Medical'],
+        ['w-interviews', tw.interviews, 'Interview'],
+        ['w-flights',    tw.flights,    'Flight'],
+        ['w-dq',         tw.dqs,        'Documentarily qualified (DQ)'],
+        ['w-i130',       tw.approved,   'I-130 approval'],
       ];
-      const sorted = raw => (raw || []).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
-      const items = list => list.map(m =>
-        `<li><span class="wm-name">${esc(m.name)}${m.note ? `<span class="wm-note">${esc(m.note)}</span>` : ''}</span><span class="wm-date">${fmtShort(m.date)}</span></li>`
-      ).join('');
-      /* Interviews card also lists the following week, so short-notice
-         reschedules show before their week starts. Hidden when empty. */
-      const next = sorted(tw.interviews_next);
-      const wrap = document.getElementById('wl-interviews-next-wrap');
-      if (wrap) {
-        wrap.hidden = !next.length;
-        if (tw.next_week_of) txt('week-next-label', fmtWeekRange(tw.next_week_of));
-        set('wl-interviews-next', items(next));
-      }
+      /* The interviews card also counts the following week, so short-notice
+         reschedules show before their week starts. Hidden when none. */
+      const next = Number(tw.interviews_next) || 0;
+      document.getElementById('week-next').hidden = !next;
+      txt('week-next-count', String(next));
+      if (tw.next_week_of) txt('week-next-label', fmtWeekRange(tw.next_week_of));
 
       /* Only show milestones that happened: a card with nothing in it is
          hidden, and a group with nothing in it says so in one line. */
       let shown = 0;
-      for (const [countId, listId, raw] of cards) {
-        const list = sorted(raw);
-        set(countId, String(list.length));
-        const ul = document.getElementById(listId);
-        if (ul) ul.innerHTML = items(list);
+      for (const [countId, raw, one] of cards) {
+        const count = Number(raw) || 0;
+        txt(countId, String(count));
         const card = document.getElementById(countId).closest('.week-card');
-        const hasNext = countId === 'w-interviews' && next.length;
-        card.hidden = !list.length && !hasNext;
+        const hasNext = countId === 'w-interviews' && next;
+        if (count === 1) card.querySelector('.week-card__label').textContent = one;
+        card.hidden = !count && !hasNext;
         if (!card.hidden) shown++;
       }
       document.querySelectorAll('.week-group').forEach(group => {

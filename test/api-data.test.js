@@ -84,6 +84,25 @@ test('api/data trends carry their case counts and hide medians below 10 cases', 
   }
 });
 
+test('api/data gives the weekly milestones as counts, never names or dates', async () => {
+  const m = (id, extra) => ({ id, username_raw: 'zz_member_' + id, embassy: 'London, United Kingdom', submitted_at: '2026-10-20T10:00:00Z', ...extra });
+  const day = '2026-10-25'; // a Sunday: the upcoming week starts on Monday 26 October
+  const extra = [m(9101, { interview: '2026-10-27' }), m(9102, { interview: '2026-10-01', interview_change_type: 'Re-interview', new_interview_at: '2026-10-28', outcome_status: 'travel_ban' }),
+    m(9103, { interview: '2026-11-03' }), m(9104, { medical: '2026-10-29' }), m(9105, { flight: '2026-11-01' }),
+    m(9106, { dq_date: '2026-10-20' }), m(9107, { i130_approval: '2026-10-21' })];
+  const base = (await runHandler(ROWS, `${day}T12:00:00Z`)).this_week;
+  const body = await runHandler([...ROWS, ...extra], `${day}T12:00:00Z`);
+  const added = Object.fromEntries(['interviews', 'interviews_next', 'medicals', 'flights', 'dqs', 'approved'].map(k => {
+    assert.equal(typeof body.this_week[k], 'number', k);
+    return [k, body.this_week[k] - base[k]];
+  }));
+  assert.deepEqual(added, { interviews: 2, interviews_next: 1, medicals: 1, flights: 1, dqs: 1, approved: 1 });
+  const all = JSON.stringify(body).toLowerCase();
+  for (const r of [...ROWS, ...extra]) if (String(r.username_raw || '').length > 3)
+    assert.ok(!all.includes(`"${r.username_raw.trim().toLowerCase()}"`), 'a username is in the public feed');
+  assert.doesNotMatch(all, /zz_member|travel ban\)/);
+});
+
 test('api/data gives a next-drop window until its last day, then null', async () => {
   const last = (await runHandler(ROWS, NOW)).il_schedule.last_il_drop;
   const plus = n => new Date(Date.parse(last + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
