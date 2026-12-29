@@ -1,0 +1,39 @@
+# Tax and FBAR planner: how it stays current
+
+The planner is generated, never edited by hand. One spreadsheet per tax year.
+
+## Where the figures live
+
+| File in `data/tax-planner/` | Holds | Source |
+|---|---|---|
+| `federal-2026.json`, `federal-2027.json` | Brackets, standard deductions, FBAR and Form 8938 limits, filing dates | Rev. Proc. 2025-32, Rev. Proc. 2026-35, IRS pages named in the file |
+| `states-official-2026.json` | Figures read on each state's own site, with the link, the year they cover and short notes. **Edit this one.** | Each state |
+| `states-2026.json` | The finished state table. Built by the importer; do not edit | Tax Foundation, with the official file on top |
+| `account-types.json` | FBAR and Form 8938 answers by account type | IRS comparison chart |
+
+`status` in the official file says what the figure is: `2026` is final or in use for 2026, `2025` means the state had not published 2026, and `draft` means the state calls it a draft or preliminary.
+
+`reduce` means a deduction or exemption shrinks as income rises: from `from`, by `rate` for each extra dollar, never less than `floor`. `flatAmount` is a sum added once income passes `over` (Ohio, Arkansas).
+
+## The yearly update
+
+1. **October or November:** the IRS publishes next year's figures. Add `federal-YYYY.json`. The bracket test compares totals with the ones the IRS prints.
+2. **About February:** Tax Foundation publishes the state table. Download the spreadsheet.
+3. **Check every state on its own site.** Erin decided this on 29 December 2026. Update the official file with each figure, link and status. Where a state has not published the year, keep the last official figure, set the status and say so in the notes.
+4. Run `node scripts/tax-planner/import-states.mjs path/to/table.xlsx`, then `npm test`. The test compares each schedule with the tax totals the states print.
+5. Change `asOf` in every file you checked.
+
+Where two official figures differ, use the one that gives the higher tax and say so in the notes.
+
+## Last check: 29 December 2026
+
+All 50 states and DC were checked against their own agency. These differ from Tax Foundation's table of 11 February 2026:
+
+- **New 2026 laws:** Georgia, South Carolina, West Virginia, Utah (rate), District of Columbia (standard deduction).
+- **2026 amounts published later:** Arkansas, California, Hawaii (standard deduction), Louisiana, Maine, Massachusetts (surtax starts at $1,107,750), North Dakota, Oregon, Vermont.
+- **Rules a rate table cannot show:** Ohio adds $332 once taxable income passes $26,050.
+- **Still not final:** Arizona's 2026 standard deduction and Idaho's 2026 starting level (2025 figures used); Utah and Vermont (draft or preliminary); the child amounts for Maine and South Carolina (2025); Iowa's $40 credit (Tax Foundation only).
+
+The eight states in the design matched or were corrected: New York, Pennsylvania, Texas and Florida matched. Massachusetts, California, Ohio and Washington were corrected. Washington's income tax on income over $1 million starts on 1 January 2028, so it must go into the 2028 edition.
+
+These sites block automated checks, so open them in a browser: Alaska, Colorado, Massachusetts, Mississippi, New Hampshire, Rhode Island, Tennessee's help pages, Utah.

@@ -1,0 +1,81 @@
+{
+  "taxYear": 2027,
+  "asOf": "2026-12-29",
+  "sources": [
+    {
+      "title": "Rev. Proc. 2026-35",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+      "title": "IRS Publication 519, U.S. Tax Guide for Aliens",
+      "url": "https://www.irs.gov/publications/p519"
+    },
+    {
+      "title": "IRS Publication 501, Dependents, Standard Deduction, and Filing Information",
+      "url": "https://www.irs.gov/publications/p501"
+    },
+    {
+      "title": "IRS, Nonresident spouse",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-spouse"
+    },
+    {
+      "title": "IRS, Comparison of Form 8938 and FBAR requirements",
+      "url": "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+    },
+    {
+      "title": "IRS, Report of Foreign Bank and Financial Accounts (FBAR)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar"
+    },
+    {
+      "title": "IRS, Yearly average currency exchange rates",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates"
+    }
+  ],
+  "standardDeduction": {
+    "joint": 33200,
+    "separate": 16600,
+    "head": 24925
+  },
+  "brackets": {
+    "joint": [
+      [0, 0.1],
+      [25600, 0.12],
+      [104050, 0.22],
+      [218250, 0.24],
+      [416650, 0.32],
+      [529100, 0.35],
+      [793650, 0.37]
+    ],
+    "separate": [
+      [0, 0.1],
+      [12800, 0.12],
+      [52025, 0.22],
+      [109125, 0.24],
+      [208325, 0.32],
+      [264550, 0.35],
+      [396825, 0.37]
+    ],
+    "head": [
+      [0, 0.1],
+      [18250, 0.12],
+      [69650, 0.22],
+      [109100, 0.24],
+      [208300, 0.32],
+      [264550, 0.35],
+      [661350, 0.37]
+    ]
+  },
+  "fbarThreshold": 10000,
+  "form8938": {
+    "us": {
+      "joint": [100000, 150000],
+      "other": [50000, 75000]
+    },
+    "abroad": {
+      "joint": [400000, 600000],
+      "other": [200000, 300000]
+    }
+  },
+  "dueDate": "2028-04-18",
+  "extendedDate": "2028-10-16"
+}
