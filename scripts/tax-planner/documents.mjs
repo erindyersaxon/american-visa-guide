@@ -37,7 +37,7 @@ const GROUPS = [
     ['Social Security number or ITIN for each person on the return', 'Have the numbers ready for both of you and each child. Keep the cards and letters somewhere safe, not in this file.', GOOD, IRS.itin],
     ['Identity Protection PIN, if you have one', 'The IRS gives you a new one each year. Give it only to your preparer when you file.', 'Until next year’s PIN', IRS.pin],
     ['Last year’s US tax return', 'The IRS uses a figure from it to check who you are when you file online.', GOOD, IRS.gather],
-    ['Proof of the move date, and a list of days in the US', 'Entry stamp, I-94 record, boarding pass, and dates of earlier trips. They support the tax residence date.', GOOD, IRS.p519],
+    ['Proof of the move date, and a list of days in the US', 'Copy the stamped immigrant visa and keep the boarding pass. You get no I-94 for that entry. For earlier visits, print your I-94 travel history.', GOOD, IRS.p519],
     ['Signed statement for a joint return in the year of the move', 'Save a copy of the statement you both sign and attach. Neither of you can make this choice again, so you may need to show it.', GOOD, IRS.p519],
   ]],
   ['US income', [

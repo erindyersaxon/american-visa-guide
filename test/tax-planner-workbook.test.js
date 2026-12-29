@@ -590,5 +590,9 @@ test('every document says what to save, how long to keep it, and where that come
   const text = words().join('\n');
   assert.match(text, /original, a duplicate original or a certified copy/); // Publication 514
   assert.doesNotMatch(text, /choice carries on in later years/); // the move-year choice is made once
+  // Someone who enters on an immigrant visa gets no I-94 for that entry, so it can only prove earlier visits.
+  assert.doesNotMatch(text, /Entry stamp, I-94/);
+  assert.match(text, /stamped immigrant visa/);
+  assert.match(text, /earlier visits, print your I-94 travel history/);
   assert.match(text, /until you start getting Social Security benefits/i); // Publication 17
 });

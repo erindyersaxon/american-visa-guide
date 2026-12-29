@@ -31,6 +31,7 @@ Erin asked on 29 December 2026 for a checklist of what to prepare, how to save i
 - **Official periods:** Topic 305 (three and six years), the IRS FBAR page (five years), Publication 514 (ten years to claim the credit, and originals or certified copies), Publication 17 (W-2s), GOV.UK (22 months).
 - **Suggestions, not rules:** keeping the whole folder ten years, "For good" on returns and identity papers, folder and file names. Say so if you reword them.
 - **FBAR:** the IRS counts five years from the due date. The planner counts from the October extension, which is stricter.
+- **Move date:** someone who enters on an immigrant visa gets no I-94 for that entry ([USCIS, Form I-94](https://www.uscis.gov/forms/all-forms/form-i-94-arrivaldeparture-record-information-for-completing-uscis-forms)). The row asks for the stamped visa, and for I-94 history only for earlier visits.
 - Publications 17, 501, 503, 514 and 519 were the editions for 2025 returns when checked.
 
 ## The yearly update
