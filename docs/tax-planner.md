@@ -24,6 +24,15 @@ Erin asked for the common credits on 29 December 2026, so that parents do not th
 - **Lower than it could be:** with three or more children, Part II-B of Schedule 8812 can give a larger refund. Childcare for a spouse who is a student or disabled is not counted.
 - **For 2027:** the child tax credit figures come from Rev. Proc. 2026-35. The phase-outs and childcare figures are fixed in law. Check them against the 2027 forms when they come out.
 
+## The Documents tab
+
+Erin asked on 29 December 2026 for a checklist of what to prepare, how to save it and how long to keep it. It lives in `scripts/tax-planner/documents.mjs`. The dates follow the tax year, and the filing date if the reader types one.
+
+- **Official periods:** Topic 305 (three and six years), the IRS FBAR page (five years), Publication 514 (ten years to claim the credit, and originals or certified copies), Publication 17 (W-2s), GOV.UK (22 months).
+- **Suggestions, not rules:** keeping the whole folder ten years, "For good" on returns and identity papers, folder and file names. Say so if you reword them.
+- **FBAR:** the IRS counts five years from the due date. The planner counts from the October extension, which is stricter.
+- Publications 17, 501, 503, 514 and 519 were the editions for 2025 returns when checked.
+
 ## The yearly update
 
 1. **October or November:** the IRS publishes next year's figures. Add `federal-YYYY.json`, with the credits. The bracket test compares totals with the ones the IRS prints.

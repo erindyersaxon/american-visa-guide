@@ -154,6 +154,7 @@ export function buildData(book, { federal, states, types }) {
     ...Object.entries(f.standardDeduction).map(([k, v]) => [`standardDeduction.${k}`, v]),
     ...flatten('credits', f.credits),
     ['fbarThreshold', f.fbarThreshold], ...limits(f),
+    ['dueDay', new Date(`${f.dueDate}T00:00:00Z`)],
     ['returnDates', `${longDate(f.dueDate)}. With an extension: ${longDate(f.extendedDate)}. An extension gives you more time to file, not to pay.`],
     ['fbarDates', `15 April ${f.taxYear + 1}, with an automatic extension to 15 October ${f.taxYear + 1}.`],
   ];

@@ -8,12 +8,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import ExcelJS from 'exceljs';
 import { buildData, buildStart, buildIncome, buildRoutes, buildState, colorByYear } from './tax-planner/sheets.mjs';
 import { buildAccounts, buildSummary, buildAbout } from './tax-planner/answer-sheets.mjs';
+import { buildDocuments } from './tax-planner/documents.mjs';
 import { style } from './tax-planner/style.mjs';
 
 export { OWNERS } from './tax-planner/sheets.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const TABS = ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data'];
+const TABS = ['Start here', 'Documents', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data'];
 export const YEARS = [2026, 2027]; // the first is the year the state figures cover, and the one a new file opens on
 export const OUTPUT = path.join(ROOT, 'public/downloads/american-visa-guide-tax-planner.xlsx');
 
@@ -28,6 +29,7 @@ export function buildPlanner({ federal, states, types, generatedAt }) {
   // Data comes first because every other tab points at it. The tabs are put in reading order at the end.
   const data = buildData(book, source);
   buildStart(book, refs, data);
+  buildDocuments(book, refs, data);
   const where = buildIncome(book, refs);
   const routes = buildRoutes(book, refs, data, where);
   buildState(book, refs, data, source);

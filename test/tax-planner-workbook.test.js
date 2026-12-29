@@ -170,7 +170,7 @@ test('no formula uses a function Google Sheets or older Excel lacks', () => {
 
 test('no route is called best, and every tab with a figure carries the warning', () => {
   for (const w of words()) assert.ok(!/\b(best|cheapest|recommend\w*)\b/i.test(w), w);
-  for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
+  for (const name of ['Start here', 'Documents', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
     assert.equal(planner.book.getWorksheet(name).getCell('A2').value, 'Rough estimate, not tax advice', name);
 });
 
@@ -292,7 +292,7 @@ test('About lists every source with its date, and credits Tax Foundation', () =>
 test('the tabs come in reading order, and one file covers both years', async () => {
   const { OUTPUT } = await import('../scripts/build-tax-planner.mjs');
   assert.equal(OUTPUT.split('/').slice(-3).join('/'), 'public/downloads/american-visa-guide-tax-planner.xlsx');
-  assert.deepEqual(planner.book.worksheets.map((s) => s.name), ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
+  assert.deepEqual(planner.book.worksheets.map((s) => s.name), ['Start here', 'Documents', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
 });
 
 test('the State tab says how final the figures are', () => {
@@ -361,7 +361,7 @@ test('a year stored as text still works', () => {
 test('every tab says which year it shows, and no label is left on the other year', () => {
   for (const [year, other] of [[2026, 2027], [2027, 2026]]) {
     const cells = calc({}, year).all();
-    for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
+    for (const name of ['Start here', 'Documents', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
       assert.ok(cells.some((c) => c.sheet === name && c.r === 1 && c.value === year), `${name} ${year}`);
     for (const c of cells.filter((x) => ['Start here', 'Income', 'Accounts'].includes(x.sheet)))
       assert.ok(!String(c.value ?? '').includes(String(other)), `${year}: ${c.sheet} row ${c.r}: ${c.value}`);
@@ -370,7 +370,7 @@ test('every tab says which year it shows, and no label is left on the other year
 });
 
 test('headings and table heads change color with the year', () => {
-  for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary']) {
+  for (const name of ['Start here', 'Documents', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary']) {
     const sheet = planner.book.getWorksheet(name);
     const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref }))).filter((r) => !/ISBLANK/.test(r.formulae[0]));
     assert.ok(rules.length > 0, name);
@@ -433,7 +433,7 @@ test('each exchange rate links its official source and says what to use before i
 const solid = (cell) => cell.fill?.fgColor?.argb;
 
 test('every tab keeps its title bar in view, and the working tabs link to the next one', () => {
-  const next = { 'Start here': 'Income', Income: 'Filing routes', 'Filing routes': 'State', State: 'Accounts', Accounts: 'Summary' };
+  const next = { 'Start here': 'Documents', Documents: 'Income', Income: 'Filing routes', 'Filing routes': 'State', State: 'Accounts', Accounts: 'Summary' };
   for (const sheet of planner.book.worksheets) {
     assert.ok(solid(sheet.getCell('A1')), `${sheet.name} title bar`);
     assert.equal(sheet.getCell('A1').font.color.argb, 'FFFFFFFF', sheet.name);
@@ -545,4 +545,50 @@ test('Filing routes links the IRS checker when the earned income credit is possi
   assert.equal(said({ children: 2, people: wages(66000) }), false);
   assert.equal(said({}), false);
   assert.equal(said({ people: (p) => { wages(30000)(p); p.arrival.rows.pensions.us = 5; } }), false);
+});
+
+/* ---------- Documents ---------- */
+
+const keep = (over, year = 2026) => { const get = calc(couple(over), year); return (name) => get(`keep.${name}`); };
+const day = (iso) => Math.round((Date.parse(`${iso}T00:00:00Z`) - Date.UTC(1899, 11, 30)) / 86400000);
+
+test('Documents works out how long to keep records for each year', () => {
+  const a = keep({});
+  assert.equal(a('three'), day('2030-04-15')); // three years after the due date
+  assert.equal(a('six'), day('2033-04-15'));
+  assert.equal(a('fbar'), day('2032-10-15')); // five years after the FBAR due date, with its extension
+  assert.equal(a('ten'), day('2037-04-15')); // ten years after the regular due date
+  assert.equal(a('uk'), day('2029-02-05')); // 22 months after 5 April 2027
+  assert.equal(a('folder'), day('2037-04-15'));
+  const b = keep({}, 2027);
+  assert.equal(b('three'), day('2031-04-18'));
+  assert.equal(b('fbar'), day('2033-10-15'));
+  assert.equal(b('ten'), day('2038-04-18'));
+});
+
+test('a late return moves the three and six year dates, and an early one does not', () => {
+  assert.equal(keep({ filedDate: day('2027-10-01') })('three'), day('2030-10-01'));
+  assert.equal(keep({ filedDate: day('2027-10-01') })('six'), day('2033-10-01'));
+  assert.equal(keep({ filedDate: day('2027-02-01') })('three'), day('2030-04-15'));
+  assert.equal(keep({ filedDate: 'soon' })('three'), day('2030-04-15'));
+});
+
+test('Documents counts what is still to find', () => {
+  const total = Object.keys(planner.refs).filter((k) => /^documents\.\d+\.status$/.test(k)).length;
+  assert.ok(total >= 20);
+  assert.equal(calc(couple())('documents.left'), total);
+  assert.equal(calc(couple({ 'documents.0.status': 'Saved', 'documents.1.status': 'Not for me', 'documents.2.status': 'Need it' }))('documents.left'), total - 2);
+});
+
+test('every document says what to save, how long to keep it, and where that comes from', () => {
+  const sheet = planner.book.getWorksheet('Documents');
+  for (const [key, r] of Object.entries(planner.refs).filter(([k]) => /^documents\.\d+\.status$/.test(k))) {
+    const row = r.cell.slice(1);
+    for (const col of ['A', 'B', 'D']) assert.ok(sheet.getCell(`${col}${row}`).value, `${key} ${col}`);
+    assert.match(sheet.getCell(`F${row}`).value.hyperlink, /^https:\/\/(www\.)?(irs\.gov|gov\.uk|ssa\.gov|i94\.cbp\.dhs\.gov)\//, key);
+  }
+  const text = words().join('\n');
+  assert.match(text, /original, a duplicate original or a certified copy/); // Publication 514
+  assert.doesNotMatch(text, /choice carries on in later years/); // the move-year choice is made once
+  assert.match(text, /until you start getting Social Security benefits/i); // Publication 17
 });

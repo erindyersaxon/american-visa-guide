@@ -8,7 +8,8 @@ const TABS = { fill: 'FFE0B93A', read: COLORS.head, extra: 'FF9AA3AD' };
 
 // width: columns a reader uses. next: the tab to open afterwards.
 const LAYOUT = {
-  'Start here': { tab: 'fill', width: 3, next: 'Income', leftOnly: true },
+  'Start here': { tab: 'fill', width: 3, next: 'Documents', leftOnly: true },
+  Documents: { tab: 'fill', width: 6, next: 'Income', leftOnly: true },
   Income: { tab: 'fill', width: 8, next: 'Filing routes' },
   'Filing routes': { tab: 'read', width: 8, next: 'State', compact: [13, 20], narrow: { from: 48, width: 5 } },
   State: { tab: 'read', width: 4, next: 'Accounts', noLinesFrom: 24 },
@@ -18,7 +19,7 @@ const LAYOUT = {
   Data: { tab: 'extra', width: 0 },
 };
 
-const ANSWER = /^(routes|credits|fbar|form8938)\.|^summary\.(joint|separate|head|fbar|form8938)\./;
+const ANSWER = /^(routes|credits|keep|fbar|form8938)\.|^summary\.(joint|separate|head|fbar|form8938)\./;
 
 const covered = (cell) => cell.isMerged && cell.master !== cell;
 const yearJoin = `&${YEAR}&`;

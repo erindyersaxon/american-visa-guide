@@ -213,7 +213,7 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   say('Your figures stay in your own copy of this file. American Visa Guide never sees them.');
 
   head('How to use it');
-  say('1. Fill in Start here and Income. 2. Read Filing routes and State. 3. List every account on Accounts. 4. Print Summary for your preparer.');
+  say('1. Fill in Start here. 2. Gather what is on Documents. 3. Fill in Income. 4. Read Filing routes and State. 5. List every account on Accounts. 6. Print Summary for your preparer.');
   say('It does not cover business owners, trusts, rental property, or US tax returns that should have been filed in earlier years. Take those to a preparer.');
 
   head('Federal sources');
