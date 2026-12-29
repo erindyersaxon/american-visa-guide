@@ -662,3 +662,31 @@ test('the withheld rows say to add quarterly payments, for both people and both 
   for (const form of ['Add any estimated payments you made with Form 1040-ES.', 'Add any estimated payments you made to your state.'])
     assert.equal(list.filter((t) => t.includes(form)).length, 2, form);
 });
+
+test('both date cells say how to type a date, beside the cell and when it is selected', () => {
+  const how = /1 July 2026/;
+  for (const [path, note] of [['residenceDate', 'C7'], ['filedDate', 'C7']]) {
+    const { sheet: name, cell } = planner.refs[path];
+    const sheet = planner.book.getWorksheet(name);
+    const beside = sheet.getCell(note);
+    assert.match(String(beside.formula ?? beside.value), /month as a word/, name);
+    const { showInputMessage, prompt, error } = sheet.getCell(cell).dataValidation;
+    assert.equal(showInputMessage, true);
+    assert.match(prompt, how);
+    assert.match(error, how);
+    assert.equal(sheet.getCell(cell).numFmt, 'd mmmm yyyy');
+  }
+});
+
+test('a date pasted as words is named as the problem, on Start here and on Accounts', () => {
+  const get = calc(withAccounts([account('arrival', 'bank', 20000)], { residenceDate: 'July last year' }));
+  assert.match(String(get.all().find((c) => c.sheet === 'Start here' && c.r === 7 && c.c === 3).value), /cannot read this as a date/);
+  assert.equal(get('fbar.arrival'), 'Check your entries');
+  assert.equal(get('form8938.joint'), 'Check your entries');
+  assert.equal(get('routes.joint.total'), 'Check your entries');
+  assert.doesNotMatch(String(calc(couple()).all().find((c) => c.sheet === 'Start here' && c.r === 7 && c.c === 3).value), /cannot read/);
+});
+
+test('no note says the planner cannot work out state tax, now that it shows a figure', () => {
+  assert.ok(!words().some((w) => /cannot work out state tax/.test(w)));
+});

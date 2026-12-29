@@ -84,7 +84,7 @@ export function buildDocuments(book, refs, data) {
   heading(sheet, 'A6', 'How long to keep records for {year}');
   put(sheet, 'A7', 'Date you filed your {year} federal return');
   input(sheet, refs, 'filedDate', 'B7', 'date', DATE);
-  put(sheet, 'C7', 'Leave blank until you file. The dates then use the filing deadline.', MUTED);
+  put(sheet, 'C7', 'Leave blank until you file, and the filing deadline is used. Type the month as a word, like 1 March 2027.', MUTED);
   sheet.mergeCells('C7:F7');
   tableHead(sheet, 8, ['Rule', 'What it covers', '', 'Keep until at least', '', 'Source']);
   const due = param('dueDay');

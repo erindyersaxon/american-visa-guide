@@ -106,7 +106,7 @@ export function buildAccounts(book, refs, data, routes) {
     const unfinished = `SUMPRODUCT(${range('K')}*(${who === 'both' ? '1' : `((${mask(who)}+${range('V')})>0)`})*(1-${range(ready)}))>0`;
     const core = `IF(SUM(${range('K')})=0,"${MESSAGES.accounts}",IF(${over(true)},"${MESSAGES.file}",IF(${unfinished},"${MESSAGES.accounts}",IF(${over(false)},"${MESSAGES.ask}","${MESSAGES.no}"))))`;
     const inEdition = path.startsWith('form8938.citizen') ? core : `IF(${cells.mode}="before","${MESSAGES.edition}",${core})`;
-    formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",${inEdition})`, undefined, { bold: true });
+    formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",IF(ISNUMBER(${residence}),${inEdition},"${MESSAGES.entries}"))`, undefined, { bold: true });
     formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count. The strict reading is to file.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
     sheet.mergeCells(`C${r}:D${r}`);
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };

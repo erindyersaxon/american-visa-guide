@@ -91,7 +91,8 @@ const CHECKS = {
   yesNo: { type: 'list', formulae: ['"Yes,No"'], error: 'Choose Yes or No.' },
   amount: { type: 'decimal', operator: 'greaterThanOrEqual', formulae: [0], error: 'Type a number, 0 or more, with no words.' },
   count: { type: 'whole', operator: 'between', formulae: [0, 20], error: 'Type a whole number.' },
-  date: { type: 'date', operator: 'greaterThan', formulae: [new Date(Date.UTC(1950, 0, 1))], error: 'Type a real date, for example 1 July 2026.' },
+  date: { type: 'date', operator: 'greaterThan', formulae: [new Date(Date.UTC(1950, 0, 1))], error: 'Type the day, the month as a word and the year, like 1 July 2026.',
+    showInputMessage: true, promptTitle: 'How to type the date', prompt: 'Day, month as a word, year. For example: 1 July 2026' },
   rate: { type: 'decimal', operator: 'between', formulae: [0.4, 1], error: 'Type pounds per US dollar, for example 0.76. If yours is more than 1, it is the other way up.' },
 };
 
@@ -228,8 +229,12 @@ export function buildStart(book, refs, data) {
   ask(6, 'taxYear', 'Tax year', { type: 'list', formulae: [`"${data.yearList.join(',')}"`], error: 'Choose a year from the list.' },
     'US tax years run from January to December. A new choice changes the tax figures, dates and colors, not what you typed. Save a separate copy for each year.', '0');
   sheet.getCell('B6').value = data.firstYear;
-  ask(7, 'residenceDate', 'Date the new arrival became a US tax resident', 'date',
-    'Usually the first day in the US as a permanent resident. If you moved in an earlier year, type that date.', DATE);
+  ask(7, 'residenceDate', 'Date the new arrival became a US tax resident', 'date', '', DATE);
+  // The cell refuses words that are typed, but not ones that are pasted. The example follows the tax year.
+  const day = at(refs, 'residenceDate');
+  const withYear = (text) => text.split('{year}').map(quote).join(`&${YEAR}&`);
+  formula(sheet, 'C7', `IF(AND(${day}<>"",NOT(ISNUMBER(${day}))),${withYear('The planner cannot read this as a date. Type it with the month as a word, like 1 July {year}.')},${withYear('Usually the first day in the US as a permanent resident, even if that was in an earlier year. Type the month as a word, like 1 July {year}. The US and the UK read 01/07/{year} as different days.')})`, undefined, { color: { argb: COLORS.muted } });
+  sheet.getRow(7).height = 52;
   ask(8, 'state', `State you lived in on 31 December {year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
   ask(9, 'children', 'Number of children you can claim as dependents', 'count', 'Used for tax credits and state amounts. Leave blank if none. If you have any, answer the credit questions further down too.');
   ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.`, '0.0000');
@@ -245,7 +250,7 @@ export function buildStart(book, refs, data) {
     'Time in the US earlier in the year can make the tax residence date earlier. Filing routes shows how to count the days.');
   ask(17, 'usIncomeBefore', `Did the new arrival have US income in {year} before that date?`, 'yesNo');
   ask(18, 'twoStates', `Did either of you live in more than one US state in {year}, or reach your state after that date?`, 'yesNo',
-    'If yes, the planner cannot work out state tax.');
+    'If yes, the state figures are incomplete. Filing routes says why.');
   ask(19, 'usWorkUkPay', `Did either of you do any work in the US in {year} for a UK employer or client?`, 'yesNo',
     'The US counts pay by where the work was done, so the credit for UK tax may not apply. Filing routes shows how to enter it.');
 

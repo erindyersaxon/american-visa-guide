@@ -45,7 +45,7 @@ function flatten(input, labels) {
   const { people = {}, accounts = [], head = {}, livedAbroad = {}, state, residenceDate, ...rest } = input;
   for (const [k, v] of Object.entries(rest)) add(k, v);
   add('state', labels.state(state));
-  if (residenceDate) add('residenceDate', serial(residenceDate));
+  if (residenceDate) add('residenceDate', /^\d{4}-/.test(residenceDate) ? serial(residenceDate) : residenceDate); // words stay words
   for (const [k, v] of Object.entries(head)) add(`head.${k}`, v);
   for (const [k, v] of Object.entries(livedAbroad)) add(`livedAbroad.${k}`, v);
   for (const [who, person] of Object.entries(people)) {

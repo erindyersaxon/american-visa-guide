@@ -45,6 +45,10 @@ On that date its 2026 tax brackets, child tax credit, childcare credit and earne
 
 Erin's rule, 29 December 2026: give the reader something useful, marked incomplete and in need of review, never only "ask a preparer". `PROBLEMS` in `sheets.mjs` holds the eight cases: what the figures do, which way they may be wrong, an official link, and the question for Summary. The figures always show. The column headings add "(incomplete)". The only blanks left are missing answers, and the joint and head of household routes for a couple who were not married on 31 December. The page section `hard-cases` repeats the list in plain words, so change both together.
 
+## Dates
+
+Readers type dates with the month as a word, because the US and the UK read 01/07 as different days. The note beside each date cell, the pop-up and the error message all say so. A date pasted as words shows "Check your entries" on Filing routes and Accounts.
+
 ## Tax left to pay
 
 Summary and the page give the estimated tax rule from Publication 505. `lastEstimatedPayment` in each federal file is 15 January of the next year, moved to the next working day if that is a weekend or holiday. The 2027 date, 18 January 2028, is worked out that way (15 January is a Saturday and the 17th is a federal holiday), so check it when the IRS prints it.
