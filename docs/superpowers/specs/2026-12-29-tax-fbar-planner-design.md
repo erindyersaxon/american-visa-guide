@@ -1,6 +1,6 @@
 # Tax and FBAR planner: design
 
-Date: 29 December 2026. Status: draft, waiting for Erin's approval.
+Date: 29 December 2026. Status: approved by Erin, 29 December 2026.
 
 ## Intent
 
@@ -22,7 +22,7 @@ A spreadsheet that helps a couple see what US tax may look like in the year one 
 - Rough dollar estimates for federal and state tax ("option A").
 - Tax Foundation's state table is an acceptable source. The site has no sponsors or ads.
 
-Claude recommended a separate workbook, linked from the master workbook. Erin raised no objection; approving this document confirms it.
+Claude recommended a separate workbook, linked from the master workbook. Erin confirmed it by approving this design.
 
 ## Approaches
 
@@ -141,3 +141,4 @@ Spot-check at least eight states against the state's own agency before launch: M
 - FBAR uses the whole calendar year even for someone who arrived partway through. The IRS page does not address a part-year resident, so this takes the strict reading.
 - State tax is worked out on full-year income, then shared by time in the state. States differ; this usually gives the higher figure.
 - No route is marked cheapest, though the totals sit side by side.
+- Added while planning: in the move year, the new arrival gets no state deduction on the separate route. States differ; this gives the higher figure.
