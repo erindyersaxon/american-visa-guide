@@ -1,50 +1,50 @@
 {
-  "lastRun": "2026-12-28T17:08:04.089Z",
+  "lastRun": "2026-12-29T15:20:42.206Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
-      "fetched": 77,
-      "queued": 0
+      "lastOk": "2026-12-29T15:20:42.206Z",
+      "fetched": 66,
+      "queued": 1
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 30,
-      "queued": 1
+      "queued": 0
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -52,17 +52,17 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-28T17:08:04.089Z",
+      "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 30,
       "queued": 0
     }
@@ -339,6 +339,23 @@
       "score": 3,
       "foundAt": "2026-12-26T13:37:02.569Z",
       "decidedAt": "2026-12-26T19:02:28.074Z"
+    },
+    {
+      "id": "3f0623385d",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "NewsBreak: Local News & Alerts",
+      "type": "press",
+      "date": "2026-12-18",
+      "title": "UK Tightens Spouse Visa Rules With New Financial Checks From January 2027",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOTUNmNDBvMWJXNjRucWdFVzltekdTbTZINjNzVmFZMlJvcXE3Y0tBcmNQdVkwd3AtV3JuemZfT2lpM25sNFVfX3JLWWhKSFl1NmtqRFZEODNmN3R0TUItU0Roc0NIa01FaTR0cFNCSjRrUlczTzNlanZ6RFhCTlFtcG1nUzJ2N213TGllbUxhbjhodWpWTmZhS2ZKc1FudkxRaUR3NkdyUlFzTGYtaFh4WVRzTWpyc2FmSnNQWUc3MExTbVc0UDBleFRrLVNFajkzQWxKbg?oc=5",
+      "summary": "UK Tightens Spouse Visa Rules With New Financial Checks From January 2027 NewsBreak: Local News & Alerts",
+      "matched": [
+        "spouse visa",
+        "visa"
+      ],
+      "score": 4,
+      "foundAt": "2026-12-29T15:20:42.206Z"
     },
     {
       "id": "4775d48d67",
