@@ -1,0 +1,491 @@
+/* Lays out each tab of the planner. The rules are the ones in model.mjs,
+   written as formulas. Every tax figure lives on the Data tab; no formula
+   holds one. Formulas stay plain enough for older Excel and Google Sheets. */
+import { MESSAGES, ROWS } from './model.mjs';
+
+const COLORS = { input: 'FFFFF2CC', head: 'FF2F5D7C', soft: 'FFEAF1F6', muted: 'FF5A5A5A', link: 'FF1F5F99' };
+const WARNING = 'Rough estimate, not tax advice';
+const MONEY = '$#,##0;-$#,##0;$0';
+const POUNDS = '£#,##0.00';
+const DATE = 'd mmmm yyyy';
+
+export const OWNERS = { citizen: 'US citizen or green card holder', arrival: 'New arrival', joint: 'Joint' };
+export const PEOPLE = ['citizen', 'arrival'];
+
+const letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + String.fromCharCode(65 + ((n - 1) % 26));
+const abs = (cell) => cell.replace(/^([A-Z]+)(\d+)$/, '$$$1$$$2');
+const quote = (text) => `"${text.replace(/"/g, '""')}"`;
+
+/* ---------- small layout helpers ---------- */
+
+export function addSheet(book, name, widths, title, { warn = true } = {}) {
+  const sheet = book.addWorksheet(name, { views: [{ showGridLines: false }] });
+  sheet.columns = widths.map((width) => ({ width }));
+  sheet.sheetProtection = { sheet: true, formatColumns: false, formatRows: false };
+  sheet.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
+  put(sheet, 'A1', title, { bold: true, size: 16, color: { argb: COLORS.head } });
+  if (warn) put(sheet, 'A2', WARNING, { bold: true });
+  return sheet;
+}
+
+export function put(sheet, address, value, font, format) {
+  const cell = sheet.getCell(address);
+  cell.value = value;
+  if (font) cell.font = font;
+  if (format) cell.numFmt = format;
+  cell.alignment = { wrapText: true, vertical: 'top' };
+  return cell;
+}
+
+export const formula = (sheet, address, text, format, font) => put(sheet, address, { formula: text }, font, format);
+export const link = (sheet, address, text, url) => put(sheet, address, { text, hyperlink: url }, { color: { argb: COLORS.link }, underline: true });
+
+export function heading(sheet, address, text) {
+  return put(sheet, address, text, { bold: true, size: 13, color: { argb: COLORS.head } });
+}
+
+export function tableHead(sheet, row, labels) {
+  labels.forEach((label, i) => {
+    const cell = put(sheet, `${letter(i + 1)}${row}`, label, { bold: true, color: { argb: 'FFFFFFFF' } });
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.head } };
+  });
+}
+
+const CHECKS = {
+  yesNo: { type: 'list', formulae: ['"Yes,No"'], error: 'Choose Yes or No.' },
+  amount: { type: 'decimal', operator: 'greaterThanOrEqual', formulae: [0], error: 'Type a number, 0 or more, with no words.' },
+  count: { type: 'whole', operator: 'between', formulae: [0, 20], error: 'Type a whole number.' },
+  date: { type: 'date', operator: 'greaterThan', formulae: [new Date(Date.UTC(1950, 0, 1))], error: 'Type a real date, for example 1 July 2026.' },
+  rate: { type: 'decimal', operator: 'between', formulae: [0.4, 1], error: 'Type pounds per US dollar, for example 0.76. If yours is more than 1, it is the other way up.' },
+};
+
+// Marks a yellow cell and remembers where it is.
+export function input(sheet, refs, path, address, check, format) {
+  const cell = sheet.getCell(address);
+  cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.input } };
+  cell.border = { bottom: { style: 'thin', color: { argb: 'FFC9B458' } } };
+  cell.protection = { locked: false };
+  cell.alignment = { vertical: 'top', wrapText: true };
+  if (format) cell.numFmt = format;
+  const rule = typeof check === 'string' ? CHECKS[check] : check;
+  if (rule) cell.dataValidation = { allowBlank: true, showErrorMessage: true, errorStyle: 'stop', errorTitle: MESSAGES.entries, ...rule };
+  refs[path] = { sheet: sheet.name, cell: address, input: true };
+}
+
+export const at = (refs, path) => `'${refs[path].sheet}'!${abs(refs[path].cell)}`;
+const listOf = (range, error) => ({ type: 'list', formulae: [range], error });
+
+/* ---------- Data ---------- */
+
+const SLOTS = [['deduction', 'single'], ['deduction', 'joint'], ['exemption', 'single'], ['exemption', 'joint'], ['exemption', 'dependent']];
+
+export function buildData(book, { federal, states, types }) {
+  const sheet = addSheet(book, 'Data', [], `Data for tax year ${federal.taxYear}`);
+  put(sheet, 'A3', 'The other tabs read these figures. The About tab lists the sources.', { italic: true, color: { argb: COLORS.muted } });
+  const FIRST = 6;
+  let column = 1;
+  // Writes one block and returns a range and a cell finder for its columns.
+  const block = (title, headers, rows) => {
+    const start = column;
+    heading(sheet, `${letter(start)}4`, title).alignment = {};
+    headers.forEach((h, i) => { sheet.getCell(FIRST - 1, start + i).value = h; sheet.getCell(FIRST - 1, start + i).font = { bold: true }; });
+    rows.forEach((row, r) => row.forEach((v, c) => { if (v !== null && v !== undefined && v !== '') sheet.getCell(FIRST + r, start + c).value = v; }));
+    column += headers.length + 1;
+    const col = (h) => {
+      if (!headers.includes(h)) throw new Error(`No Data column ${h}`);
+      return letter(start + headers.indexOf(h));
+    };
+    return {
+      range: (h) => `Data!$${col(h)}$${FIRST}:$${col(h)}$${FIRST + rows.length - 1}`,
+      cell: (h, r) => `Data!$${col(h)}$${FIRST + r}`,
+    };
+  };
+
+  const limits = ['us', 'abroad'].flatMap((place) => ['joint', 'other'].flatMap((who) =>
+    ['yearEnd', 'anyTime'].map((when, i) => [`form8938.${place}.${who}.${when}`, federal.form8938[place][who][i]])));
+  const params = [
+    ['taxYear', federal.taxYear],
+    ...Object.entries(federal.standardDeduction).map(([k, v]) => [`standardDeduction.${k}`, v]),
+    ['fbarThreshold', federal.fbarThreshold], ...limits,
+  ];
+  const values = block('Single figures', ['Figure', 'Amount'], params);
+  const param = (name) => {
+    const i = params.findIndex(([k]) => k === name);
+    if (i < 0) throw new Error(`No figure ${name}`);
+    return values.cell('Amount', i);
+  };
+
+  const steps = (brackets) => brackets.map(([from, rate], i) => [from, Number((rate - (brackets[i - 1]?.[1] ?? 0)).toFixed(6)), rate]);
+  const fed = block('Federal brackets', ['Route', 'From', 'Added rate', 'Rate'],
+    Object.entries(federal.brackets).flatMap(([route, b]) => steps(b).map((x) => [route, ...x])));
+
+  const lines = [];
+  const place = {};
+  for (const s of states.states) for (const status of ['single', 'joint']) {
+    place[`${s.code}.${status}`] = [lines.length + 1, s[status].length];
+    steps(s[status]).forEach((x) => lines.push([s.code, status, ...x]));
+  }
+  const stateSteps = block(`State brackets, ${states.taxYear}`, ['State', 'Status', 'From', 'Added rate', 'Rate'], lines);
+
+  const slotName = ([a, b]) => `${a}.${b}`;
+  const headers = ['Name', 'Code', 'Kind',
+    ...SLOTS.flatMap((s) => ['amount', 'as', 'from', 'rate', 'floor'].map((f) => `${slotName(s)}.${f}`)),
+    'flat.over', 'flat.amount', 'Local tax', 'single.first', 'single.count', 'joint.first', 'joint.count',
+    'Agency', 'Source', 'Source link', 'Figures', 'Note 1', 'Note 2', 'Note 3'];
+  const table = block(`States, ${states.taxYear}`, headers, states.states.map((s) => [
+    s.name, s.code, s.kind,
+    ...SLOTS.flatMap(([a, b]) => {
+      const x = s[a][b];
+      return x ? [x.amount, x.as, x.reduce?.from, x.reduce?.rate, x.reduce ? x.reduce.floor : null] : [null, null, null, null, null];
+    }),
+    s.flatAmount?.over, s.flatAmount?.amount, s.localTax ? 1 : 0,
+    ...place[`${s.code}.single`], ...place[`${s.code}.joint`],
+    s.agencyUrl, s.source.title, s.source.url, s.source.status, ...[0, 1, 2].map((i) => s.notes[i] ?? null),
+  ]));
+
+  const accountTypes = block('Account types', ['Type', 'FBAR', 'Form 8938', 'Fund', 'Note', 'Link'],
+    types.map((t) => [t.label, t.fbar, t.form8938, t.fundFlag ? 1 : 0, t.note, t.url]));
+  return { param, fed, stateSteps, table, accountTypes };
+}
+
+/* ---------- Start here ---------- */
+
+export function buildStart(book, refs, data, { federal }) {
+  const year = federal.taxYear;
+  const sheet = addSheet(book, 'Start here', [62, 34, 74], `Tax and FBAR planner, ${year}`);
+  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow cells only.');
+  const ask = (row, path, label, check, help, format) => {
+    put(sheet, `A${row}`, label);
+    input(sheet, refs, path, `B${row}`, check, format);
+    if (help) put(sheet, `C${row}`, help, { color: { argb: COLORS.muted } });
+  };
+
+  heading(sheet, 'A5', 'The basics');
+  put(sheet, 'A6', 'Tax year');
+  put(sheet, 'B6', year);
+  put(sheet, 'C6', 'Each file covers one tax year. US tax years run from January to December.', { color: { argb: COLORS.muted } });
+  ask(7, 'residenceDate', 'Date the new arrival became a US tax resident', 'date',
+    'Usually the first day in the US as a permanent resident. If you moved in an earlier year, type that date.', DATE);
+  ask(8, 'state', `State you lived in on 31 December ${year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
+  ask(9, 'children', 'Number of children you support', 'count', 'Used for state amounts only. Leave blank if none.');
+  ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for ${year}.`, '0.0000');
+  link(sheet, 'C11', 'IRS yearly average exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates');
+
+  heading(sheet, 'A13', 'Questions that change the answer');
+  ask(14, 'marriedAtYearEnd', `Were you married on 31 December ${year}?`, 'yesNo');
+  ask(15, 'earlierJointChoice', 'Did you already choose, on an earlier joint return, to treat the new arrival as a US resident?', 'yesNo',
+    'That choice carries on until you end it. The planner then counts all income from every country, for both of you, all year.');
+  ask(16, 'earlierUsVisits', `Was the new arrival in the US for more than 10 days in ${year} before that date?`, 'yesNo',
+    'Time in the US earlier in the year can make the tax residence date earlier. Ask a preparer.');
+  ask(17, 'usIncomeBefore', `Did the new arrival have US income in ${year} before that date?`, 'yesNo');
+  ask(18, 'twoStates', `Did either of you live in more than one US state in ${year}, or reach your state after that date?`, 'yesNo',
+    'If yes, the planner cannot work out state tax.');
+
+  heading(sheet, 'A20', 'Head of household questions');
+  put(sheet, 'C20', 'Most couples who live together cannot use head of household. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
+  ask(21, 'head.residentAllYear', `Was one of you a US citizen or US tax resident for all of ${year}?`, 'yesNo');
+  ask(22, 'head.qualifyingPerson', 'Did a qualifying person, usually your child, live with that spouse for more than half the year?', 'yesNo', 'Your husband or wife does not count as the qualifying person.');
+  ask(23, 'head.halfCosts', 'Did that spouse pay more than half the cost of keeping up the home?', 'yesNo');
+  ask(24, 'head.spouseApartSixMonths', `Did you live in separate homes for the last six months of ${year}?`, 'yesNo', 'Needed once both of you are US tax residents all year.');
+  link(sheet, 'A26', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
+  link(sheet, 'A27', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
+  sheet.getCell('B6').alignment = { horizontal: 'left', vertical: 'top' };
+}
+
+/* ---------- Income ---------- */
+
+const INCOME_ROWS = { // investment rows sit together so one range covers them
+  interest: ['Interest', 'Include interest inside a Cash ISA. The US taxes it.'],
+  dividends: ['Dividends', 'Include dividends inside an ISA.'],
+  gains: ['Gains from selling shares or property', 'Your gain, not the sale price.'],
+  fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. An amount here hides the total: ask a preparer.'],
+  wages: ['Wages', 'Before tax. Use your P60, P45 or W-2.'],
+  selfEmployment: ['Self-employment', 'An amount here hides the total: ask a preparer.'],
+  pensions: ['Pensions', 'An amount here hides the total. The planner does not work out pension tax. See GOV.UK and the IRS, and ask a preparer.'],
+  other: ['Other income', ''],
+};
+const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 'E', us: 'F' };
+
+export function buildIncome(book, refs) {
+  const sheet = addSheet(book, 'Income', [38, 17, 17, 17, 17, 17, 18, 62], 'Income for the year');
+  put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.');
+  put(sheet, 'A4', '“The move” is each person’s own date. For the new arrival, it is the tax residence date on Start here. For the other spouse, it is the day they started living in the state. If you lived there all year, put everything under “after the move”.');
+  sheet.mergeCells('A4:H4');
+  sheet.getRow(4).height = 34;
+  const where = {};
+  let row = 6;
+  for (const who of PEOPLE) {
+    heading(sheet, `A${row}`, OWNERS[who]);
+    tableHead(sheet, row + 1, ['Income', 'UK income before the move (£)', 'UK tax paid on it (£)', 'UK income after the move (£)', 'UK tax paid on it (£)', 'US income ($)', 'Total in dollars', 'Notes']);
+    const first = row + 2;
+    Object.entries(INCOME_ROWS).forEach(([name, [label, note]], i) => {
+      const r = first + i;
+      put(sheet, `A${r}`, label);
+      for (const [key, col] of Object.entries(INCOME_COLUMNS)) input(sheet, refs, `people.${who}.${name}.${key}`, `${col}${r}`, 'amount', key === 'us' ? '$#,##0.00' : POUNDS);
+      formula(sheet, `G${r}`, `IF(ISNUMBER(${at(refs, 'rate')}),IF(${at(refs, 'rate')}>0,(SUM(B${r})+SUM(D${r}))/${at(refs, 'rate')}+SUM(F${r}),""),"")`, MONEY);
+      put(sheet, `H${r}`, note, { color: { argb: COLORS.muted } });
+    });
+    const last = first + ROWS.length - 1;
+    put(sheet, `A${last + 1}`, 'US federal tax already withheld');
+    input(sheet, refs, `people.${who}.withheldFederal`, `F${last + 1}`, 'amount', '$#,##0.00');
+    put(sheet, `H${last + 1}`, 'From your W-2 or last pay stub.', { color: { argb: COLORS.muted } });
+    put(sheet, `A${last + 2}`, 'US state tax already withheld');
+    input(sheet, refs, `people.${who}.withheldState`, `F${last + 2}`, 'amount', '$#,##0.00');
+    const names = Object.keys(INCOME_ROWS);
+    const span = (col, a, b) => `Income!$${col}$${first + names.indexOf(a)}:$${col}$${first + names.indexOf(b)}`;
+    where[who] = {
+      all: `Income!$B$${first}:$F$${last + 2}`,
+      invest: (key) => span(INCOME_COLUMNS[key], 'interest', 'fundGains'),
+      earn: (key) => span(INCOME_COLUMNS[key], 'wages', 'other'),
+      every: (key) => span(INCOME_COLUMNS[key], 'interest', 'other'),
+      row: (name) => `Income!$B$${first + names.indexOf(name)}:$F$${first + names.indexOf(name)}`,
+      withheld: `Income!$F$${last + 1}:$F$${last + 2}`,
+    };
+    row = last + 5;
+  }
+  link(sheet, `A${row - 1}`, 'GOV.UK: tax on your pension', 'https://www.gov.uk/tax-on-pension');
+  link(sheet, `A${row}`, 'IRS Publication 519: income to report', 'https://www.irs.gov/publications/p519');
+  return where;
+}
+
+/* ---------- Filing routes ---------- */
+
+export const LEFT_OUT = [
+  'The child tax credit and other credits',
+  'Social Security and Medicare tax',
+  'Self-employment tax',
+  'Net investment income tax and alternative minimum tax',
+  'The foreign earned income exclusion',
+  'Lower rates for long-term gains and qualified dividends',
+  'Extra tax on non-US funds (PFICs)',
+  'Itemized deductions',
+  'Local income taxes, and extra state taxes or lost credits at high incomes',
+  'Community property rules, which can split income between spouses on separate returns',
+];
+
+const ROUTES = {
+  joint: ['Joint return', 'One return for both of you, with all your income from every country for the whole year. In the year of the move you both sign a statement to choose this. Neither of you can make that choice again in a later year.', 'IRS: Nonresident spouse', 'https://www.irs.gov/individuals/international-taxpayers/nonresident-spouse'],
+  separate: ['Separate returns', 'One return each. In the year of the move, the new arrival files a dual-status return. It counts income from the tax residence date and has no standard deduction.', 'IRS: Taxation of dual-status individuals', 'https://www.irs.gov/individuals/international-taxpayers/taxation-of-dual-status-individuals'],
+  head: ['Head of household, plus a separate return', 'The US citizen or green card holder files as head of household. The new arrival files a separate return. It needs a qualifying person other than your spouse.', 'IRS Publication 501: Head of household', 'https://www.irs.gov/publications/p501'],
+};
+
+const PROBLEMS = [
+  ['selfEmployment', 'Self-employment income: US self-employment tax can apply, and the US and UK have an agreement on who collects it.'],
+  ['fundGains', 'Income or gains from non-US funds: extra US tax rules can apply.'],
+  ['pensions', 'Pension income: the planner does not work out pension tax. See GOV.UK and the IRS.'],
+  ['usIncomeBefore', 'US income before the tax residence date: different rules cover it.'],
+  ['earlierUsVisits', 'Earlier time in the US: your tax residence date may be earlier than you think.'],
+  ['twoStates', 'More than one state, or a later move to your state: each state taxes its own share.'],
+  ['marriedAtYearEnd', 'Not married on 31 December: these routes are for married couples.'],
+];
+
+export function buildRoutes(book, refs, data, where) {
+  const sheet = addSheet(book, 'Filing routes', [44, 26, 26, 26, 26, 30, 70, 40], 'Filing routes side by side');
+  const F = (cell) => `'Filing routes'!${abs(cell)}`;
+  const start = (path) => at(refs, path);
+  const yes = (path) => `${start(path)}="Yes"`;
+  const { table, fed, stateSteps, param } = data;
+
+  /* Workings sit under the answers so a preparer can follow them. */
+  const W = 48;
+  heading(sheet, `A${W}`, 'Workings');
+  const cells = {};
+  const work = (row, key, label, text) => {
+    put(sheet, `A${W + row}`, label);
+    formula(sheet, `B${W + row}`, text);
+    cells[key] = F(`B${W + row}`);
+  };
+  const yesNoRange = `'Start here'!$B$14:$B$24`;
+  const bad = [
+    `(COUNTA(${yesNoRange})-COUNTIF(${yesNoRange},"Yes")-COUNTIF(${yesNoRange},"No"))`,
+    ...['residenceDate', 'children', 'rate'].map((p) => `IF(AND(${start(p)}<>"",NOT(ISNUMBER(${start(p)}))),1,0)`),
+    `IF(ISNUMBER(${start('children')}),IF(${start('children')}<0,1,0),0)`,
+    `IF(ISNUMBER(${start('rate')}),IF(OR(${start('rate')}<0.4,${start('rate')}>1),1,0),0)`,
+    `IF(${start('state')}="",0,IF(ISNUMBER(MATCH(${start('state')},${table.range('Name')},0)),0,1))`,
+    ...PEOPLE.map((who) => `COUNTIF(${where[who].all},"<0")`),
+    // Words typed among the amounts: filled cells that are not numbers.
+    ...PEOPLE.map((who) => `(COUNTA(${where[who].all})-COUNT(${where[who].all}))`),
+  ];
+  work(1, 'bad', 'Entries that need checking', bad.join('+'));
+  const needed = ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'usIncomeBefore', 'twoStates'];
+  work(2, 'missing', 'Answers still needed on Start here', needed.map((p) => `IF(${start(p)}="",1,0)`).join('+'));
+  const year = param('taxYear');
+  work(3, 'mode', 'Which rules apply', `IF(${yes('earlierJointChoice')},"later",IF(${start('residenceDate')}>DATE(${year},12,31),"before",IF(${start('residenceDate')}>DATE(${year},1,1),"move-year","later")))`);
+  work(4, 'block', 'Message shown in place of figures', `IF(${cells.bad}>0,"${MESSAGES.entries}",IF(${cells.missing}>0,"${MESSAGES.start}",IF(${cells.mode}="before","${MESSAGES.edition}","")))`);
+  const has = (name) => PEOPLE.map((who) => `COUNTIF(${where[who].row(name)},">0")`).join('+');
+  const flags = {
+    selfEmployment: `${has('selfEmployment')}>0`, fundGains: `${has('fundGains')}>0`, pensions: `${has('pensions')}>0`,
+    usIncomeBefore: yes('usIncomeBefore'), earlierUsVisits: yes('earlierUsVisits'), twoStates: yes('twoStates'),
+    marriedAtYearEnd: `${start('marriedAtYearEnd')}="No"`,
+  };
+  work(5, 'problems', 'Reasons to ask a preparer', Object.values(flags).map((f) => `IF(${f},1,0)`).join('+'));
+  work(6, 'rate', 'Pounds per dollar used', `IF(ISNUMBER(${start('rate')}),IF(${start('rate')}>0,${start('rate')},1),1)`);
+  work(7, 'before', 'Count the new arrival’s income from before the move on separate returns (1 = yes)', `IF(${cells.mode}="move-year",0,1)`);
+  work(8, 'kids', 'Children', `SUM(${start('children')})`);
+  work(9, 'stateRow', 'Row of your state on the Data tab', `IFERROR(MATCH(${start('state')},${table.range('Name')},0),1)`);
+  const headAnswers = ['residentAllYear', 'qualifyingPerson', 'halfCosts'].map((k) => yes(`head.${k}`));
+  work(10, 'headOk', 'Head of household possible (1 = yes)', `IF(AND(${headAnswers.join(',')},OR(${cells.mode}="move-year",${yes('head.spouseApartSixMonths')})),1,0)`);
+  work(11, 'withheld', 'US tax already withheld', `SUM(${where.citizen.withheld})+SUM(${where.arrival.withheld})`);
+  sheet.getCell(`B${W + 11}`).numFmt = MONEY;
+
+  const H = W + 13;
+  tableHead(sheet, H, ['Each return', 'Joint', 'US citizen or green card holder, separate', 'US citizen or green card holder, head of household', 'New arrival, separate']);
+  const columns = [
+    { col: 'B', fed: 'joint', state: 'joint', who: PEOPLE, before: { arrival: '1' }, kids: true },
+    { col: 'C', fed: 'separate', state: 'single', who: ['citizen'], kids: true },
+    { col: 'D', fed: 'head', state: 'single', who: ['citizen'], kids: true },
+    { col: 'E', fed: 'separate', state: 'single', who: ['arrival'], before: { arrival: cells.before }, deduct: cells.before },
+  ];
+  const pick = (h) => `INDEX(${table.range(h)},${cells.stateRow})`;
+  const row = {};
+  const line = (offset, key, label, make, format = MONEY) => {
+    row[key] = H + offset;
+    put(sheet, `A${H + offset}`, label);
+    for (const c of columns) formula(sheet, `${c.col}${H + offset}`, make(c, (k) => `${c.col}$${row[k]}`), format);
+  };
+  const pounds = (group, before, after) => (c) => `(${c.who.map((who) =>
+    `SUM(${where[who][group](after)})+${c.before?.[who] ?? 1}*SUM(${where[who][group](before)})`).join('+')})/${cells.rate}`;
+  const deduct = (c, amount) => (c.deduct ? `${c.deduct}*${amount}` : amount);
+  // An amount that may shrink with income, never less than its floor.
+  const worth = (slot) => (c, r) => deduct(c, `MAX(${pick(`${slot}.${c.state}.floor`)}+0,${pick(`${slot}.${c.state}.amount`)}-${pick(`${slot}.${c.state}.rate`)}*MAX(0,${r('total')}-${pick(`${slot}.${c.state}.from`)}))`);
+  const split = (as) => (c, r) => [['ded', `deduction.${c.state}`], ['ex', `exemption.${c.state}`], ['dep', 'exemption.dependent']]
+    .map(([k, slot]) => `IF(${pick(`${slot}.as`)}="${as}",${r(k)},0)`).join('+');
+
+  line(1, 'investUk', 'UK interest, dividends and gains', pounds('invest', 'ukBefore', 'ukAfter'));
+  line(2, 'earnUk', 'Other UK income', pounds('earn', 'ukBefore', 'ukAfter'));
+  line(3, 'us', 'US income', (c) => c.who.map((who) => `SUM(${where[who].every('us')})`).join('+'));
+  line(4, 'total', 'Income counted', (c, r) => `${r('investUk')}+${r('earnUk')}+${r('us')}`);
+  line(5, 'sd', 'Federal standard deduction', (c) => deduct(c, param(`standardDeduction.${c.fed}`)));
+  line(6, 'taxable', 'Federal taxable income', (c, r) => `MAX(0,${r('total')}-${r('sd')})`);
+  line(7, 'tax', 'Federal tax before credits', (c, r) => `SUMPRODUCT((${fed.range('Route')}="${c.fed}")*(${r('taxable')}>${fed.range('From')})*(${r('taxable')}-${fed.range('From')})*${fed.range('Added rate')})`);
+  line(8, 'investTax', 'UK tax paid on interest, dividends and gains', pounds('invest', 'taxBefore', 'taxAfter'));
+  line(9, 'earnTax', 'UK tax paid on other income', pounds('earn', 'taxBefore', 'taxAfter'));
+  const credit = (g) => (c, r) => `IF(${r('total')}=0,0,MIN(${r(`${g}Tax`)},${r('tax')}*${r(`${g}Uk`)}/${r('total')}))`;
+  line(10, 'investCredit', 'Credit for UK tax on interest, dividends and gains', credit('invest'));
+  line(11, 'earnCredit', 'Credit for UK tax on other income', credit('earn'));
+  line(12, 'federal', 'Federal tax', (c, r) => `${r('tax')}-${r('investCredit')}-${r('earnCredit')}`);
+  line(13, 'ded', 'State standard deduction or credit', worth('deduction'));
+  line(14, 'ex', 'State exemption or credit', worth('exemption'));
+  line(15, 'dep', 'State amount for children', (c) => (c.kids ? `${cells.kids}*${pick('exemption.dependent.amount')}` : '0'));
+  line(16, 'stateTaxable', 'State taxable income', (c, r) => `MAX(0,${r('total')}-(${split('deduction')(c, r)}))`);
+  line(17, 'stateTax', 'State tax on the full income', (c, r) => {
+    const s = (h) => stateSteps.range(h);
+    const x = r('stateTaxable');
+    const steps = `SUMPRODUCT((${s('State')}=${pick('Code')})*(${s('Status')}="${c.state}")*(${x}>${s('From')})*(${x}-${s('From')})*${s('Added rate')})`;
+    const flat = `IF(${x}>${pick('flat.over')},${pick('flat.amount')}+0,0)`;
+    return `IF(OR(${pick('Kind')}="none",${pick('Kind')}="gains-only",${r('total')}=0),0,MAX(0,${steps}+${flat}-(${split('credit')(c, r)})))`;
+  });
+  line(18, 'after', 'Income after the move', (c, r) => `(${c.who.map((who) => `SUM(${where[who].every('ukAfter')})`).join('+')})/${cells.rate}+${r('us')}`);
+  line(19, 'state', 'State tax for the time after the move', (c, r) => `IF(${r('total')}=0,0,${r('stateTax')}*${r('after')}/${r('total')})`);
+
+  /* The answers. */
+  formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.","The routes are listed in no order. Which one suits you depends on more than the total."))`);
+  tableHead(sheet, 5, ['Route', 'Federal tax', 'State tax', 'Total', 'Left to pay after US tax withheld', 'Can you use it?', 'What it means', 'Read more']);
+  const parts = { joint: ['B'], separate: ['C', 'E'], head: ['D', 'E'] };
+  Object.entries(ROUTES).forEach(([route, [name, meaning, linkText, url]], i) => {
+    const r = 6 + i;
+    const sum = (key) => parts[route].map((col) => `${col}$${row[key]}`).join('+');
+    const show = (text) => `IF(${cells.block}<>"",${cells.block},${text})`;
+    put(sheet, `A${r}`, name, { bold: true });
+    formula(sheet, `B${r}`, show(sum('federal')), MONEY);
+    formula(sheet, `C${r}`, show(`IF(${yes('twoStates')},"${MESSAGES.incomplete}",${sum('state')})`), MONEY);
+    formula(sheet, `D${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",${sum('federal')}+${sum('state')})`), MONEY, { bold: true });
+    formula(sheet, `E${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",D${r}-${cells.withheld})`), MONEY);
+    const can = {
+      joint: show(`IF(${cells.mode}="move-year","Yes, if you both choose it","Yes")`),
+      separate: show('"Yes"'),
+      head: `IF(${cells.headOk}=1,${show('"Yes, on your answers"')},"${MESSAGES.head}")`,
+    }[route];
+    formula(sheet, `F${r}`, can);
+    put(sheet, `G${r}`, meaning);
+    link(sheet, `H${r}`, linkText, url);
+    sheet.getRow(r).height = 64;
+    for (const [part, col] of [['federal', 'B'], ['state', 'C'], ['total', 'D'], ['left', 'E'], ['available', 'F']]) refs[`routes.${route}.${part}`] = { sheet: 'Filing routes', cell: `${col}${r}` };
+  });
+  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } });
+
+  heading(sheet, 'A11', 'Reasons to ask a preparer');
+  formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide the total:")`);
+  PROBLEMS.forEach(([key, text], i) => {
+    formula(sheet, `A${13 + i}`, `IF(${flags[key]},${quote(text)},"")`);
+    sheet.mergeCells(`A${13 + i}:G${13 + i}`);
+    refs[`problems.${key}`] = { sheet: 'Filing routes', cell: `A${13 + i}` };
+  });
+
+  heading(sheet, 'A21', 'What this leaves out');
+  put(sheet, 'A22', 'Some of these would lower your tax. Others would raise it, such as self-employment tax and net investment income tax.');
+  sheet.mergeCells('A22:G22');
+  LEFT_OUT.forEach((text, i) => { put(sheet, `A${23 + i}`, `• ${text}`); sheet.mergeCells(`A${23 + i}:G${23 + i}`); });
+
+  heading(sheet, 'A34', 'How it works');
+  [
+    'Federal: add the income each return counts, take off the standard deduction, then apply the brackets.',
+    'Credit for UK tax: the smaller of the UK tax you paid and the US tax on the same income. Interest, dividends and gains are worked out apart from other income, because the IRS limits them separately.',
+    'State: work out tax on the return’s full income, then keep the share earned after the move. States differ. This usually gives a higher figure.',
+    'State figures for separate returns and head of household use the state’s single rates.',
+    'In the year of the move, the new arrival gets no state deduction on a separate return.',
+  ].forEach((text, i) => { put(sheet, `A${35 + i}`, `• ${text}`); sheet.mergeCells(`A${35 + i}:G${35 + i}`); sheet.getRow(35 + i).height = 32; });
+  return { cells, row };
+}
+
+/* ---------- State ---------- */
+
+const KINDS = { none: 'No state income tax', flat: 'One flat rate', graduated: 'Rates that rise with income', 'gains-only': 'Taxes large capital gains only' };
+const FIGURES = (year) => ({ 2026: `Official ${year} figures`, 2025: 'Some figures are from 2025. See the notes.', draft: `Draft or preliminary ${year} figures. See the notes.` });
+
+export function buildState(book, refs, data, { federal, states }) {
+  const sheet = addSheet(book, 'State', [40, 30, 30, 50], 'State income tax');
+  const { table, stateSteps } = data;
+  put(sheet, 'A4', 'Look up another state (optional)');
+  input(sheet, refs, 'stateLookup', 'B4', listOf(table.range('Name'), 'Choose a state from the list.'));
+  put(sheet, 'C4', 'This changes this tab only. Filing routes uses the state on Start here.', { color: { argb: COLORS.muted } });
+  const chosen = `IF($B$4<>"",$B$4,${at(refs, 'state')})`;
+  const nRow = `IFERROR(MATCH(${chosen},${table.range('Name')},0),0)`;
+  put(sheet, 'A5', 'State');
+  formula(sheet, 'B5', `IF(${nRow}=0,"Choose a state",${chosen})`, undefined, { bold: true });
+  put(sheet, 'A6', 'Row on the Data tab', { color: { argb: COLORS.muted } });
+  formula(sheet, 'B6', nRow, undefined, { color: { argb: COLORS.muted } });
+  sheet.getCell('B6').alignment = { horizontal: 'left' };
+  const pick = (h) => `INDEX(${table.range(h)},$B$6)`;
+  const show = (text) => `IF($B$6=0,"",${text})`;
+  const choose = (h, map) => Object.entries(map).reduceRight((rest, [k, v]) => `IF(${pick(h)}=${quote(k)},${quote(v)},${rest})`, '""');
+
+  put(sheet, 'A7', 'Type of tax');
+  formula(sheet, 'B7', show(choose('Kind', KINDS)));
+  put(sheet, 'A8', 'Figures used');
+  formula(sheet, 'B8', show(choose('Figures', FIGURES(states.taxYear))));
+  if (federal.taxYear !== states.taxYear) put(sheet, 'C8', `This file uses ${states.taxYear} state rates. The ${federal.taxYear} rates were not published when we built it.`, { bold: true });
+
+  tableHead(sheet, 10, ['Amounts', 'Single', 'Couple', '']);
+  [['Standard deduction', 'deduction'], ['Exemption for each return', 'exemption']].forEach(([label, slot], i) => {
+    const r = 11 + i;
+    put(sheet, `A${r}`, label);
+    ['single', 'joint'].forEach((who, j) => formula(sheet, `${'BC'[j]}${r}`, show(`IF(${pick(`${slot}.${who}.amount`)}=0,"None",${pick(`${slot}.${who}.amount`)})`), MONEY));
+    formula(sheet, `D${r}`, show(`IF(${pick(`${slot}.single.as`)}="credit","Taken off the tax, not the income. ","")&IF(${pick(`${slot}.single.rate`)}>0,"Shrinks as income rises.","")`));
+  });
+  put(sheet, 'A13', 'Each child');
+  formula(sheet, 'B13', show(`IF(${pick('exemption.dependent.amount')}=0,"None",${pick('exemption.dependent.amount')})`), MONEY);
+  formula(sheet, 'D13', show(`IF(${pick('exemption.dependent.as')}="credit","Taken off the tax, not the income.","")`));
+
+  heading(sheet, 'A15', 'Notes');
+  formula(sheet, 'A16', show(`IF(${pick('Local tax')}=1,"Some places in this state add a local income tax. The planner leaves it out.","")`), undefined, { bold: true });
+  [1, 2, 3].forEach((n) => formula(sheet, `A${16 + n}`, show(`${pick(`Note ${n}`)}&""`)));
+  formula(sheet, 'A20', show(`HYPERLINK(${pick('Agency')},"Open the state tax agency’s site")`), undefined, { color: { argb: COLORS.link }, underline: true });
+  formula(sheet, 'A21', show(`HYPERLINK(${pick('Source link')},"Source: "&${pick('Source')})`), undefined, { color: { argb: COLORS.link }, underline: true });
+  for (let r = 16; r <= 21; r++) { sheet.mergeCells(`A${r}:D${r}`); if (r < 20) sheet.getRow(r).height = 32; }
+
+  tableHead(sheet, 23, ['Single: income from', 'Single: rate', 'Couple: income from', 'Couple: rate']);
+  const most = Math.max(...states.states.flatMap((s) => [s.single.length, s.joint.length]));
+  for (let n = 1; n <= most; n++) {
+    ['single', 'joint'].forEach((who, j) => ['From', 'Rate'].forEach((h, k) => {
+      const text = show(`IF(${n}>${pick(`${who}.count`)},"",INDEX(${stateSteps.range(h)},${pick(`${who}.first`)}+${n - 1}))`);
+      formula(sheet, `${'ABCD'[2 * j + k]}${23 + n}`, text, h === 'Rate' ? '0.00%' : MONEY).alignment = { horizontal: 'left' };
+    }));
+  }
+  const after = 24 + most;
+  put(sheet, `A${after}`, 'Income here means income after deductions.', { color: { argb: COLORS.muted } });
+  put(sheet, `A${after + 1}`, `${states.credit.text} ${states.credit.license}.`, { color: { argb: COLORS.muted } });
+  sheet.mergeCells(`A${after + 1}:D${after + 1}`);
+  sheet.getRow(after + 1).height = 32;
+  link(sheet, `A${after + 2}`, 'Tax Foundation: 2026 state income tax rates', states.credit.url);
+}
