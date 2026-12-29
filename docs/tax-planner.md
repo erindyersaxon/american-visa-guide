@@ -25,6 +25,18 @@ The planner is generated, never edited by hand. One spreadsheet per tax year.
 
 Where two official figures differ, use the one that gives the higher tax and say so in the notes.
 
+6. Add the new year to `OUTPUTS` in `scripts/build-tax-planner.mjs`, to `.gitignore` and to the download buttons on `public/tools/tax-planner.html`. Update the page's dates and history.
+
+The exchange rate is not in the data files. Readers type it from the IRS yearly average page, which publishes each year's rate after the year ends.
+
+## The Tax Foundation license
+
+The state table is under CC BY-NC 4.0, which covers noncommercial use and asks for credit. Erin decided on 29 December 2026 that it is fine to use because the site has no sponsors or ads. **If the site takes sponsors, ads or paid work, check this again first.** The official file could replace the table, because every state was checked at its own source.
+
+## The Google Sheets copy
+
+There is no Google Sheets button yet. To add one, Erin uploads the finished file to Google Sheets, checks that it works, shares it for viewing, and adds its `/copy` link to the page. Repeat this after each update, because the copy does not update itself.
+
 ## Last check: 29 December 2026
 
 All 50 states and DC were checked against their own agency. These differ from Tax Foundation's table of 11 February 2026:

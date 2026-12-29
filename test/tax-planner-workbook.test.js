@@ -285,3 +285,19 @@ test('the tabs come in reading order, and there is one file a year', async () =>
   assert.deepEqual(Object.values(OUTPUTS).map((p) => p.split('/').slice(-3).join('/')), ['public/downloads/american-visa-guide-tax-planner-2026.xlsx', 'public/downloads/american-visa-guide-tax-planner-2027.xlsx']);
   assert.deepEqual(planners[2026].book.worksheets.map((s) => s.name), ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
 });
+
+test('the State tab says how final the figures are', () => {
+  for (const [code, words] of [['MA', /^Official 2026 figures/], ['AZ', /from 2025/], ['UT', /^Draft/]])
+    assert.match(calc(couple({ state: code }))('state.figures'), words, code);
+});
+
+test('Summary asks whether an account counts only when that is unclear', () => {
+  const asks = (type) => calc(withAccounts([account('arrival', type, 100)]))('summary.askAccounts');
+  assert.equal(asks('stocks-isa'), '');
+  assert.match(asks('sipp'), /do they count/);
+});
+
+test('an unclear account does not repeat itself', () => {
+  const text = calc(withAccounts([account('arrival', 'sipp', 100)]))('accounts.0.message');
+  assert.ok((text.match(/ask a preparer/gi) || []).length <= 2, text);
+});

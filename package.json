@@ -17,6 +17,7 @@
     "build:lists": "node scripts/fill-lists.mjs",
     "build:contents": "node scripts/fill-contents.mjs",
     "build:workbook": "node scripts/build-workbook.mjs",
+    "build:tax-planner": "node scripts/build-tax-planner.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",
     "export:data": "node scripts/fair/export-dataset.mjs",
     "zenodo": "node --env-file-if-exists=.env scripts/fair/publish-zenodo.mjs",

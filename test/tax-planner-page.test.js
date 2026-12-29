@@ -1,0 +1,62 @@
+// /tools/tax-planner is the download page for the generated tax and FBAR planner.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const ROOT = path.join(__dirname, '..');
+const PUBLIC = path.join(ROOT, 'public');
+const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const pageFile = path.join(PUBLIC, 'tools/tax-planner.html');
+const page = () => fs.readFileSync(pageFile, 'utf8');
+
+test('the deploy builds the planner before the search index', () => {
+  const cmd = JSON.parse(read('vercel.json')).buildCommand;
+  const [master, planner, search] = ['build-workbook', 'build-tax-planner', 'build-search'].map((s) => cmd.indexOf(`node scripts/${s}.mjs`));
+  assert.ok(master >= 0 && master < planner && planner < search, cmd);
+  assert.equal(JSON.parse(read('package.json')).scripts['build:tax-planner'], 'node scripts/build-tax-planner.mjs');
+});
+
+test('both generated files are git-ignored and linked from the page', async () => {
+  const { OUTPUTS } = await import('../scripts/build-tax-planner.mjs');
+  assert.equal(Object.keys(OUTPUTS).length, 2);
+  for (const file of Object.values(OUTPUTS)) {
+    assert.ok(read('.gitignore').split('\n').includes(path.relative(ROOT, file)), file);
+    assert.ok(page().includes(`href="/${path.relative(PUBLIC, file)}" download`), file);
+  }
+});
+
+test('the page says what stays private and what is left out', () => {
+  assert.match(page(), /nothing you type reaches this site/i);
+  assert.match(page(), /rough estimate/i);
+  assert.match(page(), /not tax advice/i);
+  assert.match(page(), /id="left-out"/);
+  assert.match(page(), /https:\/\/www\.irs\.gov\/publications\/p519/);
+  assert.match(page(), /https:\/\/www\.irs\.gov\/publications\/p501/);
+  assert.match(page(), /https:\/\/taxfoundation\.org\//);
+});
+
+test('the page lists everything the spreadsheet leaves out', async () => {
+  const { LEFT_OUT } = await import('../scripts/tax-planner/sheets.mjs');
+  const text = page().replace(/&rsquo;/g, '’');
+  for (const item of LEFT_OUT) assert.ok(text.includes(item), item);
+});
+
+test('Tools, Tax after you move, and Stages 8 and 9 link to the planner', () => {
+  for (const f of ['tools.html', 'life/tax.html', 'guide/before-you-leave.html', 'guide/us-entry.html'])
+    assert.ok(read(`public/${f}`).includes('href="/tools/tax-planner"'), f);
+});
+
+test('the Tools list and the sitemap include the planner', () => {
+  const { SECTIONS, TOOLS, RELATED_TOOLS } = require('../public/js/section-nav.js');
+  assert.ok(SECTIONS.tools.groups.flatMap((g) => g.links).some((l) => l.href === '/tools/tax-planner'));
+  assert.equal(TOOLS['/tools/tax-planner'].title, 'Tax and FBAR planner');
+  for (const p of ['/life/tax', '/guide/before-you-leave', '/guide/us-entry']) assert.ok(RELATED_TOOLS[p].includes('/tools/tax-planner'), p);
+  assert.ok(read('public/sitemap.xml').includes('https://www.americanvisaguide.com/tools/tax-planner<'));
+});
+
+test('the master workbook gains exactly one planner task', async () => {
+  const { loadStages } = await import('../scripts/workbook/extract.mjs');
+  const found = JSON.stringify(loadStages(PUBLIC)).match(/in the tax planner/gi) || [];
+  assert.equal(found.length, 1);
+});

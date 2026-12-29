@@ -71,7 +71,7 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     cell('T', `S${r}*${number(`G${r}`)}`);
     cell('U', `M${r}*${number(`G${r}`)}*IF(${moveYear},${number(`F${r}`)},${number(`E${r}`)})`);
     const done = `AND(T${r}=1,OR(A${r}="${OWNERS.citizen}",U${r}=1))`;
-    const says = (col, name) => `"${name}: "&IF(${col}${r}="yes","counts. ",IF(${col}${r}="no","does not count. ","ask a preparer. "))`;
+    const says = (col, name) => `"${name}: "&IF(${col}${r}="yes","counts. ",IF(${col}${r}="no","does not count. ","unclear. "))`;
     const why = `IF(OR(N${r}="ask",O${r}="ask"),"${MESSAGES.ask}. ","")&${pick('Note')}&""`;
     formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
     formula(sheet, `I${r}`, `IF(L${r}=0,"",IF(${pick('Fund')}=1,HYPERLINK("${SITE}/life/tax#life_7a","PFICs: UK investments"),IF(${pick('Link')}<>"",HYPERLINK(${pick('Link')},"GOV.UK"),"")))`, undefined, { color: { argb: 'FF1F5F99' }, underline: true });
@@ -104,15 +104,15 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     const core = `IF(SUM(${range('K')})=0,"${MESSAGES.accounts}",IF(${over(true)},"${MESSAGES.file}",IF(${unfinished},"${MESSAGES.accounts}",IF(${over(false)},"${MESSAGES.ask}","${MESSAGES.no}"))))`;
     const needsDate = path === 'fbar.arrival' || path === 'form8938.joint' || path === 'form8938.arrival';
     formula(sheet, `B${r}`, needsDate ? `IF(${residence}="","${MESSAGES.start}",IF(${cells.mode}="before","${MESSAGES.edition}",${core}))` : core, undefined, { bold: true });
-    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “ask a preparer” count.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
-    sheet.getRow(r).height = 46;
+    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
+    sheet.getRow(r).height = 62;
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };
   });
   [
     'The FBAR is worked out for each person. A joint account counts in full for each owner. If all your accounts together pass $10,000 at any time in the year, you file.',
     'The FBAR figures use the whole calendar year, even for someone who moved partway through it. The IRS page does not address that case, so this is the stricter reading.',
     'Form 8938 is worked out for each return. It is needed only if you must file a tax return. On a joint return it uses the whole year. On the new arrival’s separate return it starts at the tax residence date.',
-    'Accounts the IRS chart does not name count toward the totals to be safe, and say “ask a preparer”.',
+    'Accounts the IRS chart does not name count toward the totals to be safe, and say “unclear”.',
   ].forEach((text, i) => { put(sheet, `A${17 + i}`, `• ${text}`, MUTED); sheet.mergeCells(`A${17 + i}:H${17 + i}`); sheet.getRow(17 + i).height = 30; });
   link(sheet, 'A21', 'IRS: Form 8938 and FBAR compared', 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements');
   link(sheet, 'C21', 'FinCEN: file the FBAR', 'https://bsaefiling.fincen.gov/file/FBAR');
@@ -172,7 +172,9 @@ export function buildSummary(book, refs, data, where, routes, { federal }) {
   });
   const flagged = Array.from({ length: ACCOUNT_ROWS }, (_, i) => refs[`accounts.${i}.message`].cell);
   const messages = `Accounts!$H$${flagged[0].slice(1)}:$H$${flagged.at(-1).slice(1)}`;
-  formula(sheet, 'A37', `IF(COUNTIF(${messages},"*${MESSAGES.ask}*")>0,"Accounts marked “ask a preparer”: do they count for the FBAR or Form 8938?","")`);
+  const unclear = (col) => messages.replaceAll('$H$', `$${col}$`);
+  refs['summary.askAccounts'] = { sheet: 'Summary', cell: 'A37' };
+  formula(sheet, 'A37', `IF(COUNTIF(${unclear('N')},"ask")+COUNTIF(${unclear('O')},"ask")>0,"Accounts marked “unclear”: do they count for the FBAR or Form 8938?","")`);
   formula(sheet, 'A38', `IF(COUNTIF(${messages},"*PFIC*")>0,"Funds: are any of these PFICs, and is Form 8621 needed?","")`);
   sheet.mergeCells('A37:E37');
   sheet.mergeCells('A38:E38');
@@ -213,12 +215,12 @@ export function buildAbout(book, { federal, states, generatedAt }) {
 
   head('Federal sources');
   federal.sources.forEach((s) => source(`${s.title}, checked ${longDate(federal.asOf)}`, s.url));
-  say('Publications 519 and 501 were the editions for 2025 returns when we checked.');
+  say('Publications 519 and 501 were the editions for 2025 returns when I checked.');
 
   head('State sources');
   source(`Tax Foundation: 2026 State Individual Income Tax Rates and Brackets, as of 11 February 2026`, states.credit.url);
   source(`Tax Foundation’s license: ${states.credit.license}`, states.credit.licenseUrl);
-  say(`We reformatted Tax Foundation’s table and changed figures where a state’s own figures differ. We checked every state on ${longDate(states.asOf)}. The State tab links each state’s source.`);
+  say(`I reformatted Tax Foundation’s table and changed figures where a state’s own figures differ. I checked every state on ${longDate(states.asOf)}. The State tab links each state’s source.`);
 
   head('What the estimate leaves out');
   LEFT_OUT.forEach((text) => say(`• ${text}`));

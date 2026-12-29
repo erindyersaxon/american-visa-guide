@@ -23,8 +23,8 @@ export function addSheet(book, name, widths, title, { warn = true } = {}) {
   sheet.columns = widths.map((width) => ({ width }));
   sheet.sheetProtection = { sheet: true, formatColumns: false, formatRows: false };
   sheet.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
-  put(sheet, 'A1', title, { bold: true, size: 16, color: { argb: COLORS.head } });
-  if (warn) put(sheet, 'A2', WARNING, { bold: true });
+  put(sheet, 'A1', title, { bold: true, size: 16, color: { argb: COLORS.head } }).alignment = {};
+  if (warn) put(sheet, 'A2', WARNING, { bold: true }).alignment = {};
   return sheet;
 }
 
@@ -76,6 +76,9 @@ export const at = (refs, path) => `'${refs[path].sheet}'!${abs(refs[path].cell)}
 const listOf = (range, error) => ({ type: 'list', formulae: [range], error });
 
 /* ---------- Data ---------- */
+
+// Words, not years: apps disagree on whether the text "2026" is a number.
+const STATUS_WORDS = { 2026: 'official', 2025: 'earlier', draft: 'draft' };
 
 const SLOTS = [['deduction', 'single'], ['deduction', 'joint'], ['exemption', 'single'], ['exemption', 'joint'], ['exemption', 'dependent']];
 
@@ -140,7 +143,7 @@ export function buildData(book, { federal, states, types }) {
     }),
     s.flatAmount?.over, s.flatAmount?.amount, s.localTax ? 1 : 0,
     ...place[`${s.code}.single`], ...place[`${s.code}.joint`],
-    s.agencyUrl, s.source.title, s.source.url, s.source.status, ...[0, 1, 2].map((i) => s.notes[i] ?? null),
+    s.agencyUrl, s.source.title, s.source.url, STATUS_WORDS[s.source.status], ...[0, 1, 2].map((i) => s.notes[i] ?? null),
   ]));
 
   const accountTypes = block('Account types', ['Type', 'FBAR', 'Form 8938', 'Fund', 'Note', 'Link'],
@@ -153,7 +156,7 @@ export function buildData(book, { federal, states, types }) {
 export function buildStart(book, refs, data, { federal }) {
   const year = federal.taxYear;
   const sheet = addSheet(book, 'Start here', [62, 34, 74], `Tax and FBAR planner, ${year}`);
-  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow cells only.');
+  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow cells only.').alignment = {};
   const ask = (row, path, label, check, help, format) => {
     put(sheet, `A${row}`, label);
     input(sheet, refs, path, `B${row}`, check, format);
@@ -182,7 +185,7 @@ export function buildStart(book, refs, data, { federal }) {
     'If yes, the planner cannot work out state tax.');
 
   heading(sheet, 'A20', 'Head of household questions');
-  put(sheet, 'C20', 'Most couples who live together cannot use head of household. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
+  put(sheet, 'C20', 'It needs a qualifying person other than your spouse. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
   ask(21, 'head.residentAllYear', `Was one of you a US citizen or US tax resident for all of ${year}?`, 'yesNo');
   ask(22, 'head.qualifyingPerson', 'Did a qualifying person, usually your child, live with that spouse for more than half the year?', 'yesNo', 'Your husband or wife does not count as the qualifying person.');
   ask(23, 'head.halfCosts', 'Did that spouse pay more than half the cost of keeping up the home?', 'yesNo');
@@ -208,7 +211,7 @@ const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 
 
 export function buildIncome(book, refs) {
   const sheet = addSheet(book, 'Income', [38, 17, 17, 17, 17, 17, 18, 62], 'Income for the year');
-  put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.');
+  put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.').alignment = {};
   put(sheet, 'A4', '“The move” is each person’s own date. For the new arrival, it is the tax residence date on Start here. For the other spouse, it is the day they started living in the state. If you lived there all year, put everything under “after the move”.');
   sheet.mergeCells('A4:H4');
   sheet.getRow(4).height = 34;
@@ -380,6 +383,7 @@ export function buildRoutes(book, refs, data, where) {
 
   /* The answers. */
   formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.","The routes are listed in no order. Which one suits you depends on more than the total."))`);
+  sheet.mergeCells('A3:G3');
   tableHead(sheet, 5, ['Route', 'Federal tax', 'State tax', 'Total', 'Left to pay after US tax withheld', 'Can you use it?', 'What it means', 'Read more']);
   const parts = { joint: ['B'], separate: ['C', 'E'], head: ['D', 'E'] };
   Object.entries(ROUTES).forEach(([route, [name, meaning, linkText, url]], i) => {
@@ -402,7 +406,7 @@ export function buildRoutes(book, refs, data, where) {
     sheet.getRow(r).height = 64;
     for (const [part, col] of [['federal', 'B'], ['state', 'C'], ['total', 'D'], ['left', 'E'], ['available', 'F']]) refs[`routes.${route}.${part}`] = { sheet: 'Filing routes', cell: `${col}${r}` };
   });
-  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } });
+  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } }).alignment = {};
 
   heading(sheet, 'A11', 'Reasons to ask a preparer');
   formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide the total:")`);
@@ -431,7 +435,7 @@ export function buildRoutes(book, refs, data, where) {
 /* ---------- State ---------- */
 
 const KINDS = { none: 'No state income tax', flat: 'One flat rate', graduated: 'Rates that rise with income', 'gains-only': 'Taxes large capital gains only' };
-const FIGURES = (year) => ({ 2026: `Official ${year} figures`, 2025: 'Some figures are from 2025. See the notes.', draft: `Draft or preliminary ${year} figures. See the notes.` });
+const FIGURES = (year) => ({ official: `Official ${year} figures`, earlier: 'Some figures are from 2025. See the notes.', draft: `Draft or preliminary ${year} figures. See the notes.` });
 
 export function buildState(book, refs, data, { federal, states }) {
   const sheet = addSheet(book, 'State', [40, 30, 30, 50], 'State income tax');
@@ -454,7 +458,8 @@ export function buildState(book, refs, data, { federal, states }) {
   formula(sheet, 'B7', show(choose('Kind', KINDS)));
   put(sheet, 'A8', 'Figures used');
   formula(sheet, 'B8', show(choose('Figures', FIGURES(states.taxYear))));
-  if (federal.taxYear !== states.taxYear) put(sheet, 'C8', `This file uses ${states.taxYear} state rates. The ${federal.taxYear} rates were not published when we built it.`, { bold: true });
+  refs['state.figures'] = { sheet: 'State', cell: 'B8' };
+  if (federal.taxYear !== states.taxYear) put(sheet, 'C8', `This file uses ${states.taxYear} state rates. The ${federal.taxYear} rates were not published when this file was built.`, { bold: true });
 
   tableHead(sheet, 10, ['Amounts', 'Single', 'Couple', '']);
   [['Standard deduction', 'deduction'], ['Exemption for each return', 'exemption']].forEach(([label, slot], i) => {
