@@ -17,13 +17,11 @@ test('the deploy builds the planner before the search index', () => {
   assert.equal(JSON.parse(read('package.json')).scripts['build:tax-planner'], 'node scripts/build-tax-planner.mjs');
 });
 
-test('both generated files are git-ignored and linked from the page', async () => {
-  const { OUTPUTS } = await import('../scripts/build-tax-planner.mjs');
-  assert.equal(Object.keys(OUTPUTS).length, 2);
-  for (const file of Object.values(OUTPUTS)) {
-    assert.ok(read('.gitignore').split('\n').includes(path.relative(ROOT, file)), file);
-    assert.ok(page().includes(`href="/${path.relative(PUBLIC, file)}" download`), file);
-  }
+test('the generated file is git-ignored and linked from the page', async () => {
+  const { OUTPUT } = await import('../scripts/build-tax-planner.mjs');
+  assert.ok(read('.gitignore').split('\n').includes(path.relative(ROOT, OUTPUT)));
+  assert.ok(page().includes(`href="/${path.relative(PUBLIC, OUTPUT)}" download`));
+  assert.ok(!/tax-planner-20\d\d\.xlsx/.test(page()));
 });
 
 test('the page says what stays private and what is left out', () => {

@@ -36,7 +36,7 @@ For figures, Erin chose full rough estimates over federal only or no dollar figu
 
 ## The workbook
 
-One file per tax year: 2026 and 2027. Yellow cells are for typing; everything else is locked without a password. Every tab with a figure says "Rough estimate, not tax advice".
+One file with a choice of tax year, 2026 or 2027, on Start here. Erin asked for this on 29 December 2026, in place of one file per year. Headings change color with the year. Yellow cells are for typing; everything else is locked without a password. Every tab with a figure says "Rough estimate, not tax advice".
 
 ### 1. Start here
 
@@ -113,7 +113,7 @@ A single data file per tax year holds every bracket, deduction and threshold, ea
 - **Residence and routes:** IRS Publication 519 and Publication 501. The current editions cover tax year 2025; recheck when the next ones come out.
 - **Accounts:** IRS comparison chart, Form 8938 instructions, IRS FBAR page.
 - **Exchange rate:** IRS yearly averages for income. FBAR and Form 8938 use the year-end rate, so the Accounts tab has its own rate cell.
-- **State:** Tax Foundation, 2026 rates as of 11 February 2026. Some rows still hold 2025 brackets; the planner carries that note through. The 2027 edition uses 2026 state figures, labeled, until Tax Foundation publishes 2027.
+- **State:** Tax Foundation, 2026 rates as of 11 February 2026. Some rows still hold 2025 brackets; the planner carries that note through. Choosing 2027 uses 2026 state figures, labeled, until Tax Foundation publishes 2027.
 
 Tax Foundation's license is CC BY-NC 4.0: credit and link it, and state that we reformatted the table. If the site ever takes sponsors or ads, revisit this first.
 
@@ -121,7 +121,7 @@ Spot-check at least eight states against the state's own agency before launch: M
 
 ## On the site
 
-- A page at `/tools/tax-planner`: what it does, what it leaves out, a download for each year and the date checked.
+- A page at `/tools/tax-planner`: what it does, what it leaves out, a download and the date checked.
 - It says the file stays on the reader's device and nothing they type reaches the site.
 - Links from `/life/tax`, Stage 8 and the tools list.
 - One task on the Stage 9 action list. The master workbook's Tasks tab picks it up by itself.
@@ -137,7 +137,7 @@ Spot-check at least eight states against the state's own agency before launch: M
 
 ## Claude's calls to check
 
-- Two files, one per tax year, instead of a year selector.
+- Replaced on 29 December 2026: two files, one per tax year. There is now one file with a year choice.
 - FBAR uses the whole calendar year even for someone who arrived partway through. The IRS page does not address a part-year resident, so this takes the strict reading.
 - State tax is worked out on full-year income, then shared by time in the state. States differ; this usually gives the higher figure.
 - No route is marked cheapest, though the totals sit side by side.

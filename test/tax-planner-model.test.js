@@ -184,6 +184,6 @@ test('a half-filled account never says No, but never hides a File', () => {
 
 test('someone who moves after the tax year gets the edition message, not an answer', () => {
   const r = accounts(withAccounts([joint(9000)], { residenceDate: '2027-02-01' }));
-  assert.equal(r.fbar.arrival, 'This edition covers the year you move, or later');
+  assert.equal(r.fbar.arrival, 'Choose the year you move, or a later year');
   assert.equal(r.fbar.citizen, 'File');
 });

@@ -1,6 +1,6 @@
 # Tax and FBAR planner: how it stays current
 
-The planner is generated, never edited by hand. One spreadsheet per tax year.
+The planner is generated, never edited by hand. One spreadsheet covers every year in `YEARS`, and the reader chooses the year on Start here.
 
 ## Where the figures live
 
@@ -25,7 +25,7 @@ The planner is generated, never edited by hand. One spreadsheet per tax year.
 
 Where two official figures differ, use the one that gives the higher tax and say so in the notes.
 
-6. Add the new year to `OUTPUTS` in `scripts/build-tax-planner.mjs`, to `.gitignore` and to the download buttons on `public/tools/tax-planner.html`. Update the page's dates and history.
+6. Change `YEARS` in `scripts/build-tax-planner.mjs`, and give each year after the first a color in `ACCENTS` in `scripts/tax-planner/sheets.mjs`. The first year must be the one the state figures cover. Update the years, dates and history on `public/tools/tax-planner.html`.
 
 The exchange rate is not in the data files. Readers type it from the IRS yearly average page, which publishes each year's rate after the year ends.
 
@@ -45,6 +45,8 @@ All 50 states and DC were checked against their own agency. These differ from Ta
 - **2026 amounts published later:** Arkansas, California, Hawaii (standard deduction), Louisiana, Maine, Massachusetts (surtax starts at $1,107,750), North Dakota, Oregon, Vermont.
 - **Rules a rate table cannot show:** Ohio adds $332 once taxable income passes $26,050.
 - **Still not final:** Arizona's 2026 standard deduction and Idaho's 2026 starting level (2025 figures used); Utah and Vermont (draft or preliminary); the child amounts for Maine and South Carolina (2025); Iowa's $40 credit (Tax Foundation only).
+
+New Mexico’s brackets come from House Bill 252 (2024). The state’s 2026 Tax Expenditure Report shows the same ones, but its link is a long file-storage address, so the planner links the law.
 
 The eight states in the design matched or were corrected: New York, Pennsylvania, Texas and Florida matched. Massachusetts, California, Ohio and Washington were corrected. Washington's income tax on income over $1 million starts on 1 January 2028, so it must go into the 2028 edition.
 

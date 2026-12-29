@@ -1,45 +1,40 @@
 /* The Accounts, Summary and About tabs. Layout helpers and the tax tabs are in
    sheets.mjs; the account rules are the ones in model.mjs. */
 import { MESSAGES } from './model.mjs';
-import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT } from './sheets.mjs';
+import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, longDate } from './sheets.mjs';
 
 const SITE = 'https://www.americanvisaguide.com';
 const MUTED = { color: { argb: 'FF5A5A5A' } };
 const MONEY = '$#,##0;-$#,##0;$0';
 const ACCOUNT_ROWS = 40;
 
-export function longDate(date) {
-  const d = typeof date === 'string' ? new Date(`${date}T00:00:00Z`) : date;
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-}
-
 /* ---------- Accounts ---------- */
 
-export function buildAccounts(book, refs, data, routes, { federal }) {
-  const year = federal.taxYear;
-  const sheet = addSheet(book, 'Accounts', [34, 30, 38, 14, 22, 24, 22, 60, 34, 4, ...Array(14).fill(13)], 'Accounts outside the US');
+export function buildAccounts(book, refs, data, routes) {
+  const sheet = addSheet(book, 'Accounts', [34, 30, 38, 14, 22, 24, 22, 90, 34, 4, ...Array(14).fill(13)], 'Accounts outside the US');
   const { param, accountTypes } = data;
   const { cells } = routes;
   put(sheet, 'A3', 'The FBAR goes to FinCEN, part of the US Treasury. Form 8938 goes to the IRS with your tax return. An account can need both.');
   sheet.mergeCells('A3:H3');
 
   const pounds = '0.0000';
-  put(sheet, 'A5', `Pounds per US dollar on 31 December ${year}`);
+  put(sheet, 'A5', `Pounds per US dollar on 31 December {year}`);
   input(sheet, refs, 'yearEndRate', 'B5', 'rate', pounds);
   link(sheet, 'C5', 'US Treasury exchange rates', 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange');
   ['citizen', 'arrival'].forEach((who, i) => {
-    put(sheet, `A${6 + i}`, `Does the IRS treat the ${who === 'citizen' ? 'US citizen or green card holder' : 'new arrival'} as living abroad for ${year}?`);
+    put(sheet, `A${6 + i}`, `Does the IRS treat the ${who === 'citizen' ? 'US citizen or green card holder' : 'new arrival'} as living abroad for {year}?`);
     input(sheet, refs, `livedAbroad.${who}`, `B${6 + i}`, 'yesNo');
   });
   put(sheet, 'C6', 'This raises the Form 8938 limits. Leave blank if you are not sure: the planner then uses the lower limits.', MUTED);
 
   /* One row per account, with its workings to the right. */
   const HEAD = 24;
+  [5, 6, 7, HEAD].forEach((r) => { sheet.getRow(r).height = 62; });
   const first = HEAD + 1;
   const last = HEAD + ACCOUNT_ROWS;
   const range = (col) => `$${col}$${first}:$${col}$${last}`;
   heading(sheet, `A${HEAD - 1}`, 'Your accounts');
-  tableHead(sheet, HEAD, ['Owner', 'Bank or firm (optional)', 'Type', 'Currency', `Highest balance in all of ${year}`, 'Highest balance since the tax residence date', `Balance on 31 December ${year}`, 'What this row means', 'Read more']);
+  tableHead(sheet, HEAD, ['Owner', 'Bank or firm (optional)', 'Type', 'Currency', `Highest balance in all of {year}`, 'Highest balance since the tax residence date', `Balance on 31 December {year}`, 'What this row means', 'Read more']);
   const work = ['Row started', 'Type found', 'Basics done', 'FBAR', 'Form 8938', 'Highest, $', 'Since move, $', 'Year end, $', 'FBAR ready', '8938 ready', '8938 ready, new arrival', 'Owner missing'];
   work.forEach((label, i) => put(sheet, `${String.fromCharCode(75 + i)}${HEAD}`, label, MUTED));
   const rate = at(refs, 'yearEndRate');
@@ -78,6 +73,7 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     const why = `IF(OR(N${r}="ask",O${r}="ask"),"${MESSAGES.ask}. ","")&${pick('Note')}&""`;
     formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},IF(${odd},"Check this row: a highest balance is lower than another balance here. ","")&${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
     formula(sheet, `I${r}`, `IF(L${r}=0,"",IF(${pick('Fund')}=1,HYPERLINK("${SITE}/life/tax#life_7a","PFICs: UK investments"),IF(${pick('Link')}<>"",HYPERLINK(${pick('Link')},"GOV.UK"),"")))`, undefined, { color: { argb: 'FF1F5F99' }, underline: true });
+    sheet.getRow(r).height = 47;
     refs[`accounts.${i}.message`] = { sheet: 'Accounts', cell: `H${r}` };
   }
 
@@ -126,9 +122,8 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
 
 /* ---------- Summary ---------- */
 
-export function buildSummary(book, refs, data, where, routes, { federal }) {
-  const year = federal.taxYear;
-  const sheet = addSheet(book, 'Summary', [46, 24, 24, 24, 24], `Summary for a tax preparer, ${year}`);
+export function buildSummary(book, refs, data, where, routes) {
+  const sheet = addSheet(book, 'Summary', [46, 24, 24, 24, 24], 'Summary for a tax preparer');
   sheet.pageSetup = { orientation: 'portrait', fitToPage: true, fitToWidth: 1, fitToHeight: 1 };
   const { cells } = routes;
   const r = (path) => at(refs, path);
@@ -187,8 +182,8 @@ export function buildSummary(book, refs, data, where, routes, { federal }) {
 
   heading(sheet, 'A41', 'Dates');
   const dates = [
-    ['Federal tax return', `${longDate(federal.dueDate)}. With an extension: ${longDate(federal.extendedDate)}. An extension gives you more time to file, not to pay.`],
-    ['FBAR', `15 April ${year + 1}, with an automatic extension to 15 October ${year + 1}.`],
+    ['Federal tax return', { formula: data.param('returnDates') }],
+    ['FBAR', { formula: data.param('fbarDates') }],
     ['Form 8938', 'Goes in with your federal tax return.'],
     ['State tax return', 'Check your state tax agency. The State tab has the link.'],
   ];
@@ -206,12 +201,12 @@ export function buildSummary(book, refs, data, where, routes, { federal }) {
 /* ---------- About ---------- */
 
 export function buildAbout(book, { federal, states, generatedAt }) {
-  const sheet = addSheet(book, 'About', [120], 'About this planner');
+  const sheet = addSheet(book, 'About', [120, 18], 'About this planner', { yearCell: 'B1' });
   let row = 3;
   const say = (text, font) => put(sheet, `A${row++}`, text, font);
   const head = (text) => { row += 1; heading(sheet, `A${row++}`, text); };
   const source = (text, url) => link(sheet, `A${row++}`, text, url);
-  say(`${federal.taxYear} edition. Made by American Visa Guide on ${longDate(generatedAt)}. Figures checked ${longDate(federal.asOf)}.`);
+  say(`For tax years ${federal.map((f) => f.taxYear).join(' and ')}. Made by American Visa Guide on ${longDate(generatedAt)}. Federal figures checked ${longDate(federal.at(-1).asOf)}.`);
   say('This planner is for planning. It is not tax advice, and it does not prepare a return. Ask a tax preparer who knows both the US and the UK before you file.');
   say('Your figures stay in your own copy of this file. American Visa Guide never sees them.');
 
@@ -220,7 +215,9 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   say('It does not cover business owners, trusts, rental property, or US tax returns that should have been filed in earlier years. Take those to a preparer.');
 
   head('Federal sources');
-  federal.sources.forEach((s) => source(`${s.title}, checked ${longDate(federal.asOf)}`, s.url));
+  // Most sources serve both years, so list each one once.
+  const all = new Map(federal.flatMap((f) => f.sources.map((s) => [s.url, `${s.title}, checked ${longDate(f.asOf)}`])));
+  all.forEach((text, url) => source(text, url));
   say('Publications 519 and 501 were the editions for 2025 returns when I checked.');
 
   head('State sources');

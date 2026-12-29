@@ -6,7 +6,7 @@ export const MESSAGES = {
   entries: 'Check your entries',
   incomplete: 'Incomplete: ask a preparer',
   head: 'Not on your answers',
-  edition: 'This edition covers the year you move, or later',
+  edition: 'Choose the year you move, or a later year',
   accounts: 'Fill in your accounts',
   file: 'File',
   no: 'No on these numbers',

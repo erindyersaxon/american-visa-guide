@@ -7,28 +7,27 @@ const states = require('../data/tax-planner/states-2026.json');
 const types = require('../data/tax-planner/account-types.json');
 
 const st = (code) => states.states.find((s) => s.code === code);
-const planners = {};
+let planner;
 let model;
 let OWNERS;
 test.before(async () => {
   model = await import('../scripts/tax-planner/model.mjs');
   const built = await import('../scripts/build-tax-planner.mjs');
   ({ OWNERS } = built);
-  for (const year of [2026, 2027])
-    planners[year] = built.buildPlanner({ federal: federal[year], states, types, generatedAt: new Date('2026-12-29T00:00:00Z') });
+  planner = built.buildPlanner({ federal: [federal[2026], federal[2027]], states, types, generatedAt: new Date('2026-12-29T00:00:00Z') });
 });
 const labels = {
   state: (code) => st(code)?.name,
   owner: (key) => OWNERS[key],
   type: (key) => types.find((t) => t.key === key)?.label,
 };
-const calc = (input, year = 2026) => recalc(planners[year].book, planners[year].refs, input, labels);
-const formulas = (year = 2026) => planners[year].book.worksheets.flatMap((sheet) => {
+const calc = (input, year = 2026) => recalc(planner.book, planner.refs, { taxYear: year, ...input }, labels);
+const formulas = () => planner.book.worksheets.flatMap((sheet) => {
   const out = [];
   sheet.eachRow((row) => row.eachCell((cell) => cell.formula && out.push({ at: `${sheet.name}!${cell.address}`, formula: cell.formula })));
   return out;
 });
-const words = (year = 2026) => planners[year].book.worksheets.flatMap((sheet) => {
+const words = () => planner.book.worksheets.flatMap((sheet) => {
   const out = [];
   sheet.eachRow((row) => row.eachCell((cell) => out.push(String(cell.formula ?? cell.value?.text ?? cell.value ?? ''))));
   return out;
@@ -109,7 +108,7 @@ test('an empty file shows messages, never an error', () => {
 });
 
 test('leaving out any one answer on Start here gives a message', () => {
-  for (const key of ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'twoStates', 'usIncomeBefore', 'usWorkUkPay']) {
+  for (const key of ['taxYear', 'residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'twoStates', 'usIncomeBefore', 'usWorkUkPay']) {
     const get = calc(couple({ [key]: undefined }));
     assert.equal(get('routes.joint.total'), 'Fill in Start here', key);
     for (const cell of get.all()) assert.ok(!isErrorValue(cell.value), `${key}: ${cell.sheet} row ${cell.r} column ${cell.c}`);
@@ -119,7 +118,7 @@ test('leaving out any one answer on Start here gives a message', () => {
 test('a pasted word, a negative number or a bad date says Check your entries', () => {
   const bad = [
     { people: (p) => { p.citizen.rows.wages.us = 'abc'; } }, { people: (p) => { p.arrival.rows.other.ukAfter = -5; } },
-    { people: (p) => { p.arrival.withheldState = 'n/a'; } }, { children: 'two' }, { rate: 1.32 }, { rate: 'about 0.8' },
+    { people: (p) => { p.arrival.withheldState = 'n/a'; } }, { children: 'two' }, { rate: 1.32 }, { rate: 'about 0.8' }, { taxYear: 2025 }, { taxYear: 'next year' },
   ];
   for (const over of bad) {
     const get = calc(couple(over));
@@ -129,14 +128,15 @@ test('a pasted word, a negative number or a bad date says Check your entries', (
 });
 
 test('the exchange rate rejects an upside-down rate', () => {
-  const { book, refs } = planners[2026];
+  const { book, refs } = planner;
   const cell = book.getWorksheet(refs.rate.sheet).getCell(refs.rate.cell);
   assert.equal(cell.dataValidation.type, 'decimal');
   assert.deepEqual(cell.dataValidation.formulae, [0.4, 1]);
 });
 
 test('only yellow cells can be typed in', () => {
-  for (const { book, refs } of Object.values(planners)) {
+  {
+    const { book, refs } = planner;
     const inputs = new Set(Object.values(refs).filter((r) => r.input).map((r) => `${r.sheet}!${r.cell}`));
     for (const sheet of book.worksheets) {
       assert.equal(sheet.sheetProtection.sheet, true, sheet.name);
@@ -164,7 +164,7 @@ test('no formula uses a function Google Sheets or older Excel lacks', () => {
 test('no route is called best, and every tab with a figure carries the warning', () => {
   for (const w of words()) assert.ok(!/\b(best|cheapest|recommend\w*)\b/i.test(w), w);
   for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
-    assert.equal(planners[2026].book.getWorksheet(name).getCell('A2').value, 'Rough estimate, not tax advice', name);
+    assert.equal(planner.book.getWorksheet(name).getCell('A2').value, 'Rough estimate, not tax advice', name);
 });
 
 test('the copy follows the house style', () => {
@@ -180,7 +180,7 @@ test('the State tab shows the chosen state, its notes and its agency', () => {
   assert.ok(formulas().some((f) => f.at.startsWith('State!') && f.formula.includes('HYPERLINK(')));
 });
 
-test('the 2027 file says it uses 2026 state rates', () => {
+test('choosing 2027 says it uses 2026 state rates', () => {
   const on = (year) => calc(couple({ state: 'MA', residenceDate: `${year}-07-01` }), year).all().filter((c) => c.sheet === 'State').some((c) => /2026 state rates/.test(String(c.value)));
   assert.equal(on(2027), true);
   assert.equal(on(2026), false);
@@ -252,7 +252,7 @@ test('an unfinished account row says so', () => {
 });
 
 test('Summary fits one printed page and repeats the route totals', () => {
-  const setup = planners[2026].book.getWorksheet('Summary').pageSetup;
+  const setup = planner.book.getWorksheet('Summary').pageSetup;
   assert.equal(setup.fitToPage, true);
   assert.equal(setup.fitToWidth, 1);
   assert.equal(setup.fitToHeight, 1);
@@ -271,7 +271,7 @@ test('Summary lists the filing dates', () => {
 
 test('About lists every source with its date, and credits Tax Foundation', () => {
   for (const year of [2026, 2027]) {
-    const about = planners[year].book.getWorksheet('About');
+    const about = planner.book.getWorksheet('About');
     const text = [];
     about.eachRow((row) => row.eachCell((cell) => text.push(cell.value?.text ? `${cell.value.text} ${cell.value.hyperlink}` : String(cell.value))));
     const all = text.join('\n');
@@ -282,10 +282,10 @@ test('About lists every source with its date, and credits Tax Foundation', () =>
   }
 });
 
-test('the tabs come in reading order, and there is one file a year', async () => {
-  const { OUTPUTS } = await import('../scripts/build-tax-planner.mjs');
-  assert.deepEqual(Object.values(OUTPUTS).map((p) => p.split('/').slice(-3).join('/')), ['public/downloads/american-visa-guide-tax-planner-2026.xlsx', 'public/downloads/american-visa-guide-tax-planner-2027.xlsx']);
-  assert.deepEqual(planners[2026].book.worksheets.map((s) => s.name), ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
+test('the tabs come in reading order, and one file covers both years', async () => {
+  const { OUTPUT } = await import('../scripts/build-tax-planner.mjs');
+  assert.equal(OUTPUT.split('/').slice(-3).join('/'), 'public/downloads/american-visa-guide-tax-planner.xlsx');
+  assert.deepEqual(planner.book.worksheets.map((s) => s.name), ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
 });
 
 test('the State tab says how final the figures are', () => {
@@ -313,8 +313,8 @@ test('a row whose balances disagree says so', () => {
 
 test('the entry checks in the finished file never overlap', async () => {
   const JSZip = require('jszip');
-  for (const { book } of Object.values(planners)) {
-    const zip = await JSZip.loadAsync(await book.xlsx.writeBuffer());
+  {
+    const zip = await JSZip.loadAsync(await planner.book.xlsx.writeBuffer());
     for (const name of Object.keys(zip.files).filter((n) => /worksheets\/sheet\d+\.xml$/.test(n))) {
       const seen = new Set();
       const xml = await zip.file(name).async('string');
@@ -335,4 +335,50 @@ test('Income says which months and which place each amount belongs to', () => {
   assert.match(text, /P60 runs from 6 April to 5 April/);
   assert.match(text, /where the work was done/);
   assert.match(text, /selling your main home/);
+});
+
+/* ---------- The year choice ---------- */
+
+test('Start here offers both years, and a new file opens on 2026', () => {
+  const { sheet, cell, input } = planner.refs.taxYear;
+  assert.equal(input, true);
+  const choice = planner.book.getWorksheet(sheet).getCell(cell);
+  assert.equal(choice.value, 2026);
+  assert.deepEqual(choice.dataValidation.formulae, ['"2026,2027"']);
+});
+
+test('a year stored as text still works', () => {
+  assert.equal(calc(couple({ taxYear: '2027', residenceDate: '2027-07-01' }))('routes.joint.total'), calc(couple({ residenceDate: '2027-07-01' }), 2027)('routes.joint.total'));
+});
+
+test('every tab says which year it shows, and no label is left on the other year', () => {
+  for (const [year, other] of [[2026, 2027], [2027, 2026]]) {
+    const cells = calc({}, year).all();
+    for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
+      assert.ok(cells.some((c) => c.sheet === name && c.r === 1 && c.value === year), `${name} ${year}`);
+    for (const c of cells.filter((x) => ['Start here', 'Income', 'Accounts'].includes(x.sheet)))
+      assert.ok(!String(c.value ?? '').includes(String(other)), `${year}: ${c.sheet} row ${c.r}: ${c.value}`);
+    assert.ok(cells.some((c) => c.sheet === 'Accounts' && c.value === `Balance on 31 December ${year}`));
+  }
+});
+
+test('headings and table heads change color with the year', () => {
+  for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary']) {
+    const sheet = planner.book.getWorksheet(name);
+    const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref })));
+    assert.ok(rules.length > 0, name);
+    for (const r of rules) {
+      assert.match(r.formulae[0], /^\$[A-Z]\$1=2027$/, name); // same tab: Google Sheets refuses other tabs here
+      assert.equal(sheet.getCell(r.formulae[0].split('=')[0].replace(/\$/g, '')).numFmt, '"Tax year "0');
+    }
+  }
+});
+
+test('no account message is taller than its row', () => {
+  const sheet = planner.book.getWorksheet('Accounts');
+  for (const t of types) {
+    const text = calc(withAccounts([account('joint', t.key, 100, { yearEnd: 200 })]))('accounts.0.message');
+    const lines = Math.ceil(text.length / (sheet.getColumn('H').width * 0.95));
+    assert.ok(lines * 15 <= sheet.getRow(25).height, `${t.key}: ${text.length} characters`);
+  }
 });
