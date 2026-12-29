@@ -615,7 +615,7 @@ test('the planner explains who can be paid a refunded child credit', () => {
 test('About links Excel1040 for people who prepare their own return', () => {
   const links = [];
   planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => links.push(c.value?.hyperlink)));
-  assert.ok(links.includes('https://sites.google.com/view/incometaxspreadsheet/home'));
+  assert.ok(links.some((url) => url === 'https://sites.google.com/view/incometaxspreadsheet/home'));
 });
 
 test('About lists where to get help, and who free help cannot take', () => {
