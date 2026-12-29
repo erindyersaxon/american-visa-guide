@@ -79,3 +79,17 @@ test('the help section says who free help cannot take before it lists the links'
     assert.ok(help.includes(url), url);
   assert.ok(!help.includes('apps.irs.gov/app/vita'), 'that page trains volunteers');
 });
+
+test('the page explains hard cases itself, and says the section is incomplete', () => {
+  const html = page();
+  const hard = html.slice(html.indexOf('id="hard-cases"'), html.indexOf('id="full-return"'));
+  assert.match(hard, /incomplete/);
+  for (const word of ['Self-employment', 'Pensions', 'Non-US funds', 'UK employer', 'two states', 'Rental', 'earlier years', 'Form 8621', 'Form 5471', 'Form 3520']) assert.ok(hard.includes(word), word);
+  assert.ok(!/hides the figures/.test(html));
+});
+
+test('the page says how to avoid a penalty for paying too little', () => {
+  const html = page();
+  assert.match(html, /What if we have tax left to pay\?/);
+  for (const part of ['90%', '$1,000', '15 January 2027', 'irs.gov/publications/p505']) assert.ok(html.includes(part), part);
+});

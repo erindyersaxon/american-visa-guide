@@ -11,7 +11,7 @@ const LAYOUT = {
   'Start here': { tab: 'fill', width: 3, next: 'Documents', leftOnly: true },
   Documents: { tab: 'fill', width: 6, next: 'Income', leftOnly: true },
   Income: { tab: 'fill', width: 8, next: 'Filing routes' },
-  'Filing routes': { tab: 'read', width: 8, next: 'State', compact: [13, 20], narrow: { from: 48, width: 5 } },
+  'Filing routes': { tab: 'read', width: 8, next: 'State', narrow: { from: 48, width: 5 } },
   State: { tab: 'read', width: 4, next: 'Accounts', noLinesFrom: 24 },
   Accounts: { tab: 'fill', width: 9, next: 'Summary' },
   Summary: { tab: 'read', width: 5 },
@@ -46,7 +46,7 @@ function widthOf(sheet, cell) {
 export function style(book, refs) {
   const answers = new Set(Object.entries(refs).filter(([path]) => ANSWER.test(path)).map(([, r]) => `${r.sheet}!${r.cell}`));
   for (const sheet of book.worksheets) {
-    const { tab, width, next, noLinesFrom = Infinity, narrow, compact, leftOnly } = LAYOUT[sheet.name];
+    const { tab, width, next, noLinesFrom = Infinity, narrow, leftOnly } = LAYOUT[sheet.name];
     sheet.properties.tabColor = { argb: TABS[tab] };
     if (next) {
       const cell = sheet.getCell('C2');
@@ -81,7 +81,6 @@ export function style(book, refs) {
       });
       const heading = first.font?.size > 11;
       if (heading) row.height = 30;
-      else if (compact && r >= compact[0] && r <= compact[1]) row.height = 17; // often blank
       else if (height) row.height = Math.max(row.height || 0, height + (isHead ? 10 : 7));
       if (heading || isHead || !others || first.value === null || first.value.hyperlink || r < 5 || r >= noLinesFrom) return;
       for (let c = 1; c <= (narrow && r >= narrow.from ? narrow.width : width); c++) {

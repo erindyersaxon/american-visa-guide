@@ -13,7 +13,7 @@ A spreadsheet that helps a couple see what US tax may look like in the year one 
 - Sort foreign accounts into FBAR, Form 8938, both or neither.
 - Leave the reader with a one-page summary to give a tax preparer.
 
-**Non-goals:** preparing a return, giving advice, handling business owners, trusts, rental property or US citizens' past unfiled returns. The planner names these and sends the reader to a preparer.
+**Non-goals:** preparing a return, giving advice, handling business owners, trusts, rental property or US citizens' past unfiled returns. The planner names these and links the IRS page to start with.
 
 **It fails if** a reader takes a rough figure for a final one, picks a route because the planner seemed to recommend it, or misses an FBAR because the planner said "No" too confidently.
 
@@ -48,7 +48,7 @@ The residence date is normally the first day in the US as a permanent resident. 
 
 One block per person. Rows: wages, self-employment, interest, dividends, gains, pensions, other. Columns: UK income before the move, UK income after the move, UK tax paid on each, and US income. Pounds convert to dollars.
 
-"The move" is each person's own date: for the new arrival, the residence date; for the citizen, the day they started living in the state. A person already living there all year puts everything under "after the move". If someone lived in two states in the year, or reached the state after the residence date, the state figure shows "Incomplete: ask a preparer".
+"The move" is each person's own date: for the new arrival, the residence date; for the citizen, the day they started living in the state. A person already living there all year puts everything under "after the move". If someone lived in two states in the year, or reached the state after the residence date, the state figure still shows, under a heading marked "incomplete" (Erin, 29 December 2026).
 
 ### 3. Filing routes
 
@@ -83,7 +83,7 @@ One row per account: owner (either spouse or joint), institution, type, highest 
 
 - **FBAR:** worked out per person, not per couple. A joint account counts in full for each owner. Over $10,000 combined at any time means "File". Uses the highest balance in the whole calendar year.
 - **Form 8938:** worked out per return. On separate returns, each spouse counts half of a joint account when both are US tax residents (Form 8938 instructions, checked 29 December 2026). Uses balances from the residence date, except on the joint route, which uses the whole year. Thresholds switch between living in the US and living abroad.
-- **Anything the chart does not list**, including Premium Bonds and UK pensions, says "Ask a preparer", counts toward the FBAR total and shows why. This is the strict reading.
+- **Anything the chart does not list**, including Premium Bonds and UK pensions, says "Treat as yes until checked", counts toward the FBAR total and shows why. This is the strict reading.
 - **Fund flag:** Stocks and Shares ISAs, unit trusts, OEICs, investment trusts and non-US ETFs show a PFIC warning linking to Stage 8 and /life/tax.
 
 ### 6. Deadlines and summary
@@ -105,7 +105,7 @@ These choices lean toward a higher estimate where the rules vary. Known exceptio
 
 **Added on 29 December 2026, at Erin's request:** the child tax credit, the credit for other dependents and the childcare credit, taken off after the credit for UK tax. See `docs/tax-planner.md`.
 
-**Left out, and said so beside the figures:** the earned income, education and state credits, Social Security and Medicare, self-employment tax, net investment income tax, alternative minimum tax, the foreign earned income exclusion, lower rates for long-term gains and qualified dividends, PFIC tax, itemized deductions, local taxes, state phase-outs and recapture, and community property rules. If the reader enters self-employment income, fund gains or US income from before the residence date, the total shows "Incomplete: ask a preparer".
+**Left out, and said so beside the figures:** the earned income, education and state credits, Social Security and Medicare, self-employment tax, net investment income tax, alternative minimum tax, the foreign earned income exclusion, lower rates for long-term gains and qualified dividends, PFIC tax, itemized deductions, local taxes, state phase-outs and recapture, and community property rules. If the reader enters self-employment income, fund gains or US income from before the residence date, the figures still show, taxed as ordinary income. The heading says "incomplete", and Filing routes says what is missing and which way it is likely to be wrong. Erin asked for this on 29 December 2026: a reader should never get only "ask a preparer".
 
 ## Data and sources
 

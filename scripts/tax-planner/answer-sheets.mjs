@@ -1,7 +1,7 @@
 /* The Accounts, Summary and About tabs. Layout helpers and the tax tabs are in
    sheets.mjs; the account rules are the ones in model.mjs. */
 import { MESSAGES } from './model.mjs';
-import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, longDate } from './sheets.mjs';
+import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, PROBLEMS, longDate, quote } from './sheets.mjs';
 
 const SITE = 'https://www.americanvisaguide.com';
 const MUTED = { color: { argb: 'FF5A5A5A' } };
@@ -107,7 +107,7 @@ export function buildAccounts(book, refs, data, routes) {
     const core = `IF(SUM(${range('K')})=0,"${MESSAGES.accounts}",IF(${over(true)},"${MESSAGES.file}",IF(${unfinished},"${MESSAGES.accounts}",IF(${over(false)},"${MESSAGES.ask}","${MESSAGES.no}"))))`;
     const inEdition = path.startsWith('form8938.citizen') ? core : `IF(${cells.mode}="before","${MESSAGES.edition}",${core})`;
     formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",${inEdition})`, undefined, { bold: true });
-    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
+    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count. The strict reading is to file.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
     sheet.mergeCells(`C${r}:D${r}`);
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };
   });
@@ -151,6 +151,8 @@ export function buildSummary(book, refs, data, where, routes) {
 
   heading(sheet, 'A15', 'Filing routes');
   tableHead(sheet, 16, ['Route', 'Federal tax', 'State tax', 'Total', 'Can you use it?']);
+  // The same warning as on Filing routes, so the printed page carries it too.
+  ['federal', 'state', 'total'].forEach((part, i) => { sheet.getCell(`${'BCD'[i]}16`).value = { formula: r(`headings.${part}`) }; });
   [['joint', 'Joint return'], ['separate', 'Separate returns'], ['head', 'Head of household, plus a separate return']].forEach(([route, label], i) => {
     put(sheet, `A${17 + i}`, label);
     ['federal', 'state', 'total', 'available'].forEach((part, j) => formula(sheet, `${'BCDE'[j]}${17 + i}`, r(`routes.${route}.${part}`), part === 'available' ? undefined : MONEY));
@@ -168,10 +170,10 @@ export function buildSummary(book, refs, data, where, routes) {
   });
 
   heading(sheet, 'A28', 'Questions for the preparer');
-  formula(sheet, 'A29', `IF(AND(${cells.problems}=0,NOT(${cells.checkDate})),"None from Filing routes.","")`);
+  formula(sheet, 'A29', `IF(AND(${cells.problems}=0,NOT(${cells.checkDate})),"None from Filing routes.","The figures do not fully cover these. They need a review:")`);
   sheet.mergeCells('A29:E29');
-  Object.keys(refs).filter((k) => k.startsWith('problems.')).forEach((key, i) => {
-    formula(sheet, `A${30 + i}`, r(key));
+  PROBLEMS.forEach(([key, { question }], i) => {
+    formula(sheet, `A${30 + i}`, `IF(${r(`problems.${key}`)}="","",${quote(question)})`);
     sheet.mergeCells(`A${30 + i}:E${30 + i}`);
   });
   const flagged = Array.from({ length: ACCOUNT_ROWS }, (_, i) => refs[`accounts.${i}.message`].cell);
@@ -189,12 +191,14 @@ export function buildSummary(book, refs, data, where, routes) {
     ['FBAR', { formula: data.param('fbarDates') }],
     ['Form 8938', 'Goes in with your federal tax return.'],
     ['State tax return', 'Check your state tax agency. The State tab has the link.'],
+    ['Estimated tax', { formula: data.param('estimatedTax') }],
   ];
   dates.forEach(([label, text], i) => {
     put(sheet, `A${42 + i}`, label);
     put(sheet, `B${42 + i}`, text);
     sheet.mergeCells(`B${42 + i}:E${42 + i}`);
     if (i < 2) sheet.getRow(42 + i).height = 36;
+    if (label === 'Estimated tax') sheet.getRow(42 + i).height = 52;
   });
   put(sheet, 'A47', `Left out: ${LEFT_OUT.map((t) => t[0].toLowerCase() + t.slice(1)).join('; ').replace('social Security', 'Social Security')}.`, MUTED);
   sheet.mergeCells('A47:E47');
@@ -214,7 +218,20 @@ export function buildAbout(book, { federal, states, generatedAt }) {
 
   head('How to use it');
   say('1. Fill in Start here. 2. Gather what is on Documents. 3. Fill in Income. 4. Read Filing routes and State. 5. List every account on Accounts. 6. Print Summary for your preparer.');
-  say('It does not cover business owners, trusts, rental property, or US tax returns that should have been filed in earlier years. Take those to a preparer.');
+  say('Some cases are only partly covered, such as self-employment, pensions and non-US funds. The figures still show, marked incomplete, and Filing routes says what is missing. Have those reviewed.');
+
+  head('Not covered, but here is where to start');
+  say('This list is incomplete. Have your own case reviewed before you file.');
+  say('Rental property: report the rent and your costs on Schedule E. Tax can be due on UK rent too, with a credit for UK tax.');
+  source('IRS Publication 527: Residential rental property', 'https://www.irs.gov/publications/p527');
+  say('A UK company: Form 5471, for some officers, directors and shareholders.');
+  source('IRS: About Form 5471', 'https://www.irs.gov/forms-pubs/about-form-5471');
+  say('A UK partnership: Form 8865.');
+  source('IRS: About Form 8865', 'https://www.irs.gov/forms-pubs/about-form-8865');
+  say('A trust outside the US, or a large gift or inheritance from someone abroad: Form 3520.');
+  source('IRS: About Form 3520', 'https://www.irs.gov/forms-pubs/about-form-3520');
+  say('US returns or FBARs you should have filed in earlier years: the IRS has streamlined procedures for people whose mistake was not willful.');
+  source('IRS: Streamlined filing compliance procedures', 'https://www.irs.gov/individuals/international-taxpayers/streamlined-filing-compliance-procedures');
 
   head('Federal sources');
   // Most sources serve both years, so list each one once.

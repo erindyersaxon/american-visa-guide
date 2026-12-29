@@ -2,6 +2,7 @@
   "taxYear": 2027,
   "asOf": "2026-12-29",
   "sources": [
+    { "title": "IRS Publication 505: Tax Withholding and Estimated Tax, for use in 2026", "url": "https://www.irs.gov/publications/p505" },
     { "title": "Treasury and IRS final rule, 23 December 2026: who can receive the refunded part of a credit", "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" },
     { "title": "IRS, draft Schedule 3-A for 2026: Federal Public Benefit", "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" },
     { "title": "IRS, Child tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit" },
@@ -108,5 +109,6 @@
     }
   },
   "dueDate": "2028-04-18",
+  "lastEstimatedPayment": "2028-01-18",
   "extendedDate": "2028-10-16"
 }

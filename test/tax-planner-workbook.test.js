@@ -63,7 +63,8 @@ const cases = {
   'two states': { twoStates: true },
   'self-employed': { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 5; } },
   'fund gains': { people: (p) => { p.citizen.rows.fundGains.us = 5; } },
-  pension: { people: (p) => { p.arrival.rows.pensions.ukAfter = 5; } },
+  pension: { people: (p) => { p.arrival.rows.pensions.ukAfter = 5000; } },
+  'every hard case': { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 9000; p.citizen.rows.fundGains.us = 700; p.citizen.rows.pensions.ukAfter = 8000; }, usWorkUkPay: true, usIncomeBefore: true, twoStates: true },
   'US work, UK pay': { usWorkUkPay: true },
   'US income before': { usIncomeBefore: true },
   'earlier visits': { earlierUsVisits: true },
@@ -84,6 +85,8 @@ for (const year of [2026, 2027]) {
         for (const part of ['federal', 'state', 'total', 'left'])
           agree(get(`routes.${route}.${part}`), want.routes[route][part], `${caseName}, ${dateName}, ${code}, ${route} ${part}`);
         if (want.routes[route].available) agree(get(`credits.${route}`), want.routes[route].credits, `${caseName}, ${dateName}, ${route} credits`);
+        if (route === 'joint' && want.routes.separate.total !== null) for (const part of ['federal', 'state'])
+          assert.equal(/incomplete/.test(get(`headings.${part}`)), want.incomplete[part], `${caseName}, ${dateName}, ${part} heading`);
         assert.equal(get(`routes.${route}.available`) !== 'Not on your answers', want.routes[route].available, `${caseName}, ${dateName}, ${route}`);
       }
     }
@@ -246,7 +249,7 @@ test('a Stocks and Shares ISA shows the fund warning', () => {
   const get = calc(withAccounts([account('arrival', 'stocks-isa', 100), account('arrival', 'bank', 100), account('arrival', 'sipp', 100)]));
   assert.match(get('accounts.0.message'), /PFIC/);
   assert.doesNotMatch(get('accounts.1.message'), /PFIC/);
-  assert.match(get('accounts.2.message'), /Ask a preparer/);
+  assert.match(get('accounts.2.message'), /Treat as yes until checked/);
   assert.match(get('accounts.2.message'), /GOV\.UK/);
   assert.ok(formulas().some((f) => f.at.startsWith('Accounts!') && f.formula.includes('https://www.americanvisaguide.com/life/tax#life_7a')));
 });
@@ -492,8 +495,8 @@ test('the State tab says when a state has no notes', () => {
 
 test('the withholding notes say income tax only, for both people', () => {
   const text = words();
-  assert.equal(text.filter((t) => t === 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare.').length, 2);
-  assert.equal(text.filter((t) => t === 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub.').length, 2);
+  assert.equal(text.filter((t) => t === 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare. Add any estimated payments you made with Form 1040-ES.').length, 2);
+  assert.equal(text.filter((t) => t === 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub. Add any estimated payments you made to your state.').length, 2);
 });
 
 test('earlier time in the US shows the figures with a warning beside the routes it can change', () => {
@@ -504,8 +507,9 @@ test('earlier time in the US shows the figures with a warning beside the routes 
   };
   const warned = show({ earlierUsVisits: true });
   assert.equal(typeof warned.get('routes.separate.total'), 'number');
-  assert.match(warned.routes, /Check the tax residence date with a preparer/);
-  assert.match(warned.routes, /This does not hide figures:/);
+  assert.match(warned.routes, /Check the tax residence date\./);
+  assert.equal(warned.get('problems.earlierUsVisits'), 'Applies to you');
+  assert.doesNotMatch(warned.routes, /\(incomplete\)/);
   assert.equal(warned.get('routes.joint.available'), 'Yes, if you both choose it');
   assert.equal(warned.get('routes.separate.available'), 'Yes, but check the date');
   assert.equal(warned.get('routes.head.available'), 'Yes, on your answers, but check the date');
@@ -513,12 +517,14 @@ test('earlier time in the US shows the figures with a warning beside the routes 
   assert.doesNotMatch(warned.summary, /None from Filing routes/);
 
   const plain = show({});
-  assert.doesNotMatch(plain.routes + plain.summary, /check the date|Check the tax residence date|Earlier time in the US/);
+  assert.doesNotMatch(plain.routes + plain.summary, /check the date|Check the tax residence date/);
+  assert.doesNotMatch(plain.summary, /Earlier time in the US/);
+  assert.equal(plain.get('problems.earlierUsVisits'), '');
   assert.match(plain.summary, /None from Filing routes/);
 
   const both = show({ earlierUsVisits: true, usWorkUkPay: true });
-  assert.equal(both.get('routes.joint.total'), 'Incomplete: ask a preparer');
-  assert.match(both.routes, /These hide figures, except earlier time in the US:/);
+  assert.equal(typeof both.get('routes.joint.total'), 'number');
+  assert.equal(both.get('headings.total'), 'Total (incomplete)');
 
   // An earlier move, so the date no longer changes anything this year.
   assert.doesNotMatch(show({ earlierUsVisits: true, residenceDate: '2025-06-01' }).routes, /check the date|Check the tax residence date/);
@@ -618,4 +624,41 @@ test('About lists where to get help, and who free help cannot take', () => {
   planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => { links.push(c.value?.hyperlink || ''); text.push(String(c.value?.text || c.value)); }));
   for (const part of ['sitelocator', 'taxaide', 'rpo.jsf', '#help']) assert.ok(links.some((url) => url.includes(part)), part);
   assert.match(text.join('\n'), /cannot do your return if you must file an FBAR/);
+});
+
+test('each hard case says what the figures do, with a link, and marks the ones that apply', () => {
+  const cases = { selfEmployment: { people: (p) => { p.arrival.rows.selfEmployment.ukAfter = 5; } }, usWorkUkPay: { usWorkUkPay: true }, marriedAtYearEnd: { marriedAtYearEnd: false }, twoStates: { twoStates: true } };
+  for (const [key, input] of Object.entries(cases)) {
+    assert.equal(calc(couple(input))(`problems.${key}`), 'Applies to you', key);
+    assert.equal(calc(couple({}))(`problems.${key}`), '', key);
+  }
+  const sheet = planner.book.getWorksheet('Filing routes');
+  for (let r = 13; r <= 20; r++) {
+    assert.ok(sheet.getCell(`C${r}`).value.length > 80, `row ${r} explains`);
+    assert.match(sheet.getCell(`H${r}`).value.hyperlink, /^https:/);
+  }
+});
+
+test('no answer in the planner is only "ask a preparer"', () => {
+  assert.ok(!words().some((w) => /"[^"]*(Incomplete: ask a preparer|Ask a preparer\.?)"/.test(w) || /hides the tax figures/.test(w)));
+});
+
+test('white text only ever sits on a dark fill', () => {
+  for (const sheet of planner.book.worksheets) sheet.eachRow((row) => row.eachCell((cell) => {
+    if (cell.font?.color?.argb === 'FFFFFFFF') assert.equal(cell.fill?.fgColor?.argb, planner.book.getWorksheet('Filing routes').getCell('A5').fill.fgColor.argb, `${sheet.name}!${cell.address}`);
+  }));
+});
+
+test('Summary gives the last estimated tax payment date for each year', () => {
+  for (const [year, date] of [[2026, '15 January 2027'], [2027, '18 January 2028']]) {
+    const text = calc(couple(), year).all().filter((c) => c.sheet === 'Summary').map((c) => String(c.value ?? '')).join('\n');
+    assert.ok(text.includes(date), `${year}`);
+    assert.match(text, /90% of this year’s tax/);
+  }
+});
+
+test('the withheld rows say to add quarterly payments, for both people and both taxes', () => {
+  const list = words();
+  for (const form of ['Add any estimated payments you made with Form 1040-ES.', 'Add any estimated payments you made to your state.'])
+    assert.equal(list.filter((t) => t.includes(form)).length, 2, form);
 });

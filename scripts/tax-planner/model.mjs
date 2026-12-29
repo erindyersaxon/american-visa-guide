@@ -4,13 +4,12 @@
 export const MESSAGES = {
   start: 'Fill in Start here',
   entries: 'Check your entries',
-  incomplete: 'Incomplete: ask a preparer',
   head: 'Not on your answers',
   edition: 'Choose the year you move, or a later year',
   accounts: 'Fill in your accounts',
   file: 'File',
   no: 'No on these numbers',
-  ask: 'Ask a preparer',
+  ask: 'Treat as yes until checked',
 };
 
 export const ROWS = ['wages', 'selfEmployment', 'interest', 'dividends', 'gains', 'fundGains', 'pensions', 'other'];
@@ -127,16 +126,18 @@ export function estimate(input, federal, state) {
   const married = Boolean(input.marriedAtYearEnd);
   const headOk = Boolean(married && h.residentAllYear && h.qualifyingPerson && h.halfCosts && (moveYear || h.spouseApartSixMonths));
 
-  const route = (available, work) => {
-    if (blocked) return { federal: null, state: null, total: null, left: null, credits: null, available, problems };
+  const none = { federal: null, state: null, total: null, left: null, credits: null };
+  // A problem marks a figure as incomplete. It never hides one.
+  const incomplete = { federal: problems.some((p) => p !== 'two-states'), state: problems.length > 0 };
+  const route = (available, work, single = false) => {
+    if (blocked) return { ...none, available, problems };
+    // Not married: joint and head are not open, and separate returns stand for two single ones.
+    if (!married && !single) return { ...none, available, problems };
     const tax = work();
-    // A state problem hides state tax only. Any other problem would make every figure misleading.
-    const hide = problems.some((p) => p !== 'two-states');
-    const stateFigure = problems.length ? null : tax.state;
-    const total = problems.length ? null : tax.federal + tax.state;
+    const total = tax.federal + tax.state;
     return {
-      federal: hide ? null : tax.federal, credits: hide ? null : tax.credits, state: stateFigure, total,
-      left: total === null ? null : total - withheld, available, problems, mayGetEarnedIncomeCredit: Boolean(!hide && tax.mayGet),
+      federal: tax.federal, credits: tax.credits, state: tax.state, total, left: total - withheld,
+      available, problems, mayGetEarnedIncomeCredit: Boolean(!incomplete.federal && tax.mayGet),
     };
   };
 
@@ -164,6 +165,7 @@ export function estimate(input, federal, state) {
     mode,
     // An earlier date would move the new arrival's income on a separate return, so warn. It hides nothing.
     checkDate: Boolean(moveYear && input.earlierUsVisits),
+    incomplete,
     routes: {
       joint: route(married, () => {
         const both = combine(counted(c, input.rate, false), counted(a, input.rate, false));
@@ -180,7 +182,7 @@ export function estimate(input, federal, state) {
           state: stateTax(both, state, 'joint', kids, false),
         };
       }),
-      separate: route(married, two('separate')),
+      separate: route(true, two('separate'), true),
       head: route(headOk, two('head')),
     },
   };

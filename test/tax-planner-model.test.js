@@ -71,24 +71,28 @@ test('head needs every answer', () => {
   assert.equal(run({ residenceDate: '2026-07-01', head: apart }).routes.head.available, true);
 });
 
-test('each problem hides the total', () => {
-  const problems = [
+test('a case the planner cannot finish still gets a figure, marked incomplete', () => {
+  const cases = [
     { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 1; } },
     { people: (p) => { p.arrival.rows.fundGains.ukAfter = 1; } },
     { people: (p) => { p.arrival.rows.pensions.ukBefore = 1; } },
-    { usIncomeBefore: true }, { twoStates: true }, { marriedAtYearEnd: false }, { usWorkUkPay: true },
-    { rate: undefined }, { residenceDate: undefined },
+    { usIncomeBefore: true }, { usWorkUkPay: true },
   ];
-  for (const p of problems) for (const route of ['joint', 'separate', 'head']) {
-    const r = run(p).routes[route];
-    assert.equal(r.total, null, JSON.stringify(p));
-    assert.equal(r.left, null);
-    assert.ok(r.problems.length > 0);
+  for (const c of cases) {
+    const r = run(c);
+    assert.deepEqual(r.incomplete, { federal: true, state: true }, JSON.stringify(c));
+    for (const route of ['joint', 'separate', 'head']) assert.equal(typeof r.routes[route].total, 'number');
   }
-  const two = run({ twoStates: true }).routes.joint;
-  assert.equal(two.state, null);
-  near(two.federal, 11249.33);
-  assert.equal(run({ rate: undefined }).routes.joint.federal, null);
+  assert.deepEqual(run({}).incomplete, { federal: false, state: false });
+  const two = run({ twoStates: true });
+  assert.deepEqual(two.incomplete, { federal: false, state: true });
+  near(two.routes.joint.federal, 11249.33);
+  near(two.routes.joint.total, run({}).routes.joint.total);
+});
+
+test('without a rate or a date there is nothing to show', () => {
+  for (const c of [{ rate: undefined }, { residenceDate: undefined }]) for (const route of Object.values(run(c).routes))
+    assert.deepEqual([route.federal, route.state, route.total, route.left], [null, null, null, null]);
 });
 
 test('state deductions that shrink, and credits, are worked out on full income', () => {
@@ -142,18 +146,17 @@ test('a balance higher than the highest balance still counts', () => {
   assert.equal(odd('arrival', { highSince: 70000 }).form8938.arrival, 'File');
 });
 
-test('income the planner cannot tax hides federal and state figures too', () => {
-  for (const name of ['pensions', 'selfEmployment', 'fundGains']) {
-    const r = run({ people: (p) => { p.arrival.rows[name].ukAfter = 24000; } }).routes;
-    for (const route of Object.values(r)) assert.deepEqual([route.federal, route.state], [null, null], name);
-  }
+test('income the planner cannot finish is taxed as ordinary income', () => {
+  const withRow = (name) => run({ people: (p) => { Object.assign(p.arrival.rows[name], { ukAfter: 24000, taxAfter: 2000 }); } }).routes;
+  for (const [name, plain] of [['pensions', 'other'], ['selfEmployment', 'other'], ['fundGains', 'gains']])
+    for (const route of ['joint', 'separate', 'head']) near(withRow(name)[route].total, withRow(plain)[route].total);
 });
 
-test('no route is open to a couple who were not married at year end', () => {
-  for (const route of Object.values(run({ marriedAtYearEnd: false }).routes)) {
-    assert.equal(route.available, false);
-    assert.equal(route.federal, null);
-  }
+test('a couple not married at year end sees two single returns, and no married route', () => {
+  const r = run({ marriedAtYearEnd: false }).routes;
+  for (const route of ['joint', 'head']) assert.deepEqual([r[route].available, r[route].federal, r[route].total], [false, null, null]);
+  assert.equal(r.separate.available, true);
+  near(r.separate.total, run({}).routes.separate.total);
 });
 
 test('living abroad raises the Form 8938 limits', () => {
@@ -170,7 +173,7 @@ test('the arrival\'s separate Form 8938 uses balances since the move', () => {
 
 test('a pension alone gives Ask a preparer', () => {
   const r = accounts(withAccounts([account('arrival', 'workplace-pension', 40000)]));
-  assert.equal(r.fbar.arrival, 'Ask a preparer');
+  assert.equal(r.fbar.arrival, 'Treat as yes until checked');
   assert.equal(r.fbar.citizen, 'No on these numbers');
 });
 
@@ -195,7 +198,7 @@ test('earlier time in the US warns, and hides nothing', () => {
   assert.equal(warned.checkDate, true);
   assert.equal(plain.checkDate, false);
   assert.equal(run({ earlierUsVisits: true, residenceDate: '2025-06-01' }).checkDate, false);
-  assert.equal(run({ earlierUsVisits: true, usWorkUkPay: true }).routes.joint.total, null);
+  assert.deepEqual(warned.incomplete, { federal: false, state: false });
 });
 
 /* ---------- Tax credits ---------- */

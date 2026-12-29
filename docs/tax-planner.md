@@ -41,6 +41,14 @@ Erin's direction, 29 December 2026: the page answers the first questions in plai
 
 On that date its 2026 tax brackets, child tax credit, childcare credit and earned income credit limits matched the planner's. That is a cross-check, not a source. I did not compare the standard deductions.
 
+## Cases the figures do not fully cover
+
+Erin's rule, 29 December 2026: give the reader something useful, marked incomplete and in need of review, never only "ask a preparer". `PROBLEMS` in `sheets.mjs` holds the eight cases: what the figures do, which way they may be wrong, an official link, and the question for Summary. The figures always show. The column headings add "(incomplete)". The only blanks left are missing answers, and the joint and head of household routes for a couple who were not married on 31 December. The page section `hard-cases` repeats the list in plain words, so change both together.
+
+## Tax left to pay
+
+Summary and the page give the estimated tax rule from Publication 505. `lastEstimatedPayment` in each federal file is 15 January of the next year, moved to the next working day if that is a weekend or holiday. The 2027 date, 18 January 2028, is worked out that way (15 January is a Saturday and the 17th is a federal holiday), so check it when the IRS prints it.
+
 ## Where to get help
 
 Erin's list, 29 December 2026. Check it each January. The limits on volunteer returns come from Publication 4012 (Rev. 10-2026): the interest page puts a return out of scope if an FBAR is required, and the scope chart leaves out dual-status returns. Income limits are not quoted, because they change each year and two IRS pages disagreed that day. `apps.irs.gov/app/vita` is training for volunteers, so the page links the site locator.

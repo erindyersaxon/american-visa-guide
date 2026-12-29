@@ -52,7 +52,7 @@ const GROUPS = [
     ['Self Assessment return and tax calculation, if you filed one', 'Save the return, the SA302 and proof of each payment.', 'ten', UK.sa302],
     ['Interest and dividends', 'Statements that show what each account paid from January to December, including ISAs.', 'ten', IRS.p514],
     ['Investments: what you paid and when', 'Purchase and sale records, including inside an ISA.', SOLD, IRS.tc305],
-    ['Pension statements', 'The planner does not work out pension tax. Look it up on GOV.UK and ask a preparer.', 'ten', UK.pension],
+    ['Pension statements', 'The planner counts a pension as ordinary income, which may be wrong. Look yours up on GOV.UK.', 'ten', UK.pension],
     ['The exchange rates you used', 'Save the page as a PDF, with the date.', 'ten', IRS.rates],
   ]],
   ['Accounts outside the US', [

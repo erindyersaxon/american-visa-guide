@@ -19,7 +19,7 @@ export const PEOPLE = ['citizen', 'arrival'];
 
 const letter = (n) => (n > 26 ? letter(Math.floor((n - 1) / 26)) : '') + String.fromCharCode(65 + ((n - 1) % 26));
 const abs = (cell) => cell.replace(/^([A-Z]+)(\d+)$/, '$$$1$$$2');
-const quote = (text) => `"${text.replace(/"/g, '""')}"`;
+export const quote = (text) => `"${text.replace(/"/g, '""')}"`;
 
 /* ---------- small layout helpers ---------- */
 
@@ -156,6 +156,7 @@ export function buildData(book, { federal, states, types }) {
     ['fbarThreshold', f.fbarThreshold], ...limits(f),
     ['dueDay', new Date(`${f.dueDate}T00:00:00Z`)],
     ['returnDates', `${longDate(f.dueDate)}. With an extension: ${longDate(f.extendedDate)}. An extension gives you more time to file, not to pay.`],
+    ['estimatedTax', `Last payment for ${f.taxYear}: ${longDate(f.lastEstimatedPayment)}. You usually avoid a penalty if you owe less than $1,000, or paid at least 90% of this year’s tax or 100% of last year’s, whichever is smaller. Use 110% if last year’s income was over $150,000, or $75,000 if you file separately.`],
     ['fbarDates', `15 April ${f.taxYear + 1}, with an automatic extension to 15 October ${f.taxYear + 1}.`],
   ];
   // One column a year, and “In use” picks the year chosen on Start here.
@@ -241,12 +242,12 @@ export function buildStart(book, refs, data) {
   ask(15, 'earlierJointChoice', 'Did you already choose, on an earlier joint return, to treat the new arrival as a US resident?', 'yesNo',
     'That choice carries on until you end it. The planner then counts all income from every country, for both of you, all year.');
   ask(16, 'earlierUsVisits', `Was the new arrival in the US for more than 10 days in {year} before that date?`, 'yesNo',
-    'Time in the US earlier in the year can make the tax residence date earlier. Ask a preparer.');
+    'Time in the US earlier in the year can make the tax residence date earlier. Filing routes shows how to count the days.');
   ask(17, 'usIncomeBefore', `Did the new arrival have US income in {year} before that date?`, 'yesNo');
   ask(18, 'twoStates', `Did either of you live in more than one US state in {year}, or reach your state after that date?`, 'yesNo',
     'If yes, the planner cannot work out state tax.');
   ask(19, 'usWorkUkPay', `Did either of you do any work in the US in {year} for a UK employer or client?`, 'yesNo',
-    'The US counts pay by where the work was done, so the credit for UK tax may not apply. Ask a preparer.');
+    'The US counts pay by where the work was done, so the credit for UK tax may not apply. Filing routes shows how to enter it.');
 
   heading(sheet, 'A21', 'Head of household questions');
   put(sheet, 'C21', 'It needs a qualifying person other than your spouse. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
@@ -280,10 +281,10 @@ const INCOME_ROWS = { // investment rows sit together so one range covers them
   interest: ['Interest', 'Include interest inside a Cash ISA. The US taxes it.'],
   dividends: ['Dividends', 'Include dividends inside an ISA.'],
   gains: ['Gains from selling shares or property', 'Your gain, not the sale price. The planner does not take off the exclusion for selling your main home.'],
-  fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. An amount here hides the tax figures: ask a preparer.'],
+  fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. The figures count this at ordinary rates, which may be too low. See Filing routes.'],
   wages: ['Wages', 'US: W-2 box 1, or federal taxable gross on your last pay stub. UK: before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.'],
-  selfEmployment: ['Self-employment', 'An amount here hides the tax figures: ask a preparer.'],
-  pensions: ['Pensions', 'An amount here hides the tax figures. The planner does not work out pension tax. See GOV.UK and the IRS, and ask a preparer.'],
+  selfEmployment: ['Self-employment', 'Your profit. The figures leave out US self-employment tax. See Filing routes.'],
+  pensions: ['Pensions', 'The figures count this as ordinary income, which may be wrong for a pension. Look yours up on GOV.UK. See Filing routes.'],
   other: ['Other income', ''],
 };
 const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 'E', us: 'F' };
@@ -311,12 +312,12 @@ export function buildIncome(book, refs) {
       put(sheet, `H${r}`, note, { color: { argb: COLORS.muted } });
     });
     const last = first + ROWS.length - 1;
-    put(sheet, `A${last + 1}`, 'US federal tax already withheld');
+    put(sheet, `A${last + 1}`, 'US federal tax already withheld or paid');
     input(sheet, refs, `people.${who}.withheldFederal`, `F${last + 1}`, 'amount', '$#,##0.00');
-    put(sheet, `H${last + 1}`, 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare.', { color: { argb: COLORS.muted } });
-    put(sheet, `A${last + 2}`, 'US state tax already withheld');
+    put(sheet, `H${last + 1}`, 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare. Add any estimated payments you made with Form 1040-ES.', { color: { argb: COLORS.muted } });
+    put(sheet, `A${last + 2}`, 'US state tax already withheld or paid');
     input(sheet, refs, `people.${who}.withheldState`, `F${last + 2}`, 'amount', '$#,##0.00');
-    put(sheet, `H${last + 2}`, 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub.', { color: { argb: COLORS.muted } });
+    put(sheet, `H${last + 2}`, 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub. Add any estimated payments you made to your state.', { color: { argb: COLORS.muted } });
     const names = Object.keys(INCOME_ROWS);
     const span = (col, a, b) => `Income!$${col}$${first + names.indexOf(a)}:$${col}$${first + names.indexOf(b)}`;
     where[who] = {
@@ -357,15 +358,33 @@ const ROUTES = {
   head: ['Head of household, plus a separate return', 'The US citizen or green card holder files as head of household. The new arrival files a separate return. It needs a qualifying person other than your spouse.', 'IRS Publication 501: Head of household', 'https://www.irs.gov/publications/p501'],
 };
 
-const PROBLEMS = [
-  ['selfEmployment', 'Self-employment income: US self-employment tax can apply, and the US and UK have an agreement on who collects it.'],
-  ['fundGains', 'Income or gains from non-US funds: extra US tax rules can apply.'],
-  ['pensions', 'Pension income: the planner does not work out pension tax. See GOV.UK and the IRS.'],
-  ['usIncomeBefore', 'US income before the tax residence date: different rules cover it.'],
-  ['earlierUsVisits', 'Earlier time in the US: the tax residence date may be earlier. That can change separate returns and head of household.'],
-  ['usWorkUkPay', 'Work done in the US for a UK employer or client: the US counts that pay as US income, so the credit for UK tax may not apply.'],
-  ['twoStates', 'More than one state, or a later move to your state: each state taxes its own share.'],
-  ['marriedAtYearEnd', 'Not married on 31 December: these routes are for married couples.'],
+/* Cases the figures do not fully cover. text says what the figures do and which
+   way they may be wrong. question is the short form on Summary. */
+export const PROBLEMS = [
+  ['selfEmployment', { name: 'Self-employment', link: ['IRS: Self-employment tax', 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes'],
+    text: 'The figures count your profit as income but leave out self-employment tax, so they are likely too low. The rate is 15.3%. If you pay UK National Insurance on the work, an agreement between the US and the UK may mean you do not owe it.',
+    question: 'Self-employment: is US self-employment tax due, or does the agreement with the UK cover it?' }],
+  ['fundGains', { name: 'Non-US funds', link: ['IRS: About Form 8621', 'https://www.irs.gov/forms-pubs/about-form-8621'],
+    text: 'The figures use ordinary tax rates. Many non-US funds are PFICs. Their gains can be taxed at the highest rate, with interest added, so your tax could be much higher. You may need Form 8621.',
+    question: 'Non-US funds: are they PFICs, and how much extra tax is due?' }],
+  ['pensions', { name: 'Pensions', link: ['GOV.UK: Tax on your pension when you live abroad', 'https://www.gov.uk/tax-on-pension/tax-when-you-live-abroad'],
+    text: 'The figures count the whole amount as ordinary income and take off UK tax you paid on it. That may be wrong for your pension. Look yours up on GOV.UK before you rely on them.',
+    question: 'Pension income: which country taxes it, and how much of it?' }],
+  ['usIncomeBefore', { name: 'US income before the tax residence date', link: ['IRS: Taxation of dual-status individuals', 'https://www.irs.gov/individuals/international-taxpayers/taxation-of-dual-status-individuals'],
+    text: 'The figures tax this at the usual rates. On a separate return for the year of the move, US income from before that date that is not from work or a business can be taxed at a flat 30%, or less under the tax treaty.',
+    question: 'US income before the tax residence date: does the flat 30% rate or the treaty apply?' }],
+  ['earlierUsVisits', { name: 'Earlier time in the US', link: ['IRS: Substantial presence test', 'https://www.irs.gov/individuals/international-taxpayers/substantial-presence-test'],
+    text: 'Count your days. You pass the test with at least 31 days this year and 183 in total, adding a third of last year’s days and a sixth of the year before’s. If you pass, tax residence can start on an earlier visit. Try that date on Start here.',
+    question: 'Earlier time in the US: is the tax residence date earlier?' }],
+  ['usWorkUkPay', { name: 'US work for a UK employer', link: ['IRS: Where pay is taxed', 'https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income'],
+    text: 'The US treats pay for work done in the US as US income, whoever pays you. If it is in a UK column on Income, the credit for UK tax may be too big and your tax too low. Move that pay to the US column, in dollars, and leave out the UK tax on it.',
+    question: 'Work done in the US for a UK employer: can any credit for UK tax apply?' }],
+  ['twoStates', { name: 'More than one state', link: ['Find your state tax agency', 'https://taxadmin.org/fta-members/'],
+    text: 'The figures treat everything after the move as earned in the state you chose. In practice each state taxes its own share. For a rough range, note the state tax here, choose the other state on Start here and compare.',
+    question: 'More than one state: how is the income split between them?' }],
+  ['marriedAtYearEnd', { name: 'Not married on 31 December', link: ['IRS Publication 501: Filing status', 'https://www.irs.gov/publications/p501'],
+    text: 'Only “Separate returns” shows figures. Read it as two single returns: the federal rates are the same except at very high incomes. An unmarried parent who pays more than half the cost of the home may be able to file as head of household.',
+    question: 'Not married on 31 December: single, or head of household?' }],
 ];
 
 const NEEDED = {
@@ -443,16 +462,16 @@ export function buildRoutes(book, refs, data, where) {
     usIncomeBefore: yes('usIncomeBefore'), usWorkUkPay: yes('usWorkUkPay'), twoStates: yes('twoStates'),
     marriedAtYearEnd: `${start('marriedAtYearEnd')}="No"`,
   };
-  // This one warns and hides nothing. The date matters only in the year of the move.
+  // This one warns, and does not mark the figures incomplete. The date matters only in the year of the move.
   cells.checkDate = `AND(${yes('earlierUsVisits')},${cells.mode}="move-year")`;
-  work(5, 'problems', 'Reasons to ask a preparer', Object.values(flags).map((f) => `IF(${f},1,0)`).join('+'));
+  work(5, 'problems', 'Cases the figures do not fully cover', Object.values(flags).map((f) => `IF(${f},1,0)`).join('+'));
   work(6, 'rate', 'Pounds per dollar used', `IF(ISNUMBER(${start('rate')}),IF(${start('rate')}>0,${start('rate')},1),1)`);
   work(7, 'before', 'Count the new arrival’s income from before the move on separate returns (1 = yes)', `IF(${cells.mode}="move-year",0,1)`);
   work(8, 'kids', 'Children', `SUM(${start('children')})`);
   work(9, 'stateRow', 'Row of your state on the Data tab', `IFERROR(MATCH(${start('state')},${table.range('Name')},0),1)`);
   const headAnswers = ['residentAllYear', 'qualifyingPerson', 'halfCosts'].map((k) => yes(`head.${k}`));
   work(10, 'headOk', 'Head of household possible (1 = yes)', `IF(AND(${start('marriedAtYearEnd')}<>"No",${headAnswers.join(',')},OR(${cells.mode}="move-year",${yes('head.spouseApartSixMonths')})),1,0)`);
-  work(11, 'withheld', 'US tax already withheld', `SUM(${where.citizen.withheld})+SUM(${where.arrival.withheld})`);
+  work(11, 'withheld', 'US tax already withheld or paid', `SUM(${where.citizen.withheld})+SUM(${where.arrival.withheld})`);
   sheet.getCell(`B${W + 11}`).numFmt = MONEY;
 
   const wages = (who) => `((SUM(${where[who].cell('wages', 'ukBefore')})+SUM(${where[who].cell('wages', 'ukAfter')}))/${cells.rate}+SUM(${where[who].cell('wages', 'us')}))`;
@@ -532,25 +551,36 @@ export function buildRoutes(book, refs, data, where) {
   line(24, 'state', 'State tax for the time after the move', (c, r) => `IF(${r('total')}=0,0,${r('stateTax')}*${r('after')}/${r('total')})`);
 
   /* The answers. */
-  formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.",IF(${cells.checkDate},"Check the tax residence date with a preparer. An earlier date can change separate returns and head of household.","The routes are listed in no order. Which one suits you depends on more than the total.")))`);
+  formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"Incomplete estimate. Use these figures as a starting point, and have them reviewed before you file. This tab says what is missing.",IF(${cells.checkDate},"Check the tax residence date. An earlier date can change separate returns and head of household.","The routes are listed in no order. Which one suits you depends on more than the total.")))`);
   sheet.mergeCells('A3:G3');
-  tableHead(sheet, 5, ['Route', 'Federal tax', 'State tax', 'Total', 'Left to pay after US tax withheld', 'Can you use it?', 'What it means', 'Read more']);
+  tableHead(sheet, 5, ['Route', 'Federal tax', 'State tax', 'Total', 'Left to pay after US tax withheld or paid', 'Can you use it?', 'What it means', 'Read more']);
+  // The heading carries the warning, so a figure is never read without it.
+  const federalGaps = `${cells.problems}-IF(${yes('twoStates')},1,0)>0`;
+  const flagged = (label, when) => `IF(${when},"${label} (incomplete)","${label}")`;
+  const headings = { federal: flagged('Federal tax', federalGaps), state: flagged('State tax', `${cells.problems}>0`), total: flagged('Total', `${cells.problems}>0`), left: flagged('Left to pay after US tax withheld or paid', `${cells.problems}>0`) };
+  Object.entries(headings).forEach(([part, text], i) => {
+    const cell = `${'BCDE'[i]}5`;
+    sheet.getCell(cell).value = { formula: text };
+    refs[`headings.${part}`] = { sheet: 'Filing routes', cell };
+  });
   const parts = { joint: ['B'], separate: ['C', 'E'], head: ['D', 'E'] };
   Object.entries(ROUTES).forEach(([route, [name, meaning, linkText, url]], i) => {
     const r = 6 + i;
     const sum = (key) => parts[route].map((col) => `${col}$${row[key]}`).join('+');
     const show = (text) => `IF(${cells.block}<>"",${cells.block},${text})`;
+    // Not married: only separate returns mean anything, as two single ones.
+    const figure = (text) => show(route === 'separate' ? text : `IF(${flags.marriedAtYearEnd},"${MESSAGES.head}",${text})`);
     put(sheet, `A${r}`, name, { bold: true });
-    formula(sheet, `B${r}`, show(`IF(${cells.problems}-IF(${yes('twoStates')},1,0)>0,"${MESSAGES.incomplete}",${sum('federal')})`), MONEY);
-    formula(sheet, `C${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",${sum('state')})`), MONEY);
-    formula(sheet, `D${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",${sum('federal')}+${sum('state')})`), MONEY, { bold: true });
-    formula(sheet, `E${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",D${r}-${cells.withheld})`), MONEY);
+    formula(sheet, `B${r}`, figure(sum('federal')), MONEY);
+    formula(sheet, `C${r}`, figure(sum('state')), MONEY);
+    formula(sheet, `D${r}`, figure(`${sum('federal')}+${sum('state')}`), MONEY, { bold: true });
+    formula(sheet, `E${r}`, figure(`D${r}-${cells.withheld}`), MONEY);
     const can = {
       joint: show(`IF(${cells.mode}="move-year","Yes, if you both choose it","Yes")`),
       separate: show(`IF(${cells.checkDate},"Yes, but check the date","Yes")`),
       head: `IF(${cells.headOk}=1,${show(`IF(${cells.checkDate},"Yes, on your answers, but check the date","Yes, on your answers")`)},"${MESSAGES.head}")`,
     }[route];
-    formula(sheet, `F${r}`, `IF(${flags.marriedAtYearEnd},"${MESSAGES.head}",${can})`);
+    formula(sheet, `F${r}`, `IF(${flags.marriedAtYearEnd},${route === 'separate' ? show('"Yes, as two single returns"') : `"${MESSAGES.head}"`},${can})`);
     put(sheet, `G${r}`, meaning);
     link(sheet, `H${r}`, linkText, url);
     sheet.getRow(r).height = 64;
@@ -559,23 +589,30 @@ export function buildRoutes(book, refs, data, where) {
   CREDIT_ROWS.forEach(([route], i) => {
     const page = book.getWorksheet('Start here');
     const total = parts[route].map((col) => ['care', 'childUsed', 'childBack'].map((k) => F(`${col}${row[k]}`)).join('+')).join('+');
-    const text = `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}-IF(${yes('twoStates')},1,0)>0,"${MESSAGES.incomplete}",${total}))`;
+    const text = `IF(${cells.block}<>"",${cells.block},${route === 'separate' ? total : `IF(${flags.marriedAtYearEnd},"${MESSAGES.head}",${total})`})`;
     formula(page, `B${32 + i}`, route === 'head' ? `IF(${cells.headOk}=1,${text},"${MESSAGES.head}")` : text, MONEY, { bold: true });
+    page.getRow(32 + i).height = 37; // room for the longest message
     refs[`credits.${route}`] = { sheet: 'Start here', cell: `B${32 + i}` };
   });
   const investment = `B$${row.investUk}+${PEOPLE.map((who) => `SUM(${where[who].invest('us')})`).join('+')}`;
   const ends = federalKidLimits(param, cells.kids);
   formula(sheet, 'A10', `IF(AND(${cells.block}="",${cells.problems}-IF(${yes('twoStates')},1,0)=0,${PEOPLE.map(wages).join('+')}>0,B$${row.total}<${ends},${investment}<=${param('credits.earnedIncome.investmentLimit')}),HYPERLINK("${EITC_CHECK}","Your joint income may be low enough for the earned income tax credit. These figures leave it out. Check with the IRS EITC Assistant."),"")`, undefined, { color: { argb: COLORS.link }, underline: true });
   sheet.mergeCells('A10:G10');
-  put(sheet, 'A9', 'A minus figure means you may get money back.', { color: { argb: COLORS.muted } });
+  put(sheet, 'A9', 'A minus figure means you may get money back. If you owe $1,000 or more in federal tax, you could also owe a penalty for paying too little during the year. Summary has the rule and the last payment date.', { color: { argb: COLORS.muted } });
   sheet.mergeCells('A9:G9');
 
-  heading(sheet, 'A11', 'Reasons to ask a preparer');
-  formula(sheet, 'A12', `IF(${cells.problems}>0,IF(${cells.checkDate},"These hide figures, except earlier time in the US:","These hide figures:"),IF(${cells.checkDate},"This does not hide figures:","None on your answers."))`);
-  PROBLEMS.forEach(([key, text], i) => {
-    formula(sheet, `A${13 + i}`, `IF(${key === 'earlierUsVisits' ? cells.checkDate : flags[key]},${quote(text)},"")`);
-    sheet.mergeCells(`A${13 + i}:G${13 + i}`);
-    refs[`problems.${key}`] = { sheet: 'Filing routes', cell: `A${13 + i}` };
+  heading(sheet, 'A11', 'Cases these figures do not fully cover');
+  sheet.mergeCells('A11:D11');
+  tableHead(sheet, 12, ['Your case', 'On your answers', 'What the figures do, and what to check', '', '', '', '', 'Read more']);
+  sheet.mergeCells('C12:G12');
+  PROBLEMS.forEach(([key, { name, text, link: [title, url] }], i) => {
+    const r = 13 + i;
+    put(sheet, `A${r}`, name, { bold: true });
+    formula(sheet, `B${r}`, `IF(${key === 'earlierUsVisits' ? cells.checkDate : flags[key]},"Applies to you","")`, undefined, { bold: true });
+    put(sheet, `C${r}`, text);
+    sheet.mergeCells(`C${r}:G${r}`);
+    link(sheet, `H${r}`, title, url);
+    refs[`problems.${key}`] = { sheet: 'Filing routes', cell: `B${r}` };
   });
 
   heading(sheet, 'A21', 'What this leaves out');
