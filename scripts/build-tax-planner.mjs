@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import ExcelJS from 'exceljs';
 import { buildData, buildStart, buildIncome, buildRoutes, buildState, colorByYear } from './tax-planner/sheets.mjs';
 import { buildAccounts, buildSummary, buildAbout } from './tax-planner/answer-sheets.mjs';
+import { style } from './tax-planner/style.mjs';
 
 export { OWNERS } from './tax-planner/sheets.mjs';
 
@@ -33,6 +34,7 @@ export function buildPlanner({ federal, states, types, generatedAt }) {
   buildAccounts(book, refs, data, routes);
   buildSummary(book, refs, data, where, routes);
   buildAbout(book, source);
+  style(book, refs);
   colorByYear(book);
   for (const sheet of book.worksheets) sheet.orderNo = TABS.indexOf(sheet.name);
   return { book, refs };

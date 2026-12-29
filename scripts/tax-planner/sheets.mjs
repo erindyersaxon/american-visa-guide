@@ -3,11 +3,11 @@
    holds one. Formulas stay plain enough for older Excel and Google Sheets. */
 import { MESSAGES, ROWS } from './model.mjs';
 
-const COLORS = { input: 'FFFFF2CC', needed: 'FFF8B878', head: 'FF2F5D7C', soft: 'FFEAF1F6', muted: 'FF5A5A5A', link: 'FF1F5F99' };
+export const COLORS = { input: 'FFFFF2CC', needed: 'FFF8B878', answer: 'FFE4EDF6', head: 'FF2E4A7D', muted: 'FF5A5A5A', link: 'FF1F5F99' };
 // A second color for each later year, so a printed or shared copy is easy to tell apart.
-const ACCENTS = { 2027: 'FF8A4B2A' };
+const ACCENTS = { 2027: { head: 'FF8A4B2A', answer: 'FFF8E9DF' } };
 // The tax year in use: the choice on Start here, checked on the Data tab.
-const YEAR = 'Data!$B$6';
+export const YEAR = 'Data!$B$6';
 const YEAR_CHOICE = `'Start here'!$B$6`;
 const WARNING = 'Rough estimate, not tax advice';
 const MONEY = '$#,##0;-$#,##0;$0';
@@ -32,25 +32,30 @@ export function colorByYear(book) {
     const marks = accents.get(sheet);
     if (!marks) continue;
     let priority = 0;
-    for (const [year, argb] of Object.entries(ACCENTS)) {
+    for (const [year, { head: argb, answer }] of Object.entries(ACCENTS)) {
       const formulae = [`${abs(marks.yearCell)}=${year}`];
       const rule = (style) => [{ type: 'expression', priority: ++priority, formulae, style }];
-      sheet.addConditionalFormatting({ ref: marks.words.join(' '), rules: rule({ font: { color: { argb } } }) });
+      if (marks.words.length) sheet.addConditionalFormatting({ ref: marks.words.join(' '), rules: rule({ font: { color: { argb } } }) });
       if (marks.bars.length) sheet.addConditionalFormatting({ ref: marks.bars.join(' '), rules: rule({ fill: { type: 'pattern', pattern: 'solid', bgColor: { argb } } }) });
+      if (marks.answers.length) sheet.addConditionalFormatting({ ref: marks.answers.join(' '), rules: rule({ fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: answer } } }) });
     }
   }
 }
 
-export function addSheet(book, name, widths, title, { warn = true, yearCell = 'C1' } = {}) {
-  const sheet = book.addWorksheet(name, { views: [{ showGridLines: false }] });
+export const addAnswers = (sheet, addresses) => accents.get(sheet)?.answers.push(...addresses);
+
+export function addSheet(book, name, widths, title, { warn = true, yearCell = 'C1', bar = Math.min(widths.length, 9) } = {}) {
+  const sheet = book.addWorksheet(name, { views: [{ showGridLines: false, state: 'frozen', ySplit: 1 }] });
   sheet.columns = widths.map((width) => ({ width }));
-  sheet.sheetProtection = { sheet: true, formatColumns: false, formatRows: false };
+  sheet.sheetProtection = { sheet: true, formatColumns: true, formatRows: true };
   sheet.pageSetup = { orientation: 'landscape', fitToPage: true, fitToWidth: 1, fitToHeight: 0 };
-  put(sheet, 'A1', title, { bold: true, size: 16, color: { argb: COLORS.head } }).alignment = {};
+  put(sheet, 'A1', title, { name: 'Calibri', bold: true, size: 18, color: { argb: 'FFFFFFFF' } }).alignment = { vertical: 'middle' };
+  for (let c = 1; c <= (bar || 8); c++) sheet.getCell(1, c).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.head } };
+  sheet.getRow(1).height = 40;
   if (yearCell) {
-    const cell = formula(sheet, yearCell, YEAR, '"Tax year "0', { bold: true, size: 13, color: { argb: COLORS.head } });
+    const cell = formula(sheet, yearCell, YEAR, '"Tax year "0', { name: 'Calibri', bold: true, size: 14, color: { argb: 'FFFFFFFF' } });
     cell.alignment = { horizontal: 'left', vertical: 'middle' };
-    accents.set(sheet, { yearCell, words: ['A1', yearCell], bars: [] });
+    accents.set(sheet, { yearCell, words: [], bars: [`A1:${letter(bar)}1`], answers: [] });
   }
   if (warn) put(sheet, 'A2', WARNING, { bold: true }).alignment = {};
   return sheet;
@@ -71,7 +76,7 @@ export const link = (sheet, address, text, url) => put(sheet, address, { text, h
 
 export function heading(sheet, address, text) {
   accents.get(sheet)?.words.push(address);
-  return put(sheet, address, text, { bold: true, size: 13, color: { argb: COLORS.head } });
+  return put(sheet, address, text, { bold: true, size: 14, color: { argb: COLORS.head } });
 }
 
 export function tableHead(sheet, row, labels) {
@@ -200,8 +205,9 @@ export function buildData(book, { federal, states, types }) {
 /* ---------- Start here ---------- */
 
 export function buildStart(book, refs, data) {
-  const sheet = addSheet(book, 'Start here', [62, 34, 74], 'Tax and FBAR planner');
-  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow and orange cells only. Orange means the planner still needs an answer.').alignment = {};
+  const sheet = addSheet(book, 'Start here', [58, 30, 68], 'Tax and FBAR planner');
+  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue on the other tabs is the planner’s answer.');
+  sheet.mergeCells('A3:C3');
   const ask = (row, path, label, check, help, format) => {
     put(sheet, `A${row}`, label);
     input(sheet, refs, path, `B${row}`, check, format);
@@ -217,7 +223,6 @@ export function buildStart(book, refs, data) {
   ask(8, 'state', `State you lived in on 31 December {year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
   ask(9, 'children', 'Number of children you support', 'count', 'Used for state amounts only. Leave blank if none.');
   ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.`, '0.0000');
-  sheet.getRow(10).height = 62;
   link(sheet, 'B11', 'IRS list of rate sources', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
   link(sheet, 'A11', 'US Treasury converter: latest rate', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
   link(sheet, 'C11', 'IRS yearly average exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates');
@@ -242,9 +247,6 @@ export function buildStart(book, refs, data) {
   ask(25, 'head.spouseApartSixMonths', `Did you live in separate homes for the last six months of {year}?`, 'yesNo', 'Needed once both of you are US tax residents all year.');
   link(sheet, 'A27', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
   link(sheet, 'A28', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
-  sheet.getCell('B6').alignment = { horizontal: 'left', vertical: 'top' };
-  // Apps do not grow a row to fit a formula, so rows whose question holds the year get their height here.
-  [6, 16, 18, 19].forEach((r) => { sheet.getRow(r).height = 32; });
 }
 
 /* ---------- Income ---------- */
@@ -262,14 +264,13 @@ const INCOME_ROWS = { // investment rows sit together so one range covers them
 const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 'E', us: 'F' };
 
 export function buildIncome(book, refs) {
-  const sheet = addSheet(book, 'Income', [38, 17, 17, 17, 17, 17, 18, 62], 'Income for the year');
-  put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.').alignment = {};
+  const sheet = addSheet(book, 'Income', [38, 16, 14, 16, 14, 16, 16, 56], 'Income for the year');
+  put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.');
+  sheet.mergeCells('A3:H3');
   put(sheet, 'A5', 'Use the US tax year, 1 January to 31 December, for income and for the UK tax paid on it. Pay belongs to the country where the work was done, not where the employer is.');
   sheet.mergeCells('A5:H5');
-  sheet.getRow(5).height = 34;
   put(sheet, 'A4', '“The move” is each person’s own date. For the new arrival, it is the tax residence date on Start here. For the other spouse, it is the day they started living in the state. If you lived there all year, put everything under “after the move”.');
   sheet.mergeCells('A4:H4');
-  sheet.getRow(4).height = 34;
   const where = {};
   // Amounts must start at row 10 or later: ExcelJS writes overlapping entry checks for a block that crosses from row 9 to row 10.
   let row = 8;
@@ -361,7 +362,7 @@ function showNeeded(book, refs, needed) {
 }
 
 export function buildRoutes(book, refs, data, where) {
-  const sheet = addSheet(book, 'Filing routes', [44, 26, 26, 26, 26, 30, 70, 40], 'Filing routes side by side');
+  const sheet = addSheet(book, 'Filing routes', [34, 19, 19, 19, 19, 24, 60, 30], 'Filing routes side by side');
   const F = (cell) => `'Filing routes'!${abs(cell)}`;
   const start = (path) => at(refs, path);
   const yes = (path) => `${start(path)}="Yes"`;
@@ -486,7 +487,8 @@ export function buildRoutes(book, refs, data, where) {
     sheet.getRow(r).height = 64;
     for (const [part, col] of [['federal', 'B'], ['state', 'C'], ['total', 'D'], ['left', 'E'], ['available', 'F']]) refs[`routes.${route}.${part}`] = { sheet: 'Filing routes', cell: `${col}${r}` };
   });
-  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } }).alignment = {};
+  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } });
+  sheet.mergeCells('A9:G9');
 
   heading(sheet, 'A11', 'Reasons to ask a preparer');
   formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide figures:")`);
@@ -508,7 +510,7 @@ export function buildRoutes(book, refs, data, where) {
     'State: work out tax on the return’s full income, then keep the share earned after the move. States differ. This usually gives a higher figure.',
     'State figures for separate returns and head of household use the state’s single rates.',
     'In the year of the move, the new arrival gets no state deduction on a separate return.',
-  ].forEach((text, i) => { put(sheet, `A${35 + i}`, `• ${text}`); sheet.mergeCells(`A${35 + i}:G${35 + i}`); sheet.getRow(35 + i).height = 32; });
+  ].forEach((text, i) => { put(sheet, `A${35 + i}`, `• ${text}`); sheet.mergeCells(`A${35 + i}:G${35 + i}`); });
   return { cells, row };
 }
 
@@ -523,6 +525,7 @@ export function buildState(book, refs, data, { states }) {
   put(sheet, 'A4', 'Look up another state (optional)');
   input(sheet, refs, 'stateLookup', 'B4', listOf(table.range('Name'), 'Choose a state from the list.'));
   put(sheet, 'C4', 'This changes this tab only. Filing routes uses the state on Start here.', { color: { argb: COLORS.muted } });
+  sheet.mergeCells('C4:D4');
   const chosen = `IF($B$4<>"",$B$4,${at(refs, 'state')})`;
   const nRow = `IFERROR(MATCH(${chosen},${table.range('Name')},0),0)`;
   put(sheet, 'A5', 'State');
@@ -557,7 +560,7 @@ export function buildState(book, refs, data, { states }) {
   formula(sheet, 'D13', show(`IF(${pick('exemption.dependent.as')}="credit","Taken off the tax, not the income.","")`));
 
   heading(sheet, 'A15', 'Notes');
-  formula(sheet, 'A16', show(`IF(${pick('Local tax')}=1,"Some places in this state add a local income tax. The planner leaves it out.","")`), undefined, { bold: true });
+  formula(sheet, 'A16', show(`IF(${pick('Local tax')}=1,"Some places in this state add a local income tax. The planner leaves it out.",IF(${pick('Note 1')}&${pick('Note 2')}&${pick('Note 3')}="","No notes for this state.",""))`), undefined, { bold: true });
   [1, 2, 3].forEach((n) => formula(sheet, `A${16 + n}`, show(`${pick(`Note ${n}`)}&""`)));
   formula(sheet, 'A20', show(`HYPERLINK(${pick('Agency')},"Open the state tax agency’s site")`), undefined, { color: { argb: COLORS.link }, underline: true });
   formula(sheet, 'A21', show(`HYPERLINK(${pick('Source link')},"Source: "&${pick('Source')})`), undefined, { color: { argb: COLORS.link }, underline: true });

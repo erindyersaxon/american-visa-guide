@@ -11,7 +11,7 @@ const ACCOUNT_ROWS = 40;
 /* ---------- Accounts ---------- */
 
 export function buildAccounts(book, refs, data, routes) {
-  const sheet = addSheet(book, 'Accounts', [34, 30, 38, 14, 22, 24, 22, 90, 34, 4, ...Array(14).fill(13)], 'Accounts outside the US');
+  const sheet = addSheet(book, 'Accounts', [31, 22, 32, 11, 17, 19, 17, 66, 22, 4, ...Array(14).fill(13)], 'Accounts outside the US');
   const { param, accountTypes } = data;
   const { cells } = routes;
   put(sheet, 'A3', 'The FBAR goes to FinCEN, part of the US Treasury. Form 8938 goes to the IRS with your tax return. An account can need both.');
@@ -26,10 +26,11 @@ export function buildAccounts(book, refs, data, routes) {
     input(sheet, refs, `livedAbroad.${who}`, `B${6 + i}`, 'yesNo');
   });
   put(sheet, 'C6', 'This raises the Form 8938 limits. Leave blank if you are not sure: the planner then uses the lower limits.', MUTED);
+  sheet.mergeCells('C5:H5');
+  sheet.mergeCells('C6:H6');
 
   /* One row per account, with its workings to the right. */
   const HEAD = 24;
-  [5, 6, 7, HEAD].forEach((r) => { sheet.getRow(r).height = 62; });
   const first = HEAD + 1;
   const last = HEAD + ACCOUNT_ROWS;
   const range = (col) => `$${col}$${first}:$${col}$${last}`;
@@ -73,7 +74,7 @@ export function buildAccounts(book, refs, data, routes) {
     const why = `IF(OR(N${r}="ask",O${r}="ask"),"${MESSAGES.ask}. ","")&${pick('Note')}&""`;
     formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},IF(${odd},"Check this row: a highest balance is lower than another balance here. ","")&${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
     formula(sheet, `I${r}`, `IF(L${r}=0,"",IF(${pick('Fund')}=1,HYPERLINK("${SITE}/life/tax#life_7a","PFICs: UK investments"),IF(${pick('Link')}<>"",HYPERLINK(${pick('Link')},"GOV.UK"),"")))`, undefined, { color: { argb: 'FF1F5F99' }, underline: true });
-    sheet.getRow(r).height = 47;
+    sheet.getRow(r).height = 62;
     refs[`accounts.${i}.message`] = { sheet: 'Accounts', cell: `H${r}` };
   }
 
@@ -93,6 +94,7 @@ export function buildAccounts(book, refs, data, routes) {
     ['form8938.citizen', `Form 8938: ${OWNERS.citizen}, separate return or head of household`, 'citizen', 'O', 'T', 'P', limit('other', 'anyTime', abroad('citizen')), limit('other', 'yearEnd', abroad('citizen'))],
     ['form8938.arrival', `Form 8938: ${OWNERS.arrival}, separate return`, 'arrival', 'O', 'U', 'Q', limit('other', 'anyTime', abroad('arrival')), limit('other', 'yearEnd', abroad('arrival'))],
   ];
+  sheet.mergeCells('C10:D10');
   results.forEach(([path, label, who, answer, ready, high, highLimit, endLimit], i) => {
     const r = 11 + i;
     const total = (col, sure) => `SUMPRODUCT(${mask(who, path.startsWith('form8938') ? half : '1')}*${sure ? `(${range(answer)}="yes")` : `((${range(answer)}="yes")+(${range(answer)}="ask"))`}*${range(ready)}*${range(col)})`;
@@ -106,7 +108,7 @@ export function buildAccounts(book, refs, data, routes) {
     const inEdition = path.startsWith('form8938.citizen') ? core : `IF(${cells.mode}="before","${MESSAGES.edition}",${core})`;
     formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",${inEdition})`, undefined, { bold: true });
     formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
-    sheet.getRow(r).height = 62;
+    sheet.mergeCells(`C${r}:D${r}`);
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };
   });
   [
@@ -115,7 +117,7 @@ export function buildAccounts(book, refs, data, routes) {
     'Form 8938 is worked out for each return. It is needed only if you must file a tax return. On a joint return it uses the whole year. On the new arrival’s separate return it starts at the tax residence date.',
     '“Joint” means owned with your spouse. On separate returns, each spouse counts half of a joint account toward the Form 8938 limits, but reports its full value if they file. Own an account with someone else? List it under your own name, in full.',
     'Accounts the IRS chart does not name count toward the totals to be safe, and say “unclear”.',
-  ].forEach((text, i) => { put(sheet, `A${17 + i}`, `• ${text}`, MUTED); sheet.mergeCells(`A${17 + i}:H${17 + i}`); sheet.getRow(17 + i).height = 30; });
+  ].forEach((text, i) => { put(sheet, `A${17 + i}`, `• ${text}`, MUTED); sheet.mergeCells(`A${17 + i}:H${17 + i}`); });
   link(sheet, 'A22', 'IRS: Form 8938 and FBAR compared', 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements');
   link(sheet, 'C22', 'FinCEN: file the FBAR', 'https://bsaefiling.fincen.gov/file/FBAR');
 }
@@ -151,7 +153,8 @@ export function buildSummary(book, refs, data, where, routes) {
   tableHead(sheet, 16, ['Route', 'Federal tax', 'State tax', 'Total', 'Can you use it?']);
   [['joint', 'Joint return'], ['separate', 'Separate returns'], ['head', 'Head of household, plus a separate return']].forEach(([route, label], i) => {
     put(sheet, `A${17 + i}`, label);
-    ['federal', 'state', 'total', 'available'].forEach((part, j) => formula(sheet, `${'BCDE'[j]}${17 + i}`, r(`routes.${route}.${part}`), MONEY));
+    ['federal', 'state', 'total', 'available'].forEach((part, j) => formula(sheet, `${'BCDE'[j]}${17 + i}`, r(`routes.${route}.${part}`), part === 'available' ? undefined : MONEY));
+    sheet.getRow(17 + i).height = 36;
     refs[`summary.${route}.total`] = { sheet: 'Summary', cell: `D${17 + i}` };
   });
 
@@ -191,11 +194,10 @@ export function buildSummary(book, refs, data, where, routes) {
     put(sheet, `A${42 + i}`, label);
     put(sheet, `B${42 + i}`, text);
     sheet.mergeCells(`B${42 + i}:E${42 + i}`);
-    sheet.getRow(42 + i).height = i === 0 ? 32 : 17;
+    if (i < 2) sheet.getRow(42 + i).height = 36;
   });
   put(sheet, 'A47', `Left out: ${LEFT_OUT.map((t) => t[0].toLowerCase() + t.slice(1)).join('; ').replace('social Security', 'Social Security')}.`, MUTED);
   sheet.mergeCells('A47:E47');
-  sheet.getRow(47).height = 78;
 }
 
 /* ---------- About ---------- */

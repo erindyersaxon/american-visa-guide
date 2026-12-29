@@ -418,3 +418,64 @@ test('each exchange rate links its official source and says what to use before i
   const get = calc(couple());
   assert.match(get.all().find((c) => c.sheet === 'Start here' && c.r === 10 && c.c === 3).value, /IRS yearly average for 2026\. It comes out after the year ends\. Until then, use the latest Treasury rate.*The IRS general rule is the rate when you were paid/);
 });
+
+/* ---------- Layout ---------- */
+
+const solid = (cell) => cell.fill?.fgColor?.argb;
+
+test('every tab keeps its title bar in view, and the working tabs link to the next one', () => {
+  const next = { 'Start here': 'Income', Income: 'Filing routes', 'Filing routes': 'State', State: 'Accounts', Accounts: 'Summary' };
+  for (const sheet of planner.book.worksheets) {
+    assert.ok(solid(sheet.getCell('A1')), `${sheet.name} title bar`);
+    assert.equal(sheet.getCell('A1').font.color.argb, 'FFFFFFFF', sheet.name);
+    assert.equal(sheet.views[0].state, 'frozen', sheet.name);
+    assert.equal(sheet.views[0].ySplit, 1, sheet.name);
+    assert.ok(sheet.properties.tabColor, sheet.name);
+    if (next[sheet.name]) assert.equal(sheet.getCell('C2').formula, `HYPERLINK("#'${next[sheet.name]}'!A1","Next: ${next[sheet.name]}")`);
+  }
+});
+
+test('answers share one color, and it is never the color of a cell to fill in', () => {
+  const answer = solid(planner.book.getWorksheet('Accounts').getCell('B11'));
+  assert.ok(answer && answer !== 'FFFFF2CC');
+  for (const [path, r] of Object.entries(planner.refs)) {
+    if (!/^(routes|fbar|form8938)\./.test(path)) continue;
+    assert.equal(solid(planner.book.getWorksheet(r.sheet).getCell(r.cell)), answer, path);
+  }
+});
+
+test('no fixed text is taller than its row', () => {
+  // Filled in, empty, and a move after the tax year, which gives the longest messages.
+  const shown = [couple(), {}, couple({ residenceDate: '2028-02-01' })].flatMap((input) => calc(input).all());
+  for (const { sheet: name, r, c, value } of shown) {
+    if (name === 'Data' || typeof value !== 'string') continue;
+    const sheet = planner.book.getWorksheet(name);
+    const cell = sheet.getCell(r, c);
+    if (!cell.alignment?.wrapText || (cell.isMerged && cell.master !== cell)) continue;
+    let width = 0;
+    for (let i = c; i === c || (sheet.getCell(r, i).isMerged && sheet.getCell(r, i).master === cell); i++) width += sheet.getColumn(i).width;
+    const lines = Math.ceil((value.length * (cell.font?.size || 11)) / 11 / width);
+    assert.ok(lines * 15 <= (sheet.getRow(r).height || 15), `${name} row ${r}: ${value.slice(0, 50)}`);
+  }
+});
+
+test('readers can widen a column', async () => {
+  const JSZip = require('jszip');
+  const zip = await JSZip.loadAsync(await planner.book.xlsx.writeBuffer());
+  for (const name of Object.keys(zip.files).filter((n) => /worksheets\/sheet\d+\.xml$/.test(n)))
+    assert.match(await zip.file(name).async('string'), /<sheetProtection[^>]*sheet="1"[^>]*formatColumns="0"/, name);
+});
+
+test('every cell to fill in has a border on all sides, even while it is empty', () => {
+  for (const r of Object.values(planner.refs).filter((x) => x.input)) {
+    const { border = {} } = planner.book.getWorksheet(r.sheet).getCell(r.cell);
+    for (const side of ['top', 'bottom', 'left', 'right']) assert.ok(border[side], `${r.sheet}!${r.cell} ${side}`);
+  }
+});
+
+test('the State tab says when a state has no notes', () => {
+  const notes = (code) => calc(couple({ state: code })).all().filter((c) => c.sheet === 'State' && c.c === 1 && c.r >= 16 && c.r <= 19).map((c) => c.value).join('');
+  const quiet = states.states.find((s) => !s.notes?.length && !s.localTax);
+  if (quiet) assert.equal(notes(quiet.code), 'No notes for this state.');
+  assert.doesNotMatch(notes('UT'), /No notes/);
+});
