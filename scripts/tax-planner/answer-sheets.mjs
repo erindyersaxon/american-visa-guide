@@ -62,18 +62,21 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     cell('M', `IF(AND(V${r}=0,L${r}>0,OR(D${r}="USD",AND(D${r}="GBP",${goodRate}=1))),1,0)`);
     cell('N', `IF(L${r}=0,"",${pick('FBAR')})`);
     cell('O', `IF(L${r}=0,"",${pick('Form 8938')})`);
-    const dollars = (from) => `IF(AND(M${r}=1,${number(from)}=1),${from}/IF(D${r}="GBP",${rate},1),0)`;
-    cell('P', dollars(`E${r}`), MONEY);
+    const dollars = (from, most = from) => `IF(AND(M${r}=1,${number(from)}=1),${most}/IF(D${r}="GBP",${rate},1),0)`;
+    // A highest balance cannot be lower than a later one, so the larger figure counts.
+    cell('P', dollars(`E${r}`, `MAX(E${r}:G${r})`), MONEY);
     // In a later year the new arrival is a resident all year, so the whole year counts.
-    cell('Q', `IF(${moveYear},${dollars(`F${r}`)},P${r})`, MONEY);
+    cell('Q', `IF(${moveYear},${dollars(`F${r}`, `MAX(F${r}:G${r})`)},P${r})`, MONEY);
     cell('R', dollars(`G${r}`), MONEY);
     cell('S', `M${r}*${number(`E${r}`)}`);
     cell('T', `S${r}*${number(`G${r}`)}`);
     cell('U', `M${r}*${number(`G${r}`)}*IF(${moveYear},${number(`F${r}`)},${number(`E${r}`)})`);
     const done = `AND(T${r}=1,OR(A${r}="${OWNERS.citizen}",U${r}=1))`;
+    const lower = (a, b) => `AND(ISNUMBER(${a}${r}),ISNUMBER(${b}${r}),${a}${r}<${b}${r})`;
+    const odd = `OR(${lower('E', 'F')},${lower('E', 'G')},AND(${moveYear},${lower('F', 'G')}))`;
     const says = (col, name) => `"${name}: "&IF(${col}${r}="yes","counts. ",IF(${col}${r}="no","does not count. ","unclear. "))`;
     const why = `IF(OR(N${r}="ask",O${r}="ask"),"${MESSAGES.ask}. ","")&${pick('Note')}&""`;
-    formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
+    formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},IF(${odd},"Check this row: a highest balance is lower than another balance here. ","")&${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
     formula(sheet, `I${r}`, `IF(L${r}=0,"",IF(${pick('Fund')}=1,HYPERLINK("${SITE}/life/tax#life_7a","PFICs: UK investments"),IF(${pick('Link')}<>"",HYPERLINK(${pick('Link')},"GOV.UK"),"")))`, undefined, { color: { argb: 'FF1F5F99' }, underline: true });
     refs[`accounts.${i}.message`] = { sheet: 'Accounts', cell: `H${r}` };
   }
@@ -81,7 +84,9 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
   /* The answers. Each compares two totals with two limits; the FBAR has one of each. */
   heading(sheet, 'A9', 'What to file');
   tableHead(sheet, 10, ['Form', 'Answer', 'Why', '', 'Highest total counted', 'Limit', 'Year-end total counted', 'Limit']);
-  const mask = (who) => (who === 'both' ? '1' : `((${range('A')}="${OWNERS[who]}")+(${range('A')}="${OWNERS.joint}"))`);
+  const mask = (who, share = '1') => (who === 'both' ? '1' : `((${range('A')}="${OWNERS[who]}")+(${range('A')}="${OWNERS.joint}")*${share})`);
+  // Spouses who are both US tax residents and file separately each count half (Form 8938 instructions).
+  const half = `IF(${cells.mode}="before",1,0.5)`;
   const limit = (who, when, abroad) => `IF(${abroad},${param(`form8938.abroad.${who}.${when}`)},${param(`form8938.us.${who}.${when}`)})`;
   const abroad = (who) => `${at(refs, `livedAbroad.${who}`)}="Yes"`;
   const residence = at(refs, 'residenceDate');
@@ -94,7 +99,7 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
   ];
   results.forEach(([path, label, who, answer, ready, high, highLimit, endLimit], i) => {
     const r = 11 + i;
-    const total = (col, sure) => `SUMPRODUCT(${mask(who)}*${sure ? `(${range(answer)}="yes")` : `((${range(answer)}="yes")+(${range(answer)}="ask"))`}*${range(ready)}*${range(col)})`;
+    const total = (col, sure) => `SUMPRODUCT(${mask(who, path.startsWith('form8938') ? half : '1')}*${sure ? `(${range(answer)}="yes")` : `((${range(answer)}="yes")+(${range(answer)}="ask"))`}*${range(ready)}*${range(col)})`;
     put(sheet, `A${r}`, label, { bold: true });
     formula(sheet, `E${r}`, total(high, false), MONEY);
     formula(sheet, `F${r}`, highLimit, MONEY);
@@ -102,8 +107,8 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     const over = (sure) => (endLimit ? `OR(${total(high, sure)}>F${r},${total('R', sure)}>H${r})` : `${total(high, sure)}>F${r}`);
     const unfinished = `SUMPRODUCT(${range('K')}*(${who === 'both' ? '1' : `((${mask(who)}+${range('V')})>0)`})*(1-${range(ready)}))>0`;
     const core = `IF(SUM(${range('K')})=0,"${MESSAGES.accounts}",IF(${over(true)},"${MESSAGES.file}",IF(${unfinished},"${MESSAGES.accounts}",IF(${over(false)},"${MESSAGES.ask}","${MESSAGES.no}"))))`;
-    const needsDate = path === 'fbar.arrival' || path === 'form8938.joint' || path === 'form8938.arrival';
-    formula(sheet, `B${r}`, needsDate ? `IF(${residence}="","${MESSAGES.start}",IF(${cells.mode}="before","${MESSAGES.edition}",${core}))` : core, undefined, { bold: true });
+    const inEdition = path.startsWith('form8938.citizen') ? core : `IF(${cells.mode}="before","${MESSAGES.edition}",${core})`;
+    formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",${inEdition})`, undefined, { bold: true });
     formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
     sheet.getRow(r).height = 62;
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };
@@ -112,10 +117,11 @@ export function buildAccounts(book, refs, data, routes, { federal }) {
     'The FBAR is worked out for each person. A joint account counts in full for each owner. If all your accounts together pass $10,000 at any time in the year, you file.',
     'The FBAR figures use the whole calendar year, even for someone who moved partway through it. The IRS page does not address that case, so this is the stricter reading.',
     'Form 8938 is worked out for each return. It is needed only if you must file a tax return. On a joint return it uses the whole year. On the new arrival’s separate return it starts at the tax residence date.',
+    '“Joint” means owned with your spouse. On separate returns, each spouse counts half of a joint account toward the Form 8938 limits, but reports its full value if they file. Own an account with someone else? List it under your own name, in full.',
     'Accounts the IRS chart does not name count toward the totals to be safe, and say “unclear”.',
   ].forEach((text, i) => { put(sheet, `A${17 + i}`, `• ${text}`, MUTED); sheet.mergeCells(`A${17 + i}:H${17 + i}`); sheet.getRow(17 + i).height = 30; });
-  link(sheet, 'A21', 'IRS: Form 8938 and FBAR compared', 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements');
-  link(sheet, 'C21', 'FinCEN: file the FBAR', 'https://bsaefiling.fincen.gov/file/FBAR');
+  link(sheet, 'A22', 'IRS: Form 8938 and FBAR compared', 'https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements');
+  link(sheet, 'C22', 'FinCEN: file the FBAR', 'https://bsaefiling.fincen.gov/file/FBAR');
 }
 
 /* ---------- Summary ---------- */
@@ -173,13 +179,13 @@ export function buildSummary(book, refs, data, where, routes, { federal }) {
   const flagged = Array.from({ length: ACCOUNT_ROWS }, (_, i) => refs[`accounts.${i}.message`].cell);
   const messages = `Accounts!$H$${flagged[0].slice(1)}:$H$${flagged.at(-1).slice(1)}`;
   const unclear = (col) => messages.replaceAll('$H$', `$${col}$`);
-  refs['summary.askAccounts'] = { sheet: 'Summary', cell: 'A37' };
-  formula(sheet, 'A37', `IF(COUNTIF(${unclear('N')},"ask")+COUNTIF(${unclear('O')},"ask")>0,"Accounts marked “unclear”: do they count for the FBAR or Form 8938?","")`);
-  formula(sheet, 'A38', `IF(COUNTIF(${messages},"*PFIC*")>0,"Funds: are any of these PFICs, and is Form 8621 needed?","")`);
-  sheet.mergeCells('A37:E37');
+  refs['summary.askAccounts'] = { sheet: 'Summary', cell: 'A38' };
+  formula(sheet, 'A38', `IF(COUNTIF(${unclear('N')},"ask")+COUNTIF(${unclear('O')},"ask")>0,"Accounts marked “unclear”: do they count for the FBAR or Form 8938?","")`);
+  formula(sheet, 'A39', `IF(COUNTIF(${messages},"*PFIC*")>0,"Funds: are any of these PFICs, and is Form 8621 needed?","")`);
   sheet.mergeCells('A38:E38');
+  sheet.mergeCells('A39:E39');
 
-  heading(sheet, 'A40', 'Dates');
+  heading(sheet, 'A41', 'Dates');
   const dates = [
     ['Federal tax return', `${longDate(federal.dueDate)}. With an extension: ${longDate(federal.extendedDate)}. An extension gives you more time to file, not to pay.`],
     ['FBAR', `15 April ${year + 1}, with an automatic extension to 15 October ${year + 1}.`],
@@ -187,14 +193,14 @@ export function buildSummary(book, refs, data, where, routes, { federal }) {
     ['State tax return', 'Check your state tax agency. The State tab has the link.'],
   ];
   dates.forEach(([label, text], i) => {
-    put(sheet, `A${41 + i}`, label);
-    put(sheet, `B${41 + i}`, text);
-    sheet.mergeCells(`B${41 + i}:E${41 + i}`);
-    sheet.getRow(41 + i).height = i === 0 ? 32 : 17;
+    put(sheet, `A${42 + i}`, label);
+    put(sheet, `B${42 + i}`, text);
+    sheet.mergeCells(`B${42 + i}:E${42 + i}`);
+    sheet.getRow(42 + i).height = i === 0 ? 32 : 17;
   });
-  put(sheet, 'A46', `Left out: ${LEFT_OUT.map((t) => t[0].toLowerCase() + t.slice(1)).join('; ').replace('social Security', 'Social Security')}.`, MUTED);
-  sheet.mergeCells('A46:E46');
-  sheet.getRow(46).height = 78;
+  put(sheet, 'A47', `Left out: ${LEFT_OUT.map((t) => t[0].toLowerCase() + t.slice(1)).join('; ').replace('social Security', 'Social Security')}.`, MUTED);
+  sheet.mergeCells('A47:E47');
+  sheet.getRow(47).height = 78;
 }
 
 /* ---------- About ---------- */

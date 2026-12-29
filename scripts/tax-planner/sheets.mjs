@@ -183,15 +183,17 @@ export function buildStart(book, refs, data, { federal }) {
   ask(17, 'usIncomeBefore', `Did the new arrival have US income in ${year} before that date?`, 'yesNo');
   ask(18, 'twoStates', `Did either of you live in more than one US state in ${year}, or reach your state after that date?`, 'yesNo',
     'If yes, the planner cannot work out state tax.');
+  ask(19, 'usWorkUkPay', `Did either of you do any work in the US in ${year} for a UK employer or client?`, 'yesNo',
+    'The US counts pay by where the work was done, so the credit for UK tax may not apply. Ask a preparer.');
 
-  heading(sheet, 'A20', 'Head of household questions');
-  put(sheet, 'C20', 'It needs a qualifying person other than your spouse. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
-  ask(21, 'head.residentAllYear', `Was one of you a US citizen or US tax resident for all of ${year}?`, 'yesNo');
-  ask(22, 'head.qualifyingPerson', 'Did a qualifying person, usually your child, live with that spouse for more than half the year?', 'yesNo', 'Your husband or wife does not count as the qualifying person.');
-  ask(23, 'head.halfCosts', 'Did that spouse pay more than half the cost of keeping up the home?', 'yesNo');
-  ask(24, 'head.spouseApartSixMonths', `Did you live in separate homes for the last six months of ${year}?`, 'yesNo', 'Needed once both of you are US tax residents all year.');
-  link(sheet, 'A26', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
-  link(sheet, 'A27', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
+  heading(sheet, 'A21', 'Head of household questions');
+  put(sheet, 'C21', 'It needs a qualifying person other than your spouse. A “No” or a blank rules it out.', { color: { argb: COLORS.muted } });
+  ask(22, 'head.residentAllYear', `Was one of you a US citizen or US tax resident for all of ${year}?`, 'yesNo');
+  ask(23, 'head.qualifyingPerson', 'Did a qualifying person, usually your child, live with that spouse for more than half the year?', 'yesNo', 'Your husband or wife does not count as the qualifying person.');
+  ask(24, 'head.halfCosts', 'Did that spouse pay more than half the cost of keeping up the home?', 'yesNo');
+  ask(25, 'head.spouseApartSixMonths', `Did you live in separate homes for the last six months of ${year}?`, 'yesNo', 'Needed once both of you are US tax residents all year.');
+  link(sheet, 'A27', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
+  link(sheet, 'A28', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
   sheet.getCell('B6').alignment = { horizontal: 'left', vertical: 'top' };
 }
 
@@ -200,11 +202,11 @@ export function buildStart(book, refs, data, { federal }) {
 const INCOME_ROWS = { // investment rows sit together so one range covers them
   interest: ['Interest', 'Include interest inside a Cash ISA. The US taxes it.'],
   dividends: ['Dividends', 'Include dividends inside an ISA.'],
-  gains: ['Gains from selling shares or property', 'Your gain, not the sale price.'],
-  fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. An amount here hides the total: ask a preparer.'],
-  wages: ['Wages', 'Before tax. Use your P60, P45 or W-2.'],
-  selfEmployment: ['Self-employment', 'An amount here hides the total: ask a preparer.'],
-  pensions: ['Pensions', 'An amount here hides the total. The planner does not work out pension tax. See GOV.UK and the IRS, and ask a preparer.'],
+  gains: ['Gains from selling shares or property', 'Your gain, not the sale price. The planner does not take off the exclusion for selling your main home.'],
+  fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. An amount here hides the tax figures: ask a preparer.'],
+  wages: ['Wages', 'Before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.'],
+  selfEmployment: ['Self-employment', 'An amount here hides the tax figures: ask a preparer.'],
+  pensions: ['Pensions', 'An amount here hides the tax figures. The planner does not work out pension tax. See GOV.UK and the IRS, and ask a preparer.'],
   other: ['Other income', ''],
 };
 const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 'E', us: 'F' };
@@ -212,11 +214,15 @@ const INCOME_COLUMNS = { ukBefore: 'B', taxBefore: 'C', ukAfter: 'D', taxAfter: 
 export function buildIncome(book, refs) {
   const sheet = addSheet(book, 'Income', [38, 17, 17, 17, 17, 17, 18, 62], 'Income for the year');
   put(sheet, 'A3', 'UK amounts in pounds, US amounts in dollars. Leave a cell blank if there is nothing to enter.').alignment = {};
+  put(sheet, 'A5', 'Use the US tax year, 1 January to 31 December, for income and for the UK tax paid on it. Pay belongs to the country where the work was done, not where the employer is.');
+  sheet.mergeCells('A5:H5');
+  sheet.getRow(5).height = 34;
   put(sheet, 'A4', '“The move” is each person’s own date. For the new arrival, it is the tax residence date on Start here. For the other spouse, it is the day they started living in the state. If you lived there all year, put everything under “after the move”.');
   sheet.mergeCells('A4:H4');
   sheet.getRow(4).height = 34;
   const where = {};
-  let row = 6;
+  // Amounts must start at row 10 or later: ExcelJS writes overlapping entry checks for a block that crosses from row 9 to row 10.
+  let row = 8;
   for (const who of PEOPLE) {
     heading(sheet, `A${row}`, OWNERS[who]);
     tableHead(sheet, row + 1, ['Income', 'UK income before the move (£)', 'UK tax paid on it (£)', 'UK income after the move (£)', 'UK tax paid on it (£)', 'US income ($)', 'Total in dollars', 'Notes']);
@@ -261,6 +267,7 @@ export const LEFT_OUT = [
   'The foreign earned income exclusion',
   'Lower rates for long-term gains and qualified dividends',
   'Extra tax on non-US funds (PFICs)',
+  'The exclusion for selling your main home: up to $250,000 of gain, or $500,000 on a joint return',
   'Itemized deductions',
   'Local income taxes, and extra state taxes or lost credits at high incomes',
   'Community property rules, which can split income between spouses on separate returns',
@@ -278,6 +285,7 @@ const PROBLEMS = [
   ['pensions', 'Pension income: the planner does not work out pension tax. See GOV.UK and the IRS.'],
   ['usIncomeBefore', 'US income before the tax residence date: different rules cover it.'],
   ['earlierUsVisits', 'Earlier time in the US: your tax residence date may be earlier than you think.'],
+  ['usWorkUkPay', 'Work done in the US for a UK employer or client: the US counts that pay as US income, so the credit for UK tax may not apply.'],
   ['twoStates', 'More than one state, or a later move to your state: each state taxes its own share.'],
   ['marriedAtYearEnd', 'Not married on 31 December: these routes are for married couples.'],
 ];
@@ -298,7 +306,7 @@ export function buildRoutes(book, refs, data, where) {
     formula(sheet, `B${W + row}`, text);
     cells[key] = F(`B${W + row}`);
   };
-  const yesNoRange = `'Start here'!$B$14:$B$24`;
+  const yesNoRange = `'Start here'!$B$14:$B$25`;
   const bad = [
     `(COUNTA(${yesNoRange})-COUNTIF(${yesNoRange},"Yes")-COUNTIF(${yesNoRange},"No"))`,
     ...['residenceDate', 'children', 'rate'].map((p) => `IF(AND(${start(p)}<>"",NOT(ISNUMBER(${start(p)}))),1,0)`),
@@ -310,7 +318,7 @@ export function buildRoutes(book, refs, data, where) {
     ...PEOPLE.map((who) => `(COUNTA(${where[who].all})-COUNT(${where[who].all}))`),
   ];
   work(1, 'bad', 'Entries that need checking', bad.join('+'));
-  const needed = ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'usIncomeBefore', 'twoStates'];
+  const needed = ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'usIncomeBefore', 'twoStates', 'usWorkUkPay'];
   work(2, 'missing', 'Answers still needed on Start here', needed.map((p) => `IF(${start(p)}="",1,0)`).join('+'));
   const year = param('taxYear');
   work(3, 'mode', 'Which rules apply', `IF(${yes('earlierJointChoice')},"later",IF(${start('residenceDate')}>DATE(${year},12,31),"before",IF(${start('residenceDate')}>DATE(${year},1,1),"move-year","later")))`);
@@ -318,7 +326,7 @@ export function buildRoutes(book, refs, data, where) {
   const has = (name) => PEOPLE.map((who) => `COUNTIF(${where[who].row(name)},">0")`).join('+');
   const flags = {
     selfEmployment: `${has('selfEmployment')}>0`, fundGains: `${has('fundGains')}>0`, pensions: `${has('pensions')}>0`,
-    usIncomeBefore: yes('usIncomeBefore'), earlierUsVisits: yes('earlierUsVisits'), twoStates: yes('twoStates'),
+    usIncomeBefore: yes('usIncomeBefore'), earlierUsVisits: yes('earlierUsVisits'), usWorkUkPay: yes('usWorkUkPay'), twoStates: yes('twoStates'),
     marriedAtYearEnd: `${start('marriedAtYearEnd')}="No"`,
   };
   work(5, 'problems', 'Reasons to ask a preparer', Object.values(flags).map((f) => `IF(${f},1,0)`).join('+'));
@@ -327,7 +335,7 @@ export function buildRoutes(book, refs, data, where) {
   work(8, 'kids', 'Children', `SUM(${start('children')})`);
   work(9, 'stateRow', 'Row of your state on the Data tab', `IFERROR(MATCH(${start('state')},${table.range('Name')},0),1)`);
   const headAnswers = ['residentAllYear', 'qualifyingPerson', 'halfCosts'].map((k) => yes(`head.${k}`));
-  work(10, 'headOk', 'Head of household possible (1 = yes)', `IF(AND(${headAnswers.join(',')},OR(${cells.mode}="move-year",${yes('head.spouseApartSixMonths')})),1,0)`);
+  work(10, 'headOk', 'Head of household possible (1 = yes)', `IF(AND(${start('marriedAtYearEnd')}<>"No",${headAnswers.join(',')},OR(${cells.mode}="move-year",${yes('head.spouseApartSixMonths')})),1,0)`);
   work(11, 'withheld', 'US tax already withheld', `SUM(${where.citizen.withheld})+SUM(${where.arrival.withheld})`);
   sheet.getCell(`B${W + 11}`).numFmt = MONEY;
 
@@ -391,8 +399,8 @@ export function buildRoutes(book, refs, data, where) {
     const sum = (key) => parts[route].map((col) => `${col}$${row[key]}`).join('+');
     const show = (text) => `IF(${cells.block}<>"",${cells.block},${text})`;
     put(sheet, `A${r}`, name, { bold: true });
-    formula(sheet, `B${r}`, show(sum('federal')), MONEY);
-    formula(sheet, `C${r}`, show(`IF(${yes('twoStates')},"${MESSAGES.incomplete}",${sum('state')})`), MONEY);
+    formula(sheet, `B${r}`, show(`IF(${cells.problems}-IF(${yes('twoStates')},1,0)>0,"${MESSAGES.incomplete}",${sum('federal')})`), MONEY);
+    formula(sheet, `C${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",${sum('state')})`), MONEY);
     formula(sheet, `D${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",${sum('federal')}+${sum('state')})`), MONEY, { bold: true });
     formula(sheet, `E${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",D${r}-${cells.withheld})`), MONEY);
     const can = {
@@ -400,7 +408,7 @@ export function buildRoutes(book, refs, data, where) {
       separate: show('"Yes"'),
       head: `IF(${cells.headOk}=1,${show('"Yes, on your answers"')},"${MESSAGES.head}")`,
     }[route];
-    formula(sheet, `F${r}`, can);
+    formula(sheet, `F${r}`, `IF(${flags.marriedAtYearEnd},"${MESSAGES.head}",${can})`);
     put(sheet, `G${r}`, meaning);
     link(sheet, `H${r}`, linkText, url);
     sheet.getRow(r).height = 64;
@@ -409,7 +417,7 @@ export function buildRoutes(book, refs, data, where) {
   put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } }).alignment = {};
 
   heading(sheet, 'A11', 'Reasons to ask a preparer');
-  formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide the total:")`);
+  formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide figures:")`);
   PROBLEMS.forEach(([key, text], i) => {
     formula(sheet, `A${13 + i}`, `IF(${flags[key]},${quote(text)},"")`);
     sheet.mergeCells(`A${13 + i}:G${13 + i}`);

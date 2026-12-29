@@ -84,7 +84,7 @@ function findProblems(input) {
     [!input.rate, 'rate'], [!input.residenceDate, 'date'],
     [has('selfEmployment'), 'self-employment'], [has('fundGains'), 'fund-gains'], [has('pensions'), 'pensions'],
     [input.usIncomeBefore, 'us-income-before'], [input.earlierUsVisits, 'earlier-visits'],
-    [input.twoStates, 'two-states'], [!input.marriedAtYearEnd, 'not-married'],
+    [input.usWorkUkPay, 'us-work-uk-pay'], [input.twoStates, 'two-states'], [!input.marriedAtYearEnd, 'not-married'],
   ].filter(([on]) => on).map(([, name]) => name);
 }
 
@@ -99,14 +99,17 @@ export function estimate(input, federal, state) {
   const withheld = c.withheldFederal + c.withheldState + a.withheldFederal + a.withheldState;
 
   const h = input.head;
-  const headOk = Boolean(h.residentAllYear && h.qualifyingPerson && h.halfCosts && (moveYear || h.spouseApartSixMonths));
+  const married = Boolean(input.marriedAtYearEnd);
+  const headOk = Boolean(married && h.residentAllYear && h.qualifyingPerson && h.halfCosts && (moveYear || h.spouseApartSixMonths));
 
   const route = (available, work) => {
     if (blocked) return { federal: null, state: null, total: null, left: null, available, problems };
     const tax = work();
-    const stateFigure = problems.includes('two-states') ? null : tax.state;
+    // A state problem hides state tax only. Any other problem would make every figure misleading.
+    const hide = problems.some((p) => p !== 'two-states');
+    const stateFigure = problems.length ? null : tax.state;
     const total = problems.length ? null : tax.federal + tax.state;
-    return { federal: tax.federal, state: stateFigure, total, left: total === null ? null : total - withheld, available, problems };
+    return { federal: hide ? null : tax.federal, state: stateFigure, total, left: total === null ? null : total - withheld, available, problems };
   };
 
   const two = (status) => () => {
@@ -123,14 +126,14 @@ export function estimate(input, federal, state) {
   return {
     mode,
     routes: {
-      joint: route(true, () => {
+      joint: route(married, () => {
         const both = combine(counted(c, input.rate, false), counted(a, input.rate, false));
         return {
           federal: federalTax(both, federal.brackets.joint, federal.standardDeduction.joint),
           state: stateTax(both, state, 'joint', kids, false),
         };
       }),
-      separate: route(true, two('separate')),
+      separate: route(married, two('separate')),
       head: route(headOk, two('head')),
     },
   };
@@ -144,23 +147,31 @@ export function accounts(input, federal, types) {
   const typeOf = (a) => types.find((t) => t.key === a.type);
   const dollars = (a, field) => a[field] / (a.currency === 'GBP' ? input.yearEndRate : 1);
 
+  /* A highest balance cannot be lower than a later balance in the same row. If
+     one is, the larger figure counts, so a slip never turns into a "No". */
+  const AT_LEAST = { highYear: ['highYear', 'highSince', 'yearEnd'], highSince: ['highSince', 'yearEnd'], yearEnd: ['yearEnd'] };
+  const value = (a, field) => dollars({ ...a, [field]: Math.max(...AT_LEAST[field].map((f) => a[f]).filter(filled)) }, field);
+
   /* form: which answer to read. tests: [balance field, limit] pairs; going over
-     any one limit is enough. */
-  const answer = (owners, form, tests) => {
+     any one limit is enough. share: how much of a joint account counts. */
+  const answer = (owners, form, tests, share = 1) => {
     if (!list.length) return MESSAGES.accounts;
     const mine = list.filter((a) => !a.owner || owners.includes(a.owner));
     const ready = (a) => a.owner && typeOf(a) && a.currency && (a.currency !== 'GBP' || input.yearEndRate) && tests.every(([f]) => filled(a[f]));
     const over = (answers) => tests.some(([f, limit]) =>
-      sum(mine.filter((a) => ready(a) && answers.includes(typeOf(a)[form])).map((a) => dollars(a, f))) > limit);
+      sum(mine.filter((a) => ready(a) && answers.includes(typeOf(a)[form])).map((a) => (a.owner === 'joint' ? share : 1) * value(a, f))) > limit);
     if (over(['yes'])) return MESSAGES.file;
     if (!mine.every(ready)) return MESSAGES.accounts;
     return over(['yes', 'ask']) ? MESSAGES.ask : MESSAGES.no;
   };
 
   const fbar = (who) => answer([who, 'joint'], 'fbar', [['highYear', federal.fbarThreshold]]);
-  const form = (owners, abroad, status, high) => {
+  /* Form 8938 instructions, "Joint Interest Valuation": spouses who are both US
+     tax residents and file separately each count half of a joint account. */
+  const half = mode === 'before' ? 1 : 0.5;
+  const form = (owners, abroad, status, high, share) => {
     const [yearEnd, anyTime] = federal.form8938[abroad ? 'abroad' : 'us'][status];
-    return answer(owners, 'form8938', [['yearEnd', yearEnd], [high, anyTime]]);
+    return answer(owners, 'form8938', [['yearEnd', yearEnd], [high, anyTime]], share);
   };
   // Someone who moves after the tax year is outside this edition.
   const arrivalOnly = (work) => {
@@ -172,8 +183,8 @@ export function accounts(input, federal, types) {
     fbar: { citizen: fbar('citizen'), arrival: arrivalOnly(() => fbar('arrival')) },
     form8938: {
       joint: arrivalOnly(() => form(['citizen', 'arrival', 'joint'], citizen || arrival, 'joint', 'highYear')),
-      citizen: form(['citizen', 'joint'], citizen, 'other', 'highYear'),
-      arrival: arrivalOnly(() => form(['arrival', 'joint'], arrival, 'other', mode === 'move-year' ? 'highSince' : 'highYear')),
+      citizen: mode ? form(['citizen', 'joint'], citizen, 'other', 'highYear', half) : MESSAGES.start,
+      arrival: arrivalOnly(() => form(['arrival', 'joint'], arrival, 'other', mode === 'move-year' ? 'highSince' : 'highYear', half)),
     },
   };
 }

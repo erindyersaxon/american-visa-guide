@@ -59,6 +59,7 @@ const cases = {
   'self-employed': { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 5; } },
   'fund gains': { people: (p) => { p.citizen.rows.fundGains.us = 5; } },
   pension: { people: (p) => { p.arrival.rows.pensions.ukAfter = 5; } },
+  'US work, UK pay': { usWorkUkPay: true },
   'US income before': { usIncomeBefore: true },
   'earlier visits': { earlierUsVisits: true },
   'not married': { marriedAtYearEnd: false },
@@ -108,7 +109,7 @@ test('an empty file shows messages, never an error', () => {
 });
 
 test('leaving out any one answer on Start here gives a message', () => {
-  for (const key of ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'twoStates', 'usIncomeBefore']) {
+  for (const key of ['residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'twoStates', 'usIncomeBefore', 'usWorkUkPay']) {
     const get = calc(couple({ [key]: undefined }));
     assert.equal(get('routes.joint.total'), 'Fill in Start here', key);
     for (const cell of get.all()) assert.ok(!isErrorValue(cell.value), `${key}: ${cell.sheet} row ${cell.r} column ${cell.c}`);
@@ -215,6 +216,7 @@ test('300 random sets of accounts agree with the model', () => {
     const list = Array.from({ length: 1 + next(6) }, () => {
       const high = next(120000);
       const row = { owner: one(['citizen', 'arrival', 'joint']), type: one(types).key, currency: one(['GBP', 'USD']), highYear: high, highSince: next(high + 1), yearEnd: next(high + 1) };
+      if (next(6) === 0) row[one(['highSince', 'yearEnd'])] = high + next(90000); // a slip
       if (next(8) === 0) delete row[one(Object.keys(row))];
       return row;
     });
@@ -300,4 +302,37 @@ test('Summary asks whether an account counts only when that is unclear', () => {
 test('an unclear account does not repeat itself', () => {
   const text = calc(withAccounts([account('arrival', 'sipp', 100)]))('accounts.0.message');
   assert.ok((text.match(/ask a preparer/gi) || []).length <= 2, text);
+});
+
+test('a row whose balances disagree says so', () => {
+  const slip = account('citizen', 'bank', 100, { yearEnd: 20000 });
+  assert.match(calc(withAccounts([slip]))('accounts.0.message'), /^Check this row/);
+  assert.equal(calc(withAccounts([slip]))('fbar.citizen'), 'File');
+  assert.doesNotMatch(calc(withAccounts([account('citizen', 'bank', 100)]))('accounts.0.message'), /Check this row/);
+});
+
+test('the entry checks in the finished file never overlap', async () => {
+  const JSZip = require('jszip');
+  for (const { book } of Object.values(planners)) {
+    const zip = await JSZip.loadAsync(await book.xlsx.writeBuffer());
+    for (const name of Object.keys(zip.files).filter((n) => /worksheets\/sheet\d+\.xml$/.test(n))) {
+      const seen = new Set();
+      const xml = await zip.file(name).async('string');
+      for (const [, ref] of xml.matchAll(/<dataValidation [^>]*sqref="([^"]+)"/g)) {
+        const [a, b = a] = ref.split(':').map((x) => [x.charCodeAt(0), Number(x.slice(1))]);
+        for (let c = a[0]; c <= b[0]; c++) for (let r = a[1]; r <= b[1]; r++) {
+          assert.ok(!seen.has(`${c}-${r}`), `${name} ${ref}`);
+          seen.add(`${c}-${r}`);
+        }
+      }
+    }
+  }
+});
+
+test('Income says which months and which place each amount belongs to', () => {
+  const text = words().join('\n');
+  assert.match(text, /1 January to 31 December/);
+  assert.match(text, /P60 runs from 6 April to 5 April/);
+  assert.match(text, /where the work was done/);
+  assert.match(text, /selling your main home/);
 });

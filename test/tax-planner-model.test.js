@@ -76,7 +76,7 @@ test('each problem hides the total', () => {
     { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 1; } },
     { people: (p) => { p.arrival.rows.fundGains.ukAfter = 1; } },
     { people: (p) => { p.arrival.rows.pensions.ukBefore = 1; } },
-    { usIncomeBefore: true }, { twoStates: true }, { earlierUsVisits: true }, { marriedAtYearEnd: false },
+    { usIncomeBefore: true }, { twoStates: true }, { earlierUsVisits: true }, { marriedAtYearEnd: false }, { usWorkUkPay: true },
     { rate: undefined }, { residenceDate: undefined },
   ];
   for (const p of problems) for (const route of ['joint', 'separate', 'head']) {
@@ -123,14 +123,42 @@ test('exactly $10,000 is not over the threshold', () => {
   assert.equal(accounts(withAccounts([account('citizen', 'bank', 8001)])).fbar.citizen, 'File');
 });
 
-test('Form 8938 counts a joint account once on a joint return, in full on separate ones', () => {
-  const r = accounts(withAccounts([joint(60000)])).form8938; // $75,000
-  assert.deepEqual(r, { joint: 'No on these numbers', citizen: 'File', arrival: 'File' });
+test('Form 8938 counts a joint account once on a joint return, and half on each separate one', () => {
+  const no = 'No on these numbers';
+  // The instructions' Example 8: a $60,000 joint account, separate returns, neither files.
+  assert.deepEqual(accounts(withAccounts([joint(48000)])).form8938, { joint: no, citizen: no, arrival: no });
+  // Example 9: $90,000 joint. The spouse with $10,000 more files; the one with $1,000 more does not.
+  const nine = accounts(withAccounts([joint(72000), account('citizen', 'bank', 8000), account('arrival', 'bank', 800)])).form8938;
+  assert.equal(nine.citizen, 'File');
+  assert.equal(nine.arrival, no);
+  // Before the arrival is a US tax resident, the citizen counts all of it.
+  assert.equal(accounts(withAccounts([joint(48000)], { residenceDate: '2027-02-01' })).form8938.citizen, 'File');
+});
+
+test('a balance higher than the highest balance still counts', () => {
+  const odd = (owner, over) => accounts(withAccounts([account(owner, 'bank', 100, over)]));
+  assert.equal(odd('citizen', { yearEnd: 20000 }).fbar.citizen, 'File');
+  assert.equal(odd('arrival', { highSince: 20000 }).fbar.arrival, 'File');
+  assert.equal(odd('arrival', { highSince: 70000 }).form8938.arrival, 'File');
+});
+
+test('income the planner cannot tax hides federal and state figures too', () => {
+  for (const name of ['pensions', 'selfEmployment', 'fundGains']) {
+    const r = run({ people: (p) => { p.arrival.rows[name].ukAfter = 24000; } }).routes;
+    for (const route of Object.values(r)) assert.deepEqual([route.federal, route.state], [null, null], name);
+  }
+});
+
+test('no route is open to a couple who were not married at year end', () => {
+  for (const route of Object.values(run({ marriedAtYearEnd: false }).routes)) {
+    assert.equal(route.available, false);
+    assert.equal(route.federal, null);
+  }
 });
 
 test('living abroad raises the Form 8938 limits', () => {
   const abroad = { livedAbroad: { citizen: true, arrival: false } };
-  assert.deepEqual(accounts(withAccounts([joint(60000)], abroad)).form8938, { joint: 'No on these numbers', citizen: 'No on these numbers', arrival: 'File' });
+  assert.deepEqual(accounts(withAccounts([joint(100000)], abroad)).form8938, { joint: 'No on these numbers', citizen: 'No on these numbers', arrival: 'File' });
 });
 
 test('the arrival\'s separate Form 8938 uses balances since the move', () => {

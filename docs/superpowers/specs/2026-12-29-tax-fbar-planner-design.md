@@ -82,7 +82,7 @@ Pick any state or DC. Shows no tax, flat or graduated; the brackets; standard de
 One row per account: owner (either spouse or joint), institution, type, highest balance, highest balance since the residence date, year-end balance, currency. Account types and answers come from the IRS comparison chart, with UK examples: current account, Cash ISA, Stocks and Shares ISA, Premium Bonds, workplace pension, SIPP, State Pension.
 
 - **FBAR:** worked out per person, not per couple. A joint account counts in full for each owner. Over $10,000 combined at any time means "File". Uses the highest balance in the whole calendar year.
-- **Form 8938:** worked out per return. Uses balances from the residence date, except on the joint route, which uses the whole year. Thresholds switch between living in the US and living abroad.
+- **Form 8938:** worked out per return. On separate returns, each spouse counts half of a joint account when both are US tax residents (Form 8938 instructions, checked 29 December 2026). Uses balances from the residence date, except on the joint route, which uses the whole year. Thresholds switch between living in the US and living abroad.
 - **Anything the chart does not list**, including Premium Bonds and UK pensions, says "Ask a preparer", counts toward the FBAR total and shows why. This is the strict reading.
 - **Fund flag:** Stocks and Shares ISAs, unit trusts, OEICs, investment trusts and non-US ETFs show a PFIC warning linking to Stage 8 and /life/tax.
 

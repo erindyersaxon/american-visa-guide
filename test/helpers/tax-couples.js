@@ -16,7 +16,7 @@ function couple({ empty = false, ukTax = 4800, people, ...over } = {}) {
   }
   const input = {
     residenceDate: '2026-07-01', state: 'MA', children: 0, rate: 0.8, yearEndRate: 0.8,
-    marriedAtYearEnd: true, earlierJointChoice: false, earlierUsVisits: false, twoStates: false, usIncomeBefore: false,
+    marriedAtYearEnd: true, earlierJointChoice: false, earlierUsVisits: false, twoStates: false, usIncomeBefore: false, usWorkUkPay: false,
     livedAbroad: { citizen: false, arrival: false },
     head: { residentAllYear: true, qualifyingPerson: true, halfCosts: true, spouseApartSixMonths: true },
     people: { citizen, arrival }, accounts: [], ...over,
