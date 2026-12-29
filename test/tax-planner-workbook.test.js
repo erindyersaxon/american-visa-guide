@@ -479,3 +479,9 @@ test('the State tab says when a state has no notes', () => {
   if (quiet) assert.equal(notes(quiet.code), 'No notes for this state.');
   assert.doesNotMatch(notes('UT'), /No notes/);
 });
+
+test('the withholding notes say income tax only, for both people', () => {
+  const text = words();
+  assert.equal(text.filter((t) => t === 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare.').length, 2);
+  assert.equal(text.filter((t) => t === 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub.').length, 2);
+});

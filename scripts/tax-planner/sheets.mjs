@@ -288,9 +288,10 @@ export function buildIncome(book, refs) {
     const last = first + ROWS.length - 1;
     put(sheet, `A${last + 1}`, 'US federal tax already withheld');
     input(sheet, refs, `people.${who}.withheldFederal`, `F${last + 1}`, 'amount', '$#,##0.00');
-    put(sheet, `H${last + 1}`, 'From your W-2 or last pay stub.', { color: { argb: COLORS.muted } });
+    put(sheet, `H${last + 1}`, 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare.', { color: { argb: COLORS.muted } });
     put(sheet, `A${last + 2}`, 'US state tax already withheld');
     input(sheet, refs, `people.${who}.withheldState`, `F${last + 2}`, 'amount', '$#,##0.00');
+    put(sheet, `H${last + 2}`, 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub.', { color: { argb: COLORS.muted } });
     const names = Object.keys(INCOME_ROWS);
     const span = (col, a, b) => `Income!$${col}$${first + names.indexOf(a)}:$${col}$${first + names.indexOf(b)}`;
     where[who] = {
