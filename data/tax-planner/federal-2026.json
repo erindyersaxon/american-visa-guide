@@ -2,6 +2,11 @@
   "taxYear": 2026,
   "asOf": "2026-12-29",
   "sources": [
+    { "title": "IRS, Child tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit" },
+    { "title": "IRS, Schedule 8812 for 2026: child tax credit and credit for other dependents", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf" },
+    { "title": "IRS, Form 2441 for 2026: child and dependent care expenses", "url": "https://www.irs.gov/pub/irs-pdf/f2441.pdf" },
+    { "title": "Public Law 119-21, section 70405: childcare credit rates from 2026", "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" },
+    { "title": "IRS, Who qualifies for the earned income tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc" },
     { "title": "IRS, Instructions for Form 8938", "url": "https://www.irs.gov/instructions/i8938" },
     { "title": "IRS, Source of income: personal service income", "url": "https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income" },
     { "title": "IRS, Topic 701: Sale of your home", "url": "https://www.irs.gov/taxtopics/tc701" },
@@ -75,6 +80,19 @@
       [256200, 0.35],
       [640600, 0.37]
     ]
+  },
+  "credits": {
+    "child": {
+      "amount": 2200, "other": 500,
+      "phaseOut": { "joint": 400000, "other": 200000, "each": 1000, "less": 50 },
+      "refund": { "most": 1700, "earnedOver": 2500, "rate": 0.15 }
+    },
+    "care": {
+      "costs": { "one": 3000, "two": 6000 }, "rate": 0.5, "point": 0.01,
+      "first": { "over": 15000, "each": 2000, "floor": 0.35 },
+      "second": { "over": 150000, "each": 4000, "floor": 0.2 }
+    },
+    "earnedIncome": { "endsJoint": [26820, 58863, 65899, 70244], "investmentLimit": 12200 }
   },
   "fbarThreshold": 10000,
   "form8938": {

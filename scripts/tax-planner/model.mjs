@@ -51,11 +51,36 @@ function combine(a, b) {
   return { invest: add('invest'), earn: add('earn'), us: a.us + b.us, after: a.after + b.after, total: a.total + b.total };
 }
 
+// Tax after the credit for UK tax.
 function federalTax(ret, brackets, deduction) {
   const tax = bracketTax(Math.max(0, ret.total - deduction), brackets);
   if (!ret.total) return 0;
   const credit = (g) => Math.min(g.tax, tax * g.uk / ret.total);
   return tax - credit(ret.invest) - credit(ret.earn);
+}
+
+const steps = (income, { over, each }) => Math.ceil(Math.max(0, income - over) / each);
+
+// The childcare credit before the limit to tax owed (Form 2441). Joint returns only.
+function careCredit(input, both, earnings, care) {
+  const kids = input.careChildren || 0;
+  if (!kids) return 0;
+  const most = (kids === 1 ? care.costs.one : care.costs.two) - (input.careEmployer || 0);
+  const costs = Math.max(0, Math.min(input.careCosts || 0, most, ...earnings));
+  const first = Math.max(care.first.floor, care.rate - care.point * steps(both.total, care.first));
+  return costs * Math.max(care.second.floor, first - care.point * steps(both.total, care.second));
+}
+
+/* Credits for children on one return, in the IRS order: childcare first, then
+   the child tax credit, then the part of it that can be refunded (Schedule 8812). */
+function childCredits(input, tax, income, earned, limit, care, child) {
+  const kids = input.childrenWithSsn || 0;
+  const full = kids * child.amount + ((input.children || 0) - kids) * child.other;
+  const amount = Math.max(0, full - child.phaseOut.less * steps(income, { over: limit, each: child.phaseOut.each }));
+  const careUsed = Math.min(care, tax);
+  const used = Math.min(amount, tax - careUsed);
+  const { most, earnedOver, rate } = child.refund;
+  return careUsed + used + Math.min(amount - used, kids * most, rate * Math.max(0, earned - earnedOver));
 }
 
 // An amount after any shrinking with income.
@@ -103,22 +128,34 @@ export function estimate(input, federal, state) {
   const headOk = Boolean(married && h.residentAllYear && h.qualifyingPerson && h.halfCosts && (moveYear || h.spouseApartSixMonths));
 
   const route = (available, work) => {
-    if (blocked) return { federal: null, state: null, total: null, left: null, available, problems };
+    if (blocked) return { federal: null, state: null, total: null, left: null, credits: null, available, problems };
     const tax = work();
     // A state problem hides state tax only. Any other problem would make every figure misleading.
     const hide = problems.some((p) => p !== 'two-states');
     const stateFigure = problems.length ? null : tax.state;
     const total = problems.length ? null : tax.federal + tax.state;
-    return { federal: hide ? null : tax.federal, state: stateFigure, total, left: total === null ? null : total - withheld, available, problems };
+    return {
+      federal: hide ? null : tax.federal, credits: hide ? null : tax.credits, state: stateFigure, total,
+      left: total === null ? null : total - withheld, available, problems, mayGetEarnedIncomeCredit: Boolean(!hide && tax.mayGet),
+    };
   };
+
+  const earnings = (person) => {
+    const w = person.rows.wages;
+    return input.rate ? (w.ukBefore + w.ukAfter) / input.rate + w.us : 0;
+  };
+  const { child, care, earnedIncome } = federal.credits;
 
   const two = (status) => () => {
     const mine = counted(c, input.rate, false);
     const theirs = counted(a, input.rate, moveYear);
     const { brackets, standardDeduction: sd } = federal;
+    const before = federalTax(mine, brackets[status], sd[status]);
+    // A child has to have lived with the parent who claims them.
+    const credits = h.qualifyingPerson === false ? 0 : childCredits(input, before, mine.total, earnings(c), child.phaseOut.other, 0, child);
     return {
-      federal: federalTax(mine, brackets[status], sd[status])
-        + federalTax(theirs, brackets.separate, moveYear ? 0 : sd.separate),
+      credits,
+      federal: before - credits + federalTax(theirs, brackets.separate, moveYear ? 0 : sd.separate),
       state: stateTax(mine, state, 'single', kids, false) + stateTax(theirs, state, 'single', 0, moveYear),
     };
   };
@@ -130,8 +167,16 @@ export function estimate(input, federal, state) {
     routes: {
       joint: route(married, () => {
         const both = combine(counted(c, input.rate, false), counted(a, input.rate, false));
+        const before = federalTax(both, federal.brackets.joint, federal.standardDeduction.joint);
+        const each = [earnings(c), earnings(a)];
+        const earned = sum(each);
+        const credits = childCredits(input, before, both.total, earned, child.phaseOut.joint, careCredit(input, both, each, care), child);
+        const investment = both.invest.uk + sum([c, a].flatMap((p) => INVESTMENT.map((k) => p.rows[k].us)));
         return {
-          federal: federalTax(both, federal.brackets.joint, federal.standardDeduction.joint),
+          credits,
+          // Not worked out, only pointed to: it depends on facts the planner does not ask for.
+          mayGet: earned > 0 && both.total < earnedIncome.endsJoint[Math.min(kids, 3)] && investment <= earnedIncome.investmentLimit,
+          federal: before - credits,
           state: stateTax(both, state, 'joint', kids, false),
         };
       }),

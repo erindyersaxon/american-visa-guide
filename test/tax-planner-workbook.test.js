@@ -53,6 +53,12 @@ const cases = {
   'no income': { empty: true },
   'every row, two children': { people: FULL, children: 2 },
   'high income': { people: rich, children: 1 },
+  'children with SSNs': { children: 3, childrenWithSsn: 2 },
+  'low income, refund': { empty: true, children: 2, childrenWithSsn: 2, people: (p) => { p.citizen.rows.wages.us = 34000; } },
+  'credit partly gone': { children: 2, childrenWithSsn: 2, people: (p) => { p.citizen.rows.wages.us = 233333; p.arrival.rows.wages.us = 180000; } },
+  childcare: { children: 2, childrenWithSsn: 2, careChildren: 1, careCosts: 5000, careEmployer: 700 },
+  'childcare, high income': { children: 2, childrenWithSsn: 1, careChildren: 2, careCosts: 9000, people: (p) => { p.citizen.rows.wages.us = 121234; } },
+  'no child lived with the citizen': { children: 1, childrenWithSsn: 1, head: { qualifyingPerson: false } },
   'earlier joint choice': { earlierJointChoice: true },
   'two states': { twoStates: true },
   'self-employed': { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 5; } },
@@ -77,6 +83,7 @@ for (const year of [2026, 2027]) {
       for (const route of ['joint', 'separate', 'head']) {
         for (const part of ['federal', 'state', 'total', 'left'])
           agree(get(`routes.${route}.${part}`), want.routes[route][part], `${caseName}, ${dateName}, ${code}, ${route} ${part}`);
+        if (want.routes[route].available) agree(get(`credits.${route}`), want.routes[route].credits, `${caseName}, ${dateName}, ${route} credits`);
         assert.equal(get(`routes.${route}.available`) !== 'Not on your answers', want.routes[route].available, `${caseName}, ${dateName}, ${route}`);
       }
     }
@@ -118,7 +125,7 @@ test('leaving out any one answer on Start here gives a message', () => {
 test('a pasted word, a negative number or a bad date says Check your entries', () => {
   const bad = [
     { people: (p) => { p.citizen.rows.wages.us = 'abc'; } }, { people: (p) => { p.arrival.rows.other.ukAfter = -5; } },
-    { people: (p) => { p.arrival.withheldState = 'n/a'; } }, { children: 'two' }, { rate: 1.32 }, { rate: 'about 0.8' }, { taxYear: 2025 }, { taxYear: 'next year' },
+    { people: (p) => { p.arrival.withheldState = 'n/a'; } }, { children: 'two' }, { children: 1, childrenWithSsn: 2 }, { children: 1, childrenWithSsn: 'one' }, { children: 1, careChildren: 2, careCosts: 100 }, { children: 1, careCosts: 100 }, { children: 1, careChildren: 1, careCosts: 'lots' }, { rate: 1.32 }, { rate: 'about 0.8' }, { taxYear: 2025 }, { taxYear: 'next year' },
   ];
   for (const over of bad) {
     const get = calc(couple(over));
@@ -365,7 +372,7 @@ test('every tab says which year it shows, and no label is left on the other year
 test('headings and table heads change color with the year', () => {
   for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary']) {
     const sheet = planner.book.getWorksheet(name);
-    const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref }))).filter((r) => !/^ISBLANK/.test(r.formulae[0]));
+    const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref }))).filter((r) => !/ISBLANK/.test(r.formulae[0]));
     assert.ok(rules.length > 0, name);
     for (const r of rules) {
       assert.match(r.formulae[0], /^\$[A-Z]\$1=2027$/, name); // same tab: Google Sheets refuses other tabs here
@@ -400,6 +407,8 @@ test('a blank answer the planner needs turns orange and keeps its list', () => {
     assert.equal(rule?.rules[0].formulae[0], `ISBLANK($B$${cell.slice(1)})`, key);
     assert.ok(sheet.getCell(cell).dataValidation.type, key);
   }
+  const ssn = sheet.conditionalFormattings.find((f) => f.ref === planner.refs.childrenWithSsn.cell);
+  assert.equal(ssn.rules[0].formulae[0], 'AND(SUM($B$9)>0,ISBLANK($B$28))'); // only once there is a child
   const order = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => r.priority));
   assert.equal(new Set(order).size, order.length);
 });
@@ -446,7 +455,7 @@ test('answers share one color, and it is never the color of a cell to fill in', 
 
 test('no fixed text is taller than its row', () => {
   // Filled in, empty, a move after the tax year, and every reason or warning on its own.
-  const reasons = ['earlier visits', 'US work, UK pay', 'US income before', 'two states', 'not married', 'self-employed', 'fund gains', 'pension'];
+  const reasons = ['earlier visits', 'US work, UK pay', 'US income before', 'two states', 'not married', 'self-employed', 'fund gains', 'pension', 'childcare', 'low income, refund'];
   const shown = [couple(), {}, couple({ residenceDate: '2028-02-01' }), ...reasons.map((name) => couple(cases[name]))].flatMap((input) => calc(input).all());
   for (const { sheet: name, r, c, value } of shown) {
     if (name === 'Data' || typeof value !== 'string') continue;
@@ -517,4 +526,23 @@ test('earlier time in the US shows the figures with a warning beside the routes 
 
 test('the wages note says which US figure to use, for both people', () => {
   assert.equal(words().filter((t) => t === 'US: W-2 box 1, or federal taxable gross on your last pay stub. UK: before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.').length, 2);
+});
+
+/* ---------- Tax credits ---------- */
+
+test('with a child, the planner waits for the Social Security question', () => {
+  const get = calc(couple({ children: 2, childrenWithSsn: undefined }));
+  assert.equal(get('routes.joint.total'), 'Fill in Start here');
+  assert.match(get('start.needed'), /children with a Social Security number/);
+  assert.equal(typeof calc(couple({ children: 2, childrenWithSsn: 0 }))('routes.joint.total'), 'number');
+  assert.equal(typeof calc(couple())('routes.joint.total'), 'number');
+});
+
+test('Filing routes links the IRS checker when the earned income credit is possible', () => {
+  const said = (over) => calc(couple({ empty: true, state: 'TX', ...over })).all().some((c) => c.sheet === 'Filing routes' && /low enough for the earned income tax credit/.test(c.value));
+  const wages = (us) => (p) => { p.citizen.rows.wages.us = us; };
+  assert.equal(said({ children: 2, people: wages(65000) }), true);
+  assert.equal(said({ children: 2, people: wages(66000) }), false);
+  assert.equal(said({}), false);
+  assert.equal(said({ people: (p) => { wages(30000)(p); p.arrival.rows.pensions.us = 5; } }), false);
 });

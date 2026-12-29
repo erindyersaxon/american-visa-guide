@@ -197,3 +197,73 @@ test('earlier time in the US warns, and hides nothing', () => {
   assert.equal(run({ earlierUsVisits: true, residenceDate: '2025-06-01' }).checkDate, false);
   assert.equal(run({ earlierUsVisits: true, usWorkUkPay: true }).routes.joint.total, null);
 });
+
+/* ---------- Tax credits ---------- */
+
+const f2027 = require('../data/tax-planner/federal-2027.json');
+const earning = (citizen, arrival = 0) => (p) => { p.citizen.rows.wages.us = citizen; p.arrival.rows.wages.us = arrival; };
+const federalOf = (over, year = f2026) => {
+  const { routes: r } = estimate(couple({ state: 'TX', residenceDate: `${year.taxYear}-07-01`, ...over }), year, st('TX'));
+  return { joint: r.joint.federal, separate: r.separate.federal, head: r.head.federal, credits: r.joint.credits, flag: r.joint.mayGetEarnedIncomeCredit };
+};
+
+test('the child tax credit comes off the joint return or the citizen\'s', () => {
+  const r = federalOf({ children: 2, childrenWithSsn: 2 }); // 2 x 2,200
+  near(r.joint, 11249.33 - 4400);
+  near(r.separate, 13122 - 4400);
+  near(r.head, 9700 - 4400);
+  near(r.credits, 4400);
+});
+
+test('a child without an SSN, or aged 17 or over, counts for $500', () => near(federalOf({ children: 2, childrenWithSsn: 1 }).joint, 11249.33 - 2700));
+
+test('part of the child tax credit can be refunded', () => {
+  const kids = { empty: true, children: 2, childrenWithSsn: 2 };
+  near(federalOf({ ...kids, people: earning(40000) }).joint, -3400); // 780 tax, 3,620 unused, at most 2 x 1,700 back
+  near(federalOf({ ...kids, people: earning(10000) }).joint, -1125); // 15% of earnings over 2,500
+  near(federalOf({ ...kids, childrenWithSsn: 0, people: earning(40000) }).joint, 0); // the $500 credit is never refunded
+});
+
+test('the child tax credit shrinks by $50 for each $1,000 or part of it', () => {
+  const change = (route, over) => federalOf({ empty: true, ...over })[route] - federalOf({ empty: true, ...over, children: 1, childrenWithSsn: 1 })[route];
+  near(change('joint', { people: earning(425500) }), 2200 - 26 * 50);
+  near(change('separate', { people: earning(225500) }), 2200 - 26 * 50);
+  near(change('joint', { people: earning(900000) }), 0);
+});
+
+test('2027 uses the 2027 child tax credit', () => {
+  const kids = { empty: true, children: 1, childrenWithSsn: 1 };
+  near(federalOf({ empty: true, people: earning(90000) }, f2027).joint - federalOf({ ...kids, people: earning(90000) }, f2027).joint, 2300);
+  near(federalOf({ ...kids, people: earning(30000) }, f2027).joint, -1800);
+});
+
+test('a separate return gets no child credit if no child lived with the citizen', () => {
+  const r = federalOf({ children: 1, childrenWithSsn: 1, head: { qualifyingPerson: false } });
+  near(r.separate, 13122);
+  near(r.joint, 11249.33 - 2200);
+});
+
+test('the childcare credit is for joint returns, within its limits', () => {
+  const care = (over) => federalOf({ children: 2, childrenWithSsn: 0, ...over });
+  const none = care({});
+  near(none.joint - care({ careChildren: 1, careCosts: 5000 }).joint, 1050); // 35% of 3,000
+  near(none.joint - care({ careChildren: 2, careCosts: 8000, careEmployer: 2000 }).joint, 1400); // 35% of 6,000 less 2,000
+  near(none.separate - care({ careChildren: 1, careCosts: 5000 }).separate, 0);
+  const low = (over) => federalOf({ empty: true, children: 1, childrenWithSsn: 0, ...over }).joint;
+  near(low({ people: earning(90000, 1000) }) - low({ people: earning(90000, 1000), careChildren: 1, careCosts: 5000 }), 350); // the lower earner made 1,000
+  near(low({ people: earning(90000) }) - low({ people: earning(90000), careChildren: 1, careCosts: 5000 }), 0);
+  near(low({ people: earning(100001, 70000) }) - low({ people: earning(100001, 70000), careChildren: 1, careCosts: 3000 }), 870); // 35% less 6 points
+});
+
+test('the childcare credit is used first and is never refunded', () => {
+  // Tax 780. Childcare 37% of 3,000 is 1,110, so it stops at 780. Then 1,700 of the child credit comes back.
+  near(federalOf({ empty: true, people: earning(20000, 20000), children: 1, childrenWithSsn: 1, careChildren: 1, careCosts: 3000 }).joint, -1700);
+});
+
+test('the planner points out the earned income credit when income is low enough', () => {
+  const flag = (over) => federalOf({ empty: true, children: 2, childrenWithSsn: 2, ...over }).flag;
+  assert.equal(flag({ people: earning(65000) }), true);
+  assert.equal(flag({ people: earning(66000) }), false);
+  assert.equal(flag({}), false); // no earnings
+  assert.equal(flag({ people: (p) => { earning(30000)(p); p.citizen.rows.interest.us = 13000; } }), false); // too much investment income
+});

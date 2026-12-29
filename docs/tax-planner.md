@@ -6,7 +6,7 @@ The planner is generated, never edited by hand. One spreadsheet covers every yea
 
 | File in `data/tax-planner/` | Holds | Source |
 |---|---|---|
-| `federal-2026.json`, `federal-2027.json` | Brackets, standard deductions, FBAR and Form 8938 limits, filing dates | Rev. Proc. 2025-32, Rev. Proc. 2026-35, IRS pages named in the file |
+| `federal-2026.json`, `federal-2027.json` | Brackets, standard deductions, tax credits, FBAR and Form 8938 limits, filing dates | Rev. Proc. 2025-32, Rev. Proc. 2026-35, IRS pages named in the file |
 | `states-official-2026.json` | Figures read on each state's own site, with the link, the year they cover and short notes. **Edit this one.** | Each state |
 | `states-2026.json` | The finished state table. Built by the importer; do not edit | Tax Foundation, with the official file on top |
 | `account-types.json` | FBAR and Form 8938 answers by account type | IRS comparison chart |
@@ -15,9 +15,18 @@ The planner is generated, never edited by hand. One spreadsheet covers every yea
 
 `reduce` means a deduction or exemption shrinks as income rises: from `from`, by `rate` for each extra dollar, never less than `floor`. `flatAmount` is a sum added once income passes `over` (Ohio, Arkansas).
 
+## Tax credits
+
+Erin asked for the common credits on 29 December 2026, so that parents do not think they owe more than they do. `credits` in each federal file holds the figures.
+
+- **Counted:** child tax credit with its refundable part, credit for other dependents, and the childcare credit on a joint return. The order is the one on Schedule 3 and Schedule 8812: UK tax, childcare, child tax credit.
+- **Pointed to:** the earned income tax credit. It depends on facts the planner does not ask for, such as where the children lived and whether both spouses have a Social Security number.
+- **Lower than it could be:** with three or more children, Part II-B of Schedule 8812 can give a larger refund. Childcare for a spouse who is a student or disabled is not counted.
+- **For 2027:** the child tax credit figures come from Rev. Proc. 2026-35. The phase-outs and childcare figures are fixed in law. Check them against the 2027 forms when they come out.
+
 ## The yearly update
 
-1. **October or November:** the IRS publishes next year's figures. Add `federal-YYYY.json`. The bracket test compares totals with the ones the IRS prints.
+1. **October or November:** the IRS publishes next year's figures. Add `federal-YYYY.json`, with the credits. The bracket test compares totals with the ones the IRS prints.
 2. **About February:** Tax Foundation publishes the state table. Download the spreadsheet.
 3. **Check every state on its own site.** Erin decided this on 29 December 2026. Update the official file with each figure, link and status. Where a state has not published the year, keep the last official figure, set the status and say so in the notes.
 4. Run `node scripts/tax-planner/import-states.mjs path/to/table.xlsx`, then `npm test`. The test compares each schedule with the tax totals the states print.

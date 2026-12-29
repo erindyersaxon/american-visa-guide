@@ -103,7 +103,9 @@ Edition, date checked, every source with its as-of date, what the estimate leave
 
 These choices lean toward a higher estimate where the rules vary. Known exceptions, such as self-employment tax, push the other way and are listed next to the total.
 
-**Left out, and said so beside the figures:** child and other credits, Social Security and Medicare, self-employment tax, net investment income tax, alternative minimum tax, the foreign earned income exclusion, lower rates for long-term gains and qualified dividends, PFIC tax, itemized deductions, local taxes, state phase-outs and recapture, and community property rules. If the reader enters self-employment income, fund gains or US income from before the residence date, the total shows "Incomplete: ask a preparer".
+**Added on 29 December 2026, at Erin's request:** the child tax credit, the credit for other dependents and the childcare credit, taken off after the credit for UK tax. See `docs/tax-planner.md`.
+
+**Left out, and said so beside the figures:** the earned income, education and state credits, Social Security and Medicare, self-employment tax, net investment income tax, alternative minimum tax, the foreign earned income exclusion, lower rates for long-term gains and qualified dividends, PFIC tax, itemized deductions, local taxes, state phase-outs and recapture, and community property rules. If the reader enters self-employment income, fund gains or US income from before the residence date, the total shows "Incomplete: ask a preparer".
 
 ## Data and sources
 

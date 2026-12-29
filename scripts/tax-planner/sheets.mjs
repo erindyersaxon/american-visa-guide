@@ -148,9 +148,11 @@ export function buildData(book, { federal, states, types }) {
   const [first] = federal;
   const limits = (f) => ['us', 'abroad'].flatMap((place) => ['joint', 'other'].flatMap((who) =>
     ['yearEnd', 'anyTime'].map((when, i) => [`form8938.${place}.${who}.${when}`, f.form8938[place][who][i]])));
+  const flatten = (name, value) => (typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => flatten(`${name}.${k}`, v)) : [[name, value]]);
   const figures = (f) => [
     ['taxYear', f.taxYear],
     ...Object.entries(f.standardDeduction).map(([k, v]) => [`standardDeduction.${k}`, v]),
+    ...flatten('credits', f.credits),
     ['fbarThreshold', f.fbarThreshold], ...limits(f),
     ['returnDates', `${longDate(f.dueDate)}. With an extension: ${longDate(f.extendedDate)}. An extension gives you more time to file, not to pay.`],
     ['fbarDates', `15 April ${f.taxYear + 1}, with an automatic extension to 15 October ${f.taxYear + 1}.`],
@@ -204,9 +206,15 @@ export function buildData(book, { federal, states, types }) {
 
 /* ---------- Start here ---------- */
 
+const CREDIT_ROWS = [
+  ['joint', 'Credits taken off: joint return', 'The planner’s answer. Already in the figures on Filing routes.'],
+  ['separate', 'Credits taken off: separate returns', 'The planner gives the children to the US citizen or green card holder. The child must have lived with that parent for more than half the year.'],
+  ['head', 'Credits taken off: head of household', 'The same rule applies.'],
+];
+
 export function buildStart(book, refs, data) {
   const sheet = addSheet(book, 'Start here', [58, 30, 68], 'Tax and FBAR planner');
-  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue on the other tabs is the planner’s answer.');
+  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue is the planner’s answer.');
   sheet.mergeCells('A3:C3');
   const ask = (row, path, label, check, help, format) => {
     put(sheet, `A${row}`, label);
@@ -221,7 +229,7 @@ export function buildStart(book, refs, data) {
   ask(7, 'residenceDate', 'Date the new arrival became a US tax resident', 'date',
     'Usually the first day in the US as a permanent resident. If you moved in an earlier year, type that date.', DATE);
   ask(8, 'state', `State you lived in on 31 December {year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
-  ask(9, 'children', 'Number of children you support', 'count', 'Used for state amounts only. Leave blank if none.');
+  ask(9, 'children', 'Number of children you can claim as dependents', 'count', 'Used for tax credits and state amounts. Leave blank if none. If you have any, answer the credit questions further down too.');
   ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.`, '0.0000');
   link(sheet, 'B11', 'IRS list of rate sources', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
   link(sheet, 'A11', 'US Treasury converter: latest rate', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
@@ -245,8 +253,24 @@ export function buildStart(book, refs, data) {
   ask(23, 'head.qualifyingPerson', 'Did a qualifying person, usually your child, live with that spouse for more than half the year?', 'yesNo', 'Your husband or wife does not count as the qualifying person.');
   ask(24, 'head.halfCosts', 'Did that spouse pay more than half the cost of keeping up the home?', 'yesNo');
   ask(25, 'head.spouseApartSixMonths', `Did you live in separate homes for the last six months of {year}?`, 'yesNo', 'Needed once both of you are US tax residents all year.');
-  link(sheet, 'A27', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
-  link(sheet, 'A28', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
+
+  heading(sheet, 'A27', 'Children and tax credits');
+  put(sheet, 'C27', 'Skip this part if you have no children.', { color: { argb: COLORS.muted } });
+  ask(28, 'childrenWithSsn', 'How many of those children were under 17 on 31 December {year} and have a Social Security number?', 'count',
+    'These count for the child tax credit. The number must be valid for work and issued by the due date of your return. Type 0 if none. The others count for a smaller credit, and must be US citizens or residents with an SSN or ITIN.');
+  ask(29, 'careChildren', 'How many children under 13 did you pay for childcare for, so you could both work?', 'count', 'For the childcare credit, which needs a joint return in most cases.');
+  ask(30, 'careCosts', 'What you paid for that childcare in {year}, in dollars', 'amount', 'Leave out anything paid from a dependent care account at work.', '$#,##0.00');
+  ask(31, 'careEmployer', 'Paid from a dependent care account at work, in dollars', 'amount', 'W-2 box 10. It lowers the most you can claim.', '$#,##0.00');
+  CREDIT_ROWS.forEach(([, label, note], i) => {
+    put(sheet, `A${32 + i}`, label, { bold: true });
+    put(sheet, `C${32 + i}`, note, { color: { argb: COLORS.muted } });
+  });
+
+  link(sheet, 'A36', 'IRS Publication 519: residence dates and choices for spouses', 'https://www.irs.gov/publications/p519');
+  link(sheet, 'A37', 'IRS tool: What is my filing status?', 'https://www.irs.gov/help/ita/what-is-my-filing-status');
+  link(sheet, 'A38', 'IRS: Child tax credit', 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit');
+  link(sheet, 'A39', 'IRS: Child and dependent care credit, Form 2441', 'https://www.irs.gov/forms-pubs/about-form-2441');
+  link(sheet, 'A40', 'IRS: Credits and deductions for individuals', 'https://www.irs.gov/credits-and-deductions-for-individuals');
 }
 
 /* ---------- Income ---------- */
@@ -299,6 +323,7 @@ export function buildIncome(book, refs) {
       invest: (key) => span(INCOME_COLUMNS[key], 'interest', 'fundGains'),
       earn: (key) => span(INCOME_COLUMNS[key], 'wages', 'other'),
       every: (key) => span(INCOME_COLUMNS[key], 'interest', 'other'),
+      cell: (name, key) => `Income!$${INCOME_COLUMNS[key]}$${first + names.indexOf(name)}`,
       row: (name) => `Income!$B$${first + names.indexOf(name)}:$F$${first + names.indexOf(name)}`,
       withheld: `Income!$F$${last + 1}:$F$${last + 2}`,
     };
@@ -312,7 +337,7 @@ export function buildIncome(book, refs) {
 /* ---------- Filing routes ---------- */
 
 export const LEFT_OUT = [
-  'The child tax credit and other credits',
+  'The earned income tax credit, education credits, state tax credits and other credits not named here',
   'Social Security and Medicare tax',
   'Self-employment tax',
   'Net investment income tax and alternative minimum tax',
@@ -346,21 +371,32 @@ const NEEDED = {
   taxYear: 'tax year', residenceDate: 'tax residence date', state: 'state', rate: 'exchange rate', marriedAtYearEnd: 'married on 31 December',
   earlierJointChoice: 'earlier joint choice', earlierUsVisits: 'earlier time in the US', usIncomeBefore: 'earlier US income', twoStates: 'more than one state', usWorkUkPay: 'US work for a UK employer',
 };
+// Needed only once there is a child.
+const NEEDED_WITH_CHILDREN = ['childrenWithSsn', 'children with a Social Security number'];
 
 /* A spreadsheet cannot stop someone deleting an answer in a cell they may type
    in. So a blank one turns orange, and a line at the top names it. */
 function showNeeded(book, refs, needed) {
   const sheet = book.getWorksheet('Start here');
-  const blank = (path) => `ISBLANK(${abs(refs[path].cell)})`;
-  formula(sheet, 'A4', `IF(${needed.map((p) => `IF(${blank(p)},1,0)`).join('+')}=0,"Every answer the planner needs is filled in.","Still needed:"&${needed.map((p) => `IF(${blank(p)}," • ${NEEDED[p]}","")`).join('&')})`, undefined, { bold: true });
+  const [ssn, ssnName] = NEEDED_WITH_CHILDREN;
+  const names = { ...NEEDED, [ssn]: ssnName };
+  const all = [...needed, ssn];
+  const blank = (path) => (path === ssn ? `AND(SUM(${abs(refs.children.cell)})>0,ISBLANK(${abs(refs[ssn].cell)}))` : `ISBLANK(${abs(refs[path].cell)})`);
+  formula(sheet, 'A4', `IF(${all.map((p) => `IF(${blank(p)},1,0)`).join('+')}=0,"Every answer the planner needs is filled in.","Still needed:"&${all.map((p) => `IF(${blank(p)}," • ${names[p]}","")`).join('&')})`, undefined, { bold: true });
   sheet.mergeCells('A4:C4');
   sheet.getRow(4).height = 34;
   refs['start.needed'] = { sheet: 'Start here', cell: 'A4' };
-  needed.forEach((path, i) => sheet.addConditionalFormatting({
+  all.forEach((path, i) => sheet.addConditionalFormatting({
     ref: refs[path].cell,
     rules: [{ type: 'expression', priority: 101 + i, formulae: [blank(path)], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: COLORS.needed } } } }],
   }));
 }
+
+const EITC_CHECK = 'https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/use-the-eitc-assistant';
+// The joint income at which the earned income credit ends, by number of children.
+const federalKidLimits = (param, kids) => [0, 1, 2].reduceRight((rest, n) => `IF(${kids}=${n},${param(`credits.earnedIncome.endsJoint.${n}`)},${rest})`, param('credits.earnedIncome.endsJoint.3'));
+
+const CREDIT_INPUTS = ['childrenWithSsn', 'careChildren', 'careCosts', 'careEmployer'];
 
 export function buildRoutes(book, refs, data, where) {
   const sheet = addSheet(book, 'Filing routes', [34, 19, 19, 19, 19, 24, 60, 30], 'Filing routes side by side');
@@ -381,8 +417,11 @@ export function buildRoutes(book, refs, data, where) {
   const yesNoRange = `'Start here'!$B$14:$B$25`;
   const bad = [
     `(COUNTA(${yesNoRange})-COUNTIF(${yesNoRange},"Yes")-COUNTIF(${yesNoRange},"No"))`,
-    ...['residenceDate', 'children', 'rate'].map((p) => `IF(AND(${start(p)}<>"",NOT(ISNUMBER(${start(p)}))),1,0)`),
-    `IF(ISNUMBER(${start('children')}),IF(${start('children')}<0,1,0),0)`,
+    ...['residenceDate', 'children', 'rate', ...CREDIT_INPUTS].map((p) => `IF(AND(${start(p)}<>"",NOT(ISNUMBER(${start(p)}))),1,0)`),
+    ...['children', ...CREDIT_INPUTS].map((p) => `IF(ISNUMBER(${start(p)}),IF(${start(p)}<0,1,0),0)`),
+    // More children in a credit question than in all, or childcare costs with no child.
+    ...['childrenWithSsn', 'careChildren'].map((p) => `IF(SUM(${start(p)})>SUM(${start('children')}),1,0)`),
+    `IF(AND(SUM(${start('careCosts')})>0,SUM(${start('careChildren')})=0),1,0)`,
     `IF(ISNUMBER(${start('rate')}),IF(OR(${start('rate')}<0.4,${start('rate')}>1),1,0),0)`,
     `IF(${start('taxYear')}="",0,IF(ISNUMBER(MATCH(${start('taxYear')}+0,${data.years},0)),0,1))`,
     `IF(${start('state')}="",0,IF(ISNUMBER(MATCH(${start('state')},${table.range('Name')},0)),0,1))`,
@@ -393,7 +432,7 @@ export function buildRoutes(book, refs, data, where) {
   work(1, 'bad', 'Entries that need checking', bad.join('+'));
   const needed = Object.keys(NEEDED);
   showNeeded(book, refs, needed);
-  work(2, 'missing', 'Answers still needed on Start here', needed.map((p) => `IF(${start(p)}="",1,0)`).join('+'));
+  work(2, 'missing', 'Answers still needed on Start here', [...needed.map((p) => `IF(${start(p)}="",1,0)`), `IF(AND(SUM(${start('children')})>0,${start('childrenWithSsn')}=""),1,0)`].join('+'));
   const year = param('taxYear');
   work(3, 'mode', 'Which rules apply', `IF(${yes('earlierJointChoice')},"later",IF(${start('residenceDate')}>DATE(${year},12,31),"before",IF(${start('residenceDate')}>DATE(${year},1,1),"move-year","later")))`);
   work(4, 'block', 'Message shown in place of figures', `IF(${cells.bad}>0,"${MESSAGES.entries}",IF(${cells.missing}>0,"${MESSAGES.start}",IF(${cells.mode}="before","${MESSAGES.edition}","")))`);
@@ -415,10 +454,16 @@ export function buildRoutes(book, refs, data, where) {
   work(11, 'withheld', 'US tax already withheld', `SUM(${where.citizen.withheld})+SUM(${where.arrival.withheld})`);
   sheet.getCell(`B${W + 11}`).numFmt = MONEY;
 
-  const H = W + 13;
+  const wages = (who) => `((SUM(${where[who].cell('wages', 'ukBefore')})+SUM(${where[who].cell('wages', 'ukAfter')}))/${cells.rate}+SUM(${where[who].cell('wages', 'us')}))`;
+  work(12, 'ssnKids', 'Children for the child tax credit', `SUM(${start('childrenWithSsn')})`);
+  const careMost = `IF(${start('careChildren')}=1,${param('credits.care.costs.one')},${param('credits.care.costs.two')})-SUM(${start('careEmployer')})`;
+  work(13, 'careCosts', 'Childcare costs that count, up to the lower of your two earnings', `IF(SUM(${start('careChildren')})=0,0,MAX(0,MIN(SUM(${start('careCosts')}),${careMost},${PEOPLE.map(wages).join(',')})))`);
+  sheet.getCell(`B${W + 13}`).numFmt = MONEY;
+
+  const H = W + 15;
   tableHead(sheet, H, ['Each return', 'Joint', 'US citizen or green card holder, separate', 'US citizen or green card holder, head of household', 'New arrival, separate']);
   const columns = [
-    { col: 'B', fed: 'joint', state: 'joint', who: PEOPLE, before: { arrival: '1' }, kids: true },
+    { col: 'B', fed: 'joint', state: 'joint', who: PEOPLE, before: { arrival: '1' }, kids: true, care: true, limit: 'joint' },
     { col: 'C', fed: 'separate', state: 'single', who: ['citizen'], kids: true },
     { col: 'D', fed: 'head', state: 'single', who: ['citizen'], kids: true },
     { col: 'E', fed: 'separate', state: 'single', who: ['arrival'], before: { arrival: cells.before }, deduct: cells.before },
@@ -450,20 +495,40 @@ export function buildRoutes(book, refs, data, where) {
   const credit = (g) => (c, r) => `IF(${r('total')}=0,0,MIN(${r(`${g}Tax`)},${r('tax')}*${r(`${g}Uk`)}/${r('total')}))`;
   line(10, 'investCredit', 'Credit for UK tax on interest, dividends and gains', credit('invest'));
   line(11, 'earnCredit', 'Credit for UK tax on other income', credit('earn'));
-  line(12, 'federal', 'Federal tax', (c, r) => `${r('tax')}-${r('investCredit')}-${r('earnCredit')}`);
-  line(13, 'ded', 'State standard deduction or credit', worth('deduction'));
-  line(14, 'ex', 'State exemption or credit', worth('exemption'));
-  line(15, 'dep', 'State amount for children', (c) => (c.kids ? `${cells.kids}*${pick('exemption.dependent.amount')}` : '0'));
-  line(16, 'stateTaxable', 'State taxable income', (c, r) => `MAX(0,${r('total')}-(${split('deduction')(c, r)}))`);
-  line(17, 'stateTax', 'State tax on the full income', (c, r) => {
+  // Credits for children, in the IRS order: childcare, child tax credit, then the part that can be refunded.
+  const figure = (name) => param(`credits.${name}`);
+  const stepsOver = (income, over, each) => `ROUNDUP(MAX(0,${income}-${over})/${each},0)`;
+  line(12, 'afterUk', 'Tax after the credit for UK tax', (c, r) => `${r('tax')}-${r('investCredit')}-${r('earnCredit')}`);
+  line(13, 'care', 'Childcare credit', (c, r) => {
+    if (!c.care) return '0';
+    const part = (n) => `${figure('care.point')}*${stepsOver(r('total'), figure(`care.${n}.over`), figure(`care.${n}.each`))}`;
+    const share = `MAX(${figure('care.second.floor')},MAX(${figure('care.first.floor')},${figure('care.rate')}-${part('first')})-${part('second')})`;
+    return `MIN(${r('afterUk')},${cells.careCosts}*${share})`;
+  });
+  line(14, 'child', 'Child tax credit and credit for other dependents, before limits', (c, r) => {
+    if (!c.kids) return '0';
+    const full = `${cells.ssnKids}*${figure('child.amount')}+(${cells.kids}-${cells.ssnKids})*${figure('child.other')}`;
+    const most = `MAX(0,${full}-${figure('child.phaseOut.less')}*${stepsOver(r('total'), figure(`child.phaseOut.${c.limit ?? 'other'}`), figure('child.phaseOut.each'))})`;
+    return c.limit ? most : `IF(${start('head.qualifyingPerson')}="No",0,${most})`;
+  });
+  line(15, 'childUsed', 'Used against tax', (c, r) => `MIN(${r('child')},${r('afterUk')}-${r('care')})`);
+  line(16, 'childBack', 'Child tax credit you can get back', (c, r) => (c.kids
+    ? `MIN(${r('child')}-${r('childUsed')},${cells.ssnKids}*${figure('child.refund.most')},${figure('child.refund.rate')}*MAX(0,${c.who.map(wages).join('+')}-${figure('child.refund.earnedOver')}))`
+    : '0'));
+  line(17, 'federal', 'Federal tax', (c, r) => `${r('afterUk')}-${r('care')}-${r('childUsed')}-${r('childBack')}`);
+  line(18, 'ded', 'State standard deduction or credit', worth('deduction'));
+  line(19, 'ex', 'State exemption or credit', worth('exemption'));
+  line(20, 'dep', 'State amount for children', (c) => (c.kids ? `${cells.kids}*${pick('exemption.dependent.amount')}` : '0'));
+  line(21, 'stateTaxable', 'State taxable income', (c, r) => `MAX(0,${r('total')}-(${split('deduction')(c, r)}))`);
+  line(22, 'stateTax', 'State tax on the full income', (c, r) => {
     const s = (h) => stateSteps.range(h);
     const x = r('stateTaxable');
     const steps = `SUMPRODUCT((${s('State')}=${pick('Code')})*(${s('Status')}="${c.state}")*(${x}>${s('From')})*(${x}-${s('From')})*${s('Added rate')})`;
     const flat = `IF(${x}>${pick('flat.over')},${pick('flat.amount')}+0,0)`;
     return `IF(OR(${pick('Kind')}="none",${pick('Kind')}="gains-only",${r('total')}=0),0,MAX(0,${steps}+${flat}-(${split('credit')(c, r)})))`;
   });
-  line(18, 'after', 'Income after the move', (c, r) => `(${c.who.map((who) => `SUM(${where[who].every('ukAfter')})`).join('+')})/${cells.rate}+${r('us')}`);
-  line(19, 'state', 'State tax for the time after the move', (c, r) => `IF(${r('total')}=0,0,${r('stateTax')}*${r('after')}/${r('total')})`);
+  line(23, 'after', 'Income after the move', (c, r) => `(${c.who.map((who) => `SUM(${where[who].every('ukAfter')})`).join('+')})/${cells.rate}+${r('us')}`);
+  line(24, 'state', 'State tax for the time after the move', (c, r) => `IF(${r('total')}=0,0,${r('stateTax')}*${r('after')}/${r('total')})`);
 
   /* The answers. */
   formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.",IF(${cells.checkDate},"Check the tax residence date with a preparer. An earlier date can change separate returns and head of household.","The routes are listed in no order. Which one suits you depends on more than the total.")))`);
@@ -490,7 +555,18 @@ export function buildRoutes(book, refs, data, where) {
     sheet.getRow(r).height = 64;
     for (const [part, col] of [['federal', 'B'], ['state', 'C'], ['total', 'D'], ['left', 'E'], ['available', 'F']]) refs[`routes.${route}.${part}`] = { sheet: 'Filing routes', cell: `${col}${r}` };
   });
-  put(sheet, 'A9', 'A minus figure in “Left to pay” means you may get money back.', { color: { argb: COLORS.muted } });
+  CREDIT_ROWS.forEach(([route], i) => {
+    const page = book.getWorksheet('Start here');
+    const total = parts[route].map((col) => ['care', 'childUsed', 'childBack'].map((k) => F(`${col}${row[k]}`)).join('+')).join('+');
+    const text = `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}-IF(${yes('twoStates')},1,0)>0,"${MESSAGES.incomplete}",${total}))`;
+    formula(page, `B${32 + i}`, route === 'head' ? `IF(${cells.headOk}=1,${text},"${MESSAGES.head}")` : text, MONEY, { bold: true });
+    refs[`credits.${route}`] = { sheet: 'Start here', cell: `B${32 + i}` };
+  });
+  const investment = `B$${row.investUk}+${PEOPLE.map((who) => `SUM(${where[who].invest('us')})`).join('+')}`;
+  const ends = federalKidLimits(param, cells.kids);
+  formula(sheet, 'A10', `IF(AND(${cells.block}="",${cells.problems}-IF(${yes('twoStates')},1,0)=0,${PEOPLE.map(wages).join('+')}>0,B$${row.total}<${ends},${investment}<=${param('credits.earnedIncome.investmentLimit')}),HYPERLINK("${EITC_CHECK}","Your joint income may be low enough for the earned income tax credit. These figures leave it out. Check with the IRS EITC Assistant."),"")`, undefined, { color: { argb: COLORS.link }, underline: true });
+  sheet.mergeCells('A10:G10');
+  put(sheet, 'A9', 'A minus figure means you may get money back.', { color: { argb: COLORS.muted } });
   sheet.mergeCells('A9:G9');
 
   heading(sheet, 'A11', 'Reasons to ask a preparer');
@@ -513,6 +589,8 @@ export function buildRoutes(book, refs, data, where) {
     'State: work out tax on the return’s full income, then keep the share earned after the move. States differ. This usually gives a higher figure.',
     'State figures for separate returns and head of household use the state’s single rates.',
     'In the year of the move, the new arrival gets no state deduction on a separate return.',
+    'Child tax credit: it comes off after the credit for UK tax. Part of what is left can come back as a refund. With three or more children, another IRS method can give a larger refund.',
+    'Childcare credit: on a joint return only, up to the lower of your two wages. It cannot be refunded.',
   ].forEach((text, i) => { put(sheet, `A${35 + i}`, `• ${text}`); sheet.mergeCells(`A${35 + i}:G${35 + i}`); });
   return { cells, row };
 }

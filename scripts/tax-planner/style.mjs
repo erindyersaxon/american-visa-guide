@@ -18,7 +18,7 @@ const LAYOUT = {
   Data: { tab: 'extra', width: 0 },
 };
 
-const ANSWER = /^(routes|fbar|form8938)\.|^summary\.(joint|separate|head|fbar|form8938)\./;
+const ANSWER = /^(routes|credits|fbar|form8938)\.|^summary\.(joint|separate|head|fbar|form8938)\./;
 
 const covered = (cell) => cell.isMerged && cell.master !== cell;
 const yearJoin = `&${YEAR}&`;

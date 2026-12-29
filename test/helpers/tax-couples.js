@@ -21,6 +21,8 @@ function couple({ empty = false, ukTax = 4800, people, ...over } = {}) {
     head: { residentAllYear: true, qualifyingPerson: true, halfCosts: true, spouseApartSixMonths: true },
     people: { citizen, arrival }, accounts: [], ...over,
   };
+  // The planner asks this once there is a child. No SSN is the plainest answer.
+  if (input.children && !('childrenWithSsn' in over)) input.childrenWithSsn = 0;
   if (people) people(input.people);
   return input;
 }
