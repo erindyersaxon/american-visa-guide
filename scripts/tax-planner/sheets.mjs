@@ -3,7 +3,7 @@
    holds one. Formulas stay plain enough for older Excel and Google Sheets. */
 import { MESSAGES, ROWS } from './model.mjs';
 
-const COLORS = { input: 'FFFFF2CC', head: 'FF2F5D7C', soft: 'FFEAF1F6', muted: 'FF5A5A5A', link: 'FF1F5F99' };
+const COLORS = { input: 'FFFFF2CC', needed: 'FFF8B878', head: 'FF2F5D7C', soft: 'FFEAF1F6', muted: 'FF5A5A5A', link: 'FF1F5F99' };
 // A second color for each later year, so a printed or shared copy is easy to tell apart.
 const ACCENTS = { 2027: 'FF8A4B2A' };
 // The tax year in use: the choice on Start here, checked on the Data tab.
@@ -201,7 +201,7 @@ export function buildData(book, { federal, states, types }) {
 
 export function buildStart(book, refs, data) {
   const sheet = addSheet(book, 'Start here', [62, 34, 74], 'Tax and FBAR planner');
-  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow cells only.').alignment = {};
+  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Type in the yellow and orange cells only. Orange means the planner still needs an answer.').alignment = {};
   const ask = (row, path, label, check, help, format) => {
     put(sheet, `A${row}`, label);
     input(sheet, refs, path, `B${row}`, check, format);
@@ -337,6 +337,26 @@ const PROBLEMS = [
   ['marriedAtYearEnd', 'Not married on 31 December: these routes are for married couples.'],
 ];
 
+const NEEDED = {
+  taxYear: 'tax year', residenceDate: 'tax residence date', state: 'state', rate: 'exchange rate', marriedAtYearEnd: 'married on 31 December',
+  earlierJointChoice: 'earlier joint choice', earlierUsVisits: 'earlier time in the US', usIncomeBefore: 'earlier US income', twoStates: 'more than one state', usWorkUkPay: 'US work for a UK employer',
+};
+
+/* A spreadsheet cannot stop someone deleting an answer in a cell they may type
+   in. So a blank one turns orange, and a line at the top names it. */
+function showNeeded(book, refs, needed) {
+  const sheet = book.getWorksheet('Start here');
+  const blank = (path) => `ISBLANK(${abs(refs[path].cell)})`;
+  formula(sheet, 'A4', `IF(${needed.map((p) => `IF(${blank(p)},1,0)`).join('+')}=0,"Every answer the planner needs is filled in.","Still needed:"&${needed.map((p) => `IF(${blank(p)}," • ${NEEDED[p]}","")`).join('&')})`, undefined, { bold: true });
+  sheet.mergeCells('A4:C4');
+  sheet.getRow(4).height = 34;
+  refs['start.needed'] = { sheet: 'Start here', cell: 'A4' };
+  needed.forEach((path, i) => sheet.addConditionalFormatting({
+    ref: refs[path].cell,
+    rules: [{ type: 'expression', priority: 101 + i, formulae: [blank(path)], style: { fill: { type: 'pattern', pattern: 'solid', bgColor: { argb: COLORS.needed } } } }],
+  }));
+}
+
 export function buildRoutes(book, refs, data, where) {
   const sheet = addSheet(book, 'Filing routes', [44, 26, 26, 26, 26, 30, 70, 40], 'Filing routes side by side');
   const F = (cell) => `'Filing routes'!${abs(cell)}`;
@@ -366,7 +386,8 @@ export function buildRoutes(book, refs, data, where) {
     ...PEOPLE.map((who) => `(COUNTA(${where[who].all})-COUNT(${where[who].all}))`),
   ];
   work(1, 'bad', 'Entries that need checking', bad.join('+'));
-  const needed = ['taxYear', 'residenceDate', 'state', 'rate', 'marriedAtYearEnd', 'earlierJointChoice', 'earlierUsVisits', 'usIncomeBefore', 'twoStates', 'usWorkUkPay'];
+  const needed = Object.keys(NEEDED);
+  showNeeded(book, refs, needed);
   work(2, 'missing', 'Answers still needed on Start here', needed.map((p) => `IF(${start(p)}="",1,0)`).join('+'));
   const year = param('taxYear');
   work(3, 'mode', 'Which rules apply', `IF(${yes('earlierJointChoice')},"later",IF(${start('residenceDate')}>DATE(${year},12,31),"before",IF(${start('residenceDate')}>DATE(${year},1,1),"move-year","later")))`);

@@ -365,7 +365,7 @@ test('every tab says which year it shows, and no label is left on the other year
 test('headings and table heads change color with the year', () => {
   for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary']) {
     const sheet = planner.book.getWorksheet(name);
-    const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref })));
+    const rules = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => ({ ...r, ref: f.ref }))).filter((r) => !/^ISBLANK/.test(r.formulae[0]));
     assert.ok(rules.length > 0, name);
     for (const r of rules) {
       assert.match(r.formulae[0], /^\$[A-Z]\$1=2027$/, name); // same tab: Google Sheets refuses other tabs here
@@ -381,4 +381,25 @@ test('no account message is taller than its row', () => {
     const lines = Math.ceil(text.length / (sheet.getColumn('H').width * 0.95));
     assert.ok(lines * 15 <= sheet.getRow(25).height, `${t.key}: ${text.length} characters`);
   }
+});
+
+/* ---------- Answers deleted by mistake ---------- */
+
+const NEEDED = { taxYear: 'tax year', residenceDate: 'tax residence date', state: 'state', rate: 'exchange rate', marriedAtYearEnd: 'married on 31 December', earlierJointChoice: 'earlier joint choice', earlierUsVisits: 'earlier time in the US', usIncomeBefore: 'earlier US income', twoStates: 'more than one state', usWorkUkPay: 'US work for a UK employer' };
+
+test('Start here names each answer that is blank', () => {
+  assert.equal(calc(couple())('start.needed'), 'Every answer the planner needs is filled in.');
+  for (const [key, name] of Object.entries(NEEDED)) assert.equal(calc(couple({ [key]: undefined }))('start.needed'), `Still needed: • ${name}`, key);
+});
+
+test('a blank answer the planner needs turns orange and keeps its list', () => {
+  const sheet = planner.book.getWorksheet('Start here');
+  for (const key of Object.keys(NEEDED)) {
+    const { cell } = planner.refs[key];
+    const rule = sheet.conditionalFormattings.find((f) => f.ref === cell);
+    assert.equal(rule?.rules[0].formulae[0], `ISBLANK($B$${cell.slice(1)})`, key);
+    assert.ok(sheet.getCell(cell).dataValidation.type, key);
+  }
+  const order = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => r.priority));
+  assert.equal(new Set(order).size, order.length);
 });
