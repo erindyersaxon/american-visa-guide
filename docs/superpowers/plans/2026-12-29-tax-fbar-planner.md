@@ -134,7 +134,7 @@ test('account answers follow the IRS chart, and gaps say ask', () => {
 
 ```js
 { residenceDate: 'YYYY-MM-DD', state: 'MA', children: 0, rate: 0.8, yearEndRate: 0.8,
-  marriedAtYearEnd: true, earlierUsVisits: false, twoStates: false, usIncomeBefore: false,
+  marriedAtYearEnd: true, earlierJointChoice: false, earlierUsVisits: false, twoStates: false, usIncomeBefore: false,
   livedAbroad: { citizen: false, arrival: false },
   head: { residentAllYear, qualifyingPerson, halfCosts, spouseApartSixMonths },
   people: { citizen: P, arrival: P }, accounts: [A] }
@@ -145,7 +145,7 @@ test('account answers follow the IRS chart, and gaps say ask', () => {
 
 **Rules:**
 
-- `mode` is `move-year` when the residence date falls in the tax year after 1 January; `later` when it is 1 January or earlier; `before` when it is after the tax year.
+- `mode` is `move-year` when the residence date falls in the tax year after 1 January; `later` when it is 1 January or earlier; `before` when it is after the tax year. If `earlierJointChoice` is true, the mode is always `later`: Publication 519 says the choice carries on, with worldwide income for both, until it is suspended or ended.
 - Joint counts all income for both. In a move year, separate and head routes leave out the arrival's `ukBefore` and `taxBefore`, and give the arrival no federal or state deduction. In later years the arrival gets the separate deduction.
 - The head route taxes the citizen at head rates and the arrival at separate rates.
 - UK tax credit, per return, in two groups: investment (`interest`, `dividends`, `gains`) and everything else. Each is the smaller of UK tax paid and `tax × UK income in the group ÷ total income`.
@@ -173,6 +173,11 @@ test('investment and earnings credits stay apart', () => { /* £4,000 untaxed IS
 test('dates pick the mode', () => {
   for (const [d, m] of [['2026-01-01', 'later'], ['2026-01-02', 'move-year'], ['2026-12-31', 'move-year'], ['2025-06-01', 'later'], ['2027-01-01', 'before']])
     assert.equal(estimate(couple({ residenceDate: d }), f2026, ma).mode, m);
+});
+test('an earlier joint choice means both are residents all year', () => {
+  const { mode, routes: r } = estimate(couple({ state: 'TX', earlierJointChoice: true }), f2026, tx);
+  assert.equal(mode, 'later');
+  near(r.separate.federal, 12643.33); // 10,970 + (5,020 less a 3,346.67 credit)
 });
 test('no income gives zero, not NaN', () => near(estimate(couple({ empty: true }), f2026, ma).routes.joint.total, 0));
 test('head needs every answer', () => { /* loop: each answer false or missing gives available === false */ });

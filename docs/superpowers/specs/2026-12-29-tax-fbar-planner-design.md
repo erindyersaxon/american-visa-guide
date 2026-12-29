@@ -42,7 +42,7 @@ One file per tax year: 2026 and 2027. Yellow cells are for typing; everything el
 
 Tax year (fixed by the edition), who is the US citizen or green card holder, date the other spouse became a US tax resident, state, date each person moved to that state, number of children, exchange rate. The rate is prefilled with the IRS yearly average when one is published; until then the cell is empty and required.
 
-The residence date is normally the first day in the US as a permanent resident. A question asks about long US visits earlier in the year, which can make it earlier.
+The residence date is normally the first day in the US as a permanent resident. A question asks about long US visits earlier in the year, which can make it earlier. Another asks whether the couple already chose, on an earlier joint return, to treat the new arrival as a US resident. That choice carries on into later years until suspended or ended (Publication 519, chapter 1), so the planner then uses the later-year rules.
 
 ### 2. Income
 
