@@ -68,7 +68,7 @@ function recalc(book, refs, input, labels) {
   engine.batch(() => {
     for (const [path, ref] of Object.entries(refs)) if (ref.input) engine.setCellContents(address(ref), values.get(path) ?? null);
   });
-  for (const path of values.keys()) if (!refs[path]?.input && !/^(yearEndRate|livedAbroad|accounts)/.test(path)) throw new Error(`No input cell for ${path}`);
+  for (const path of values.keys()) if (!refs[path]?.input) throw new Error(`No input cell for ${path}`);
   const results = new Map(Object.entries(refs).map(([path, ref]) => [path, engine.getCellValue(address(ref))]));
   const cells = engine.getAllSheetsValues();
   const get = (path) => {

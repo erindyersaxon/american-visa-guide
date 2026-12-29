@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { couple, ROWS } = require('./helpers/tax-couples.js');
+const { couple, account, joint, withAccounts, ROWS } = require('./helpers/tax-couples.js');
 const { recalc, isErrorValue } = require('./helpers/recalc.js');
 const federal = { 2026: require('../data/tax-planner/federal-2026.json'), 2027: require('../data/tax-planner/federal-2027.json') };
 const states = require('../data/tax-planner/states-2026.json');
@@ -162,7 +162,7 @@ test('no formula uses a function Google Sheets or older Excel lacks', () => {
 
 test('no route is called best, and every tab with a figure carries the warning', () => {
   for (const w of words()) assert.ok(!/\b(best|cheapest|recommend\w*)\b/i.test(w), w);
-  for (const name of ['Start here', 'Income', 'Filing routes', 'State'])
+  for (const name of ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary'])
     assert.equal(planners[2026].book.getWorksheet(name).getCell('A2').value, 'Rough estimate, not tax advice', name);
 });
 
@@ -183,4 +183,105 @@ test('the 2027 file says it uses 2026 state rates', () => {
   const on = (year) => calc(couple({ state: 'MA', residenceDate: `${year}-07-01` }), year).all().filter((c) => c.sheet === 'State').some((c) => /2026 state rates/.test(String(c.value)));
   assert.equal(on(2027), true);
   assert.equal(on(2026), false);
+});
+
+/* ---------- Accounts, Summary and About ---------- */
+
+function accountsAgree(input, year, what) {
+  const want = model.accounts(input, federal[year], types);
+  const get = calc(input, year);
+  for (const who of ['citizen', 'arrival']) assert.equal(get(`fbar.${who}`), want.fbar[who], `${what}: FBAR ${who}`);
+  for (const who of ['joint', 'citizen', 'arrival']) assert.equal(get(`form8938.${who}`), want.form8938[who], `${what}: Form 8938 ${who}`);
+}
+
+test('account answers agree with the model', () => {
+  const list = {
+    'joint £9,000': [joint(9000)], 'joint £60,000': [joint(60000)], 'exactly the limit': [account('citizen', 'bank', 8000)],
+    'just over': [account('citizen', 'bank', 8001)], pension: [account('arrival', 'workplace-pension', 40000)],
+    'spent before the move': [account('arrival', 'bank', 80000, { highSince: 1000, yearEnd: 1000 })],
+    'half-filled': [{ owner: 'citizen', type: 'bank' }], 'half-filled and over': [{ owner: 'citizen', type: 'bank' }, account('citizen', 'bank', 9000)],
+    'no owner': [{ type: 'bank', currency: 'USD', highYear: 5, highSince: 5, yearEnd: 5 }], none: [],
+    'every type': types.map((t) => account('joint', t.key, 700)),
+  };
+  for (const [name, accounts] of Object.entries(list)) for (const over of [{}, { residenceDate: '2025-06-01' }, { residenceDate: '2027-03-01' }, { residenceDate: undefined }, { yearEndRate: undefined }, { livedAbroad: { citizen: true, arrival: false } }, { livedAbroad: { citizen: false, arrival: true } }])
+    accountsAgree(withAccounts(accounts, over), 2026, `${name} ${JSON.stringify(over)}`);
+});
+
+test('300 random sets of accounts agree with the model', () => {
+  let seed = 20261229;
+  const next = (n) => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed % n; };
+  const one = (choices) => choices[next(choices.length)];
+  for (let i = 0; i < 300; i++) {
+    const list = Array.from({ length: 1 + next(6) }, () => {
+      const high = next(120000);
+      const row = { owner: one(['citizen', 'arrival', 'joint']), type: one(types).key, currency: one(['GBP', 'USD']), highYear: high, highSince: next(high + 1), yearEnd: next(high + 1) };
+      if (next(8) === 0) delete row[one(Object.keys(row))];
+      return row;
+    });
+    const over = { residenceDate: one(['2026-07-01', '2025-06-01']), livedAbroad: { citizen: next(2) === 0, arrival: next(2) === 0 } };
+    accountsAgree(withAccounts(list, over), 2026, `case ${i} ${JSON.stringify(list)} ${JSON.stringify(over)}`);
+  }
+});
+
+test('all 40 account rows count', () => {
+  const list = Array.from({ length: 40 }, () => account('citizen', 'bank', 201)); // 40 x $251.25 = $10,050
+  accountsAgree(withAccounts(list), 2026, 'forty rows');
+  assert.equal(calc(withAccounts(list))('fbar.citizen'), 'File');
+});
+
+test('a word or a minus number in a balance never leads to No', () => {
+  for (const bad of ['lots', -5]) assert.equal(calc(withAccounts([account('citizen', 'bank', 100, { highYear: bad })]))('fbar.citizen'), 'Fill in your accounts');
+});
+
+test('a Stocks and Shares ISA shows the fund warning', () => {
+  const get = calc(withAccounts([account('arrival', 'stocks-isa', 100), account('arrival', 'bank', 100), account('arrival', 'sipp', 100)]));
+  assert.match(get('accounts.0.message'), /PFIC/);
+  assert.doesNotMatch(get('accounts.1.message'), /PFIC/);
+  assert.match(get('accounts.2.message'), /Ask a preparer/);
+  assert.match(get('accounts.2.message'), /GOV\.UK/);
+  assert.ok(formulas().some((f) => f.at.startsWith('Accounts!') && f.formula.includes('https://www.americanvisaguide.com/life/tax#life_7a')));
+});
+
+test('an unfinished account row says so', () => {
+  assert.equal(calc(withAccounts([{ owner: 'citizen', type: 'bank' }]))('accounts.0.message'), 'Fill in the rest of this row');
+  const noSince = account('arrival', 'bank', 100, { highSince: undefined });
+  assert.equal(calc(withAccounts([noSince]))('accounts.0.message'), 'Fill in the rest of this row');
+  assert.notEqual(calc(withAccounts([noSince], { residenceDate: '2025-06-01' }))('accounts.0.message'), 'Fill in the rest of this row');
+});
+
+test('Summary fits one printed page and repeats the route totals', () => {
+  const setup = planners[2026].book.getWorksheet('Summary').pageSetup;
+  assert.equal(setup.fitToPage, true);
+  assert.equal(setup.fitToWidth, 1);
+  assert.equal(setup.fitToHeight, 1);
+  const get = calc(withAccounts([joint(9000)]));
+  for (const route of ['joint', 'separate', 'head']) assert.equal(get(`summary.${route}.total`), get(`routes.${route}.total`));
+  assert.equal(get('summary.fbar.citizen'), 'File');
+});
+
+test('Summary lists the filing dates', () => {
+  const text = (year) => calc({}, year).all().filter((c) => c.sheet === 'Summary').map((c) => String(c.value)).join('\n');
+  assert.match(text(2026), /15 April 2027/);
+  assert.match(text(2026), /15 October 2027/);
+  assert.match(text(2027), /18 April 2028/);
+  assert.match(text(2027), /16 October 2028/);
+});
+
+test('About lists every source with its date, and credits Tax Foundation', () => {
+  for (const year of [2026, 2027]) {
+    const about = planners[year].book.getWorksheet('About');
+    const text = [];
+    about.eachRow((row) => row.eachCell((cell) => text.push(cell.value?.text ? `${cell.value.text} ${cell.value.hyperlink}` : String(cell.value))));
+    const all = text.join('\n');
+    assert.match(all, /Tax Foundation.*CC BY-NC 4\.0.*reformatted/s);
+    for (const s of federal[year].sources) assert.ok(all.includes(s.url), s.url);
+    assert.match(all, /29 December 2026/);
+    assert.match(all, /11 February 2026/);
+  }
+});
+
+test('the tabs come in reading order, and there is one file a year', async () => {
+  const { OUTPUTS } = await import('../scripts/build-tax-planner.mjs');
+  assert.deepEqual(Object.values(OUTPUTS).map((p) => p.split('/').slice(-3).join('/')), ['public/downloads/american-visa-guide-tax-planner-2026.xlsx', 'public/downloads/american-visa-guide-tax-planner-2027.xlsx']);
+  assert.deepEqual(planners[2026].book.worksheets.map((s) => s.name), ['Start here', 'Income', 'Filing routes', 'State', 'Accounts', 'Summary', 'About', 'Data']);
 });
