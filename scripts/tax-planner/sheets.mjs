@@ -216,7 +216,10 @@ export function buildStart(book, refs, data) {
     'Usually the first day in the US as a permanent resident. If you moved in an earlier year, type that date.', DATE);
   ask(8, 'state', `State you lived in on 31 December {year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
   ask(9, 'children', 'Number of children you support', 'count', 'Used for state amounts only. Leave blank if none.');
-  ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}.`, '0.0000');
+  ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.`, '0.0000');
+  sheet.getRow(10).height = 62;
+  link(sheet, 'B11', 'IRS list of rate sources', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
+  link(sheet, 'A11', 'US Treasury converter: latest rate', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
   link(sheet, 'C11', 'IRS yearly average exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates');
 
   heading(sheet, 'A13', 'Questions that change the answer');

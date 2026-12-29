@@ -27,7 +27,7 @@ Where two official figures differ, use the one that gives the higher tax and say
 
 6. Change `YEARS` in `scripts/build-tax-planner.mjs`, and give each year after the first a color in `ACCENTS` in `scripts/tax-planner/sheets.mjs`. The first year must be the one the state figures cover. Update the years, dates and history on `public/tools/tax-planner.html`.
 
-The exchange rate is not in the data files. Readers type it from the IRS yearly average page, which publishes each year's rate after the year ends.
+The exchange rate is not in the data files. Readers type it from the IRS yearly average page, which publishes each year's rate after the year ends. Account balances use the US Treasury rate for 31 December, from the Treasury converter. Treasury publishes rates once a quarter.
 
 ## The Tax Foundation license
 

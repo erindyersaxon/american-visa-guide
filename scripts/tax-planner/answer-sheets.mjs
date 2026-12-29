@@ -20,7 +20,7 @@ export function buildAccounts(book, refs, data, routes) {
   const pounds = '0.0000';
   put(sheet, 'A5', `Pounds per US dollar on 31 December {year}`);
   input(sheet, refs, 'yearEndRate', 'B5', 'rate', pounds);
-  link(sheet, 'C5', 'US Treasury exchange rates', 'https://fiscaldata.treasury.gov/datasets/treasury-reporting-rates-exchange/treasury-reporting-rates-of-exchange');
+  link(sheet, 'C5', 'US Treasury converter: choose 31 December', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
   ['citizen', 'arrival'].forEach((who, i) => {
     put(sheet, `A${6 + i}`, `Does the IRS treat the ${who === 'citizen' ? 'US citizen or green card holder' : 'new arrival'} as living abroad for {year}?`);
     input(sheet, refs, `livedAbroad.${who}`, `B${6 + i}`, 'yesNo');

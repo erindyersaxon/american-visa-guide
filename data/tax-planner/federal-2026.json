@@ -32,6 +32,14 @@
     {
       "title": "IRS, Yearly average currency exchange rates",
       "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates"
+    },
+    {
+      "title": "US Treasury, Currency Exchange Rates Converter",
+      "url": "https://fiscaldata.treasury.gov/currency-exchange-rates-converter/"
+    },
+    {
+      "title": "IRS, Foreign currency and currency exchange rates",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates"
     }
   ],
   "standardDeduction": {

@@ -403,3 +403,18 @@ test('a blank answer the planner needs turns orange and keeps its list', () => {
   const order = sheet.conditionalFormattings.flatMap((f) => f.rules.map((r) => r.priority));
   assert.equal(new Set(order).size, order.length);
 });
+
+/* ---------- Where each exchange rate comes from ---------- */
+
+const CONVERTER = 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/';
+
+test('each exchange rate links its official source and says what to use before it is out', () => {
+  const start = planner.book.getWorksheet('Start here');
+  const accounts = planner.book.getWorksheet('Accounts');
+  assert.match(start.getCell('C11').value.hyperlink, /irs\.gov.*yearly-average/);
+  assert.equal(start.getCell('B11').value.hyperlink, 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
+  assert.equal(start.getCell('A11').value.hyperlink, CONVERTER);
+  assert.equal(accounts.getCell('C5').value.hyperlink, CONVERTER);
+  const get = calc(couple());
+  assert.match(get.all().find((c) => c.sheet === 'Start here' && c.r === 10 && c.c === 3).value, /IRS yearly average for 2026\. It comes out after the year ends\. Until then, use the latest Treasury rate.*The IRS general rule is the rate when you were paid/);
+});
