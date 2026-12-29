@@ -68,3 +68,14 @@ test('the page answers the first questions before it describes the spreadsheet, 
   assert.ok(at('full-return') > at('left-out'), 'the full return comes after what the planner leaves out');
   assert.match(html.slice(at('full-return')), /https:\/\/sites\.google\.com\/view\/incometaxspreadsheet\/home/);
 });
+
+test('the help section says who free help cannot take before it lists the links', () => {
+  const html = page();
+  const help = html.slice(html.indexOf('id="help"'), html.indexOf('id="sources"'));
+  assert.ok(help.indexOf('$10,000') > 0 && help.indexOf('$10,000') < help.indexOf('sitelocator'), 'the FBAR limit comes first');
+  assert.match(help, /dual-status/);
+  for (const url of ['freetaxassistance.for.irs.gov/s/sitelocator', 'taxaide.aarpfoundation.org', 'myfreetaxes.com', 'irs.gov/file-your-taxes-for-free',
+    'irs.treasury.gov/rpo/rpo.jsf', 'taxadmin.org/fta-members', 'boston.gov', 'bostonabcd.org', 'bpl.bibliocommons.com', 'mass.gov/info-details/find-a-tax-professional'])
+    assert.ok(help.includes(url), url);
+  assert.ok(!help.includes('apps.irs.gov/app/vita'), 'that page trains volunteers');
+});

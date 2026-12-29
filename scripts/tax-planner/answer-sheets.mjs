@@ -234,6 +234,13 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   say('This planner does not fill in a return. If you prepare your own, Excel1040 is a free spreadsheet that follows the federal forms line by line. It expects you to know what to enter. I have no connection to it.');
   source('Excel1040, by Glenn Reeves', 'https://sites.google.com/view/incometaxspreadsheet/home');
 
+  head('Where to get help');
+  say('Volunteers prepare simple returns for free. They cannot do your return if you must file an FBAR, or if it is a dual-status return. In those cases, look for a paid preparer who knows US and UK tax.');
+  source('IRS: find free volunteer help near you', 'https://freetaxassistance.for.irs.gov/s/sitelocator');
+  source('AARP Foundation Tax-Aide', 'https://taxaide.aarpfoundation.org/');
+  source('IRS directory of tax preparers', 'https://irs.treasury.gov/rpo/rpo.jsf');
+  source('More free, state and local help', `${SITE}/tools/tax-planner#help`);
+
   head('More on the site');
   source('Tax after you move', `${SITE}/life/tax`);
   source('Get a new copy', `${SITE}/tools/tax-planner`);

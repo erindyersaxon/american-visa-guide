@@ -611,3 +611,11 @@ test('About links Excel1040 for people who prepare their own return', () => {
   planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => links.push(c.value?.hyperlink)));
   assert.ok(links.includes('https://sites.google.com/view/incometaxspreadsheet/home'));
 });
+
+test('About lists where to get help, and who free help cannot take', () => {
+  const links = [];
+  const text = [];
+  planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => { links.push(c.value?.hyperlink || ''); text.push(String(c.value?.text || c.value)); }));
+  for (const part of ['sitelocator', 'taxaide', 'rpo.jsf', '#help']) assert.ok(links.some((url) => url.includes(part)), part);
+  assert.match(text.join('\n'), /cannot do your return if you must file an FBAR/);
+});
