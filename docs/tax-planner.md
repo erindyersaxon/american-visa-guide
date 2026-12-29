@@ -51,6 +51,8 @@ Readers type dates with the month as a word, because the US and the UK read 01/0
 
 ## Exchange rates
 
+The planner needs two rates. Income uses the IRS yearly average. The FBAR (IRS Publication 5569) and Form 8938 (its instructions) use the Treasury rate for the last day of the year. Each tab says which number to copy. The page gives the IRS average for 2025 as its example: update it each January.
+
 Both rate cells take pounds per US dollar, from 0.4 to 1. A pasted rate outside that range is most likely dollars per pound. The note on Start here then gives the rate the right way up, Income shows "Check the rate" beside pound amounts, and each pound account on Accounts says to check the rate. `goodRate` in `sheets.mjs` holds the range for all of them.
 
 ## Tax left to pay

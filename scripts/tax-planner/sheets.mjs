@@ -217,7 +217,7 @@ const CREDIT_ROWS = [
   ['head', 'Credits taken off: head of household', 'The same rule applies.'],
 ];
 
-const RATE_NOTE = 'Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.';
+const RATE_NOTE = 'US tax returns are in dollars. The planner uses this rate to change your pounds to dollars, and it cannot look it up for you. Use the IRS yearly average for {year}, which comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.';
 
 export function buildStart(book, refs, data) {
   const sheet = addSheet(book, 'Start here', [58, 30, 68], 'Tax and FBAR planner');
@@ -246,10 +246,13 @@ export function buildStart(book, refs, data) {
   const upsideDown = `"This looks like dollars per pound. Type "&ROUND(1/${rate},4)&" instead."`;
   const wrongRate = `IF(ISNUMBER(${rate}),IF(AND(${rate}>1,${rate}<=2.5),${upsideDown},"The planner cannot use this rate. Type pounds per US dollar, for example 0.76."),"The planner cannot use this rate. Type a number, for example 0.76.")`;
   formula(sheet, 'C10', `IF(${rate}="",${withYear(RATE_NOTE)},IF(${goodRate(rate)}=1,${withYear(RATE_NOTE)},${wrongRate}))`, undefined, { color: { argb: COLORS.muted } });
-  sheet.getRow(10).height = 67;
+  sheet.getRow(10).height = 97;
   link(sheet, 'B11', 'IRS list of rate sources', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
   link(sheet, 'A11', 'US Treasury converter: latest rate', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
   link(sheet, 'C11', 'IRS yearly average exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates');
+  put(sheet, 'A12', 'Which number to copy: on the IRS yearly average page, find United Kingdom, Pound, under {year}. In the Treasury converter, choose the latest date and United Kingdom-Pound, then copy the number after “1.00 U.S. Dollar =”.', { color: { argb: COLORS.muted } });
+  sheet.mergeCells('A12:C12');
+  sheet.getRow(12).height = 36;
 
   heading(sheet, 'A13', 'Questions that change the answer');
   ask(14, 'marriedAtYearEnd', `Were you married on 31 December {year}?`, 'yesNo');

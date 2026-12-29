@@ -428,7 +428,7 @@ test('each exchange rate links its official source and says what to use before i
   assert.equal(start.getCell('A11').value.hyperlink, CONVERTER);
   assert.equal(accounts.getCell('C5').value.hyperlink, CONVERTER);
   const get = calc(couple());
-  assert.match(get.all().find((c) => c.sheet === 'Start here' && c.r === 10 && c.c === 3).value, /IRS yearly average for 2026\. It comes out after the year ends\. Until then, use the latest Treasury rate.*The IRS general rule is the rate when you were paid/);
+  assert.match(get.all().find((c) => c.sheet === 'Start here' && c.r === 10 && c.c === 3).value, /IRS yearly average for 2026, which comes out after the year ends\. Until then, use the latest Treasury rate.*The IRS general rule is the rate when you were paid/);
 });
 
 /* ---------- Layout ---------- */
@@ -723,4 +723,20 @@ test('a year-end rate pasted the wrong way up is named on each pound account', (
   assert.doesNotMatch(show(0.8)('accounts.0.message'), /exchange rate/);
   assert.doesNotMatch(at(show(0.8), 'Accounts', 11, 3), /exchange rate/);
   assert.equal(show(undefined)('accounts.0.message'), 'Fill in the rest of this row');
+});
+
+test('each rate cell says why it is needed and which number to copy', () => {
+  for (const year of [2026, 2027]) {
+    const get = calc(couple(), year);
+    const why = at(get, 'Start here', 10, 3);
+    assert.match(why, /returns are in dollars/);
+    assert.match(why, /cannot look it up/);
+    const where = at(get, 'Start here', 12, 1);
+    assert.match(where, new RegExp(`United Kingdom, Pound, under ${year}`));
+    assert.match(where, /1\.00 U\.S\. Dollar =/);
+    const accounts = at(get, 'Accounts', 4, 1);
+    assert.match(accounts, /last day of the year/);
+    assert.match(accounts, new RegExp(`31 December ${year}`));
+    assert.match(accounts, /1\.00 U\.S\. Dollar =/);
+  }
 });

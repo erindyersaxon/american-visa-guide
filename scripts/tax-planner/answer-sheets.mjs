@@ -17,6 +17,10 @@ export function buildAccounts(book, refs, data, routes) {
   put(sheet, 'A3', 'The FBAR goes to FinCEN, part of the US Treasury. Form 8938 goes to the IRS with your tax return. An account can need both.');
   sheet.mergeCells('A3:H3');
 
+  put(sheet, 'A4', 'Both forms are in dollars. Their rules use the Treasury rate for the last day of the year, not the yearly average on Start here. In the Treasury converter, choose 31 December {year} and United Kingdom-Pound, then copy the number after “1.00 U.S. Dollar =”.', MUTED);
+  sheet.mergeCells('A4:H4');
+  sheet.getRow(4).height = 36;
+
   const pounds = '0.0000';
   put(sheet, 'A5', `Pounds per US dollar on 31 December {year}`);
   input(sheet, refs, 'yearEndRate', 'B5', 'rate', pounds);

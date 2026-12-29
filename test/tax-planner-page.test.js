@@ -93,3 +93,10 @@ test('the page says how to avoid a penalty for paying too little', () => {
   assert.match(html, /What if we have tax left to pay\?/);
   for (const part of ['90%', '$1,000', '15 January 2027', 'irs.gov/publications/p505']) assert.ok(html.includes(part), part);
 });
+
+test('the page explains why it needs exchange rates and where to find both', () => {
+  const start = page().indexOf('exchange rate do we need');
+  assert.ok(start > 0);
+  const answer = page().slice(start, page().indexOf('<h3', start));
+  for (const url of ['yearly-average-currency-exchange-rates', 'currency-exchange-rates-converter', 'p5569.pdf', 'instructions/i8938']) assert.ok(answer.includes(url), url);
+});
