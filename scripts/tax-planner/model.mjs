@@ -83,7 +83,7 @@ function findProblems(input) {
   return [
     [!input.rate, 'rate'], [!input.residenceDate, 'date'],
     [has('selfEmployment'), 'self-employment'], [has('fundGains'), 'fund-gains'], [has('pensions'), 'pensions'],
-    [input.usIncomeBefore, 'us-income-before'], [input.earlierUsVisits, 'earlier-visits'],
+    [input.usIncomeBefore, 'us-income-before'],
     [input.usWorkUkPay, 'us-work-uk-pay'], [input.twoStates, 'two-states'], [!input.marriedAtYearEnd, 'not-married'],
   ].filter(([on]) => on).map(([, name]) => name);
 }
@@ -125,6 +125,8 @@ export function estimate(input, federal, state) {
 
   return {
     mode,
+    // An earlier date would move the new arrival's income on a separate return, so warn. It hides nothing.
+    checkDate: Boolean(moveYear && input.earlierUsVisits),
     routes: {
       joint: route(married, () => {
         const both = combine(counted(c, input.rate, false), counted(a, input.rate, false));

@@ -168,7 +168,7 @@ export function buildSummary(book, refs, data, where, routes) {
   });
 
   heading(sheet, 'A28', 'Questions for the preparer');
-  formula(sheet, 'A29', `IF(${cells.problems}=0,"None from Filing routes.","")`);
+  formula(sheet, 'A29', `IF(AND(${cells.problems}=0,NOT(${cells.checkDate})),"None from Filing routes.","")`);
   sheet.mergeCells('A29:E29');
   Object.keys(refs).filter((k) => k.startsWith('problems.')).forEach((key, i) => {
     formula(sheet, `A${30 + i}`, r(key));

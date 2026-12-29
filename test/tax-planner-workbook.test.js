@@ -445,8 +445,9 @@ test('answers share one color, and it is never the color of a cell to fill in', 
 });
 
 test('no fixed text is taller than its row', () => {
-  // Filled in, empty, and a move after the tax year, which gives the longest messages.
-  const shown = [couple(), {}, couple({ residenceDate: '2028-02-01' })].flatMap((input) => calc(input).all());
+  // Filled in, empty, a move after the tax year, and every reason or warning on its own.
+  const reasons = ['earlier visits', 'US work, UK pay', 'US income before', 'two states', 'not married', 'self-employed', 'fund gains', 'pension'];
+  const shown = [couple(), {}, couple({ residenceDate: '2028-02-01' }), ...reasons.map((name) => couple(cases[name]))].flatMap((input) => calc(input).all());
   for (const { sheet: name, r, c, value } of shown) {
     if (name === 'Data' || typeof value !== 'string') continue;
     const sheet = planner.book.getWorksheet(name);
@@ -484,4 +485,36 @@ test('the withholding notes say income tax only, for both people', () => {
   const text = words();
   assert.equal(text.filter((t) => t === 'Federal income tax only: W-2 box 2, or Fed Withholding on your last pay stub. Leave out Social Security (OASDI) and Medicare.').length, 2);
   assert.equal(text.filter((t) => t === 'State income tax only: W-2 box 17, or the state withholding line on your last pay stub.').length, 2);
+});
+
+test('earlier time in the US shows the figures with a warning beside the routes it can change', () => {
+  const show = (over) => {
+    const get = calc(couple(over));
+    const on = (sheet) => get.all().filter((c) => c.sheet === sheet).map((c) => String(c.value ?? '')).join('\n');
+    return { get, routes: on('Filing routes'), summary: on('Summary') };
+  };
+  const warned = show({ earlierUsVisits: true });
+  assert.equal(typeof warned.get('routes.separate.total'), 'number');
+  assert.match(warned.routes, /Check the tax residence date with a preparer/);
+  assert.match(warned.routes, /This does not hide figures:/);
+  assert.equal(warned.get('routes.joint.available'), 'Yes, if you both choose it');
+  assert.equal(warned.get('routes.separate.available'), 'Yes, but check the date');
+  assert.equal(warned.get('routes.head.available'), 'Yes, on your answers, but check the date');
+  assert.match(warned.summary, /Earlier time in the US/);
+  assert.doesNotMatch(warned.summary, /None from Filing routes/);
+
+  const plain = show({});
+  assert.doesNotMatch(plain.routes + plain.summary, /check the date|Check the tax residence date|Earlier time in the US/);
+  assert.match(plain.summary, /None from Filing routes/);
+
+  const both = show({ earlierUsVisits: true, usWorkUkPay: true });
+  assert.equal(both.get('routes.joint.total'), 'Incomplete: ask a preparer');
+  assert.match(both.routes, /These hide figures, except earlier time in the US:/);
+
+  // An earlier move, so the date no longer changes anything this year.
+  assert.doesNotMatch(show({ earlierUsVisits: true, residenceDate: '2025-06-01' }).routes, /check the date|Check the tax residence date/);
+});
+
+test('the wages note says which US figure to use, for both people', () => {
+  assert.equal(words().filter((t) => t === 'US: W-2 box 1, or federal taxable gross on your last pay stub. UK: before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.').length, 2);
 });

@@ -256,7 +256,7 @@ const INCOME_ROWS = { // investment rows sit together so one range covers them
   dividends: ['Dividends', 'Include dividends inside an ISA.'],
   gains: ['Gains from selling shares or property', 'Your gain, not the sale price. The planner does not take off the exclusion for selling your main home.'],
   fundGains: ['Income or gains from non-US funds', 'Unit trusts, OEICs, investment trusts and non-US ETFs. An amount here hides the tax figures: ask a preparer.'],
-  wages: ['Wages', 'Before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.'],
+  wages: ['Wages', 'US: W-2 box 1, or federal taxable gross on your last pay stub. UK: before tax, 1 January to 31 December. A P60 runs from 6 April to 5 April, so add up your payslips instead.'],
   selfEmployment: ['Self-employment', 'An amount here hides the tax figures: ask a preparer.'],
   pensions: ['Pensions', 'An amount here hides the tax figures. The planner does not work out pension tax. See GOV.UK and the IRS, and ask a preparer.'],
   other: ['Other income', ''],
@@ -336,7 +336,7 @@ const PROBLEMS = [
   ['fundGains', 'Income or gains from non-US funds: extra US tax rules can apply.'],
   ['pensions', 'Pension income: the planner does not work out pension tax. See GOV.UK and the IRS.'],
   ['usIncomeBefore', 'US income before the tax residence date: different rules cover it.'],
-  ['earlierUsVisits', 'Earlier time in the US: your tax residence date may be earlier than you think.'],
+  ['earlierUsVisits', 'Earlier time in the US: the tax residence date may be earlier. That can change separate returns and head of household.'],
   ['usWorkUkPay', 'Work done in the US for a UK employer or client: the US counts that pay as US income, so the credit for UK tax may not apply.'],
   ['twoStates', 'More than one state, or a later move to your state: each state taxes its own share.'],
   ['marriedAtYearEnd', 'Not married on 31 December: these routes are for married couples.'],
@@ -400,9 +400,11 @@ export function buildRoutes(book, refs, data, where) {
   const has = (name) => PEOPLE.map((who) => `COUNTIF(${where[who].row(name)},">0")`).join('+');
   const flags = {
     selfEmployment: `${has('selfEmployment')}>0`, fundGains: `${has('fundGains')}>0`, pensions: `${has('pensions')}>0`,
-    usIncomeBefore: yes('usIncomeBefore'), earlierUsVisits: yes('earlierUsVisits'), usWorkUkPay: yes('usWorkUkPay'), twoStates: yes('twoStates'),
+    usIncomeBefore: yes('usIncomeBefore'), usWorkUkPay: yes('usWorkUkPay'), twoStates: yes('twoStates'),
     marriedAtYearEnd: `${start('marriedAtYearEnd')}="No"`,
   };
+  // This one warns and hides nothing. The date matters only in the year of the move.
+  cells.checkDate = `AND(${yes('earlierUsVisits')},${cells.mode}="move-year")`;
   work(5, 'problems', 'Reasons to ask a preparer', Object.values(flags).map((f) => `IF(${f},1,0)`).join('+'));
   work(6, 'rate', 'Pounds per dollar used', `IF(ISNUMBER(${start('rate')}),IF(${start('rate')}>0,${start('rate')},1),1)`);
   work(7, 'before', 'Count the new arrival’s income from before the move on separate returns (1 = yes)', `IF(${cells.mode}="move-year",0,1)`);
@@ -464,7 +466,7 @@ export function buildRoutes(book, refs, data, where) {
   line(19, 'state', 'State tax for the time after the move', (c, r) => `IF(${r('total')}=0,0,${r('stateTax')}*${r('after')}/${r('total')})`);
 
   /* The answers. */
-  formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.","The routes are listed in no order. Which one suits you depends on more than the total."))`);
+  formula(sheet, 'A3', `IF(${cells.block}<>"",${cells.block},IF(${cells.problems}>0,"${MESSAGES.incomplete}. The reasons are listed on this tab.",IF(${cells.checkDate},"Check the tax residence date with a preparer. An earlier date can change separate returns and head of household.","The routes are listed in no order. Which one suits you depends on more than the total.")))`);
   sheet.mergeCells('A3:G3');
   tableHead(sheet, 5, ['Route', 'Federal tax', 'State tax', 'Total', 'Left to pay after US tax withheld', 'Can you use it?', 'What it means', 'Read more']);
   const parts = { joint: ['B'], separate: ['C', 'E'], head: ['D', 'E'] };
@@ -479,8 +481,8 @@ export function buildRoutes(book, refs, data, where) {
     formula(sheet, `E${r}`, show(`IF(${cells.problems}>0,"${MESSAGES.incomplete}",D${r}-${cells.withheld})`), MONEY);
     const can = {
       joint: show(`IF(${cells.mode}="move-year","Yes, if you both choose it","Yes")`),
-      separate: show('"Yes"'),
-      head: `IF(${cells.headOk}=1,${show('"Yes, on your answers"')},"${MESSAGES.head}")`,
+      separate: show(`IF(${cells.checkDate},"Yes, but check the date","Yes")`),
+      head: `IF(${cells.headOk}=1,${show(`IF(${cells.checkDate},"Yes, on your answers, but check the date","Yes, on your answers")`)},"${MESSAGES.head}")`,
     }[route];
     formula(sheet, `F${r}`, `IF(${flags.marriedAtYearEnd},"${MESSAGES.head}",${can})`);
     put(sheet, `G${r}`, meaning);
@@ -492,9 +494,9 @@ export function buildRoutes(book, refs, data, where) {
   sheet.mergeCells('A9:G9');
 
   heading(sheet, 'A11', 'Reasons to ask a preparer');
-  formula(sheet, 'A12', `IF(${cells.problems}=0,"None on your answers.","These hide figures:")`);
+  formula(sheet, 'A12', `IF(${cells.problems}>0,IF(${cells.checkDate},"These hide figures, except earlier time in the US:","These hide figures:"),IF(${cells.checkDate},"This does not hide figures:","None on your answers."))`);
   PROBLEMS.forEach(([key, text], i) => {
-    formula(sheet, `A${13 + i}`, `IF(${flags[key]},${quote(text)},"")`);
+    formula(sheet, `A${13 + i}`, `IF(${key === 'earlierUsVisits' ? cells.checkDate : flags[key]},${quote(text)},"")`);
     sheet.mergeCells(`A${13 + i}:G${13 + i}`);
     refs[`problems.${key}`] = { sheet: 'Filing routes', cell: `A${13 + i}` };
   });

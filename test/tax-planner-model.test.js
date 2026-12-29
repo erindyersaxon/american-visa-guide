@@ -76,7 +76,7 @@ test('each problem hides the total', () => {
     { people: (p) => { p.arrival.rows.selfEmployment.ukBefore = 1; } },
     { people: (p) => { p.arrival.rows.fundGains.ukAfter = 1; } },
     { people: (p) => { p.arrival.rows.pensions.ukBefore = 1; } },
-    { usIncomeBefore: true }, { twoStates: true }, { earlierUsVisits: true }, { marriedAtYearEnd: false }, { usWorkUkPay: true },
+    { usIncomeBefore: true }, { twoStates: true }, { marriedAtYearEnd: false }, { usWorkUkPay: true },
     { rate: undefined }, { residenceDate: undefined },
   ];
   for (const p of problems) for (const route of ['joint', 'separate', 'head']) {
@@ -186,4 +186,14 @@ test('someone who moves after the tax year gets the edition message, not an answ
   const r = accounts(withAccounts([joint(9000)], { residenceDate: '2027-02-01' }));
   assert.equal(r.fbar.arrival, 'Choose the year you move, or a later year');
   assert.equal(r.fbar.citizen, 'File');
+});
+
+test('earlier time in the US warns, and hides nothing', () => {
+  const plain = run({});
+  const warned = run({ earlierUsVisits: true });
+  for (const route of ['joint', 'separate', 'head']) near(warned.routes[route].total, plain.routes[route].total);
+  assert.equal(warned.checkDate, true);
+  assert.equal(plain.checkDate, false);
+  assert.equal(run({ earlierUsVisits: true, residenceDate: '2025-06-01' }).checkDate, false);
+  assert.equal(run({ earlierUsVisits: true, usWorkUkPay: true }).routes.joint.total, null);
 });
