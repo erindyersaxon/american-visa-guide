@@ -690,3 +690,37 @@ test('a date pasted as words is named as the problem, on Start here and on Accou
 test('no note says the planner cannot work out state tax, now that it shows a figure', () => {
   assert.ok(!words().some((w) => /cannot work out state tax/.test(w)));
 });
+
+const at = (get, sheet, r, c) => get.all().find((x) => x.sheet === sheet && x.r === r && x.c === c)?.value;
+
+test('a rate pasted the wrong way up gives no dollar totals, and the note gives the right way up', () => {
+  const { cell } = planner.refs['people.arrival.wages.ukAfter'];
+  const row = Number(cell.slice(1));
+  const people = (p) => { p.citizen.rows = { wages: { us: 5000 } }; p.arrival.rows = { wages: { ukAfter: 8000 } }; };
+  const citizenRow = Number(planner.refs['people.citizen.wages.us'].cell.slice(1));
+  const show = (rate) => calc(couple({ people, rate }));
+  for (const rate of [1.25, 125, 0.2, 'about 0.8']) {
+    const get = show(rate);
+    assert.equal(at(get, 'Income', row, 7), 'Check the rate', String(rate));
+    assert.equal(at(get, 'Income', citizenRow, 7), 5000, 'US pay needs no rate');
+    assert.equal(get('routes.joint.total'), 'Check your entries');
+  }
+  assert.match(at(show(1.25), 'Start here', 10, 3), /dollars per pound.*0\.8 instead/);
+  assert.match(at(show(125), 'Start here', 10, 3), /cannot use this rate/);
+  assert.equal(at(show(0.8), 'Income', row, 7), 10000);
+  assert.match(at(show(0.8), 'Start here', 10, 3), /IRS yearly average for 2026/);
+  assert.equal(at(show(undefined), 'Income', row, 7), '');
+});
+
+test('a year-end rate pasted the wrong way up is named on each pound account', () => {
+  const show = (yearEndRate, currency = 'GBP') => calc(withAccounts([{ ...account('citizen', 'bank', 20000), currency }], { yearEndRate }));
+  for (const rate of [1.25, 'about 0.8']) {
+    assert.match(show(rate)('accounts.0.message'), /^Check the exchange rate/);
+    assert.notEqual(show(rate)('fbar.citizen'), show(0.8)('fbar.citizen'));
+    assert.match(at(show(rate), 'Accounts', 11, 3), /^Check the exchange rate/);
+  }
+  assert.doesNotMatch(show(1.25, 'USD')('accounts.0.message'), /exchange rate/);
+  assert.doesNotMatch(show(0.8)('accounts.0.message'), /exchange rate/);
+  assert.doesNotMatch(at(show(0.8), 'Accounts', 11, 3), /exchange rate/);
+  assert.equal(show(undefined)('accounts.0.message'), 'Fill in the rest of this row');
+});

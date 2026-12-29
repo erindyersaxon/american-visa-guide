@@ -1,7 +1,7 @@
 /* The Accounts, Summary and About tabs. Layout helpers and the tax tabs are in
    sheets.mjs; the account rules are the ones in model.mjs. */
 import { MESSAGES } from './model.mjs';
-import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, PROBLEMS, longDate, quote } from './sheets.mjs';
+import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, PROBLEMS, longDate, quote, goodRate } from './sheets.mjs';
 
 const SITE = 'https://www.americanvisaguide.com';
 const MUTED = { color: { argb: 'FF5A5A5A' } };
@@ -39,7 +39,6 @@ export function buildAccounts(book, refs, data, routes) {
   const work = ['Row started', 'Type found', 'Basics done', 'FBAR', 'Form 8938', 'Highest, $', 'Since move, $', 'Year end, $', 'FBAR ready', '8938 ready', '8938 ready, new arrival', 'Owner missing'];
   work.forEach((label, i) => put(sheet, `${String.fromCharCode(75 + i)}${HEAD}`, label, MUTED));
   const rate = at(refs, 'yearEndRate');
-  const goodRate = `IF(ISNUMBER(${rate}),IF(AND(${rate}>=0.4,${rate}<=1),1,0),0)`;
   const owners = Object.values(OWNERS);
   const moveYear = `${cells.mode}="move-year"`;
   for (let r = first; r <= last; r++) {
@@ -55,7 +54,7 @@ export function buildAccounts(book, refs, data, routes) {
     cell('K', `IF(COUNTA(A${r}:G${r})>0,1,0)`);
     cell('L', `IFERROR(MATCH(C${r},${accountTypes.range('Type')},0),0)`);
     cell('V', `IF(OR(${owners.map((o) => `A${r}="${o}"`).join(',')}),0,1)`);
-    cell('M', `IF(AND(V${r}=0,L${r}>0,OR(D${r}="USD",AND(D${r}="GBP",${goodRate}=1))),1,0)`);
+    cell('M', `IF(AND(V${r}=0,L${r}>0,OR(D${r}="USD",AND(D${r}="GBP",${goodRate(rate)}=1))),1,0)`);
     cell('N', `IF(L${r}=0,"",${pick('FBAR')})`);
     cell('O', `IF(L${r}=0,"",${pick('Form 8938')})`);
     const dollars = (from, most = from) => `IF(AND(M${r}=1,${number(from)}=1),${most}/IF(D${r}="GBP",${rate},1),0)`;
@@ -72,7 +71,7 @@ export function buildAccounts(book, refs, data, routes) {
     const odd = `OR(${lower('E', 'F')},${lower('E', 'G')},AND(${moveYear},${lower('F', 'G')}))`;
     const says = (col, name) => `"${name}: "&IF(${col}${r}="yes","counts. ",IF(${col}${r}="no","does not count. ","unclear. "))`;
     const why = `IF(OR(N${r}="ask",O${r}="ask"),"${MESSAGES.ask}. ","")&${pick('Note')}&""`;
-    formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},IF(${odd},"Check this row: a highest balance is lower than another balance here. ","")&${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},"Fill in the rest of this row"))`);
+    formula(sheet, `H${r}`, `IF(K${r}=0,"",IF(${done},IF(${odd},"Check this row: a highest balance is lower than another balance here. ","")&${says('N', 'FBAR')}&${says('O', 'Form 8938')}&IF(${pick('Fund')}=1,"Funds can be PFICs. ","")&${why},IF(AND(D${r}="GBP",${rate}<>"",${goodRate(rate)}=0),"Check the exchange rate near the start of this tab. It should be pounds per US dollar, for example 0.76.","Fill in the rest of this row")))`);
     formula(sheet, `I${r}`, `IF(L${r}=0,"",IF(${pick('Fund')}=1,HYPERLINK("${SITE}/life/tax#life_7a","PFICs: UK investments"),IF(${pick('Link')}<>"",HYPERLINK(${pick('Link')},"GOV.UK"),"")))`, undefined, { color: { argb: 'FF1F5F99' }, underline: true });
     sheet.getRow(r).height = 62;
     refs[`accounts.${i}.message`] = { sheet: 'Accounts', cell: `H${r}` };
@@ -107,7 +106,7 @@ export function buildAccounts(book, refs, data, routes) {
     const core = `IF(SUM(${range('K')})=0,"${MESSAGES.accounts}",IF(${over(true)},"${MESSAGES.file}",IF(${unfinished},"${MESSAGES.accounts}",IF(${over(false)},"${MESSAGES.ask}","${MESSAGES.no}"))))`;
     const inEdition = path.startsWith('form8938.citizen') ? core : `IF(${cells.mode}="before","${MESSAGES.edition}",${core})`;
     formula(sheet, `B${r}`, path === 'fbar.citizen' ? core : `IF(${residence}="","${MESSAGES.start}",IF(ISNUMBER(${residence}),${inEdition},"${MESSAGES.entries}"))`, undefined, { bold: true });
-    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count. The strict reading is to file.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.","")))`);
+    formula(sheet, `C${r}`, `IF(B${r}="${MESSAGES.file}","You are over a limit.",IF(B${r}="${MESSAGES.ask}","You are over a limit only if accounts marked “unclear” count. The strict reading is to file.",IF(B${r}="${MESSAGES.no}","Your totals do not pass a limit. Check that every account is listed.",IF(AND(B${r}="${MESSAGES.accounts}",${rate}<>"",${goodRate(rate)}=0),"Check the exchange rate near the start of this tab.",""))))`);
     sheet.mergeCells(`C${r}:D${r}`);
     refs[path] = { sheet: 'Accounts', cell: `B${r}` };
   });

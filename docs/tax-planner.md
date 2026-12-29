@@ -49,6 +49,10 @@ Erin's rule, 29 December 2026: give the reader something useful, marked incomple
 
 Readers type dates with the month as a word, because the US and the UK read 01/07 as different days. The note beside each date cell, the pop-up and the error message all say so. A date pasted as words shows "Check your entries" on Filing routes and Accounts.
 
+## Exchange rates
+
+Both rate cells take pounds per US dollar, from 0.4 to 1. A pasted rate outside that range is most likely dollars per pound. The note on Start here then gives the rate the right way up, Income shows "Check the rate" beside pound amounts, and each pound account on Accounts says to check the rate. `goodRate` in `sheets.mjs` holds the range for all of them.
+
 ## Tax left to pay
 
 Summary and the page give the estimated tax rule from Publication 505. `lastEstimatedPayment` in each federal file is 15 January of the next year, moved to the next working day if that is a weekend or holiday. The 2027 date, 18 January 2028, is worked out that way (15 January is a Saturday and the 17th is a federal holiday), so check it when the IRS prints it.

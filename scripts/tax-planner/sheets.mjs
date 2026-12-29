@@ -110,6 +110,8 @@ export function input(sheet, refs, path, address, check, format) {
 }
 
 export const at = (refs, path) => `'${refs[path].sheet}'!${abs(refs[path].cell)}`;
+// Pounds per dollar has been well inside this range for decades. A rate outside it is most likely upside down.
+export const goodRate = (cell) => `IF(ISNUMBER(${cell}),IF(AND(${cell}>=0.4,${cell}<=1),1,0),0)`;
 const listOf = (range, error) => ({ type: 'list', formulae: [range], error });
 
 export function longDate(date) {
@@ -215,6 +217,8 @@ const CREDIT_ROWS = [
   ['head', 'Credits taken off: head of household', 'The same rule applies.'],
 ];
 
+const RATE_NOTE = 'Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.';
+
 export function buildStart(book, refs, data) {
   const sheet = addSheet(book, 'Start here', [58, 30, 68], 'Tax and FBAR planner');
   put(sheet, 'A3', 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue is the planner’s answer.');
@@ -237,7 +241,12 @@ export function buildStart(book, refs, data) {
   sheet.getRow(7).height = 52;
   ask(8, 'state', `State you lived in on 31 December {year}`, listOf(data.table.range('Name'), 'Choose a state from the list.'), 'Choose from the list. DC is listed as District of Columbia.');
   ask(9, 'children', 'Number of children you can claim as dependents', 'count', 'Used for tax credits and state amounts. Leave blank if none. If you have any, answer the credit questions further down too.');
-  ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', `Use the IRS yearly average for {year}. It comes out after the year ends. Until then, use the latest Treasury rate, then come back and change it. The IRS general rule is the rate when you were paid, so ask a preparer about large one-off amounts.`, '0.0000');
+  ask(10, 'rate', 'Pounds per US dollar, for example 0.76', 'rate', '', '0.0000');
+  const rate = at(refs, 'rate');
+  const upsideDown = `"This looks like dollars per pound. Type "&ROUND(1/${rate},4)&" instead."`;
+  const wrongRate = `IF(ISNUMBER(${rate}),IF(AND(${rate}>1,${rate}<=2.5),${upsideDown},"The planner cannot use this rate. Type pounds per US dollar, for example 0.76."),"The planner cannot use this rate. Type a number, for example 0.76.")`;
+  formula(sheet, 'C10', `IF(${rate}="",${withYear(RATE_NOTE)},IF(${goodRate(rate)}=1,${withYear(RATE_NOTE)},${wrongRate}))`, undefined, { color: { argb: COLORS.muted } });
+  sheet.getRow(10).height = 67;
   link(sheet, 'B11', 'IRS list of rate sources', 'https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates');
   link(sheet, 'A11', 'US Treasury converter: latest rate', 'https://fiscaldata.treasury.gov/currency-exchange-rates-converter/');
   link(sheet, 'C11', 'IRS yearly average exchange rates', 'https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates');
@@ -313,7 +322,9 @@ export function buildIncome(book, refs) {
       const r = first + i;
       put(sheet, `A${r}`, label);
       for (const [key, col] of Object.entries(INCOME_COLUMNS)) input(sheet, refs, `people.${who}.${name}.${key}`, `${col}${r}`, 'amount', key === 'us' ? '$#,##0.00' : POUNDS);
-      formula(sheet, `G${r}`, `IF(ISNUMBER(${at(refs, 'rate')}),IF(${at(refs, 'rate')}>0,(SUM(B${r})+SUM(D${r}))/${at(refs, 'rate')}+SUM(F${r}),""),"")`, MONEY);
+      const rate = at(refs, 'rate');
+      const pounds = `SUM(B${r})+SUM(D${r})`;
+      formula(sheet, `G${r}`, `IF(${rate}="","",IF(${goodRate(rate)}=1,(${pounds})/${rate}+SUM(F${r}),IF(${pounds}>0,"Check the rate",SUM(F${r}))))`, MONEY);
       put(sheet, `H${r}`, note, { color: { argb: COLORS.muted } });
     });
     const last = first + ROWS.length - 1;
@@ -447,7 +458,7 @@ export function buildRoutes(book, refs, data, where) {
     // More children in a credit question than in all, or childcare costs with no child.
     ...['childrenWithSsn', 'careChildren'].map((p) => `IF(SUM(${start(p)})>SUM(${start('children')}),1,0)`),
     `IF(AND(SUM(${start('careCosts')})>0,SUM(${start('careChildren')})=0),1,0)`,
-    `IF(ISNUMBER(${start('rate')}),IF(OR(${start('rate')}<0.4,${start('rate')}>1),1,0),0)`,
+    `IF(ISNUMBER(${start('rate')}),1-${goodRate(start('rate'))},0)`,
     `IF(${start('taxYear')}="",0,IF(ISNUMBER(MATCH(${start('taxYear')}+0,${data.years},0)),0,1))`,
     `IF(${start('state')}="",0,IF(ISNUMBER(MATCH(${start('state')},${table.range('Name')},0)),0,1))`,
     ...PEOPLE.map((who) => `COUNTIF(${where[who].all},"<0")`),
