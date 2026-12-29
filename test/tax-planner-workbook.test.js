@@ -596,3 +596,18 @@ test('every document says what to save, how long to keep it, and where that come
   assert.match(text, /earlier visits, print your I-94 travel history/);
   assert.match(text, /until you start getting Social Security benefits/i); // Publication 17
 });
+
+test('the planner explains who can be paid a refunded child credit', () => {
+  const text = words().join('\n');
+  assert.match(text, /US citizen, US national or “qualified alien”, such as a green card holder, on the day you file/);
+  assert.match(text, /Schedule 3-A/);
+  const links = [];
+  planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => links.push(c.value?.hyperlink || '')));
+  assert.ok(links.some((url) => url.includes('/2026-26208/'))); // the final rule, 91 FR 85190
+});
+
+test('About links Excel1040 for people who prepare their own return', () => {
+  const links = [];
+  planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => links.push(c.value?.hyperlink)));
+  assert.ok(links.includes('https://sites.google.com/view/incometaxspreadsheet/home'));
+});

@@ -22,6 +22,7 @@ Erin asked for the common credits on 29 December 2026, so that parents do not th
 - **Counted:** child tax credit with its refundable part, credit for other dependents, and the childcare credit on a joint return. The order is the one on Schedule 3 and Schedule 8812: UK tax, childcare, child tax credit.
 - **Pointed to:** the earned income tax credit. It depends on facts the planner does not ask for, such as where the children lived and whether both spouses have a Social Security number.
 - **Lower than it could be:** with three or more children, Part II-B of Schedule 8812 can give a larger refund. Childcare for a spouse who is a student or disabled is not counted.
+- **Refunded part:** 91 FR 85190 (23 December 2026) limits it to US citizens, US nationals and qualified aliens, for tax years ending on or after that date. One spouse is enough on a joint return. It changes no figure here, because the main group has a citizen or green card holder on the return. Schedule 3-A was still a draft on 29 December 2026: swap the link when the final form is out.
 - **For 2027:** the child tax credit figures come from Rev. Proc. 2026-35. The phase-outs and childcare figures are fixed in law. Check them against the 2027 forms when they come out.
 
 ## The Documents tab
@@ -33,6 +34,12 @@ Erin asked on 29 December 2026 for a checklist of what to prepare, how to save i
 - **FBAR:** the IRS counts five years from the due date. The planner counts from the October extension, which is stricter.
 - **Move date:** someone who enters on an immigrant visa gets no I-94 for that entry ([USCIS, Form I-94](https://www.uscis.gov/forms/all-forms/form-i-94-arrivaldeparture-record-information-for-completing-uscis-forms)). The row asks for the stamped visa, and for I-94 history only for earlier visits.
 - Publications 17, 501, 503, 514 and 519 were the editions for 2025 returns when checked.
+
+## Questions first, then Excel1040
+
+Erin's direction, 29 December 2026: the page answers the first questions in plain language, before the spreadsheet. Excel1040, a free third-party Form 1040 spreadsheet, is linked after that for people who prepare their own return. Link to its home page, not to a file.
+
+On that date its 2026 tax brackets, child tax credit, childcare credit and earned income credit limits matched the planner's. That is a cross-check, not a source. I did not compare the standard deductions.
 
 ## The yearly update
 

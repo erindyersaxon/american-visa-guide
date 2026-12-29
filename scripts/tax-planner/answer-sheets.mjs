@@ -230,6 +230,10 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   head('What the estimate leaves out');
   LEFT_OUT.forEach((text) => say(`• ${text}`));
 
+  head('When you are ready for the full return');
+  say('This planner does not fill in a return. If you prepare your own, Excel1040 is a free spreadsheet that follows the federal forms line by line. It expects you to know what to enter. I have no connection to it.');
+  source('Excel1040, by Glenn Reeves', 'https://sites.google.com/view/incometaxspreadsheet/home');
+
   head('More on the site');
   source('Tax after you move', `${SITE}/life/tax`);
   source('Get a new copy', `${SITE}/tools/tax-planner`);

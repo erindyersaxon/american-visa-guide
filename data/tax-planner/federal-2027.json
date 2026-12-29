@@ -2,6 +2,8 @@
   "taxYear": 2027,
   "asOf": "2026-12-29",
   "sources": [
+    { "title": "Treasury and IRS final rule, 23 December 2026: who can receive the refunded part of a credit", "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" },
+    { "title": "IRS, draft Schedule 3-A for 2026: Federal Public Benefit", "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" },
     { "title": "IRS, Child tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit" },
     { "title": "IRS, Schedule 8812 for 2026: child tax credit and credit for other dependents", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf" },
     { "title": "IRS, Form 2441 for 2026: child and dependent care expenses", "url": "https://www.irs.gov/pub/irs-pdf/f2441.pdf" },

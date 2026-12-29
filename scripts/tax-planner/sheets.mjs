@@ -591,6 +591,7 @@ export function buildRoutes(book, refs, data, where) {
     'State figures for separate returns and head of household use the state’s single rates.',
     'In the year of the move, the new arrival gets no state deduction on a separate return.',
     'Child tax credit: it comes off after the credit for UK tax. Part of what is left can come back as a refund. With three or more children, another IRS method can give a larger refund.',
+    'To be paid that refund, you or your spouse on a joint return must be a US citizen, US national or “qualified alien”, such as a green card holder, on the day you file. The IRS has drafted a new form for this, Schedule 3-A.',
     'Childcare credit: on a joint return only, up to the lower of your two wages. It cannot be refunded.',
   ].forEach((text, i) => { put(sheet, `A${35 + i}`, `• ${text}`); sheet.mergeCells(`A${35 + i}:G${35 + i}`); });
   return { cells, row };

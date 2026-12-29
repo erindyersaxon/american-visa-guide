@@ -58,3 +58,13 @@ test('the master workbook gains exactly one planner task', async () => {
   const found = JSON.stringify(loadStages(PUBLIC)).match(/in the tax planner/gi) || [];
   assert.equal(found.length, 1);
 });
+
+test('the page answers the first questions before it describes the spreadsheet, then links Excel1040', () => {
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public/tools/tax-planner.html'), 'utf8');
+  const at = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(at('questions') > 0 && at('questions') < at('tabs'), 'questions come first');
+  const answers = html.slice(at('questions'), at('tabs'));
+  assert.ok((answers.match(/<h3/g) || []).length >= 6);
+  assert.ok(at('full-return') > at('left-out'), 'the full return comes after what the planner leaves out');
+  assert.match(html.slice(at('full-return')), /https:\/\/sites\.google\.com\/view\/incometaxspreadsheet\/home/);
+});
