@@ -51,7 +51,7 @@
     "caption": "Family immigrant visas issued worldwide in February",
     "label": "Official: State Department",
     "source": "Monthly immigrant visa issuances. February 2026 was the latest month published when I last checked.",
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-30",
     "alt": "Family immigrant visas issued in February. Nationals of the 75 pause countries: {pause25} in 2025 and {pause26} in 2026. Everyone else: {other25} in 2025 and {other26} in 2026.",
     "pause": [16663, 372],
     "other": [24600, 21849]
