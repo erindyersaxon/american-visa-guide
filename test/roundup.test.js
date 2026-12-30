@@ -253,7 +253,7 @@ test('the guide section says how it grew, with dated figures', () => {
   assert.match(t, /add formulas\. They estimated when [^.]*\(IL\) drops [^.]*passports/);
   const stat = (n) => Number(s.match(new RegExp(`data-stat="${n}">([\\d,]+)<`))[1].replace(',', ''));
   // From the live tracker (/api/data) on 30 December 2026.
-  assert.equal(stat('members'), 302);
+  assert.equal(stat('members'), 303);
   assert.ok(text(read('public/data/methodology.html')).includes(`${stat('moved')} of the `));
   // Both keep growing, so the dated figures may fall behind but never run ahead.
   assert.ok(stat('pages') > 0 && stat('pages') <= (read('public/sitemap.xml').match(/<loc>/g) || []).length);
@@ -278,7 +278,7 @@ test('the escalation comparison matches the escalations page and claims no time 
   // The fair match is the USCIS part of the range, not filing to interview.
   const uscis = text(read('public/data/how-long.html')).match(/I-130 \(USCIS\) about 13 months (\d+–\d+) months/)[1];
   assert.ok(t.includes(`${uscis} months`), uscis);
-  for (const v of ['29 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
+  for (const v of ['30 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
   // The link to the detail comes straight after the table, before the cautions.
   const link = plan.indexOf('<a href="/data/escalations">I-130 escalations and outcomes</a>');
   assert.ok(link > plan.indexOf('</table>') && link < plan.indexOf('Only approvals are here'));

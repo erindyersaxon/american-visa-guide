@@ -1,4 +1,4 @@
-import { normalizeFields, dropFutureMilestones, flattenListAnswers } from './_lib/submit-fields.js'
+import { escapeLike, normalizeFields, dropFutureMilestones, flattenListAnswers } from './_lib/submit-fields.js'
 import { hasValidSecret } from './_lib/submit-auth.js'
 
 export default async function handler(req, res) {
@@ -47,11 +47,16 @@ export default async function handler(req, res) {
   if (username) {
     cleaned.username_raw = username.toLowerCase()
     const checkRes = await fetch(
-      `${supabaseUrl}/rest/v1/form_responses?username_raw=ilike.${encodeURIComponent(cleaned.username_raw)}&select=id`,
+      `${supabaseUrl}/rest/v1/form_responses?username_raw=ilike.${encodeURIComponent(escapeLike(cleaned.username_raw))}&select=id,username_raw`,
       { headers: baseHeaders }
     )
-    const existing = await checkRes.json()
-    if (existing && existing.length > 0) {
+    // ILIKE only narrows the search: PostgREST reads "*" as a wildcard and it
+    // can't be escaped, so keep the row whose name is the same, whatever the case.
+    const found = await checkRes.json()
+    const existing = Array.isArray(found)
+      ? found.filter(r => r.username_raw?.toLowerCase() === cleaned.username_raw)
+      : []
+    if (existing.length > 0) {
       const existingId = existing[0].id
       const updatePayload = Object.fromEntries(
         Object.entries(cleaned).filter(([_, v]) => v !== null && v !== undefined)
