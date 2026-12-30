@@ -21,7 +21,7 @@ test('amounts read the way the site writes them', async () => {
 });
 
 test('a total is worked out from its parts', async () => {
-  const { feeValues } = await values();
+  const { feeValues, money } = await values();
   const v = feeValues({
     'fee.a': { label: 'A fee', amount: 325, currency: 'USD' },
     'fee.b': { label: 'B fee', amount: 1120, currency: 'USD' },
@@ -29,7 +29,9 @@ test('a total is worked out from its parts', async () => {
   });
   assert.deepEqual(v.get('fee.total'), { text: '$1,445', label: 'total' });
   assert.throws(() => feeValues({ 'fee.total': { label: 'total', sum: ['fee.x'] } }), /fee\.x/);
-  assert.equal(feeValues(facts()).get('fee.london.total').text, '$680');
+  const f = facts(), parts = ['fee.nvc.visa', 'fee.nvc.support', 'fee.uscis.immigrant'];
+  assert.deepEqual(f['fee.london.total'].sum, parts);
+  assert.equal(feeValues(f).get('fee.london.total').text, money(parts.reduce((n, p) => n + f[p].amount, 0), 'USD'));
 });
 
 test('every stored fee has a label, an official link and a checked date', () => {
