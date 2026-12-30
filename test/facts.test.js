@@ -145,7 +145,7 @@ test('one run updates each page that uses the figure and no other', async () => 
     'public/guide/x.html': page({ body: old }),
     'public/guide/x/y.html': page({ body: 'No figure, $325' }),
     'public/review.html': page({ body: '<span data-fact-review="fee.a">about $325</span> <i data-fact-review="fee.p">x</i>' }),
-    'public/news/z.html': old, 'public/corrections.html': old, 'public/js/news.js': old,
+    'public/news/z.html': old, 'public/about/corrections.html': old, 'public/js/news.js': old,
     'public/sitemap.xml': map,
   };
   const s = site(files);
@@ -205,4 +205,54 @@ test('several changes on one page read as one sentence', async () => {
   const c = (label, from, to) => ({ label, from, to });
   assert.equal(feeSentence([c('A fee', '$1', '$2'), c('B fee', '$3', '$4'), c('total', '$4', '$6')]),
     'update: the A fee is now $2 (was $1), the B fee is now $4 (was $3) and the total is now $6 (was $4).');
+});
+
+// Amounts that look like a stored fee and are something else.
+const EXCEPTIONS = [
+  { page: 'life/visiting-the-uk.html', text: '<strong>$120</strong> for a 5-year membership', why: 'the NEXUS fee' },
+  { page: 'guide/medical.html', text: 'DNA Test (Child)</td><td>£70', why: 'another clinic price' },
+  { page: 'guide/medical.html', text: 'Meningococcal MCV</td><td>£70', why: 'another clinic price' },
+  { page: 'guide/medical.html', text: 'members paid £430 to £495', why: 'what members paid' },
+  { page: 'tools/checklist-medical.html', text: 'Cost £430. "Despite', why: 'what a member paid' },
+  { page: 'tools/relationship-evidence/example.html', text: '£450 toward the rent', why: 'a made-up example' },
+  { page: 'public-charge/statement.html', text: '$120 per month at the expected co-pay', why: 'a sample answer' },
+];
+
+test('every page shows the stored fees', async () => {
+  const { run } = await fill();
+  const { feeValues } = await values();
+  const r = await run({ root: ROOT, today: '2026-12-30', values: feeValues(facts()), check: true });
+  assert.deepEqual(r.changed, [], 'Run npm run facts');
+});
+
+test('every stored fee is marked somewhere, and never in a page history', async () => {
+  const { sourceFiles } = await fill();
+  const used = new Set();
+  for (const f of sourceFiles(ROOT)) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    for (const m of text.matchAll(/data-fact=\\?"([^"\\]+)/g)) used.add(m[1]);
+    for (const [h] of text.matchAll(/<details class="page-history[\s\S]*?<\/details>/g)) assert.doesNotMatch(h, /data-fact/, f);
+  }
+  assert.deepEqual(Object.keys(facts()).filter((n) => !used.has(n)), []);
+});
+
+test('no stored fee is typed without a mark', async () => {
+  const { sourceFiles } = await fill();
+  const { feeValues } = await values();
+  const amounts = [...new Set([...feeValues(facts()).values()].map((v) => v.text))];
+  const typed = new RegExp(`(?:${amounts.map((a) => a.replace('$', '\\$')).join('|')})(?!\\d|[,.]\\d)`, 'g');
+  const missed = [], unused = new Set(EXCEPTIONS);
+  for (const f of sourceFiles(ROOT)) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/&pound;/g, '£')
+      .replace(/<details class="page-history[\s\S]*?<\/details>/g, '')
+      .replace(/<!-- contents box[\s\S]*?<!-- \/contents box -->/g, '')
+      .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, '');
+    for (const m of text.matchAll(typed)) {
+      const line = text.slice(text.lastIndexOf('\n', m.index) + 1, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1);
+      const ok = EXCEPTIONS.find((e) => `public/${e.page}` === f && line.includes(e.text) && e.text.includes(m[0]));
+      if (ok) unused.delete(ok); else missed.push(`${f}: ${text.slice(Math.max(0, m.index - 60), m.index + 40).replace(/\s+/g, ' ')}`);
+    }
+  }
+  assert.deepEqual(missed, [], 'Mark each figure with data-fact, or add it to EXCEPTIONS with a reason');
+  assert.deepEqual([...unused], [], 'These exceptions are no longer needed');
 });

@@ -65,7 +65,7 @@ export function feeSentence(changes) {
 }
 
 // News and corrections say what was true on their day.
-const SKIP = /^public\/(news\/|news\.html$|corrections\.html$|js\/news\.js$|pagefind\/|downloads\/)/;
+const SKIP = /^public\/(news\/|news\.html$|about\/corrections\.html$|js\/news\.js$|pagefind\/|downloads\/)/;
 
 export function sourceFiles(root) {
   const all = readdirSync(join(root, 'public'), { recursive: true }).map((f) => `public/${f.replaceAll('\\', '/')}`);

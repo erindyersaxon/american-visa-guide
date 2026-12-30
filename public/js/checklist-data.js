@@ -1759,7 +1759,7 @@ var AVG_DOCS = {
    "need": {
     "move": "yes"
    },
-   "note": "The receipt for the $235 USCIS Immigrant Fee. USCIS does not make your green card until it is paid. See <a href=\"/guide/after-interview\">Stage 7</a>.",
+   "note": "The receipt for the <span data-fact=\"fee.uscis.immigrant\">$235</span> USCIS Immigrant Fee. USCIS does not make your green card until it is paid. See <a href=\"/guide/after-interview\">Stage 7</a>.",
    "items": []
   },
   {
