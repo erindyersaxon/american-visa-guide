@@ -127,9 +127,9 @@
 <footer class="avg-footer" role="contentinfo">
   <div class="avg-footer__container">
     <div class="avg-footer__note">
-      <p class="avg-footer__note-hd"><strong>Disclaimer</strong></p>
-      <p>American Visa Guide is an independent guide by Erin, informed by applicants. It is not affiliated with the US Embassy London, the US Department of State or USCIS. The official source is <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a>.</p>
-      <p>The information provided on this website is for general educational and informational purposes only and does not constitute legal advice. Immigration policies, fees, and USCIS processing times change frequently and may not reflect the most current developments. Reading this content does not create an attorney-client relationship... because I am not an attorney. You should consult a qualified immigration attorney or <a href="https://www.justice.gov/eoir/recognition-accreditation-roster-reports" target="_blank" rel="noopener noreferrer">accredited representative</a> regarding your specific immigration situation before taking action. You can find an immigration attorney through the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a>.</p>
+      <p class="avg-footer__note-hd"><strong>Not legal advice</strong></p>
+      <p>I'm Erin, and I'm not a lawyer. This is an independent guide, informed by members who have been through it. It is not affiliated with the US Embassy London, the US Department of State or USCIS.</p>
+      <p>Everything here is general information. Rules, fees and wait times change, so check the official source, <a href="https://travel.state.gov/content/travel/en/us-visas/immigrate.html" rel="noopener">travel.state.gov</a>, before you act. If your case is complicated, talk to an immigration lawyer, through the <a href="https://www.aila.org/" target="_blank" rel="noopener noreferrer">American Immigration Lawyers Association (AILA)</a>, or an <a href="https://www.justice.gov/eoir/recognition-accreditation-roster-reports" target="_blank" rel="noopener noreferrer">accredited representative</a>.</p>
     </div>
     <div class="avg-footer__cols">
       <div>

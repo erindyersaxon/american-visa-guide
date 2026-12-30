@@ -7,7 +7,7 @@
 //   marker, so they are skipped). Breadcrumbs, live notices, contents boxes
 //   and the section fold-out are left out so results show page content.
 // - news items, from the list in news.js: one record each,
-//   linking to its month page.
+//   linking to its month page and weighted to rank below the guide.
 // - glossary terms, which glossary.js draws in the browser: one record each,
 //   linking to that term's anchor on /glossary (Pagefind keeps one record
 //   per URL, so each term needs its own).
@@ -63,17 +63,21 @@ if (errors.length) fail(errors.join('\n'));
 const dir = await index.addDirectory({ path: site });
 if (dir.errors.length) fail(dir.errors.join('\n'));
 
+const NEWS_WEIGHT = 0.2; // 1 is normal
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 const news = readNews();
 const { pageOf: newsPageOf } = loadNews(fs.readFileSync(path.join(site, 'js/news.js'), 'utf8'));
 for (const item of news) {
   const points = (item.points || []).map((p) => `${p.label ? p.label + ': ' : ''}${p.text}`);
   // Links are written [label](address); search needs only the label.
-  const content = [item.title, item.note || '', ...points].join('\n').replace(/\[([^\]]+)\]\([^)\s]*\)/g, '$1');
-  const r = await index.addCustomRecord({
+  const plain = (s) => esc(s.replace(/\[([^\]]+)\]\([^)\s]*\)/g, '$1'));
+  const body = [item.note || '', ...points].filter(Boolean).map((s) => `<p>${plain(s)}</p>`).join('');
+  // Written as a page, not a custom record, because only a page can carry a
+  // weight: news ranks below the guide pages that say what to do.
+  const r = await index.addHTMLFile({
     url: `/news/${newsPageOf(item)}#${item.id}`,
-    content,
-    language: 'en',
-    meta: { title: item.title, section: 'News' },
+    content: `<html lang="en"><body><main data-pagefind-body data-pagefind-weight="${NEWS_WEIGHT}" data-pagefind-meta="section:News"><p data-pagefind-meta="headline">${plain(item.title)}</p>${body}</main></body></html>`,
   });
   if (r.errors.length) fail(r.errors.join('\n'));
 }
