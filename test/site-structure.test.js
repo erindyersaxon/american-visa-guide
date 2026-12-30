@@ -55,3 +55,12 @@ test('motion stops for readers who ask, and anchors clear the sticky nav', () =>
   assert.match(css, /html \{\s*scroll-padding-top:/);
   assert.match(css, /@media \(forced-colors: active\)/);
 });
+
+test('every page links the browser tab icon once', () => {
+  const pub = path.join(ROOT, 'public');
+  for (const f of fs.readdirSync(pub, { recursive: true }).filter((n) => n.endsWith('.html') && !n.startsWith('pagefind'))) {
+    const icons = fs.readFileSync(path.join(pub, f), 'utf8').match(/<link rel="icon"[^>]*>/g) || [];
+    assert.equal(icons.length, 1, f);
+    assert.match(icons[0], /href="\/favicon\.svg\?v=\w+"/, f);
+  }
+});

@@ -27,6 +27,12 @@ The navy header with the chevron mark felt bland. THE GUIDE banner
 
 Erin picked B on the desktop homepage and A everywhere else, and kept "American Visa".
 
+## Browser tab icon
+
+Erin picked A on 30 December 2026: the banner's red and blue sparkles on a white tile
+(`public/favicon.svg`), replacing the chevrons. The others were a navy tile, a red tile and no
+tile. The banner's third, smallest sparkle is left out because it is a speck at 16px.
+
 ## Build notes
 
 - Real text and inline SVG, not the PNG, so it stays sharp and readable on phones.
