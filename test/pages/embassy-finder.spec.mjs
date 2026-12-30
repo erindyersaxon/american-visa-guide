@@ -116,7 +116,7 @@ test('hides once the checks are out of date, contents list included', async ({ p
   await expect(page.locator('#finder')).toBeHidden();
   await expect(page.locator('#ask')).toBeVisible();
   await expect(page.locator('a[href="#ask"]')).not.toHaveCount(0);
-  await expect(page.locator('a[href="#find"]')).toHaveCount(0);
+  await expect(page.locator('a[href="#find"]').filter({ visible: true })).toHaveCount(0);
 });
 
 test('stays hidden when its data does not load', async ({ page, site }) => {

@@ -54,3 +54,26 @@ test('the page holds room for the "In this section" box until it arrives', () =>
     if (html.includes('js/section-nav.js')) assert.match(html, /<body[^>]*has-snav[\s\S]*class="avg-crumbs"/, f);
   }
 });
+
+test('the page holds room for the closed "Terms on this page" box until it arrives', () => {
+  const css = read('css/section-nav.css');
+  const [, margin] = read('js/glossary.js').match(/\n    \.glossary \{ margin:([^;]+);/);
+  const room = css.match(/\[data-glossary\]:not\(\[data-glossary="all"\]\):empty \{([^}]*)\}/)[1];
+  assert.ok(room.includes(`margin: ${margin};`), 'same margins as the box');
+  assert.match(room, /height: 52px;/);
+  for (const f of pages) {
+    const html = read(f);
+    if (html.includes('<div data-glossary>')) assert.ok(html.includes('<div data-glossary></div>') && html.includes('/css/section-nav.css?v='), f);
+  }
+});
+
+test('every photo has its size in the page, so the text does not drop when it arrives', () => {
+  const bad = [];
+  for (const f of pages) {
+    for (const [tag] of read(f).matchAll(/<img\b[^>]*>/g)) {
+      const sized = /\swidth="\d+"/.test(tag) && /\sheight="\d+"/.test(tag);
+      if (!sized && !/\btu-h-\d+px\b/.test(tag)) bad.push(`${f}: ${tag.slice(0, 80)}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});

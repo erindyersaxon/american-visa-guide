@@ -188,6 +188,14 @@ body.has-snav .avg-crumbs + .avg-partof:not(:has(+ .snav-fold))::after {
   body.has-snav.has-snav { --snav-fold-room: 0px; }
 }
 
+/* The same for the closed "Terms on this page" box that glossary.js adds:
+   its height, and the margins it has in glossary.js. */
+[data-glossary]:not([data-glossary="all"]):empty { height: 52px; margin: 1.25rem 0 1.75rem; }
+
+@media (scripting: none) {
+  [data-glossary]:not([data-glossary="all"]):empty { display: none; }
+}
+
 /* Narrower screens: "In this section" fold-out under the breadcrumb */
 .snav-fold {
   margin: 0 0 1.5rem;

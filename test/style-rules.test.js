@@ -81,6 +81,8 @@ const FOLD_KINDS = [
   ['template', (a) => /id="template-[a-z]+"/.test(a)],
   ['worked example', (a) => /id="(?:london-account|timeline)"/.test(a)],
   ['figures as a table', (a, s) => /class="od-details"/.test(a) || /^Show /.test(s)],
+  // Written by scripts/fill-contents.mjs; section-nav.js folds a list of more than 8
+  ['contents box', (a, s) => /^On this page \(\d+\)$/.test(s)],
   ['method note', (a, s) => s === 'How I calculated these figures'],
 ];
 test('(f) folds outside tools are sources, history, templates, examples, tables or method notes', () => {
