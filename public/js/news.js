@@ -43,11 +43,12 @@
                means for a family visa applicant at London
 
    WHERE A STORY SHOWS
-     /news            the ten newest, in full (RECENT below)
+     /news            the ten newest (RECENT below): headline and note, with a
+                      link to the full story when it has points or sources
      /news/2026-12    every story from that month. This is a story's
                       permanent address: /news/2026-12#<item id>
      /news/earlier    every story from before August 2026 (EARLY below)
-     /                the newest two headlines, linking to /news#<item id>
+     /                the newest two headlines, linking to the full story
    scripts/news/fill.mjs writes them all, and makes the page for a new month
    the first time a story needs it. In notes and points, link to a story as
    /news#<item id>: the list turns it into the permanent address. An old
@@ -2179,7 +2180,8 @@
     return item ? `/news/${pageOf(item)}#${item.id}` : href;
   }
 
-  function itemNode(item, compact) {
+  // compact: headline only. brief: headline and note, then a link to the rest.
+  function itemNode(item, compact, brief) {
     const type = TYPES[item.type] || TYPES.press;
     // The id lets other pages link to one item: /news#<id>.
     // tags: other source types that also cover this item, e.g. ["press"]
@@ -2198,9 +2200,9 @@
 
     const title = el('p', { class: 'news-title' });
     if (compact) {
-      // Headline only: link to the full entry on /news, where the summary,
-      // points and source threads are.
-      title.append(el('a', { href: '/news#' + item.id }, item.title));
+      // Headline only: link to the full entry on its month page, where the
+      // note, points and source threads are.
+      title.append(el('a', { href: permanent('/news#' + item.id) }, item.title));
       li.append(meta, title);
       return li;
     }
@@ -2214,6 +2216,16 @@
 
     li.append(meta, title);
     if (item.note) li.append(appendText(el('p', { class: 'news-note' }), item.note));
+
+    if (brief) {
+      if ((item.points || []).length || (item.sources || []).length) {
+        const p = el('p', { class: 'news-full' });
+        // The name starts with the visible words, so a voice command finds it
+        p.append(el('a', { href: permanent('/news#' + item.id), 'aria-label': `Read the full story: ${item.title}` }, 'Read the full story'));
+        li.append(p);
+      }
+      return li;
+    }
 
     // Weekly roundup: one point per topic, then the threads it draws on.
     if (Array.isArray(item.points) && item.points.length) {
@@ -2270,7 +2282,7 @@
       const sec = el('section', { class: 'news-month', id: 'month-' + m.key, 'aria-labelledby': 'month-' + m.key + '-hd' });
       sec.append(el('h2', { class: 'news-month-hd', id: 'month-' + m.key + '-hd' }, monthLabel(m.key)));
       const ul = el('ul', { class: 'news-list' });
-      m.items.forEach(i => ul.append(itemNode(i, false)));
+      m.items.forEach(i => ul.append(itemNode(i, false, !slug)));
       sec.append(ul);
       body.append(sec);
     });

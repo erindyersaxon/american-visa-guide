@@ -27,8 +27,19 @@ test('/news has the newest ten, the homepage the newest two', () => {
   const ten = newestFirst().slice(0, 10).map((i) => i.id);
   assert.deepEqual(idsIn(news), ten);
   for (const id of ten) assert.ok(news.includes(`href="#${id}"`), `${id} is in the date list`);
-  const home = [...read('public/index.html').matchAll(/href="\/news#([^"]+)"/g)].map((m) => m[1]);
+  const home = [...read('public/index.html').matchAll(/href="\/news\/[\w-]+#([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(home, ten.slice(0, 2));
+});
+
+test('/news shows the note, and links to the full story when there is more', () => {
+  const news = read('public/news.html');
+  assert.doesNotMatch(news, /class="news-(points|sources)"/);
+  for (const i of newestFirst().slice(0, 10)) {
+    const li = news.slice(news.indexOf(` id="${i.id}"`)).split('</li>')[0];
+    assert.equal(li.includes('class="news-note"'), !!i.note, `${i.id}: note`);
+    const more = !!(i.points?.length || i.sources?.length);
+    assert.equal(li.includes(`href="/news/${pageOf(i)}#${i.id}" aria-label="Read the full story: `), more, `${i.id}: full story`);
+  }
 });
 
 test('every item is on its month page, and no month page is stale', async () => {
@@ -71,9 +82,7 @@ test('links to a story use its permanent address', () => {
   for (const f of walk(pub)) {
     const rel = path.relative(pub, f);
     const html = fs.readFileSync(f, 'utf8');
-    if (rel !== 'index.html') {
-      for (const [, id] of html.matchAll(/["']\/news#([\w-]+)/g)) assert.ok(!where.has(id), `${rel}: link to /news/${where.get(id)}#${id}`);
-    }
+    for (const [, id] of html.matchAll(/["']\/news#([\w-]+)/g)) assert.ok(!where.has(id), `${rel}: link to /news/${where.get(id)}#${id}`);
     for (const [, page, id] of html.matchAll(/["']\/news\/([\w-]+)#([\w-]+)/g)) assert.equal(page, where.get(id), `${rel}: ${id}`);
   }
 });

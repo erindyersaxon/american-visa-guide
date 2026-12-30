@@ -24,6 +24,8 @@
 .news-points li { margin:0 0 0.35rem; }
 .news-sources { margin:0.5rem 0 0; font-size:14px; color:#334155; line-height:1.55; }
 .news-sources a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
+.news-full { margin:0.5rem 0 0; }
+.news-full a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 .news-empty { color:#334155; }
 .news-more { margin:1rem 0 0; }
 .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
