@@ -175,11 +175,12 @@ export function monthPages(news, js) {
 // One sitemap entry for each month page, after the entry for /news.
 export function fillSitemap(xml, months) {
   const rest = xml.replace(/ *<url>\s*<loc>[^<]*\/news\/[^<]*<\/loc>[\s\S]*?<\/url>\n/g, '');
-  const rx = new RegExp(`( *<url>\\s*<loc>${SITE}/news</loc>[\\s\\S]*?</url>\\n)`);
-  if (!rx.test(rest)) throw new Error('The sitemap has no entry for /news');
+  const at = rest.indexOf(`<loc>${SITE}/news</loc>`);
+  if (at < 0) throw new Error('The sitemap has no entry for /news');
+  const end = rest.indexOf('</url>\n', at) + '</url>\n'.length;
   const entries = months.map(({ name, updated }) =>
     `  <url>\n    <loc>${SITE}/${name.replace('.html', '')}</loc>\n    <lastmod>${updated}</lastmod>\n  </url>\n`).join('');
-  return rest.replace(rx, (m) => m + entries);
+  return rest.slice(0, end) + entries + rest.slice(end);
 }
 
 export function writePages() {
