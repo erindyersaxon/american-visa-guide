@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <rect width="24" height="24" rx="5" fill="#f8fafc"/>
-  <path d="M4 5 h5.5 L13.5 12 L9.5 19 H4 L8 12 Z" fill="#bf3b3b"/>
-  <path d="M11 5 h5.5 L20.5 12 L16.5 19 H11 L15 12 Z" fill="#2e4a7d"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Two sparkles from THE GUIDE banner. Design note: docs/superpowers/specs/2026-12-30-banner-header-design.md -->
+  <rect x=".5" y=".5" width="31" height="31" rx="7" fill="#fff" stroke="#c7cfda"/>
+  <path fill="#991b1b" d="M18.5 6C22.988 13.512 22.988 13.512 30.5 18C22.988 22.488 22.988 22.488 18.5 30C14.012 22.488 14.012 22.488 6.5 18C14.012 13.512 14.012 13.512 18.5 6Z"/>
+  <path fill="#2e4a7d" d="M7.5 2C9.557 5.443 9.557 5.443 13 7.5C9.557 9.557 9.557 9.557 7.5 13C5.443 9.557 5.443 9.557 2 7.5C5.443 5.443 5.443 5.443 7.5 2Z"/>
 </svg>
