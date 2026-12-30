@@ -108,7 +108,9 @@ test('the page and the spreadsheet both say this is not tax advice and suggest a
   const html = page();
   const top = html.slice(html.indexOf('class="disclaimer"'), html.indexOf('id="questions"'));
   assert.match(ADVICE, /not tax advice.*not a tax professional.*at least their first year/);
-  for (const sentence of ADVICE.split(/(?<=\.) /)) assert.ok(top.replace(/<[^>]+>/g, '').includes(sentence), sentence);
+  const [notice, suggestion] = ADVICE.split(/(?<=\.) /);
+  const link = 'professional tax preparation';
+  assert.ok(top.includes(`<strong>${notice}</strong> ${suggestion.replace(link, `<a href="#tax-preparation">${link}</a>`)}`));
 });
 
 test('the planner page lists the same tax firms and tools as Tax after you move', () => {
