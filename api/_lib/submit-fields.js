@@ -71,3 +71,6 @@ export function normalizeFields(row) {
   }
   return out
 }
+
+// Escape LIKE wildcards, so "sam_1" can't match "samx1".
+export const escapeLike = value => String(value).replace(/[\\%_]/g, '\\$&')
