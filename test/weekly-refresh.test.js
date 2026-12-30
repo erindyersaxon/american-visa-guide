@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const snap = (f) => JSON.parse(read(f).match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
 const WAITS = 'public/data/wait-times.html', LETTERS = 'public/data/interview-letters.html';
 const INTERVIEWS = 'public/data/interviews.html', DASHBOARD = 'public/data/dashboard.html';
-const plain = (s) => s.replace(/<[^>]*>/g, '').replace(/&#8217;|&rsquo;/g, '’');
+const plain = (s) => s.split(/<[^>]*>/).join('').replace(/&#8217;|&rsquo;/g, '’');
 
 // The figures the pages hold now, as one payload on a later day.
 function payload(change = () => {}, days = 7) {

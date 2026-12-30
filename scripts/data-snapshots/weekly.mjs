@@ -23,7 +23,7 @@ const LETTER = 'DQ to interview letter';
 const BIG_MOVE = 10; // days a median can move before the pull request is a draft
 
 const MARK = /(<span data-member="([^"]+)">)([^<]*)(<\/span>)/g;
-const words = (html) => html.replace(/<[^>]*>/g, '').replace(/&#8217;|&rsquo;/g, '’').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const words = (html) => html.split(/<[^>]*>/).join('').replace(/&#8217;|&rsquo;/g, '’').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const oldestWaiting = (data) => (data.awaiting_il || []).toSorted((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
 const days = (from, to) => Math.round((Date.parse(to) - Date.parse(from)) / 864e5);
 const people = (n) => (n == null ? '' : String(n));
