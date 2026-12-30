@@ -16,9 +16,8 @@
 .home-sec-hd a, .home-sec-hd a:visited { font-size: var(--text-meta); color: var(--color-ink); }
 :root body #main-content .home-sec-lead { margin: 0 0 20px; }
 
-/* Top: the small wordmark (the-guide-banner.css), headline and search */
+/* Top: headline and search, under the banner (the-guide-banner.css) */
 .home-hero { padding-top: 24px; }
-.home-hero .tg-banner { width: 400px; max-width: 100%; margin: 0 0 20px; padding: 0; border: 0; }
 :root body #main-content .home-hero__title { margin: 0 0 12px; }
 .home-search { max-width: 640px; margin-top: 24px; }
 .home-search__label { display: block; margin: 0 0 8px; font-weight: 700; }
@@ -28,8 +27,6 @@
 .home-search__row button { flex: none; padding: 0 20px; border: 0; cursor: pointer; background: var(--color-ink); color: var(--color-card); font: 700 18px/1 var(--font-body); }
 .home-search__row :is(input, button):focus-visible { outline: 3px solid var(--color-focus, var(--color-brand-blue)); outline-offset: 4px; }
 :root body #main-content .home-hero__lede { max-width: 640px; margin: 20px 0 0; }
-
-.home-hero .tg-title { justify-content: flex-start; }
 
 /* One list: the reader's situation, then the stage it belongs to. On a wide
    screen it reads down the first column, then the second. */

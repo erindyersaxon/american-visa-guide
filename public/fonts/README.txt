@@ -8,7 +8,7 @@ an arrow and "R>" into a logo, which broke citations such as 212(a)(4). The
 liga lookup now keeps only fi and fl. Rethink Sans declares no Reserved Font
 Name, so the modified files keep the family name. test/fonts.test.js checks it.
 
-nothing-you-could-do-banner.woff2: Nothing You Could Do by Kimberly Geswein
+nothing-you-could-do-wordmark.woff2: Nothing You Could Do by Kimberly Geswein
 (OFL-nothing-you-could-do.txt), from Google Fonts, subset to the letters of
-"American Visa" for the homepage banner. The license declares no Reserved
-Font Name.
+"American Visa" and "Erin's" (curly apostrophe) for the header and the
+homepage banner. The license declares no Reserved Font Name.

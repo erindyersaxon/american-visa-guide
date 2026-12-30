@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<html lang="en-US" class="has-masthead">
 <head>
   <meta charset="UTF-8">
   <script>
@@ -34,10 +34,10 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup">
-  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202h">
-  <link rel="stylesheet" href="/css/home.css?v=20261229short">
-  <script src="/js/nav.js?v=20261230roundup" defer></script>
+  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup2">
+  <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261230banner">
+  <link rel="stylesheet" href="/css/home.css?v=20261230banner">
+  <script src="/js/nav.js?v=20261230roundup2" defer></script>
 
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
 <link rel="stylesheet" href="/css/news.css?v=20261229months">
@@ -46,6 +46,18 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
+  <!-- Desktop only: phones have the small wordmark in the header -->
+  <header class="tg-banner">
+    <div class="wordmark" role="img" aria-label="Erin’s American Visa Guide">
+      <svg class="wm-sparkles" viewBox="26 8 174 160" aria-hidden="true" focusable="false"><path class="a" d="M132 32C157.4 74.6 157.4 74.6 200 100C157.4 125.4 157.4 125.4 132 168C106.6 125.4 106.6 125.4 64 100C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8C64.5 25.5 64.5 25.5 82 36C64.5 46.5 64.5 46.5 54 64C43.5 46.5 43.5 46.5 26 36C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135C53.6 144.4 53.6 144.4 63 150C53.6 155.6 53.6 155.6 48 165C42.4 155.6 42.4 155.6 33 150C42.4 144.4 42.4 144.4 48 135Z"/></svg>
+      <span class="tg-owner" aria-hidden="true">Erin’s</span>
+      <span aria-hidden="true">The</span> <span class="wm-caret" aria-hidden="true"><svg viewBox="0 0 20 28" preserveAspectRatio="none" focusable="false"><polyline points="1,27 10,1 19,27"/></svg><span class="wm-note">American Visa</span></span> <span class="wm-last" aria-hidden="true">Guide</span>
+      <svg class="wm-sparkles wm-sparkles--right" viewBox="26 8 174 160" aria-hidden="true" focusable="false"><path class="a" d="M132 32C157.4 74.6 157.4 74.6 200 100C157.4 125.4 157.4 125.4 132 168C106.6 125.4 106.6 125.4 64 100C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8C64.5 25.5 64.5 25.5 82 36C64.5 46.5 64.5 46.5 54 64C43.5 46.5 43.5 46.5 26 36C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135C53.6 144.4 53.6 144.4 63 150C53.6 155.6 53.6 155.6 48 165C42.4 155.6 42.4 155.6 33 150C42.4 144.4 42.4 144.4 48 135Z"/></svg>
+    </div>
+    <div class="tg-route" aria-hidden="true">London<span class="route-line"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i></i></span>USA</div>
+    <p class="tg-credit">Powered by members in London</p>
+  </header>
+
   <div id="nav-placeholder"></div>
 
   <main data-pagefind-body id="main-content">
@@ -53,14 +65,6 @@
     <!-- HERO -->
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-wrap">
-          <div class="tg-banner">
-            <div class="tg-title" role="img" aria-label="The American Visa Guide">
-              <svg class="tg-sparkles" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
-              <span class="tg-word" aria-hidden="true">The</span><span class="tg-caret" aria-hidden="true"><svg viewBox="0 0 20 28" preserveAspectRatio="none"><polyline points="1,1 10,27 19,1"/></svg><span class="tg-note">American Visa</span></span><span class="tg-word" aria-hidden="true">Guide</span>
-              <svg class="tg-sparkles tg-sparkles--right" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="a" d="M132 32 C157.4 74.6 157.4 74.6 200 100 C157.4 125.4 157.4 125.4 132 168 C106.6 125.4 106.6 125.4 64 100 C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8 C64.5 25.5 64.5 25.5 82 36 C64.5 46.5 64.5 46.5 54 64 C43.5 46.5 43.5 46.5 26 36 C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135 C53.6 144.4 53.6 144.4 63 150 C53.6 155.6 53.6 155.6 48 165 C42.4 155.6 42.4 155.6 33 150 C42.4 144.4 42.4 144.4 48 135Z"/></svg>
-            </div>
-          </div>
-
             <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
             <p class="page-dates">Last reviewed <time datetime="2026-12-22">22 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-30">30 December 2026</time> <span aria-hidden="true">·</span> General information, not legal advice</p>
             <p class="home-hero__lede">Spouse, parent, child and other family visas through US Embassy London. Not in London? <a href="/guide/other-embassies">Find your embassy</a>.</p>
@@ -179,6 +183,7 @@
     <div class="home-wrap home-sec">
       <details class="page-history article-reviewed" id="page-history">
         <summary>Page history</summary>
+        <p class="text-small text-muted">30 December 2026, layout: THE GUIDE banner is now the header on every page. No facts or figures changed.</p>
         <p class="text-small text-muted">Later on 29 December 2026, layout: a shorter page. Your situation and the nine stages are now one list, with a line for the medical. The weekly community counts and the section descriptions are gone. No wait times changed.</p>
         <p class="text-small text-muted">29 December 2026: the member count is now more than 300. It was more than 250.</p>
         <p class="text-small text-muted">26 December 2026, later: the invitation to the reader survey is gone, because the survey is closed.</p>

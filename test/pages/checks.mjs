@@ -157,7 +157,7 @@ export function textSizes() {
   const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
     const el = node.parentElement;
-    if (!node.data.trim() || el.closest('svg, .tg-title, sup, script, style, noscript, template, option') || !visible(el)) continue;
+    if (!node.data.trim() || el.closest('svg, sup, script, style, noscript, template, option') || !visible(el)) continue;
     const size = parseFloat(getComputedStyle(el).fontSize);
     if (SIZES.some((s) => Math.abs(s - size) < 0.1)) continue;
     const key = where(el) + size;

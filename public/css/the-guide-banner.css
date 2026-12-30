@@ -1,167 +1,61 @@
 /* ==========================================================================
-   THE GUIDE banner (home page hero, replaces the visible headline)
-   Built in HTML/CSS rather than an image so it scales and stays readable on
-   phones. Source design: design-assets/the-guide/ (PNG + philosophy.md).
-   Type: Source Serif 4 (the wordmark face) for THE GUIDE, Atkinson
-   Hyperlegible Mono for the route, Rethink Sans for the credit. The
-   handwritten note is a self-hosted subset (/fonts/nothing-you-could-do-banner).
+   THE GUIDE banner: the masthead on the desktop homepage. Phones and every
+   other page have the small wordmark in the header instead. The wordmark and
+   the route line are shared with the header and styled in nav.css.
+   Source design: design-assets/the-guide/ (PNG and philosophy.md). Decisions:
+   docs/superpowers/specs/2026-12-30-banner-header-design.md
    ========================================================================== */
 
-@font-face {
-  font-family: 'Nothing You Could Do';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url('/fonts/nothing-you-could-do-banner.woff2') format('woff2');
+.tg-banner { display: none; }
+
+@media screen and (min-width: 901px) {
+  .tg-banner {
+    --nav-text-strong: var(--color-ink);
+    --nav-wm-red: var(--color-mark);
+    --nav-wm-blue: var(--color-brand-blue);
+    display: block;
+    padding: 26px 24px 16px;
+    text-align: center;
+    background: var(--color-paper);
+  }
 }
 
-.tg-banner {
-  --tg-ink:   var(--color-ink);
-  --tg-slate: var(--color-border-strong);
-  --tg-hair:  var(--color-border-mid);
-  --tg-red:   var(--color-mark, var(--color-mark));
-  --tg-blue:  var(--color-brand-blue);
+.tg-banner .wordmark { --wm-size: 58px; --wm-note: 21px; --wm-room: 24px; }
+.tg-banner .wm-sparkles--right { margin: 0 0 0 0.3em; transform: scaleX(-1); }
+.tg-banner .wm-sparkles--right .a { fill: var(--nav-wm-blue); }
+.tg-banner .wm-sparkles--right .b { fill: var(--nav-wm-red); }
 
-  container-type: inline-size;
-  border: 1px solid var(--tg-hair);
-  padding: clamp(22px, 5cqi, 44px) clamp(14px, 4cqi, 40px) clamp(18px, 4cqi, 32px);
-  max-width: 920px;
-  margin-bottom: var(--space-8, 32px);
-  text-align: center;
-  background: var(--color-paper);
-}
-
-/* ---- Wordmark row: sparkles · THE ∧ GUIDE · sparkles ---- */
-.tg-title {
-  /* The whole row is ~10em wide, so 10cqi fills the frame. */
-  font-size: clamp(26px, 9.8cqi, 84px);
-  font-family: var(--font-wordmark);
-  font-weight: 700;
-  font-variation-settings: 'opsz' 60;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--tg-ink);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  /* room above the caps for the handwritten note */
-  padding-top: max(0.42em, 22px);
-}
-
-/* guard against site-wide `h1 span` / `h1 em` styling */
-.tg-title .tg-word { flex: none; display: inline-block; color: var(--tg-ink); font-style: normal; font-weight: 700; }
-/* the last letter's tracking would push the row off-centre */
-.tg-word:last-of-type { margin-right: -0.08em; }
-
-.tg-sparkles {
-  flex: none;
-  width: 1.2em;
-  height: 1.2em;
-  margin: 0 0.36em;
-}
-.tg-sparkles--right { transform: scaleX(-1); }
-.tg-sparkles .a { fill: var(--tg-red); }
-.tg-sparkles .b { fill: var(--tg-blue); }
-.tg-sparkles--right .a { fill: var(--tg-blue); }
-.tg-sparkles--right .b { fill: var(--tg-red); }
-
-/* ---- Editor's caret, with the insertion written above ---- */
-.tg-title .tg-caret {
-  position: relative;
-  display: inline-block;
-  flex: none;               /* never let a tight row squash the caret */
-  width: 0.34em;
-  height: 1em;
-  color: var(--tg-red);
-  font-style: normal;
-}
-.tg-caret svg {
-  position: absolute;
-  left: 50%;
-  top: -0.06em;             /* arms start just above the cap line, point dips into the gap */
-  width: 0.24em;
-  height: 0.34em;
-  transform: translateX(-50%);
-  overflow: visible;
-}
-.tg-caret polyline {
-  fill: none;
-  stroke: var(--tg-red);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-.tg-title .tg-note {
-  position: absolute;
-  left: 50%;
-  bottom: 100%;
-  margin-bottom: 0.5em;
-  transform: translateX(-50%) rotate(-4deg);
-  transform-origin: center bottom;
+.tg-owner {
+  margin-right: 0.3em;
   font-family: 'Nothing You Could Do', 'Bradley Hand', cursive;
-  font-size: max(0.27em, 14px);
-  font-style: normal;
+  font-size: 40px;
+  font-weight: 400;
   letter-spacing: 0.02em;
   text-transform: none;
-  line-height: 1;
-  white-space: nowrap;
-  color: var(--tg-red);
+  transform: rotate(-5deg);
+  color: var(--nav-wm-red);
 }
 
-/* ---- Route: London to USA, ten stage ticks ---- */
 .tg-route {
   display: flex;
   align-items: center;
   gap: 12px;
-  max-width: 840px;
-  margin: clamp(26px, 6cqi, 54px) auto 0;
+  max-width: 760px;
+  margin: 16px auto 0;
   font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.22em;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--tg-ink);
+  color: var(--nav-text-strong);
 }
-.tg-route-line {
-  position: relative;
-  flex: 1;
-  height: 18px;
-  /* the line itself */
-  background: linear-gradient(var(--tg-ink), var(--tg-ink)) center / 100% 1px no-repeat;
-}
-/* ten ticks: 10 items with space-evenly give 11 equal intervals */
-.tg-route-line {
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-}
-.tg-route-line b {
-  width: 1px;
-  height: 10px;
-  background: var(--tg-ink);
-}
-.tg-route-line i {
-  position: absolute;
-  top: 50%;
-  width: 9px;
-  height: 9px;
-  margin-top: -4.5px;
-  border-radius: 50%;
-}
-.tg-route-line i:first-child { left: -4.5px; background: var(--tg-red); }
-.tg-route-line i:last-child  { right: -4.5px; background: var(--tg-blue); }
+.tg-route .route-line { flex: 1; }
 
-/* ---- Maker's mark ---- */
-.tg-credit {
+.tg-banner .tg-credit {
+  max-width: none;
   margin: 14px 0 0;
   font-family: var(--font-body);
-  font-size: clamp(15px, 2cqi, 17px);
-  color: var(--tg-slate);
+  font-size: 17px;
   line-height: 1.3;
-}
-
-@media (max-width: 480px) {
-  .tg-route { gap: 8px; font-size: 10px; letter-spacing: 0.16em; }
+  color: var(--color-ink-soft);
 }

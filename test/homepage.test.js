@@ -79,3 +79,17 @@ test('the search box sits under the banner and searches the whole site', () => {
     assert.ok(fs.existsSync(path.join(ROOT, 'public', href.slice(1) + '.html')), `${href} exists`);
   }
 });
+
+test('the full banner opens the homepage only, and the route has a mark for each stage', () => {
+  assert.match(html, /<html[^>]*class="has-masthead"/);
+  const banner = html.match(/<header class="tg-banner">([\s\S]*?)<\/header>/)[1];
+  assert.match(banner, /role="img" aria-label="Erin’s American Visa Guide"/);
+  const nav = fs.readFileSync(path.join(ROOT, 'public/js/nav.js'), 'utf8');
+  for (const markup of [banner, nav]) {
+    const route = markup.match(/class="route-line[^>]*>(.*?)<\/span>/)[1];
+    assert.equal(route.match(/<b>/g).length, 9);
+  }
+  const others = fs.readdirSync(path.join(ROOT, 'public'), { recursive: true })
+    .filter((f) => f.endsWith('.html') && f !== 'index.html');
+  for (const f of others) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'public', f), 'utf8'), /has-masthead/, f);
+});

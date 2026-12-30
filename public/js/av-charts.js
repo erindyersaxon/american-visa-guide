@@ -520,13 +520,27 @@ AV.oldestWaiting = (awaiting, asOf) => {
   const days = (d) => Math.round((AV.day(asOf) - AV.day(d)) / 864e5);
   return {lo: days(m.newest_dq), hi: days(m.oldest_dq), n: +m.members_waiting, from: m.oldest_dq, to: m.newest_dq};
 };
+// The date day counts run to. The dashboard loads live data, but counts to the
+// date of the saved figures (data-count-to on <main>, written by
+// scripts/data-snapshots/refresh.mjs), so it gives the same days as the wait
+// times and interview letters pages. A chart whose data holds a later date
+// than that counts to the data's own date instead.
+AV.countDate = (stamp, asOf, dates = []) =>
+  !stamp || !asOf || asOf < stamp || dates.some(d => d && String(d).slice(0, 10) > stamp) ? asOf : stamp;
+AV.countTo = (dates) => AV.countDate((document.querySelector('main[data-count-to]') || {dataset: {}}).dataset.countTo, AV.dataAsOf, dates);
+// The same for the longest wait, which reads only the earliest DQ month.
+AV.longestWait = (a) => {
+  if (a.status !== 'ok') return null;
+  const w = AV.oldestWaiting(a.data, AV.dataAsOf);
+  return w && AV.oldestWaiting(a.data, AV.countTo([w.to]));
+};
 AV.fMonth = d3.utcFormat('%B');
 dash.draw('nvc-pace', (el) => {
   const nvc = AV.nvcNow(el), e = dash.data('end_to_end'), p = dash.data('phases'), a = dash.data('awaiting_il');
   if (e.status === 'loading' || p.status === 'loading' || a.status === 'loading') return;
   const m = e.status === 'ok' && e.data[0];
   if (!nvc || !m || p.status !== 'ok') { el.textContent = ''; return; }
-  const wait = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null;
+  const wait = AV.longestWait(a);
   const total = AV.nvcPace(m.median_days, p.data, nvc, wait);
   // Just the figure: the footnote under the chart says how it is built.
   el.textContent = `${wait ? 'at least' : 'about'} ${total} days`;
@@ -547,7 +561,7 @@ dash.draw('steps', (el) => {
     .filter(d => d.median_days != null).sort((a, b) => a.step - b.step);
   const rows = all.filter(d => !d.sub), subs = all.filter(d => d.sub);
   const nvc = AV.nvcNow(el);
-  const aw = dash.data('awaiting_il'), wait = aw.status === 'ok' ? AV.oldestWaiting(aw.data, AV.dataAsOf) : null;
+  const aw = dash.data('awaiting_il'), wait = AV.longestWait(aw);
   for (const d of rows) {
     d.name = STEP_NAMES[d.step] || d.label;
     d.formal = d.label;
@@ -743,8 +757,9 @@ dash.draw('il-front', (el) => {
   const front = k.status === 'ok' && (k.data.find(r => r.metric === 'latest_dq_with_il') || {}).value;
   const last = s.status === 'ok' && s.data[0] && s.data[0].last_drop;
   if (!front || !last || !AV.dataAsOf) { el.textContent = ''; return; }
-  const w = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null, f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
-  el.textContent = `As of ${f(AV.dataAsOf)}, the last interview letter (IL) drop in these charts was on ${f(last)}, for cases DQ\u2019d up to ${f(front)}.`
+  const first = a.status === 'ok' ? AV.oldestWaiting(a.data, AV.dataAsOf) : null, asOf = AV.countTo([last, front, first && first.to]);
+  const w = first && AV.oldestWaiting(a.data, asOf), f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
+  el.textContent = `As of ${f(asOf)}, the last interview letter (IL) drop in these charts was on ${f(last)}, for cases DQ\u2019d up to ${f(front)}.`
     + (last < DEC_DROP ? ` London sent another drop on ${f(DEC_DROP)}, but no regular-queue member has logged it.` : '')
     + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have waited up to ${w.hi} days with no letter logged.` : '');
 });
@@ -758,7 +773,7 @@ dash.draw('dq-wait-bars', (el) => {
   const r = AV.ready(el, ['dq_quarters', 'awaiting_il']); if (!r) return;
   const [qs, waiting] = r;
   if (!qs.length || !AV.dataAsOf) { el.textContent = 'No quarter has enough members yet.'; return; }
-  const now = AV.day(AV.dataAsOf), days = s => Math.round((now - AV.day(s)) / 864e5);
+  const now = AV.day(AV.countTo(waiting.map(m => m.newest_dq))), days = s => Math.round((now - AV.day(s)) / 864e5);
   const rows = qs.slice().sort((a, b) => a.quarter_start.localeCompare(b.quarter_start)).map(q => {
     const start = q.quarter_start.slice(0, 7), end = d3.utcFormat('%Y-%m')(d3.utcMonth.offset(AV.day(q.quarter_start), 2));
     const w = waiting.filter(m => m.dq_month >= start && m.dq_month <= end);

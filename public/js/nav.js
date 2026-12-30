@@ -26,20 +26,16 @@
 
   /* Top nav: five sections plus one call to action. Labels follow
      docs/site-labels.md. About, Glossary, Privacy and Support live in the
-     footer; the brand mark is the home link. */
+     footer; the wordmark is the home link. */
   const NAV_HTML = `
 <nav class="site-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-container">
 
-    <a href="/" class="nav-brand" aria-label="American Visa Guide: home">
-      <span class="nav-brand-mark" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24">
-          <rect width="24" height="24" rx="5" fill="#f8fafc"/>
-          <path d="M4 5 h5.5 L13.5 12 L9.5 19 H4 L8 12 Z" fill="#bf3b3b"/>
-          <path d="M11 5 h5.5 L20.5 12 L16.5 19 H11 L15 12 Z" fill="#2e4a7d"/>
-        </svg>
+    <a href="/" class="nav-brand" aria-label="The American Visa Guide: home">
+      <span class="wordmark" aria-hidden="true">
+        <svg class="wm-sparkles" viewBox="26 8 174 160" aria-hidden="true" focusable="false"><path class="a" d="M132 32C157.4 74.6 157.4 74.6 200 100C157.4 125.4 157.4 125.4 132 168C106.6 125.4 106.6 125.4 64 100C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8C64.5 25.5 64.5 25.5 82 36C64.5 46.5 64.5 46.5 54 64C43.5 46.5 43.5 46.5 26 36C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135C53.6 144.4 53.6 144.4 63 150C53.6 155.6 53.6 155.6 48 165C42.4 155.6 42.4 155.6 33 150C42.4 144.4 42.4 144.4 48 135Z"/></svg>
+        <span>The</span> <span class="wm-caret"><svg viewBox="0 0 20 28" preserveAspectRatio="none" focusable="false"><polyline points="1,27 10,1 19,27"/></svg><span class="wm-note">American Visa</span></span> <span class="wm-last">Guide</span>
       </span>
-      <span class="nav-brand-text">American <span>Visa</span> Guide</span>
     </a>
 
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
@@ -122,6 +118,7 @@
         </a>
       </li>
     </ul>
+    <span class="route-line nav-route" aria-hidden="true"><i></i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><i></i></span>
   </div>
 </nav>`;
 
@@ -203,6 +200,7 @@
     }
 
     mountBanner(nav);
+    watchMasthead(nav);
     markActive(nav);
     wireToggle(nav);
     wireGroup(nav);
@@ -218,6 +216,16 @@
     const tpl = document.createElement('template');
     tpl.innerHTML = BANNER_HTML.trim();
     nav.parentNode.insertBefore(tpl.content.firstElementChild, nav);
+  }
+
+  /* The desktop homepage opens with the full banner (.tg-banner). The small
+     wordmark joins the menu bar once that banner has scrolled away. */
+  function watchMasthead(nav) {
+    const masthead = document.querySelector('.tg-banner');
+    if (!masthead || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (entries) {
+      nav.classList.toggle('site-nav--under-masthead', entries[entries.length - 1].isIntersecting);
+    }).observe(masthead);
   }
 
   function mountFooter() {

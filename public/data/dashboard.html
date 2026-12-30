@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="/css/data-section.css?v=20261229still">
   <link rel="stylesheet" href="/css/av-charts.css?v=20261227color">
   <link rel="stylesheet" href="/css/dashboard.css?v=20261227color">
-  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup">
-  <script src="/js/nav.js?v=20261230roundup" defer></script>
+  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup2">
+  <script src="/js/nav.js?v=20261230roundup2" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261229still">
@@ -35,7 +35,7 @@
 
   <div id="nav-placeholder"></div>
 
-  <main data-pagefind-body id="main-content">
+  <main data-pagefind-body id="main-content" data-count-to="2026-12-30">
 
     <section class="hero-section dsx-hero" aria-labelledby="page-title">
       <div class="container">
@@ -134,7 +134,7 @@
         <p class="av-muted">Each bar is the median wait for members DQ&#8217;d in that quarter, and the pale band is the middle half of them. Striped bars are members still waiting, with the days they have waited so far.<sup><a href="#letters-fn-1">1</a></sup></p>
         <div class="av-chart dash-skeleton" data-draw="dq-wait-bars" data-source="dq_quarters awaiting_il"></div>
         <ol class="av-footnotes">
-          <li id="letters-fn-1">Member-reported, counted to the date of the data. A quarter gets a median once a regular drop has reached its last day. Until then only the quickest members have letters, so its bar shows the members still waiting instead. <span data-draw="dq-wait-rest" data-source="dq_quarters awaiting_il"></span> A missing letter doesn&#8217;t prove a member is still waiting.</li>
+          <li id="letters-fn-1">Member-reported, counted to <time data-count-date datetime="2026-12-30">30 December 2026</time>, the date of the saved figures on the <a href="/data/interview-letters">interview letters page</a>. A quarter gets a median once a regular drop has reached its last day. Until then only the quickest members have letters, so its bar shows the members still waiting instead. <span data-draw="dq-wait-rest" data-source="dq_quarters awaiting_il"></span> A missing letter doesn&#8217;t prove a member is still waiting.</li>
           <li id="letters-fn-2">Overall, members DQ&#8217;d <span data-draw="phase-window" data-source="phases">–</span> waited a median of <strong data-draw="cell" data-source="phases" data-field="median_days" data-where="label=DQ to interview letter" data-fmt="days" data-unavailable="Unavailable">–</strong> for a letter (<span data-draw="cell" data-source="phases" data-field="n" data-where="label=DQ to interview letter" data-fmt="int" data-unavailable="Unavailable">–</span> members; middle half <span data-draw="cell" data-source="phases" data-field="p25_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">–</span> to <span data-draw="cell" data-source="phases" data-field="p75_days" data-where="label=DQ to interview letter" data-unavailable="Unavailable">–</span> days). Another <span data-draw="cell" data-source="phases" data-field="unaccounted" data-where="label=DQ to interview letter" data-fmt="int" data-unavailable="Unavailable">–</span> in that window have no letter or later step logged. I don&#8217;t know if they are still waiting.</li>
           <li id="letters-fn-3"><span data-draw="letter-margin" data-source="letter_margin">Loading…</span> Before you plan around it, see <a href="/data/wait-times#letter-margin">how past figures did</a>. These figures are in flux until members log letters from a newer drop. London sent a drop on 7 December 2026, but no tracker member from its regular queue has logged a letter from it, so it isn&#8217;t counted here. Calculated <time data-dashboard-date>–</time>. <a href="/data/methodology">Methodology</a>.</li>
         </ol>
@@ -378,6 +378,7 @@
 
 <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">Later on 30 December 2026, update: days with no letter logged, and the &ldquo;Now, at today&rsquo;s pace&rdquo; total, now count to the date of the saved figures on the wait times and interview letters pages. Before, this page counted to the day you opened it, so its totals moved ahead of theirs. No figures changed today.</p>
   <p class="text-small text-muted">Later on 30 December 2026, data update: the note under the steps chart now says members DQ&rsquo;d in June 2026 have no letter logged after 209 days, as of 30 December 2026 (was 201, as of 22 December).</p>
   <p class="text-small text-muted">Later on 30 December 2026, data update: NVC is now reviewing documents submitted on 10 October, from its 28 December 2026 update (was 8 October on 21 December). It is 14 days behind on creating cases (was 7).</p>
   <p class="text-small text-muted">30 December 2026, data update: the I-130 escalation charts now include two more spouse approvals that members posted, 190 since August 2026 (was 188).</p>
@@ -445,7 +446,7 @@
 
   <script src="/js/main.js?v=20261202a"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
-  <script src="/js/av-charts.js?v=20261227color" defer></script>
+  <script src="/js/av-charts.js?v=20261230count" defer></script>
 <script src="/js/glossary.js?v=20261225ap" defer></script>
 </body>
 </html>
