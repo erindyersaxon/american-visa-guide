@@ -63,6 +63,8 @@ Summary and the page give the estimated tax rule from Publication 505. `lastEsti
 
 Erin's list, 29 December 2026. Check it each January. The limits on volunteer returns come from Publication 4012 (Rev. 10-2026): the interest page puts a return out of scope if an FBAR is required, and the scope chart leaves out dual-status returns. Income limits are not quoted, because they change each year and two IRS pages disagreed that day. `apps.irs.gov/app/vita` is training for volunteers, so the page links the site locator.
 
+The "Tax preparation" list is on the page, the About tab and `life/tax.html`. Change all three together; a test compares the links. `ADVICE` in `sheets.mjs` holds Erin's notice that this is not tax advice.
+
 ## The yearly update
 
 1. **October or November:** the IRS publishes next year's figures. Add `federal-YYYY.json`, with the credits. The bracket test compares totals with the ones the IRS prints.

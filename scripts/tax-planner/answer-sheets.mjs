@@ -1,7 +1,7 @@
 /* The Accounts, Summary and About tabs. Layout helpers and the tax tabs are in
    sheets.mjs; the account rules are the ones in model.mjs. */
 import { MESSAGES } from './model.mjs';
-import { addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, PROBLEMS, longDate, quote, goodRate } from './sheets.mjs';
+import { ADVICE, addSheet, put, formula, link, heading, tableHead, input, at, OWNERS, LEFT_OUT, PROBLEMS, longDate, quote, goodRate } from './sheets.mjs';
 
 const SITE = 'https://www.americanvisaguide.com';
 const MUTED = { color: { argb: 'FF5A5A5A' } };
@@ -216,7 +216,8 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   const head = (text) => { row += 1; heading(sheet, `A${row++}`, text); };
   const source = (text, url) => link(sheet, `A${row++}`, text, url);
   say(`For tax years ${federal.map((f) => f.taxYear).join(' and ')}. Made by American Visa Guide on ${longDate(generatedAt)}. Federal figures checked ${longDate(federal.at(-1).asOf)}.`);
-  say('This planner is for planning. It is not tax advice, and it does not prepare a return. Ask a tax preparer who knows both the US and the UK before you file.');
+  say(ADVICE, { bold: true });
+  say('This planner is for planning, and it does not prepare a return. Ask a tax preparer who knows both the US and the UK before you file.');
   say('Your figures stay in your own copy of this file. American Visa Guide never sees them.');
 
   head('How to use it');
@@ -253,6 +254,18 @@ export function buildAbout(book, { federal, states, generatedAt }) {
   head('When you are ready for the full return');
   say('This planner does not fill in a return. If you prepare your own, Excel1040 is a free spreadsheet that follows the federal forms line by line. It expects you to know what to enter. I have no connection to it.');
   source('Excel1040, by Glenn Reeves', 'https://sites.google.com/view/incometaxspreadsheet/home');
+
+  head('Tax preparation: UK to US transition');
+  say('Many UK-based US tax preparers do not support clients after relocation. Register with an expat specialist early, before your first US filing year, and expect higher costs for that first year.');
+  say('To prepare for that first meeting, fill in this planner. It gives a rough estimate for each way you can file, and lists the accounts to report.');
+  say('Professional services:');
+  source('Greenback Expat Tax Services', 'https://www.greenbacktaxservices.com/');
+  source('Universal Tax Professionals', 'https://universaltaxprofessionals.com/');
+  source('Bright!Tax', 'https://brighttax.com/');
+  say('Self-preparation tools:');
+  source('MyExpatTaxes', 'https://www.myexpattaxes.com/');
+  source('ExpatFile', 'https://expatfile.tax/');
+  say('Nobody pays me to list these.');
 
   head('Where to get help');
   say('Volunteers prepare simple returns for free. They cannot do your return if you must file an FBAR, or if it is a dual-status return. In those cases, look for a paid preparer who knows US and UK tax.');

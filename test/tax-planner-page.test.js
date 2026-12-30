@@ -100,3 +100,23 @@ test('the page explains why it needs exchange rates and where to find both', () 
   const answer = page().slice(start, page().indexOf('<h3', start));
   for (const url of ['yearly-average-currency-exchange-rates', 'currency-exchange-rates-converter', 'p5569.pdf', 'instructions/i8938']) assert.ok(answer.includes(url), url);
 });
+
+const FIRMS = ['https://www.greenbacktaxservices.com/', 'https://universaltaxprofessionals.com/', 'https://brighttax.com/', 'https://www.myexpattaxes.com/', 'https://expatfile.tax/'];
+
+test('the page and the spreadsheet both say this is not tax advice and suggest a professional for the first year', async () => {
+  const { ADVICE } = await import('../scripts/tax-planner/sheets.mjs');
+  const html = page();
+  const top = html.slice(html.indexOf('class="disclaimer"'), html.indexOf('id="questions"'));
+  assert.match(ADVICE, /not tax advice.*not a tax professional.*at least their first year/);
+  for (const sentence of ADVICE.split(/(?<=\.) /)) assert.ok(top.replace(/<[^>]+>/g, '').includes(sentence), sentence);
+});
+
+test('the planner page lists the same tax firms and tools as Tax after you move', () => {
+  const html = page();
+  const section = html.slice(html.indexOf('id="tax-preparation"'), html.indexOf('id="help"'));
+  assert.match(section, /do not support clients after relocation/);
+  for (const url of FIRMS) {
+    assert.ok(section.includes(`href="${url}"`), url);
+    assert.ok(read('public/life/tax.html').includes(`href="${url}"`), url);
+  }
+});
