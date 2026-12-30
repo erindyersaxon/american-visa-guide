@@ -62,7 +62,9 @@ export function withBox(html, drawn) {
 // the box in the page it no longer does, so write the same ids in.
 export function withIds(html, box) {
   const missing = [...box.matchAll(/href="#(sec-[^"]+)"/g)].map((m) => m[1]).filter((id) => !html.includes(` id="${id}"`));
-  const slug = (text) => 'sec-' + text.replace(/<[^>]*>/g, '').replace(/&[#\w]+;/g, ' ').replace(/['\u2019]/g, ' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+  // The text between a heading's tags
+  const words = (inner) => [...inner.matchAll(/(?:^|>)([^<]*)/g)].map((m) => m[1]).join('');
+  const slug = (text) => 'sec-' + words(text).replace(/&[#\w]+;/g, ' ').replace(/['\u2019]/g, ' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
   return html.replace(/<(h[23])\b([^>]*)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, text) => {
     const at = / id="/.test(attrs) ? -1 : missing.indexOf(slug(text));
     return at < 0 ? all : `<${tag} id="${missing.splice(at, 1)[0]}"${attrs}>${text}</${tag}>`;
