@@ -49,6 +49,8 @@
     "main",
     "d-form",
     "d-interview",
+    "d-interview-hint",
+    "d-interview-error",
     "d-medical",
     "d-passport",
     "d-acro",

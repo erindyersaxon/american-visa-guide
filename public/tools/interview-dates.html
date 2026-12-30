@@ -4,7 +4,7 @@
 <!-- data-no-trackers: consent.js never loads Clarity or Ko-fi here, because visitors type personal or case details into this page -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/js/consent.js?v=20261202d" defer></script>
+<script src="/js/consent.js?v=20261229short" defer></script>
   <meta name="description" content="Enter your US Embassy London interview date and get every deadline in one place: public charge statement due date, medical validity and the date you must enter the US by, passport and ACRO validity, tax year, and the 221(g) one-year deadline.">
   <title>Interview date checker | American Visa Guide</title>
   <link rel="canonical" href="https://www.americanvisaguide.com/tools/interview-dates">
@@ -19,7 +19,7 @@
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
-  <link rel="stylesheet" href="/css/tools.css?v=20261210t7b">
+  <link rel="stylesheet" href="/css/tools.css?v=20261229align">
   <link rel="stylesheet" href="/css/nav.css?v=20261226steady">
   <script src="/js/nav.js?v=20261226survey" defer></script>
   <link rel="stylesheet" href="/css/section-nav.css?v=20261226steady">
@@ -38,16 +38,17 @@
 
   <header class="article-header">
   <h1>Interview <span>date checker</span></h1>
-  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+  <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-29">29 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
   <p class="article-lead">Enter the dates you have. The checker works out when your public charge statement is due, the last day you can enter the US, and whether anything expires first. Only the interview date is needed; add the rest for a fuller check.</p>
   </header>
 
   <form class="tool" id="d-form" data-clarity-mask="True" autocomplete="off">
-    <div class="field-row">
+    <div class="field-row field-row--aligned">
       <div class="field">
         <label for="d-interview">Interview date</label>
-        <input type="date" id="d-interview">
-        <span class="hint">First, rescheduled or re-interview date.</span>
+        <input type="date" id="d-interview" aria-describedby="d-interview-hint d-interview-error">
+        <span class="hint" id="d-interview-hint">First, rescheduled or re-interview date.</span>
+        <span class="field-error" id="d-interview-error" hidden>Enter your interview date, or the date on your 221(g) sheet.</span>
       </div>
       <div class="field">
         <label for="d-medical">Date of your medical exam</label>
@@ -86,7 +87,7 @@
     <p class="hint text-muted">Your dates stay on this device. Nothing is sent anywhere.</p>
   </form>
 
-  <h2 id="results-title">Your dates</h2>
+  <h2 id="results-title" tabindex="-1">Your dates</h2>
   <ul class="results" id="d-results" data-clarity-mask="True" aria-live="polite" aria-labelledby="results-title"></ul>
 
   <h2 id="medical">How the 6-month medical window works</h2>
@@ -121,6 +122,7 @@
 
   <details class="page-history article-reviewed no-print" id="page-history">
     <summary>Page history</summary>
+    <p class="text-small text-muted">29 December 2026, fix: &ldquo;Check my dates&rdquo; now asks for your interview date if it is missing, and takes you to your results if it is there. The date boxes line up. No rules or dates changed.</p>
     <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
     <p class="text-small text-muted">23 December 2026, layout: a calmer style, with larger text and more space between sections. No facts, figures or steps changed. This page now has a “What changed” link and a page history.</p>
   </details>
@@ -133,6 +135,6 @@
 
 <div id="footer-placeholder"></div>
 
-<script src="/js/interview-dates.js?v=20261203dmy"></script>
+<script src="/js/interview-dates.js?v=20261229submit"></script>
 </body>
 </html>
