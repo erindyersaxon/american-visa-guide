@@ -82,6 +82,15 @@
 /* "(optional)" note inside a field label */
 .field label .optional { font-weight: 400; }
 
+/* Labels, boxes and hints line up across a row, even when a label wraps */
+.field-row--aligned > .field { grid-row: span 4; grid-template-rows: subgrid; }
+.field-row--aligned label { align-self: end; }
+.field-row--aligned :is(input, select) { height: 2.875rem; }
+
+.field-error { font-size: 0.875rem; font-weight: 600; color: var(--danger); }
+.field-error[hidden] { display: none; }
+.field input[aria-invalid="true"] { border: 2px solid var(--danger); }
+
 /* Note under a tool's buttons ("Your dates stay on this device") */
 .btn-row + .hint { margin-top: 0.75rem; }
 

@@ -96,7 +96,8 @@ function copyChecklistForDocs(btn) {
       }
     }
   });
-  lines.push('', `From americanvisaguide.com${window.location.pathname}`);
+  lines.push('', `From American Visa Guide: americanvisaguide.com${window.location.pathname}`,
+    'If it saved you time, you can chip in on Ko-fi: ko-fi.com/erinsaidwhat');
 
   const finish = ok => {
     const original = btn.textContent;

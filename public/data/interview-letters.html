@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/js/consent.js?v=20261202d" defer></script>
+<script src="/js/consent.js?v=20261229short" defer></script>
   <title>Interview letters: Data | American Visa Guide</title>
   <meta name="description" content="When the US Embassy London last sent interview letters, which DQ dates each IL drop covered, and who is still waiting. From timelines members share.">
   <link rel="canonical" href="https://www.americanvisaguide.com/data/interview-letters">
@@ -19,15 +19,15 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261227color">
-  <link rel="stylesheet" href="/css/nav.css?v=20261228forms">
-  <script src="/js/nav.js?v=20261228forms" defer></script>
+  <link rel="stylesheet" href="/css/data-section.css?v=20261229still">
+  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup">
+  <script src="/js/nav.js?v=20261230roundup" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
-<link rel="stylesheet" href="/css/section-nav.css?v=20261226steady">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261229still">
 <link rel="stylesheet" href="/css/av-charts.css?v=20261227color">
 <link rel="stylesheet" href="/css/calm.css?v=20261223history">
-<script src="/js/section-nav.js?v=20261228roundup" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261230roundup" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
 {
@@ -134,6 +134,17 @@
         </div>
       </div>
     </section>
+<!-- contents box: written by scripts/fill-contents.mjs, do not edit -->
+<nav class="toc otp toc--auto" data-pagefind-ignore="" aria-label="On this page"><p class="otp__hd">On this page</p><ol>
+<li><a href="#drops-hd">Interview letter history</a></li>
+<li><a href="#sec-how-long-members-waited-for-an-interview-letter-">How long members waited for an interview letter, by when they were DQ’d</a></li>
+<li><a href="#sec-which-dq-dates-each-drop-reached-and-how-many-le">Which DQ dates each drop reached, and how many letters members reported</a></li>
+<li><a href="#sec-how-long-members-had-waited-at-each-drop">How long members had waited at each drop</a></li>
+<li><a href="#sec-the-same-waits-by-fiscal-quarter-as-a-table">The same waits by fiscal quarter, as a table</a></li>
+<li><a href="#backlog-hd">Interview letters and missing updates</a></li>
+<li><a href="#sec-members-dq-d-after-the-last-drop-s-reach-with-no">Members DQ’d after the last drop’s reach, with no letter logged</a></li>
+</ol></nav>
+<!-- /contents box -->
 
     <!-- IL DROP HISTORY TABLE -->
     <section class="content-section av-charts" aria-labelledby="drops-hd">
@@ -144,7 +155,7 @@
         </div>
 
         <div class="av-card" id="dq-wait-card">
-          <h3>How long members waited for an interview letter, by when they were DQ&#8217;d</h3>
+          <h3 id="sec-how-long-members-waited-for-an-interview-letter-">How long members waited for an interview letter, by when they were DQ&#8217;d</h3>
           <p class="av-from"><span class="av-tag">Members</span></p>
           <p class="av-muted">Each bar is the median wait from DQ to interview letter for members DQ&#8217;d in that quarter. The pale band is the middle half of them. Members DQ&#8217;d since April 2026 have no median yet. Their striped bars show how long those still waiting have waited so far.</p>
           <div class="av-chart dash-skeleton" data-draw="dq-wait-bars" data-source="dq_quarters awaiting_il"></div>
@@ -152,7 +163,7 @@
         </div>
 
         <div class="av-card" id="drops-card">
-          <h3>Which DQ dates each drop reached, and how many letters members reported</h3>
+          <h3 id="sec-which-dq-dates-each-drop-reached-and-how-many-le">Which DQ dates each drop reached, and how many letters members reported</h3>
           <p class="av-from"><span class="av-tag">Members</span></p>
           <p class="av-muted">Each row is one drop, oldest at the top. The left panel shows the DQ dates the drop reached: the solid bar covers the middle half of them, and thin lines run out to the oldest and newest. The right panel shows how many letters members reported from it.</p>
           <div class="av-chart av-h360 dash-skeleton" data-draw="drops" data-source="il_drops il_since" data-open-gap-label="No regular drop recorded by the tracker" data-aria="Regular London interview letter drops recorded by tracker members. Each row shows the document-complete dates reached and the number of reported letters. Shading marks time with no regular drop recorded."></div>
@@ -161,7 +172,7 @@
         </div>
 
         <div class="av-card" id="drop-waits">
-          <h3>How long members had waited at each drop</h3>
+          <h3 id="sec-how-long-members-had-waited-at-each-drop">How long members had waited at each drop</h3>
           <p class="av-from"><span class="av-tag">Members</span></p>
           <p>Letters go out in drops, usually all on one day. So your wait depends mostly on your DQ date and when the next drop goes out. Among drops with at least 10 members, the middle wait went from 44 days for the drop on 21 July 2025 to 94.5 days for the drop on 29 May 2026.</p>
           <p class="av-legend"><span><i class="avd-drop-key"></i> 10 or more members</span> <span><i class="avd-drop-key avd-drop-key--hollow"></i> 5 to 9 members, a rough guide</span></p>
@@ -172,7 +183,7 @@
         <!-- /drop-waits -->
 
         <div class="av-card" id="dq-quarters">
-          <h3>The same waits by fiscal quarter, as a table</h3>
+          <h3 id="sec-the-same-waits-by-fiscal-quarter-as-a-table">The same waits by fiscal quarter, as a table</h3>
           <p class="av-from"><span class="av-tag">Members</span></p>
           <p>This groups members by the federal fiscal quarter of their DQ date, the quarters USCIS and the State Department use. The fiscal year starts on 1 October, so October to December 2025 is FY2026 Q1. Each member counts in one quarter only.</p>
           <p>The middle wait went from 42 days for members DQ&#8217;d in FY2025 Q3 to 85 days for FY2026 Q2.</p>
@@ -221,7 +232,7 @@
         </div>
 
         <div class="av-card" id="awaiting-card">
-          <h3>Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged</h3>
+          <h3 id="sec-members-dq-d-after-the-last-drop-s-reach-with-no">Members DQ&#8217;d after the last drop&#8217;s reach, with no letter logged</h3>
           <p class="av-from"><span class="av-tag">Members</span></p>
         <p class="av-muted">Records counted: <span data-draw="cell" data-source="awaiting_total" data-field="total" data-row="0" data-fmt="int" data-unavailable="Unavailable">11</span>. When a cutoff is available, this count includes tracker records with a DQ date after <span data-draw="cell" data-source="key_stats" data-field="value" data-where="metric=latest_dq_with_il" data-fmt="day" data-unavailable="Unavailable">14 Apr 2026</span>, the latest DQ date reached by a recorded regular drop, and no letter logged.</p>
         <p class="av-muted">If no drop is available, the count uses all eligible records with no letter logged. I don’t know how many members are still waiting.</p>
@@ -257,6 +268,7 @@
 
   <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">29 December 2026, layout: the &ldquo;On this page&rdquo; list now loads with the page, so the text no longer moves as it opens. No facts or figures changed.</p>
   <p class="text-small text-muted">27 December 2026, charts: every chart now uses the same colors, with dashes and stripes so they are easier to read with color blindness. Color no longer shows where figures come from. A label above each chart does. No facts or figures changed.</p>
   <p class="text-small text-muted">Corrected 25 December 2026: the page said London had sent no regular drop since 14 July 2026. London sent one on 7 December 2026. The charts and figures did not change, because no tracker member from the regular queue has logged a letter from it.</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>

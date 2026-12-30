@@ -81,6 +81,8 @@ const FOLD_KINDS = [
   ['template', (a) => /id="template-[a-z]+"/.test(a)],
   ['worked example', (a) => /id="(?:london-account|timeline)"/.test(a)],
   ['figures as a table', (a, s) => /class="od-details"/.test(a) || /^Show /.test(s)],
+  // Written by scripts/fill-contents.mjs; section-nav.js folds a list of more than 8
+  ['contents box', (a, s) => /^On this page \(\d+\)$/.test(s)],
   ['method note', (a, s) => s === 'How I calculated these figures'],
 ];
 test('(f) folds outside tools are sources, history, templates, examples, tables or method notes', () => {
@@ -127,9 +129,7 @@ const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|exp
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
     .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
-    .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '')
-    // The year labels in the "Jump to a month" menu on /news are not sentences.
-    .replace(/<nav class="news-jump"[\s\S]*?<\/nav>/, '');
+    .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);

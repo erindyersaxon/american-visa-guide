@@ -41,7 +41,7 @@ test('D2: each stage has one name on the homepage, /guide, the sidebar and its H
   const sidebar = SECTIONS.guide.groups.find((g) => g.heading === 'Stages').links;
   STAGES.forEach(([href, name], i) => {
     const n = i + 1;
-    assert.ok(home.includes(`href="${href}"><span class="sr-only">Stage ${n}: </span>${name}</a>`), `home: ${name}`);
+    assert.ok(home.includes(`<span class="sit__stage">Stage ${n}: ${name}</span>`), `home: ${name}`);
     assert.ok(hub.includes(`href="${href}">${name}</a>`), `/guide: ${name}`);
     assert.equal(sidebar.find((l) => l.href === href).text, `${n}: ${name}`, `sidebar: ${name}`);
     const page = read(href.slice(1) + '.html');

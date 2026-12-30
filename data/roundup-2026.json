@@ -5,7 +5,7 @@
     "caption": "How the delays overlapped in 2026",
     "label": "Official and member-reported",
     "source": "State Department, court filings, and Track My Visa (trackmyvisa.com) for I-130s, which USCIS hasn’t confirmed. London and green cards: members. Arrows continue into 2027.",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-30",
     "alt": "Timeline of 2026. {bars}.",
     "bars": [
       { "text": "Travel ban, 39 countries", "when": "from 1 January 2026", "from": "2026-01-01", "to": null, "kind": "official" },
@@ -61,7 +61,7 @@
     "caption": "Interview letters members logged from each London drop in 2026",
     "label": "Member-reported",
     "source": "{letters} letters in {drops} drops. The 7 December 2026 drop is outlined: {letters_in_gap_drop_note}.",
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-30",
     "alt": "Letters members logged from each London drop in 2026: {list}. Then no drop that I know of for {gap} days, until 7 December.",
     "drops": [
       { "date": "2026-01-01", "letters": 6 },

@@ -165,7 +165,7 @@ Writ of mandamus,74
 2026-09,0,5,20,4
 2026-10,2,10,13,10
 2026-11,6,9,19,15
-2026-12,4,7,12,7
+2026-12,4,7,12,8
 `,
   // Months from filing to approval for every spouse approval from August 2026, by most formal step. Any priority date, urgent expedites included.
   esc_same: `most_formal_step,months_waited
@@ -351,6 +351,7 @@ Writ of mandamus,23.4
 Writ of mandamus,23.6
 Writ of mandamus,23.7
 Writ of mandamus,23.8
+Writ of mandamus,24.3
 Writ of mandamus,25.1
 Writ of mandamus,25.4
 Writ of mandamus,26.6
@@ -359,13 +360,13 @@ Writ of mandamus,29.2
 `,
   // August to December 2026 spouse approvals that mentioned each escalation step. People could mention more than one.
   esc_used: `step,approvals_mentioning,of_approvals
-Congressional or Senate inquiry,111,181
-Demand letter,110,181
-Writ of mandamus,43,181
-Expedite request,34,181
-White House inquiry,27,181
-Review request,24,181
-Ombudsman,15,181
+Congressional or Senate inquiry,112,182
+Demand letter,111,182
+Writ of mandamus,44,182
+Expedite request,34,182
+White House inquiry,27,182
+Review request,24,182
+Ombudsman,15,182
 `,
   // 2026 spouse approvals: how long the member had waited when they sent a demand letter (no lawsuit) or filed a writ. Dated cases only.
   esc_wait: `step,waited,approvals

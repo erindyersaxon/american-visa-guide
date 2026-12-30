@@ -71,7 +71,11 @@
   // The finder starts hidden, and stays so without its data or a recent check.
   const data = window.EMBASSY_DATA;
   const finder = document.getElementById('finder');
-  if (!finder || !data || !isFresh(data, new Date())) return;
+  if (!finder) return;
+  if (!data || !isFresh(data, new Date())) {
+    finder.classList.add('is-off');
+    return;
+  }
 
   const form = document.getElementById('finder-form');
   const flagBox = document.getElementById('f-flag');
@@ -187,4 +191,6 @@
   const oldest = Object.keys(data.checked).map(function (k) { return data.checked[k]; }).sort()[0];
   document.getElementById('f-checked').textContent = new Date(oldest).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   finder.hidden = false;
+  const line = document.querySelector('.toc--auto a[href="#find"]');
+  if (line) line.closest('li').hidden = false;
 })();

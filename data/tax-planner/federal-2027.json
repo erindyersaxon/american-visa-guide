@@ -1,0 +1,114 @@
+{
+  "taxYear": 2027,
+  "asOf": "2026-12-29",
+  "sources": [
+    { "title": "IRS Publication 505: Tax Withholding and Estimated Tax, for use in 2026", "url": "https://www.irs.gov/publications/p505" },
+    { "title": "Treasury and IRS final rule, 23 December 2026: who can receive the refunded part of a credit", "url": "https://www.federalregister.gov/documents/2026/12/23/2026-26208/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the" },
+    { "title": "IRS, draft Schedule 3-A for 2026: Federal Public Benefit", "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf" },
+    { "title": "IRS, Child tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/child-tax-credit" },
+    { "title": "IRS, Schedule 8812 for 2026: child tax credit and credit for other dependents", "url": "https://www.irs.gov/pub/irs-pdf/f1040s8.pdf" },
+    { "title": "IRS, Form 2441 for 2026: child and dependent care expenses", "url": "https://www.irs.gov/pub/irs-pdf/f2441.pdf" },
+    { "title": "Public Law 119-21, section 70405: childcare credit rates from 2026", "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm" },
+    { "title": "IRS, Who qualifies for the earned income tax credit", "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc" },
+    { "title": "IRS, Instructions for Form 8938", "url": "https://www.irs.gov/instructions/i8938" },
+    { "title": "IRS, Source of income: personal service income", "url": "https://www.irs.gov/individuals/international-taxpayers/source-of-income-personal-service-income" },
+    { "title": "IRS, Topic 701: Sale of your home", "url": "https://www.irs.gov/taxtopics/tc701" },
+    {
+      "title": "Rev. Proc. 2026-35",
+      "url": "https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
+    },
+    {
+      "title": "IRS Publication 519, U.S. Tax Guide for Aliens",
+      "url": "https://www.irs.gov/publications/p519"
+    },
+    {
+      "title": "IRS Publication 501, Dependents, Standard Deduction, and Filing Information",
+      "url": "https://www.irs.gov/publications/p501"
+    },
+    {
+      "title": "IRS, Nonresident spouse",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/nonresident-spouse"
+    },
+    {
+      "title": "IRS, Comparison of Form 8938 and FBAR requirements",
+      "url": "https://www.irs.gov/businesses/comparison-of-form-8938-and-fbar-requirements"
+    },
+    {
+      "title": "IRS, Report of Foreign Bank and Financial Accounts (FBAR)",
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/report-of-foreign-bank-and-financial-accounts-fbar"
+    },
+    {
+      "title": "IRS, Yearly average currency exchange rates",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/yearly-average-currency-exchange-rates"
+    },
+    {
+      "title": "US Treasury, Currency Exchange Rates Converter",
+      "url": "https://fiscaldata.treasury.gov/currency-exchange-rates-converter/"
+    },
+    {
+      "title": "IRS, Foreign currency and currency exchange rates",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/foreign-currency-and-currency-exchange-rates"
+    }
+  ],
+  "standardDeduction": {
+    "joint": 33200,
+    "separate": 16600,
+    "head": 24925
+  },
+  "brackets": {
+    "joint": [
+      [0, 0.1],
+      [25600, 0.12],
+      [104050, 0.22],
+      [218250, 0.24],
+      [416650, 0.32],
+      [529100, 0.35],
+      [793650, 0.37]
+    ],
+    "separate": [
+      [0, 0.1],
+      [12800, 0.12],
+      [52025, 0.22],
+      [109125, 0.24],
+      [208325, 0.32],
+      [264550, 0.35],
+      [396825, 0.37]
+    ],
+    "head": [
+      [0, 0.1],
+      [18250, 0.12],
+      [69650, 0.22],
+      [109100, 0.24],
+      [208300, 0.32],
+      [264550, 0.35],
+      [661350, 0.37]
+    ]
+  },
+  "credits": {
+    "child": {
+      "amount": 2300, "other": 500,
+      "phaseOut": { "joint": 400000, "other": 200000, "each": 1000, "less": 50 },
+      "refund": { "most": 1800, "earnedOver": 2500, "rate": 0.15 }
+    },
+    "care": {
+      "costs": { "one": 3000, "two": 6000 }, "rate": 0.5, "point": 0.01,
+      "first": { "over": 15000, "each": 2000, "floor": 0.35 },
+      "second": { "over": 150000, "each": 4000, "floor": 0.2 }
+    },
+    "earnedIncome": { "endsJoint": [27684, 60787, 68029, 72512], "investmentLimit": 12600 }
+  },
+  "fbarThreshold": 10000,
+  "form8938": {
+    "us": {
+      "joint": [100000, 150000],
+      "other": [50000, 75000]
+    },
+    "abroad": {
+      "joint": [400000, 600000],
+      "other": [200000, 300000]
+    }
+  },
+  "dueDate": "2028-04-18",
+  "lastEstimatedPayment": "2028-01-18",
+  "extendedDate": "2028-10-16"
+}

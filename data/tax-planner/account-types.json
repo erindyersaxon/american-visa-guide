@@ -1,0 +1,22 @@
+[
+  {"key":"bank","label":"Bank or savings account","fbar":"yes","form8938":"yes","note":"Current accounts and savings accounts.","fundFlag":false},
+  {"key":"cash-isa","label":"Cash ISA","fbar":"yes","form8938":"yes","note":"The US does not treat an ISA as tax free.","fundFlag":false},
+  {"key":"stocks-isa","label":"Stocks and Shares ISA","fbar":"yes","form8938":"yes","note":"Funds inside an ISA can bring extra US tax rules and Form 8621. Check before you move or sell.","fundFlag":true},
+  {"key":"investment","label":"Other investment account at a UK firm","fbar":"yes","form8938":"yes","note":"Report the account, not each share in it. Funds inside it can bring extra US tax rules.","fundFlag":true},
+  {"key":"funds","label":"Unit trust, OEIC or other non-US fund held directly","fbar":"yes","form8938":"yes","note":"Non-US funds can bring extra US tax rules.","fundFlag":true},
+  {"key":"shares-direct","label":"Shares held in your own name, not in an account","fbar":"no","form8938":"yes","note":"For example, a paper share certificate.","fundFlag":false},
+  {"key":"premium-bonds","label":"Premium Bonds","fbar":"ask","form8938":"ask","note":"The IRS chart does not name Premium Bonds. The planner counts them toward the FBAR total to be safe.","fundFlag":false},
+  {"key":"workplace-pension","label":"Workplace pension","fbar":"ask","form8938":"ask","note":"The planner counts it toward the limits to be safe. Look your pension up on GOV.UK.","fundFlag":false,"url":"https://www.gov.uk/workplace-pensions"},
+  {"key":"sipp","label":"SIPP or other personal pension","fbar":"ask","form8938":"ask","note":"The planner counts it toward the limits to be safe. Look your pension up on GOV.UK.","fundFlag":false,"url":"https://www.gov.uk/personal-pensions-your-rights"},
+  {"key":"state-pension","label":"State Pension","fbar":"no","form8938":"no","note":"The IRS chart says no for social security benefits from a foreign government.","fundFlag":false,"url":"https://www.gov.uk/new-state-pension"},
+  {"key":"life-insurance","label":"Life insurance or annuity with a cash value","fbar":"yes","form8938":"yes","note":"Only policies you could cash in.","fundFlag":false},
+  {"key":"us-bank-abroad","label":"Account at a branch of a US bank outside the US","fbar":"yes","form8938":"no","note":"","fundFlag":false},
+  {"key":"signature","label":"Account you can sign for but do not own","fbar":"yes","form8938":"no","note":"For example, a parent’s or a club’s account. Exceptions apply, so check the FBAR instructions.","fundFlag":false},
+  {"key":"partnership","label":"Share in a non-US partnership","fbar":"no","form8938":"yes","note":"You may also need Form 8865.","fundFlag":false},
+  {"key":"private-fund","label":"Non-US hedge fund or private equity fund","fbar":"no","form8938":"yes","note":"It may be a PFIC, which can need Form 8621.","fundFlag":true},
+  {"key":"property","label":"Home or land in your own name","fbar":"no","form8938":"no","note":"Rent or a sale can still be taxable in the US.","fundFlag":false},
+  {"key":"property-company","label":"Home or land owned through a company or trust","fbar":"ask","form8938":"ask","note":"The company or trust may be reportable. Look at Form 5471 for a company and Form 3520 for a trust.","fundFlag":false},
+  {"key":"cash","label":"Cash you hold","fbar":"no","form8938":"no","note":"","fundFlag":false},
+  {"key":"valuables","label":"Gold, jewelry, art, cars and other things you hold","fbar":"no","form8938":"no","note":"","fundFlag":false},
+  {"key":"other","label":"Something else","fbar":"ask","form8938":"ask","note":"The planner counts it toward the FBAR total to be safe.","fundFlag":false}
+]

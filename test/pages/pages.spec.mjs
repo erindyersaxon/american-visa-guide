@@ -10,7 +10,7 @@ import { KNOWN_ISSUES, matches } from './known-issues.mjs';
 import { startServer } from './server.mjs';
 
 const PAGES = ['/', '/guide', '/guide/nvc/financial', '/guide/medical', '/public-charge', '/guide/other-embassies',
-  '/data/dashboard', '/data/wait-times', '/data/interview-letters', '/data/2026-review', '/tools', '/news'];
+  '/data/dashboard', '/data/wait-times', '/data/interview-letters', '/data/2026-review', '/tools', '/news', '/news/2026-11'];
 const WCAG_22_AA = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'];
 
 // The charts load D3 from this address. It is served from node_modules instead;

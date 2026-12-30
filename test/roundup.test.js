@@ -247,12 +247,12 @@ test('the charts claim no more than their data shows', () => {
 });
 test('the guide section says how it grew, with dated figures', () => {
   const s = section(page, 'guide-year'); const t = text(s);
-  for (const v of ['Google Docs', 'spreadsheet', 'by hand', 'May 2026', 'As of 28 December 2026']) assert.ok(t.includes(v), v);
+  for (const v of ['Google Docs', 'spreadsheet', 'by hand', 'May 2026', 'As of 30 December 2026']) assert.ok(t.includes(v), v);
   const steps = ['added members’ dates myself', 'Google form', 'worked with others', 'In May 2026'].map((v) => t.indexOf(v));
   assert.ok(steps.every((n, i) => n > (i ? steps[i - 1] : 0)), `the steps are in order: ${steps}`);
   assert.match(t, /add formulas\. They estimated when [^.]*\(IL\) drops [^.]*passports/);
   const stat = (n) => Number(s.match(new RegExp(`data-stat="${n}">([\\d,]+)<`))[1].replace(',', ''));
-  // From the live tracker (/api/data) on 28 December 2026.
+  // From the live tracker (/api/data) on 30 December 2026.
   assert.equal(stat('members'), 302);
   assert.ok(text(read('public/data/methodology.html')).includes(`${stat('moved')} of the `));
   // Both keep growing, so the dated figures may fall behind but never run ahead.
@@ -278,7 +278,7 @@ test('the escalation comparison matches the escalations page and claims no time 
   // The fair match is the USCIS part of the range, not filing to interview.
   const uscis = text(read('public/data/how-long.html')).match(/I-130 \(USCIS\) about 13 months (\d+–\d+) months/)[1];
   assert.ok(t.includes(`${uscis} months`), uscis);
-  for (const v of ['24 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
+  for (const v of ['29 December 2026', 'still waiting', 'doesn’t show that escalating saves time', 'spouse', 'before May 2025', 'rough check']) assert.ok(t.includes(v), v);
   // The link to the detail comes straight after the table, before the cautions.
   const link = plan.indexOf('<a href="/data/escalations">I-130 escalations and outcomes</a>');
   assert.ok(link > plan.indexOf('</table>') && link < plan.indexOf('Only approvals are here'));

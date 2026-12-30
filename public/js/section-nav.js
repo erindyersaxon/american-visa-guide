@@ -133,6 +133,7 @@
         {
           heading: 'Every stage',
           links: [
+            { href: '/tools/process-summary', text: 'The process on one page' },
             { href: '/tools/master-checklist', text: 'Master checklist' },
             { href: '/tools/workbook', text: 'Master workbook' },
           ],
@@ -194,6 +195,12 @@
           links: [
             { href: '/tools/green-sheet', text: 'Green sheet triage' },
             { href: '/tools/history-worksheet', text: '15-year history worksheet' },
+          ],
+        },
+        {
+          heading: 'Stage 9: US entry',
+          links: [
+            { href: '/tools/tax-planner', text: 'Tax and FBAR planner' },
           ],
         },
         {
@@ -322,6 +329,7 @@
   const TOOLS = {
     '/tools/master-checklist': { title: 'Master checklist', desc: 'Every document for every stage in one table.' },
     '/tools/workbook': { title: 'Master workbook', desc: 'Tasks, documents, costs and shipping in one spreadsheet.' },
+    '/tools/tax-planner': { title: 'Tax and FBAR planner', desc: 'Rough US tax for each way to file, and which accounts to report.' },
     '/tools/checklist-i130': { title: 'I-130 pre-submission checklist', desc: 'Check the petition before you file it.' },
     '/tools/relationship-evidence': { title: 'Relationship evidence template', desc: 'Lay out photos, messages and call logs with captions.' },
     '/tools/relationship-evidence/example': { title: 'Relationship evidence example', desc: 'A finished evidence pack for a fictional couple.' },
@@ -353,7 +361,7 @@
     '/life': ['/tools/master-checklist', '/naturalization/when-can-i-apply'],
     '/life/first-30-days': ['/tools/master-checklist'],
     '/life/first-year': ['/tools/master-checklist'],
-    '/life/tax': ['/naturalization/checklist'],
+    '/life/tax': ['/tools/tax-planner', '/naturalization/checklist'],
     '/life/keeping-your-green-card': ['/naturalization/when-can-i-apply', '/data/how-long'],
     '/life/visiting-the-uk': ['/naturalization/when-can-i-apply'],
     '/life/citizenship': ['/naturalization/when-can-i-apply', '/naturalization/checklist', '/naturalization/test#flashcards'],
@@ -384,8 +392,8 @@
     '/guide/interview/on-the-day': ['/tools/interview-day-sheet', '/tools/checklist-interview', '/tools/checklist-binder'],
     '/guide/interview/experiences': ['/guide/interview/questions#questions', '/tools/interview-day-sheet', '/tools/checklist-interview'],
     '/guide/after-interview': ['/tools/green-sheet', '/tools/history-worksheet', '/tools/interview-emails', '/tools/interview-dates'],
-    '/guide/before-you-leave': ['/tools/workbook', '/tools/interview-dates', '/tools/master-checklist'],
-    '/guide/us-entry': ['/tools/workbook', '/tools/interview-dates', '/naturalization/when-can-i-apply'],
+    '/guide/before-you-leave': ['/tools/workbook', '/tools/tax-planner', '/tools/interview-dates', '/tools/master-checklist'],
+    '/guide/us-entry': ['/tools/workbook', '/tools/tax-planner', '/tools/interview-dates', '/naturalization/when-can-i-apply'],
 
     // Stage 7, the domicile topic and the interview tools
     '/guide/after-interview/221g': ['/tools/green-sheet', '/tools/interview-emails', '/tools/history-worksheet', '/tools/interview-dates'],

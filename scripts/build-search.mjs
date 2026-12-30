@@ -7,7 +7,7 @@
 //   marker, so they are skipped). Breadcrumbs, live notices, contents boxes
 //   and the section fold-out are left out so results show page content.
 // - news items, from the list in news.js: one record each,
-//   linking to /news#<id>.
+//   linking to its month page.
 // - glossary terms, which glossary.js draws in the browser: one record each,
 //   linking to that term's anchor on /glossary (Pagefind keeps one record
 //   per URL, so each term needs its own).
@@ -17,6 +17,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import * as pagefind from 'pagefind';
+import { loadNews } from './news/fill.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(root, 'public');
@@ -63,12 +64,13 @@ const dir = await index.addDirectory({ path: site });
 if (dir.errors.length) fail(dir.errors.join('\n'));
 
 const news = readNews();
+const { pageOf: newsPageOf } = loadNews(fs.readFileSync(path.join(site, 'js/news.js'), 'utf8'));
 for (const item of news) {
   const points = (item.points || []).map((p) => `${p.label ? p.label + ': ' : ''}${p.text}`);
   // Links are written [label](address); search needs only the label.
   const content = [item.title, item.note || '', ...points].join('\n').replace(/\[([^\]]+)\]\([^)\s]*\)/g, '$1');
   const r = await index.addCustomRecord({
-    url: '/news#' + item.id,
+    url: `/news/${newsPageOf(item)}#${item.id}`,
     content,
     language: 'en',
     meta: { title: item.title, section: 'News' },

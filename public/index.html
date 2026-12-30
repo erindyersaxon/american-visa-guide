@@ -16,7 +16,7 @@
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/js/consent.js?v=20261202d" defer></script>
+<script src="/js/consent.js?v=20261229short" defer></script>
   <title>American Visa Guide | UK to US Family Visa</title>
   <meta name="description" content="A plain-language guide and community data tracker for people going through the US family immigrant visa process via the US Embassy London. Real wait times, step-by-step guidance, checklists, and more.">
   <link rel="canonical" href="https://www.americanvisaguide.com/">
@@ -29,25 +29,18 @@
   <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="alternate" type="application/atom+xml" title="American Visa Guide: embassy and visa news" href="/news.xml">
   <link rel="preload" href="/fonts/rethink-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/nav.css?v=20261228forms">
+  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup">
   <link rel="stylesheet" href="/css/the-guide-banner.css?v=20261202h">
-  <link rel="stylesheet" href="/css/home.css?v=20261223b">
-  <script src="/js/nav.js?v=20261228forms" defer></script>
-
-  <!-- Prefetch community data early so the "This Week in the Community" section can render -->
-  <script>
-    window._dataPromise = fetch('/api/data').then(r => {
-      if (!r.ok) throw new Error('http ' + r.status);
-      return r.json();
-    });
-  </script>
+  <link rel="stylesheet" href="/css/home.css?v=20261229short">
+  <script src="/js/nav.js?v=20261230roundup" defer></script>
 
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
-<link rel="stylesheet" href="/css/news.css?v=20261226notes">
+<link rel="stylesheet" href="/css/news.css?v=20261229months">
 <link rel="stylesheet" href="/css/calm.css?v=20261223history">
 </head>
 <body>
@@ -70,6 +63,7 @@
 
             <h1 id="home-title" class="home-hero__title">UK to US family visas, in nine stages.</h1>
             <p class="page-dates">Last reviewed <time datetime="2026-12-22">22 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-27">27 December 2026</time> <span aria-hidden="true">·</span> General information, not legal advice</p>
+            <p class="home-hero__lede">Spouse, parent, child and other family visas through US Embassy London. Not in London? <a href="/guide/other-embassies">Find your embassy</a>.</p>
             <form class="home-search" action="/search" method="get" role="search">
               <label class="home-search__label" for="home-q">Search the guide</label>
               <div class="home-search__row">
@@ -77,60 +71,22 @@
                 <button type="submit">Search</button>
               </div>
             </form>
-            <p class="home-hero__lede">Wait times from real London cases, the documents each stage needs, and what the embassy checks at interview.</p>
-            <p class="home-hero__lede">Not interviewing in London? <a href="/guide/other-embassies">Find your embassy</a>.</p>
       </div>
     </section>
 
     <section class="home-sec" aria-labelledby="stages-title">
       <div class="home-wrap">
         <div class="home-sec-hd"><h2 id="stages-title">Where are you in the process?</h2></div>
-        <p class="home-sec-lead">Pick the line that matches your situation.</p>
-        <ul class="sits" role="list">
-          <li><a href="/guide/other-embassies">My interview isn’t in London</a><span class="sit__stage">Find your embassy</span></li>
-          <li><a href="/guide">Just starting</a><span class="sit__stage">Stage 1: USCIS / I-130</span></li>
+        <ol class="sits" role="list">
+          <li><a href="/guide/i130">Just starting</a><span class="sit__stage">Stage 1: USCIS / I-130</span></li>
           <li><a href="/guide/nvc">I-130 approved, NVC emailed me</a><span class="sit__stage">Stage 2: National Visa Center (NVC)</span></li>
-          <li><a href="/guide/waiting">DQ’d, waiting for a letter</a><span class="sit__stage">Stage 3: Waiting for the interview letter</span></li>
+          <li><a href="/guide/waiting">Documents accepted (DQ), waiting for a letter</a><span class="sit__stage">Stage 3: Waiting for the interview letter</span></li>
           <li><a href="/guide/interview-letter">My interview letter arrived</a><span class="sit__stage">Stage 4: Interview letter (IL) received</span></li>
-          <li><a href="/guide/interview#action-list-title">I have an interview date</a><span class="sit__stage">Stage 6: Embassy interview</span></li>
-          <li><a href="/guide/interview/reinterview">I have been called back after a 221(g)</a><span class="sit__stage">Stage 6: Embassy interview</span></li>
-          <li><a href="/guide/after-interview/221g">I was handed a 221(g)</a><span class="sit__stage">Stage 7: After the interview</span></li>
+          <li><a href="/guide/medical">Booking my medical</a><span class="sit__stage">Stage 5: Medical exam</span></li>
+          <li><a href="/guide/interview">I have an interview date</a><span class="sit__stage">Stage 6: Embassy interview</span><a class="sit__also" href="/guide/interview/reinterview">Called back after a 221(g)?</a></li>
+          <li><a href="/guide/after-interview">My interview is done</a><span class="sit__stage">Stage 7: After the interview</span><a class="sit__also" href="/guide/after-interview/221g">Handed a 221(g)?</a></li>
           <li><a href="/guide/before-you-leave">Visa in my passport</a><span class="sit__stage">Stage 8: Before you leave the UK</span></li>
-          <li><a href="/life">Just landed</a><span class="sit__stage">Stage 9: US entry</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="home-sec" aria-labelledby="home-quick-hd">
-      <div class="home-wrap">
-        <div class="home-sec-hd"><h2 id="home-quick-hd">Popular pages</h2></div>
-        <ul class="home-quick" role="list">
-          <li><a href="/tools/interview-dates">Interview date checker</a></li>
-          <li><a href="/guide/after-interview/221g">I got a 221(g)</a></li>
-          <li><a href="/tools/i864-household">Do I need a joint sponsor?</a></li>
-          <li><a href="/data/how-long">How long will it take?</a></li>
-          <li><a href="/tools/checklist-nvc">NVC document checklist</a></li>
-          <li><a href="/guide/interview/questions">Interview questions</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="home-sec" aria-labelledby="all-stages-title">
-      <div class="home-wrap">
-        <div class="home-sec-hd">
-          <h2 id="all-stages-title">All nine stages</h2>
-          <a href="/guide">Open the full guide</a>
-        </div>
-        <ol class="home-stages">
-          <li><a href="/guide/i130"><span class="sr-only">Stage 1: </span>USCIS / I-130</a></li>
-          <li><a href="/guide/nvc"><span class="sr-only">Stage 2: </span>National Visa Center (NVC)</a></li>
-          <li><a href="/guide/waiting"><span class="sr-only">Stage 3: </span>Waiting for the interview letter</a></li>
-          <li><a href="/guide/interview-letter"><span class="sr-only">Stage 4: </span>Interview letter (IL) received</a></li>
-          <li><a href="/guide/medical"><span class="sr-only">Stage 5: </span>Medical exam</a></li>
-          <li><a href="/guide/interview"><span class="sr-only">Stage 6: </span>Embassy interview</a></li>
-          <li><a href="/guide/after-interview"><span class="sr-only">Stage 7: </span>After the interview</a></li>
-          <li><a href="/guide/before-you-leave"><span class="sr-only">Stage 8: </span>Before you leave the UK</a></li>
-          <li><a href="/guide/us-entry"><span class="sr-only">Stage 9: </span>US entry</a></li>
+          <li><a href="/guide/us-entry">Flying soon, or just landed</a><span class="sit__stage">Stage 9: US entry</span></li>
         </ol>
       </div>
     </section>
@@ -138,11 +94,11 @@
     <section class="home-sec" aria-labelledby="data-title">
       <div class="home-wrap">
         <div class="home-sec-hd">
-          <h2 id="data-title">How long each phase takes</h2>
-          <a href="/data/how-long">How long will it take?</a>
+          <h2 id="data-title">How long will it take?</h2>
+          <a href="/data/how-long">Full estimate</a>
         </div>
-        <p class="home-sec-lead">My planning estimate for a petition filed now, beside what members experienced before the 2026 stalls. Estimates, not measurements.</p>
         <figure class="phase-fig">
+          <figcaption>If you file now, <strong>plan for 28–42 months</strong> from filing to interview. It was about 19 months before the 2026 stalls.</figcaption>
           <table class="phase-table">
             <caption class="sr-only">Months per phase: plan for now and before the stalls</caption>
             <thead>
@@ -174,119 +130,57 @@
             <li><span class="phase-key__swatch phase-key__swatch--tick"></span>Before the stalls</li>
             <li>Scale: 0 to 28 months</li>
           </ul>
-          <figcaption><strong>Filing to interview:</strong> plan for 28–42 months, against about 19 before the stalls. Updated <time datetime="2026-12-27">27 December 2026</time>. <a href="/data/how-long#phases">Sources and method</a></figcaption>
+          <p class="phase-note">My planning estimate, not a measurement. Updated <time datetime="2026-12-27">27 December 2026</time>. <a href="/data/how-long#phases">Sources and method</a></p>
         </figure>
       </div>
     </section>
 
-    <!-- EMBASSY AND VISA NEWS: newest three headlines, each linking to its
+    <!-- EMBASSY AND VISA NEWS: newest two headlines, each linking to its
          full entry on /news. Items live in /js/news.js. -->
     <section class="home-sec" aria-labelledby="news-hd">
       <div class="home-wrap">
         <div class="home-sec-hd"><h2 id="news-hd">Embassy and visa news</h2></div>
-        <p class="home-sec-lead">The latest announcements, rule changes and community reports, checked by hand. Your own emails from the embassy or NVC come first.</p>
-        <div data-news data-news-limit="3" data-news-compact><!-- news list: written by npm run build:news -->
+        <div data-news data-news-limit="2" data-news-compact><!-- news list: written by npm run build:news -->
 <ul class="news-list">
-<li class="news-item" data-type="community" data-tags="" id="2b5558c6f6"><p class="news-meta"><span class="news-tag news-tag--community" title="Reported by applicants; not confirmed by the embassy">Community</span><time datetime="2026-12-24">14–24 December 2026</time>·<span>Reddit: r/NationalVisaCenter, r/K1VisaInfo and others</span></p><p class="news-title"><a href="/news#2b5558c6f6">London this week: 14–24 December. K-1 appointment letter reported, but most still see no slots</a></p></li>
-<li class="news-item" data-type="official" data-tags="" id="irs-prwora-tax-credits-2026-12-21"><p class="news-meta"><span class="news-tag news-tag--official" title="From a US government source">Official</span><time datetime="2026-12-21">21 December 2026</time>·<span>IRS</span></p><p class="news-title"><a href="/news#irs-prwora-tax-credits-2026-12-21">New rule limits four tax credit refunds by immigration status; green card holders still qualify</a></p></li>
-<li class="news-item" data-type="official" data-tags="" id="05bc569d6c"><p class="news-meta"><span class="news-tag news-tag--official" title="From a US government source">Official</span><time datetime="2026-12-21">21 December 2026</time>·<span>CLINIC v. Rubio (S.D.N.Y.)</span></p><p class="news-title"><a href="/news#05bc569d6c">First weekly report: 7,499 pause refusals decided again by 20 December</a></p></li></ul>
-<p class="news-more"><a href="/news">All 62 news items →</a></p>
+<li class="news-item" data-type="community" data-tags="" id="2b5558c6f6"><p class="news-meta"><span class="news-tag news-tag--community" title="Reported by applicants; not confirmed by the embassy">Community</span><time datetime="2026-12-24">14–24 December 2026</time>·<span>Reddit: r/NationalVisaCenter, r/K1VisaInfo and others</span></p><p class="news-title"><a href="/news/2026-12#2b5558c6f6">London this week: 14–24 December. K-1 appointment letter reported, but most still see no slots</a></p></li>
+<li class="news-item" data-type="official" data-tags="" id="irs-prwora-tax-credits-2026-12-21"><p class="news-meta"><span class="news-tag news-tag--official" title="From a US government source">Official</span><time datetime="2026-12-21">21 December 2026</time>·<span>IRS</span></p><p class="news-title"><a href="/news/2026-12#irs-prwora-tax-credits-2026-12-21">New rule limits four tax credit refunds by immigration status; green card holders still qualify</a></p></li></ul>
+<p class="news-more"><a href="/news">More news →</a></p>
 <!-- /news list --></div>
       </div>
     </section>
 
-    <section class="home-sec" aria-labelledby="week-hd">
+    <section class="home-sec" aria-labelledby="home-quick-hd">
       <div class="home-wrap">
-        <div class="home-sec-hd">
-          <h2 id="week-hd">This week in the community</h2>
-          <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Reached a milestone? Add your dates</a>
-        </div>
-        <p class="home-sec-lead" id="week-cta-text">Upcoming appointments and recent milestones that members reported to the community tracker.</p>
-        <noscript><p class="home-sec-lead">This list needs JavaScript, which isn&rsquo;t running in your browser. The latest member figures are written out, each with its date, on <a href="/data/wait-times">Wait times and calculator</a>, <a href="/data/interview-letters">Interview letters</a> and <a href="/data/interviews">Interviews and passports</a>.</p></noscript>
-
-        <div class="week-group">
-          <h3 class="week-group__label">Coming up · week of <span id="week-upcoming-label">…</span></h3>
-          <p class="week-group__empty" hidden>No medicals, interviews or flights reported yet.</p>
-          <div class="week-grid" role="list" aria-label="Upcoming community milestones">
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-medicals"><span class="skel" aria-hidden="true"></span></div>
-              <div class="week-card__label">Medicals</div>
-              <ul class="week-card__list" id="wl-medicals" aria-label="Members with a medical this week"></ul>
-            </div>
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-interviews"><span class="skel" aria-hidden="true"></span></div>
-              <div class="week-card__label">Interviews</div>
-              <ul class="week-card__list" id="wl-interviews" aria-label="Members with an interview this week"></ul>
-              <div id="wl-interviews-next-wrap" hidden>
-                <p class="week-card__sublabel">Next week · <span id="week-next-label">…</span></p>
-                <ul class="week-card__list" id="wl-interviews-next" aria-label="Members with an interview next week"></ul>
-              </div>
-            </div>
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-flights"><span class="skel" aria-hidden="true"></span></div>
-              <div class="week-card__label">Flights</div>
-              <ul class="week-card__list" id="wl-flights" aria-label="Members with a flight this week"></ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="week-group">
-          <h3 class="week-group__label">Just happened · week of <span id="week-previous-label">…</span></h3>
-          <p class="week-group__empty" hidden>No DQs or I-130 approvals reported.</p>
-          <div class="week-grid" role="list" aria-label="Recent community milestones">
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-dq"><span class="skel" aria-hidden="true"></span></div>
-              <div class="week-card__label">Documentarily qualified (DQ)</div>
-              <ul class="week-card__list" id="wl-dq" aria-label="Members documentarily qualified last week"></ul>
-            </div>
-            <div class="week-card" role="listitem">
-              <div class="week-card__value" id="w-i130"><span class="skel" aria-hidden="true"></span></div>
-              <div class="week-card__label">I-130 approvals</div>
-              <ul class="week-card__list" id="wl-i130" aria-label="Members with an I-130 approval last week"></ul>
-            </div>
-          </div>
-        </div>
-
-        <p class="week-quiet" id="week-quiet" hidden>No milestones reported for last week or this week yet.</p>
-        <p class="week-note">Counts come from member submissions, not from USCIS, NVC or the embassy. <a href="/data/methodology">How the tracker works</a></p>
+        <div class="home-sec-hd"><h2 id="home-quick-hd">Popular pages</h2></div>
+        <ul class="home-quick" role="list">
+          <li><a href="/tools/interview-dates">Interview date checker</a></li>
+          <li><a href="/tools/i864-household">Do I need a joint sponsor?</a></li>
+          <li><a href="/tools/checklist-nvc">NVC document checklist</a></li>
+          <li><a href="/guide/interview/questions">Interview questions</a></li>
+        </ul>
       </div>
     </section>
 
     <section class="home-sec" aria-labelledby="explore-label">
       <div class="home-wrap">
-        <div class="home-sec-hd"><h2 id="explore-label">Browse by section</h2></div>
-        <ul class="home-browse" role="list">
-          <li>
-            <a href="/guide">Guide</a>
-            <p>A step-by-step walkthrough of every stage, from filing the I-130 to landing in the US. Plain language, no jargon, London-specific throughout.</p>
-          </li>
-          <li>
-            <a href="/guide/interview">Embassy interview</a>
-            <p>Stage 6 in order: prepare, rehearse the questions, the day itself and a call-back after a 221(g), with the date checker and the question bank.</p>
-          </li>
-          <li>
-            <a href="/data">Data</a>
-            <p>Real wait times from more than 250 community members. See how long each stage takes, track IL drops, and understand what outcomes look like.</p>
-          </li>
-          <li>
-            <a href="/tools">Tools</a>
-            <p>Document checklists for I-130, NVC, the medical, and your interview. Downloadable templates and worksheets to keep your paperwork organized.</p>
-          </li>
-          <li>
-            <a href="/life">Life in the USA</a>
-            <p>What happens after you land: Social Security, driving licenses, healthcare, banking, and settling in as a new permanent resident.</p>
-          </li>
-          <li>
-            <a href="/naturalization">Naturalization</a>
-            <p>When you can apply for US citizenship, filing the N-400, the civics and English test, and the oath ceremony.</p>
-          </li>
+        <div class="home-sec-hd"><h2 id="explore-label">More on this site</h2></div>
+        <ul class="home-quick" role="list">
+          <li><a href="/guide">Guide</a></li>
+          <li><a href="/data">Data</a></li>
+          <li><a href="/tools">Tools</a></li>
+          <li><a href="/life">Life in the USA</a></li>
+          <li><a href="/naturalization">Naturalization</a></li>
+          <li><a href="/glossary">Glossary</a></li>
         </ul>
+        <p class="home-cta">Reached a milestone? <a href="https://forms.fillout.com/t/dTRqnkx9uxus" target="_blank" rel="noopener noreferrer">Add your dates</a> to help the next person plan.</p>
       </div>
     </section>
 
     <div class="home-wrap home-sec">
       <details class="page-history article-reviewed" id="page-history">
         <summary>Page history</summary>
+        <p class="text-small text-muted">Later on 29 December 2026, layout: a shorter page. Your situation and the nine stages are now one list, with a line for the medical. The weekly community counts and the section descriptions are gone. No wait times changed.</p>
+        <p class="text-small text-muted">29 December 2026: the member count is now more than 300. It was more than 250.</p>
         <p class="text-small text-muted">26 December 2026, later: the invitation to the reader survey is gone, because the survey is closed.</p>
         <p class="text-small text-muted">26 December 2026: a link to <a href="/guide/other-embassies">Not interviewing in London?</a>, for cases at another embassy.</p>
         <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
@@ -298,114 +192,8 @@
 
   <div id="footer-placeholder"></div>
 
-  <script src="/js/news.js?v=20261226bullets"></script>
+  <script src="/js/news.js?v=20261229months"></script>
   <script src="/js/main.js?v=20261202a"></script>
 
-  <script type="module">
-    /* "This Week in the Community" widget. Live data comes from the /api/data
-       serverless endpoint via the window._dataPromise prefetch started in the
-       head. FB is a frozen last-known snapshot in the same shape, shown only
-       if /api/data is unreachable. */
-    const FB = {
-      this_week: { upcoming_week_of:'2026-06-14', previous_week_of:'2026-06-07', interviews:[], medicals:[], flights:[], dqs:[], approved:[] },
-    };
-
-    /* Helpers */
-    function fmtShort(s) {
-      if (!s) return '';
-      const d = new Date(s.length === 10 ? s + 'T00:00:00Z' : s);
-      return d.toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' });
-    }
-    function set(id, html) { const el = document.getElementById(id); if (el) el.innerHTML = html; }
-    function txt(id, t)    { const el = document.getElementById(id); if (el) el.textContent = t; }
-
-    /* Sunday ISO -> "Jun 14–20" (or "Jun 28 – Jul 4" across a month boundary) */
-    function fmtWeekRange(sundayISO) {
-      if (!sundayISO) return '…';
-      const start = new Date(sundayISO + 'T00:00:00Z');
-      const end = new Date(start); end.setUTCDate(start.getUTCDate() + 6);
-      const day = d => d.getUTCDate();
-      const mon = d => d.toLocaleDateString('en-US', { month:'short', timeZone:'UTC' });
-      return start.getUTCMonth() === end.getUTCMonth()
-        ? `${mon(start)} ${day(start)}–${day(end)}`
-        : `${mon(start)} ${day(start)} – ${mon(end)} ${day(end)}`;
-    }
-    function setWeekLabels(upcomingISO, previousISO) {
-      if (upcomingISO) txt('week-upcoming-label', fmtWeekRange(upcomingISO));
-      if (previousISO) txt('week-previous-label', fmtWeekRange(previousISO));
-    }
-
-    /* Two-window community widget: each card shows its count plus the members
-       (name + date) who reached that milestone this week. */
-    function renderWeek(tw) {
-      if (!tw) return;
-      setWeekLabels(tw.upcoming_week_of, tw.previous_week_of);
-      const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      const cards = [
-        ['w-medicals',   'wl-medicals',   tw.medicals],
-        ['w-interviews', 'wl-interviews', tw.interviews],
-        ['w-flights',    'wl-flights',    tw.flights],
-        ['w-dq',         'wl-dq',         tw.dqs],
-        ['w-i130',       'wl-i130',       tw.approved],
-      ];
-      const sorted = raw => (raw || []).slice().sort((a, b) => new Date(a.date) - new Date(b.date));
-      const items = list => list.map(m =>
-        `<li><span class="wm-name">${esc(m.name)}${m.note ? `<span class="wm-note">${esc(m.note)}</span>` : ''}</span><span class="wm-date">${fmtShort(m.date)}</span></li>`
-      ).join('');
-      /* Interviews card also lists the following week, so short-notice
-         reschedules show before their week starts. Hidden when empty. */
-      const next = sorted(tw.interviews_next);
-      const wrap = document.getElementById('wl-interviews-next-wrap');
-      if (wrap) {
-        wrap.hidden = !next.length;
-        if (tw.next_week_of) txt('week-next-label', fmtWeekRange(tw.next_week_of));
-        set('wl-interviews-next', items(next));
-      }
-
-      /* Only show milestones that happened: a card with nothing in it is
-         hidden, and a group with nothing in it says so in one line. */
-      let shown = 0;
-      for (const [countId, listId, raw] of cards) {
-        const list = sorted(raw);
-        set(countId, String(list.length));
-        const ul = document.getElementById(listId);
-        if (ul) ul.innerHTML = items(list);
-        const card = document.getElementById(countId).closest('.week-card');
-        const hasNext = countId === 'w-interviews' && next.length;
-        card.hidden = !list.length && !hasNext;
-        if (!card.hidden) shown++;
-      }
-      document.querySelectorAll('.week-group').forEach(group => {
-        const empty = !group.querySelector('.week-card:not([hidden])');
-        group.querySelector('.week-grid').hidden = empty;
-        group.querySelector('.week-group__empty').hidden = !empty;
-      });
-
-      /* Nothing at all this week: one line instead of two empty groups, and
-         the call to submit dates leads. */
-      const quiet = shown === 0;
-      document.querySelectorAll('.week-group').forEach(g => { g.hidden = quiet; });
-      document.getElementById('week-quiet').hidden = !quiet;
-      txt('week-cta-text', quiet
-        ? 'Had a medical, interview, DQ or approval? Add your dates so the next person can plan.'
-        : 'Upcoming appointments and recent milestones that members reported to the community tracker.');
-    }
-
-    /* Boot */
-    async function boot() {
-      let d;
-      try {
-        d = await (window._dataPromise || fetch('/api/data').then(r => r.json()));
-        if (!d || !d.meta) throw new Error('empty');
-      } catch {
-        d = FB;
-      }
-      renderWeek(d.this_week);
-    }
-
-    document.readyState === 'loading'
-      ? document.addEventListener('DOMContentLoaded', boot)
-      : boot();
-  </script>
 </body>
 </html>

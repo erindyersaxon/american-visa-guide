@@ -57,6 +57,21 @@
 .dsx-how strong { color: var(--text-primary, var(--color-ink)); }
 .dsx-how a { color: var(--color-ink); }
 
+/* The landing page. calm.css caps every p and li at 66 characters and puts
+   64px over an h2, so these start ":root body" to outrank it. */
+:root body #main-content.dsx .dsx-status { max-width: none; margin: 24px 0 12px; padding: 16px 20px; }
+:root body #main-content.dsx .dsx-status { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+:root body #main-content.dsx .dsx-status__dot { margin-top: 8px; }
+:root body #main-content.dsx .dsx-status__text { max-width: 66ch; }
+:root body #main-content.dsx .dsx-status .dsx-go { grid-column: 2; justify-self: start; }
+:root body #main-content.dsx .dsx-group { margin-top: 40px; }
+:root body #main-content.dsx .dsx-group > h2 { margin-top: 0; }
+:root body #main-content.dsx .dsx-pages > li { max-width: none; }
+:root body #main-content.dsx .dsx-pages .dsx-desc a, :root body #main-content.dsx .dsx-pages .dsx-when a { display: inline; min-height: 0; font: inherit; color: inherit; }
+@media (min-width: 601px) {
+  :root body #main-content.dsx .dsx-pages--official > li { grid-template-columns: minmax(0, 1fr) 176px; }
+}
+
 /* Source line under each topic page's heading */
 .dsx-source { font: 400 15px/1.5 var(--font-ui); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }
 

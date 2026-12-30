@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="/js/consent.js?v=20261202d" defer></script>
+<script src="/js/consent.js?v=20261229short" defer></script>
   <title>I-130s across the US: Data | American Visa Guide</title>
   <meta name="description" content="How many I-130 petitions USCIS receives and decides each quarter, how many are denied, and how long they take. Official USCIS figures.">
   <link rel="canonical" href="https://www.americanvisaguide.com/data/i130-us">
   <meta property="og:title" content="I-130s across the US: Data | American Visa Guide">
   <meta property="og:description" content="How many I-130 petitions USCIS receives and decides each quarter, how many are denied, and how long they take. Official USCIS figures.">
   <meta property="og:image" content="https://www.americanvisaguide.com/images/og-home.png">
-  <meta property="og:url" content="https://www.americanvisaguide.com/data/i130-me">
+  <meta property="og:url" content="https://www.americanvisaguide.com/data/i130-us">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.americanvisaguide.com/images/og-home.png">
@@ -19,15 +19,15 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/data-section.css?v=20261227color">
-  <link rel="stylesheet" href="/css/nav.css?v=20261228forms">
-  <script src="/js/nav.js?v=20261228forms" defer></script>
+  <link rel="stylesheet" href="/css/data-section.css?v=20261229still">
+  <link rel="stylesheet" href="/css/nav.css?v=20261230roundup">
+  <script src="/js/nav.js?v=20261230roundup" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
-<link rel="stylesheet" href="/css/section-nav.css?v=20261226steady">
+<link rel="stylesheet" href="/css/section-nav.css?v=20261229still">
 <link rel="stylesheet" href="/css/av-charts.css?v=20261227color">
 <link rel="stylesheet" href="/css/calm.css?v=20261223history">
-<script src="/js/section-nav.js?v=20261228roundup" data-section="data" defer></script>
+<script src="/js/section-nav.js?v=20261230roundup" data-section="data" defer></script>
 <!-- fair:jsonld -->
 <script type="application/ld+json">
 {
@@ -190,6 +190,17 @@
 
       </div>
     </section>
+<!-- contents box: written by scripts/fill-contents.mjs, do not edit -->
+<nav class="toc otp toc--auto" data-pagefind-ignore="" aria-label="On this page"><p class="otp__hd">On this page</p><ol>
+<li><a href="#official-hd">The national picture</a></li>
+<li><a href="#sec-uscis-i-130-petitions-for-immediate-relatives">USCIS: I-130 petitions for immediate relatives</a></li>
+<li><a href="#sec-petitions-received-approved-and-denied-each-quar">Petitions received, approved and denied each quarter</a></li>
+<li><a href="#sec-share-of-i-130-decisions-that-were-denials-each-">Share of I-130 decisions that were denials, each quarter</a></li>
+<li><a href="#od-queue-hd">USCIS moved most immediate-relative I-130s to field offices</a></li>
+<li><a href="#sec-immediate-relative-i-130-petitions-awaiting-a-us">Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</a></li>
+<li><a href="#od-related-hd">USCIS: fiancé(e) petitions, removing conditions and citizenship</a></li>
+</ol></nav>
+<!-- /contents box -->
 
     <!-- USCIS: I-130 petitions (moved from the old /data "National Picture" section) -->
     <section class="content-section av-charts" id="official-data" aria-labelledby="official-hd">
@@ -205,17 +216,17 @@
           <p class="dsx-m-0">I take no position on immigration policy. I publish the agencies&rsquo; own figures so you can plan with them. Expect longer timelines than any official estimate, keep your civil documents and financial evidence current, and check the date on any guidance you rely on, mine included.</p>
         </div>
 
-        <h3 class="od-h3">USCIS: I-130 petitions for immediate relatives</h3>
+        <h3 id="sec-uscis-i-130-petitions-for-immediate-relatives" class="od-h3">USCIS: I-130 petitions for immediate relatives</h3>
         <p class="od-text">Spouses, unmarried children under 21 and parents of US citizens (visa codes CR1 or IR1 for spouses, CR2 or IR2 for children, IR5 for parents). These have no annual cap, so USCIS decisions set their pace.</p>
         <div class="av-grid">
           <div class="av-card av-wide" id="od-chart-approvals">
-            <h3>Petitions received, approved and denied each quarter</h3>
+            <h3 id="sec-petitions-received-approved-and-denied-each-quar">Petitions received, approved and denied each quarter</h3>
             <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
             <p class="av-muted">Each line is named at its right end. Received is dashed and Denied is dotted.</p>
             <div class="av-chart av-h300 dash-skeleton" data-draw="ir-flow" data-source="i130_ir" data-aria="Line chart of immediate-relative I-130 petitions USCIS received, approved and denied each quarter, October 2023 to September 2026. Approvals ran between about 127,000 and 233,000 a quarter until March 2026, then fell to 82,636 in April to June 2026 and 74,626 in July to September 2026, the lowest in the period. Receipts fell from 203,682 in January to March 2025 to 126,417 in April to June 2026, then rose to 132,586. Denials stayed between about 9,800 and 17,500 a quarter."></div>
           </div>
           <div class="av-card av-wide" id="od-chart-denials">
-            <h3>Share of I-130 decisions that were denials, each quarter</h3>
+            <h3 id="sec-share-of-i-130-decisions-that-were-denials-each-">Share of I-130 decisions that were denials, each quarter</h3>
             <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
             <p class="av-muted">Family preference petitions (F1 to F4) have always run far higher; their figures are in the table further down.<sup><a href="#denial-fn-1">1</a></sup></p>
             <div class="av-chart av-h240 dash-skeleton" data-draw="denial" data-source="denial_rates" data-aria="Line chart of the I-130 denial rate each quarter, October 2023 to September 2026. Immediate relatives: between 6.7% and 10% until December 2025, then 11.5% in January to March 2026, 16.8% in April to June 2026 and 17.0% in July to September 2026. Family preference: between 28% and 57% in every quarter."></div>
@@ -269,7 +280,7 @@
         <h3 class="od-h3" id="od-queue-hd">USCIS moved most immediate-relative I-130s to field offices</h3>
         <p class="od-text">USCIS used to decide most of these petitions at its service centers. Between April and September 2026 it moved almost all of them to field offices, which also interview applicants and decide green cards and citizenship. It now sends almost every new petition there too. USCIS has not announced or explained the move. Checked 27 November 2026.</p>
         <div class="av-card" id="od-chart-queue">
-          <h3>Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</h3>
+          <h3 id="sec-immediate-relative-i-130-petitions-awaiting-a-us">Immediate-relative I-130 petitions awaiting a USCIS decision nationwide</h3>
           <p class="av-from"><span class="av-tag">Official: USCIS</span></p>
           <div class="av-chart av-h300 dash-skeleton" data-draw="office" data-scale="count" data-source="i130_office" data-aria="Stacked bar chart of immediate-relative I-130 petitions pending at the end of each quarter, October 2023 to September 2026, split by service centers and field offices. Service centers held between about 431,000 and 584,000 until March 2026, then 62,418 in June 2026 and 20,510 in September 2026. Field offices held between about 265,000 and 318,000, then 724,305 in June 2026 and 817,937 in September 2026."></div>
           <div class="av-legend"><span><i class="av-sw av-sw--stripe" data-swatch="c2"></i>Field offices and the National Benefits Center</span><span><i class="av-sw" data-swatch="c1"></i>Service centers</span></div>
@@ -461,6 +472,7 @@
 
   <div class="container"><details class="page-history article-reviewed" id="page-history">
   <summary>Page history</summary>
+  <p class="text-small text-muted">29 December 2026, layout: the &ldquo;On this page&rdquo; list now loads with the page, so the text no longer moves as it opens. No facts or figures changed.</p>
   <p class="text-small text-muted">27 December 2026, charts: every chart now uses the same colors, with dashes and stripes so they are easier to read with color blindness. Color no longer shows where figures come from. A label above each chart does. No facts or figures changed.</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
   <p class="text-small text-muted">Later on 23 December 2026, layout: charts and tables now fit the paper when you print this page. No facts or figures changed.</p>

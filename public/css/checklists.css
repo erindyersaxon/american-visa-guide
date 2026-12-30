@@ -632,3 +632,5 @@
   inset: 0;
   z-index: -1;
 }
+/* The printed address is the link text, so print.css need not add it again. */
+@media print { .tool-credit a::after, .tool-support a::after { content: none; } .tool-support .no-print { display: none; } }

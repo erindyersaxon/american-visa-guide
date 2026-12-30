@@ -24,6 +24,8 @@
 .news-points li { margin:0 0 0.35rem; }
 .news-sources { margin:0.5rem 0 0; font-size:14px; color:#334155; line-height:1.55; }
 .news-sources a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
+.news-full { margin:0.5rem 0 0; }
+.news-full a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
 .news-empty { color:#334155; }
 .news-more { margin:1rem 0 0; }
 .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
@@ -31,13 +33,14 @@
 .news-month + .news-month { margin-top:2rem; }
 .news-month-hd { font-size:20px; font-weight:700; color:var(--color-ink); margin:0 0 0.75rem; padding-bottom:0.4rem; border-bottom:2px solid var(--color-ink); }
 
-/* Phones and tablets: jump to a month. The rail takes over at 1100px. */
-.news-jump { margin:0 0 1.5rem; padding:0.85rem 1rem; background:var(--color-tint); border-radius:0.5rem; font-size:15px; line-height:1.7; }
-.news-jump-hd { font-size:15px; font-weight:700; margin:0 0 0.25rem; color:var(--color-ink); }
-.news-jump p { margin:0; display:flex; flex-wrap:wrap; column-gap:0.6rem; }
-.news-jump b { font-weight:600; margin-right:0.1rem; }
-.news-jump a { color:var(--color-ink); text-decoration:underline; text-underline-offset:2px; }
-.news-jump a[hidden] { display:none; }
+/* Links to the month pages, after the list */
+.news-by-month { margin:4rem 0 0; }
+.news-by-month h2 { margin:0 0 0.75rem; }
+.news-by-month ul { list-style:none; margin:0; padding:0; }
+:root body #main .news-by-month li { display:flex; justify-content:space-between; gap:1rem; max-width:none; margin:0; padding:0.75rem 0; border-top:1px solid var(--color-border); }
+.news-by-month a { color:var(--color-ink); font-weight:700; text-underline-offset:3px; }
+.news-by-month a[aria-current="page"] { text-decoration:none; }
+.news-by-month span { flex:none; color:var(--color-ink-muted); }
 
 /* Wide screens: text on the left, a "News by date" rail on the right,
    on the same frame as the stage pages' rail (section-nav.css, .srail). */
@@ -49,7 +52,6 @@
     margin-left:calc((100vw - var(--nrail-frame)) / 2); margin-right:0;
     max-width:min(68ch, calc(var(--nrail-frame) - var(--nrail-width) - var(--nrail-gap)));
   }
-  .news-jump { display:none; }
   .news-rail {
     display:block; position:fixed; z-index:10;
     top:calc(var(--sticky-offset, 64px) + 40px);
@@ -74,8 +76,8 @@
 .news-rail a:hover { color:var(--color-ink); }
 .news-rail a:hover span { text-decoration:underline; }
 .news-rail a[aria-current="true"] { border-left-color:var(--color-mark); color:var(--color-ink); font-weight:600; }
-.news-rail a:focus-visible, .news-jump a:focus-visible { outline:3px solid var(--color-ink); outline-offset:2px; }
-@media print { .news-rail, .news-jump { display:none !important; } }
+.news-rail a:focus-visible { outline:3px solid var(--color-ink); outline-offset:2px; }
+@media print { .news-rail, .news-by-month { display:none !important; } }
 @media (prefers-reduced-motion: reduce) { .news-rail { transition:none; } }
 
 /* The filters need JavaScript. */

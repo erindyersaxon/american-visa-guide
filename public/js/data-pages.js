@@ -11,7 +11,7 @@
   /* FB keeps only what the status line reads: the latest drop, in the
      /api/data shape. It has no next window, because a fixed one expires. */
   const FB = {
-    meta: { total_members: 219 },
+    meta: { total_members: 302 }, // as of 28 December 2026; not shown on the page
     il_schedule: {
       recent_drops: [
         { date:'2026-07-14', dq_to:'2026-04-14' },

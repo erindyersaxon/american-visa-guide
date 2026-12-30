@@ -195,6 +195,24 @@
     $('d-results').innerHTML = out.join('');
   }
 
+  function setError(on) {
+    $('d-interview-error').hidden = !on;
+    if (on) $('d-interview').setAttribute('aria-invalid', 'true');
+    else $('d-interview').removeAttribute('aria-invalid');
+  }
+  function hasStartDate() { return !!($('d-interview').value || $('d-letter').value); }
+
+  // Results update as dates are typed, so the button has to show where they
+  // are, or say what is missing.
+  function submit() {
+    check();
+    setError(!hasStartDate());
+    if (!hasStartDate()) { $('d-interview').focus(); return; }
+    const title = $('results-title');
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: 'start' });
+  }
+
   function init() {
     const form = $('d-form');
     if (!form) return;
@@ -202,11 +220,12 @@
       const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
       if (saved) FIELDS.forEach(f => { if (saved[f]) $('d-' + f).value = saved[f]; });
     } catch (e) { /* storage unavailable */ }
-    form.addEventListener('input', check);
-    form.addEventListener('submit', e => { e.preventDefault(); check(); });
+    form.addEventListener('input', () => { check(); if (hasStartDate()) setError(false); });
+    form.addEventListener('submit', e => { e.preventDefault(); submit(); });
     $('d-clear').addEventListener('click', () => {
       FIELDS.forEach(f => { $('d-' + f).value = ''; });
       try { localStorage.removeItem(STORE_KEY); } catch (e) { /* ignore */ }
+      setError(false);
       check();
     });
     check();
