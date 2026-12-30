@@ -15,41 +15,36 @@ test('the headline is the agreed one, with no eyebrow above it', () => {
   assert.doesNotMatch(h1, /<em|<i\b/);
 });
 
-test('one list covers all nine stages', () => {
-  assert.equal((html.match(/Where are you in the process\?/g) || []).length, 1);
-  const titles = [...html.match(/<ol class="home-stages">([\s\S]*?)<\/ol>/)[1].matchAll(/<a href="([^"]+)"><span class="sr-only">[^<]*<\/span>([^<]+)</g)]
-    .map((m) => [m[1], m[2]]);
-  assert.deepEqual(titles.map((t) => t[1]), ['USCIS / I-130', 'National Visa Center (NVC)',
-    'Waiting for the interview letter', 'Interview letter (IL) received', 'Medical exam', 'Embassy interview',
-    'After the interview', 'Before you leave the UK', 'US entry']);
-});
-
 // Option B (Erin, 23 December 2026): the reader's own situation comes first.
-test('nine situations come first, each naming its stage', () => {
-  const list = html.match(/<ul class="sits"[^>]*>([\s\S]*?)<\/ul>/)[1];
-  const items = [...list.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><span class="sit__stage">Stage (\d): ([^<]+)<\/span><\/li>/g)];
-  assert.deepEqual(items.map((m) => [m[2], m[1]]), [
-    ['Just starting', '/guide'],
-    ['I-130 approved, NVC emailed me', '/guide/nvc'],
-    ['DQ’d, waiting for a letter', '/guide/waiting'],
-    ['My interview letter arrived', '/guide/interview-letter'],
-    ['I have an interview date', '/guide/interview#action-list-title'],
-    ['I have been called back after a 221(g)', '/guide/interview/reinterview'],
-    ['I was handed a 221(g)', '/guide/after-interview/221g'],
-    ['Visa in my passport', '/guide/before-you-leave'],
-    ['Just landed', '/life'],
+// Since 29 December 2026 (Erin) one list holds both the situation and its stage.
+test('one list covers all nine stages, each starting with the reader\'s situation', () => {
+  assert.equal((html.match(/Where are you in the process\?/g) || []).length, 1);
+  const list = html.match(/<ol class="sits"[^>]*>([\s\S]*?)<\/ol>/)[1];
+  const items = [...list.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><span class="sit__stage">Stage (\d): ([^<]+)<\/span>/g)];
+  assert.equal(items.length, list.match(/<li>/g).length);
+  assert.deepEqual(items.map((m) => [m[3], m[2], m[1]]), [
+    ['1', 'Just starting', '/guide/i130'],
+    ['2', 'I-130 approved, NVC emailed me', '/guide/nvc'],
+    ['3', 'Documents accepted (DQ), waiting for a letter', '/guide/waiting'],
+    ['4', 'My interview letter arrived', '/guide/interview-letter'],
+    ['5', 'Booking my medical', '/guide/medical'],
+    ['6', 'I have an interview date', '/guide/interview'],
+    ['7', 'My interview is done', '/guide/after-interview'],
+    ['8', 'Visa in my passport', '/guide/before-you-leave'],
+    ['9', 'Flying soon, or just landed', '/guide/us-entry'],
   ]);
-  for (const [, , , n, name] of items)
-    assert.ok(html.includes(`<span class="sr-only">Stage ${n}: </span>${name}</a>`), `Stage ${n} is named as in the stage list`);
-  assert.ok(html.indexOf('class="sits"') < html.indexOf('class="home-stages"'));
+  // Both 221(g) situations stay one tap away.
+  assert.match(list, /href="\/guide\/interview\/reinterview">Called back after a 221\(g\)\?/);
+  assert.match(list, /href="\/guide\/after-interview\/221g">Handed a 221\(g\)\?/);
+  assert.match(html, /href="\/guide\/other-embassies"/);
 });
 
-test('phase durations come before the community week, and link to the forecast', () => {
+test('the stages come before the phase durations, which link to the forecast', () => {
   const at = (id) => html.indexOf(`id="${id}"`);
   assert.ok(at('stages-title') < at('data-title'));
-  assert.ok(at('data-title') < at('week-hd'));
+  assert.ok(at('data-title') < at('news-hd'));
   assert.match(html, /id="data-title"[\s\S]*?href="\/data\/how-long"/);
-  assert.match(html, /This week in the community/);
+  assert.match(html, />Add your dates<\/a>/);
 });
 
 test('the phase band matches the forecast page', () => {
@@ -70,11 +65,6 @@ test('the phase band matches the forecast page', () => {
   for (const [, label, iso] of dates) assert.equal(iso, date(label.toLowerCase()), label);
 });
 
-test('community dates are written the US way', () => {
-  assert.doesNotMatch(html, /en-GB/);
-  assert.match(html, /toLocaleDateString\('en-US'/);
-});
-
 test('the search box sits under the banner and searches the whole site', () => {
   const banner = html.indexOf('class="tg-banner"');
   const search = html.indexOf('class="home-search"');
@@ -84,7 +74,8 @@ test('the search box sits under the banner and searches the whole site', () => {
   assert.match(form[0], /action="\/search"/);
   assert.match(form[1], /<label[^>]*for="home-q"/);
   assert.match(form[1], /<input id="home-q" name="q" type="search"/);
-  for (const [, href] of html.match(/<ul class="home-quick"[^>]*>([\s\S]*?)<\/ul>/)[1].matchAll(/href="([^"]+)"/g)) {
+  const quick = [...html.matchAll(/<ul class="home-quick"[^>]*>([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('');
+  for (const [, href] of quick.matchAll(/href="([^"]+)"/g)) {
     assert.ok(fs.existsSync(path.join(ROOT, 'public', href.slice(1) + '.html')), `${href} exists`);
   }
 });
