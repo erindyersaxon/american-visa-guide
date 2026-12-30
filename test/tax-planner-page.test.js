@@ -113,7 +113,7 @@ test('the page and the spreadsheet both say this is not tax advice and suggest a
 
 test('the planner page lists the same tax firms and tools as Tax after you move', () => {
   const html = page();
-  const section = html.slice(html.indexOf('id="tax-preparation"'), html.indexOf('id="help"'));
+  const section = html.slice(html.indexOf('id="tax-preparation"'), html.indexOf('id="questions"'));
   assert.match(section, /do not support clients after relocation/);
   for (const url of FIRMS) {
     assert.ok(section.includes(`href="${url}"`), url);
