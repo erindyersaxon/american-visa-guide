@@ -172,6 +172,13 @@ function unlabelledCell(p) {
 }
 holdsRule('(i) tables on stage pages stack on a phone: every cell has a data-label', content,
   unlabelledCell, []);
+test('(i) fee tables have two columns, because they do not stack on a phone', () => {
+  for (const p of content) {
+    for (const t of p.main.match(/<table[^>]*\bfee-table\b[\s\S]*?<\/thead>/g) || []) {
+      assert.equal((t.match(/<th\b/g) || []).length, 2, p.url || p.file || t.slice(0, 120));
+    }
+  }
+});
 test('(i) the N-400 calculator labels its table cells', () => {
   const js = fs.readFileSync(path.join(PUB, 'js', 'n400-calculator.js'), 'utf8');
   assert.match(js, /data-label="What it is for"/);
