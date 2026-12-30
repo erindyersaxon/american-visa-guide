@@ -19,12 +19,70 @@
   --nav-text-strong: var(--color-on-blue);
   --nav-mark: var(--color-mark-on-blue);
   --nav-control: var(--color-blue-control);
+  --nav-cta-bg: var(--color-on-blue);
+  --nav-cta-bg-hover: var(--color-tint-strong);
+  --nav-cta-text: var(--color-brand-blue);
+  --nav-wm-red: var(--color-mark-on-blue);
+  --nav-wm-blue: var(--color-on-blue-faint);
+  --sticky-offset: 68px; /* the header's height; in-page anchors land below it */
+}
+
+/* The header itself is white. The footer and policy strip stay blue. */
+#nav-placeholder:empty,
+.site-nav,
+nav[aria-label="Main navigation"]:empty {
+  --nav-bg: var(--color-paper);
+  --nav-raised: var(--color-tint);
+  --nav-line: var(--color-border-mid);
+  --nav-text: var(--color-ink);
+  --nav-text-muted: var(--color-ink-soft);
+  --nav-text-strong: var(--color-ink);
+  --nav-mark: var(--color-mark);
+  --nav-control: var(--color-border-strong);
+  --nav-cta-bg: var(--color-brand-blue);
+  --nav-cta-bg-hover: var(--color-blue-deep);
+  --nav-cta-text: var(--color-on-blue);
+  --nav-wm-red: var(--color-mark);
+  --nav-wm-blue: var(--color-brand-blue);
+}
+
+@media (min-width: 901px) {
+  :root { --sticky-offset: 84px; }
+
+  /* Desktop homepage: a slim blue menu bar under the full banner */
+  :root.has-masthead { --sticky-offset: 56px; }
+  .has-masthead .site-nav,
+  .has-masthead #nav-placeholder:empty {
+    --nav-bg: var(--color-brand-blue);
+    --nav-raised: var(--color-blue-raised);
+    --nav-line: var(--color-blue-line);
+    --nav-text: var(--color-on-blue);
+    --nav-text-muted: var(--color-on-blue-muted);
+    --nav-text-strong: var(--color-on-blue);
+    --nav-mark: var(--color-mark-on-blue);
+    --nav-control: var(--color-blue-control);
+    --nav-cta-bg: var(--color-on-blue);
+    --nav-cta-bg-hover: var(--color-tint-strong);
+    --nav-cta-text: var(--color-brand-blue);
+    --nav-wm-red: var(--color-mark-on-blue);
+    --nav-wm-blue: var(--color-on-blue-faint);
+  }
+}
+
+/* The handwriting: a subset with only the letters of "American Visa" and
+   "Erin's" (see /fonts/README.txt). */
+@font-face {
+  font-family: 'Nothing You Could Do';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/nothing-you-could-do-wordmark.woff2') format('woff2');
 }
 
 /* Sitewide rules that every page needs. nav.css is the one stylesheet that
    all pages load, so they live here. */
 html {
-  scroll-padding-top: 5rem; /* anchors land below the 64px sticky nav (WCAG 2.4.11) */
+  scroll-padding-top: calc(var(--sticky-offset) + 8px); /* anchors land below the sticky nav (WCAG 2.4.11) */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -110,9 +168,8 @@ html {
 #nav-placeholder:empty,
 nav[aria-label="Main navigation"]:empty {
   box-sizing: border-box;
-  height: 64px;
+  height: var(--sticky-offset);
   background-color: var(--nav-bg);
-  border-bottom: 1px solid var(--nav-raised);
 }
 
 /* Without JavaScript the header never arrives, so don't hold its place. */
@@ -125,9 +182,8 @@ nav[aria-label="Main navigation"]:empty {
   position: sticky;
   top: 0;
   z-index: 100;
-  height: 64px;
+  height: var(--sticky-offset);
   background-color: var(--nav-bg);
-  border-bottom: 1px solid var(--nav-raised);
 }
 
 .nav-container {
@@ -135,9 +191,12 @@ nav[aria-label="Main navigation"]:empty {
   align-items: center;
   justify-content: space-between;
   height: 100%;
+  position: relative;
+  box-sizing: border-box;
   max-width: 1280px;
   margin-inline: auto;
   padding-inline: 1.5rem;
+  padding-bottom: 8px; /* room for the route line */
   gap: 1rem;
 }
 
@@ -149,25 +208,106 @@ nav[aria-label="Main navigation"]:empty {
   flex-shrink: 0;
 }
 
-.nav-brand-mark {
+/* The wordmark: THE GUIDE with "American Visa" written in above the caret.
+   Shared by the header and the homepage banner (the-guide-banner.css), which
+   sets its own sizes. */
+.wordmark {
+  --wm-size: 25px;
+  --wm-note: 14px;
+  --wm-room: 13px; /* space above the capitals for the handwriting */
+  display: inline-flex;
+  align-items: center;
+  padding-top: var(--wm-room);
+  font-family: var(--font-wordmark);
+  font-size: var(--wm-size);
+  font-weight: 700;
+  font-variation-settings: 'opsz' 60;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--nav-text-strong);
+}
+
+.wm-last { margin-right: -0.08em; } /* the last letter's spacing */
+
+.wm-sparkles {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  margin-right: 0.3em;
+}
+.wm-sparkles .a { fill: var(--nav-wm-red); }
+.wm-sparkles .b { fill: var(--nav-wm-blue); }
+
+.wm-caret {
+  position: relative;
+  flex: none;
+  width: 0.42em;
+  height: 1em;
+  margin-right: 0.04em;
+}
+.wm-caret svg {
+  position: absolute;
+  bottom: -0.02em;
+  left: 46%;
+  width: 0.26em;
+  height: 0.36em;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.wm-caret polyline {
+  fill: none;
+  stroke: var(--nav-wm-red);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.wm-note {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-bottom: 0.02em;
+  transform: translateX(-50%) rotate(-4deg);
+  font-family: 'Nothing You Could Do', 'Bradley Hand', cursive;
+  font-size: var(--wm-note);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: none;
+  color: var(--nav-wm-red);
+}
+
+/* London to USA: a red end, a blue end and a mark for each of the nine stages */
+.route-line {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
+  justify-content: space-evenly;
+  height: 9px;
+  background: linear-gradient(var(--nav-text-strong), var(--nav-text-strong)) center / 100% 1px no-repeat;
+}
+.route-line b { width: 1px; height: 9px; background: var(--nav-text-strong); }
+.route-line i { position: absolute; top: 0; width: 9px; height: 9px; border-radius: 50%; }
+.route-line i:first-child { left: 0; background: var(--nav-wm-red); }
+.route-line i:last-child { right: 0; background: var(--nav-wm-blue); }
+
+.nav-route {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 3px;
+  left: 1.5rem;
 }
 
-.nav-brand-text {
-  font-family: var(--font-wordmark);
-  font-weight: 600;
-  font-size: 1.125rem;
-  color: var(--nav-text-strong);
-  line-height: 1;
-}
+@media (min-width: 901px) {
+  .wordmark { --wm-size: 30px; --wm-note: 15px; --wm-room: 15px; }
 
-.nav-brand-text span {
-  font-style: italic;
-  color: var(--nav-text-strong);
+  .has-masthead .site-nav .wordmark { --wm-size: 22px; --wm-note: 14px; --wm-room: 12px; }
+  .has-masthead .nav-container { padding-bottom: 0; }
+  .has-masthead .nav-route { display: none; }
+  .has-masthead .site-nav--under-masthead .nav-brand { visibility: hidden; }
 }
 
 .nav-menu {
@@ -314,8 +454,8 @@ nav[aria-label="Main navigation"]:empty {
 
 .site-nav .nav-link--cta {
   gap: 0.4rem;
-  color: var(--nav-bg);
-  background-color: var(--nav-text-strong);
+  color: var(--nav-cta-text);
+  background-color: var(--nav-cta-bg);
   font-weight: 600;
   padding-inline: 0.9rem;
 }
@@ -327,8 +467,8 @@ nav[aria-label="Main navigation"]:empty {
 }
 
 .site-nav .nav-link--cta:hover {
-  color: var(--nav-bg);
-  background-color: var(--color-tint-strong);
+  color: var(--nav-cta-text);
+  background-color: var(--nav-cta-bg-hover);
 }
 
 .visually-hidden-nav {
@@ -355,10 +495,10 @@ nav[aria-label="Main navigation"]:empty {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: none;
-  border: 1px solid var(--nav-line);
+  border: 1px solid var(--nav-control);
   border-radius: var(--radius-md, 0.375rem);
   cursor: pointer;
   padding: 0.5rem;
@@ -412,6 +552,7 @@ nav[aria-label="Main navigation"]:empty {
 
   .nav-submenu {
     position: absolute;
+    z-index: 1; /* over the route line */
     top: calc(100% + 0.5rem);
     left: 0;
     min-width: 19rem;
@@ -435,10 +576,10 @@ nav[aria-label="Main navigation"]:empty {
 
   .nav-menu {
     position: fixed;
-    top: 64px;
+    top: var(--sticky-offset);
     left: 0;
     right: 0;
-    max-height: calc(100vh - 64px);
+    max-height: calc(100vh - var(--sticky-offset));
     overflow-y: auto;
     flex-direction: column;
     align-items: stretch;
@@ -676,7 +817,3 @@ nav[aria-label="Main navigation"]:empty {
   padding-top: 1.25rem;
   border-top: 1px solid var(--nav-line);
 }
-
-/* Height of the sticky nav, so in-page anchors land below it. */
-:root { --sticky-offset: 64px; }
-html { scroll-padding-top: calc(var(--sticky-offset) + 8px); }
