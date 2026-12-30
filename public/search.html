@@ -13,8 +13,8 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
   <link rel="stylesheet" href="/css/nav.css?v=20261230banner">
-  <script src="/js/nav.js?v=20261230banner" defer></script>
-  <link rel="stylesheet" href="/css/guide-article.css?v=20261220nolist">
+  <script src="/js/nav.js?v=20261230plain" defer></script>
+  <link rel="stylesheet" href="/css/guide-article.css?v=20261230links">
   <link rel="stylesheet" href="/css/readability.css?v=20261227color">
   <!-- Built at deploy time by scripts/build-search.mjs -->
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css">
@@ -39,6 +39,10 @@
     #search .pagefind-ui__search-input:focus { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 
     .search-label:not([hidden]) { display: block; margin: 0 0 0.5rem; font-weight: 700; }
+
+    #search .search-pick:not([hidden]) { display: block; margin: 20px 0 0; padding: 12px 20px; border-left: 6px solid var(--color-ink); }
+    #search .search-pick p { margin: 0; }
+    #search .search-pick__label { font-weight: 700; }
 
     .search-common { margin: 0 0 1.75rem; }
     .search-common__label { margin: 0 0 0.5rem; font-size: 0.875rem; font-weight: 700; }
@@ -93,6 +97,7 @@
 
 <div id="footer-placeholder"></div>
 
+<script src="/js/search-picks.js?v=20261230picks"></script>
 <script src="/pagefind/pagefind-ui.js"></script>
 <script>
   (function () {
@@ -118,6 +123,10 @@
       showSubResults: true,
       excerptLength: 24,
       autofocus: true,
+      // Search matches the start of a word, so "ACRO" also finds "across".
+      // Favor words close in length to the one typed, and count a title for
+      // less than Pagefind does (5), or "I-130s across the US" comes near the top.
+      ranking: { termSimilarity: 9, metaWeights: { title: 2 } },
       translations: {
         placeholder: 'Search, e.g. joint sponsor or 221(g)',
         zero_results: 'Nothing found for [SEARCH_TERM]. Try a shorter or different word, or browse the guide.'
@@ -125,6 +134,8 @@
       processResult: function (result) {
         result.url = cleanUrl(result.url);
         (result.sub_results || []).forEach(function (s) { s.url = cleanUrl(s.url); });
+        // News headlines are kept out of "title" so they get no title boost.
+        if (result.meta && result.meta.headline) result.meta.title = result.meta.headline;
         var section = result.meta && LABELS[result.meta.section];
         if (section && result.meta.title.indexOf(section + ': ') !== 0) {
           result.meta.title = section + ': ' + result.meta.title;
@@ -142,6 +153,30 @@
       document.querySelector('.search-label').hidden = false;
     }
 
+    // The hand-picked answer for a common search (js/search-picks.js) sits
+    // between the box and the results.
+    var pickBox = document.createElement('div');
+    pickBox.className = 'search-pick';
+    pickBox.setAttribute('role', 'status');
+    var drawer = mount.querySelector('.pagefind-ui__drawer');
+    if (drawer) drawer.parentNode.insertBefore(pickBox, drawer);
+    function showPick(term) {
+      var pick = window.AVGSearchPicks && window.AVGSearchPicks.pickFor(term);
+      pickBox.hidden = !pick;
+      pickBox.replaceChildren();
+      if (!pick) return;
+      var label = document.createElement('p');
+      label.className = 'search-pick__label';
+      label.textContent = 'Best match';
+      var line = document.createElement('p');
+      var link = document.createElement('a');
+      link.href = pick.url;
+      link.textContent = pick.title;
+      line.appendChild(link);
+      pickBox.append(label, line);
+    }
+    showPick('');
+
     // Keep the term in the address bar (?q=), so a search can be shared,
     // bookmarked, or reached from a form elsewhere on the site.
     function syncUrl(term) {
@@ -149,12 +184,14 @@
       if (term) url.searchParams.set('q', term); else url.searchParams.delete('q');
       history.replaceState(null, '', url);
       common.hidden = !!term;
+      showPick(term);
     }
 
     var initial = new URL(window.location.href).searchParams.get('q');
     if (initial) {
       ui.triggerSearch(initial);
       common.hidden = true;
+      showPick(initial);
     }
 
     mount.addEventListener('input', function (e) {

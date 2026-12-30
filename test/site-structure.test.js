@@ -37,8 +37,8 @@ test('the footer names the author, the non-affiliation and the official source',
   const nav = fs.readFileSync(path.join(ROOT, 'public/js/nav.js'), 'utf8');
   const foot = nav.slice(nav.indexOf('FOOTER_HTML'), nav.indexOf('`;', nav.indexOf('FOOTER_HTML')));
   const text = foot.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
-  for (const s of ['independent guide by Erin', 'not affiliated with the US Embassy London',
-    'does not constitute legal advice', 'The official source is travel.state.gov'])
+  for (const s of ["I'm Erin", 'not a lawyer', 'independent guide', 'not affiliated with the US Embassy London',
+    'Not legal advice', 'general information', 'the official source, travel.state.gov'])
     assert.ok(text.includes(s), s);
   assert.match(foot, /href="https:\/\/travel\.state\.gov\//);
 });
