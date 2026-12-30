@@ -740,3 +740,13 @@ test('each rate cell says why it is needed and which number to copy', () => {
     assert.match(accounts, /1\.00 U\.S\. Dollar =/);
   }
 });
+
+test('Start here and About carry the advice notice, and About lists the tax firms', async () => {
+  const { ADVICE } = await import('../scripts/tax-planner/sheets.mjs');
+  assert.ok(planner.book.getWorksheet('Start here').getCell('A3').text.startsWith(ADVICE));
+  const cells = [];
+  planner.book.getWorksheet('About').eachRow((row) => row.eachCell((c) => cells.push(c.value?.hyperlink || c.value)));
+  assert.ok(cells.includes(ADVICE));
+  for (const url of ['https://www.greenbacktaxservices.com/', 'https://universaltaxprofessionals.com/', 'https://brighttax.com/', 'https://www.myexpattaxes.com/', 'https://expatfile.tax/'])
+    assert.ok(cells.some((cell) => cell === url), url);
+});

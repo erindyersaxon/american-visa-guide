@@ -10,6 +10,8 @@ const ACCENTS = { 2027: { head: 'FF8A4B2A', answer: 'FFF8E9DF' } };
 export const YEAR = 'Data!$B$6';
 const YEAR_CHOICE = `'Start here'!$B$6`;
 const WARNING = 'Rough estimate, not tax advice';
+// Erin's words. The download page says the same, and a test compares them.
+export const ADVICE = 'This is not tax advice, and I am not a tax professional. I suggest new immigrants seek professional tax preparation for at least their first year.';
 const MONEY = '$#,##0;-$#,##0;$0';
 const POUNDS = '£#,##0.00';
 const DATE = 'd mmmm yyyy';
@@ -221,8 +223,12 @@ const RATE_NOTE = 'US tax returns are in dollars. The planner uses this rate to 
 
 export function buildStart(book, refs, data) {
   const sheet = addSheet(book, 'Start here', [58, 30, 68], 'Tax and FBAR planner');
-  put(sheet, 'A3', 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue is the planner’s answer.');
+  put(sheet, 'A3', { richText: [
+    { text: `${ADVICE}\n`, font: { name: 'Calibri', size: 11, bold: true } },
+    { text: 'For a couple where one spouse moves to the US. Fill in the yellow cells. Orange means the planner still needs an answer. Pale blue is the planner’s answer.', font: { name: 'Calibri', size: 11 } },
+  ] });
   sheet.mergeCells('A3:C3');
+  sheet.getRow(3).height = 54;
   const ask = (row, path, label, check, help, format) => {
     put(sheet, `A${row}`, label);
     input(sheet, refs, path, `B${row}`, check, format);
