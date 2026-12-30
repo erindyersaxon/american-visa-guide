@@ -141,6 +141,7 @@
         <a href="/about">About this site</a><br>
         <a href="/about/editorial-policy">Editorial policy</a><br>
         <a href="/about/corrections">Corrections</a><br>
+        <a href="/about/up-to-date">How up to date is this site?</a><br>
         <a href="/glossary">Glossary</a>
       </div>
       <div>
