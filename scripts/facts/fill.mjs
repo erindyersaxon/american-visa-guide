@@ -10,7 +10,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { feeValues } from './values.mjs';
+import { longDate, siteValues } from './values.mjs';
 
 const MARK = /<(span|time)\b[^>]*\sdata-fact=\\?"([^"\\]+)\\?"[^>]*>([^<]*)<\/\1>/g;
 const REVIEW = /<(\w+)\b[^>]*\sdata-fact-review=\\?"([^"\\]+)\\?"[^>]*>([\s\S]*?)<\/\1>/g;
@@ -25,10 +25,12 @@ export function fillMarks(source, values, where) {
   let filled = 0;
   const out = source.replace(MARK, (all, tag, name, old) => {
     filled += 1;
-    const { text, label } = lookUp(name);
-    if (plain(old) === text) return all;
+    const { text, label, datetime } = lookUp(name);
+    let open = all.slice(0, all.lastIndexOf(`${old}</`));
+    if (tag === 'time' && datetime) open = open.replace(/(\sdatetime=")[^"]*/, `$1${datetime}`);
+    if (plain(old) === text && all.startsWith(open)) return all;
     if (!changes.has(name)) changes.set(name, { name, label, from: plain(old), to: text });
-    return all.slice(0, all.lastIndexOf(old + '</')) + text + `</${tag}>`;
+    return `${open}${text}</${tag}>`;
   });
   const review = [...source.matchAll(REVIEW)].map(([, , names, text]) => ({ names: names.split(/\s+/), text: text.split(/<[^>]*>/).join('') }));
   review.forEach((r) => r.names.forEach(lookUp));
@@ -39,8 +41,6 @@ export function fillMarks(source, values, where) {
   }
   return { source: out, changes: [...changes.values()], review };
 }
-
-const longDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Moves the page's dates to today and adds an entry to its history. The
 // "Last reviewed" date stays: a new figure is not a review of the page.
@@ -63,6 +63,34 @@ export function feeSentence(changes) {
   const parts = changes.map((c) => `the ${c.label} is now ${c.to} (was ${c.from})`);
   return `update: ${[parts.slice(0, -1).join(', '), parts.at(-1)].filter(Boolean).join(' and ')}.`;
 }
+
+const WAITS = [['nvc.review', 'document review'], ['nvc.creation', 'case creation'], ['nvc.inquiry', 'replies to Public Inquiry Forms']];
+
+// before and after hold the NVC figures one page shows, by name.
+export function nvcSentence(before, after) {
+  if (!before.has('nvc.asof')) throw new Error('a page with NVC figures needs an nvc.asof mark');
+  const asOf = after.get('nvc.asof');
+  // A page may show the wait, or only the date NVC has reached.
+  const wait = (page, name) => {
+    const days = page.get(`${name}.days`) ?? page.get(`${name}.wait`);
+    if (days) return Number(days.match(/\d+/)[0]);
+    const on = page.get(`${name}.date`) ?? page.get(`${name}.short`);
+    if (!on) return null;
+    const until = page.get('nvc.asof');
+    const day = (s) => Date.parse(`${/\d{4}$/.test(s) ? s : `${s} ${until.slice(-4)}`} UTC`);
+    return Math.round((day(until) - day(on)) / 864e5);
+  };
+  const moves = WAITS.flatMap(([name, label]) => {
+    const [was, now] = [wait(before, name), wait(after, name)];
+    return was === now ? [] : [`${label} went from ${was} ${was === 1 ? 'day' : 'days'} to ${now}`];
+  });
+  const list = [moves.slice(0, -1).join(', '), moves.at(-1)].filter(Boolean).join(', and ');
+  const start = before.get('nvc.asof') === asOf ? `changed the NVC figures as of ${asOf}` : `NVC figures are now as of ${asOf}`;
+  return `data update: ${start}. ${list ? list[0].toUpperCase() + list.slice(1) : 'The waits did not change'}.`;
+}
+
+// The NVC figures a page shows, as { name: text }
+const nvcShown = (html) => new Map([...html.matchAll(MARK)].filter((m) => m[2].startsWith('nvc.')).map((m) => [m[2], m[3]]));
 
 // News and corrections say what was true on their day.
 const SKIP = /^public\/(news\/|news\.html$|about\/corrections\.html$|js\/news\.js$|pagefind\/|downloads\/)/;
@@ -94,7 +122,9 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
   const recorded = new Set();
   const record = (f, changes) => {
     const unique = [...new Map(changes.map((c) => [c.name, c])).values()];
-    after.set(f, recordChange(after.get(f), feeSentence(unique), today, f));
+    const fees = unique.filter((c) => !c.name.startsWith('nvc.'));
+    if (fees.length) after.set(f, recordChange(after.get(f), feeSentence(fees), today, f));
+    if (fees.length < unique.length) after.set(f, recordChange(after.get(f), nvcSentence(nvcShown(before.get(f)), nvcShown(after.get(f))), today, f));
     recorded.add(f);
   };
   for (const f of files.filter((name) => name.endsWith('.html'))) {
@@ -108,8 +138,8 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
     if (changes.length) record(f, changes);
   }
   const names = new Set([...filled.values()].flatMap((r) => r.changes.map((c) => c.name)));
-  const review = files.flatMap((f) => filled.get(f).review
-    .filter((r) => r.names.some((n) => names.has(n))).map((r) => ({ page: f, text: r.text })));
+  const review = files.flatMap((f) => [...new Set(filled.get(f).review
+    .filter((r) => r.names.some((n) => names.has(n))).map((r) => r.text))].map((text) => ({ page: f, text })));
   const changed = () => files.filter((f) => after.get(f) !== before.get(f));
   if (check || !names.size) return { changed: changed(), review };
 
@@ -151,13 +181,16 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
   return { changed: changed(), review };
 }
 
+// AVG_TODAY lets the tests run on another day.
+export function localToday(now = new Date()) {
+  if (process.env.AVG_TODAY) return process.env.AVG_TODAY;
+  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL('../..', import.meta.url));
   const check = process.argv.includes('--check');
-  const now = new Date();
-  const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
-  const values = feeValues(JSON.parse(readFileSync(join(root, 'data/facts.json'), 'utf8')));
-  const { changed, review } = await run({ root, today, values, check }).catch((err) => {
+  const { changed, review } = await Promise.resolve().then(() => run({ root, today: localToday(), values: siteValues(root), check })).catch((err) => {
     console.error(err.message);
     process.exit(1);
   });
