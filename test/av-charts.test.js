@@ -638,3 +638,30 @@ test('the who-the-visa-is-for chart says member figures describe spouses', () =>
   assert.match(cats, /names: \['of members', 'of all London'\]/);
   assert.match(js, /const named = o\.names && !narrow/);
 });
+
+// The dashboard draws live data. If it counted days to the day it was opened,
+// its totals would move ahead of the saved pages, by a day each day.
+test('the dashboard and the saved pages count days to the same date', async () => {
+  const { stampCountDate } = await import('../scripts/data-snapshots/refresh.mjs');
+  const dash = read('data/dashboard.html'), stamp = dash.match(/<main\b[^>]*\sdata-count-to="([^"]*)"/)[1];
+  for (const p of ['data/wait-times.html', 'data/interview-letters.html'])
+    assert.equal(fullSnap(p).as_of, stamp, `${p}: refresh every page together`);
+  assert.equal(stampCountDate(dash, stamp), dash, 'the date in words matches');
+  assert.match(stampCountDate(dash, '2027-01-04'), /datetime="2027-01-04">4 January 2027</);
+  // The footnote on both pages gives the longest wait to that date.
+  const first = snapOf('data/wait-times.html').awaiting_il.slice().sort((a, b) => a.dq_month.localeCompare(b.dq_month))[0];
+  const days = Math.round((Date.parse(stamp) - Date.parse(first.oldest_dq)) / 864e5);
+  for (const p of ['data/dashboard.html', 'data/wait-times.html']) {
+    const note = words(read(p).match(/<li id="steps-fn-4">[\s\S]*?<\/li>/)[0]);
+    assert.ok(note.includes(`no interview letter logged after ${days} days`) && note.includes(`as of ${longDay(stamp)}`), p);
+  }
+});
+
+test('a day count uses the saved date unless the data is newer', () => {
+  const js = read('js/av-charts.js'), src = js.match(/AV\.countDate = ([\s\S]*?);\nAV\.countTo/)[1];
+  const countDate = new Function(`return ${src}`)();
+  assert.equal(countDate('2026-12-30', '2027-01-15', ['2026-06-16']), '2026-12-30');
+  assert.equal(countDate('2026-12-30', '2027-01-15', ['2027-01-05']), '2027-01-15', 'a later DQ or drop');
+  assert.equal(countDate(undefined, '2026-12-30', []), '2026-12-30', 'saved pages have no stamp');
+  assert.equal(countDate('2026-12-30', '2026-12-29', []), '2026-12-29', 'an older cached answer');
+});

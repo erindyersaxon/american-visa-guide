@@ -235,6 +235,17 @@ export const fillAll = () => PAGES.map((rel) => {
   return { rel, file, snap, html: fillCells(html, snap) };
 });
 
+// The dashboard draws live data but counts days to the snapshot date, so its
+// totals match the saved pages (AV.countTo in js/av-charts.js).
+export const DASHBOARD = 'data/dashboard.html';
+export function stampCountDate(html, asOf) {
+  const [y, m, d] = asOf.split('-').map(Number);
+  const out = html.replace(/(<main\b[^>]*\sdata-count-to=")[^"]*"/, `$1${asOf}"`)
+    .replace(/<time data-count-date datetime="[^"]*">[^<]*<\/time>/g, `<time data-count-date datetime="${asOf}">${d} ${MONTH_NAMES[m - 1]} ${y}</time>`);
+  if (!out.includes(`data-count-to="${asOf}"`)) throw new Error('the dashboard has no data-count-to on <main>');
+  return out;
+}
+
 async function main() {
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : null);
@@ -255,6 +266,10 @@ async function main() {
     console.log(`${rel}: as_of ${snap.as_of}, ${Object.keys(snap.data).join(', ')}`);
     if (!check) fs.writeFileSync(file, html);
   }
+  const file = path.join(ROOT, DASHBOARD), asOf = String(payload.generated_at).slice(0, 10);
+  const stamped = stampCountDate(fs.readFileSync(file, 'utf8'), asOf);
+  console.log(`${DASHBOARD}: counts days to ${asOf}`);
+  if (!check) fs.writeFileSync(file, stamped);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
