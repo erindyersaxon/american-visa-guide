@@ -18,14 +18,15 @@ test('/news and the homepage hold the current news items', async () => {
   }
 });
 
-test('every item is on /news once, and the newest three are on the homepage', () => {
+test('every item is on /news once, and the newest two are on the homepage', () => {
   const news = read('public/news.html');
   for (const { id } of items()) {
     assert.equal(news.split(`id="${id}"`).length, 2, `${id} is in the list`);
     assert.ok(news.includes(`href="#${id}"`), `${id} is in the date list`);
   }
   const home = [...read('public/index.html').matchAll(/href="\/news#([^"]+)"/g)].map((m) => m[1]);
-  const newest = items().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((i) => i.id);
+  const newest = items().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2).map((i) => i.id);
+  assert.equal(home.length, 2);
   for (const id of newest) assert.ok(home.includes(id), `${id} is on the homepage`);
 });
 
