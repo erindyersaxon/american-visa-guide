@@ -1,0 +1,9 @@
+/* process-summary.css: fits /tools/process-summary on one sheet of A4 or Letter.
+   The box and columns come from interview-day-sheet.css. */
+@media print {
+  .sheet p, .sheet li { font-size: 9.5pt; line-height: 1.35; }
+  .sheet p { margin: 0 0 4pt; }
+  .sheet ol, .sheet ul { margin: 0; }
+  .sheet li { margin: 0 0 3pt; }
+  .cols { grid-template-columns: 1fr 1fr; }
+}

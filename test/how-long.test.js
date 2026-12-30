@@ -270,6 +270,12 @@ test('the low end needs the stated speed-up over the latest quarter', () => {
   assert.ok(text(html).includes(`about ${more}% more petitions a quarter`));
 });
 
+test('the one-page summary repeats the same ranges', () => {
+  const t = text(read('public/tools/process-summary.html'));
+  assert.ok(t.includes(`${last.range_low}–${last.range_high} months from filing to interview`));
+  for (const i of [0, 1, 2]) assert.ok(t.includes(cells[i][1]), cells[i][1]);
+});
+
 test('the quarter chart uses the same blue as the other data charts', () => {
   const css = fs.readFileSync(path.join(__dirname, '..', 'public/css/readability.css'), 'utf8');
   const blue = fs.readFileSync(path.join(__dirname, '..', 'public/css/data-section.css'), 'utf8').match(/--chart-1: (#[0-9a-f]{6})/)[1];

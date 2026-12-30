@@ -20,14 +20,14 @@
   <link rel="stylesheet" href="/css/tokens.css?v=20261226steady">
   <link rel="stylesheet" href="/css/main.css?v=20261202d">
   <link rel="stylesheet" href="/css/components.css?v=20261202b">
-  <link rel="stylesheet" href="/css/checklists.css?v=20261226rows">
+  <link rel="stylesheet" href="/css/checklists.css?v=20261226credit">
   <link rel="stylesheet" href="/css/nav.css?v=20261226steady">
   <script src="/js/nav.js?v=20261226survey" defer></script>
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
 <link rel="stylesheet" href="/css/section-nav.css?v=20261229still">
 <link rel="stylesheet" href="/css/tool-utils.css?v=20261210t7">
 <link rel="stylesheet" href="/css/calm.css?v=20261223history" media="screen">
-<script src="/js/section-nav.js?v=20261229planner" data-section="tools" defer></script>
+<script src="/js/section-nav.js?v=20261229summary" data-section="tools" defer></script>
 </head>
 <body class="calm-tools has-snav">
   <!-- Skip to main content link -->
@@ -40,7 +40,8 @@
         <nav class="avg-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/tools">Tools</a></li><li aria-current="page">DS-260 worksheet</li></ol></nav>
         <p class="avg-partof">Part of <a href="/guide/nvc">Stage 2: NVC</a></p>
         <h1 class="ws-title">DS-260 preparation worksheet</h1>
-        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-24">24 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-29">29 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
+        <p class="tool-credit text-small">From American Visa Guide: <a href="https://www.americanvisaguide.com/tools/worksheet-ds260">americanvisaguide.com/tools/worksheet-ds260</a></p>
         <p class="ws-subtitle">Plan your answers before logging into CEAC</p>
       </header>
       <div class="privacy-warning"><strong>Privacy Notice (cannot be dismissed):</strong> This is a personal planning tool. It is not connected to USCIS, NVC, or any official system. Do not submit it, share it, or send it to anyone. Your answers are only stored in your current browser tab: if you close or refresh this tab, your answers are gone. Save your work using the Print or Copy buttons below before closing.</div>
@@ -127,8 +128,11 @@
           <div class="ws-field-group"><label class="ws-label" id="ds-q44">Do you plan to vote or claim benefits in the US unlawfully?</label><div class="ws-radio-group" role="radiogroup" aria-labelledby="ds-q44"><label class="ws-radio-label"><input type="radio" name="sec14" value="no" checked onchange="toggleConditional(this, 'sec14Text')"> No</label><label class="ws-radio-label"><input type="radio" name="sec14" value="yes" onchange="toggleConditional(this, 'sec14Text')"> Yes</label></div><div id="sec14Text" class="ws-conditional"><textarea class="ws-textarea" placeholder="Details" autocomplete="off" aria-label="Do you plan to vote or claim benefits in the US unlawfully?: details"></textarea></div></div>
         </section>
       </form>
+      <p class="tool-support text-small">This worksheet is free, from American Visa Guide. If it saved you time, you can chip in on Ko-fi: <a href="https://ko-fi.com/erinsaidwhat" target="_blank" rel="noopener noreferrer">ko-fi.com/erinsaidwhat</a>. <span class="no-print"><a href="/about/funding">How this site is funded</a></span></p>
+
       <details class="page-history article-reviewed" id="page-history">
         <summary>Page history</summary>
+        <p class="text-small text-muted">29 December 2026: added this page&rsquo;s address at the top and a line about supporting the site on Ko-fi at the end. Both also show on printed and copied versions. The worksheet did not change.</p>
         <p class="text-small text-muted">Updated 24 December 2026: the CEAC warning now says to save after every entry. It replaces a 10-minute timeout figure I could not source.</p>
         <p class="text-small text-muted">Later on 23 December 2026, layout: this page history now folds away, with each entry on its own line. No facts or figures changed.</p>
         <p class="text-small text-muted">23 December 2026, layout: a calmer style, with larger text and more space between sections. No facts, figures or steps changed, and printed pages look the same.</p>
@@ -180,6 +184,7 @@
         });
       });
       text += '\n\n--- END OF WORKSHEET ---\nThis worksheet is for your private planning only. Do not share or submit.\n';
+      text += '\nFrom American Visa Guide: americanvisaguide.com/tools/worksheet-ds260\nIf it saved you time, you can chip in on Ko-fi: ko-fi.com/erinsaidwhat\n';
       navigator.clipboard.writeText(text).then(() => alert('Copied to clipboard!')).catch(() => alert('Copy failed. Use Print instead.'));
     }
   </script>

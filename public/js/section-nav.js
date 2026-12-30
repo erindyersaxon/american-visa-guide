@@ -133,6 +133,7 @@
         {
           heading: 'Every stage',
           links: [
+            { href: '/tools/process-summary', text: 'The process on one page' },
             { href: '/tools/master-checklist', text: 'Master checklist' },
             { href: '/tools/workbook', text: 'Master workbook' },
           ],
