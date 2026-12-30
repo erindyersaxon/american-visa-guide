@@ -131,7 +131,7 @@ function copyBreak(p) {
     .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
     .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '')
     // A shared-fact mark holds a figure inside a word such as "($675", so it adds no space.
-    .replace(/<(span|time) data-fact(?:-review)?="[^"]*"[^>]*>([^<]*)<\/\1>/g, '$2');
+    .replace(/<(span|time) data-(?:fact(?:-review)?|member)="[^"]*"[^>]*>([^<]*)<\/\1>/g, '$2');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);
