@@ -89,3 +89,120 @@ test('a sentence left to Erin is listed and not edited', async () => {
   assert.equal(r.source, s);
   assert.deepEqual(r.review, [{ names: ['fee.a', 'fee.p'], text: '$325–530' }]);
 });
+
+const page = ({ body = '', history = '<p class="text-small text-muted">29 December 2026: first published.</p>', extra = '' } = {}) =>
+  `<script type="application/ld+json">{"dateModified": "2026-12-29"}</script>
+<p class="page-dates">Last reviewed <time datetime="2026-12-08">8 December 2026</time> · Last updated <time datetime="2026-12-29">29 December 2026</time></p>
+${body}
+<p>americanvisaguide.com/tools/x &middot; 29 December 2026 &middot; Not legal advice</p>${extra}
+<details class="page-history" id="page-history">
+  <summary>Page history</summary>
+  ${history}
+</details>
+`;
+const entries = (html) => [...html.slice(html.indexOf('</summary>')).matchAll(/<p[^>]*>(.*?)<\/p>/g)].map((m) => m[1]);
+
+test('a change updates every date on the page but the review date', async () => {
+  const { recordChange } = await fill();
+  const out = recordChange(page(), 'update: the A fee is now $330 (was $325).', '2026-12-30', 'x.html');
+  assert.match(out, /Last updated <time datetime="2026-12-30">30 December 2026<\/time>/);
+  assert.match(out, /Last reviewed <time datetime="2026-12-08">8 December 2026<\/time>/);
+  assert.match(out, /"dateModified": "2026-12-30"/);
+  assert.match(out, /tools\/x &middot; 30 December 2026 &middot;/);
+  assert.deepEqual(entries(out), ['30 December 2026, update: the A fee is now $330 (was $325).', '29 December 2026: first published.']);
+});
+
+test('a second change on the same day leaves the first entry alone', async () => {
+  const { recordChange } = await fill();
+  const once = recordChange(page(), 'update: one.', '2026-12-30', 'x.html');
+  assert.deepEqual(entries(recordChange(once, 'update: two.', '2026-12-30', 'x.html')),
+    ['Later on 30 December 2026, update: two.', '30 December 2026, update: one.', '29 December 2026: first published.']);
+});
+
+test('a page without a history or an updated date cannot be changed', async () => {
+  const { recordChange } = await fill();
+  assert.throws(() => recordChange('<p>Last updated <time datetime="2026-12-29">29 December 2026</time></p>', 'update: x.', '2026-12-30', 'x.html'), /x\.html.*history/);
+  assert.throws(() => recordChange(page().replace('Last updated', 'Updated'), 'update: x.', '2026-12-30', 'x.html'), /x\.html.*Last updated/);
+});
+
+// A small site in a scratch folder
+function site(files) {
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'facts-'));
+  for (const [f, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, f)), { recursive: true });
+    fs.writeFileSync(path.join(root, f), text);
+  }
+  return { root, read: (f) => fs.readFileSync(path.join(root, f), 'utf8'), done: () => fs.rmSync(root, { recursive: true }) };
+}
+const old = '<span data-fact="fee.a">$325</span>';
+const map = `<url><loc>https://www.americanvisaguide.com/guide/x</loc>
+<lastmod>2026-12-29</lastmod></url><url><loc>https://www.americanvisaguide.com/guide/x/y</loc>
+<lastmod>2026-12-29</lastmod></url>`;
+
+test('one run updates each page that uses the figure and no other', async () => {
+  const { run } = await fill();
+  const files = {
+    'public/guide/x.html': page({ body: old }),
+    'public/guide/x/y.html': page({ body: 'No figure, $325' }),
+    'public/review.html': page({ body: '<span data-fact-review="fee.a">about $325</span> <i data-fact-review="fee.p">x</i>' }),
+    'public/news/z.html': old, 'public/corrections.html': old, 'public/js/news.js': old,
+    'public/sitemap.xml': map,
+  };
+  const s = site(files);
+  try {
+    const opts = { root: s.root, today: '2026-12-30', values: A };
+    const dry = await run({ ...opts, check: true });
+    assert.deepEqual(dry.changed, ['public/guide/x.html']);
+    for (const f of Object.keys(files)) assert.equal(s.read(f), files[f], `--check wrote ${f}`);
+
+    const r = await run(opts);
+    assert.deepEqual(r.changed, ['public/guide/x.html']);
+    assert.deepEqual(r.review, [{ page: 'public/review.html', text: 'about $325' }]);
+    assert.equal(entries(s.read('public/guide/x.html'))[0], '30 December 2026, update: the A fee is now $330 (was $325).');
+    assert.equal(s.read('public/sitemap.xml'), map.replace('2026-12-29', '2026-12-30'));
+    for (const f of Object.keys(files).slice(1, -1)) assert.equal(s.read(f), files[f], `${f} should not change`);
+
+    const after = s.read('public/guide/x.html');
+    assert.deepEqual(await run(opts), { changed: [], review: [] });
+    assert.equal(s.read('public/guide/x.html'), after);
+  } finally { s.done(); }
+});
+
+test('one bad mark means nothing is written', async () => {
+  const { run } = await fill();
+  const s = site({ 'public/a.html': page({ body: old }), 'public/b.html': page({ body: '<span data-fact="fee.typo">$1</span>' }) });
+  try {
+    await assert.rejects(run({ root: s.root, today: '2026-12-30', values: A }), /b\.html.*fee\.typo/);
+    assert.equal(s.read('public/a.html'), page({ body: old }));
+  } finally { s.done(); }
+});
+
+test('a changed list is rebuilt, and the pages that show it record the change', async () => {
+  const { run } = await fill();
+  const s = site({
+    'public/js/list.js': `var L = ['Pay ${old}'];`,
+    'public/loads.html': page({ extra: '<script src="/js/list.js?v=20261229x"></script>' }),
+    'public/built.html': page({ body: 'Pay $325' }),
+    'public/head.html': page({ body: `<h2 id="k">Fee (${old})</h2>` }),
+  });
+  const asked = [];
+  const rebuild = (root, what) => {
+    asked.push(what);
+    if (what === 'lists') fs.writeFileSync(path.join(root, 'public/built.html'), s.read('public/built.html').replace('Pay $325', 'Pay $330'));
+  };
+  try {
+    const r = await run({ root: s.root, today: '2026-12-30', values: A, rebuild });
+    assert.deepEqual(r.changed, ['public/built.html', 'public/head.html', 'public/js/list.js', 'public/loads.html']);
+    assert.deepEqual(asked, ['lists', 'contents']);
+    assert.match(s.read('public/loads.html'), /list\.js\?v=20261230facts"/);
+    for (const f of ['public/loads.html', 'public/built.html'])
+      assert.equal(entries(s.read(f))[0], '30 December 2026, update: the A fee is now $330 (was $325).', f);
+  } finally { s.done(); }
+});
+
+test('several changes on one page read as one sentence', async () => {
+  const { feeSentence } = await fill();
+  const c = (label, from, to) => ({ label, from, to });
+  assert.equal(feeSentence([c('A fee', '$1', '$2'), c('B fee', '$3', '$4'), c('total', '$4', '$6')]),
+    'update: the A fee is now $2 (was $1), the B fee is now $4 (was $3) and the total is now $6 (was $4).');
+});
