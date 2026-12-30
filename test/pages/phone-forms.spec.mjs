@@ -1,4 +1,4 @@
-// The cookie banner once covered 44% of a phone screen, and "Check my dates"
+// The cookie banner once covered 44% of a phone screen (now under 24%), and "Check my dates"
 // did nothing visible (both fixed 29 December 2026).
 import { test as base, expect } from '@playwright/test';
 import { startServer } from './server.mjs';
@@ -18,7 +18,7 @@ test('the cookie banner leaves most of the screen free', async ({ page, site }) 
   await page.evaluate(() => document.fonts.ready);
   // On a desktop screen the banner is a small box, so only phones have a limit.
   const { width, height } = page.viewportSize();
-  if (width <= 600) expect((await banner.boundingBox()).height / height, 'share of the screen the banner covers').toBeLessThan(0.3);
+  if (width <= 600) expect((await banner.boundingBox()).height / height, 'share of the screen the banner covers').toBeLessThan(0.24);
   // Saying no has to be as easy as saying yes.
   const [no, yes] = await Promise.all(['No thanks', "Yes, that's fine"].map((name) => page.getByRole('button', { name }).boundingBox()));
   expect(Math.abs(no.width - yes.width)).toBeLessThan(2);

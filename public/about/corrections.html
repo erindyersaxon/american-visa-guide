@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="/js/consent.js?v=20261229short" defer></script>
+<script src="/js/consent.js?v=20261230slim" defer></script>
   <meta name="description" content="Every factual error American Visa Guide has corrected: the page, what it said, what it says now and the date of the fix.">
   <title>Corrections | American Visa Guide</title>
   <link rel="canonical" href="https://www.americanvisaguide.com/about/corrections">
@@ -20,8 +20,10 @@
   <link rel="stylesheet" href="/css/article-base.css?v=20261202d">
   <link rel="stylesheet" href="/css/nav.css?v=20261230problem">
   <script src="/js/nav.js?v=20261230fresh" defer></script>
+  <script src="/js/corrections-filter.js?v=20261230a" defer></script>
 <link rel="stylesheet" href="/css/guide-article.css?v=20261230links">
 <link rel="stylesheet" href="/css/readability.css?v=20261227color">
+<link rel="stylesheet" href="/css/question-bank.css?v=20261209p3">
 <link rel="stylesheet" href="/css/calm.css?v=20261230problem">
 </head>
 <body>
@@ -46,6 +48,19 @@
   <p>The log starts with the site's first recorded correction in June 2026. If you think a page is wrong, open &ldquo;Something wrong on this page?&rdquo; at the end of that page, or email <a href="mailto:AmericanVisaGuideInfo@gmail.com">AmericanVisaGuideInfo@gmail.com</a>.</p>
 
   <h2 id="log">The log</h2>
+  <div class="qb-tool" id="corrections-filter" hidden>
+    <div class="qb-controls">
+      <div class="qb-field">
+        <label for="cf-section">Part of the site</label>
+        <select id="cf-section"><option value="">All sections</option></select>
+      </div>
+      <div class="qb-field qb-field--grow">
+        <label for="cf-search">Search corrections</label>
+        <input type="search" id="cf-search" placeholder="e.g. I-864, medical, fee" autocomplete="off">
+      </div>
+    </div>
+    <p class="qb-total" id="cf-count" role="status"></p>
+  </div>
   <ol class="corrections">
 
     <li class="correction" id="c-2026-12-30-acro-post">
@@ -1478,6 +1493,7 @@
 
   <details class="page-history" id="page-history">
     <summary>Page history</summary>
+    <p class="text-small text-muted">Later on 30 December 2026, layout: you can now search the log, or choose one part of the site. No entries changed.</p>
     <p class="text-small text-muted">Later on 30 December 2026, wording: how to report a mistake now mentions the &ldquo;Something wrong on this page?&rdquo; link at the end of each page.</p>
     <p class="text-small text-muted">30 December 2026, added a correction on what the ACRO police certificate fee includes.</p>
     <p class="text-small text-muted">Later on 29 December 2026, added an update to the 8 December 2026 correction on applying for a CRBA from the US.</p>

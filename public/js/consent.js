@@ -20,7 +20,7 @@
   const CLARITY_COOKIES = ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'];
 
   /* Bump when the list of tools or what they do changes, so everyone is
-     asked again. Shortening the wording on 29 December 2026 changed
+     asked again. Shortening the wording on 29 and 30 December 2026 changed
      neither, so earlier answers still count. */
   const POLICY_VERSION = 2;
 
@@ -30,7 +30,7 @@
   <p class="avg-consent__body" id="avg-consent-body">
     Microsoft Clarity records scrolls and clicks, to show me where people get stuck. Ko-fi adds a
     "Support me" button. Neither runs unless you say yes. Change your mind in
-    <strong>Cookie settings</strong>, at the bottom of every page.
+    <strong>Cookie settings</strong>, in the footer.
     <a href="/privacy#cookies">Privacy policy</a>
   </p>
   <div class="avg-consent__actions">
@@ -71,8 +71,9 @@
 @media (max-width: 600px) {
   .avg-consent { left: 8px; right: 8px; bottom: 8px; font-size: 0.875rem; line-height: 1.4; }
   .avg-consent__inner { padding: 12px 14px; }
-  .avg-consent__hd { margin-bottom: 2px; font-size: 1rem; }
-  .avg-consent__body { margin-bottom: 10px; }
+  .avg-consent__hd, .avg-consent__body { display: inline; font-size: 0.875rem; }
+  .avg-consent__hd { margin-right: 4px; }
+  .avg-consent__actions { margin-top: 10px; }
   .avg-consent__actions { flex-wrap: nowrap; gap: 8px; }
   .avg-consent__btn { flex: 1 1 0; padding: 8px 10px; }
 }
