@@ -11,6 +11,7 @@
     "nvc:record": "node scripts/official-stats/record-nvc.mjs",
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",
+    "facts": "node scripts/facts/fill.mjs",
     "build:search": "node scripts/build-search.mjs",
     "build:news": "node scripts/news/fill.mjs",
     "build:checklists": "node scripts/fill-checklists.mjs",
