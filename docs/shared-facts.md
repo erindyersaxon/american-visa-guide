@@ -27,13 +27,19 @@ An N-400 fee also appears in the naturalization checklist PDF, which the command
 
        npm run nvc:record -- --as-of 2027-01-04 --case-creation 2026-12-22 --document-review 2026-10-15 --inquiry 2026-12-30
 
-3. Read the sentences it lists, such as comparisons with earlier weeks, and reword them if they need it.
+3. Read the sentences it lists, such as comparisons with earlier weeks, and reword them if they need it. Copy the list into the pull request, because the command shows it only once.
 4. If a news item follows these waits, update it in `public/js/news.js`. The command does not change news.
 5. Run `npm test`, then open a pull request.
 
-The dates go in `data/official-stats/nvc_timeframes.csv`, and `data/timeline-lines.csv` gets the review wait for /data/how-long. The command then updates the five pages that show the figures, their charts and histories, and the sitemap. It prints the SQL for Supabase at the end.
+The dates go in `data/official-stats/nvc_timeframes.csv`, and `data/timeline-lines.csv` gets the review wait for /data/how-long. The command then updates the five pages that show the figures, their charts and histories, and the sitemap. It also moves the homepage's "Updated" dates, which match /data/how-long. It prints the SQL for Supabase at the end.
 
-If you typed a date wrong, run it again with the same "As of" date and the right dates. If the wrong dates are already live, that is a correction, so reword the new history entries and add one to the corrections log.
+If you typed a date wrong:
+
+- **One of the three dates:** run it again with the same "As of" date and the right dates.
+- **The "As of" date:** run it again with the right dates and add `--instead-of` with the wrong one, such as `--instead-of 2027-01-05`.
+- **It is already live:** that is a correction, so reword the new history entries and add one to the corrections log.
+
+The command stops if a date does not exist, is in the future, or moves a wait by more than 60 days. If a wait really did move that far, add `--sure`. If anything fails, it puts every file back.
 
 A date from an earlier year than the "As of" date shows its year. The page marks are:
 

@@ -181,7 +181,9 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
   return { changed: changed(), review };
 }
 
+// AVG_TODAY lets the tests run on another day.
 export function localToday(now = new Date()) {
+  if (process.env.AVG_TODAY) return process.env.AVG_TODAY;
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
 }
 

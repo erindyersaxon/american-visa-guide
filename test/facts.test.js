@@ -427,34 +427,112 @@ test('the newest NVC date is marked wherever a page gives it', async () => {
   assert.deepEqual(missed, [], 'Mark each NVC date with data-fact, or data-fact-review if the sentence compares updates');
 });
 
-test('recording an NVC update finishes all five pages', async () => {
-  const { nvcValues } = await values();
-  const { execFileSync } = require('node:child_process');
+// A copy of the site where an update can be recorded on any day
+function siteCopy() {
+  const { execFileSync, spawnSync } = require('node:child_process');
   const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'nvc-'));
+  for (const d of ['scripts', 'api/_lib', 'public', 'test', 'data', 'package.json', 'vercel.json'])
+    fs.cpSync(path.join(ROOT, d), path.join(root, d), { recursive: true, filter: (f) => !/\/(downloads|pagefind|images|fonts|test\/pages|data\/private)(\/|$)/.test(f) });
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
   const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  return {
+    root, read,
+    all: () => Object.fromEntries([...NVC_PAGES, 'public/index.html', 'public/sitemap.xml', 'data/timeline-lines.csv', CSV].map((f) => [f, read(f)])),
+    record: (today, asOf, c, r, i, ...more) => spawnSync(process.execPath, [path.join(root, 'scripts/official-stats/record-nvc.mjs'), '--as-of', asOf, '--case-creation', c, '--document-review', r, '--inquiry', i, ...more], { encoding: 'utf8', env: { ...env, AVG_TODAY: today } }),
+    pageTests: () => {
+      const got = spawnSync(process.execPath, ['--test', ...['homepage', 'how-long', 'page-dates'].map((n) => `test/${n}.test.js`)], { cwd: root, env, encoding: 'utf8' });
+      assert.equal(got.status, 0, got.stdout.split('failing tests:').at(-1).slice(0, 1500));
+    },
+    done: () => fs.rmSync(root, { recursive: true }),
+  };
+}
+const daysFrom = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+const newestWaits = () => fs.readFileSync(path.join(ROOT, CSV), 'utf8').trim().split(/\r?\n/).slice(-3).map((l) => Number(l.split(',')[3]));
+
+test('recording an NVC update on a later day finishes every page, and the page tests pass', async () => {
+  const { nvcValues } = await values();
+  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), today = daysFrom(asOf, 1), [c, r, i] = newestWaits();
+  const dates = [daysFrom(asOf, -(c + 1)), daysFrom(asOf, -(r + 2)), daysFrom(asOf, -(i + 1))];
   try {
-    for (const d of ['scripts', 'api/_lib', 'public', 'data/facts.json', 'data/timeline-lines.csv', CSV]) fs.cpSync(path.join(ROOT, d), path.join(root, d), { recursive: true, filter: (f) => !/\/(downloads|pagefind|images|fonts)(\/|$)/.test(f) });
-    fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(root, 'package.json'));
-    const was = nvcValues(read(CSV));
-    const day = (n) => new Date(Date.parse(newestAsOf()) + n * 864e5).toISOString().slice(0, 10);
-    const record = (asOf, c, r, i) => execFileSync(process.execPath, [path.join(root, 'scripts/official-stats/record-nvc.mjs'), '--as-of', asOf, '--case-creation', c, '--document-review', r, '--inquiry', i], { encoding: 'utf8' });
-    const out = record(day(7), day(-3), day(-74), day(1));
-    const now = nvcValues(read(CSV));
-    assert.equal(now.get('nvc.review.days').text, '81 days');
+    const { stdout: out, status, stderr } = s.record(today, asOf, ...dates);
+    assert.equal(status, 0, stderr);
+    const now = nvcValues(s.read(CSV));
+    assert.equal(now.get('nvc.asof').datetime, asOf);
     for (const f of NVC_PAGES) {
-      const html = read(f);
+      const html = s.read(f);
       for (const [name, v] of now) for (const m of html.matchAll(new RegExp(`data-fact="${name.replaceAll('.', '\\.')}"[^>]*>([^<]*)<`, 'g'))) assert.equal(m[1], v.text, `${f} ${name}`);
       assert.match(html.match(/<details class="page-history[\s\S]*?<\/details>/)[0], new RegExp(`data update: NVC figures are now as of ${now.get('nvc.asof').text}\\.`), f);
       assert.ok(out.includes(f), `${f} is not listed`);
     }
-    assert.match(read('public/data/wait-times.html'), new RegExp(`data-nvc-asof="${day(7)}" data-nvc-creation="10" data-nvc-review="81"`));
+    const waits = s.read('public/data/wait-times.html');
+    assert.ok(waits.includes(`data-nvc-asof="${asOf}" data-nvc-creation="${c + 1}" data-nvc-review="${r + 2}"`));
     assert.match(out, /INSERT INTO public\.national_stats/);
     assert.match(out, /3–4 months/);
+    // The estimate at today's pace changes too, and the history says so.
+    const pace = (h) => h.match(/data-draw="nvc-pace"[^>]*>([^<]*)</)[1], was = pace(fs.readFileSync(path.join(ROOT, 'public/data/wait-times.html'), 'utf8'));
+    assert.notEqual(pace(waits), was);
+    assert.ok(waits.includes(`My estimate for all the steps at today&#8217;s pace is now ${pace(waits)} (was ${was}).</p>`));
+    s.pageTests();
+
+    // The same dates again, on another day, change nothing.
+    const once = s.all();
+    assert.equal(s.record(daysFrom(today, 1), asOf, ...dates).status, 0);
+    assert.deepEqual(s.all(), once);
     // An older reading goes in the record and leaves the pages alone.
-    const pages = NVC_PAGES.map(read);
-    record(day(-100), day(-110), day(-150), day(-105));
-    assert.deepEqual(NVC_PAGES.map(read), pages);
-    assert.ok(read(CSV).includes(`Document review,${day(-100)},${day(-150)},50`));
-    assert.notEqual(was.get('nvc.asof').text, now.get('nvc.asof').text);
-  } finally { fs.rmSync(root, { recursive: true }); }
+    const old = daysFrom(asOf, -400);
+    assert.equal(s.record(today, old, daysFrom(old, -10), daysFrom(old, -50), daysFrom(old, -5)).status, 0);
+    assert.ok(s.read(CSV).includes(`Document review,${old},${daysFrom(old, -50)},50`));
+    assert.deepEqual({ ...s.all(), [CSV]: '' }, { ...once, [CSV]: '' });
+  } finally { s.done(); }
+});
+
+test('an NVC update that leaves the waits alone still passes the page tests', () => {
+  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), [c, r, i] = newestWaits();
+  try {
+    const { status, stderr } = s.record(daysFrom(asOf, 1), asOf, daysFrom(asOf, -c), daysFrom(asOf, -r), daysFrom(asOf, -i));
+    assert.equal(status, 0, stderr);
+    assert.match(s.read('public/data/how-long.html'), /The waits did not change\./);
+    s.pageTests();
+  } finally { s.done(); }
+});
+
+test('a mistyped NVC date is refused, or can be put right', () => {
+  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), today = daysFrom(asOf, 2), [c, r, i] = newestWaits();
+  const on = (n) => daysFrom(asOf, -n), before = s.all();
+  try {
+    for (const [args, why] of [
+      [[daysFrom(today, 1), on(c), on(r), on(i)], /in the future/],
+      [[asOf, `${asOf.slice(0, 4)}-13-15`, on(r), on(i)], /not a real date/],
+      [[asOf, `${asOf.slice(0, 4)}-02-30`, on(r), on(i)], /not a real date/],
+      [[asOf, on(c + 365), on(r), on(i)], /--sure/],
+    ]) {
+      const got = s.record(today, ...args);
+      assert.equal(got.status, 1, String(why));
+      assert.match(got.stderr, why);
+      assert.deepEqual(s.all(), before, String(why));
+    }
+    assert.equal(s.record(today, asOf, on(c + 100), on(r), on(i), '--sure').status, 0);
+    // Wrong "As of" date, then the right one
+    const wrong = daysFrom(asOf, 1);
+    assert.equal(s.record(today, wrong, on(c), on(r), on(i), '--sure').status, 0);
+    const fixed = s.record(today, asOf, on(c), on(r), on(i), '--instead-of', wrong);
+    assert.equal(fixed.status, 0, fixed.stderr);
+    assert.ok(!s.read(CSV).includes(`,${wrong},`));
+    assert.match(fixed.stdout, new RegExp(`DELETE FROM public\\.national_stats[^;]*'${wrong}'`));
+    assert.ok(s.read('public/data/wait-times.html').includes(`data-nvc-asof="${asOf}"`));
+    s.pageTests();
+  } finally { s.done(); }
+});
+
+test('if an NVC update fails partway, every file goes back', () => {
+  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), [c, r, i] = newestWaits();
+  try {
+    const dq = 'public/guide/nvc/dq.html';
+    fs.writeFileSync(path.join(s.root, dq), s.read(dq).replace('data-fact="nvc.review.weeks"', 'data-fact="nvc.typo"'));
+    const before = s.all(), got = s.record(asOf, asOf, daysFrom(asOf, -c), daysFrom(asOf, -(r + 2)), daysFrom(asOf, -i));
+    assert.equal(got.status, 1);
+    assert.match(got.stderr, /nvc\.typo[\s\S]*Nothing was changed/);
+    assert.deepEqual(s.all(), before);
+  } finally { s.done(); }
 });
