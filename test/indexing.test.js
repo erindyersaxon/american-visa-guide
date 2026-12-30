@@ -50,3 +50,17 @@ test('every indexable page is in the sitemap', () => {
     assert.ok(listed.has(url), `${url} missing from sitemap.xml`);
   }
 });
+
+// Readers often arrive from a Reddit or Facebook link. Without these tags the
+// link shows no picture and a title the other site guesses (added 29 December 2026).
+test('every indexable page has a share preview that matches its URL', () => {
+  const meta = (h, key) => (h.match(new RegExp(`<meta[^>]+(?:property|name)=["']${key}["'][^>]*>`, 'i')) || [''])[0].match(/content="([^"]*)"/i)?.[1];
+  for (const [url, html] of pages) {
+    if (isNoindex(html) || NOINDEX_OK.has(url) || redirects.has(url)) continue;
+    for (const key of ['og:title', 'og:description', 'og:type', 'twitter:card', 'twitter:image']) assert.ok(meta(html, key), `${key} missing on ${url}`);
+    assert.equal(meta(html, 'og:url'), ORIGIN + url, `og:url on ${url}`);
+    const img = meta(html, 'og:image');
+    assert.ok(img?.startsWith(ORIGIN + '/'), `og:image on ${url}`);
+    assert.ok(fs.existsSync(path.join(PUBLIC, new URL(img).pathname)), `og:image file missing for ${url}`);
+  }
+});
