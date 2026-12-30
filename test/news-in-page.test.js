@@ -18,16 +18,64 @@ test('/news and the homepage hold the current news items', async () => {
   }
 });
 
-test('every item is on /news once, and the newest two are on the homepage', () => {
+const pageOf = (i) => (i.date < '2026-08' ? 'earlier' : i.date.slice(0, 7));
+const newestFirst = () => items().sort((a, b) => b.date.localeCompare(a.date));
+const idsIn = (html) => [...html.matchAll(/<li class="news-item"[^>]* id="([^"]+)"/g)].map((m) => m[1]);
+
+test('/news has the newest ten, the homepage the newest two', () => {
   const news = read('public/news.html');
-  for (const { id } of items()) {
-    assert.equal(news.split(`id="${id}"`).length, 2, `${id} is in the list`);
-    assert.ok(news.includes(`href="#${id}"`), `${id} is in the date list`);
-  }
+  const ten = newestFirst().slice(0, 10).map((i) => i.id);
+  assert.deepEqual(idsIn(news), ten);
+  for (const id of ten) assert.ok(news.includes(`href="#${id}"`), `${id} is in the date list`);
   const home = [...read('public/index.html').matchAll(/href="\/news#([^"]+)"/g)].map((m) => m[1]);
-  const newest = items().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 2).map((i) => i.id);
-  assert.equal(home.length, 2);
-  for (const id of newest) assert.ok(home.includes(id), `${id} is on the homepage`);
+  assert.deepEqual(home, ten.slice(0, 2));
+});
+
+test('every item is on its month page, and no month page is stale', async () => {
+  const { monthPages } = await import('../scripts/news/fill.mjs');
+  const pages = [...monthPages(read('public/news.html'), read('public/js/news.js'))];
+  for (const { name, html } of pages) {
+    assert.ok(read(`public/${name}`) === html, `${name} differs, run npm run build:news`);
+    assert.ok(read('public/news.html').includes(`href="/${name.replace('.html', '')}"`), `/news links to ${name}`);
+  }
+  const files = fs.readdirSync(path.join(ROOT, 'public/news')).map((f) => `news/${f}`);
+  assert.deepEqual(files.sort(), Array.from(pages, (p) => p.name).sort());
+  const placed = [...pages].flatMap(({ name, html }) => idsIn(html).map((id) => `${name}#${id}`));
+  assert.deepEqual(placed.sort(), items().map((i) => `news/${pageOf(i)}.html#${i.id}`).sort());
+});
+
+test('a story in a new month gets its own page and sitemap entry', async () => {
+  const { monthPages, fillSitemap } = await import('../scripts/news/fill.mjs');
+  const js = read('public/js/news.js').replace(/(const ITEMS = )([\s\S]*?)(;\n\s*\/\/ END NEWS ITEMS)/, (_, a, list, b) =>
+    a + JSON.stringify([{ id: 'x', date: '2027-01-04', added: '2027-01-05T15:00:00Z', type: 'press', source: 'A', title: 'B', url: 'https://example.com/' }, ...JSON.parse(list)]) + b);
+  const months = monthPages(read('public/news.html'), js);
+  const [first] = months;
+  assert.equal(first.name, 'news/2027-01.html');
+  assert.equal(first.updated, '2027-01-05');
+  assert.match(first.html, /<h1 class="pg-title">Embassy and visa news, January 2027<\/h1>/);
+  assert.match(first.html, /rel="canonical" href="https:\/\/www\.americanvisaguide\.com\/news\/2027-01"/);
+  assert.doesNotMatch(first.html, /moved here/);
+  const once = fillSitemap(read('public/sitemap.xml'), months);
+  assert.equal(once.match(/\/news\/2027-01</g).length, 1);
+  assert.equal(fillSitemap(once, months), once);
+});
+
+// /news keeps only the newest stories, so other pages link to the month page.
+test('links to a story use its permanent address', () => {
+  const where = new Map(items().map((i) => [i.id, pageOf(i)]));
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => {
+    const p = path.join(d, e.name);
+    return e.isDirectory() ? (e.name === 'pagefind' ? [] : walk(p)) : /\.html$|pause-glossary\.js$/.test(p) ? [p] : [];
+  });
+  const pub = path.join(ROOT, 'public');
+  for (const f of walk(pub)) {
+    const rel = path.relative(pub, f);
+    const html = fs.readFileSync(f, 'utf8');
+    if (rel !== 'index.html') {
+      for (const [, id] of html.matchAll(/["']\/news#([\w-]+)/g)) assert.ok(!where.has(id), `${rel}: link to /news/${where.get(id)}#${id}`);
+    }
+    for (const [, page, id] of html.matchAll(/["']\/news\/([\w-]+)#([\w-]+)/g)) assert.equal(page, where.get(id), `${rel}: ${id}`);
+  }
 });
 
 test('text in an item is escaped, so it cannot become markup', async () => {

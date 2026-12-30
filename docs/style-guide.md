@@ -94,6 +94,7 @@ Check the live list in `SECTIONS` in `public/js/section-nav.js` before you add a
 - **Medians:** member figures are medians. Never call them averages. **(test)**
 - **Track My Visa:** every mention in body copy and news notes links to trackmyvisa.com. **(test)**
 - **News notes:** start with what the news means for the reader and link to the guide page that says what to do. Put the details in labeled points. Keep the references a reader needs to look it up: case and cable numbers, court filing numbers (ECF) and links. Decided 26 December 2026. The 60-word limit holds for each note. **(test)**
+- **Links to a news story:** use its month page, `/news/2026-12#<id>`, because `/news` keeps only the ten newest. Stories from before August 2026 are on `/news/earlier`. Inside news notes, write `/news#<id>`; the build turns it into the right address. **(test)**
 - **London only:** a step, address or report that holds only for cases at the US Embassy London starts with `<span class="london-only">London only</span>`. A page that uses the label explains it once, in `<p class="london-key">` at the end of the article header. A heading that starts "London:" covers its section and needs no label. Use the words, never a flag: a flag reads as nationality, while the label is about where the case is processed, and Windows shows flag emoji as letters (decided 21 December 2026).
 
 ## 5. Callouts and folded sections
