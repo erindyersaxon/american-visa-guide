@@ -20,6 +20,34 @@ If the site was wrong, and the fee did not change, reword the new history entrie
 
 An N-400 fee also appears in the naturalization checklist PDF, which the command rebuilds. The Google Docs copy is separate, so replace it by hand.
 
+## Record NVC's weekly update
+
+1. Open NVC's timeframes page in your browser and note its "As of" date and the three dates it is working on.
+2. Run the command with those dates:
+
+       npm run nvc:record -- --as-of 2027-01-04 --case-creation 2026-12-22 --document-review 2026-10-15 --inquiry 2026-12-30
+
+3. Read the sentences it lists, such as comparisons with earlier weeks, and reword them if they need it.
+4. If a news item follows these waits, update it in `public/js/news.js`. The command does not change news.
+5. Run `npm test`, then open a pull request.
+
+The dates go in `data/official-stats/nvc_timeframes.csv`, and `data/timeline-lines.csv` gets the review wait for /data/how-long. The command then updates the five pages that show the figures, their charts and histories, and the sitemap. It prints the SQL for Supabase at the end.
+
+If you typed a date wrong, run it again with the same "As of" date and the right dates. If the wrong dates are already live, that is a correction, so reword the new history entries and add one to the corrections log.
+
+A date from an earlier year than the "As of" date shows its year. The page marks are:
+
+| Mark | Shows |
+|---|---|
+| `nvc.asof` | 28 December 2026 |
+| `nvc.review.date`, `nvc.creation.date`, `nvc.inquiry.date` | 10 October |
+| `nvc.review.days`, `nvc.creation.days`, `nvc.inquiry.days` | 79 days |
+| `nvc.review.wait` | a 79-day |
+| `nvc.review.weeks` | 11 |
+| `nvc.review.short` | 10 Oct 2026 |
+
+A page that shows any of these also needs an `nvc.asof` mark.
+
 ## Use a stored fee on a page
 
 Put the mark around the amount only:

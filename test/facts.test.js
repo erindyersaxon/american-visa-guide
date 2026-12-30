@@ -268,8 +268,8 @@ function typedFees(f, source, stored) {
 
 test('every page shows the stored fees', async () => {
   const { run } = await fill();
-  const { feeValues } = await values();
-  const r = await run({ root: ROOT, today: '2026-12-30', values: feeValues(facts()), check: true });
+  const { siteValues } = await values();
+  const r = await run({ root: ROOT, today: '2026-12-30', values: siteValues(ROOT), check: true });
   assert.deepEqual(r.changed, [], 'Run npm run facts');
 });
 
@@ -294,7 +294,7 @@ test('no stored fee is typed without a mark', async () => {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
     missed.push(...typedFees(f, text, stored));
     // Take each mark off in turn: the check has to notice every one.
-    for (const m of text.matchAll(/<span data-fact=\\?"([^"\\]+)\\?">([^<]*)<\/span>/g)) {
+    for (const m of text.matchAll(/<span data-fact=\\?"(fee\.[^"\\]+)\\?">([^<]*)<\/span>/g)) {
       const bare = text.slice(0, m.index) + m[2] + text.slice(m.index + m[0].length);
       if (!/<!-- contents box/.test(text.slice(0, m.index).split('<!-- /contents box -->').at(-1))) assert.equal(typedFees(f, bare, stored).length, 1, `${f}: an unmarked ${m[1]} would be missed`);
     }
@@ -323,7 +323,7 @@ test('a contents box repeats its marked headings word for word', async () => {
 // facts lists the phrase for Erin.
 test('a date or range beside a fee is listed when any fee it covers changes', async () => {
   const { fillMarks } = await fill();
-  const { feeValues } = await values();
+  const { siteValues } = await values();
   const nvc = ['fee.nvc.visa', 'fee.nvc.support'], medical = ['fee.medical.45plus', 'fee.medical.25to44', 'fee.medical.18to24'];
   const want = [
     ['guide/nvc.html', /^checked \d+ \w+ \d{4}$/, nvc],
@@ -334,9 +334,127 @@ test('a date or range beside a fee is listed when any fee it covers changes', as
     ['tools/checklist-medical.html', /£400–530/, medical, 2], ['tools/checklist-medical.html', /from 1 December 2025/, medical, 2],
   ];
   for (const [file, phrase, names, times = 1] of want) {
-    const { review } = fillMarks(fs.readFileSync(path.join(ROOT, 'public', file), 'utf8'), feeValues(facts()), file);
+    const { review } = fillMarks(fs.readFileSync(path.join(ROOT, 'public', file), 'utf8'), siteValues(ROOT), file);
     const hits = review.filter((r) => phrase.test(r.text));
     assert.equal(hits.length, times, `${file} ${phrase}`);
     for (const h of hits) assert.deepEqual(h.names, names, `${file} ${h.text}`);
   }
+});
+
+// NVC's weekly dates. data/official-stats/nvc_timeframes.csv is the record.
+const CSV = 'data/official-stats/nvc_timeframes.csv';
+const reading = (asOf, creation, review, inquiry) => {
+  const row = (stage, on) => `${stage},${asOf},${on},${(Date.parse(asOf) - Date.parse(on)) / 864e5}`;
+  return [row('Case creation', creation), row('Document review', review), row('Public Inquiry Form reply', inquiry)];
+};
+const csv = (...readings) => ['stage,as_of,working_on,days_behind', ...readings.flat()].join('\r\n') + '\r\n';
+const DEC = reading('2026-12-28', '2026-12-14', '2026-10-10', '2026-12-16');
+const JAN = reading('2027-01-04', '2026-12-22', '2026-10-15', '2026-12-30');
+const newestAsOf = () => fs.readFileSync(path.join(ROOT, CSV), 'utf8').trim().split(/\r?\n/).at(-1).split(',')[1];
+
+test('NVC dates and waits read the way the site writes them', async () => {
+  const { nvcValues } = await values();
+  const text = (v) => Object.fromEntries([...v].map(([k, x]) => [k, x.text]));
+  assert.deepEqual(text(nvcValues(csv(DEC))), {
+    'nvc.asof': '28 December 2026',
+    'nvc.creation.date': '14 December', 'nvc.creation.days': '14 days',
+    'nvc.review.date': '10 October', 'nvc.review.days': '79 days',
+    'nvc.inquiry.date': '16 December', 'nvc.inquiry.days': '12 days',
+    'nvc.review.short': '10 Oct 2026', 'nvc.review.wait': 'a 79-day', 'nvc.review.weeks': '11',
+  });
+  // Once the year turns, a date from last year says so.
+  const jan = nvcValues(csv(JAN, DEC));
+  assert.equal(jan.get('nvc.asof').text, '4 January 2027');
+  assert.equal(jan.get('nvc.asof').datetime, '2027-01-04');
+  assert.equal(jan.get('nvc.review.date').text, '15 October 2026');
+  assert.equal(jan.get('nvc.review.date').datetime, '2026-10-15');
+  assert.equal(jan.get('nvc.review.wait').text, 'an 81-day');
+  assert.equal(nvcValues(csv(reading('2026-12-28', '2026-12-27', '2026-12-10', '2026-12-28'))).get('nvc.creation.days').text, '1 day');
+  assert.equal(nvcValues(csv(reading('2026-12-28', '2026-12-27', '2026-12-10', '2026-12-28'))).get('nvc.review.wait').text, 'an 18-day');
+  assert.throws(() => nvcValues(csv(DEC.slice(1))), /Case creation/);
+});
+
+test('a marked date also gets its datetime', async () => {
+  const { fillMarks } = await fill();
+  const v = new Map([['nvc.asof', { text: '4 January 2027', datetime: '2027-01-04', label: 'x' }]]);
+  const r = fillMarks('<time data-fact="nvc.asof" datetime="2026-12-28">28 December 2026</time> <time datetime="2026-12-28" data-fact="nvc.asof">28 December 2026</time> <span data-fact="nvc.asof">28 December 2026</span>', v, 'x.html');
+  assert.equal(r.source, '<time data-fact="nvc.asof" datetime="2027-01-04">4 January 2027</time> <time datetime="2027-01-04" data-fact="nvc.asof">4 January 2027</time> <span data-fact="nvc.asof">4 January 2027</span>');
+  assert.equal(r.changes.length, 1);
+  assert.equal(fillMarks('<time data-fact="nvc.asof" datetime="2026-01-04">4 January 2027</time>', v, 'x.html').changes.length, 1);
+});
+
+test('the history entry gives only the waits the page shows', async () => {
+  const { nvcSentence } = await fill();
+  const m = (o) => new Map(Object.entries(o));
+  assert.equal(nvcSentence(m({ 'nvc.asof': '28 December 2026', 'nvc.review.days': '79 days' }), m({ 'nvc.asof': '4 January 2027', 'nvc.review.days': '81 days' })),
+    'data update: NVC figures are now as of 4 January 2027. Document review went from 79 days to 81.');
+  // The page shows a date and no wait, so the wait is counted from the two dates.
+  assert.equal(nvcSentence(m({ 'nvc.asof': '28 December 2026', 'nvc.review.wait': 'a 79-day', 'nvc.creation.days': '14 days', 'nvc.inquiry.date': '16 December' }),
+    m({ 'nvc.asof': '4 January 2027', 'nvc.review.wait': 'an 81-day', 'nvc.creation.days': '14 days', 'nvc.inquiry.date': '30 December 2026' })),
+  'data update: NVC figures are now as of 4 January 2027. Document review went from 79 days to 81, and replies to Public Inquiry Forms went from 12 days to 5.');
+  assert.equal(nvcSentence(m({ 'nvc.asof': '21 December 2026', 'nvc.review.days': '74 days' }), m({ 'nvc.asof': '28 December 2026', 'nvc.review.days': '74 days' })),
+    'data update: NVC figures are now as of 28 December 2026. The waits did not change.');
+  assert.equal(nvcSentence(m({ 'nvc.asof': '28 December 2026', 'nvc.review.days': '79 days' }), m({ 'nvc.asof': '28 December 2026', 'nvc.review.days': '78 days' })),
+    'data update: changed the NVC figures as of 28 December 2026. Document review went from 79 days to 78.');
+  assert.throws(() => nvcSentence(m({ 'nvc.review.days': '79 days' }), m({ 'nvc.review.days': '81 days' })), /nvc\.asof/);
+});
+
+test('a page with a new fee and new NVC dates gets an entry for each', async () => {
+  const { run } = await fill();
+  const { nvcValues } = await values();
+  const s = site({ 'public/n.html': page({ body: `${old} as of <time data-fact="nvc.asof" datetime="2026-12-28">28 December 2026</time>, <span data-fact="nvc.review.days">79 days</span> or <span data-fact="nvc.review.weeks">11</span> weeks <span data-fact-review="nvc.asof">x</span> <span data-fact-review="nvc.asof">x</span>` }) });
+  try {
+    const r = await run({ root: s.root, today: '2027-01-05', values: new Map([...A, ...nvcValues(csv(DEC, JAN))]) });
+    assert.deepEqual(entries(s.read('public/n.html')).slice(0, 2), [
+      'Later on 5 January 2027, data update: NVC figures are now as of 4 January 2027. Document review went from 79 days to 81.',
+      '5 January 2027, update: the A fee is now $330 (was $325).']);
+    assert.equal(r.review.length, 1, 'the same words on one page are listed once');
+  } finally { s.done(); }
+});
+
+const NVC_PAGES = ['data/dashboard', 'data/wait-times', 'data/how-long', 'guide/nvc', 'guide/nvc/dq'].map((p) => `public/${p}.html`);
+
+test('the newest NVC date is marked wherever a page gives it', async () => {
+  const { sourceFiles } = await fill();
+  for (const f of NVC_PAGES) assert.match(fs.readFileSync(path.join(ROOT, f), 'utf8'), /data-fact="nvc\.asof"/, f);
+  const day = new Date(newestAsOf()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const missed = sourceFiles(ROOT).filter((f) => f.endsWith('.html')).flatMap((f) => fs.readFileSync(path.join(ROOT, f), 'utf8')
+    .replace(/<details class="page-history[\s\S]*?<\/details>/g, ' ')
+    .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, ' * ')
+    .split(/<\/(?:p|li|td|div)>/).flatMap((block) => block.split(/<[^>]*>/).join('').split(/(?<=[.!?])\s+/))
+    // Dates in member-reported sentences say when AVG read the posts.
+    .filter((s) => /NVC/.test(s) && !/Member-reported/i.test(s) && new RegExp(`\\b${day}`).test(s)).map((s) => `${f}: ${s.trim().slice(0, 200)}`));
+  assert.deepEqual(missed, [], 'Mark each NVC date with data-fact, or data-fact-review if the sentence compares updates');
+});
+
+test('recording an NVC update finishes all five pages', async () => {
+  const { nvcValues } = await values();
+  const { execFileSync } = require('node:child_process');
+  const root = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'nvc-'));
+  const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  try {
+    for (const d of ['scripts', 'api/_lib', 'public', 'data/facts.json', 'data/timeline-lines.csv', CSV]) fs.cpSync(path.join(ROOT, d), path.join(root, d), { recursive: true, filter: (f) => !/\/(downloads|pagefind|images|fonts)(\/|$)/.test(f) });
+    fs.copyFileSync(path.join(ROOT, 'package.json'), path.join(root, 'package.json'));
+    const was = nvcValues(read(CSV));
+    const day = (n) => new Date(Date.parse(newestAsOf()) + n * 864e5).toISOString().slice(0, 10);
+    const record = (asOf, c, r, i) => execFileSync(process.execPath, [path.join(root, 'scripts/official-stats/record-nvc.mjs'), '--as-of', asOf, '--case-creation', c, '--document-review', r, '--inquiry', i], { encoding: 'utf8' });
+    const out = record(day(7), day(-3), day(-74), day(1));
+    const now = nvcValues(read(CSV));
+    assert.equal(now.get('nvc.review.days').text, '81 days');
+    for (const f of NVC_PAGES) {
+      const html = read(f);
+      for (const [name, v] of now) for (const m of html.matchAll(new RegExp(`data-fact="${name.replaceAll('.', '\\.')}"[^>]*>([^<]*)<`, 'g'))) assert.equal(m[1], v.text, `${f} ${name}`);
+      assert.match(html.match(/<details class="page-history[\s\S]*?<\/details>/)[0], new RegExp(`data update: NVC figures are now as of ${now.get('nvc.asof').text}\\.`), f);
+      assert.ok(out.includes(f), `${f} is not listed`);
+    }
+    assert.match(read('public/data/wait-times.html'), new RegExp(`data-nvc-asof="${day(7)}" data-nvc-creation="10" data-nvc-review="81"`));
+    assert.match(out, /INSERT INTO public\.national_stats/);
+    assert.match(out, /3–4 months/);
+    // An older reading goes in the record and leaves the pages alone.
+    const pages = NVC_PAGES.map(read);
+    record(day(-100), day(-110), day(-150), day(-105));
+    assert.deepEqual(NVC_PAGES.map(read), pages);
+    assert.ok(read(CSV).includes(`Document review,${day(-100)},${day(-150)},50`));
+    assert.notEqual(was.get('nvc.asof').text, now.get('nvc.asof').text);
+  } finally { fs.rmSync(root, { recursive: true }); }
 });

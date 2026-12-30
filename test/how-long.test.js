@@ -6,7 +6,8 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const html = read('public/data/how-long.html');
-const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&ndash;/g, '–').replace(/&rsquo;/g, '’')
+// A shared-fact mark holds only a figure, so it adds no space.
+const text = (s) => s.replace(/<(span|time) data-fact(?:-review)?="[^"]*"[^>]*>([^<]*)<\/\1>/g, '$2').replace(/<[^>]+>/g, ' ').replace(/&ndash;/g, '–').replace(/&rsquo;/g, '’')
   .replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').replace(/’/g, "'");
 const [head, ...rows] = read('data/timeline-lines.csv').trim().split('\n').map((l) => l.split(','));
 const last = Object.fromEntries(head.map((h, i) => [h, rows.at(-1)[i]]));
@@ -260,7 +261,7 @@ test('the NVC figures agree with the newest reading on every page', () => {
   assert.ok(t.includes(`NVC timeframes , ${longDate(asOf)}`));
   const short = longDate(reviewing).replace(/ \d{4}$/, '');
   for (const p of ['data/wait-times', 'guide/nvc/dq'])
-    assert.match(text(read(`public/${p}.html`)), new RegExp(`${longDate(asOf)}, NVC (is|was) reviewing documents submitted on ${short}, a ${days}-day`), p);
+    assert.match(text(read(`public/${p}.html`)), new RegExp(`${longDate(asOf)}, NVC (is|was) reviewing documents submitted on ${short}( \\d{4})?, an? ${days}-day`), p);
   assert.match(text(read('public/guide/nvc.html')), new RegExp(`: ${days} days \\(as of ${longDate(asOf)} ?\\)`));
 });
 

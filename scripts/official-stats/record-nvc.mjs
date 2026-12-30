@@ -14,11 +14,15 @@
 // today would overstate how far behind it is. It is required.
 // It adds the reading to data/official-stats/nvc_timeframes.csv (one row per
 // stage per reading; a second reading on the same day replaces the first) and
-// prints the SQL that stores it in Supabase's national_stats table.
+// updates every page that shows these figures, and lists the sentences left to
+// reword. Then it prints the SQL that stores the reading in Supabase's
+// national_stats table. Running it again with the same dates is safe.
 // Standard library only.
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { localToday } from '../facts/fill.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const CSV = path.join(ROOT, 'data/official-stats/nvc_timeframes.csv')
@@ -62,17 +66,38 @@ fs.writeFileSync(CSV, [header, ...rows].join('\r\n') + '\r\n') // CRLF, like the
 
 console.log(`Recorded NVC Timeframes as of ${asOf} in ${path.relative(ROOT, CSV)} (${rows.length / 3} readings so far):`)
 for (const r of readings) console.log(`  ${r.stage.padEnd(26)} working on ${r.working}, ${r.behind} days behind`)
-// The phase charts mark NVC's own figures from data-nvc-* attributes, and the
-// typical-wait pill gives the total at NVC's pace from the same attributes.
-const PAGES = ['public/data/dashboard.html', 'public/data/wait-times.html']
-const by = Object.fromEntries(readings.map((r) => [r.stage, r.behind]))
-const attrs = `data-nvc-asof="${asOf}" data-nvc-creation="${by['Case creation']}" data-nvc-review="${by['Document review']}"`
-for (const rel of PAGES) {
-  const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8')
-  const next = html.replace(/data-nvc-asof="[^"]*" data-nvc-creation="[^"]*" data-nvc-review="[^"]*"/g, attrs)
-  if (next !== html) { fs.writeFileSync(file, next); console.log(`Updated the NVC chart markers in ${rel}`) }
+if (rows.at(-1).split(',')[1] !== asOf) console.log(`\nThe record has a newer reading (${rows.at(-1).split(',')[1]}), so the pages stay as they are. If ${asOf} should be newer, check its year.`)
+else updatePages()
+
+function updatePages() {
+  // The phase charts mark NVC's own figures from data-nvc-* attributes, and the
+  // typical-wait pill gives the total at NVC's pace from the same attributes.
+  const by = Object.fromEntries(readings.map((r) => [r.stage, r.behind]))
+  const attrs = `data-nvc-asof="${asOf}" data-nvc-creation="${by['Case creation']}" data-nvc-review="${by['Document review']}"`
+  for (const rel of ['public/data/dashboard.html', 'public/data/wait-times.html']) {
+    const file = path.join(ROOT, rel), html = fs.readFileSync(file, 'utf8')
+    const next = html.replace(/data-nvc-asof="[^"]*" data-nvc-creation="[^"]*" data-nvc-review="[^"]*"/g, attrs)
+    if (next !== html) { fs.writeFileSync(file, next); console.log(`Updated the NVC chart markers in ${rel}`) }
+  }
+  // /data/how-long's own log has a row for each day its figures change.
+  const log = path.join(ROOT, 'data/timeline-lines.csv'), lines = fs.readFileSync(log, 'utf8').trim().split('\n')
+  const row = lines.at(-1).split(','), col = lines[0].split(',').indexOf('nvc_review_days'), today = localToday()
+  if (row[col] !== String(by['Document review'])) {
+    if (row[0] === today) lines.pop()
+    row[0] = today
+    row[col] = by['Document review']
+    fs.writeFileSync(log, [...lines, row.join(',')].join('\n') + '\n')
+    console.log('Added the review wait to data/timeline-lines.csv')
+  }
+  for (const [script, ...flags] of [['scripts/data-snapshots/refresh.mjs', '--fill'], ['scripts/facts/fill.mjs']]) {
+    console.log('')
+    try { process.stdout.write(execFileSync(process.execPath, [path.join(ROOT, script), ...flags], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })) } catch {
+      console.error(`\n${script} stopped, so the pages are not finished. Fix the problem and run this command again with the same dates.`)
+      process.exit(1)
+    }
+  }
+  console.log('\nNews is not updated. If a news item follows these waits, edit public/js/news.js.')
 }
-console.log('Then run: node scripts/data-snapshots/refresh.mjs --fill, and update the dated NVC sentences by hand.')
 
 console.log('\nSQL for Supabase (national_stats):\n')
 console.log(`INSERT INTO public.national_stats
