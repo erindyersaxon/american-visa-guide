@@ -143,6 +143,7 @@ Every content page shows its dates straight after the H1, in the `article-header
 - Link every rule, form, fee and deadline to its official source, with a source badge naming its kind: Official, Organization, Press, Community or My analysis. **(test)**
 - Where an official source and applicants' reports disagree, show both and say so.
 - Guide pages put citations in a "Notes" section of numbered footnotes; article pages may use a "Sources" list.
+- Type a fee once, in `data/facts.json`, and mark it on the page. [shared-facts.md](shared-facts.md) says how. **(test)**
 
 ## 9. Before you publish
 
