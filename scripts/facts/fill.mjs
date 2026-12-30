@@ -92,8 +92,9 @@ export function nvcSentence(before, after) {
 // The NVC figures a page shows, as { name: text }
 const nvcShown = (html) => new Map([...html.matchAll(MARK)].filter((m) => m[2].startsWith('nvc.')).map((m) => [m[2], m[3]]));
 
-// News and corrections say what was true on their day.
-const SKIP = /^public\/(news\/|news\.html$|about\/corrections\.html$|js\/news\.js$|pagefind\/|downloads\/)/;
+// News and corrections say what was true on their day. Every deploy writes
+// /about/up-to-date from the same stored figures, so it needs no marks.
+const SKIP = /^public\/(about\/up-to-date\.html$|news\/|news\.html$|about\/corrections\.html$|js\/news\.js$|pagefind\/|downloads\/)/;
 
 export function sourceFiles(root) {
   const all = readdirSync(join(root, 'public'), { recursive: true }).map((f) => `public/${f.replaceAll('\\', '/')}`);

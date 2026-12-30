@@ -17,6 +17,7 @@
     "build:checklists": "node scripts/fill-checklists.mjs",
     "build:lists": "node scripts/fill-lists.mjs",
     "build:contents": "node scripts/fill-contents.mjs",
+    "build:freshness": "node scripts/freshness/build.mjs",
     "build:workbook": "node scripts/build-workbook.mjs",
     "build:tax-planner": "node scripts/build-tax-planner.mjs",
     "build:fair": "node scripts/fair/build-fair.mjs",

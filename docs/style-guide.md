@@ -137,7 +137,7 @@ Every content page shows its dates straight after the H1, in the `article-header
 **When to review** (the editorial policy's triggers, plus a backstop):
 
 - When a rule, form edition or fee changes; when news affects London cases; when a reader flags a problem.
-- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15).
+- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15). `/about/up-to-date` makes this public and lists the ten pages next in line. Every deploy rebuilds it from the stored dates (`scripts/freshness/build.mjs`), so never edit its lists. A new content page needs a "Last reviewed" date, or the build stops. **(test)**
 
 ## 8. Sources
 
