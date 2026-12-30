@@ -106,10 +106,11 @@ ${newest.map(entry).join('\n')}
 }
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const timeTag = (iso) => {
+const longDate = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
-  return `<time datetime="${iso}">${d} ${MONTHS[m - 1]} ${y}</time>`;
+  return `${d} ${MONTHS[m - 1]} ${y}`;
 };
+const timeTag = (iso) => `<time datetime="${iso}">${longDate(iso)}</time>`;
 // "added" and "updated" are in UTC; the site's dates are Erin's, in Massachusetts.
 const localDay = (utc) => new Date(utc).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 const latest = (...days) => days.sort().at(-1);
@@ -161,7 +162,7 @@ export function monthPages(news, js) {
           <details class="page-history" id="page-history">
             <summary>Page history</summary>
             <p class="text-small text-muted">Changes to these stories are listed in the <a href="/news#page-history">page history of the main news page</a>.</p>
-            <p class="text-small text-muted">${timeTag(opened).replace(/<[^>]+>/g, '')}: this page is new.${opened === MONTH_PAGES_BEGAN ? ' Its stories moved here from the main news page, unchanged.' : ''}</p>
+            <p class="text-small text-muted">${longDate(opened)}: this page is new.${opened === MONTH_PAGES_BEGAN ? ' Its stories moved here from the main news page, unchanged.' : ''}</p>
           </details>
         </div>
       </div>
