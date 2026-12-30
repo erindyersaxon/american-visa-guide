@@ -726,11 +726,11 @@
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
-      "note": "On 21 December 2026 NVC's document review wait was 74 days. The most likely cause is volume: many more families became eligible to submit documents at once. This is my reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "note": "On 28 December 2026 NVC's document review wait was 79 days. The most likely cause is volume: many more families became eligible to submit documents at once. This is my reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
       "points": [
         {
           "label": "How the wait grew",
-          "text": "It went from 69 days on 26 October 2026 to 74 days on 30 November 2026, and held at 74 days on 7, 14 and 21 December 2026."
+          "text": "It went from 69 days on 26 October 2026 to 74 days on 30 November 2026, held at 74 days on 7, 14 and 21 December 2026, and rose to 79 days on 28 December 2026."
         },
         {
           "label": "Who became eligible",
@@ -814,7 +814,7 @@
         },
         {
           "label": "How far the review has moved",
-          "text": "By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, and by 21 December, 8 October (all 2026)."
+          "text": "By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, by 21 December, 8 October, and by 28 December, 10 October (all 2026)."
         },
         {
           "label": "USCIS is still sending cases",
@@ -825,12 +825,12 @@
           "text": "It grew from 9 days to 35 days by 7 December 2026. Case creation did not move in the week to 7 December 2026, so the lag grew from 28 to 35 days."
         },
         {
-          "label": "Case creation has caught up",
-          "text": "By 14 December 2026, NVC had reached cases USCIS sent on 1 December 2026, and the lag fell to 13 days. By 21 December 2026 it had reached cases sent on 14 December 2026, 7 days behind."
+          "label": "Case creation sped up, then slipped",
+          "text": "By 14 December 2026, NVC had reached cases USCIS sent on 1 December 2026, and the lag fell to 13 days. By 21 December 2026 it had reached cases sent on 14 December 2026, 7 days behind. On 28 December 2026 it was still on cases sent on 14 December 2026, so the lag was back to 14 days."
         },
         {
           "label": "What to watch",
-          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7, 14 and 21 December. I will keep reading each weekly update before drawing a conclusion. NVC updates its [timeframes page](https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html) every week."
+          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7, 14 and 21 December, then rose to 79 days on 28 December. I will keep reading each weekly update before drawing a conclusion. NVC updates its [timeframes page](https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html) every week."
         },
         {
           "label": "What it means for you",
