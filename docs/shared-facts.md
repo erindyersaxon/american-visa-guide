@@ -5,9 +5,9 @@ Each fee the site quotes is stored once, in `data/facts.json`. One command write
 ## Change a fee
 
 1. Check the new amount at the fee's `source` link.
-2. In `data/facts.json`, change `amount` and set `checked` to today. Add or change `effective` if the source gives a start date.
+2. In `data/facts.json`, change `amount` (type 1440, with no comma or quotes) and set `checked` to today. Add or change `effective` if the source gives a start date.
 3. Run `npm run facts`.
-4. Read the sentences it lists at the end. They depend on the fee, and only you can reword them.
+4. Read the sentences it lists at the end. They depend on the fee, and only you can reword them. Copy the list into the pull request, because the command shows it only once.
 5. Run `npm test`, then open a pull request.
 
 To see what would change first, run `npm run facts -- --check`. It writes nothing.
@@ -36,8 +36,16 @@ If a sentence depends on a fee but the command cannot reword it, mark the senten
 
 Add it to `data/facts.json` with `label`, `amount`, `currency` (`USD` or `GBP`), `source` and `checked`. The label finishes the sentence "the ... is now $330", so start it in lower case unless it is a name. For a total, give `label` and `sum`, a list of the fees to add up.
 
+## When the command stops
+
+It puts every file back and says what went wrong, so you can fix the cause and run it again.
+
+- **"No stored figure is called ...":** the name in a mark is misspelled.
+- **"A mark cannot be read":** use double quotes, and put the mark around the amount only.
+- **"Executable doesn't exist":** the browser that rebuilds the contents boxes and the PDF is missing. Run `npx playwright install chromium`.
+
 ## When a test fails
 
 - **"Run npm run facts":** a page and the stored fee differ.
-- **"Mark each figure":** someone typed a stored amount without a mark. Mark it. If it is a different fee, such as the $120 NEXUS fee, or what a member paid, add it to `EXCEPTIONS` in `test/facts.test.js` with a reason.
-- **"No stored figure is called ...":** the name in a mark is misspelled.
+- **"Mark each figure":** someone typed a stored amount without a mark. Mark it. The test looks for words such as "ACRO" or "adult" near the amount, so unrelated prices pass. If it still picks out a different price, add that to `EXCEPTIONS` in `test/facts.test.js` with a reason.
+- **"NEAR needs a line":** you added a fee. Add words that appear beside it to `NEAR` in the same file.

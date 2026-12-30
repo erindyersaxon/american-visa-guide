@@ -30,13 +30,13 @@ export function fillMarks(source, values, where) {
     if (!changes.has(name)) changes.set(name, { name, label, from: plain(old), to: text });
     return all.slice(0, all.lastIndexOf(old + '</')) + text + `</${tag}>`;
   });
-  const marked = [...source.matchAll(/\sdata-fact=\\?"([^"\\]+)/g)].map((m) => m[1]);
-  if (marked.length !== filled) {
-    marked.forEach(lookUp);
-    throw new Error(`${where}: ${marked.length - filled} mark(s) cannot be filled. Put each on a span or time that holds only the figure: ${[...new Set(marked)].join(', ')}`);
-  }
   const review = [...source.matchAll(REVIEW)].map(([, , names, text]) => ({ names: names.split(/\s+/), text: text.replace(/<[^>]+>/g, '') }));
   review.forEach((r) => r.names.forEach(lookUp));
+  // Any mark not read by now would be skipped without a word.
+  const marks = [...source.matchAll(/<\w+\b[^>]*\sdata-fact(?:-review)?\s*=[^>]*>/g)].map((m) => m[0]);
+  if (marks.length !== filled + review.length) {
+    throw new Error(`${where}: a mark cannot be read. Use double quotes, and put data-fact on a span or time that holds only the figure. The marks on this page: ${[...new Set(marks)].join(' ')}`);
+  }
   return { source: out, changes: [...changes.values()], review };
 }
 
@@ -79,6 +79,7 @@ const BUILDERS = {
   contents: ['scripts/fill-contents.mjs'],
   printables: ['scripts/build-naturalization-printables.js'],
 };
+const PDFS = ['checklist', 'civics-flashcards', 'english-flashcards'].map((n) => `public/downloads/naturalization-${n}.pdf`);
 const rebuildWith = (root, what) => BUILDERS[what].forEach((script) => execFileSync(process.execPath, [join(root, script)], { cwd: root, stdio: 'inherit' }));
 
 export async function run({ root, today, values, check = false, rebuild = rebuildWith }) {
@@ -112,33 +113,40 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
   const changed = () => files.filter((f) => after.get(f) !== before.get(f));
   if (check || !names.size) return { changed: changed(), review };
 
+  const sitemap = 'public/sitemap.xml';
+  const kept = [sitemap, ...PDFS].filter((f) => existsSync(join(root, f))).map((f) => [f, readFileSync(join(root, f))]);
   const write = (f) => writeFileSync(join(root, f), after.get(f));
-  changed().forEach(write);
-  if (lists.length) {
-    rebuild(root, 'lists');
-    const all = lists.flatMap((list) => filled.get(list).changes);
-    for (const f of files.filter((name) => name.endsWith('.html'))) {
-      const now = read(f);
-      if (now === after.get(f)) continue;
-      after.set(f, now);
-      if (!recorded.has(f)) record(f, all);
-      write(f);
+  try {
+    changed().forEach(write);
+    if (lists.length) {
+      rebuild(root, 'lists');
+      const all = lists.flatMap((list) => filled.get(list).changes);
+      for (const f of files.filter((name) => name.endsWith('.html'))) {
+        const now = read(f);
+        if (now === after.get(f)) continue;
+        after.set(f, now);
+        if (!recorded.has(f)) record(f, all);
+        write(f);
+      }
     }
-  }
-  const heading = (f) => [...after.get(f).matchAll(/<h[23]\b[^>]*>[\s\S]*?<\/h[23]>/g)]
-    .some(([h]) => filled.get(f).changes.some((c) => h.includes(`data-fact="${c.name}"`)));
-  if (files.some(heading)) rebuild(root, 'contents');
-  // The printed checklist shows the N-400 fees and its page's dates.
-  if (lists.includes('public/js/n400-checklist.js')) rebuild(root, 'printables');
-
-  const sitemap = join(root, 'public/sitemap.xml');
-  if (existsSync(sitemap)) {
-    let xml = readFileSync(sitemap, 'utf8');
-    for (const f of recorded) {
-      const url = f.replace(/^public/, '').replace(/(index)?\.html$/, '');
-      xml = xml.replace(new RegExp(`(<loc>https://www\\.americanvisaguide\\.com${url}</loc>\\s*<lastmod>)[^<]*`), `$1${today}`);
+    if (kept[0]?.[0] === sitemap) {
+      let xml = kept[0][1].toString();
+      for (const f of recorded) {
+        const url = f.replace(/^public/, '').replace(/(index)?\.html$/, '');
+        xml = xml.replace(new RegExp(`(<loc>https://www\\.americanvisaguide\\.com${url}</loc>\\s*<lastmod>)[^<]*`), `$1${today}`);
+      }
+      writeFileSync(join(root, sitemap), xml);
     }
-    writeFileSync(sitemap, xml);
+    const heading = (f) => [...after.get(f).matchAll(/<h[23]\b[^>]*>[\s\S]*?<\/h[23]>/g)]
+      .some(([h]) => filled.get(f).changes.some((c) => h.includes(`data-fact="${c.name}"`)));
+    if (files.some(heading)) rebuild(root, 'contents');
+    // The printed checklist shows the N-400 fees and its page's dates.
+    if (lists.includes('public/js/n400-checklist.js')) rebuild(root, 'printables');
+  } catch (err) {
+    // Put every file back. A half-finished run would look finished next time.
+    for (const f of files) if (read(f) !== before.get(f)) writeFileSync(join(root, f), before.get(f));
+    for (const [f, data] of kept) writeFileSync(join(root, f), data);
+    throw new Error(`Nothing was changed, because a step failed. Fix it and run npm run facts again.\n${err.message}`);
   }
   return { changed: changed(), review };
 }
@@ -149,7 +157,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
   const values = feeValues(JSON.parse(readFileSync(join(root, 'data/facts.json'), 'utf8')));
-  const { changed, review } = await run({ root, today, values, check });
+  const { changed, review } = await run({ root, today, values, check }).catch((err) => {
+    console.error(err.message);
+    process.exit(1);
+  });
   if (!changed.length) console.log('Every page already matches the stored figures.');
   else console.log(`${check ? 'Would change' : 'Changed'}:\n${changed.map((f) => `  ${f}`).join('\n')}`);
   if (review.length) console.log(`\nRead these yourself. They depend on a figure that changed:\n${review.map((r) => `  ${r.page}: ${r.text}`).join('\n')}`);

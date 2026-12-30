@@ -6,6 +6,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
+const FEES = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'facts.json'), 'utf8'));
 const load = () => import('../scripts/workbook/extract.mjs');
 
 test('htmlToText drops markup, hidden text and entities', async () => {
@@ -46,7 +47,7 @@ test('extractStage reads the NVC stage', async () => {
   assert.equal(stage.title, 'Stage 2: National Visa Center (NVC)');
   assert.ok(stage.actions.length >= 5);
   assert.equal(stage.actions[0].who, 'Petitioner');
-  assert.match(stage.actions[0].text, /^Pay the \$325 visa processing fee/);
+  assert.match(stage.actions[0].text, new RegExp(`^Pay the \\$${FEES['fee.nvc.visa'].amount.toLocaleString('en-US')} visa processing fee`));
   for (const t of stage.actions) {
     assert.doesNotMatch(t.text, /[<&]|^(Petitioner|Beneficiary|Either)\b/, t.text);
   }
@@ -89,7 +90,7 @@ test('repeated tasks and stage pointers are marked to skip', async () => {
     ['/guide/interview', 'After the interview, go to Stage 7'],
     ['/guide/after-interview', 'Plan travel:'],
     ['/guide/us-entry', 'Have health cover from the day you land;'],
-    ['/guide/us-entry', 'Pay the $235 USCIS Immigrant Fee'],
+    ['/guide/us-entry', `Pay the $${FEES['fee.uscis.immigrant'].amount.toLocaleString('en-US')} USCIS Immigrant Fee`],
   ];
   assert.equal(skipped.length, expected.length, JSON.stringify(skipped));
   for (const [url, start] of expected) {

@@ -84,6 +84,12 @@ test('a mark that cannot be filled stops with the page and the name', async () =
   assert.throws(() => fillMarks('<span data-fact="fee.a"><b>$1</b></span>', A, 'x.html'), /x\.html.*fee\.a/);
 });
 
+test('a mark written another way stops the run instead of being skipped', async () => {
+  const { fillMarks } = await fill();
+  for (const s of ["<span data-fact='fee.a'>$325</span>", '<span data-fact=fee.a>$325</span>', '<span data-fact = "fee.a">$325</span>', "<i data-fact-review='fee.a'>x</i>"])
+    assert.throws(() => fillMarks(s, A, 'x.html'), /x\.html.*double quotes/, s);
+});
+
 test('a sentence left to Erin is listed and not edited', async () => {
   const { fillMarks } = await fill();
   const s = 'Pay <span data-fact-review="fee.a fee.p">$325–530</span>.';
@@ -202,6 +208,29 @@ test('a changed list is rebuilt, and the pages that show it record the change', 
   } finally { s.done(); }
 });
 
+test('if a rebuild fails, every file goes back, so running it again does the whole job', async () => {
+  const { run } = await fill();
+  const files = {
+    'public/head.html': page({ body: `<h2 id="k">Fee (${old})</h2>` }),
+    'public/js/n400-checklist.js': `var L = ['Pay ${old}'];`,
+    'public/downloads/naturalization-checklist.pdf': 'old pdf',
+    'public/sitemap.xml': map,
+  };
+  for (const broken of ['lists', 'contents', 'printables']) {
+    const s = site(files);
+    const rebuild = (root, what) => {
+      if (what === 'printables') fs.writeFileSync(path.join(root, 'public/downloads/naturalization-checklist.pdf'), 'half');
+      if (what === broken) throw new Error('no browser');
+    };
+    try {
+      await assert.rejects(run({ root: s.root, today: '2026-12-30', values: A, rebuild }), /Nothing was changed.*no browser/s, broken);
+      for (const f of Object.keys(files)) assert.equal(s.read(f), files[f], `${broken}: ${f}`);
+      const again = await run({ root: s.root, today: '2026-12-30', values: A, rebuild: () => {} });
+      assert.deepEqual(again.changed, ['public/head.html', 'public/js/n400-checklist.js']);
+    } finally { s.done(); }
+  }
+});
+
 test('several changes on one page read as one sentence', async () => {
   const { feeSentence } = await fill();
   const c = (label, from, to) => ({ label, from, to });
@@ -209,16 +238,33 @@ test('several changes on one page read as one sentence', async () => {
     'update: the A fee is now $2 (was $1), the B fee is now $4 (was $3) and the total is now $6 (was $4).');
 });
 
-// Amounts that look like a stored fee and are something else.
-const EXCEPTIONS = [
-  { page: 'life/visiting-the-uk.html', text: '<strong>$120</strong> for a 5-year membership', why: 'the NEXUS fee' },
-  { page: 'guide/medical.html', text: 'DNA Test (Child)</td><td>£70', why: 'another clinic price' },
-  { page: 'guide/medical.html', text: 'Meningococcal MCV</td><td>£70', why: 'another clinic price' },
-  { page: 'guide/medical.html', text: 'members paid £430 to £495', why: 'what members paid' },
-  { page: 'tools/checklist-medical.html', text: 'Cost £430. "Despite', why: 'what a member paid' },
-  { page: 'tools/relationship-evidence/example.html', text: '£450 toward the rent', why: 'a made-up example' },
-  { page: 'public-charge/statement.html', text: '$120 per month at the expected co-pay', why: 'a sample answer' },
-];
+// A typed amount is taken for a stored fee only beside words like these, so
+// the NEXUS fee, a vaccine price or what a member paid is left alone, whatever
+// the fees change to.
+const NEAR = {
+  'fee.i130.online': /I-130/, 'fee.i130.paper': /I-130/,
+  'fee.nvc.visa': /visa|applicant/i, 'fee.nvc.support': /affidavit|support|each case|owe/i,
+  'fee.uscis.immigrant': /immigrant fee/i, 'fee.london.total': /total/i,
+  'fee.n400.online': /N-400|online/i, 'fee.n400.paper': /N-400|paper/i, 'fee.n400.reduced': /reduced|N-400/i,
+  'fee.acro': /acro|standard/i,
+  'fee.medical.45plus': /\b45\b|adult/i, 'fee.medical.25to44': /\b4[45]\b|adult/i, 'fee.medical.18to24': /\b(?:24|4[45])\b|adult/i,
+};
+// For an amount those words still catch by mistake: { page, text, why }
+const EXCEPTIONS = [];
+
+// Stored fees typed in a page without a mark
+function typedFees(f, source, stored) {
+  const text = source.replace(/&pound;/g, '£')
+    .replace(/<details class="page-history[\s\S]*?<\/details>/g, '')
+    .replace(/<!-- contents box[\s\S]*?<!-- \/contents box -->/g, '')
+    .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, '');
+  return text.split('\n').flatMap((line) => [...line.matchAll(/[$£][\d,]*\d(?:\.\d+)?/g)].flatMap((m) => {
+    const around = line.slice(Math.max(0, m.index - 150), m.index + 150);
+    const name = [...stored].find(([n, v]) => v.text === m[0] && NEAR[n].test(around))?.[0];
+    const known = EXCEPTIONS.some((e) => `public/${e.page}` === f && around.includes(e.text));
+    return name && !known ? [`${name} in ${f}: ${around.trim()}`] : [];
+  }));
+}
 
 test('every page shows the stored fees', async () => {
   const { run } = await fill();
@@ -241,20 +287,56 @@ test('every stored fee is marked somewhere, and never in a page history', async 
 test('no stored fee is typed without a mark', async () => {
   const { sourceFiles } = await fill();
   const { feeValues } = await values();
-  const amounts = [...new Set([...feeValues(facts()).values()].map((v) => v.text))];
-  const typed = new RegExp(`(?:${amounts.map((a) => a.replace('$', '\\$')).join('|')})(?!\\d|[,.]\\d)`, 'g');
-  const missed = [], unused = new Set(EXCEPTIONS);
+  const stored = feeValues(facts());
+  assert.deepEqual(Object.keys(NEAR), [...stored.keys()], 'NEAR needs a line for each stored fee');
+  const missed = [];
   for (const f of sourceFiles(ROOT)) {
-    const text = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/&pound;/g, '£')
-      .replace(/<details class="page-history[\s\S]*?<\/details>/g, '')
-      .replace(/<!-- contents box[\s\S]*?<!-- \/contents box -->/g, '')
-      .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, '');
-    for (const m of text.matchAll(typed)) {
-      const line = text.slice(text.lastIndexOf('\n', m.index) + 1, (text.indexOf('\n', m.index) + 1 || text.length + 1) - 1);
-      const ok = EXCEPTIONS.find((e) => `public/${e.page}` === f && line.includes(e.text) && e.text.includes(m[0]));
-      if (ok) unused.delete(ok); else missed.push(`${f}: ${text.slice(Math.max(0, m.index - 60), m.index + 40).replace(/\s+/g, ' ')}`);
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    missed.push(...typedFees(f, text, stored));
+    // Take each mark off in turn: the check has to notice every one.
+    for (const m of text.matchAll(/<span data-fact=\\?"([^"\\]+)\\?">([^<]*)<\/span>/g)) {
+      const bare = text.slice(0, m.index) + m[2] + text.slice(m.index + m[0].length);
+      if (!/<!-- contents box/.test(text.slice(0, m.index).split('<!-- /contents box -->').at(-1))) assert.equal(typedFees(f, bare, stored).length, 1, `${f}: an unmarked ${m[1]} would be missed`);
     }
   }
   assert.deepEqual(missed, [], 'Mark each figure with data-fact, or add it to EXCEPTIONS with a reason');
-  assert.deepEqual([...unused], [], 'These exceptions are no longer needed');
+});
+
+test('a contents box repeats its marked headings word for word', async () => {
+  const { sourceFiles } = await fill();
+  const words = (s) => s.replace(/<[^>]+>/g, '').replace(/&pound;/g, '£').trim();
+  let seen = 0;
+  for (const f of sourceFiles(ROOT).filter((n) => n.endsWith('.html'))) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const box = (text.match(/<!-- contents box[\s\S]*?<!-- \/contents box -->/) || [''])[0];
+    for (const [, id, inner] of text.matchAll(/<h[23]\b[^>]*id="([^"]+)"[^>]*>((?:(?!<\/h[23]>)[\s\S])*data-fact=[\s\S]*?)<\/h[23]>/g)) {
+      const link = box.match(new RegExp(`href="#${id}"[^>]*>([\\s\\S]*?)</a>`));
+      if (!link) continue;
+      seen += 1;
+      assert.equal(words(link[1]), words(inner), `${f}: run npm run build:contents`);
+    }
+  }
+  assert.ok(seen, 'no marked heading was checked');
+});
+
+// The fees each dated or worked-out phrase covers. When one changes, npm run
+// facts lists the phrase for Erin.
+test('a date or range beside a fee is listed when any fee it covers changes', async () => {
+  const { fillMarks } = await fill();
+  const { feeValues } = await values();
+  const nvc = ['fee.nvc.visa', 'fee.nvc.support'], medical = ['fee.medical.45plus', 'fee.medical.25to44', 'fee.medical.18to24'];
+  const want = [
+    ['guide/nvc.html', /^checked \d+ \w+ \d{4}$/, nvc],
+    ['guide/after-interview.html', /edition/, ['fee.uscis.immigrant']],
+    ['guide/i130/before-you-file.html', /^at fees as of/, [...nvc, 'fee.uscis.immigrant']],
+    ['guide/i130/before-you-file.html', /edition/, ['fee.i130.online', 'fee.i130.paper', 'fee.uscis.immigrant']],
+    ['guide/medical.html', /^listed on/, medical], ['guide/medical.html', /^fees from/, medical], ['guide/medical.html', /^Read/, medical],
+    ['tools/checklist-medical.html', /£400–530/, medical, 2], ['tools/checklist-medical.html', /from 1 December 2025/, medical, 2],
+  ];
+  for (const [file, phrase, names, times = 1] of want) {
+    const { review } = fillMarks(fs.readFileSync(path.join(ROOT, 'public', file), 'utf8'), feeValues(facts()), file);
+    const hits = review.filter((r) => phrase.test(r.text));
+    assert.equal(hits.length, times, `${file} ${phrase}`);
+    for (const h of hits) assert.deepEqual(h.names, names, `${file} ${h.text}`);
+  }
 });
