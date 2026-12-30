@@ -1,86 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<!-- Source of public/images/og-the-guide.png, the picture shown when someone
+     shares a page. Render it from the repo root with:
+       npx playwright screenshot --viewport-size=1200,630 "file://$PWD/scripts/og-image-source.html" public/images/og-the-guide.png
+     THE GUIDE fits the middle 630px, because some apps crop the picture square.
+     Give a changed picture a new file name: apps keep their own copy of the old one. -->
+<html lang="en-US">
 <head>
 <meta charset="UTF-8">
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<title>Link preview image</title>
 <style>
+  @font-face { font-family: 'Source Serif 4'; font-weight: 200 900; src: url('../public/fonts/source-serif-4-latin-opsz-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Rethink Sans'; font-weight: 400 800; src: url('../public/fonts/rethink-sans-latin-wght-normal.woff2') format('woff2-variations'); }
+  @font-face { font-family: 'Nothing You Could Do'; src: url('../public/fonts/nothing-you-could-do-wordmark.woff2') format('woff2'); }
+  /* Colors match public/css/tokens.css */
+  :root { --ink: #1c1f23; --soft: #3a4048; --red: #991b1b; --blue: #2e4a7d; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    width: 1200px;
-    height: 630px;
-    background: #f8fafc;
-    font-family: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 72px 84px 56px;
-    position: relative;
-    overflow: hidden;
-  }
-  /* soft steel wash, echoes the site hero */
-  body::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse 75% 60% at 85% -10%, rgba(71,85,105,0.16) 0%, transparent 60%);
-  }
-  .brand-row { display: flex; align-items: center; gap: 18px; position: relative; }
-  .brand-mark {
-    width: 64px; height: 64px;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .eyebrow {
-    font-family: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 21px; font-weight: 600;
-color: #0f172a;
-  }
-  h1 {
-    position: relative;
-    font-family: Georgia, 'Iowan Old Style', 'Times New Roman', Times, serif;
-    font-size: 108px; font-weight: 600;
-    line-height: 1.04; letter-spacing: -0.015em;
-    color: #0f172a;
-  }
-  h1 em { font-style: italic; font-weight: 500; color: #0f172a; }
-  .sub {
-    position: relative;
-    font-size: 30px; line-height: 1.5;
-    color: #334155;
-    max-width: 880px;
-    margin-top: 28px;
-  }
-  .footer-row {
-    position: relative;
-    display: flex; align-items: center; justify-content: space-between;
-    border-top: 2px solid #e2e8f0;
-    padding-top: 30px;
-  }
-  .flags { font-size: 34px; letter-spacing: 10px; }
-  .domain {
-    font-family: 'Public Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    font-size: 26px; font-weight: 600;
-    color: #0f172a;
-  }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 1200px; height: 630px; overflow: hidden; text-align: center; background: #fff; border-bottom: 22px solid var(--blue); font-family: 'Rethink Sans', sans-serif; }
+  .wordmark { display: flex; align-items: center; padding-top: 58px; font: 700 108px/1 'Source Serif 4', serif; font-variation-settings: 'opsz' 60; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; color: var(--ink); }
+  .last { margin-right: -0.08em; }
+  .sparkles { width: 1.3em; height: 1.2em; margin-right: 0.3em; }
+  .right { margin: 0 0 0 0.3em; transform: scaleX(-1); }
+  .a, .right .b { fill: var(--red); }
+  .b, .right .a { fill: var(--blue); }
+  .caret { position: relative; width: 0.42em; height: 1em; margin-right: 0.04em; }
+  .caret svg { position: absolute; bottom: -0.02em; left: 46%; width: 0.26em; height: 0.36em; transform: translateX(-50%); overflow: visible; }
+  polyline { fill: none; stroke: var(--red); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .note { position: absolute; bottom: 100%; left: 50%; margin-bottom: 0.02em; transform: translateX(-50%) rotate(-4deg); font: 400 54px/1 'Nothing You Could Do', cursive; letter-spacing: 0.02em; text-transform: none; color: var(--red); }
+  .line { margin-top: 50px; font-size: 58px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+  .url { margin-top: 14px; font-size: 34px; line-height: 1.35; color: var(--soft); }
 </style>
 </head>
 <body>
-  <div>
-    <div class="brand-row">
-      <div class="brand-mark">
-        <svg width="64" height="64" viewBox="0 0 24 24">
-          <rect width="24" height="24" rx="5" fill="#f8fafc"/>
-          <path d="M4 5 h5.5 L13.5 12 L9.5 19 H4 L8 12 Z" fill="#bf3b3b"/>
-          <path d="M11 5 h5.5 L20.5 12 L16.5 19 H11 L15 12 Z" fill="#2e4a7d"/>
-        </svg>
-      </div>
-      <div class="eyebrow">London Embassy · Community Data</div>
-    </div>
-    <h1 style="margin-top: 44px;">American <em>Visa</em> Guide</h1>
-    <p class="sub">Real wait times, real outcomes for US family immigrant visas: contributed by people going through the same process.</p>
+  <div class="wordmark">
+    <svg class="sparkles" viewBox="26 8 174 160"><path class="a" d="M132 32C157.4 74.6 157.4 74.6 200 100C157.4 125.4 157.4 125.4 132 168C106.6 125.4 106.6 125.4 64 100C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8C64.5 25.5 64.5 25.5 82 36C64.5 46.5 64.5 46.5 54 64C43.5 46.5 43.5 46.5 26 36C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135C53.6 144.4 53.6 144.4 63 150C53.6 155.6 53.6 155.6 48 165C42.4 155.6 42.4 155.6 33 150C42.4 144.4 42.4 144.4 48 135Z"/></svg>
+    <span>The</span><span class="caret"><svg viewBox="0 0 20 28" preserveAspectRatio="none"><polyline points="1,27 10,1 19,27"/></svg><span class="note">American Visa</span></span><span class="last">Guide</span>
+    <svg class="sparkles right" viewBox="26 8 174 160"><path class="a" d="M132 32C157.4 74.6 157.4 74.6 200 100C157.4 125.4 157.4 125.4 132 168C106.6 125.4 106.6 125.4 64 100C106.6 74.6 106.6 74.6 132 32Z"/><path class="b" d="M54 8C64.5 25.5 64.5 25.5 82 36C64.5 46.5 64.5 46.5 54 64C43.5 46.5 43.5 46.5 26 36C43.5 25.5 43.5 25.5 54 8Z"/><path class="a" d="M48 135C53.6 144.4 53.6 144.4 63 150C53.6 155.6 53.6 155.6 48 165C42.4 155.6 42.4 155.6 33 150C42.4 144.4 42.4 144.4 48 135Z"/></svg>
   </div>
-  <div class="footer-row">
-    <div class="flags">→ </div>
-    <div class="domain">americanvisaguide.com</div>
-  </div>
+  <p class="line">UK to US family visas,<br>in nine stages</p>
+  <p class="url">americanvisaguide.com</p>
 </body>
 </html>

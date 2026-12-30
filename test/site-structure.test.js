@@ -55,3 +55,29 @@ test('motion stops for readers who ask, and anchors clear the sticky nav', () =>
   assert.match(css, /html \{\s*scroll-padding-top:/);
   assert.match(css, /@media \(forced-colors: active\)/);
 });
+
+test('every page links the browser tab icon once', () => {
+  const pub = path.join(ROOT, 'public');
+  for (const f of fs.readdirSync(pub, { recursive: true }).filter((n) => n.endsWith('.html') && !n.startsWith('pagefind'))) {
+    const icons = fs.readFileSync(path.join(pub, f), 'utf8').match(/<link rel="icon"[^>]*>/g) || [];
+    assert.equal(icons.length, 1, f);
+    assert.match(icons[0], /href="\/favicon\.svg\?v=\w+"/, f);
+  }
+});
+
+test('every link preview picture exists and is 1200 by 630', () => {
+  const pub = path.join(ROOT, 'public');
+  const used = new Set();
+  for (const f of fs.readdirSync(pub, { recursive: true }).filter((n) => n.endsWith('.html') && !n.startsWith('pagefind'))) {
+    const html = fs.readFileSync(path.join(pub, f), 'utf8');
+    const og = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+    if (!og) continue;
+    assert.equal(html.match(/name="twitter:image" content="([^"]+)"/)?.[1], og, f);
+    used.add(og);
+  }
+  assert.ok(used.size > 0);
+  for (const url of used) {
+    const png = fs.readFileSync(path.join(pub, new URL(url).pathname));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], url);
+  }
+});
