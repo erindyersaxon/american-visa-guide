@@ -1,6 +1,6 @@
 /*
    American Visa Guide: Embassy and visa news
-   Single source of truth for the news list on /news.
+   Single source of truth for the news on /news, its month pages and the homepage.
 
    HOW ITEMS GET HERE
      A daily job (scripts/news/collect.mjs) finds candidate items and puts
@@ -42,13 +42,24 @@
        note    optional: one or two plain-English sentences on what it
                means for a family visa applicant at London
 
-   Mounts: <div data-news></div> on /news (full list with filters), and
-   <div data-news data-news-limit="3" data-news-compact></div> on the
-   homepage (headlines only, each linking to its full entry on /news).
-   On /news the list is grouped by month, with a "News by date" rail on
-   the right at 1100px and wider (article layout, as on the stage
-   pages) and a "Jump to a month" row on narrower screens. Links:
-   /news#<item id> and /news#month-YYYY-MM. Bump ?v= on the script tag in BOTH pages after edits.
+   WHERE A STORY SHOWS
+     /news            the ten newest (RECENT below): headline and note, with a
+                      link to the full story when it has points or sources
+     /news/2026-12    every story from that month. This is a story's
+                      permanent address: /news/2026-12#<item id>
+     /news/earlier    every story from before August 2026 (EARLY below)
+     /                the newest two headlines, linking to the full story
+   scripts/news/fill.mjs writes them all, and makes the page for a new month
+   the first time a story needs it. In notes and points, link to a story as
+   /news#<item id>: the list turns it into the permanent address. An old
+   /news#<item id> or /news#month-YYYY-MM link opens the right month page.
+
+   Mounts: <div data-news></div> on /news, <div data-news
+   data-news-page="2026-12"></div> on a month page, and
+   <div data-news data-news-limit="2" data-news-compact></div> on the homepage.
+   At 1100px and wider, /news and the month pages have a "News by date" rail
+   on the right. Bump ?v= on the script tag in news.html and index.html after
+   edits, then run `npm run build:news`; the month pages copy news.html.
  */
 (function () {
   'use strict';
@@ -2123,7 +2134,7 @@
     while ((m = rx.exec(text))) {
       p.append(document.createTextNode(text.slice(last, m.index)));
       const ext = /^https?:/.test(m[2]);
-      p.append(el('a', ext ? { href: m[2], target: '_blank', rel: 'noopener noreferrer' } : { href: m[2] }, m[1]));
+      p.append(el('a', ext ? { href: m[2], target: '_blank', rel: 'noopener noreferrer' } : { href: permanent(m[2]) }, m[1]));
       last = rx.lastIndex;
     }
     p.append(document.createTextNode(text.slice(last)));
@@ -2141,7 +2152,36 @@
     return span;
   }
 
-  function itemNode(item, compact) {
+  const RECENT = 10; // how many stories /news shows
+  const EARLY = '2026-08'; // stories from before this month share one page
+
+  const newestFirst = () => ITEMS.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const pageOf = (item) => (item.date < EARLY ? 'earlier' : item.date.slice(0, 7));
+
+  // The month pages, newest first: { slug, label, items }.
+  function pages() {
+    const out = [];
+    newestFirst().forEach((i) => {
+      const slug = pageOf(i);
+      if (!out.length || out[out.length - 1].slug !== slug) out.push({ slug, items: [] });
+      out[out.length - 1].items.push(i);
+    });
+    out.forEach((pg) => {
+      const last = monthLabel(pg.items[0].date.slice(0, 7));
+      const first = monthLabel(pg.items[pg.items.length - 1].date.slice(0, 7));
+      pg.label = first === last ? last : `${first} to ${last}`;
+    });
+    return out;
+  }
+
+  // A story's permanent address, from a /news#<id> link. Others pass through.
+  function permanent(href) {
+    const item = href.startsWith('/news#') && ITEMS.find((i) => i.id === href.slice(6));
+    return item ? `/news/${pageOf(item)}#${item.id}` : href;
+  }
+
+  // compact: headline only. brief: headline and note, then a link to the rest.
+  function itemNode(item, compact, brief) {
     const type = TYPES[item.type] || TYPES.press;
     // The id lets other pages link to one item: /news#<id>.
     // tags: other source types that also cover this item, e.g. ["press"]
@@ -2160,9 +2200,9 @@
 
     const title = el('p', { class: 'news-title' });
     if (compact) {
-      // Headline only: link to the full entry on /news, where the summary,
-      // points and source threads are.
-      title.append(el('a', { href: '/news#' + item.id }, item.title));
+      // Headline only: link to the full entry on its month page, where the
+      // note, points and source threads are.
+      title.append(el('a', { href: permanent('/news#' + item.id) }, item.title));
       li.append(meta, title);
       return li;
     }
@@ -2176,6 +2216,16 @@
 
     li.append(meta, title);
     if (item.note) li.append(appendText(el('p', { class: 'news-note' }), item.note));
+
+    if (brief) {
+      if ((item.points || []).length || (item.sources || []).length) {
+        const p = el('p', { class: 'news-full' });
+        // The name starts with the visible words, so a voice command finds it
+        p.append(el('a', { href: permanent('/news#' + item.id), 'aria-label': `Read the full story: ${item.title}` }, 'Read the full story'));
+        li.append(p);
+      }
+      return li;
+    }
 
     // Weekly roundup: one point per topic, then the threads it draws on.
     if (Array.isArray(item.points) && item.points.length) {
@@ -2202,12 +2252,12 @@
   // The list as nodes, with no behaviour. scripts/news/fill.mjs runs this too,
   // to write the list into the pages, so it may only create elements: no
   // reading of the page here.
-  function build(limit, compact) {
-    // data-news-limit="3" shows the newest three, without filters, plus a
-    // link to the full list (the homepage). No limit: everything (/news).
-    // data-news-compact shows headlines only.
-    const all = ITEMS.slice().sort((a, b) => b.date.localeCompare(a.date));
-    const items = limit ? all.slice(0, limit) : all;
+  function build(limit, compact, slug) {
+    // limit: that many of the newest, without filters, plus a link to /news
+    // (the homepage). slug: one month page. Neither: the newest, for /news.
+    // compact shows headlines only.
+    const all = newestFirst();
+    const items = slug ? all.filter((i) => pageOf(i) === slug) : all.slice(0, limit || RECENT);
 
     if (!items.length) return { list: [el('p', { class: 'news-empty' }, 'No news yet.')], rail: null };
 
@@ -2216,12 +2266,11 @@
 
     if (limit) {
       const more = el('p', { class: 'news-more' });
-      more.append(el('a', { href: '/news' }, all.length > limit ? `All ${all.length} news items →` : 'Embassy and visa news →'));
+      more.append(el('a', { href: '/news' }, 'More news →'));
       return { list: [list, more], rail: null };
     }
 
-    // Full list: one section per month, newest first, so the rail and the
-    // phone jump row can link to a month and to each item.
+    // One section per month, newest first, matching the rail.
     const months = [];
     items.forEach((i) => {
       const key = i.date.slice(0, 7);
@@ -2233,7 +2282,7 @@
       const sec = el('section', { class: 'news-month', id: 'month-' + m.key, 'aria-labelledby': 'month-' + m.key + '-hd' });
       sec.append(el('h2', { class: 'news-month-hd', id: 'month-' + m.key + '-hd' }, monthLabel(m.key)));
       const ul = el('ul', { class: 'news-list' });
-      m.items.forEach(i => ul.append(itemNode(i, false)));
+      m.items.forEach(i => ul.append(itemNode(i, false, !slug)));
       sec.append(ul);
       body.append(sec);
     });
@@ -2249,38 +2298,30 @@
       });
       out.push(bar);
     }
-    const { jump, aside } = buildRail(months);
-    out.push(jump, body);
-    return { list: out, rail: aside };
+    out.push(body, monthLinks(slug));
+    return { list: out, rail: buildRail(months) };
   }
 
-  /* The date index, article-rail style. Wide screens: a fixed rail on the right,
-     "News by date", one entry per item under its month, with the item in
-     view marked. Narrower screens: a row of month links above the list.
-     Both are built from the same months; CSS shows one or the other. */
-  function buildRail(months) {
-    // Phone and tablet: months by year.
-    const jump = el('nav', { class: 'news-jump', 'aria-labelledby': 'news-jump-hd', 'data-pagefind-ignore': '' });
-    jump.append(el('h2', { class: 'news-jump-hd', id: 'news-jump-hd' }, 'Jump to a month'));
-    const years = [];
-    months.forEach((m) => {
-      const y = m.key.slice(0, 4);
-      if (!years.length || years[years.length - 1].y !== y) years.push({ y, months: [] });
-      years[years.length - 1].months.push(m);
+  // Links to every month page, after the list.
+  function monthLinks(current) {
+    const nav = el('nav', { class: 'news-by-month', id: 'news-by-month', 'aria-labelledby': 'news-by-month-hd', 'data-pagefind-ignore': '' });
+    nav.append(el('h2', { id: 'news-by-month-hd' }, 'News by month'));
+    const ul = el('ul', { role: 'list' });
+    pages().forEach((pg) => {
+      const a = el('a', { href: `/news/${pg.slug}` }, pg.label);
+      if (pg.slug === current) a.setAttribute('aria-current', 'page');
+      const li = el('li');
+      li.append(a, el('span', null, pg.items.length === 1 ? '1 story' : `${pg.items.length} stories`));
+      ul.append(li);
     });
-    years.forEach(({ y, months: ms }) => {
-      const p = el('p');
-      p.append(el('b', null, y));
-      ms.forEach((m) => {
-        const a = el('a', { href: '#month-' + m.key, 'data-month': m.key }, MONTHS[Number(m.key.slice(5)) - 1].slice(0, 3));
-        // The name starts with the visible "Dec", so a voice command finds it
-        a.setAttribute('aria-label', `${a.textContent} ${m.key.slice(0, 4)}`);
-        p.append(a);
-      });
-      jump.append(p);
-    });
+    nav.append(ul);
+    return nav;
+  }
 
-    // Wide screens: every item, by month.
+  /* The date index, article-rail style. Wide screens only: a fixed rail on the
+     right, "News by date", one entry per item under its month, with the item
+     in view marked. */
+  function buildRail(months) {
     const aside = el('aside', { class: 'news-rail', 'aria-labelledby': 'news-rail-hd', 'data-pagefind-ignore': '' });
     aside.append(el('h2', { class: 'news-rail-hd', id: 'news-rail-hd' }, 'News by date'));
     months.forEach((m) => {
@@ -2295,15 +2336,14 @@
       });
       aside.append(label, ol);
     });
-    return { jump, aside };
+    return aside;
   }
 
   // The full list's behaviour: the filters, and the rail following the page.
   function wire(mount) {
     const body = mount.querySelector('.news-months');
-    const jump = mount.querySelector('.news-jump');
     const aside = document.querySelector('.news-rail');
-    if (!body || !jump || !aside) return; // the homepage's short list
+    if (!body || !aside) return; // the homepage's short list
 
     let pairs = [];
 
@@ -2317,10 +2357,6 @@
         const empty = !ol.querySelector('li:not([hidden])');
         ol.hidden = empty;
         aside.querySelector(`.news-rail-month[data-month="${ol.dataset.month}"]`).hidden = empty;
-      });
-      jump.querySelectorAll('a[data-month]').forEach((a) => {
-        const sec = document.getElementById('month-' + a.dataset.month);
-        a.hidden = !sec || sec.hidden;
       });
       pairs = Array.from(aside.querySelectorAll('li[data-for]:not([hidden]) a')).map((a) =>
         [a, document.getElementById(a.getAttribute('href').slice(1))]);
@@ -2404,17 +2440,29 @@
     return null;
   }
 
+  // /news holds only the newest stories. A link to an older one, or to a month,
+  // goes on to the page that has it.
+  function forward() {
+    if (!/^\/news(\.html)?$/.test(location.pathname)) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id || document.getElementById(id)) return;
+    const month = id.match(/^month-(\d{4}-\d{2})$/);
+    const to = month ? `/news/${pageOf({ date: month[1] })}#${id}` : permanent('/news#' + id);
+    if (month ? pages().some((pg) => to.startsWith(`/news/${pg.slug}#`)) : !to.startsWith('/news#')) location.replace(to);
+  }
+
   function init() {
     const mounts = document.querySelectorAll('[data-news]');
     if (!mounts.length) return;
     // The list is already in the page (scripts/news/fill.mjs), so the browser's
     // own jump to /news#<id> works; this only marks the item.
+    forward();
     mounts.forEach(wire);
     markTarget();
-    window.addEventListener('hashchange', markTarget);
+    window.addEventListener('hashchange', () => { forward(); markTarget(); });
   }
 
-  window.AVG_NEWS = { items: ITEMS, build };
+  window.AVG_NEWS = { items: ITEMS, build, itemNode, pages, pageOf };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

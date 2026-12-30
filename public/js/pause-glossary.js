@@ -31,7 +31,7 @@
       what: 'From 20 December 2025, a 221(g) refusal for every diversity visa applicant.',
       status: 'Temporarily vacated by a court on 28 August 2026 (a preliminary injunction), and the guidance rescinded on 10 September 2026.',
       uk: 'Only diversity visa applicants.',
-      link: '/news#clinic-vacated',
+      link: '/news/2026-08#clinic-vacated',
       linkText: 'What the courts decided',
     },
     {
