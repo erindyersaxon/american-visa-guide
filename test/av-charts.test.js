@@ -355,9 +355,10 @@ test('the live dashboard and dated letters page describe the same regular drop r
 
 test('the letter wait says how many members we cannot account for', () => {
   // Dated as the page's snapshot, which holds the count.
-  const missing = (p) => new RegExp(`Another 6 members (who were )?DQ&#8217;d between 14 January and 14 April 2026 have no letter or later step logged\\. I don&#8217;t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
-  assert.match(read('data/wait-times.html'), missing('data/wait-times.html'));
-  assert.match(read('data/interview-letters.html'), missing('data/interview-letters.html'));
+  const { unaccounted } = snapOf('data/wait-times.html').phases.find((r) => r.label === 'DQ to interview letter');
+  const missing = (p) => new RegExp(`Another ${unaccounted} members (who were )?DQ’d between 14 January and 14 April 2026 have no letter or later step logged\\. I don’t know if they are still waiting \\(member-reported, as of ${longDay(fullSnap(p).as_of)}\\)\\.`);
+  assert.match(words(read('data/wait-times.html')), missing('data/wait-times.html'));
+  assert.match(words(read('data/interview-letters.html')), missing('data/interview-letters.html'));
   const html = read('data/dashboard.html'), at = html.indexOf('id="dq-wait-card"'), card = html.slice(at, html.indexOf('</ol>', at));
   assert.match(card, /data-field="median_days"/, 'the footnote gives the figure it explains');
   const cell = card.match(/<span[^>]*data-field="unaccounted"[^>]*>/)[0];
@@ -515,9 +516,9 @@ test('the DQ quarter table and its sentence match the interview letters snapshot
   assert.equal(DQ_QUARTER_HEADS.length, baked[0].length);
   const shown = rows.filter((q) => q.complete && q.median_days != null), [first, last] = [shown[0], shown[shown.length - 1]];
   const fy = (q) => `FY${q.fiscal_year} Q${q.fiscal_quarter}`;
-  assert.ok(card.includes(`from ${first.median_days} days for members DQ&#8217;d in ${fy(first)} to ${last.median_days} days for ${fy(last)}.`),
+  assert.ok(words(card).includes(`from ${first.median_days} days for members DQ’d in ${fy(first)} to ${last.median_days} days for ${fy(last)}.`),
     'the sentence names the first and latest quarters with a middle wait');
-  assert.ok(card.includes(asOfWords('data/interview-letters.html')), 'dated as the snapshot');
+  assert.ok(words(card).includes(asOfWords('data/interview-letters.html')), 'dated as the snapshot');
 });
 
 // The DQ-to-letter wait is charted by DQ quarter, from medians only. The step

@@ -448,11 +448,14 @@ function siteCopy() {
   };
 }
 const daysFrom = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+// The day after the update, or after the newest date on a page if that is later:
+// a new history entry has to go above the ones already there.
+const dayAfter = (asOf) => daysFrom([asOf, ...NVC_PAGES.map((f) => fs.readFileSync(path.join(ROOT, f), 'utf8').match(/Last updated <time datetime="([^"]*)"/)?.[1] ?? '')].sort().at(-1), 1);
 const newestWaits = () => fs.readFileSync(path.join(ROOT, CSV), 'utf8').trim().split(/\r?\n/).slice(-3).map((l) => Number(l.split(',')[3]));
 
 test('recording an NVC update on a later day finishes every page, and the page tests pass', async () => {
   const { nvcValues } = await values();
-  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), today = daysFrom(asOf, 1), [c, r, i] = newestWaits();
+  const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), today = dayAfter(asOf), [c, r, i] = newestWaits();
   const dates = [daysFrom(asOf, -(c + 1)), daysFrom(asOf, -(r + 2)), daysFrom(asOf, -(i + 1))];
   try {
     const { stdout: out, status, stderr } = s.record(today, asOf, ...dates);
@@ -490,7 +493,7 @@ test('recording an NVC update on a later day finishes every page, and the page t
 test('an NVC update that leaves the waits alone still passes the page tests', () => {
   const s = siteCopy(), asOf = daysFrom(newestAsOf(), 7), [c, r, i] = newestWaits();
   try {
-    const { status, stderr } = s.record(daysFrom(asOf, 1), asOf, daysFrom(asOf, -c), daysFrom(asOf, -r), daysFrom(asOf, -i));
+    const { status, stderr } = s.record(dayAfter(asOf), asOf, daysFrom(asOf, -c), daysFrom(asOf, -r), daysFrom(asOf, -i));
     assert.equal(status, 0, stderr);
     assert.match(s.read('public/data/how-long.html'), /The waits did not change\./);
     s.pageTests();

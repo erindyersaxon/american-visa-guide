@@ -1,0 +1,67 @@
+name: Weekly data refresh
+
+# Opens a pull request with the members' figures brought up to date. It never
+# merges. See docs/weekly-refresh.md.
+on:
+  schedule:
+    - cron: '43 12 * * 3'   # Wednesdays, 12:43 UTC: before the 10am Eastern Zenodo check
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: Refresh the members' figures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Update the pages
+        id: refresh
+        run: npm run data:weekly -- --body "$RUNNER_TEMP/body.md"
+
+      # A pull request opened by GitHub's own token does not start the usual
+      # checks, so they run here and the pull request says how they went.
+      - if: steps.refresh.outputs.changed == 'true'
+        run: npm ci
+
+      - name: npm test
+        id: tests
+        if: steps.refresh.outputs.changed == 'true'
+        continue-on-error: true
+        run: npm test
+
+      - if: steps.refresh.outputs.changed == 'true'
+        run: npx playwright install --with-deps --only-shell chromium
+
+      - name: npm run test:pages
+        id: pages
+        if: steps.refresh.outputs.changed == 'true'
+        continue-on-error: true
+        run: npm run test:pages
+
+      - name: Open or update the pull request
+        if: steps.refresh.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.refresh.outputs.title }}
+          DRAFT: ${{ steps.refresh.outputs.draft }}
+          TESTS: ${{ steps.tests.outcome }}
+          PAGES: ${{ steps.pages.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/data-snapshots/open-pull-request.sh "$RUNNER_TEMP/body.md"

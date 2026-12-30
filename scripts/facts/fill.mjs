@@ -111,6 +111,15 @@ const BUILDERS = {
 const PDFS = ['checklist', 'civics-flashcards', 'english-flashcards'].map((n) => `public/downloads/naturalization-${n}.pdf`);
 const rebuildWith = (root, what) => BUILDERS[what].forEach((script) => execFileSync(process.execPath, [join(root, script)], { cwd: root, stdio: 'inherit' }));
 
+// Moves each page's date in the sitemap to today.
+export function touchSitemap(xml, files, today) {
+  for (const f of files) {
+    const url = f.replace(/^public/, '').replace(/(index)?\.html$/, '');
+    xml = xml.replace(new RegExp(`(<loc>https://www\\.americanvisaguide\\.com${url}</loc>\\s*<lastmod>)[^<]*`), `$1${today}`);
+  }
+  return xml;
+}
+
 export async function run({ root, today, values, check = false, rebuild = rebuildWith }) {
   const files = sourceFiles(root);
   const read = (f) => readFileSync(join(root, f), 'utf8');
@@ -161,12 +170,7 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
       }
     }
     if (kept[0]?.[0] === sitemap) {
-      let xml = kept[0][1].toString();
-      for (const f of recorded) {
-        const url = f.replace(/^public/, '').replace(/(index)?\.html$/, '');
-        xml = xml.replace(new RegExp(`(<loc>https://www\\.americanvisaguide\\.com${url}</loc>\\s*<lastmod>)[^<]*`), `$1${today}`);
-      }
-      writeFileSync(join(root, sitemap), xml);
+      writeFileSync(join(root, sitemap), touchSitemap(kept[0][1].toString(), recorded, today));
     }
     const heading = (f) => [...after.get(f).matchAll(/<h[23]\b[^>]*>[\s\S]*?<\/h[23]>/g)]
       .some(([h]) => filled.get(f).changes.some((c) => h.includes(`data-fact="${c.name}"`)));
