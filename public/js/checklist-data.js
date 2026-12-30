@@ -21,7 +21,8 @@
    Steps that are not documents (fill in a form, check names match, go to
    the Pass Back window) stay written on their own stage page.
 
-   Load as a classic script after the page content (master checklist only).
+   No page loads this file. After a change, run `npm run build:lists` for the
+   master checklist and `npm run build:checklists` for the stage checklists.
  */
 var AVG_DOCS = {
  "stages": [
@@ -386,7 +387,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "cond"
    },
-   "note": "Only if a joint sponsor is filing: their own I-864, the last 3 years of IRS Tax Return Transcripts, proof of US citizenship or permanent residence, and the last 3 months of payslips and bank statements plus the latest W-2. Add their relationship statement and any assets (rows below).",
+   "note": "Only if a joint sponsor is filing: their own I-864, the last 3 years of IRS Tax Return Transcripts, proof of US citizenship or permanent residence, and the last 3 months of payslips and bank statements plus the latest W-2. Add their relationship statement and any assets: each has its own row.",
    "items": [
     {
      "list": "nvc",
@@ -436,7 +437,7 @@ var AVG_DOCS = {
     "medical": "no",
     "interview": "yes"
    },
-   "note": "Full return with all schedules if self-employed (C/E/F/SE). The most recent year is required for the I-864. For the public charge pack, send the last 3 years of IRS Tax Return Transcripts (row above).",
+   "note": "Full return with all schedules if self-employed (C/E/F/SE). The most recent year is required for the I-864. For the public charge pack, send the last 3 years of IRS Tax Return Transcripts, which have their own row.",
    "items": [],
    "code": "P01 · J01"
   },

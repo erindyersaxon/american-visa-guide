@@ -76,9 +76,13 @@
     const box = document.getElementById('prep');
     if (!box) return;
     const done = loadPrep();
+    // The same ids section-nav.js makes, so the page's contents box can link here.
+    function headingId(title) {
+      return 'sec-' + title.toLowerCase().replace(/&[#\w]+;/g, ' ').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48);
+    }
     box.innerHTML = PREP.map(function (g) {
       const n = g.items.filter(function (i) { return done[i[0]]; }).length;
-      return '<div class="prep-group"><div class="prep-head"><h3>' + g.title + '</h3><span class="prep-count" data-count="' + g.key + '">' + n + ' of ' + g.items.length + ' done</span></div>' +
+      return '<div class="prep-group"><div class="prep-head"><h3 id="' + headingId(g.title) + '">' + g.title + '</h3><span class="prep-count" data-count="' + g.key + '">' + n + ' of ' + g.items.length + ' done</span></div>' +
         '<ul class="prep-list">' + g.items.map(function (i) {
           const id = 'prep-' + i[0];
           return '<li><input type="checkbox" id="' + id + '" data-prep="' + i[0] + '"' + (done[i[0]] ? ' checked' : '') + '>' +

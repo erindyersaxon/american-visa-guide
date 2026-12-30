@@ -275,3 +275,9 @@ test('the one-page summary repeats the same ranges', () => {
   assert.ok(t.includes(`${last.range_low}–${last.range_high} months from filing to interview`));
   for (const i of [0, 1, 2]) assert.ok(t.includes(cells[i][1]), cells[i][1]);
 });
+
+test('the quarter chart uses the same blue as the other data charts', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'public/css/readability.css'), 'utf8');
+  const blue = fs.readFileSync(path.join(__dirname, '..', 'public/css/data-section.css'), 'utf8').match(/--chart-1: (#[0-9a-f]{6})/)[1];
+  for (const part of ['bar', 'swatch']) assert.match(css, new RegExp(`\\.pace-chart__${part} \\{[^}]*background: var\\(--chart-1, ${blue}\\)`), part);
+});

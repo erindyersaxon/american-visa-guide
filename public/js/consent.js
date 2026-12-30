@@ -19,19 +19,19 @@
   const CLARITY_ID = 'wlfs757o2n';
   const CLARITY_COOKIES = ['_clck', '_clsk', 'CLID', 'ANONCHK', 'MR', 'MUID', 'SM'];
 
-  /* Bump when the banner wording or the list of tools changes, so
-     everyone is asked again. */
+  /* Bump when the list of tools or what they do changes, so everyone is
+     asked again. Shortening the wording on 29 December 2026 changed
+     neither, so earlier answers still count. */
   const POLICY_VERSION = 2;
 
   const BANNER_HTML = `
 <div class="avg-consent__inner">
-  <p class="avg-consent__hd" id="avg-consent-hd">Can we use cookies?</p>
+  <p class="avg-consent__hd" id="avg-consent-hd">Can I use cookies?</p>
   <p class="avg-consent__body" id="avg-consent-body">
-    We'd like to use Microsoft Clarity to see which pages help and where people get stuck,
-    and show a Ko-fi "Support me" button. Both set their own cookies, and Clarity records how
-    pages are scrolled and clicked. Nothing runs unless you say yes,
-    and you can change your mind any time from <strong>Cookie settings</strong> at the bottom of every page.
-    <a href="/privacy.html#cookies">Privacy policy</a>
+    Microsoft Clarity records scrolls and clicks, to show me where people get stuck. Ko-fi adds a
+    "Support me" button. Neither runs unless you say yes. Change your mind in
+    <strong>Cookie settings</strong>, at the bottom of every page.
+    <a href="/privacy#cookies">Privacy policy</a>
   </p>
   <div class="avg-consent__actions">
     <button type="button" class="avg-consent__btn" data-consent="rejected">No thanks</button>
@@ -68,6 +68,14 @@
 }
 .avg-consent__btn:hover { background: var(--color-navy-light, #334155); border-color: var(--color-navy-light, #334155); }
 .avg-consent__btn:focus-visible { outline: 3px solid var(--color-gold, #0f172a); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .avg-consent { left: 8px; right: 8px; bottom: 8px; font-size: 0.875rem; line-height: 1.4; }
+  .avg-consent__inner { padding: 12px 14px; }
+  .avg-consent__hd { margin-bottom: 2px; font-size: 1rem; }
+  .avg-consent__body { margin-bottom: 10px; }
+  .avg-consent__actions { flex-wrap: nowrap; gap: 8px; }
+  .avg-consent__btn { flex: 1 1 0; padding: 8px 10px; }
+}
 @media print { .avg-consent { display: none !important; } }
 `;
 

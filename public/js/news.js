@@ -1,6 +1,6 @@
 /*
    American Visa Guide: Embassy and visa news
-   Single source of truth for the news list on /news.
+   Single source of truth for the news on /news, its month pages and the homepage.
 
    HOW ITEMS GET HERE
      A daily job (scripts/news/collect.mjs) finds candidate items and puts
@@ -16,11 +16,23 @@
      Use `add` for things no feed can reach: Reddit threads, Instagram
      posts, emails members forward.
 
+   HOW THEY REACH THE PAGES
+     The list is written into news.html and index.html, so it is there when
+     the page opens. Approving or adding an item does that for you, and so
+     does every deploy.
+
    EDITING BY HAND
+     Run `npm run build:news` afterwards. A test fails if you forget.
      The ITEMS block below is rewritten by review.mjs, so it must stay
      valid JSON (double quotes, no trailing commas). Fields:
-       id      any unique string
+       id      any unique string. Never change it: the feed relies on it
        date    YYYY-MM-DD, the date the source published it
+       added   when it went on this site, in UTC: "2026-12-28T15:00:00Z".
+               review.mjs fills it in; add it yourself when editing by hand.
+               It dates the item in the feed, /news.xml
+       updated optional, same format: set it only for a correction or a
+               policy change, never for rewording, because some feed
+               readers then show the item as new again
        type    'official' | 'press' | 'community'
        source  who published it, e.g. "US Embassy London"
        title   headline, as published
@@ -30,13 +42,24 @@
        note    optional: one or two plain-English sentences on what it
                means for a family visa applicant at London
 
-   Mounts: <div data-news></div> on /news (full list with filters), and
-   <div data-news data-news-limit="3" data-news-compact></div> on the
-   homepage (headlines only, each linking to its full entry on /news).
-   On /news the list is grouped by month, with a "News by date" rail on
-   the right at 1100px and wider (article layout, as on the stage
-   pages) and a "Jump to a month" row on narrower screens. Links:
-   /news#<item id> and /news#month-YYYY-MM. Bump ?v= on the script tag in BOTH pages after edits.
+   WHERE A STORY SHOWS
+     /news            the ten newest (RECENT below): headline and note, with a
+                      link to the full story when it has points or sources
+     /news/2026-12    every story from that month. This is a story's
+                      permanent address: /news/2026-12#<item id>
+     /news/earlier    every story from before August 2026 (EARLY below)
+     /                the newest two headlines, linking to the full story
+   scripts/news/fill.mjs writes them all, and makes the page for a new month
+   the first time a story needs it. In notes and points, link to a story as
+   /news#<item id>: the list turns it into the permanent address. An old
+   /news#<item id> or /news#month-YYYY-MM link opens the right month page.
+
+   Mounts: <div data-news></div> on /news, <div data-news
+   data-news-page="2026-12"></div> on a month page, and
+   <div data-news data-news-limit="2" data-news-compact></div> on the homepage.
+   At 1100px and wider, /news and the month pages have a "News by date" rail
+   on the right. Bump ?v= on the script tag in news.html and index.html after
+   edits, then run `npm run build:news`; the month pages copy news.html.
  */
 (function () {
   'use strict';
@@ -46,6 +69,7 @@
     {
       "id": "2b5558c6f6",
       "date": "2026-12-24",
+      "added": "2026-12-25T03:35:48Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 14–24 December. K-1 appointment letter reported, but most still see no slots",
@@ -57,16 +81,36 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026. An applicant with an expedited case (CR-1 or IR-1) was given 6 January 2027, but at 9pm, and is trying to correct the time. Continuing: the IR-1 applicant DQ’d in late May 2026, reported in an earlier roundup, posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member’s, so I count that as an IL drop day. EB-3 applicants DQ’d in July and October 2026 are still waiting."
+          "label": "A K-1 appointment letter",
+          "text": "New: a K-1 applicant whose case had been Ready since early November 2026 got an appointment letter on 22 December 2026."
+        },
+        {
+          "label": "An expedited case",
+          "text": "New: an applicant with an expedited case (CR-1 or IR-1) was given 6 January 2027, but at 9pm, and is trying to correct the time."
+        },
+        {
+          "label": "An IR-1 interview in January 2027",
+          "text": "Continuing: the IR-1 applicant DQ'd in late May 2026, reported in [an earlier roundup](/news#9d49d76786), posted again about their interview in the last week of January 2027. Their letter came on 7 December 2026, the same day as another member's, so I count that as an IL drop day."
+        },
+        {
+          "label": "Still waiting for a letter",
+          "text": "EB-3 applicants DQ'd in July and October 2026 are still waiting."
         },
         {
           "label": "Booking and reschedules",
           "text": "Continuing: K-1, CR-1 and EB-3 follow-to-join applicants say the booking site shows no appointments, some after two or three months of checking. An IR-1 applicant DQ’d in April 2026 whose interview was canceled still has no new date."
         },
         {
-          "label": "221(g) and administrative processing",
-          "text": "No visas were reported issued this week. New: an IR-5 applicant interviewed on 6 November 2026 sent the one document requested the same day, and the case still shows Refused. An IR-1 family say they sent everything over a month ago and have heard nothing since the embassy confirmed receipt. Continuing: the applicant interviewed on 29 June 2026, who sent proof of plans to live in the US on 14 July 2026, has no decision after almost six months. They say the embassy now answers emails with a standard reply about public charge refusals, although theirs was a 221(g)."
+          "label": "Visas issued",
+          "text": "No visas were reported issued this week."
+        },
+        {
+          "label": "221(g) after sending documents",
+          "text": "New: an IR-5 applicant interviewed on 6 November 2026 sent the one document requested the same day, and the case still shows Refused. An IR-1 family say they sent everything over a month ago and have heard nothing since the embassy confirmed receipt."
+        },
+        {
+          "label": "Almost six months in 221(g)",
+          "text": "Continuing: the applicant interviewed on 29 June 2026, who sent proof of plans to live in the US on 14 July 2026, has no decision after almost six months. They say the embassy now answers emails with a standard reply about public charge refusals, although theirs was a 221(g)."
         }
       ],
       "sources": [
@@ -99,12 +143,21 @@
     {
       "id": "irs-prwora-tax-credits-2026-12-21",
       "date": "2026-12-21",
+      "added": "2026-12-23T14:03:45Z",
       "type": "official",
       "source": "IRS",
       "title": "New rule limits four tax credit refunds by immigration status; green card holders still qualify",
       "url": "https://www.irs.gov/newsroom/treasury-irs-issue-final-rules-to-protect-refundable-tax-credits-from-abuse-by-illegal-aliens",
-      "note": "From tax year 2026, you can receive the refunded portion of four tax credits only if you are a US citizen, a US national or a \"qualified alien\". Green card holders are on the qualified list, so the rule does not take these refunds from you if you hold a green card on the day you file and meet each credit's own rules. The four are the child tax credit, the earned income tax credit, the American opportunity tax credit and the adoption credit. For more on filing, see [tax after you move](/life/tax).",
+      "note": "If you hold a green card on the day you file and meet each credit's own rules, this rule does not take away your refund from the four credits it limits. It applies from tax year 2026. For more on filing, see [tax after you move](/life/tax).",
       "points": [
+        {
+          "label": "Who can get the refund",
+          "text": "You can receive the refunded portion only if you are a US citizen, a US national or a \"qualified alien\". Green card holders are on the qualified list."
+        },
+        {
+          "label": "The four credits",
+          "text": "The child tax credit, the earned income tax credit, the American opportunity tax credit and the adoption credit."
+        },
         {
           "label": "If you file jointly",
           "text": "Only one spouse needs to be a US citizen, US national or qualified alien. The rule then treats the other spouse as qualified too. If you file separately, a spouse who is none of these cannot receive the refunded portion of the child tax credit."
@@ -123,7 +176,11 @@
         },
         {
           "label": "The five-year wait",
-          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I found no mention of that law or of a five-year wait in the rule. The IRS's draft 2026 Form 1040 instructions (24 November 2026, page 122) list permanent residents as generally eligible and give no waiting period. The draft can change, so check the final instructions before you file."
+          "text": "A separate law, 8 U.S.C. 1613, makes many new permanent residents wait five years for \"means-tested\" federal benefits. I found no mention of that law or of a five-year wait in the rule."
+        },
+        {
+          "label": "What the draft instructions say",
+          "text": "The IRS's draft 2026 Form 1040 instructions (24 November 2026, page 122) list permanent residents as generally eligible and give no waiting period. The draft can change, so check the final instructions before you file."
         }
       ],
       "sources": [
@@ -156,12 +213,21 @@
     {
       "id": "05bc569d6c",
       "date": "2026-12-21",
+      "added": "2026-12-22T16:07:56Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "First weekly report: 7,499 pause refusals decided again by 20 December",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.168.0.pdf",
-      "note": "The State Department told the court that officers had decided 7,499 pause refusals again by 20 December: 4,821 approved for issuance and 2,678 refused. The court ordered it to take all reasonable steps to decide the rest by 19 March 2027. If the pause was your only refusal reason, keep your medical and police certificate in date and answer any embassy request fast. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
+      "note": "If the pause was your only refusal reason, keep your medical and police certificate in date and answer any embassy request fast. Officers had decided 7,499 pause refusals again by 20 December 2026. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
       "points": [
+        {
+          "label": "The decisions",
+          "text": "The State Department told the court that 4,821 were approved for issuance and 2,678 refused."
+        },
+        {
+          "label": "The deadline",
+          "text": "The court ordered it to take all reasonable steps to decide the rest by 19 March 2027."
+        },
         {
           "label": "What changed since 3 December",
           "text": "Officers decided 1,393 more cases in 17 days. The approved total rose by 889 and the refused total by 504. A case refused earlier and approved later moves from one total to the other."
@@ -209,47 +275,110 @@
     {
       "id": "press-2026-12-18-trump-s-top-aide-set-up-special-units-in",
       "date": "2026-12-18",
+      "added": "2026-12-18T11:59:00Z",
       "type": "press",
       "source": "Politico",
       "title": "Trump's top aide set up special units in Europe to deny visa applications",
       "url": "https://www.politico.com/news/2026/12/18/trumps-top-aide-set-up-special-units-in-europe-to-deny-visa-applications",
-      "note": "Politico reports that up to 60 USCIS agents, based in London, Paris and Rome, review immigrant visa cases that consular officers have already approved, from posts worldwide, and check that applicants will not become a public charge. A lawyer quoted in the story says some approved applicants were then refused. The reviewer never meets you, so prepare a file that makes your case without you, before the interview. See [write the file for a reviewer who never meets you](/public-charge#paper-file)."
+      "note": "Before the interview, prepare a file that makes your case without you. Politico reports that USCIS agents in Europe review cases consular officers have already approved, and the reviewer never meets you. See [write the file for a reviewer who never meets you](/public-charge#paper-file).",
+      "points": [
+        {
+          "label": "Who reviews",
+          "text": "Politico reports up to 60 USCIS agents, based in London, Paris and Rome. They review immigrant visa cases from posts worldwide."
+        },
+        {
+          "label": "What they check",
+          "text": "That applicants will not become a public charge."
+        },
+        {
+          "label": "What can happen",
+          "text": "A lawyer quoted in the story says some approved applicants were then refused."
+        }
+      ]
     },
     {
       "id": "official-2026-12-18-u-s-embassy-london-united-kingdom-holida",
       "date": "2026-12-18",
+      "added": "2026-12-21T13:03:12Z",
       "type": "official",
       "source": "US Embassy London",
       "title": "U.S. Embassy London, United Kingdom: Holiday Hours",
       "url": "https://uk.usembassy.gov/routine-message-u-s-embassy-london-united-kingdom-holiday-hours/",
-      "note": "The embassy in London and the consulates in Edinburgh, Belfast and Hamilton offer no routine consular services from 23 to 28 December 2026 and from 30 December 2026 to 1 January 2027. They open for routine services on 29 December. The embassy says it will contact you to rebook any routine appointment on those dates. In the US, Executive Order 14444 closes federal executive departments and agencies, which include USCIS and the State Department, on Thursday 24 December. Agency heads can keep some offices open.",
+      "note": "If you have a routine appointment on a closed day, the embassy says it will contact you to rebook. Between Christmas and New Year, routine services open only on 29 December 2026.",
       "sources": [
         {
           "label": "White House: Executive Order 14444 (11 December 2026)",
           "url": "https://whitehouse.gov/presidential-actions/2026/12/providing-for-the-closing-of-executive-departments-and-agencies-of-the-federal-government-on-december-24-2026"
+        }
+      ],
+      "points": [
+        {
+          "label": "Closed days",
+          "text": "There are no routine consular services from 23 to 28 December 2026 and from 30 December 2026 to 1 January 2027. This covers the embassy in London and the consulates in Edinburgh, Belfast and Hamilton."
+        },
+        {
+          "label": "US offices",
+          "text": "Executive Order 14444 closes federal executive departments and agencies, which include USCIS and the State Department, on Thursday 24 December 2026. Agency heads can keep some offices open."
         }
       ]
     },
     {
       "id": "clinic-ecf165-worksheet-viu",
       "date": "2026-12-17",
+      "added": "2026-12-18T14:27:14Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "The State Department makes its public charge worksheet public, and says a sufficient I-864 is only a threshold",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf",
-      "note": "The State Department has told a federal court that an I-864 meeting 125% of the poverty guidelines is \"a threshold determination, not the sole factor\". This is the standard at every US embassy and consulate, not a London practice: your I-864 must meet the guideline, and you must then satisfy the officer on all five public charge factors, wherever you interview. The statement came on 17 December in the government's answer to the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). Its exhibits also publish, for the first time, the officer's public charge worksheet and the State Department's instructions for the Visa Integrity Unit review that follows an approval. The court has not ruled on the plaintiffs' request, so this standard applies to every interview now. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
+      "note": "Wherever you interview, an I-864 that meets 125% of the poverty guidelines is not enough on its own. You must also satisfy the officer on all five public charge factors. See [what the worksheet asks the officer](/public-charge#worksheet) and [approved, but the visa has not printed](/guide/after-interview#not-issued).",
       "points": [
         {
-          "label": "One standard for every embassy",
-          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". The Department sets this standard for every post. Meeting 125% is required, and it is not enough on its own at London, Lagos, Mumbai or anywhere else. Officers worldwide fill in the same worksheet. The State manual still calls a sufficient I-864 \"normally sufficient\"; the Department says officers follow its cables where the two differ, until the manual is updated."
+          "label": "Where this comes from",
+          "text": "On 17 December 2026 the government answered the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). The court has not ruled on that request, so this standard applies to every interview now."
         },
         {
-          "label": "What the worksheet asks",
-          "text": "The worksheet is dated 31 July 2026 and went to posts on 15 August. It asks the officer to list every condition in the panel physician's report, each cash account balance, whether you can sell co-owned assets alone, your English, past use of charity including food banks, and how many immigrants a joint sponsor has sponsored before. It ends in one of three results: a 221(g) for more evidence, approval, or a 212(a)(4) refusal."
+          "label": "What is new",
+          "text": "The exhibits publish, for the first time, the officer's public charge worksheet. They also publish the State Department's instructions for the Visa Integrity Unit review that follows an approval."
+        },
+        {
+          "label": "One standard for every embassy",
+          "text": "A sworn declaration from the Principal Deputy Assistant Secretary for Consular Affairs says an I-864 that meets the poverty guideline is \"a threshold determination, not the sole factor\". The Department sets this standard for every post, and officers worldwide fill in the same worksheet."
+        },
+        {
+          "label": "Meeting 125%",
+          "text": "It is required, and it is not enough on its own at London, Lagos, Mumbai or anywhere else."
+        },
+        {
+          "label": "Where the State manual differs",
+          "text": "The manual still calls a sufficient I-864 \"normally sufficient\". The Department says officers follow its cables where the two differ, until the manual is updated."
+        },
+        {
+          "label": "The worksheet",
+          "text": "It is dated 31 July 2026 and went to posts on 15 August 2026. It ends in one of three results: a 221(g) for more evidence, approval, or a 212(a)(4) refusal."
+        },
+        {
+          "label": "What it asks about you",
+          "text": "The officer lists every condition in the panel physician's report, your English, and past use of charity including food banks."
+        },
+        {
+          "label": "What it asks about money",
+          "text": "The officer lists each cash account balance, and whether you can sell co-owned assets alone."
+        },
+        {
+          "label": "What it asks about a joint sponsor",
+          "text": "The officer lists how many immigrants they have sponsored before."
         },
         {
           "label": "What happens after approval",
-          "text": "The officer print-authorizes the case, a manager reviews it, and the manager submits it to a Visa Integrity Unit through a tool called IVAR. The post files the unit's report as \"USCIS recommendations\" and must read it within a week. The Department says the review \"is not a barrier to issuance\", so the visa may print first. If the report puts eligibility in question, an unprinted visa is refused and an issued one revoked."
+          "text": "The officer print-authorizes the case and a manager reviews it. The manager then submits it to a Visa Integrity Unit through a tool called IVAR."
+        },
+        {
+          "label": "The unit's report",
+          "text": "The post files it as \"USCIS recommendations\" and must read it within a week."
+        },
+        {
+          "label": "The visa may print first",
+          "text": "The Department says the review \"is not a barrier to issuance\". If the report puts eligibility in question, an unprinted visa is refused and an issued one revoked."
         },
         {
           "label": "Posts will not tell you",
@@ -278,15 +407,35 @@
     {
       "id": "uscis-n400-edition-2026-12-17",
       "date": "2026-12-17",
+      "added": "2026-12-18T19:08:47Z",
       "type": "official",
       "source": "USCIS",
       "title": "New Form N-400 edition required from 19 January 2027",
       "url": "https://www.uscis.gov/newsroom/alerts/uscis-updates-naturalization-application-to-collect-additional-vetting-information",
-      "note": "On 17 December 2026 USCIS published a new edition of Form N-400, dated 01/30/26. USCIS will reject older editions filed online or postmarked on or after 19 January 2027. Until then you can still file the 01/20/25 edition. The new edition asks for the social media usernames you have used in the past five years, on platforms such as Facebook, X and Instagram. USCIS says officers see only public content, and it won't deny an application only because those answers are blank, but blank answers may delay your case. Check the edition date at the bottom of each page before you file. See [Step 3: Fill in and file Form N-400](/naturalization/file-n400)."
+      "note": "Use the new Form N-400 from 19 January 2027. USCIS will reject older editions filed online or postmarked on or after that date. Check the edition date at the bottom of each page before you file. See [Step 3: Fill in and file Form N-400](/naturalization/file-n400).",
+      "points": [
+        {
+          "label": "The new edition",
+          "text": "It is dated 01/30/26, and USCIS published it on 17 December 2026."
+        },
+        {
+          "label": "The older edition",
+          "text": "It is dated 01/20/25. You can still file it before 19 January 2027."
+        },
+        {
+          "label": "What the new form asks",
+          "text": "It asks for the social media usernames you have used in the past five years, on platforms such as Facebook, X and Instagram."
+        },
+        {
+          "label": "If you leave that blank",
+          "text": "USCIS says officers see only public content, and it won't deny an application only because those answers are blank. Blank answers may delay your case."
+        }
+      ]
     },
     {
       "id": "uscis-fy26-q4-2026-12-16",
       "date": "2026-12-16",
+      "added": "2026-12-17T15:29:23Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS's July to September figures are out, and the news isn't great",
@@ -301,8 +450,16 @@
           "url": "https://www.uscis.gov/sites/default/files/document/data/i130_performance_data_fy2026_q4_v1.xlsx"
         }
       ],
-      "note": "USCIS has published its figures for July to September 2026, and the news isn't great. They put official numbers on what members have been posting in the [Track My Visa](https://trackmyvisa.com/) [Discord](https://discord.com/servers/i-130-consular-visa-server-1132065004380762122) and what the tracker has shown since February. The figures end on 30 September, before the movement [Track My Visa](https://trackmyvisa.com/) reported in November. Every chart and table is on [I-130s across the US](/data/i130-us).",
+      "note": "USCIS has published its figures for July to September 2026, and the news isn't great: I-130 approvals fell and the queue grew. Every chart and table is on [I-130s across the US](/data/i130-us).",
       "points": [
+        {
+          "label": "How this fits with the tracker",
+          "text": "The figures put official numbers on what members have been posting in the [Track My Visa](https://trackmyvisa.com/) [Discord](https://discord.com/servers/i-130-consular-visa-server-1132065004380762122) and what the tracker has shown since February 2026."
+        },
+        {
+          "label": "What is not in them yet",
+          "text": "The figures end on 30 September 2026, before the movement [Track My Visa](https://trackmyvisa.com/) reported in November 2026."
+        },
         {
           "label": "I-130 approvals",
           "text": "USCIS approved 74,626 I-130s for spouses, children and parents of US citizens, the fewest of any quarter on the chart and 68% fewer than a year earlier. It denied 17% of the petitions it decided."
@@ -328,6 +485,7 @@
     {
       "id": "uscis-k3-page-2026-12-10",
       "date": "2026-12-10",
+      "added": "2026-12-13T02:45:29Z",
       "type": "official",
       "source": "USCIS",
       "title": "K-3/K-4 Nonimmigrant Visas (page updated)",
@@ -353,6 +511,7 @@
     {
       "id": "uscis-pa-2026-19-address",
       "date": "2026-12-09",
+      "added": "2026-12-09T18:44:26Z",
       "type": "official",
       "source": "USCIS Policy Alert PA-2026-19",
       "title": "USCIS restates the 10-day change of address rule and drops the blanket ESTA exemption",
@@ -390,19 +549,52 @@
     {
       "id": "clinic-dec9-deadline",
       "date": "2026-12-09",
+      "added": "2026-12-09T18:39:22Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the State Department to decide pause refusals by 19 March 2027",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.150.0.pdf",
-      "note": "On 9 December Judge Vargas ordered the State Department to take all reasonable steps to re-adjudicate every immigrant visa application refused only because of the 75-country pause by 19 March 2027 (ECF 150). The Department must file weekly reports, starting 21 December, counting cases reconsidered, approved and refused since the last report. If your only refusal reason was the pause, your post now has a court deadline to decide your case. The court did not order any outcome, and the officer will still assess public charge with the new worksheet. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
+      "note": "If the pause was your only refusal reason, the State Department has been ordered to take all reasonable steps to decide your case again by 19 March 2027. That date may not hold: the government has asked the appeals court to block it. See [a pause-only 221(g)](/guide/interview/reinterview#pause-progress).",
       "points": [
         {
+          "label": "The order",
+          "text": "On 9 December 2026 Judge Vargas set the date for every immigrant visa application refused only because of the 75-country pause (ECF 150)."
+        },
+        {
+          "label": "Weekly reports",
+          "text": "Starting 21 December 2026, the Department must report the cases reconsidered, approved and refused since the last report."
+        },
+        {
+          "label": "What it does not promise",
+          "text": "The court did not order any outcome. The officer will still assess public charge with the new worksheet."
+        },
+        {
           "label": "Why the judge set a deadline",
-          "text": "The judge found that the government's delays \"indicate an intent to frustrate this Court's judgment.\" She listed four: posts got written guidance only on 10 September, interviews worldwide stopped within hours of the August ruling, few cases were decided in the first month, and the government told the court on 31 August it would not redo the public charge analysis, then reversed course on 8 September. As of 3 December the Department had decided 6,106 of 44,274 pause refusals. The court puts that at fewer than 2,000 a month, a pace that would take close to two years."
+          "text": "The judge found that the government's delays \"indicate an intent to frustrate this Court's judgment.\" She listed four."
+        },
+        {
+          "label": "Slow guidance and stopped interviews",
+          "text": "Posts got written guidance only on 10 September 2026, and interviews worldwide stopped within hours of the August 2026 ruling."
+        },
+        {
+          "label": "Few decisions and a reversal",
+          "text": "Few cases were decided in the first month. The government also told the court on 31 August 2026 it would not redo the public charge analysis, then reversed course on 8 September 2026."
+        },
+        {
+          "label": "The pace so far",
+          "text": "As of 3 December 2026 the Department had decided 6,106 of 44,274 pause refusals. The court puts that at fewer than 2,000 a month, a pace that would take close to two years."
         },
         {
           "label": "How this fits with the appeal",
-          "text": "In October the Second Circuit paused the part of the judgment that set aside individual refusals, but left the vacatur of the policy in force. The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed. With the policy gone, the Department has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+          "text": "In October 2026 the Second Circuit [paused the part of the judgment](/news#ca2-stay) that set aside individual refusals, but left the vacatur of the policy in force. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+        },
+        {
+          "label": "Why these cases are still open",
+          "text": "The judge held that pause refusals were 221(g) refusals for administrative processing, which are not final decisions. The cables told officers to tag them \"#4AIVPause\" and tell applicants more processing was needed."
+        },
+        {
+          "label": "What the Department must do",
+          "text": "With the policy gone, it has to finish those pending cases. The judge called this a deadline for pending applications, not a review of consular decisions."
         },
         {
           "label": "The date may not hold",
@@ -439,6 +631,7 @@
     {
       "id": "9d49d76786",
       "date": "2026-12-07",
+      "added": "2026-12-07T17:58:50Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 30 November – 7 December. First interview letters reported since July",
@@ -451,11 +644,23 @@
       "points": [
         {
           "label": "Interview letters",
-          "text": "An IR-1 case DQ’d at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ’d in February 2026 and transferred to London got a letter the same day, for 13 January 2027. The letters appear to reach cases DQ’d around May 2026. No members were DQ’d in May, and June DQs have nothing yet, so the site’s scheduling dates are unchanged."
+          "text": "An IR-1 case DQ'd at the end of May 2026 was sent a first interview for late January 2027. A member whose case was DQ'd in February 2026 and transferred to London got a letter the same day, for 13 January 2027."
         },
         {
-          "label": "Booking and reschedules",
-          "text": "K-1 applicants still find no portal slots, and two 23 December slots booked on 30 November were canceled the next day without a reason. Rebooking continues; one commenter says some new dates now run to March. An applicant approved verbally in August got a re-interview for February 2027, and told me by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August interview reported a second interview on 4 March 2027."
+          "label": "Which cases they reach",
+          "text": "The letters appear to reach cases DQ'd around May 2026. No members were DQ'd in May 2026, and June 2026 DQs have nothing yet, so the site's scheduling dates are unchanged."
+        },
+        {
+          "label": "Booking",
+          "text": "K-1 applicants still find no portal slots. Two 23 December 2026 slots booked on 30 November 2026 were canceled the next day without a reason."
+        },
+        {
+          "label": "Reschedules",
+          "text": "Rebooking continues; one commenter says some new dates now run to March 2027."
+        },
+        {
+          "label": "Second interviews",
+          "text": "An applicant approved verbally in August 2026 got a re-interview for February 2027, and told me by email. On Reddit, an applicant refused under 221(g) for a joint sponsor at a 12 August 2026 interview reported a second interview on 4 March 2027."
         },
         {
           "label": "Outcomes",
@@ -484,32 +689,116 @@
     {
       "id": "af094891fb",
       "date": "2026-12-04",
+      "added": "2026-12-05T22:11:58Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Government tells the court how far reconsideration of pause refusals has got",
       "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-147",
-      "note": "Answering the judge’s six questions (ECF 147, sworn declaration of John Armstrong of the Bureau of Consular Affairs), the government says posts were told of the ruling verbally on 22–23 August and in writing only on 10 September (cable 26 STATE 88862), and now puts pause refusals at about 44,274, up from its earlier estimate of 43,000. As of 3 December, 6,106 had a new decision: 3,932 approved and 2,174 refused again, including 221(g) refusals for documents, medicals or extra vetting; it could not give reliable interview figures and could not say what individual applicants were told. See [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
+      "note": "By 3 December 2026 officers had made a new decision on 6,106 of about 44,274 pause refusals. For newer figures, see [the first weekly report](/news#05bc569d6c). If the pause was your only refusal reason, see [a pause-only 221(g)](/guide/interview/reinterview#pause-only).",
+      "points": [
+        {
+          "label": "The decisions",
+          "text": "3,932 were approved. 2,174 were refused again, including 221(g) refusals for documents, medicals or extra vetting."
+        },
+        {
+          "label": "The total",
+          "text": "About 44,274 is up from the government's earlier estimate of 43,000."
+        },
+        {
+          "label": "When posts were told",
+          "text": "Verbally on 22–23 August 2026, and in writing only on 10 September 2026 (cable [26 STATE 88862](/news#pause-rescinded))."
+        },
+        {
+          "label": "What it could not say",
+          "text": "It could not give reliable interview figures, and could not say what individual applicants were told."
+        },
+        {
+          "label": "Where to read it",
+          "text": "The government was answering [the judge's six questions](/news#fae42f7d2f). The answers are in ECF 147, a sworn declaration of John Armstrong of the Bureau of Consular Affairs."
+        }
+      ]
     },
     {
       "id": "nvc-slowdown-2026-12",
       "date": "2026-12-01",
+      "added": "2026-12-01T15:40:58Z",
       "type": "official",
       "source": "US Department of State",
       "title": "Why NVC's document review is slowing down",
       "url": "https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html",
-      "note": "NVC's document review wait grew from 69 days on 26 October to 74 days on 30 November, and held at 74 days on 7, 14 and 21 December. The most likely cause is volume. Between the July and December visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current. Each move made a large group of waiting families eligible to submit documents at once. Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category, so this is my reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
+      "note": "On 21 December 2026 NVC's document review wait was 74 days. The most likely cause is volume: many more families became eligible to submit documents at once. This is my reading of the timing, not an NVC statement. See also the [glossary](/glossary) and [NVC step by step](/guide/nvc).",
       "points": [
         {
-          "label": "How the F categories work",
-          "text": "US citizens and green card holders can sponsor some relatives through five family preference categories. F1: unmarried sons and daughters (21 or over) of citizens. F2A: spouses and children under 21 of green card holders. F2B: unmarried sons and daughters (21 or over) of green card holders. F3: married sons and daughters of citizens. F4: brothers and sisters of adult citizens. Congress limits family preference visas to 226,000 a year, and no single country can use more than 7% of the total. When more families apply than the limit allows, they wait in line. China (mainland born), India, Mexico and the Philippines have so many applicants that each gets its own column with longer waits. Everyone else shares the worldwide column. Spouses, parents and unmarried children under 21 of US citizens are immediate relatives (IR1/CR1, IR5, IR2/CR2). They have no annual limit and no wait in the visa bulletin."
+          "label": "How the wait grew",
+          "text": "It went from 69 days on 26 October 2026 to 74 days on 30 November 2026, and held at 74 days on 7, 14 and 21 December 2026."
         },
         {
-          "label": "Priority dates and \"current\"",
-          "text": "Your place in line is your priority date, the date USCIS received your I-130. Each month the visa bulletin gives a cut-off date for each category and country, in two charts. Once your priority date is earlier than the Dates for Filing cut-off, NVC invites you to pay fees and submit documents. Once it is earlier than the Final Action Date, a visa can be issued and the embassy can schedule your interview. \"Current\" (shown as \"C\") means that chart has no line this month: any priority date qualifies. The State Department moves dates forward when it expects spare visas and backwards (\"retrogression\") when demand outruns the limit."
+          "label": "Who became eligible",
+          "text": "Between the July and December 2026 visa bulletins, the State Department moved F4 forward almost four years, F1, F2B and F3 about three years each, and F2A to effectively current."
         },
         {
-          "label": "What moved, July to December final action dates",
-          "text": "Worldwide column (China matches it): F1 1 February 2018 to 22 January 2021; F2A 1 January 2025 to 22 November 2026; F2B 22 November 2017 to 22 August 2020; F3 15 April 2012 to 22 October 2015; F4 1 January 2009 to 22 October 2012. India matched the worldwide column for F1 to F3; its F4 moved about three months, from 1 November 2006 to 15 February 2007. Mexico's F2A moved to 22 May 2026, its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 April 2001. The Philippines matched the worldwide F2A date; its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each. F2A Dates for Filing has been current for every country since April, so any approved F2A case can start at NVC straight away."
+          "label": "Why spouse cases wait too",
+          "text": "Those submissions join the same NVC review queue as spouse (CR1/IR1) cases. NVC doesn't publish its queue by category."
+        },
+        {
+          "label": "The F categories",
+          "text": "US citizens and green card holders can sponsor some relatives through five family preference categories: F1, F2A, F2B, F3 and F4."
+        },
+        {
+          "label": "Sponsored by a US citizen",
+          "text": "F1 is for unmarried sons and daughters (21 or over), F3 for married sons and daughters, and F4 for brothers and sisters of adult citizens."
+        },
+        {
+          "label": "Sponsored by a green card holder",
+          "text": "F2A is for spouses and children under 21, and F2B for unmarried sons and daughters (21 or over)."
+        },
+        {
+          "label": "Why there is a line",
+          "text": "Congress limits family preference visas to 226,000 a year, and no single country can use more than 7% of the total. When more families apply than the limit allows, they wait in line."
+        },
+        {
+          "label": "Countries with their own column",
+          "text": "China (mainland born), India, Mexico and the Philippines have so many applicants that each gets its own column with longer waits. Everyone else shares the worldwide column."
+        },
+        {
+          "label": "Who has no line",
+          "text": "Spouses, parents and unmarried children under 21 of US citizens are immediate relatives (IR1/CR1, IR5, IR2/CR2). They have no annual limit and no wait in the visa bulletin."
+        },
+        {
+          "label": "Priority date",
+          "text": "Your place in line is your priority date, the date USCIS received your I-130."
+        },
+        {
+          "label": "The two cut-off dates",
+          "text": "Each month the visa bulletin gives a cut-off date for each category and country, in two charts. Once your priority date is earlier than the Dates for Filing cut-off, NVC invites you to pay fees and submit documents. Once it is earlier than the Final Action Date, a visa can be issued and the embassy can schedule your interview."
+        },
+        {
+          "label": "What \"current\" means",
+          "text": "\"Current\" (shown as \"C\") means that chart has no line this month: any priority date qualifies."
+        },
+        {
+          "label": "Why dates move",
+          "text": "The State Department moves dates forward when it expects spare visas and backwards (\"retrogression\") when demand outruns the limit."
+        },
+        {
+          "label": "What moved, July to December 2026",
+          "text": "Final action dates in the worldwide column, which China matches: F1 1 February 2018 to 22 January 2021; F2A 1 January 2025 to 22 November 2026; F2B 22 November 2017 to 22 August 2020; F3 15 April 2012 to 22 October 2015; F4 1 January 2009 to 22 October 2012."
+        },
+        {
+          "label": "India",
+          "text": "It matched the worldwide column for F1 to F3. Its F4 moved about three months, from 1 November 2006 to 15 February 2007."
+        },
+        {
+          "label": "Mexico",
+          "text": "Its F2A moved to 22 May 2026. Its F1, F2B and F3 moved about 10 to 15 months each, and its F4 moved two weeks, to 22 April 2001."
+        },
+        {
+          "label": "The Philippines",
+          "text": "It matched the worldwide F2A date. Its F4 moved almost two years, to 15 May 2009, and its F1, F2B and F3 moved four to six months each."
+        },
+        {
+          "label": "F2A filing dates",
+          "text": "F2A Dates for Filing has been current for every country since April 2026, so any approved F2A case can start at NVC straight away."
         },
         {
           "label": "When it moved",
@@ -521,15 +810,27 @@
         },
         {
           "label": "What NVC's numbers show",
-          "text": "On 26 October, NVC was reviewing documents submitted on 18 August, just after the September bulletin came out. By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, and by 21 December, 8 October. The case creation lag grew from 9 days to 35 days by 7 December. NVC has just reached the first weeks of submissions from newly eligible applicants."
+          "text": "On 26 October 2026, NVC was reviewing documents submitted on 18 August 2026, just after the September 2026 bulletin came out. NVC has just reached the first weeks of submissions from newly eligible applicants."
+        },
+        {
+          "label": "How far the review has moved",
+          "text": "By 30 November it had reached 17 September, by 7 December, 24 September, by 14 December, 1 October, and by 21 December, 8 October (all 2026)."
         },
         {
           "label": "USCIS is still sending cases",
-          "text": "On 30 November and again on 7 December, NVC was creating cases USCIS sent on 2 November. Case creation did not move that week, so the lag grew from 28 to 35 days. By 14 December, NVC had reached cases USCIS sent on 1 December, and the lag fell to 13 days. By 21 December it had reached cases sent on 14 December, 7 days behind."
+          "text": "On 30 November 2026 and again on 7 December 2026, NVC was creating cases USCIS sent on 2 November 2026."
+        },
+        {
+          "label": "The case creation lag",
+          "text": "It grew from 9 days to 35 days by 7 December 2026. Case creation did not move in the week to 7 December 2026, so the lag grew from 28 to 35 days."
+        },
+        {
+          "label": "Case creation has caught up",
+          "text": "By 14 December 2026, NVC had reached cases USCIS sent on 1 December 2026, and the lag fell to 13 days. By 21 December 2026 it had reached cases sent on 14 December 2026, 7 days behind."
         },
         {
           "label": "What to watch",
-          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7, 14 and 21 December. I will keep reading each weekly update before drawing a conclusion. NVC updates its timeframes page (linked below) every week."
+          "text": "If the review wait keeps growing through December and January, the surge explains it. If it holds near 74 days, something else is behind the slowdown. It held at 74 days on 7, 14 and 21 December. I will keep reading each weekly update before drawing a conclusion. NVC updates its [timeframes page](https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html) every week."
         },
         {
           "label": "What it means for you",
@@ -550,19 +851,44 @@
     {
       "id": "75ba5ddaea",
       "date": "2026-12-01",
+      "added": "2026-12-04T20:05:46Z",
       "type": "official",
       "source": "Cordahi v. Rowlands (D.D.C.)",
       "title": "Court dismisses a family's lawsuit over 18 months in administrative processing",
       "url": "https://www.courtlistener.com/opinion/11184348/cordahi-v-rowlands/",
-      "note": "A federal judge in Washington, DC dismissed a lawsuit asking the court to force the State Department to decide an immediate relative visa application. The case had been in administrative processing since June 2025, about 18 months. The judge rejected two of the government's arguments: that a consular officer has no duty to decide a case in administrative processing, and that courts can't review consular decisions. But the judge held that 18 months is \"well within the range of reasonableness\" and dismissed the case. Below, what other courts have decided about how long is too long.",
+      "note": "Eighteen months was not long enough to win this case. A federal judge in Washington, DC dismissed a lawsuit asking the court to force a decision on an immediate relative visa application. The judge called the wait \"well within the range of reasonableness\".",
       "points": [
         {
+          "label": "This case",
+          "text": "The application had been in administrative processing since June 2025, about 18 months."
+        },
+        {
+          "label": "What the judge rejected",
+          "text": "The government argued that a consular officer has no duty to decide a case in administrative processing, and that courts can't review consular decisions. The judge disagreed with both."
+        },
+        {
           "label": "How courts judge a delay",
-          "text": "Judges weigh six factors from a 1984 case known as TRAC. In visa cases the two that matter most are how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line. Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
+          "text": "Judges weigh six factors from a 1984 case known as TRAC. Two matter most in visa cases: how long the wait has been, and whether ordering the government to act would just move one family ahead of others waiting in the same line."
+        },
+        {
+          "label": "When the clock starts",
+          "text": "Courts count the wait from the government's last action on the case (an interview, a 221(g) refusal, a request for documents), not from when the I-130 was filed."
         },
         {
           "label": "Waits courts called reasonable",
-          "text": "In the rulings I read, every recent family visa delay suit in Washington, DC was dismissed. Just over 5 months waiting for an interview after medicals (Al Ibrahim v. Rubio, November 2026). 9 months after a 221(g) refusal (Sharov v. Rubio, March 2026). 17 months after an interview (Motevali v. Blinken, March 2025). 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024). 18 months in administrative processing (this case). 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026). 29 months in administrative processing (Shaheen v. Rubio, August 2026). About 3 years in administrative processing after a 2018 interview (Dastagir v. Pompeo, July 2021)."
+          "text": "In the rulings I read, every recent family visa delay suit in Washington, DC was dismissed."
+        },
+        {
+          "label": "Waiting for an interview",
+          "text": "Just over 5 months after medicals ([Al Ibrahim v. Rubio](/news#665b4b62b8), November 2026), and 18 months with no interview scheduled (Niyomwungere v. Blinken, December 2024)."
+        },
+        {
+          "label": "Waiting after a refusal or an interview",
+          "text": "9 months after a 221(g) refusal (Sharov v. Rubio, March 2026), 17 months after an interview (Motevali v. Blinken, March 2025), and 26 months after an interview (Ghaffari Ajrabadi v. Rubio, June 2026)."
+        },
+        {
+          "label": "In administrative processing",
+          "text": "18 months (this case), 29 months (Shaheen v. Rubio, August 2026), and about 3 years after a 2018 interview (Dastagir v. Pompeo, July 2021)."
         },
         {
           "label": "The rule of thumb judges quote",
@@ -570,7 +896,15 @@
         },
         {
           "label": "When families got further",
-          "text": "The cases that survived the government's motion to dismiss did so on something other than length. In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order; the oldest case was only 25 months old. In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver. Surviving dismissal means the case continues, not that the family won."
+          "text": "The cases that survived the government's motion to dismiss did so on something other than length. Surviving dismissal means the case continues, not that the family won."
+        },
+        {
+          "label": "A dispute over priority order",
+          "text": "In Ramirez v. Blinken (March 2022) the families alleged the Manila embassy was not following the State Department's own priority order. The oldest case was only 25 months old."
+        },
+        {
+          "label": "A wait for a waiver decision",
+          "text": "In Moghaddam v. Pompeo (January 2020) the applicant had waited 14 months after her interview for a decision on a travel ban waiver."
         },
         {
           "label": "What this means for London families",
@@ -581,20 +915,44 @@
     {
       "id": "fae42f7d2f",
       "date": "2026-11-30",
+      "added": "2026-11-30T23:45:01Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court orders the government to report under oath on reconsidered pause refusals",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.146.0.pdf",
-      "note": "On 30 November Judge Vargas gave the government until 4 December to answer six questions in a sworn declaration (ECF 146) before she decides whether to issue a further order enforcing the August judgment. She wants to know when consular officers first received the ruling in writing, when posts got written guidance on it and what it said, and whether any post never got it. For applications refused only because of the pause between 14 January and 21 August, the government must count how many posts have reconsidered, approved or refused since the ruling, and how many interviews they have scheduled and held. It must also say whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended. The government's 23 October letter (ECF 132) said it is still reassessing these refusals and asked the court to hold off. Nothing changes for applicants yet; the answers should show how far reconsideration has got. See [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
+      "note": "A judge ordered the government to explain, under oath, how it is handling refusals caused only by the 75-country pause. It has since answered: see [its figures](/news#af094891fb). The court later [set a deadline](/news#clinic-dec9-deadline). For your own case, see [a pause-only 221(g)](/guide/interview/reinterview#pause-only).",
+      "points": [
+        {
+          "label": "The order",
+          "text": "On 30 November 2026 Judge Vargas gave the government until 4 December 2026 to answer six questions in a sworn declaration (ECF 146). She would then decide whether to issue a further order enforcing the August 2026 judgment."
+        },
+        {
+          "label": "The ruling",
+          "text": "She asked when consular officers first received it in writing, when posts got written guidance on it and what that said, and whether any post never got it."
+        },
+        {
+          "label": "The counts",
+          "text": "For applications refused only because of the pause between 14 January and 21 August 2026, she asked how many posts have reconsidered, approved or refused since the ruling. She also asked how many interviews they have scheduled and held."
+        },
+        {
+          "label": "What applicants were told",
+          "text": "She asked whether officers told those applicants, or recorded, that the refusal would get further administrative processing once the pause ended."
+        },
+        {
+          "label": "The government's position",
+          "text": "Its 23 October 2026 letter (ECF 132) said it was still reassessing these refusals and asked the court to hold off."
+        }
+      ]
     },
     {
       "id": "cis-ombudsman-settlement-2026-11",
       "date": "2026-11-30",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "CIS Ombudsman lawsuit: settlement talks continue",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.90.0_1.pdf",
-      "note": "The judge heard both sides' summary judgment motions on 1 July, sent them to settlement talks and paused the case on 31 July. On 30 November the parties reported the talks are \"productive\" and said they will report again by 30 December (ECF 90). The court has not ruled on the shutdown. No public notice says the Ombudsman has resumed full case assistance, so use a congressional inquiry instead.",
+      "note": "No public notice says the CIS Ombudsman has resumed full case assistance, so use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130). The lawsuit over its shutdown is still in settlement talks.",
       "sources": [
         {
           "label": "Joint status report (ECF 87, 31 July 2026)",
@@ -604,36 +962,91 @@
           "label": "Docket",
           "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/"
         }
+      ],
+      "points": [
+        {
+          "label": "Where the case stands",
+          "text": "The judge heard both sides' summary judgment motions on 1 July 2026, sent them to settlement talks and paused the case on 31 July 2026. The court has not ruled on the shutdown."
+        },
+        {
+          "label": "The latest report",
+          "text": "On 30 November 2026 the parties reported the talks are \"productive\" and said they will report again by 30 December 2026 (ECF 90)."
+        }
       ]
     },
     {
       "id": "d5acbd1c6c",
       "date": "2026-11-30",
+      "added": "2026-12-03T02:51:55Z",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter and others",
       "title": "London: 23–30 November. Expedited case reaches London but gets no interview date",
       "url": "",
-      "note": "No one reported a first interview letter from NVC this week, and an approved medical expedite did not bring an interview date straight away. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. This overlaps with the 16–26 November roundup, so the points say what is new. These are member reports, not an embassy announcement.",
+      "note": "No one reported a first interview letter from NVC this week. Rebooked interviews are still ending in visas, while some applicants are being asked for more financial evidence. These are member reports, not an embassy announcement.",
       "period": {
         "from": "2026-11-23",
         "to": "2026-11-30"
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November had the case sent to London that day. On 30 November the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available. A direct consular filing applicant with an approved I-130 says the portal has shown the same message every day for over a month. Mixed for K-1s, who book their own slots: most still see none, but one commenter says they found one by checking on a Wednesday at 1pm, and another in a UK thread has a December interview after the case went in transit in October (embassy not stated). Continuing: an applicant DQ'd in July 2026 is still waiting. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases."
+          "label": "Expedites",
+          "text": "An approved medical expedite did not bring an interview date straight away."
+        },
+        {
+          "label": "Overlap with last time",
+          "text": "This overlaps with the 16–26 November 2026 roundup, so the points say what is new."
+        },
+        {
+          "label": "The expedited case",
+          "text": "New: an IR-1 applicant whose medical expedite was approved on 25 November 2026 had the case sent to London that day. On 30 November 2026 the embassy confirmed receipt and sent interview instructions, but gave no date and the appointment portal showed none available."
+        },
+        {
+          "label": "Direct consular filing",
+          "text": "An applicant with an approved I-130 says the portal has shown the same message every day for over a month."
+        },
+        {
+          "label": "K-1 slots",
+          "text": "Mixed for K-1s, who book their own. Most still see none, but one commenter says they found one by checking on a Wednesday at 1pm. Another in a UK thread has a December 2026 interview after the case went in transit in October 2026 (embassy not stated)."
+        },
+        {
+          "label": "Still waiting for a letter",
+          "text": "Continuing: an applicant DQ'd in July 2026 is still waiting."
+        },
+        {
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
         },
         {
           "label": "Reschedules",
-          "text": "New: one commenter says some November and December interviews have been moved to February; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October interview moved to December. Also new: an F2A applicant whose 27 August interview was canceled heard nothing from the Visa Information Unit for over a month, then emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
+          "text": "New: one commenter says some November and December 2026 interviews have been moved to February 2027; that is secondhand and unconfirmed. Continuing: a K-1 applicant at London confirmed an October 2026 interview moved to December 2026."
         },
         {
-          "label": "Outcomes",
-          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November and told they were approved. CEAC stayed on Ready, showed Administrative Processing on 20 November and Issued on 21 November, and the passport arrived on 27 November. The applicant said the officer hit a technical problem submitting the approval, as happened with others. Continuing: K-1 applicants with November interviews report visas issued, including one interviewed on 13 November."
+          "label": "A new date after an email",
+          "text": "New: an F2A applicant whose 27 August 2026 interview was canceled heard nothing from the Visa Information Unit for over a month. They emailed the address that had sent the first appointment and had a new date within two days. That is one person's experience."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "New: a second K-1 applicant at London was refused under 221(g), around 23 November, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process; no result had been reported by 29 November. The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring. One 221(g) case has now waited over 140 days, and a lawyer is trying to find the right embassy address for an inquiry."
+          "label": "An F2A approval",
+          "text": "New: that F2A applicant (DQ 20 February 2026) was interviewed on 5 November 2026 and told they were approved. The applicant said the officer hit a technical problem submitting the approval, as happened with others."
+        },
+        {
+          "label": "What CEAC showed",
+          "text": "It stayed on Ready, showed Administrative Processing on 20 November 2026 and Issued on 21 November 2026. The passport arrived on 27 November 2026."
+        },
+        {
+          "label": "K-1 visas",
+          "text": "Continuing: K-1 applicants with November 2026 interviews report visas issued, including one interviewed on 13 November 2026."
+        },
+        {
+          "label": "A second K-1 refused under 221(g)",
+          "text": "New: this London applicant was refused around 23 November 2026, for more on assets, savings and a US employment plan. London kept the passport and said emailed evidence would take 1–2 days to process. No result had been reported by 29 November 2026."
+        },
+        {
+          "label": "The first K-1",
+          "text": "The K-1 refused under 221(g) and reported last week got the passport back instead. Both said the instructions were vague about what to bring."
+        },
+        {
+          "label": "Over 140 days in 221(g)",
+          "text": "One case has now waited that long, and a lawyer is trying to find the right embassy address for an inquiry."
         }
       ],
       "sources": [
@@ -666,6 +1079,7 @@
     {
       "id": "c21373f918",
       "date": "2026-11-26",
+      "added": "2026-11-26T15:36:40Z",
       "type": "community",
       "source": "Reddit: r/K1VisaInfo, r/NationalVisaCenter",
       "title": "London: 16–26 November. Rebooked interviews keep getting approved; no first interview letters yet",
@@ -677,8 +1091,20 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "Still no reports of a first interview letter. Applicants DQ'd in June and July 2026 posted on 20 and 25 November that they are still waiting. K-1 cases newly sent to London (shown as Ready in CEAC from 13 November) have no dates, and one commenter passed on a report that there are no new appointment slots through February; that is unconfirmed. One applicant said NVC is taking about 70 days to DQ. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases."
+          "label": "First interview letters",
+          "text": "Still no reports of one. Applicants DQ'd in June and July 2026 posted on 20 and 25 November 2026 that they are still waiting."
+        },
+        {
+          "label": "K-1 slots",
+          "text": "K-1 cases newly sent to London (shown as Ready in CEAC from 13 November 2026) have no dates. One commenter passed on a report that there are no new appointment slots through February 2027; that is unconfirmed."
+        },
+        {
+          "label": "NVC review",
+          "text": "One applicant said NVC is taking about 70 days to DQ."
+        },
+        {
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
         },
         {
           "label": "Reschedules",
@@ -686,11 +1112,27 @@
         },
         {
           "label": "Outcomes",
-          "text": "Approvals continue for rebooked interviews, including a spouse visa on 17 November (collected from the courier three days later) and K-1 visas issued around 24 and 25 November. After approval, CEAC often flips between Administrative Processing and Approved for several days before Issued: one 13 November interview showed Issued about a week later. One applicant who resent their passport on 10 November after a 221(g) was still in administrative processing nine days later."
+          "text": "Approvals continue for rebooked interviews, including a spouse visa on 17 November 2026 (collected from the courier three days later) and K-1 visas issued around 24 and 25 November 2026."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer. A K-1 was refused under 221(g) around 24 November for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals. Cases held in 221(g) since June still have no decision, and some expect a second interview under the new rules."
+          "label": "What CEAC shows after approval",
+          "text": "It often flips between Administrative Processing and Approved for several days before Issued. One 13 November 2026 interview showed Issued about a week later."
+        },
+        {
+          "label": "After a 221(g)",
+          "text": "One applicant who resent their passport on 10 November 2026 after a 221(g) was still in administrative processing nine days later."
+        },
+        {
+          "label": "What officers ask",
+          "text": "Officers are asking about job, education, work history, debts, savings and assets, and US health insurance plans, and asking for proof of each answer."
+        },
+        {
+          "label": "Refusals",
+          "text": "A K-1 was refused under 221(g) around 24 November 2026 for more detail on the sponsor's assets and a budgeted plan for the beneficiary's education. Commenters report UK applicants previously on Universal Credit and out of work receiving 212(a)(4) refusals."
+        },
+        {
+          "label": "Still in 221(g)",
+          "text": "Cases held since June 2026 still have no decision, and some expect a second interview under the new rules."
         }
       ],
       "sources": [
@@ -723,24 +1165,63 @@
     {
       "id": "8065982780",
       "date": "2026-11-23",
+      "added": "2026-11-26T15:36:40Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC plaintiffs ask the court to pause the public charge cables while the case goes on",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.140.0.pdf",
-      "note": "On 23 November the plaintiffs asked the court for a preliminary injunction and a stay (ECF 140–142). They want the November 2025 public charge cable, the 2026 cables requiring the public charge worksheet and training (26 STATE 80666, 86164, 88862 and 89798) and the extra manager review of approvals paused until the case is decided. Their proposed order would also stop officers discounting an I-864 because a sponsor has received benefits, bar repeat interviews and delays based only on those cables, and require affected refusals to be reconsidered. The government's response is due 17 December and the plaintiffs' reply 30 December, so no decision is likely before January. Nothing changes for applicants until the court rules. See [public charge](/public-charge) and [why new interviews are waiting](/news#34a0db3234)."
+      "note": "Nothing changes for applicants until the court rules, and no decision is likely before January 2027. The plaintiffs want the public charge cables paused until the case is decided. See [public charge](/public-charge) and [why new interviews are waiting](/news#34a0db3234).",
+      "points": [
+        {
+          "label": "The request",
+          "text": "On 23 November 2026 the plaintiffs asked the court for a preliminary injunction and a stay (ECF 140–142)."
+        },
+        {
+          "label": "What they want paused",
+          "text": "The November 2025 public charge cable, the extra manager review of approvals, and the 2026 cables requiring the public charge worksheet and training ([26 STATE 80666](/news#pc-worksheet), [86164](/news#training-cable), [88862](/news#pause-rescinded) and [89798](/news#pause-queue))."
+        },
+        {
+          "label": "What else the order would do",
+          "text": "It would stop officers discounting an I-864 because a sponsor has received benefits. It would also bar repeat interviews and delays based only on those cables, and require affected refusals to be reconsidered."
+        },
+        {
+          "label": "Next dates",
+          "text": "The government's response was due on 17 December 2026: see [what it said](/news#clinic-ecf165-worksheet-viu). The plaintiffs' reply is due on 30 December 2026."
+        }
+      ]
     },
     {
       "id": "i130-signs-of-recovery",
       "date": "2026-11-16",
+      "added": "2026-11-16T20:09:34Z",
       "type": "community",
       "source": "Track My Visa",
       "title": "I-130 Immediate Relative Consular Processing shows signs of recovery",
       "url": "https://trackmyvisa.com/blog/i130-ir-consular-processing-shows-signs-of-recovery",
-      "note": "After about nine months stuck at priority dates around 25 February 2025, [Track My Visa](https://trackmyvisa.com/) now sees steady USCIS activity on IR consular I-130s. Among cases filed 1 January to 15 March 2025, weekly moves out of Received went from 0–6 in September to 22 and 19 in the first two weeks of November. That is still well below normal. By 19 November [Track My Visa](https://trackmyvisa.com/) reported the front of the line had moved, with USCIS approving priority dates around 6 March 2025. Unofficial reports say USCIS field offices have started deciding these petitions, and recent approvals came from members near 16 field offices; USCIS has not confirmed this. Estimates stay broad for now, so keep planning around a long wait. If you have an IR consular I-130 pending, add your field office (find it with the [USCIS field office locator](https://www.uscis.gov/about-us/find-a-uscis-office/field-offices)) to your [Track My Visa](https://trackmyvisa.com/) dashboard. See [the I-130 stage](/guide/i130#i130-status)."
+      "note": "If your IR consular I-130 is pending, keep planning around a long wait: estimates stay broad for now. [Track My Visa](https://trackmyvisa.com/) sees steady USCIS activity on these cases again, but still well below normal. See [the I-130 stage](/guide/i130#i130-status).",
+      "points": [
+        {
+          "label": "Front of the line",
+          "text": "It was stuck for about nine months at priority dates around 25 February 2025. By 19 November 2026 [Track My Visa](https://trackmyvisa.com/) reported USCIS approving priority dates around 6 March 2025."
+        },
+        {
+          "label": "Weekly moves",
+          "text": "Among cases filed 1 January to 15 March 2025, weekly moves out of Received went from 0–6 in September 2026 to 22 and 19 in the first two weeks of November 2026."
+        },
+        {
+          "label": "Not confirmed by USCIS",
+          "text": "Unofficial reports say USCIS field offices have started deciding these petitions. Recent approvals came from members near 16 field offices."
+        },
+        {
+          "label": "How you can help",
+          "text": "Add your field office to your [Track My Visa](https://trackmyvisa.com/) dashboard. Find it with the [USCIS field office locator](https://www.uscis.gov/about-us/find-a-uscis-office/field-offices)."
+        }
+      ]
     },
     {
       "id": "8d5f5a83f1",
       "date": "2026-11-15",
+      "added": "2026-11-15T19:36:47Z",
       "type": "community",
       "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo and others",
       "title": "London this week: 8–15 November. Some rebooked interviews pushed again to January",
@@ -752,20 +1233,44 @@
       },
       "points": [
         {
-          "label": "Interview letters and scheduling",
-          "text": "London has not sent new interview letters since 14 July 2026, and no one reported one this week for a case waiting at NVC. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June DQs for immediate relatives. The embassy has not said why these cases are waiting. The only official reason on record comes from the State Department's court filings: each post must finish in-person public charge training before it processes new cases. Some direct consular filing petitioners guess London will clear its rebooking backlog before it takes new filings; that is their guess, not an embassy statement."
+          "label": "Interview letters",
+          "text": "London has not sent new interview letters since 14 July 2026, and no one reported one this week for a case waiting at NVC. Applicants DQ'd in June 2026 say they are still waiting, even though the scheduling tool lists June 2026 DQs for immediate relatives."
         },
         {
-          "label": "Reschedules and cancellations",
-          "text": "Several K-1 and spousal applicants whose September interviews had been rebooked for 12 or 13 November were emailed, a day or two before, that the date had moved again to early January 2027. Others with 13 November dates still had their interviews and said only one window was open. Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
+          "label": "Why cases are waiting",
+          "text": "The embassy has not said why. The only official reason on record comes from the State Department's court filings: each post must finish [in-person public charge training](/news#training-cable) before it processes new cases."
+        },
+        {
+          "label": "Direct consular filing",
+          "text": "Some petitioners guess London will clear its rebooking backlog before it takes new filings; that is their guess, not an embassy statement."
+        },
+        {
+          "label": "Interviews moved again",
+          "text": "Several K-1 and spousal applicants whose September 2026 interviews had been rebooked for 12 or 13 November 2026 were emailed, a day or two before, that the date had moved again to early January 2027."
+        },
+        {
+          "label": "Interviews that went ahead",
+          "text": "Others with 13 November 2026 dates still had their interviews and said only one window was open."
+        },
+        {
+          "label": "Leave time for your medical results",
+          "text": "Two applicants were turned away or rescheduled because their medical results had not reached the embassy. The panel physician allows 5 working days for results to arrive, so leave at least that between the medical and the interview."
         },
         {
           "label": "Outcomes",
           "text": "Applicants with rebooked September interviews reported approvals this week, including an IR-1 on 9 November. Approved cases typically spend 2 to 5 working days in administrative processing before CEAC shows Issued. One applicant interviewed on 6 November had their passport posted on 12 November."
         },
         {
-          "label": "Public charge and 221(g)",
-          "text": "Officers are asking about housing plans, health insurance, savings and work plans. One IR-1 applicant was approved with only a savings statement. At least two applicants were refused on public charge grounds (212(a)(4)), including an IR-1 family of five relying on a joint sponsor near the minimum. One K-1 was given a 221(g) for insurance and job-search evidence. Cases put in 221(g) in June to August report little movement after 4 to 5 months, though one August K-1 was automatically scheduled for a re-interview in late November."
+          "label": "What officers ask",
+          "text": "Officers are asking about housing plans, health insurance, savings and work plans. One IR-1 applicant was approved with only a savings statement."
+        },
+        {
+          "label": "Refusals",
+          "text": "At least two applicants were refused on public charge grounds (212(a)(4)), including an IR-1 family of five relying on a joint sponsor near the minimum. One K-1 was given a 221(g) for insurance and job-search evidence."
+        },
+        {
+          "label": "Still in 221(g)",
+          "text": "Cases put in 221(g) in June to August 2026 report little movement after 4 to 5 months, though one August 2026 K-1 was automatically scheduled for a re-interview in late November 2026."
         }
       ],
       "sources": [
@@ -798,12 +1303,21 @@
     {
       "id": "visa-bulletin-2026-12",
       "date": "2026-11-13",
+      "added": "2026-11-27T23:56:13Z",
       "type": "official",
       "source": "US Department of State",
       "title": "Visa Bulletin for December 2026",
       "url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-      "note": "For F2A (spouses and children of green card holders), the final action date is 22 November 2026, for every country except Mexico (22 May 2026), and F2A filing dates are current. The State Department warns that dates may move backwards in the coming months to keep visa numbers within the annual limits. Below is what each part of the bulletin means if you hold a green card and are sponsoring family, using the words you will see on forums. See also the [glossary](/glossary) and [what changes when you become a citizen](/naturalization/after-citizenship#f2b).",
+      "note": "If you hold a green card and are sponsoring your spouse or child (F2A), filing dates are current, so they can start at NVC once the I-130 is approved. The points explain the words you will see on forums. See also the [glossary](/glossary) and [what changes when you become a citizen](/naturalization/after-citizenship#f2b).",
       "points": [
+        {
+          "label": "F2A this month",
+          "text": "The final action date is 22 November 2026 for every country except Mexico (22 May 2026). F2A covers spouses and children of green card holders."
+        },
+        {
+          "label": "Dates may move back",
+          "text": "The State Department warns that dates may move backwards in the coming months to keep visa numbers within the annual limits."
+        },
         {
           "label": "Priority date (PD)",
           "text": "Your place in the queue. It is the date USCIS received the I-130, printed on the receipt notice (NOA1). Each month the bulletin gives a cut-off date for every category and country. When forum posts say \"my PD is current\", they mean their priority date is earlier than the cut-off date in their row."
@@ -814,27 +1328,55 @@
         },
         {
           "label": "Dates for Filing (DFF)",
-          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you. December: F2A is \"C\" for every country; F2B 1 September 2020 (Mexico 22 March 2011, Philippines 1 October 2014). Relatives already in the US who are applying to adjust status check uscis.gov/visabulletininfo, where USCIS says each month which of the two charts it accepts."
+          "text": "The earlier chart. Once your priority date is earlier than this date, NVC invites you to pay the fees and submit the DS-260 and documents, so the case is ready when the final action date reaches you."
+        },
+        {
+          "label": "Filing dates in December 2026",
+          "text": "F2A is \"C\" for every country. F2B is 1 September 2020 (Mexico 22 March 2011, Philippines 1 October 2014)."
+        },
+        {
+          "label": "Relatives already in the US",
+          "text": "If they are applying to adjust status, check [uscis.gov/visabulletininfo](https://www.uscis.gov/visabulletininfo), where USCIS says each month which of the two charts it accepts."
         },
         {
           "label": "Current (\"C\")",
           "text": "\"C\" means there is no waiting line in that chart this month: any priority date qualifies. Because F2A filing dates are current, every F2A case can start its NVC paperwork as soon as the I-130 is approved."
         },
         {
-          "label": "Chargeability and ROW",
-          "text": "Which column you use is set by the beneficiary's country of birth, not their nationality or where they live. This is called chargeability. Only China (mainland born), India, Mexico and the Philippines have their own columns. Everyone else uses the column headed \"All Chargeability Areas Except Those Listed\", which forums call ROW (rest of world). Someone born in the UK uses ROW."
+          "label": "Chargeability",
+          "text": "Which column you use is set by the beneficiary's country of birth, not their nationality or where they live. This is called chargeability."
+        },
+        {
+          "label": "ROW (rest of world)",
+          "text": "Only China (mainland born), India, Mexico and the Philippines have their own columns. Everyone else uses the column headed \"All Chargeability Areas Except Those Listed\", which forums call ROW. Someone born in the UK uses ROW."
         },
         {
           "label": "Exempt from and subject to the per-country limit",
-          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count toward it (subject). In December, applicants from every country can use the exempt numbers if their priority date is before 22 May 2026. Applicants from every country except Mexico can also use the remaining numbers up to 22 November 2026. That is why Mexico's F2A date is earlier."
+          "text": "This applies only to F2A. Three quarters of F2A visa numbers ignore the cap on how many visas one country can use (exempt); the rest count toward it (subject)."
+        },
+        {
+          "label": "Why Mexico's F2A date is earlier",
+          "text": "In December 2026, applicants from every country can use the exempt numbers if their priority date is before 22 May 2026. Applicants from every country except Mexico can also use the remaining numbers up to 22 November 2026."
         },
         {
           "label": "Retrogression",
-          "text": "When a date moves backwards. The bulletin says dates were moved forward in recent months because fewer immigrant visas are being issued under Proclamations 10949 and 10998, and that retrogression may be needed in the coming months. A case that is current one month can fall behind the next, so being current is not a promise of a visa. If your date is current, finish your NVC documents promptly."
+          "text": "When a date moves backwards. A case that is current one month can fall behind the next, so being current is not a promise of a visa. If your date is current, finish your NVC documents promptly."
+        },
+        {
+          "label": "Why it may happen",
+          "text": "The bulletin says dates were moved forward in recent months because fewer immigrant visas are being issued under Proclamations 10949 and [10998](/news#proclamation-10998-2026-01). It says retrogression may be needed in the coming months."
         },
         {
           "label": "If you become a US citizen",
-          "text": "When a green card holder naturalizes, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait; children listed only as derivatives on a spouse's F2A petition need their own I-130. An F2B son or daughter moves to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December, F1 (22 January 2021) is ahead of F2B (22 August 2020) for ROW."
+          "text": "When a green card holder naturalizes, the petition converts automatically. An F2A spouse or child under 21 becomes an immediate relative, with no bulletin wait."
+        },
+        {
+          "label": "Children on a spouse's petition",
+          "text": "Children listed only as derivatives on a spouse's F2A petition need their own I-130."
+        },
+        {
+          "label": "F2B sons and daughters",
+          "text": "They move to F1, unmarried son or daughter of a citizen, and can ask to stay in F2B if that line is faster. In December 2026, F1 (22 January 2021) is ahead of F2B (22 August 2020) for ROW."
         }
       ],
       "sources": [
@@ -851,33 +1393,91 @@
     {
       "id": "665b4b62b8",
       "date": "2026-11-12",
+      "added": "2026-12-04T20:05:46Z",
       "type": "official",
       "source": "Al Ibrahim v. Rubio (D.D.C.)",
       "title": "Court dismisses a family's lawsuit over a five-month wait for an interview",
       "url": "https://www.courtlistener.com/opinion/11060344/al-ibrahim-v-rubio/",
-      "note": "A federal judge in Washington, DC dismissed a lawsuit from a family waiting for an immigrant visa interview at the US Embassy in Riyadh. The court counted the wait from the government's last action, an email telling them to schedule once their medical results were uploaded, which made it just over five months. The judge said that is \"simply not long enough\", citing earlier rulings where 9 and 17 months also failed. The judge also accepted the US conflict with Iran as a reason for the Riyadh embassy's pace, and found that ordering an interview would only move this family ahead of others waiting in the same position."
+      "note": "Suing over a five-month wait for an interview did not work for this family. A federal judge in Washington, DC dismissed the case and called the wait \"simply not long enough\". See [what other courts have decided](/news#75ba5ddaea).",
+      "points": [
+        {
+          "label": "The case",
+          "text": "The family was waiting for an immigrant visa interview at the US Embassy in Riyadh."
+        },
+        {
+          "label": "How the court counted",
+          "text": "It started from the government's last action, an email telling them to schedule once their medical results were uploaded. That made the wait just over five months."
+        },
+        {
+          "label": "Earlier rulings",
+          "text": "The judge cited cases where 9 and 17 months also failed."
+        },
+        {
+          "label": "The judge's other reasons",
+          "text": "The judge accepted the US conflict with Iran as a reason for the Riyadh embassy's pace. Ordering an interview would also only move this family ahead of others waiting in the same position."
+        }
+      ]
     },
     {
       "id": "i130-renewed-activity",
       "date": "2026-11-11",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Track My Visa",
       "title": "Early signs of renewed I-130 activity at the front of the line",
       "url": "https://trackmyvisa.com/i130",
-      "note": "[Track My Visa](https://trackmyvisa.com/) reports more case activity on IR consular I-130s at the old front of the line (priority dates around 25 February 2025), though many of those cases still have no decision. It has heard unofficially that some USCIS field offices have started processing them; USCIS has not confirmed this, and [Track My Visa](https://trackmyvisa.com/) has not moved its front-of-line estimate, so plan around the stall. If you have an IR consular I-130 pending, add your USCIS field office to your [Track My Visa](https://trackmyvisa.com/) dashboard to help. See [the I-130 stage](/guide/i130#i130-status)."
+      "note": "Plan around the stall: many of these cases still have no decision. [Track My Visa](https://trackmyvisa.com/) reports more activity on IR consular I-130s, but has not moved its front-of-line estimate. For newer figures, see [the 16 November 2026 item](/news#i130-signs-of-recovery). See also [the I-130 stage](/guide/i130#i130-status).",
+      "points": [
+        {
+          "label": "Where the activity is",
+          "text": "At the old front of the line, priority dates around 25 February 2025."
+        },
+        {
+          "label": "Not confirmed by USCIS",
+          "text": "[Track My Visa](https://trackmyvisa.com/) has heard unofficially that some USCIS field offices have started processing these cases."
+        },
+        {
+          "label": "How you can help",
+          "text": "If you have an IR consular I-130 pending, add your USCIS field office to your [Track My Visa](https://trackmyvisa.com/) dashboard."
+        }
+      ]
     },
     {
       "id": "34a0db3234",
       "date": "2026-11-06",
+      "added": "2026-11-15T20:00:19Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC lawsuit now challenges the public charge cables behind interview delays",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.134.0.pdf",
-      "note": "On 6 November the plaintiffs filed an amended complaint (ECF 134), which the court allowed on 21 October. Beyond the 75-country pause, it now challenges the November 2025 cable that set the State Department's public charge standards, the August and September 2026 cables requiring the public charge worksheet and the in-person training (26 STATE 80666, 86164, 88862 and 89798), and the extra manager review of approvals. It asks the court to set these aside and order posts to resume case-by-case decisions. Eleven plaintiffs joined and three withdrew. Nothing changes for applicants yet: the court has not ruled on the new claims. See [public charge](/public-charge)."
+      "note": "Nothing changes for applicants yet: the court has not ruled on the new claims. The lawsuit now challenges the public charge cables as well as the 75-country pause. See [public charge](/public-charge).",
+      "points": [
+        {
+          "label": "The filing",
+          "text": "On 6 November 2026 the plaintiffs filed an amended complaint (ECF 134), which the court allowed on 21 October 2026. Eleven plaintiffs joined and three withdrew."
+        },
+        {
+          "label": "The first cable it challenges",
+          "text": "The November 2025 cable set the State Department's public charge standards."
+        },
+        {
+          "label": "The 2026 cables it challenges",
+          "text": "The August and September 2026 cables require the public charge worksheet and the in-person training ([26 STATE 80666](/news#pc-worksheet), [86164](/news#training-cable), [88862](/news#pause-rescinded) and [89798](/news#pause-queue))."
+        },
+        {
+          "label": "What else it challenges",
+          "text": "The extra manager review of approvals."
+        },
+        {
+          "label": "What it asks for",
+          "text": "It asks the court to set these aside and order posts to resume case-by-case decisions."
+        }
+      ]
     },
     {
       "id": "reddit-2026-10-23-reschedules",
       "date": "2026-10-23",
+      "added": "2026-10-23T19:06:51Z",
       "type": "community",
       "source": "r/NationalVisaCenter",
       "title": "London emails new dates for interviews canceled in September and October",
@@ -887,6 +1487,7 @@
     {
       "id": "clinic-defer",
       "date": "2026-10-23",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Department asks the court to hold off on deadlines",
@@ -896,6 +1497,7 @@
     {
       "id": "london-pc-refusal",
       "date": "2026-10-22",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Applicant report",
       "title": "London issues a public charge refusal under 212(a)(4)",
@@ -905,6 +1507,7 @@
     {
       "id": "ca2-stay",
       "date": "2026-10-19",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (2d Cir.)",
       "title": "Second Circuit temporarily stays the order on individual refusals",
@@ -914,6 +1517,7 @@
     {
       "id": "clinic-deadline-hearing",
       "date": "2026-10-14",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court hears argument on a deadline for pause cases",
@@ -923,6 +1527,7 @@
     {
       "id": "pause-resumed",
       "date": "2026-10-05",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "All posts have resumed pause cases, which skip in-person training",
@@ -932,6 +1537,7 @@
     {
       "id": "london-pause-approval",
       "date": "2026-10-02",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Member report",
       "title": "London approves a pause case refused in May",
@@ -941,6 +1547,7 @@
     {
       "id": "ca2-stay-motion",
       "date": "2026-09-28",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (2d Cir.)",
       "title": "Government asks the Second Circuit for a stay",
@@ -950,6 +1557,7 @@
     {
       "id": "clinic-no-pause",
       "date": "2026-09-25",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court refuses to pause its judgment and asks about deadlines",
@@ -959,6 +1567,7 @@
     {
       "id": "london-first-pause-callback",
       "date": "2026-09-23",
+      "added": "2026-11-15T19:48:35Z",
       "type": "community",
       "source": "Applicant reports",
       "title": "London emails the first reported pause case an interview date",
@@ -968,6 +1577,7 @@
     {
       "id": "pause-queue",
       "date": "2026-09-21",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Visa Office",
       "title": "Queue order set for pause cases",
@@ -977,6 +1587,7 @@
     {
       "id": "uscis-processing-times-gap-2026-09",
       "date": "2026-09-17",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "mandamus.live",
       "title": "USCIS republishes processing times after about 60 days without updates",
@@ -996,15 +1607,31 @@
     {
       "id": "pause-rescinded",
       "date": "2026-09-10",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 88862",
       "title": "State Department rescinds the pause; government appeals",
       "url": "https://www.courtlistener.com/docket/73529774/medani-v-trump/",
-      "note": "Cable 26 STATE 88862 rescinds the pause in full: no one may be refused under 221(g) because of it. Posts must work pause refusals oldest first, write to applicants for anything missing (including new medicals), give the specific reason for any fresh 221(g), and complete the public charge worksheet in every case. The same day the government appealed CLINIC to the Second Circuit. The cable was filed in Medani v. Trump (ECF 95-1)."
+      "note": "No one may be refused under 221(g) because of the pause anymore. Cable 26 STATE 88862 rescinds it in full. The same day, the government appealed CLINIC to the Second Circuit. See [a pause-only 221(g)](/guide/interview/reinterview#pause-only).",
+      "points": [
+        {
+          "label": "What posts must do",
+          "text": "Work pause refusals oldest first, and complete the public charge worksheet in every case."
+        },
+        {
+          "label": "What you should receive",
+          "text": "Posts must write to applicants for anything missing, including new medicals. They must give the specific reason for any fresh 221(g)."
+        },
+        {
+          "label": "Where to read it",
+          "text": "The cable was filed in Medani v. Trump (ECF 95-1)."
+        }
+      ]
     },
     {
       "id": "pause-43000",
       "date": "2026-09-08",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Department reports more than 43,000 pause refusals",
@@ -1014,6 +1641,7 @@
     {
       "id": "training-cable",
       "date": "2026-09-01",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 86164",
       "title": "Every consular section must finish in-person public charge training",
@@ -1023,6 +1651,7 @@
     {
       "id": "clinic-aug31",
       "date": "2026-08-31",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Status conference: remanded cases should not face new public charge requirements",
@@ -1032,6 +1661,7 @@
     {
       "id": "official-2026-08-27-house-members-press-uscis-over-inaccurat",
       "date": "2026-08-27",
+      "added": "2026-12-01T03:34:47Z",
       "type": "official",
       "source": "Rep. Bill Foster and 71 House members",
       "title": "House members press USCIS over inaccurate and generic replies to congressional inquiries",
@@ -1041,6 +1671,7 @@
     {
       "id": "clinic-enforce",
       "date": "2026-08-26",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Plaintiffs ask the court to enforce the judgment",
@@ -1050,15 +1681,27 @@
     {
       "id": "clinic-vacated",
       "date": "2026-08-21",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "Court strikes down the 75-country immigrant visa pause",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.83.0.pdf",
-      "note": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Vacatur removes the policy for everyone, not only the plaintiffs, and sets aside refusals made only because of it. Final judgment followed on 24 August. A separate pause on diversity visas was also struck down; it does not affect family immigrant visas. Full explanation: [a pause-only 221(g)](/guide/interview/reinterview#pause-only)."
+      "note": "The 75-country pause was struck down for everyone, not only the people who sued. That includes refusals made only because of it, though an appeals court later [put that part on hold](/news#ca2-stay). Full explanation: [a pause-only 221(g)](/guide/interview/reinterview#pause-only).",
+      "points": [
+        {
+          "label": "The ruling",
+          "text": "In CLINIC v. Rubio the Southern District of New York vacated the pause. Final judgment followed on 24 August 2026."
+        },
+        {
+          "label": "Diversity visas",
+          "text": "A separate pause on diversity visas was also struck down. It does not affect family immigrant visas."
+        }
+      ]
     },
     {
       "id": "pc-worksheet",
       "date": "2026-08-15",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Cable 26 STATE 80666",
       "title": "Public charge worksheet made mandatory; interviews canceled for training",
@@ -1085,11 +1728,12 @@
     {
       "id": "uscis-rfe-policy-2026-08",
       "date": "2026-08-05",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS lets officers deny for missing evidence without asking first",
       "url": "https://www.uscis.gov/newsroom/alerts/uscis-to-reduce-frivolous-immigration-benefits-requests-by-reinforcing-evidence-standards",
-      "note": "Policy Alert PA-2026-05 ends the 2021 policy that told officers to send a Request for Evidence first. The power itself is old: the regulation has allowed it since 18 June 2007. Officers may also set RFE deadlines shorter than 12 weeks, and notices mailed abroad no longer get 14 extra days. File a complete I-130 package. See [how to answer an RFE](/guide/i130/rfe).",
+      "note": "File a complete I-130 package: officers can deny for missing evidence without asking you for it first. See [how to answer an RFE](/guide/i130/rfe).",
       "sources": [
         {
           "label": "8 CFR 103.2(b)(8)(ii)",
@@ -1099,11 +1743,26 @@
           "label": "The 2007 rule, 72 FR 19100",
           "url": "https://www.govinfo.gov/content/pkg/FR-2007-04-17/html/E7-7228.htm"
         }
+      ],
+      "points": [
+        {
+          "label": "What changed",
+          "text": "Policy Alert PA-2026-05 ends the 2021 policy that told officers to send a Request for Evidence first."
+        },
+        {
+          "label": "What did not",
+          "text": "The power itself is old: the regulation has allowed it since 18 June 2007."
+        },
+        {
+          "label": "Less time to answer",
+          "text": "Officers may set RFE deadlines shorter than 12 weeks, and notices mailed abroad no longer get 14 extra days."
+        }
       ]
     },
     {
       "id": "i130-field-office-move-2026-06",
       "date": "2026-06-30",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS moves most spouse petitions to field offices without notice",
@@ -1126,11 +1785,12 @@
     {
       "id": "cis-ombudsman-funding-2026-05",
       "date": "2026-05-12",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS tells the court the CIS Ombudsman runs on a reduced budget",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.83.0.pdf",
-      "note": "DHS said the 2026 funding law, signed 30 April, gave the CIS Ombudsman \"significant cuts\" and that the office is \"staffed and functioning in line with the current budget\" (ECF 83). The office had stopped work during the DHS funding lapse from 14 February to 30 April 2026. The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84). The President's 2027 budget proposes eliminating the office (ECF 79). USCIS kept working through the lapse because application fees fund it.",
+      "note": "DHS says the CIS Ombudsman is \"staffed and functioning in line with the current budget\", after \"significant cuts\". If your I-130 has stalled, see [escalating a delayed I-130](/guide/delayed-i130).",
       "sources": [
         {
           "label": "Plaintiffs' response (ECF 84)",
@@ -1144,11 +1804,26 @@
           "label": "CRS, Lapses in DHS Appropriations (R49105)",
           "url": "https://www.congress.gov/crs-product/R49105"
         }
+      ],
+      "points": [
+        {
+          "label": "The cuts",
+          "text": "DHS told the court they came from the 2026 funding law, signed 30 April 2026 (ECF 83). The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84)."
+        },
+        {
+          "label": "The stoppage",
+          "text": "The office stopped work during the DHS funding lapse from 14 February to 30 April 2026. USCIS kept working, because application fees fund it."
+        },
+        {
+          "label": "What could come next",
+          "text": "The President's 2027 budget proposes eliminating the office (ECF 79)."
+        }
       ]
     },
     {
       "id": "official-2026-05-06-representative-tran-raises-alarm-on-cong",
       "date": "2026-05-06",
+      "added": "2026-12-01T03:34:47Z",
       "type": "official",
       "source": "Rep. Derek Tran (CA-45)",
       "title": "Representative Tran raises alarm on congressional immigration casework delays",
@@ -1158,21 +1833,33 @@
     {
       "id": "i130-stall-2026-02",
       "date": "2026-02-15",
+      "added": "2026-12-02T15:58:27Z",
       "type": "community",
       "source": "Track My Visa; USCIS",
       "title": "USCIS nearly stops deciding I-130s for couples abroad",
       "url": "https://trackmyvisa.com/i130",
-      "note": "From mid-February to late October 2026, [Track My Visa](https://trackmyvisa.com/) saw almost no decisions on IR consular I-130s, whatever the nationality. The front of the line stayed near priority dates of 25 February 2025. USCIS announced no pause. Its own figures confirm the drop: 82,636 immediate-relative approvals from April to June 2026, against 211,975 a year earlier. See [USCIS I-130 data](/data/i130-us) and [if your I-130 is delayed](/guide/delayed-i130).",
+      "note": "[Track My Visa](https://trackmyvisa.com/) saw almost no decisions on IR consular I-130s from mid-February to late October 2026, whatever the nationality. USCIS announced no pause. See [USCIS I-130 data](/data/i130-us) and [if your I-130 is delayed](/guide/delayed-i130).",
       "sources": [
         {
           "label": "USCIS immigration and citizenship data (quarterly I-130 reports)",
           "url": "https://www.uscis.gov/tools/reports-and-studies/immigration-and-citizenship-data"
+        }
+      ],
+      "points": [
+        {
+          "label": "Front of the line",
+          "text": "It stayed near priority dates of 25 February 2025."
+        },
+        {
+          "label": "What USCIS's figures show",
+          "text": "They confirm the drop: 82,636 immediate-relative approvals from April to June 2026, against 211,975 a year earlier."
         }
       ]
     },
     {
       "id": "uscis-staff-to-ice-2026-01",
       "date": "2026-01-23",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Valley News",
       "title": "USCIS moves staff to support ICE enforcement",
@@ -1182,6 +1869,7 @@
     {
       "id": "pause-announced",
       "date": "2026-01-14",
+      "added": "2026-11-15T19:48:35Z",
       "type": "official",
       "source": "Department of State",
       "title": "State Department announces a 75-country immigrant visa pause",
@@ -1191,21 +1879,33 @@
     {
       "id": "proclamation-10998-2026-01",
       "date": "2026-01-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "Travel ban grows to 39 countries and drops the spouse exception",
       "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/html/2025-23570.htm",
-      "note": "Proclamation 10998, signed 16 December 2025, took effect. It covers nationals of 39 countries and ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas, so a spouse of a US citizen is no longer exempt. Limited exceptions remain, including dual nationals traveling on an unaffected passport. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/guide/interview/reinterview#pause-only).",
+      "note": "The travel ban now covers nationals of 39 countries, and a spouse of a US citizen is no longer exempt. The court ruling against the 75-country pause did not touch this ban. See [the nationality visa pause](/guide/interview/reinterview#pause-only).",
       "sources": [
         {
           "label": "State Department notice on Proclamation 10998",
           "url": "https://travel.state.gov/en/newsroom/adoptions/2025/presidential-proclamation-10998-on-restricting-and-limiting-the-.html"
+        }
+      ],
+      "points": [
+        {
+          "label": "What changed",
+          "text": "Proclamation 10998, signed 16 December 2025, took effect on 1 January 2026. It ends the blanket exception for IR-1, CR-1, IR-2, CR-2 and IR-5 visas."
+        },
+        {
+          "label": "Who is still exempt",
+          "text": "Limited exceptions remain, including dual nationals traveling on an unaffected passport."
         }
       ]
     },
     {
       "id": "uscis-hold-expanded-2026-01",
       "date": "2026-01-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS extends its case hold to the added travel-ban countries",
@@ -1224,6 +1924,7 @@
     {
       "id": "uscis-hold-19-countries-2025-12",
       "date": "2025-12-02",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS holds pending cases for nationals of 19 travel-ban countries",
@@ -1242,6 +1943,7 @@
     {
       "id": "uscis-family-interviews-2025-08",
       "date": "2025-08-01",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "USCIS",
       "title": "USCIS sets when family petitions need an interview",
@@ -1264,6 +1966,7 @@
     {
       "id": "state-rif-2025-07",
       "date": "2025-07-11",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Associated Press",
       "title": "State Department lays off about 1,350 staff, including more than 100 in Consular Affairs",
@@ -1283,6 +1986,7 @@
     {
       "id": "proclamation-10949-2025-06",
       "date": "2025-06-04",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "Travel ban on 19 countries (Proclamation 10949)",
@@ -1305,11 +2009,12 @@
     {
       "id": "cis-ombudsman-stoppage-2025-03",
       "date": "2025-03-21",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "Kennedy Human Rights Center v. DHS (D.D.C.)",
       "title": "DHS stops the work of the CIS Ombudsman",
       "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/",
-      "note": "DHS ordered a work stoppage at three oversight offices, including the CIS Ombudsman, the office you could ask for help when a USCIS case stalled. It then cut their staff through a reduction in force. Three groups sued on 24 April 2025, in case No. 1:25-cv-01270, filed as Robert F. Kennedy Human Rights v. DHS. Use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130).",
+      "note": "You can no longer count on the CIS Ombudsman when a USCIS case stalls. Use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130).",
       "sources": [
         {
           "label": "Docket, including the complaint (ECF 1, 24 April 2025)",
@@ -1319,11 +2024,22 @@
           "label": "Order denying reconsideration (ECF 78, 27 March 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.78.0.pdf"
         }
+      ],
+      "points": [
+        {
+          "label": "What DHS did",
+          "text": "It ordered a work stoppage at three oversight offices, including the CIS Ombudsman, the office you could ask for help. It then cut their staff through a reduction in force."
+        },
+        {
+          "label": "The lawsuit",
+          "text": "Three groups sued on 24 April 2025, in case No. 1:25-cv-01270, filed as Robert F. Kennedy Human Rights v. DHS."
+        }
       ]
     },
     {
       "id": "uscis-probationary-firings-2025-02",
       "date": "2025-02-14",
+      "added": "2026-12-02T15:58:27Z",
       "type": "press",
       "source": "Bailey Immigration",
       "title": "DHS fires about 50 USCIS probationary employees",
@@ -1343,6 +2059,7 @@
     {
       "id": "hiring-freeze-2025-01",
       "date": "2025-01-20",
+      "added": "2026-12-02T15:58:27Z",
       "type": "official",
       "source": "The White House",
       "title": "President freezes federal civilian hiring",
@@ -1371,82 +2088,6 @@
     press: { label: 'Press', hint: 'From a news outlet or legal analysis' },
     community: { label: 'Community', hint: 'Reported by applicants; not confirmed by the embassy' },
   };
-
-  const CSS = `
-    .news-filters { display:flex; flex-wrap:wrap; gap:0.5rem; margin:0 0 1.25rem; }
-    .news-filters button { font:inherit; font-size:15px; padding:0.35rem 0.85rem; border-radius:var(--radius-md, 0.375rem); border:1px solid #cbd5e1; background:#fff; color:#1e293b; cursor:pointer; }
-    .news-filters button[aria-pressed="true"] { background:#1e293b; border-color:#1e293b; color:#fff; }
-    .news-list { list-style:none; margin:0; padding:0; }
-    .news-item { padding:1rem 0; border-bottom:1px solid #e3ddd0; }
-    .news-item:first-child { padding-top:0; }
-    .news-item { scroll-margin-top:5rem; }
-    .news-item--target { background:#fdf8e8; box-shadow:0 0 0 0.6rem #fdf8e8; border-radius:2px; }
-    .news-meta { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; font-size:14px; color:#334155; margin:0 0 0.3rem; }
-    .news-tag { font-size:13px; font-weight:700; padding:0.1rem 0.5rem; border-radius:4px; }
-    .news-tag--official { background:#e1ecf2; color:#24485a; }
-    .news-tag--press { background:#efe9dc; color:#5a4a26; }
-    .news-tag--community { background:#ece4f2; color:#4d2f6b; }
-    .news-title { font-size:17px; font-weight:600; line-height:1.4; margin:0 0 0.3rem; }
-    .news-title a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-note { margin:0; line-height:1.55; max-width:none; }
-    .news-note a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-points { margin:0.5rem 0 0; padding-left:1.25rem; line-height:1.55; }
-    .news-points li { margin:0 0 0.35rem; }
-    .news-sources { margin:0.5rem 0 0; font-size:14px; color:#334155; line-height:1.55; }
-    .news-sources a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
-    .news-empty { color:#334155; }
-    .news-more { margin:1rem 0 0; }
-    .news-more a { color:#1e293b; font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    .news-month { scroll-margin-top:5rem; }
-    .news-month + .news-month { margin-top:2rem; }
-    .news-month-hd { font-size:20px; font-weight:700; color:var(--color-ink, #1c1f23); margin:0 0 0.75rem; padding-bottom:0.4rem; border-bottom:2px solid var(--color-ink, #1c1f23); }
-
-    /* Phones and tablets: jump to a month. The rail takes over at 1100px. */
-    .news-jump { margin:0 0 1.5rem; padding:0.85rem 1rem; background:var(--color-tint, #f1f4f8); border-radius:0.5rem; font-size:15px; line-height:1.7; }
-    .news-jump-hd { font-size:15px; font-weight:700; margin:0 0 0.25rem; color:var(--color-ink, #1c1f23); }
-    .news-jump p { margin:0; display:flex; flex-wrap:wrap; column-gap:0.6rem; }
-    .news-jump b { font-weight:600; margin-right:0.1rem; }
-    .news-jump a { color:var(--color-ink, #1c1f23); text-decoration:underline; text-underline-offset:2px; }
-    .news-jump a[hidden] { display:none; }
-
-    /* Wide screens: text on the left, a "News by date" rail on the right,
-       on the same frame as the stage pages' rail (section-nav.css, .srail). */
-    .news-rail { display:none; }
-    @media (min-width:1100px) {
-      body.has-news-rail { --nrail-width:300px; --nrail-gap:56px; --nrail-frame:min(1120px, calc(100vw - 48px)); }
-      body.has-news-rail main > .container { max-width:none; padding-inline:0; }
-      body.has-news-rail .pg-container {
-        margin-left:calc((100vw - var(--nrail-frame)) / 2); margin-right:0;
-        max-width:min(68ch, calc(var(--nrail-frame) - var(--nrail-width) - var(--nrail-gap)));
-      }
-      .news-jump { display:none; }
-      .news-rail {
-        display:block; position:fixed; z-index:10;
-        top:calc(var(--sticky-offset, 64px) + 40px);
-        right:calc((100vw - var(--nrail-frame)) / 2);
-        width:var(--nrail-width);
-        max-height:calc(100vh - var(--sticky-offset, 64px) - 56px);
-        overflow-y:auto; overscroll-behavior:contain;
-        padding:2px 6px 2px 2px; box-sizing:border-box;
-        transition:opacity 0.2s ease, visibility 0.2s;
-      }
-      .news-rail--hidden { opacity:0; visibility:hidden; }
-    }
-    .news-rail-hd { font-size:15px; font-weight:700; margin:0 0 10px; color:var(--color-ink, #1c1f23); }
-    @media (min-width:1100px) { .news-rail-hd { position:sticky; top:-2px; z-index:1; padding:2px 0 8px; margin-bottom:2px; background:var(--color-surface, #fff); } }
-    .news-rail-month { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--color-ink-muted, #4d5560); margin:16px 0 4px; }
-    .news-rail-month:first-of-type { margin-top:0; }
-    .news-rail ol { list-style:none; margin:0; padding:0; border-left:1px solid color-mix(in srgb, var(--color-ink, #1c1f23) 12%, transparent); }
-    .news-rail li[hidden] { display:none; }
-    .news-rail a { display:block; margin-left:-1px; padding:5px 0 5px 12px; border-left:3px solid transparent; font-size:14px; line-height:1.35; color:var(--color-ink-muted, #4d5560); text-decoration:none; }
-    .news-rail a time { display:block; font-size:12px; font-weight:600; color:var(--color-ink-muted, #4d5560); }
-    .news-rail a span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
-    .news-rail a:hover { color:var(--color-ink, #1c1f23); }
-    .news-rail a:hover span { text-decoration:underline; }
-    .news-rail a[aria-current="true"] { border-left-color:var(--color-mark, #991b1b); color:var(--color-ink, #1c1f23); font-weight:600; }
-    .news-rail a:focus-visible, .news-jump a:focus-visible { outline:3px solid var(--color-ink, #1c1f23); outline-offset:2px; }
-    @media print { .news-rail, .news-jump { display:none !important; } }
-    @media (prefers-reduced-motion: reduce) { .news-rail { transition:none; } }`;
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
     'August', 'September', 'October', 'November', 'December'];
@@ -1486,22 +2127,61 @@
     return node;
   }
 
-  // Notes are plain text plus [label](/path or https://...) links.
-  function noteNode(text) {
-    const p = el('p', { class: 'news-note' });
+  // Notes and points are plain text plus [label](/path or https://...) links.
+  function appendText(p, text) {
     const rx = /\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+)\)/g;
     let last = 0, m;
     while ((m = rx.exec(text))) {
       p.append(document.createTextNode(text.slice(last, m.index)));
       const ext = /^https?:/.test(m[2]);
-      p.append(el('a', ext ? { href: m[2], target: '_blank', rel: 'noopener noreferrer' } : { href: m[2] }, m[1]));
+      p.append(el('a', ext ? { href: m[2], target: '_blank', rel: 'noopener noreferrer' } : { href: permanent(m[2]) }, m[1]));
       last = rx.lastIndex;
     }
     p.append(document.createTextNode(text.slice(last)));
     return p;
   }
 
-  function itemNode(item, compact) {
+  // The source's name. Every mention of Track My Visa links to its site.
+  function sourceNode(source) {
+    const span = el('span');
+    source.split(/(Track My Visa)/).filter(Boolean).forEach((part) => {
+      span.append(part === 'Track My Visa'
+        ? el('a', { href: 'https://trackmyvisa.com/', target: '_blank', rel: 'noopener noreferrer' }, part)
+        : document.createTextNode(part));
+    });
+    return span;
+  }
+
+  const RECENT = 10; // how many stories /news shows
+  const EARLY = '2026-08'; // stories from before this month share one page
+
+  const newestFirst = () => ITEMS.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const pageOf = (item) => (item.date < EARLY ? 'earlier' : item.date.slice(0, 7));
+
+  // The month pages, newest first: { slug, label, items }.
+  function pages() {
+    const out = [];
+    newestFirst().forEach((i) => {
+      const slug = pageOf(i);
+      if (!out.length || out[out.length - 1].slug !== slug) out.push({ slug, items: [] });
+      out[out.length - 1].items.push(i);
+    });
+    out.forEach((pg) => {
+      const last = monthLabel(pg.items[0].date.slice(0, 7));
+      const first = monthLabel(pg.items[pg.items.length - 1].date.slice(0, 7));
+      pg.label = first === last ? last : `${first} to ${last}`;
+    });
+    return out;
+  }
+
+  // A story's permanent address, from a /news#<id> link. Others pass through.
+  function permanent(href) {
+    const item = href.startsWith('/news#') && ITEMS.find((i) => i.id === href.slice(6));
+    return item ? `/news/${pageOf(item)}#${item.id}` : href;
+  }
+
+  // compact: headline only. brief: headline and note, then a link to the rest.
+  function itemNode(item, compact, brief) {
     const type = TYPES[item.type] || TYPES.press;
     // The id lets other pages link to one item: /news#<id>.
     // tags: other source types that also cover this item, e.g. ["press"]
@@ -1515,14 +2195,14 @@
       ...extra.map(t => el('span', { class: `news-tag news-tag--${t}`, title: `Also covered: ${TYPES[t].hint.toLowerCase()}` }, TYPES[t].label)),
       el('time', { datetime: item.date }, item.period ? formatRange(item.period) : formatDate(item.date)),
       document.createTextNode('·'),
-      el('span', null, item.source)
+      sourceNode(item.source)
     );
 
     const title = el('p', { class: 'news-title' });
     if (compact) {
-      // Headline only: link to the full entry on /news, where the summary,
-      // points and source threads are.
-      title.append(el('a', { href: '/news#' + item.id }, item.title));
+      // Headline only: link to the full entry on its month page, where the
+      // note, points and source threads are.
+      title.append(el('a', { href: permanent('/news#' + item.id) }, item.title));
       li.append(meta, title);
       return li;
     }
@@ -1535,7 +2215,17 @@
     }
 
     li.append(meta, title);
-    if (item.note) li.append(noteNode(item.note));
+    if (item.note) li.append(appendText(el('p', { class: 'news-note' }), item.note));
+
+    if (brief) {
+      if ((item.points || []).length || (item.sources || []).length) {
+        const p = el('p', { class: 'news-full' });
+        // The name starts with the visible words, so a voice command finds it
+        p.append(el('a', { href: permanent('/news#' + item.id), 'aria-label': `Read the full story: ${item.title}` }, 'Read the full story'));
+        li.append(p);
+      }
+      return li;
+    }
 
     // Weekly roundup: one point per topic, then the threads it draws on.
     if (Array.isArray(item.points) && item.points.length) {
@@ -1543,7 +2233,7 @@
       item.points.forEach((pt) => {
         const row = el('li');
         if (pt.label) row.append(el('strong', null, `${pt.label}: `));
-        row.append(document.createTextNode(pt.text));
+        appendText(row, pt.text);
         ul.append(row);
       });
       li.append(ul);
@@ -1559,34 +2249,28 @@
     return li;
   }
 
-  function render(mount) {
-    // data-news-limit="3" shows the newest three, without filters, plus a
-    // link to the full list (the homepage). No limit: everything (/news).
-    // data-news-compact shows headlines only.
-    const limit = parseInt(mount.dataset.newsLimit, 10) || 0;
-    const all = ITEMS.slice().sort((a, b) => b.date.localeCompare(a.date));
-    const items = limit ? all.slice(0, limit) : all;
-    const compact = mount.hasAttribute('data-news-compact');
-    mount.replaceChildren();
+  // The list as nodes, with no behaviour. scripts/news/fill.mjs runs this too,
+  // to write the list into the pages, so it may only create elements: no
+  // reading of the page here.
+  function build(limit, compact, slug) {
+    // limit: that many of the newest, without filters, plus a link to /news
+    // (the homepage). slug: one month page. Neither: the newest, for /news.
+    // compact shows headlines only.
+    const all = newestFirst();
+    const items = slug ? all.filter((i) => pageOf(i) === slug) : all.slice(0, limit || RECENT);
 
-    if (!items.length) {
-      mount.append(el('p', { class: 'news-empty' }, 'No news yet.'));
-      return;
-    }
+    if (!items.length) return { list: [el('p', { class: 'news-empty' }, 'No news yet.')], rail: null };
 
     const list = el('ul', { class: 'news-list' });
     items.forEach(i => list.append(itemNode(i, compact)));
 
     if (limit) {
-      mount.append(list);
       const more = el('p', { class: 'news-more' });
-      more.append(el('a', { href: '/news' }, all.length > limit ? `All ${all.length} news items →` : 'Embassy and visa news →'));
-      mount.append(more);
-      return;
+      more.append(el('a', { href: '/news' }, 'More news →'));
+      return { list: [list, more], rail: null };
     }
 
-    // Full list: one section per month, newest first, so the rail and the
-    // phone jump row can link to a month and to each item.
+    // One section per month, newest first, matching the rail.
     const months = [];
     items.forEach((i) => {
       const key = i.date.slice(0, 7);
@@ -1598,67 +2282,46 @@
       const sec = el('section', { class: 'news-month', id: 'month-' + m.key, 'aria-labelledby': 'month-' + m.key + '-hd' });
       sec.append(el('h2', { class: 'news-month-hd', id: 'month-' + m.key + '-hd' }, monthLabel(m.key)));
       const ul = el('ul', { class: 'news-list' });
-      m.items.forEach(i => ul.append(itemNode(i, false)));
+      m.items.forEach(i => ul.append(itemNode(i, false, !slug)));
       sec.append(ul);
       body.append(sec);
     });
 
-    const rail = buildRail(months);
-    const applyFilter = (t) => {
-      body.querySelectorAll('.news-item').forEach(li => {
-        li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
-      });
-      body.querySelectorAll('.news-month').forEach(sec => {
-        sec.hidden = !sec.querySelector('.news-item:not([hidden])');
-      });
-      rail.sync();
-    };
-
     const present = Object.keys(TYPES).filter(t => items.some(i => i.type === t || (i.tags || []).includes(t)));
+    const out = [];
     if (present.length > 1) {
       const bar = el('div', { class: 'news-filters', role: 'group', 'aria-label': 'Filter by source' });
       ['all', ...present].forEach(t => {
         const btn = el('button', { type: 'button', 'data-filter': t, 'aria-pressed': String(t === 'all') },
           t === 'all' ? 'All' : TYPES[t].label);
-        btn.addEventListener('click', () => {
-          bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          applyFilter(t);
-        });
         bar.append(btn);
       });
-      mount.append(bar);
+      out.push(bar);
     }
-    mount.append(rail.jump, body);
-    rail.mount(body);
+    out.push(body, monthLinks(slug));
+    return { list: out, rail: buildRail(months) };
   }
 
-  /* The date index, article-rail style. Wide screens: a fixed rail on the right,
-     "News by date", one entry per item under its month, with the item in
-     view marked. Narrower screens: a row of month links above the list.
-     Both are built from the same months; CSS shows one or the other. */
-  function buildRail(months) {
-    // Phone and tablet: months by year.
-    const jump = el('nav', { class: 'news-jump', 'aria-labelledby': 'news-jump-hd', 'data-pagefind-ignore': '' });
-    jump.append(el('h2', { class: 'news-jump-hd', id: 'news-jump-hd' }, 'Jump to a month'));
-    const years = [];
-    months.forEach((m) => {
-      const y = m.key.slice(0, 4);
-      if (!years.length || years[years.length - 1].y !== y) years.push({ y, months: [] });
-      years[years.length - 1].months.push(m);
+  // Links to every month page, after the list.
+  function monthLinks(current) {
+    const nav = el('nav', { class: 'news-by-month', id: 'news-by-month', 'aria-labelledby': 'news-by-month-hd', 'data-pagefind-ignore': '' });
+    nav.append(el('h2', { id: 'news-by-month-hd' }, 'News by month'));
+    const ul = el('ul', { role: 'list' });
+    pages().forEach((pg) => {
+      const a = el('a', { href: `/news/${pg.slug}` }, pg.label);
+      if (pg.slug === current) a.setAttribute('aria-current', 'page');
+      const li = el('li');
+      li.append(a, el('span', null, pg.items.length === 1 ? '1 story' : `${pg.items.length} stories`));
+      ul.append(li);
     });
-    years.forEach(({ y, months: ms }) => {
-      const p = el('p');
-      p.append(el('b', null, y));
-      ms.forEach((m) => {
-        const a = el('a', { href: '#month-' + m.key, 'data-month': m.key }, MONTHS[Number(m.key.slice(5)) - 1].slice(0, 3));
-        // The name starts with the visible "Dec", so a voice command finds it
-        a.setAttribute('aria-label', `${a.textContent} ${m.key.slice(0, 4)}`);
-        p.append(a);
-      });
-      jump.append(p);
-    });
+    nav.append(ul);
+    return nav;
+  }
 
-    // Wide screens: every item, by month.
+  /* The date index, article-rail style. Wide screens only: a fixed rail on the
+     right, "News by date", one entry per item under its month, with the item
+     in view marked. */
+  function buildRail(months) {
     const aside = el('aside', { class: 'news-rail', 'aria-labelledby': 'news-rail-hd', 'data-pagefind-ignore': '' });
     aside.append(el('h2', { class: 'news-rail-hd', id: 'news-rail-hd' }, 'News by date'));
     months.forEach((m) => {
@@ -1673,13 +2336,19 @@
       });
       aside.append(label, ol);
     });
+    return aside;
+  }
+
+  // The full list's behaviour: the filters, and the rail following the page.
+  function wire(mount) {
+    const body = mount.querySelector('.news-months');
+    const aside = document.querySelector('.news-rail');
+    if (!body || !aside) return; // the homepage's short list
 
     let pairs = [];
-    let body = null;
 
     // Show only what the filter leaves on the page.
     function sync() {
-      if (!body) return;
       aside.querySelectorAll('li[data-for]').forEach((li) => {
         const item = document.getElementById(li.dataset.for);
         li.hidden = !item || item.hidden;
@@ -1688,10 +2357,6 @@
         const empty = !ol.querySelector('li:not([hidden])');
         ol.hidden = empty;
         aside.querySelector(`.news-rail-month[data-month="${ol.dataset.month}"]`).hidden = empty;
-      });
-      jump.querySelectorAll('a[data-month]').forEach((a) => {
-        const sec = document.getElementById('month-' + a.dataset.month);
-        a.hidden = !sec || sec.hidden;
       });
       pairs = Array.from(aside.querySelectorAll('li[data-for]:not([hidden]) a')).map((a) =>
         [a, document.getElementById(a.getAttribute('href').slice(1))]);
@@ -1739,22 +2404,29 @@
 
     let queued = false;
     function onScroll() {
-      if (queued || !body) return;
+      if (queued) return;
       queued = true;
       requestAnimationFrame(() => { queued = false; place(); spy(); clearFooter(); });
     }
 
-    function mount(listBody) {
-      body = listBody;
-      document.body.classList.add('has-news-rail');
-      // After <main> in the reading and tab order; CSS fixes it in place.
-      (document.querySelector('main') || listBody).insertAdjacentElement('afterend', aside);
-      window.addEventListener('scroll', onScroll, { passive: true });
-      window.addEventListener('resize', onScroll);
+    const buttons = mount.querySelectorAll('.news-filters button');
+    const applyFilter = (t) => {
+      body.querySelectorAll('.news-item').forEach(li => {
+        li.hidden = t !== 'all' && li.dataset.type !== t && !li.dataset.tags.split(' ').includes(t);
+      });
+      body.querySelectorAll('.news-month').forEach(sec => {
+        sec.hidden = !sec.querySelector('.news-item:not([hidden])');
+      });
       sync();
-    }
+    };
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      applyFilter(btn.dataset.filter);
+    }));
 
-    return { jump, mount, sync };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    sync();
   }
 
   // Move the highlight to the item a rail link (or any /news#<id> link) opens.
@@ -1768,24 +2440,29 @@
     return null;
   }
 
+  // /news holds only the newest stories. A link to an older one, or to a month,
+  // goes on to the page that has it.
+  function forward() {
+    if (!/^\/news(\.html)?$/.test(location.pathname)) return;
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id || document.getElementById(id)) return;
+    const month = id.match(/^month-(\d{4}-\d{2})$/);
+    const to = month ? `/news/${pageOf({ date: month[1] })}#${id}` : permanent('/news#' + id);
+    if (month ? pages().some((pg) => to.startsWith(`/news/${pg.slug}#`)) : !to.startsWith('/news#')) location.replace(to);
+  }
+
   function init() {
     const mounts = document.querySelectorAll('[data-news]');
     if (!mounts.length) return;
-    if (!document.getElementById('news-css')) {
-      const st = el('style', { id: 'news-css' });
-      st.textContent = CSS;
-      document.head.append(st);
-    }
-    mounts.forEach(render);
-    // Items render after load, so the browser's own jump to /news#<id>
-    // has already happened (and missed). Do it now.
-    const target = markTarget() ||
-      (location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))));
-    if (target && target.closest('[data-news]')) target.scrollIntoView();
-    window.addEventListener('hashchange', markTarget);
+    // The list is already in the page (scripts/news/fill.mjs), so the browser's
+    // own jump to /news#<id> works; this only marks the item.
+    forward();
+    mounts.forEach(wire);
+    markTarget();
+    window.addEventListener('hashchange', () => { forward(); markTarget(); });
   }
 
-  window.AVG_NEWS = { items: ITEMS, render: init };
+  window.AVG_NEWS = { items: ITEMS, build, itemNode, pages, pageOf };
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);

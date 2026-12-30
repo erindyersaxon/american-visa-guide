@@ -552,46 +552,10 @@ export default async function handler(req, res) {
   nextEnd.setUTCDate(upcomingEnd.getUTCDate() + 7)
   const inNext = (dateStr) => inWindow(dateStr, nextStart, nextEnd)
 
-  const interviewsIn = (inRange) => {
-    return deduped
-      .filter(r => r.username_raw && inRange(nextInterview(r)))
-      .map(r => {
-        // The re-interview reason comes from the first interview's outcome,
-        // not the form, so the two can't disagree.
-        const change = String(r.interview_change_type || '').toLowerCase()
-        const reason = isTravelBan(r) ? ' (travel ban)'
-          : r.outcome_status === 'visa_pause' ? ' (visa pause)'
-          : ['not_approved', 'cleared'].includes(r.outcome_status) ? ' (221(g))' : ''
-        const note = change === 'rescheduled' ? 'Rescheduled interview'
-          : change === 're-interview' ? `Second interview${reason}` : undefined
-        return note ? { name: r.username_raw, date: nextInterview(r), note }
-                    : { name: r.username_raw, date: nextInterview(r) }
-      })
-      .sort((a, b) => new Date(a.date) - new Date(b.date))
-  }
-
-  const weekInterviews = interviewsIn(inUpcoming)
-  const nextWeekInterviews = interviewsIn(inNext)
-
-  const weekMedicals = deduped
-    .filter(r => r.username_raw && inUpcoming(r.medical))
-    .map(r => ({ name: r.username_raw, date: r.medical }))
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-
-  const weekFlights = deduped
-    .filter(r => r.username_raw && inUpcoming(r.flight))
-    .map(r => ({ name: r.username_raw, date: r.flight }))
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-
-  const weekDQs = deduped
-    .filter(r => r.username_raw && inPrevious(r.dq_date))
-    .map(r => ({ name: r.username_raw, date: r.dq_date }))
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
-
-  const weekApproved = deduped
-    .filter(r => r.username_raw && inPrevious(r.i130_approval))
-    .map(r => ({ name: r.username_raw, date: r.i130_approval }))
-    .sort((a, b) => new Date(a.date) - new Date(b.date))
+  // Counts only. This feed is public, so it never carries a username, a single
+  // member's date or the reason for a second interview. Erin gets the names in
+  // the weekly report (scripts/weekly-discord-report.js).
+  const countIn = (inRange, dateOf) => deduped.filter(r => inRange(dateOf(r))).length
 
   const upcomingWeekOf = upcomingStart.toISOString().split('T')[0]
   const previousWeekOf = previousStart.toISOString().split('T')[0]
@@ -698,12 +662,12 @@ export default async function handler(req, res) {
       upcoming_week_of: upcomingWeekOf,
       previous_week_of: previousWeekOf,
       next_week_of:     nextStart.toISOString().split('T')[0],
-      interviews:       weekInterviews,
-      interviews_next:  nextWeekInterviews,
-      medicals:         weekMedicals,
-      flights:          weekFlights,
-      dqs:              weekDQs,
-      approved:         weekApproved,
+      interviews:       countIn(inUpcoming, nextInterview),
+      interviews_next:  countIn(inNext, nextInterview),
+      medicals:         countIn(inUpcoming, r => r.medical),
+      flights:          countIn(inUpcoming, r => r.flight),
+      dqs:              countIn(inPrevious, r => r.dq_date),
+      approved:         countIn(inPrevious, r => r.i130_approval),
     },
   })
 }

@@ -23,6 +23,7 @@ The single source of member timeline data. One row per member, keyed on `usernam
 
 - `outcome_status` is a generated column. Do not write to it. It sorts the free-text `interview_outcome`, `resolution_outcome` and `notes` into `approved`, `cleared`, `not_approved`, `visa_pause`, `denied` or `NULL`. Query it instead of matching outcome strings.
 - `not_approved_reason` is free text explaining why an interview was not approved.
+- `discord_list` holds the member's answer about the weekly London list (migration `0026`). "Yes…" means include, "No…" means never include, and `NULL` is not consent.
 - CHECK constraints enforce milestone order (DQ, then IL, then interview, then passport). The database rejects impossible dates on write.
 - The old `submissions` table was dropped in migration `0002`. Do not bring it back.
 

@@ -10,6 +10,11 @@
 /* Design preview only. Two kinds of data, each with its own tag colour; the
    tag word is always shown, so colour is never the only signal. */
 :root { --members: #0F5E66; --members-bg: #EAF2F3; --members-1: #4A9BA3; --members-2: #2F7F87; --members-3: var(--members); --members-4: #06353A; --official: #7A4A12; --official-secondary: var(--color-border-strong); --official-bg: #F5EEE6; --warning: #B45309; --approved-later: #2E7D4F; --refused: #B42318; }
+/* Every chart draws with these, in this order: blue, orange, green, amber,
+   and gray for "denied". Each is at least 3:1 on white. Under color blindness
+   orange and amber look alike, so amber is always striped or outlined.
+   Color doesn't say where a figure is from: each chart has a source label. */
+:root { --chart-1: #257de0; --chart-2: #ea6d2e; --chart-3: #00a584; --chart-4: #c48600; --chart-neutral: #6b7280; }
 /* --members (teal, 7.5:1) marks tracker data only. Where tracker categories need an order, --members-1 to -4 run light to dark: 3.2:1, 4.7:1, 7.5:1 and 13.3:1 on white, each above the 3:1 that WCAG 2.2 1.4.11 asks of chart marks. Official figures (USCIS, State Department, DHS) use --official (brown, 7.5:1) and, for a second series, --official-secondary (slate #5F6874, 5.6:1; the same value as --color-border-strong in tokens.css). */
 /* Chart marks, each past the 3:1 WCAG 2.2 1.4.11 asks on white: --warning (5.0:1) for pending items and the longest wait, --approved-later (5.3:1) for 221(g) cases later approved, --refused (6.6:1) for refusals. */
 
@@ -51,6 +56,21 @@
 .dsx-how { overflow-wrap: anywhere; margin-top: 48px; padding: 16px 18px; border-radius: 10px; background: #EEF1F5; font-size: 15px; color: var(--color-ink-soft); }
 .dsx-how strong { color: var(--text-primary, var(--color-ink)); }
 .dsx-how a { color: var(--color-ink); }
+
+/* The landing page. calm.css caps every p and li at 66 characters and puts
+   64px over an h2, so these start ":root body" to outrank it. */
+:root body #main-content.dsx .dsx-status { max-width: none; margin: 24px 0 12px; padding: 16px 20px; }
+:root body #main-content.dsx .dsx-status { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: start; }
+:root body #main-content.dsx .dsx-status__dot { margin-top: 8px; }
+:root body #main-content.dsx .dsx-status__text { max-width: 66ch; }
+:root body #main-content.dsx .dsx-status .dsx-go { grid-column: 2; justify-self: start; }
+:root body #main-content.dsx .dsx-group { margin-top: 40px; }
+:root body #main-content.dsx .dsx-group > h2 { margin-top: 0; }
+:root body #main-content.dsx .dsx-pages > li { max-width: none; }
+:root body #main-content.dsx .dsx-pages .dsx-desc a, :root body #main-content.dsx .dsx-pages .dsx-when a { display: inline; min-height: 0; font: inherit; color: inherit; }
+@media (min-width: 601px) {
+  :root body #main-content.dsx .dsx-pages--official > li { grid-template-columns: minmax(0, 1fr) 176px; }
+}
 
 /* Source line under each topic page's heading */
 .dsx-source { font: 400 15px/1.5 var(--font-ui); color: var(--color-ink-muted); margin: 4px 0 24px; max-width: 80ch; }

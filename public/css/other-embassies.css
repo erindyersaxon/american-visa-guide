@@ -18,6 +18,12 @@
 :root body.has-snav #main-content #f-out h3:first-child { margin-top: 0; }
 :root body.has-snav #main-content .oe-worksheet h3 { margin-top: 24px; }
 
+/* Hold the finder's room until its script shows it, or marks it off because
+   its data is missing or out of date, so the page doesn't move down. */
+@media screen and (scripting: enabled) {
+  #finder[hidden]:not(.is-off) { display: block; visibility: hidden; }
+}
+
 @media print {
   @page { margin: 14mm; }
   .oe-screen, .sources, .avg-crumbs, .stage-eyebrow, .page-dates, .page-history, .stage-prevnext, .snav-fold, .snav-rail, .skip-link, #back-top, #nav-placeholder, #footer-placeholder { display: none !important; }
