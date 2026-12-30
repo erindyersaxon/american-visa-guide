@@ -158,6 +158,17 @@
   </div>
 </footer>`;
 
+  /* "Something wrong on this page?", one closed line under the page history.
+     mountProblem gives the email link the page's name and address. */
+  const CONTACT = 'AmericanVisaGuideInfo@gmail.com';
+  const PROBLEM_HTML = `
+<details class="page-problem">
+  <summary>Something wrong on this page?</summary>
+  <p>Tell me what looks wrong. A link to a source helps, but you don&rsquo;t need one. Leave out case numbers and personal details.</p>
+  <p><strong><a data-problem-email>Email me about this page</a></strong></p>
+  <p>The email opens with this page&rsquo;s name and address filled in. If nothing opens, write to <a href="mailto:${CONTACT}">${CONTACT}</a>. When a page got a fact wrong, I fix it and add it to the <a href="/about/corrections">corrections log</a>.</p>
+</details>`;
+
   /* Which nav item lights up, by the first part of the address: every page
      lives under its section (/tools/green-sheet, /tools/workbook,
      /naturalization/oath). Addresses not listed (home, about, privacy) light
@@ -204,6 +215,7 @@
     markActive(nav);
     wireToggle(nav);
     wireGroup(nav);
+    mountProblem();
     mountFooter();
   }
 
@@ -226,6 +238,28 @@
     new IntersectionObserver(function (entries) {
       nav.classList.toggle('site-nav--under-masthead', entries[entries.length - 1].isIntersecting);
     }).observe(masthead);
+  }
+
+  function mountProblem() {
+    // Search and "page not found" have neither, so they get no link.
+    const history = document.querySelector('details.page-history');
+    const next = document.querySelector('.stage-prevnext');
+    if (!history && !next) return;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = PROBLEM_HTML.trim();
+    const fold = tpl.content.firstElementChild;
+
+    const h1 = document.querySelector('h1');
+    const name = location.pathname === '/' || !h1 ? 'Homepage' : h1.innerText.replace(/\s+/g, ' ').trim();
+    // The canonical address leaves out anything a reader added to the link.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const address = canonical ? canonical.href : location.origin + location.pathname;
+    const body = ['Page: ' + address, '', 'What looks wrong:', '', '', 'Link to a source, if you have one:', ''].join('\r\n');
+    fold.querySelector('[data-problem-email]').href = 'mailto:' + CONTACT
+      + '?subject=' + encodeURIComponent('Something wrong: ' + name) + '&body=' + encodeURIComponent(body);
+
+    if (history) history.after(fold);
+    else next.before(fold);
   }
 
   function mountFooter() {
