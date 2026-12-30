@@ -255,9 +255,9 @@ const EXCEPTIONS = [];
 // Stored fees typed in a page without a mark
 function typedFees(f, source, stored) {
   const text = source.replace(/&pound;/g, '£')
-    .replace(/<details class="page-history[\s\S]*?<\/details>/g, '')
-    .replace(/<!-- contents box[\s\S]*?<!-- \/contents box -->/g, '')
-    .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, '');
+    .replace(/<details class="page-history[\s\S]*?<\/details>/g, ' ')
+    .replace(/<!-- contents box[\s\S]*?<!-- \/contents box -->/g, ' ')
+    .replace(/<(\w+)\b[^>]*\sdata-fact(?:-review)?=[^>]*>[\s\S]*?<\/\1>/g, ' ');
   return text.split('\n').flatMap((line) => [...line.matchAll(/[$£][\d,]*\d(?:\.\d+)?/g)].flatMap((m) => {
     const around = line.slice(Math.max(0, m.index - 150), m.index + 150);
     const name = [...stored].find(([n, v]) => v.text === m[0] && NEAR[n].test(around))?.[0];
@@ -304,7 +304,7 @@ test('no stored fee is typed without a mark', async () => {
 
 test('a contents box repeats its marked headings word for word', async () => {
   const { sourceFiles } = await fill();
-  const words = (s) => s.replace(/<[^>]+>/g, '').replace(/&pound;/g, '£').trim();
+  const words = (s) => s.split(/<[^>]*>/).join('').replace(/&pound;/g, '£').trim();
   let seen = 0;
   for (const f of sourceFiles(ROOT).filter((n) => n.endsWith('.html'))) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8');

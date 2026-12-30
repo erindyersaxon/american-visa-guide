@@ -30,7 +30,7 @@ export function fillMarks(source, values, where) {
     if (!changes.has(name)) changes.set(name, { name, label, from: plain(old), to: text });
     return all.slice(0, all.lastIndexOf(old + '</')) + text + `</${tag}>`;
   });
-  const review = [...source.matchAll(REVIEW)].map(([, , names, text]) => ({ names: names.split(/\s+/), text: text.replace(/<[^>]+>/g, '') }));
+  const review = [...source.matchAll(REVIEW)].map(([, , names, text]) => ({ names: names.split(/\s+/), text: text.split(/<[^>]*>/).join('') }));
   review.forEach((r) => r.names.forEach(lookUp));
   // Any mark not read by now would be skipped without a word.
   const marks = [...source.matchAll(/<\w+\b[^>]*\sdata-fact(?:-review)?\s*=[^>]*>/g)].map((m) => m[0]);
