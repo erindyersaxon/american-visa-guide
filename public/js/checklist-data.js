@@ -991,12 +991,12 @@ var AVG_DOCS = {
     "medical": "cond",
     "interview": "cond"
    },
-   "note": "Everyone 16 or older needs one from the country of current residence and the country of nationality, each only if they lived there at least 6 months, and from any other country they lived in for a year or more since turning 16. Anyone arrested, at any age, needs one from that country. Original or certified copy (<a href=\"https://fam.state.gov/fam/09FAM/09FAM050404.html\" target=\"_blank\" rel=\"noopener noreferrer\">9 FAM 504.4-4(B)</a>).",
+   "note": "Everyone 16 or older needs one from the country of current residence if they lived there at least 6 months, from any country they are a citizen of unless they have never lived there (<a href=\"https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/LND-London.html\" target=\"_blank\" rel=\"noopener noreferrer\">London instructions</a>), and from any other country they lived in for a year or more since turning 16. Anyone arrested, at any age, needs one from that country. Original or certified copy (<a href=\"https://fam.state.gov/fam/09FAM/09FAM050404.html\" target=\"_blank\" rel=\"noopener noreferrer\">9 FAM 504.4-4(B)</a>).",
    "items": [
     {
      "list": "nvc",
      "id": "nvc-19",
-     "label": "Country of nationality: certificate if the applicant lived there at least 6 months (citizenship alone, without residence, does not trigger it)"
+     "label": "Country of nationality: certificate if the applicant has ever lived there (citizenship alone, without ever living there, does not trigger it)"
     },
     {
      "list": "nvc",
