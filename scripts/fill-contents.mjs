@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 export const PAGES = [
   '/2026-timeline',
-  '/data/2026-review', '/data/dashboard', '/data/family-visas', '/data/how-long', '/data/i130-us', '/data/interview-letters', '/data/interviews',
+  '/data', '/data/2026-review', '/data/dashboard', '/data/family-visas', '/data/how-long', '/data/i130-us', '/data/interview-letters', '/data/interviews',
   '/data/methodology', '/data/tracker-vs-uscis', '/data/uk-born', '/data/wait-times',
   '/guide', '/guide/after-interview', '/guide/crba', '/guide/domicile', '/guide/i130', '/guide/i130/before-you-file',
   '/guide/i130/evidence', '/guide/i130/filing', '/guide/i130/mistakes-and-denials', '/guide/i130/petitioner-interview',
