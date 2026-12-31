@@ -2,56 +2,56 @@
   "timeline": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-timeline-v1.png",
     "version": 1,
-    "fingerprint": "45dbe99434708432dc722b3c9ce1e4915c8d39d57604a478bd819f405e4fb4e2",
-    "sha256": "851ab568118b5e00fd6fc2b572afabee804e8e5632666230babcae5aec21707e",
+    "fingerprint": "675a577f785f2e240ed13cbeb37075b57d53300d90e1e9d6323c3691fe689354",
+    "sha256": "9547947a19f221426598efb2dd9866d891a30414776df9d0a4b27659ac1b4f80",
     "width": 1080,
     "height": 1350
   },
   "approvals": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-approvals-v1.png",
     "version": 1,
-    "fingerprint": "84c8da507e264c971102f74e714be933d5c4d9cf8ac0f3085614527ec28d6d9e",
-    "sha256": "08fc25bf2ce82114e20f87d6c63f54e7743d52107cc9b6f36c31bae1e72f918b",
+    "fingerprint": "d491e33598cc3b3942276445571ec99f8a1a18d7d3c84f74f587ac2e29bc4692",
+    "sha256": "0d31a7fd4d689e4033a3276247d2aa4cd347d29b5f3f9a7c64743ef859a49fc6",
     "width": 1080,
     "height": 1350
   },
   "pause": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-pause-v1.png",
     "version": 1,
-    "fingerprint": "62cf30dc2a9a01dc7443856f52fef12feaf345577d39a6c26a40693fb634bc8d",
-    "sha256": "0395ed16c9165a4460c925190784048a87cfd174f6c4f45f6531b1037e46f0f8",
+    "fingerprint": "79cbbf6de46acd0f76522825e0bc122bce5d07a75649c8d49a0ec36900810bb6",
+    "sha256": "894ffe50348f94da6a833fab2d95b5c968a3b6bf7a7731350e73856a147aef68",
     "width": 1080,
     "height": 1350
   },
   "visas": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-visas-v1.png",
     "version": 1,
-    "fingerprint": "009a56f1c6f0fc16fa1a2dffb442030345271c2b37d5d4d47b1e32cea5f21a7d",
-    "sha256": "b9b60ace70b0c6366632512b0b85e807cb3841cc8ddc76009b35c795b51effbc",
+    "fingerprint": "beb41c84ee9ec2099f9b075040bf0fbe97f57176f254a4ff12fd5386f7f96bc7",
+    "sha256": "9449f86d9ece4c65ca0b95c90385457e24423403add266a0750aca55ffecfc75",
     "width": 1080,
     "height": 1350
   },
   "london": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-london-v1.png",
     "version": 1,
-    "fingerprint": "3d578a02dfeb07591f207041e7c2b953a1299937bc6eb976002020c2472fa5c9",
-    "sha256": "7d145fef9ae1c80c2e0023682cd2897ccd3d9c8858c66c62291203c0f0b0a1f4",
+    "fingerprint": "7beb61ea777a5e15abd0bb679861931208d3ba31bfd326fbaac37a55d4e67bda",
+    "sha256": "4e47e7b54c2116de78e538f8cd7568818083e33c6efe6c53c0df03bfac90cc66",
     "width": 1080,
     "height": 1350
   },
   "greencards": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-greencards-v1.png",
     "version": 1,
-    "fingerprint": "11b60d88d989b04b693e1bc215a68eb34c660289f75dd17194d07c14f4ba61f9",
-    "sha256": "b514a617b97f2032c32bc6512f70ad002322da97b01faf497e2eaf3be85d8403",
+    "fingerprint": "dfef52d710258ed3704ce8fcd4dcfe343e67f62923ecd119de0d4f76017f71d2",
+    "sha256": "cabd38f7ec2aeaada8fefed8564030c022759852047f5e88a41f58b73d37b2d1",
     "width": 1080,
     "height": 1350
   },
   "preview": {
     "file": "/images/roundup-2026/americanvisaguide-com-2026-preview-v1.png",
     "version": 1,
-    "fingerprint": "91df28cefb103cd190c6abf88bfab7744d9b01a07c87850b9969823ba5965f76",
-    "sha256": "96b33646676957e1a7bdaeb244b39ec711c4caf4f2d42fb76a13a0d9e00f0235",
+    "fingerprint": "808520295d54fe2e73bb61200c26783e5d98ebe19ce2e7308c6832ab7c096352",
+    "sha256": "961c08c38c3c12408cec2f7a1ad70958d35e832b53ca54840967b9d56941c3cb",
     "width": 1200,
     "height": 630
   }

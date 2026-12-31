@@ -170,9 +170,20 @@ test('each image names the site in its address, and is the file that was made', 
 test('each image carries the credit at the top, under the chart and at the bottom', () => {
   for (const name of CHARTS) {
     const card = cardHtml(name, data);
-    assert.match(card, /<header>[\s\S]*American Visa Guide[\s\S]*<\/header>/);
+    assert.match(card, /<div class="banner">[\s\S]*2026 roundup[\s\S]*<header>/);
     assert.match(card.match(/<main>[\s\S]*<\/main>/)[0], /americanvisaguide\.com/);
     assert.match(card.match(/<footer>[\s\S]*<\/footer>/)[0], /americanvisaguide\.com[\s\S]*CC BY 4\.0/);
+  }
+});
+test('every image, the link preview too, opens with THE GUIDE banner, drawn as in the site header', () => {
+  const art = (html) => [...html.matchAll(/(?: d|points)="([^"]+)"/g)].map((m) => m[1]);
+  const mark = read('public/js/nav.js').match(/<span class="wordmark"[\s\S]*?wm-last">Guide<\/span>/)[0];
+  assert.equal(art(mark).length, 4);
+  for (const name of [...CHARTS, 'preview']) {
+    const banner = cardHtml(name, data).match(/<body[^>]*>\s*<div class="banner">[\s\S]*?<\/div>/)[0];
+    assert.deepEqual(art(banner), art(mark), name);
+    assert.equal(text(banner).replace(/\s+/g, ' ').trim(), 'The American Visa Guide 2026 roundup', name);
+    assert.equal((banner.match(/<b><\/b>/g) || []).length, 9, `${name}: a mark for each of the nine stages`);
   }
 });
 test('each image says where its figures come from and their date', () => {
