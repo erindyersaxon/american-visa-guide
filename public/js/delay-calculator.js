@@ -129,12 +129,12 @@
       tone = 'go';
       kicker = 'Past the posted processing time';
       headline = `${fmtMonths(pending)} months pending`;
-      sub = `You passed the posted ${fmtMonths(posted)} months on ${fmtDate(postedReached)}. Case and congressional inquiries now fit. A demand letter is stronger here than inside the posted time, and stronger still the longer you wait past it.`;
+      sub = `You passed the posted ${fmtMonths(posted)} months on ${fmtDate(postedReached)}. Case and congressional inquiries now fit. A demand letter is stronger here than inside the posted time, but courts have accepted much longer waits.`;
     } else {
       tone = 'go';
       kicker = 'Well past the posted processing time';
       headline = `${fmtMonths(pending)} months pending`;
-      sub = `That is ${fmtMonths(pending - posted)} months beyond the posted ${fmtMonths(posted)} months. The further past it, the clearer it is that the delay is unreasonable, not an attempt to jump the queue. A demand letter is much stronger now than inside the posted time, if you have recorded the earlier steps.`;
+      sub = `That is ${fmtMonths(pending - posted)} months beyond the posted ${fmtMonths(posted)} months. A demand letter is stronger now than inside the posted time, if you have recorded the earlier steps. Courts have still accepted waits of several years, so speak to an attorney before you file a lawsuit.`;
     }
 
     const steps = [];
@@ -142,7 +142,7 @@
     steps.push(`<li><strong>Congressional inquiry:</strong> once your case is outside the posted time, from ${fmtDate(postedReached)}.</li>`);
     steps.push(`<li><strong>Posted time record:</strong> save a dated screenshot of the processing times tool each month. A record of what USCIS posted throughout your wait is evidence for a demand letter and a writ.</li>`);
     steps.push(now < postedReached
-      ? `<li><strong>Demand letter:</strong> you can send one before or after ${fmtDate(postedReached)}, once the earlier steps are on record. It is stronger after, and the longer after, the stronger. Send only one: it is a warning that you will sue.</li>`
+      ? `<li><strong>Demand letter:</strong> you can send one before or after ${fmtDate(postedReached)}, once the earlier steps are on record. It is stronger after. Send only one: it is a warning that you will sue.</li>`
       : `<li><strong>Demand letter:</strong> any time now, once the earlier steps are on record. You passed the posted time on ${fmtDate(postedReached)}, and the longer past it, the stronger the letter. Send only one: it is a warning that you will sue.</li>`);
     if (letter) {
       const writFrom = new Date(letter.getTime() + RULES.writAfterLetterDays * DAY);
