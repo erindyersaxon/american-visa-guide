@@ -761,7 +761,7 @@ dash.draw('il-front', (el) => {
   const w = first && AV.oldestWaiting(a.data, asOf), f = v => AV.fDay(AV.day(String(v).slice(0, 10)));
   el.textContent = `As of ${f(asOf)}, the last interview letter (IL) drop in these charts was on ${f(last)}, for cases DQ\u2019d up to ${f(front)}.`
     + (last < DEC_DROP ? ` London sent another drop on ${f(DEC_DROP)}, but no regular-queue member has logged it.` : '')
-    + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have waited up to ${w.hi} days with no letter logged.` : '');
+    + (w ? ` Members DQ\u2019d in ${AV.fMonth(AV.day(w.from))} ${w.from.slice(0, 4)} have gone up to ${w.hi} days with no letter logged.` : '');
 });
 
 // The wait from DQ to interview letter by the quarter members were DQ'd:
@@ -787,7 +787,7 @@ dash.draw('dq-wait-bars', (el) => {
   const narrow = (el.clientWidth || 600) < 500;
   const sub = ({q, med}) => `${q.members} members` + (med == null ? (q.letters ? `, ${q.letters} with letters` : '')
     : q.no_letter ? `, ${q.no_letter} ${narrow ? 'no letter' : 'with no letter logged'}` : '');
-  const val = d => d.med != null ? `${d.med} days` : d.n ? `${d.n} still waiting: ${d.lo === d.hi ? d.hi : `${d.lo}–${d.hi}`} days so far` : 'No median yet';
+  const val = d => d.med != null ? `${d.med} days` : d.n ? `${d.n} with no letter: ${d.lo === d.hi ? d.hi : `${d.lo}–${d.hi}`} days so far` : 'No median yet';
   const said = rows.map(d => `${d.q.quarter}: ${d.med != null ? `median ${d.med} days, middle half ${d.q.p25_days} to ${d.q.p75_days}` : val(d)}`).join('. ');
   const rh = narrow ? 70 : 54, f = AV.frame(el, rows.length * rh + 46, {t: 4, r: 8, b: 42, l: 2},
     `Wait from DQ to interview letter by the quarter members were DQ\u2019d, as of ${AV.fDay(now)}. ${said}.`);
