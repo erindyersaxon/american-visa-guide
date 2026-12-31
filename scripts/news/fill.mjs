@@ -153,7 +153,7 @@ export function monthPages(news, js) {
             <p class="page-dates">Last reviewed ${timeTag(reviewed)} <span aria-hidden="true">·</span> Last updated ${timeTag(updated)} <span aria-hidden="true">·</span> <a href="#page-history">What changed</a> <span aria-hidden="true">·</span> General information, not legal advice</p>
             <div class="pg-intro">
               <p>Every story from ${label}, newest first. Rules and court orders may have changed since. For the latest, see <a href="/news">Embassy and visa news</a>.</p>
-              <p><strong>Official</strong> items come from a US government source. <strong>Press</strong> items come from news outlets. <strong>Community</strong> items are what applicants have reported; the embassy has not confirmed them.</p>
+              <p><strong>Official</strong> items come from a US government source. <strong>Press</strong> items come from news outlets. <strong>Community</strong> items are what applicants have reported; the embassy has not confirmed them. <strong>The Guide</strong> items are my own summaries, from both kinds of source.</p>
             </div>
           </header>
 

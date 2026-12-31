@@ -33,7 +33,8 @@
        updated optional, same format: set it only for a correction or a
                policy change, never for rewording, because some feed
                readers then show the item as new again
-       type    'official' | 'press' | 'community'
+       type    'official' | 'press' | 'community' | 'guide' (this site's own
+               pages, such as the yearly roundup)
        source  who published it, e.g. "US Embassy London"
        title   headline, as published
        url     link to the original
@@ -66,6 +67,38 @@
 
   // BEGIN NEWS ITEMS
   const ITEMS = [
+    {
+      "id": "guide-2026-roundup",
+      "date": "2026-12-31",
+      "added": "2026-12-31T13:21:10Z",
+      "type": "guide",
+      "source": "American Visa Guide",
+      "title": "2026 roundup: the year that consular processing for families came to a near halt",
+      "url": "/data/2026-review",
+      "note": "If you file now, plan for 28–42 months to a London interview. That is my estimate, not a measurement. The roundup covers the year's delays in charts, what they mean for you and what to do in January 2027.",
+      "points": [
+        {
+          "label": "USCIS",
+          "text": "From July to September 2026, it approved 74,626 I-130s for immediate relatives, 68% fewer than a year before."
+        },
+        {
+          "label": "Visa pause",
+          "text": "A court struck the pause down on 21 August 2026. About 36,775 of roughly 44,274 refusals were still waiting for a new decision on 20 December 2026."
+        },
+        {
+          "label": "London",
+          "text": "I know of no interview letter drop between 14 July and 7 December 2026, a gap of 146 days. This comes from members' reports."
+        },
+        {
+          "label": "Some good news",
+          "text": "Among 50 members who entered from April to November 2026 and reported a green card, half had it within 18 days of landing. Most people post once the card arrives, so the figure may run low."
+        },
+        {
+          "label": "Share the charts",
+          "text": "You can download and share them. Keep the credit to American Visa Guide."
+        }
+      ]
+    },
     {
       "id": "2b5558c6f6",
       "date": "2026-12-24",
@@ -2095,6 +2128,7 @@
     official: { label: 'Official', hint: 'From a US government source' },
     press: { label: 'Press', hint: 'From a news outlet or legal analysis' },
     community: { label: 'Community', hint: 'Reported by applicants; not confirmed by the embassy' },
+    guide: { label: 'The Guide', hint: 'Written by American Visa Guide, from official and member-reported sources' },
   };
 
   const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
