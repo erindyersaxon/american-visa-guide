@@ -238,7 +238,7 @@
         },
         {
           "label": "The date may not hold",
-          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The court's docket showed no ruling on 23 December 2026."
+          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The plaintiffs opposed it on 28 December 2026 (2d Cir. ECF 74). The court's docket showed no ruling on 31 December 2026."
         },
         {
           "label": "What the counts leave out",
@@ -334,7 +334,7 @@
       "points": [
         {
           "label": "Where this comes from",
-          "text": "On 17 December 2026 the government answered the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). The court has not ruled on that request, so this standard applies to every interview now."
+          "text": "On 17 December 2026 the government answered the CLINIC plaintiffs' request to pause the public charge cables (ECF 165). The plaintiffs replied on 30 December 2026 (ECF 171). The court had not ruled on that request by 31 December 2026, so this standard applies to every interview now."
         },
         {
           "label": "What is new",
@@ -390,7 +390,7 @@
         },
         {
           "label": "What to do",
-          "text": "Build a file that makes your case without you in the room. Put every explanation in writing, give the same figures on the DS-260, the I-864 and your statement, and put proof behind each asset. The plaintiffs reply by 30 December, so a ruling is unlikely before January."
+          "text": "Build a file that makes your case without you in the room. Put every explanation in writing, give the same figures on the DS-260, the I-864 and your statement, and put proof behind each asset."
         }
       ],
       "sources": [
@@ -399,7 +399,15 @@
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.0.pdf"
         },
         {
-          "label": "CLINIC v. Rubio docket (exhibits 165-2, 165-9, 165-12 and 165-13 not yet posted)",
+          "label": "Public charge worksheet (ECF 165-2)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.2.pdf"
+        },
+        {
+          "label": "Plaintiffs' reply (ECF 171, 30 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.171.0.pdf"
+        },
+        {
+          "label": "CLINIC v. Rubio docket (exhibits 165-9, 165-12 and 165-13 not yet posted)",
           "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
         }
       ]
@@ -586,7 +594,7 @@
         },
         {
           "label": "How this fits with the appeal",
-          "text": "In October 2026 the Second Circuit [paused the part of the judgment](/news#ca2-stay) that set aside individual refusals, but left the vacatur of the policy in force. A three-judge Second Circuit panel has still not ruled on the government's stay motion."
+          "text": "In October 2026 the Second Circuit [paused the part of the judgment](/news#ca2-stay) that set aside individual refusals, but left the vacatur of the policy in force. A three-judge Second Circuit panel had not ruled on the government's stay motion by 31 December 2026."
         },
         {
           "label": "Why these cases are still open",
@@ -598,7 +606,11 @@
         },
         {
           "label": "The date may not hold",
-          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The court's docket showed no ruling on 23 December 2026."
+          "text": "On 18 December 2026 the government asked the appeals court to block the order that set the 19 March 2027 date, along with the weekly reports. The plaintiffs opposed it on 28 December 2026 (2d Cir. ECF 74). The court's docket showed no ruling on 31 December 2026."
+        },
+        {
+          "label": "What the appeal asks for",
+          "text": "The government's opening brief, refiled on 30 December 2026, asks the appeals court to reverse the ruling against the pause. It also asks it to hold that striking down the pause gives no basis for ordering new decisions on past refusals."
         },
         {
           "label": "What the court refused",
@@ -621,6 +633,10 @@
         {
           "label": "Government's motion to the Second Circuit (ECF 62, 18 December 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.62.0.pdf"
+        },
+        {
+          "label": "Government's opening brief to the Second Circuit (ECF 76, 30 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.76.0.pdf"
         },
         {
           "label": "CLINIC v. Rubio docket",
@@ -1170,7 +1186,7 @@
       "source": "CLINIC v. Rubio (S.D.N.Y.)",
       "title": "CLINIC plaintiffs ask the court to pause the public charge cables while the case goes on",
       "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.140.0.pdf",
-      "note": "Nothing changes for applicants until the court rules, and no decision is likely before January 2027. The plaintiffs want the public charge cables paused until the case is decided. See [public charge](/public-charge) and [why new interviews are waiting](/news#34a0db3234).",
+      "note": "Nothing changes for applicants until the court rules. It had not ruled by 31 December 2026. The plaintiffs want the public charge cables paused until the case is decided. See [public charge](/public-charge) and [why new interviews are waiting](/news#34a0db3234).",
       "points": [
         {
           "label": "The request",
@@ -1185,8 +1201,8 @@
           "text": "It would stop officers discounting an I-864 because a sponsor has received benefits. It would also bar repeat interviews and delays based only on those cables, and require affected refusals to be reconsidered."
         },
         {
-          "label": "Next dates",
-          "text": "The government's response was due on 17 December 2026: see [what it said](/news#clinic-ecf165-worksheet-viu). The plaintiffs' reply is due on 30 December 2026."
+          "label": "Where it stands",
+          "text": "The government answered on 17 December 2026: see [what it said](/news#clinic-ecf165-worksheet-viu). The plaintiffs replied on 30 December 2026 (ECF 171)."
         }
       ]
     },
