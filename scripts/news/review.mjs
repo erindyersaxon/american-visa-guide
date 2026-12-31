@@ -22,7 +22,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const QUEUE_PATH = join(ROOT, 'data', 'news-queue.json');
 const NEWS_PATH = join(ROOT, 'public', 'js', 'news.js');
 const BLOCK = /(\/\/ BEGIN NEWS ITEMS\n\s*const ITEMS = )([\s\S]*?)(;\n\s*\/\/ END NEWS ITEMS)/;
-const TYPES = ['official', 'press', 'community'];
+const TYPES = ['official', 'press', 'community', 'guide'];
 
 function parseArgs(argv) {
   const pos = [];

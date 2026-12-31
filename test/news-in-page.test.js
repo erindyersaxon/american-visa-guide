@@ -110,3 +110,12 @@ test('approving a story and deploying both refresh the pages', () => {
 test('search does not index the list twice', () => {
   assert.match(read('scripts/build-search.mjs'), /'\[data-news\]'/);
 });
+
+test('a story written by this site is labeled as its own, not as official or a community report', () => {
+  const [meta] = read('public/news/2026-12.html').match(/<li class="news-item"[^>]*id="guide-2026-roundup">[\s\S]*?<\/li>/) || [''];
+  assert.match(meta, /class="news-tag news-tag--guide"[^>]*>The Guide<\/span>/);
+  assert.match(meta, /<a href="\/data\/2026-review">/);
+  assert.match(read('public/css/news.css'), /\.news-tag--guide \{/);
+  for (const f of ['public/news.html', 'public/news/2026-12.html']) assert.match(read(f), /<strong>The Guide<\/strong> items/, f);
+  assert.match(read('scripts/news/review.mjs'), /TYPES = \[[^\]]*'guide'/);
+});
