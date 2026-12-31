@@ -15,6 +15,7 @@
 .news-tag--official { background:#e1ecf2; color:#24485a; }
 .news-tag--press { background:#efe9dc; color:#5a4a26; }
 .news-tag--community { background:#ece4f2; color:#4d2f6b; }
+.news-tag--guide { background:var(--color-brand-blue); color:var(--color-on-blue); }
 .news-title { font-size:17px; font-weight:600; line-height:1.4; margin:0 0 0.3rem; }
 .news-title a { color:#1e293b; text-decoration:underline; text-underline-offset:2px; }
 .news-meta a { color:inherit; text-decoration:underline; text-underline-offset:2px; }
