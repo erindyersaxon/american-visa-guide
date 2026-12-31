@@ -548,7 +548,7 @@ test('the letter line gives the last drop and the members\u2019 wait, not days b
   const snap = JSON.parse(html.match(/id="av-snapshot"[^>]*>([\s\S]*?)<\/script>/)[1]);
   const text = ilFrontText(snap.data, snap.as_of);
   assert.match(text, /the last interview letter \(IL\) drop in these charts was on \d+ \w{3} \d{4}, for cases DQ\u2019d up to \d+ \w{3} \d{4}\./);
-  assert.match(text, /have waited up to \d+ days with no letter logged\.$/);
+  assert.match(text, /have gone up to \d+ days with no letter logged\.$/);
   // The 7 December drop is named until the data holds a drop from then on.
   const at = (last_drop) => ilFrontText({ ...snap.data, il_since: [{ last_drop }] }, snap.as_of);
   assert.match(at('2026-07-14'), /London sent another drop on 7 Dec 2026/);
