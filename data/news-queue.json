@@ -1,52 +1,50 @@
 {
-  "lastRun": "2026-12-30T14:38:24.565Z",
+  "lastRun": "2026-12-31T14:49:48.587Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 20,
-      "queued": 2
+      "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 0,
-      "queued": 0,
-      "lastError": "HTTP 429",
-      "lastErrorAt": "2026-12-30T14:38:24.565Z"
+      "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 68,
       "queued": 0
     },
     "docket-clinic-sdny": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 30,
       "queued": 1
     },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 3
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -54,19 +52,19 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-30T14:38:24.565Z",
+      "lastOk": "2026-12-31T14:49:48.587Z",
       "fetched": 30,
-      "queued": 0
+      "queued": 1
     }
   },
   "items": [
@@ -105,6 +103,70 @@
       "foundAt": "2026-12-30T14:38:24.565Z"
     },
     {
+      "id": "d3bd80dff5",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "CLINIC v. Rubio: REPLY MEMORANDUM OF LAW in Support re: 140 MOTION for Preliminary Injunction AND STAY UNDER 5 U.S.C. § 705. . Document filed by African…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-171",
+      "summary": "REPLY MEMORANDUM OF LAW in Support re: 140 MOTION for Preliminary Injunction AND STAY UNDER 5 U.S.C. § 705. . Document filed by African Communities Together, Wael Ali, Lina Margarita Angulo Penaranda, Juan David Buitrago Cagua, Catholic Legal Immigration Network, Inc., Angela Duro, Maru Mahmud Hassen, Munthaz Mahmud Hassen, Timolyn Ebony Carneja Holt, Sabah Kalsoom Javaid, Salman Hossain Khan, Agn",
+      "matched": [
+        "reply"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-31T14:49:48.587Z"
+    },
+    {
+      "id": "63abf70144",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "CLINIC v. Rubio appeal: BRIEF, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/30/2026 by ACMS.…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-76",
+      "summary": "BRIEF, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/30/2026 by ACMS. [Entered: 12/30/2026 10:46 AM] Document: https://storage.courtlistener.com/recap/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b/gov.uscourts.ca2.93d1e40b-94d9-4448-bc70-558b6c8fb06b.76.0.pdf",
+      "matched": [
+        "brief"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-31T14:49:48.587Z"
+    },
+    {
+      "id": "a077873b3e",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "CLINIC v. Rubio appeal: MOTION, for leave to file, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-75",
+      "summary": "MOTION, for leave to file, on behalf of Appellant Marco Rubio, Appellant United States Department of State, FILED. Service date 12/30/2026 by ACMS. [Entered: 12/30/2026 10:43 AM] Document: https://ca2-showdoc.azurewebsites.us/docs/93d1e40b-94d9-4448-bc70-558b6c8fb06b/40acdcb0-6704-f211-b017-001dd80d7a98",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-31T14:49:48.587Z"
+    },
+    {
+      "id": "54ec6c92fd",
+      "status": "pending",
+      "source": "docket-ombudsman-dcd",
+      "sourceName": "Kennedy Human Rights Center v. DHS (D.D.C.)",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "CIS Ombudsman lawsuit: Status Report",
+      "url": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/?order_by=desc#entry-92",
+      "summary": "Status Report Document: https://ecf.dcd.uscourts.gov/doc1/045012571656?caseid=279883",
+      "matched": [
+        "status report"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-31T14:49:48.587Z"
+    },
+    {
       "id": "341d677b41",
       "status": "pending",
       "source": "docket-clinic-sdny",
@@ -119,6 +181,22 @@
       ],
       "score": 3,
       "foundAt": "2026-12-30T14:38:24.565Z"
+    },
+    {
+      "id": "e1b8834ac5",
+      "status": "pending",
+      "source": "docket-clinic-ca2",
+      "sourceName": "CLINIC v. Rubio (2d Cir.)",
+      "type": "official",
+      "date": "2026-12-28",
+      "title": "CLINIC v. Rubio appeal: OPPOSITION, to Emergency Motion to Clarify and Enforce Previous Order Granting Stay, at docket entry 62, on behalf of Appellee Catholic…",
+      "url": "https://www.courtlistener.com/docket/74793181/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-74",
+      "summary": "OPPOSITION, to Emergency Motion to Clarify and Enforce Previous Order Granting Stay, at docket entry 62, on behalf of Appellee Catholic Legal Immigration Network, Inc., Appellee African Communities Together, Appellee Agnes Kyeremaa, Appellee Patricia Richardson, Appellee Cesar Andred Aguirre, Appellee Maru Mahmud Hassan, Appellee Munthaz Mahmud Hassan, Appellee Adrian Mitchell, Appellee Alejandra ",
+      "matched": [
+        "motion"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-31T14:49:48.587Z"
     },
     {
       "id": "48cdf61f81",
