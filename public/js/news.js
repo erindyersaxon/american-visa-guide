@@ -1799,20 +1799,12 @@
         {
           "label": "Plaintiffs' notice on the 2027 budget (ECF 79)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.79.0.pdf"
-        },
-        {
-          "label": "CRS, Lapses in DHS Appropriations (R49105)",
-          "url": "https://www.congress.gov/crs-product/R49105"
         }
       ],
       "points": [
         {
           "label": "The cuts",
           "text": "DHS told the court they came from the 2026 funding law, signed 30 April 2026 (ECF 83). The plaintiffs replied that the cut matches what DHS asked Congress for (ECF 84)."
-        },
-        {
-          "label": "The stoppage",
-          "text": "The office stopped work during the DHS funding lapse from 14 February to 30 April 2026. USCIS kept working, because application fees fund it."
         },
         {
           "label": "What could come next",
