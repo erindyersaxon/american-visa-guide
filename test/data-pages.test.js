@@ -222,7 +222,7 @@ test('the landing page matches the approved copy', () => {
   const html = read('data.html');
   assert.match(html, /<html lang="en-US"/);
   assert.match(html, /<h1[^>]*>London family visa data<\/h1>/);
-  assert.match(html, /From members' own timelines, and from official reports by USCIS and the State Department\./);
+  assert.match(html, /From members' own timelines, and from official reports by USCIS, the State Department and the Department of Homeland Security \(DHS\)\./);
   assert.match(html, /This section is updated as members share dates\./);
   assert.match(html, /What members report/);
   assert.match(html, /What the official figures say/);
