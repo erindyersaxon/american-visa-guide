@@ -1,0 +1,92 @@
+{
+  "_comment": "Every charted figure in the 2026 roundup. Words in {braces} are worked out in scripts/roundup/charts.mjs. After a change run: npm run build:roundup-images && npm run build:roundup.",
+  "timeline": {
+    "title": "How the US family visa delays overlapped in 2026",
+    "caption": "How the delays overlapped in 2026",
+    "label": "Official and member-reported",
+    "source": "State Department, court filings, and Track My Visa (trackmyvisa.com) for I-130s, which USCIS hasn’t confirmed. London and green cards: members. Arrows continue into 2027.",
+    "as_of": "2026-12-30",
+    "alt": "Timeline of 2026. {bars}.",
+    "bars": [
+      { "text": "Travel ban, 39 countries", "when": "from 1 January 2026", "from": "2026-01-01", "to": null, "kind": "official" },
+      { "text": "75-country visa pause", "when": "21 January to 21 August 2026", "from": "2026-01-21", "to": "2026-08-21", "kind": "official" },
+      { "text": "Consular I-130s near a standstill", "when": "mid-February to late October 2026", "from": "2026-02-15", "to": "2026-10-25", "kind": "official" },
+      { "text": "Public charge worksheet required", "when": "from 15 August 2026", "from": "2026-08-15", "to": null, "kind": "official" },
+      { "text": "No London interview letter drops", "when": "14 July to 7 December 2026", "from": "2026-07-14", "to": "2026-12-07", "kind": "london" },
+      { "text": "London cancels and rebooks", "when": "late August to November 2026", "from": "2026-08-26", "to": "2026-11-16", "kind": "london" },
+      { "text": "Faster green cards after entry", "when": "April to November 2026", "from": "2026-04-01", "to": "2026-11-30", "kind": "better" }
+    ]
+  },
+  "approvals": {
+    "title": "From July to September 2026, USCIS approved {drop}% fewer family petitions than a year before",
+    "caption": "I-130s approved for US citizens’ spouses, parents and children under 21",
+    "label": "Official: USCIS",
+    "source": "Quarterly reports. All US cases, including relatives already in the US. {drop}% compares July to September.",
+    "as_of": "2026-09-30",
+    "alt": "Immediate-relative I-130s approved. {rows}.",
+    "quarters": [
+      { "label": "January to March", "y2025": 147093, "y2026": 132960 },
+      { "label": "April to June", "y2025": 211975, "y2026": 82636 },
+      { "label": "July to September", "y2025": 232609, "y2026": 74626 }
+    ],
+    "queue": {
+      "y2025": { "received": 173595, "decided": 249288, "pending": 801745 },
+      "y2026": { "received": 132586, "decided": 89864, "pending": 838447 }
+    }
+  },
+  "pause": {
+    "title": "{waiting100} of every 100 visa pause refusals still waited for a new decision",
+    "caption": "About {refused} refusals under the 75-country pause. Each square is 1 in 100",
+    "label": "Official: State Department",
+    "source": "Reports to the court, CLINIC v. Rubio, ECF 147-1 and 168. Worldwide. {refused} is as of 3 December 2026. “Waiting” is my subtraction. “Refused again” includes missing documents.",
+    "as_of": "2026-12-20",
+    "alt": "Of every 100 pause refusals, {approved100} were approved for issuance, {again100} were refused again and {waiting100} were still waiting.",
+    "refused": 44274,
+    "redecided": 7499,
+    "approved": 4821,
+    "refused_again": 2678
+  },
+  "visas": {
+    "title": "In the visa pause’s first full month, 75 countries got {pauseDrop}% fewer US family visas than a year before",
+    "caption": "Family immigrant visas issued worldwide in February",
+    "label": "Official: State Department",
+    "source": "Monthly immigrant visa issuances. February 2026 was the latest month published when I last checked.",
+    "as_of": "2026-12-30",
+    "alt": "Family immigrant visas issued in February. Nationals of the 75 pause countries: {pause25} in 2025 and {pause26} in 2026. Everyone else: {other25} in 2025 and {other26} in 2026.",
+    "pause": [16663, 372],
+    "other": [24600, 21849]
+  },
+  "london": {
+    "title": "US Embassy London went {gap} days between interview letter drops",
+    "caption": "Interview letters members logged from each London drop in 2026",
+    "label": "Member-reported",
+    "source": "{letters} letters in {drops} drops. The 7 December 2026 drop is outlined: {letters_in_gap_drop_note}.",
+    "as_of": "2026-12-30",
+    "alt": "Letters members logged from each London drop in 2026: {list}. Then no drop that I know of for {gap} days, until 7 December.",
+    "drops": [
+      { "date": "2026-01-01", "letters": 6 },
+      { "date": "2026-01-15", "letters": 22 },
+      { "date": "2026-02-13", "letters": 12 },
+      { "date": "2026-03-04", "letters": 3 },
+      { "date": "2026-03-31", "letters": 16 },
+      { "date": "2026-04-17", "letters": 12 },
+      { "date": "2026-04-24", "letters": 1 },
+      { "date": "2026-05-29", "letters": 24 },
+      { "date": "2026-06-29", "letters": 8 },
+      { "date": "2026-07-14", "letters": 5 }
+    ],
+    "gap_from": "2026-07-14",
+    "gap_to": "2026-12-07",
+    "letters_in_gap_drop_note": "two letters were reported, neither in the regular member queue"
+  },
+  "greencards": {
+    "title": "Since April 2026, half of members who reported a green card had it within {since} days of landing",
+    "caption": "Median days from US entry to green card in hand",
+    "label": "Member-reported",
+    "source": "{members} timelines members posted in the Track My Visa Discord (trackmyvisa.com), read by American Visa Guide. Every embassy. Most people post once the card arrives, so the newest figure may run low.",
+    "as_of": "2026-12-12",
+    "alt": "Median days from US entry to green card in hand: {before} days for {membersBefore} members who entered from June 2025 to March 2026, and {since} days for {membersSince} who entered from April to November 2026.",
+    "before": { "days": 40, "members": 68 },
+    "since": { "days": 18, "members": 50 }
+  }
+}

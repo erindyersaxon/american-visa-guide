@@ -1,0 +1,67 @@
+/* Charts for the 2026 roundup: /data/2026-review and its share images.
+   scripts/roundup/charts.mjs writes the markup. A change here means the
+   images must be made again: npm run build:roundup-images.
+   Sizes are variables so the images can use larger ones. Load tokens.css first. */
+.rd {
+  --rd-text: 16px; --rd-bar: 24px; --rd-lane: 20px; --rd-gap: 8px; --rd-value: 72px;
+  --rd-1: var(--chart-1, #257de0); --rd-2: var(--chart-2, #ea6d2e); --rd-3: var(--chart-3, #00a584); --rd-4: var(--chart-4, #c48600); --rd-n: var(--chart-neutral, #6b7280);
+  --rd-ink: var(--color-ink); --rd-muted: var(--color-ink-muted); --rd-line: var(--color-border-mid); --rd-mark: var(--color-mark);
+  --rd-stripes: repeating-linear-gradient(45deg, var(--rd-4) 0 3px, var(--color-card) 3px 6px);
+  container-type: inline-size; color: var(--rd-ink); font-size: var(--rd-text); line-height: 1.35;
+}
+.rd-h { font-weight: 700; margin: 12px 0 8px; }
+.rd-h:first-child { margin-top: 0; }
+
+/* Bars. The track leaves room at the end for the longest bar's figure. */
+.rd-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; margin-bottom: 8px; }
+.rd-row__label:empty { display: none; }
+.rd-row__label:empty + .rd-row__track { grid-column: 1 / -1; }
+.rd-row__label { color: var(--rd-muted); font-variant-numeric: tabular-nums; }
+.rd-row__track { display: flex; align-items: center; gap: 8px; padding-right: var(--rd-value); }
+.rd-row__n { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rd-row__n--mark { font-weight: 700; color: var(--rd-mark); }
+.rd-bar { display: block; flex: none; width: var(--w); height: var(--rd-bar); border-radius: 0 4px 4px 0; background: var(--rd-1); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rd-bar--before { background: var(--rd-n); }
+.rd-bar--london { background: var(--rd-2); }
+.rd-bar--better { background: var(--rd-3); }
+
+/* Timeline */
+.rd-months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); color: var(--rd-muted); }
+.rd-months em { font-style: normal; display: none; }
+.rd-lane { padding: var(--rd-gap) 0; border-bottom: 1px solid var(--rd-line); }
+.rd-lane__name { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+.rd-lane__name span { color: var(--rd-muted); }
+.rd-lane__track { position: relative; height: var(--rd-lane); margin-top: 8px; background: linear-gradient(90deg, var(--rd-line) 1px, transparent 1px) 0 0 / 8.3333% 100%; }
+.rd-lane .rd-bar { position: absolute; left: var(--x); height: 100%; border-radius: 4px; }
+.rd-lane .rd-bar--on { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+
+/* 100 squares */
+.rd-grid { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 4px; }
+.rd-sq, .rd-sw { display: block; aspect-ratio: 1; border-radius: 3px; background: var(--rd-1); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.rd-sq--again, .rd-sw--again { background: var(--rd-n); }
+.rd-sq--wait, .rd-sw--wait { background: var(--rd-stripes); box-shadow: inset 0 0 0 1.5px var(--rd-4); }
+.rd-key { display: grid; gap: 8px; margin-top: 12px; }
+.rd-key__item { display: flex; align-items: center; gap: 12px; }
+.rd-sw { flex: none; width: 1.1em; }
+.rd-sw--london { background: var(--rd-2); }
+.rd-sw--better { background: var(--rd-3); }
+.rd-key--row { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+/* London */
+.rd-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.rd-svg--wide { display: none; }
+.rd-svg__bar { fill: var(--rd-2); }
+.rd-svg__open { fill: var(--color-card); stroke: var(--rd-2); stroke-width: 2.5; }
+.rd-svg__gap { fill: var(--color-warn-bg); }
+.rd-svg__base { stroke: var(--color-border-strong); stroke-width: 1.5; }
+.rd-svg__n, .rd-svg__end { fill: var(--rd-ink); }
+.rd-svg__m { fill: var(--rd-muted); }
+.rd-svg__n, .rd-svg__m, .rd-svg__big { text-anchor: middle; }
+.rd-svg__end { text-anchor: end; }
+.rd-svg__big { fill: var(--rd-mark); font-weight: 800; }
+
+@container (min-width: 560px) {
+  .rd-months em { display: inline; }
+  .rd-svg--narrow { display: none; }
+  .rd-svg--wide { display: block; }
+}

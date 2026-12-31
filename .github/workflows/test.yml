@@ -31,6 +31,9 @@ jobs:
           node-version: 22
           cache: npm
 
+      # A published share image must never change in place, so the tests compare with main.
+      - run: git fetch --depth=1 origin main:refs/remotes/origin/main
+
       - run: npm ci
 
       - run: npm test

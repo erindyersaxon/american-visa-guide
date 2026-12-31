@@ -1,0 +1,58 @@
+{
+  "timeline": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-timeline-v1.png",
+    "version": 1,
+    "fingerprint": "675a577f785f2e240ed13cbeb37075b57d53300d90e1e9d6323c3691fe689354",
+    "sha256": "9547947a19f221426598efb2dd9866d891a30414776df9d0a4b27659ac1b4f80",
+    "width": 1080,
+    "height": 1350
+  },
+  "approvals": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-approvals-v1.png",
+    "version": 1,
+    "fingerprint": "d491e33598cc3b3942276445571ec99f8a1a18d7d3c84f74f587ac2e29bc4692",
+    "sha256": "0d31a7fd4d689e4033a3276247d2aa4cd347d29b5f3f9a7c64743ef859a49fc6",
+    "width": 1080,
+    "height": 1350
+  },
+  "pause": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-pause-v1.png",
+    "version": 1,
+    "fingerprint": "79cbbf6de46acd0f76522825e0bc122bce5d07a75649c8d49a0ec36900810bb6",
+    "sha256": "894ffe50348f94da6a833fab2d95b5c968a3b6bf7a7731350e73856a147aef68",
+    "width": 1080,
+    "height": 1350
+  },
+  "visas": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-visas-v1.png",
+    "version": 1,
+    "fingerprint": "beb41c84ee9ec2099f9b075040bf0fbe97f57176f254a4ff12fd5386f7f96bc7",
+    "sha256": "9449f86d9ece4c65ca0b95c90385457e24423403add266a0750aca55ffecfc75",
+    "width": 1080,
+    "height": 1350
+  },
+  "london": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-london-v1.png",
+    "version": 1,
+    "fingerprint": "7beb61ea777a5e15abd0bb679861931208d3ba31bfd326fbaac37a55d4e67bda",
+    "sha256": "4e47e7b54c2116de78e538f8cd7568818083e33c6efe6c53c0df03bfac90cc66",
+    "width": 1080,
+    "height": 1350
+  },
+  "greencards": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-greencards-v1.png",
+    "version": 1,
+    "fingerprint": "dfef52d710258ed3704ce8fcd4dcfe343e67f62923ecd119de0d4f76017f71d2",
+    "sha256": "cabd38f7ec2aeaada8fefed8564030c022759852047f5e88a41f58b73d37b2d1",
+    "width": 1080,
+    "height": 1350
+  },
+  "preview": {
+    "file": "/images/roundup-2026/americanvisaguide-com-2026-preview-v1.png",
+    "version": 1,
+    "fingerprint": "808520295d54fe2e73bb61200c26783e5d98ebe19ce2e7308c6832ab7c096352",
+    "sha256": "961c08c38c3c12408cec2f7a1ad70958d35e832b53ca54840967b9d56941c3cb",
+    "width": 1200,
+    "height": 630
+  }
+}

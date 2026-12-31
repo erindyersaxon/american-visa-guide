@@ -364,10 +364,57 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mount);
-  } else {
+  /* Keeps a form name such as I-130 or DS-260 on one line. A browser may
+     otherwise break the line after the hyphen. Each name goes in an <avg-form>
+     element (styled in nav.css), which no span rule on a page can match. */
+  const FORM_NAME = /\b[A-Z]{1,3}-\d+[A-Za-z]{0,3}\b/g;
+  const KEEP_OUT = 'avg-form, script, style, noscript, template, textarea, select, svg, code, pre, [contenteditable]';
+
+  function keepForms(node) {
+    const parent = node.parentElement;
+    if (!parent || node.data.search(FORM_NAME) < 0 || parent.closest(KEEP_OUT)) return;
+    const style = getComputedStyle(parent);
+    if (style.whiteSpace === 'nowrap') return;
+    const parts = document.createDocumentFragment();
+    let end = 0;
+    for (const m of node.data.matchAll(FORM_NAME)) {
+      const form = document.createElement('avg-form');
+      form.textContent = m[0];
+      parts.append(node.data.slice(end, m.index), form);
+      end = m.index + m[0].length;
+    }
+    parts.append(node.data.slice(end));
+    // A flex or grid box lays out each child apart, so its text stays one child.
+    if (/flex|grid|box/.test(style.display)) {
+      const line = document.createElement('avg-line');
+      line.append(parts);
+      node.replaceWith(line);
+    } else {
+      node.replaceWith(parts);
+    }
+  }
+
+  function keepFormsIn(root) {
+    if (root.nodeType === Node.TEXT_NODE) { keepForms(root); return; }
+    if (root.nodeType !== Node.ELEMENT_NODE) return;
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const texts = [];
+    while (walk.nextNode()) texts.push(walk.currentNode);
+    texts.forEach(keepForms);
+  }
+
+  // The page as it loads, then whatever other scripts add to it.
+  function start() {
     mount();
+    keepFormsIn(document.body);
+    new MutationObserver((changes) => changes.forEach((c) => c.addedNodes.forEach(keepFormsIn)))
+      .observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
   }
 
   /* The page history at the foot of a page is folded. Open it for a link that

@@ -84,6 +84,8 @@ export function clippedText() {
       // A reader can reach text in a scrolling box, so stop there.
       if (/auto|scroll/.test(s.overflowX + s.overflowY)) { scrolls = true; break; }
       if (/hidden|clip/.test(s.overflowX) && (t.right > b.right + SIDE || t.left < b.left - SIDE)) { report(el, node.data, `is cut off at the side by ${where(box)}`); break; }
+      // A title shortened to a set number of lines ends in "…" on purpose.
+      if (s.webkitLineClamp !== 'none') break;
       if (/hidden|clip/.test(s.overflowY) && (t.bottom > b.bottom + high || t.top < b.top - high)) { report(el, node.data, `is cut off at the top or bottom by ${where(box)}`); break; }
       if (s.position === 'fixed') break;
     }
