@@ -247,12 +247,12 @@ test('the charts claim no more than their data shows', () => {
 });
 test('the guide section says how it grew, with dated figures', () => {
   const s = section(page, 'guide-year'); const t = text(s);
-  for (const v of ['Google Docs', 'spreadsheet', 'by hand', 'May 2026', 'As of 30 December 2026']) assert.ok(t.includes(v), v);
+  for (const v of ['Google Docs', 'spreadsheet', 'by hand', 'May 2026', 'As of 31 December 2026']) assert.ok(t.includes(v), v);
   const steps = ['added members’ dates myself', 'Google form', 'worked with others', 'In May 2026'].map((v) => t.indexOf(v));
   assert.ok(steps.every((n, i) => n > (i ? steps[i - 1] : 0)), `the steps are in order: ${steps}`);
   assert.match(t, /add formulas\. They estimated when [^.]*\(IL\) drops [^.]*passports/);
   const stat = (n) => Number(s.match(new RegExp(`data-stat="${n}">([\\d,]+)<`))[1].replace(',', ''));
-  // From the live tracker (/api/data) on 30 December 2026.
+  // From the live tracker (/api/data) on 31 December 2026.
   assert.equal(stat('members'), 303);
   assert.ok(text(read('public/data/methodology.html')).includes(`${stat('moved')} of the `));
   // Both keep growing, so the dated figures may fall behind but never run ahead.

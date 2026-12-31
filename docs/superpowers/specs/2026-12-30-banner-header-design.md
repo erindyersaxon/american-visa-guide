@@ -27,6 +27,19 @@ The navy header with the chevron mark felt bland. THE GUIDE banner
 
 Erin picked B on the desktop homepage and A everywhere else, and kept "American Visa".
 
+## Browser tab icon
+
+Erin picked A on 30 December 2026: the banner's red and blue sparkles on a white tile
+(`public/favicon.svg`), replacing the chevrons. The others were a navy tile, a red tile and no
+tile. The banner's third, smallest sparkle is left out because it is a speck at 16px.
+
+## Link preview image
+
+Erin picked C on 30 December 2026: a large THE GUIDE with "American Visa" on white, the homepage
+headline and the address, without "Erin's" or the route line, which are too small to read in a
+chat. `scripts/og-image-source.html` is the source and has the command to render it. The old
+`og-home.png` stays so that links shared earlier keep their picture.
+
 ## Build notes
 
 - Real text and inline SVG, not the PNG, so it stays sharp and readable on phones.

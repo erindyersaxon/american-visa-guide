@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Source for public/I-130_Visual.png (who can petition for whom).
+     Edit here, then redraw from the repo root:
+     node scripts/i130-visual.mjs -->
+<html lang="en-US"><head><meta charset="UTF-8"><title>I-130 category overview</title>
+<style>
+@font-face { font-family: Rethink; font-weight: 400 800; src: url('../public/fonts/rethink-sans-latin-wght-normal.woff2'); }
+@font-face { font-family: SerifFour; font-weight: 200 900; src: url('../public/fonts/source-serif-4-latin-opsz-normal.woff2'); }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1440px; padding: 72px; background: #f3efe7; color: #1c1b18; font: 400 22px/1.45 Rethink, sans-serif; }
+h1, h2 { font-family: SerifFour, serif; font-weight: 700; }
+h1 { font-size: 62px; line-height: 1.1; } h1 em { color: #3f7390; }
+.lead { margin: 16px 0 48px; max-width: 900px; font-size: 24px; color: #45423b; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start; }
+.card { background: #fdfaf3; border: 1px solid #dcd6c8; border-radius: 16px; padding: 32px 36px 12px; }
+.role { color: #1A5FB4; font-weight: 700; font-size: 18px; }
+h2 { font-size: 36px; padding-bottom: 18px; }
+.row { border-top: 1px solid #dcd6c8; padding: 22px 0; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+h3 { font-size: 25px; font-weight: 700; line-height: 1.2; }
+.code { flex: none; border: 1.5px solid #3f7390; border-radius: 22px; padding: 6px 16px; font-weight: 700; font-size: 19px; }
+.row p { margin: 10px 0; color: #45423b; }
+.tag { display: inline-block; border-radius: 16px; padding: 3px 14px; font-size: 18px; font-weight: 700; }
+.ir { background: #e3ece2; color: #2f5a39; } .f { background: #f6e6d3; color: #7f4a17; } .no { background: #dbe8ef; color: #245369; }
+.off h3 { color: #55524a; } .off .code { border-color: transparent; background: #ebe7db; color: #55524a; }
+.key { margin-top: 40px; display: grid; grid-template-columns: max-content 1fr; gap: 14px 24px; align-items: center; }
+</style></head><body>
+<h1>Who can you <em>sponsor?</em></h1>
+<p class="lead">Start with the petitioner’s status, then find the family member. Each row shows the form to file and the visa category it leads to.</p>
+<div class="cols">
+  <div class="card"><p class="role">Petitioner</p><h2>US citizen</h2>
+      <div class="row"><div class="top"><h3>Spouse</h3><span class="code">I-130 · CR1 or IR1</span></div><p>CR1 if you’ve been married under 2 years when they enter the US; IR1 if 2 years or more.</p><span class="tag ir">Immediate relative · no waiting line</span></div>
+      <div class="row"><div class="top"><h3>Child born abroad</h3><span class="code">CRBA</span></div><p>They may already be a US citizen through you. Check this first. If so, apply for a Consular Report of Birth Abroad, not a visa.</p><span class="tag no">No petition needed</span></div>
+      <div class="row"><div class="top"><h3>Child under 21, unmarried</h3><span class="code">I-130 · CR2 or IR2</span></div><p>For a child who isn’t already a US citizen. CR2 if they qualify through a marriage that is under 2 years old when they enter the US; otherwise IR2.</p><span class="tag ir">Immediate relative · no waiting line</span></div>
+      <div class="row"><div class="top"><h3>Son or daughter, 21+, unmarried</h3><span class="code">I-130 · F1</span></div><p>They must stay unmarried until they immigrate.</p><span class="tag f">Family preference · waiting line</span></div>
+      <div class="row"><div class="top"><h3>Married son or daughter, any age</h3><span class="code">I-130 · F3</span></div><p>There is no age limit for a married son or daughter.</p><span class="tag f">Family preference · waiting line</span></div>
+      <div class="row"><div class="top"><h3>Parent</h3><span class="code">I-130 · IR5</span></div><p>You must be 21 or older to petition for a parent.</p><span class="tag ir">Immediate relative · no waiting line</span></div>
+      <div class="row"><div class="top"><h3>Brother or sister</h3><span class="code">I-130 · F4</span></div><p>You must be 21 or older. For most countries, this category has the longest waits.</p><span class="tag f">Family preference · waiting line</span></div>
+  </div>
+  <div class="card"><p class="role">Petitioner</p><h2>Green card holder</h2>
+      <div class="row"><div class="top"><h3>Spouse</h3><span class="code">I-130 · F2A</span></div><p>If you become a US citizen while the case is open, it can switch to CR1 or IR1.</p><span class="tag f">Family preference · waiting line</span></div>
+      <div class="row"><div class="top"><h3>Child under 21, unmarried</h3><span class="code">I-130 · F2A</span></div><p>Same category as a spouse.</p><span class="tag f">Family preference · waiting line</span></div>
+      <div class="row"><div class="top"><h3>Son or daughter, 21+, unmarried</h3><span class="code">I-130 · F2B</span></div><p>They must stay unmarried until they immigrate.</p><span class="tag f">Family preference · waiting line</span></div>
+      <div class="row off"><div class="top"><h3>Married son or daughter</h3><span class="code">Not eligible</span></div><p>Only a US citizen can petition for a married son or daughter (F3).</p></div>
+      <div class="row off"><div class="top"><h3>Parent, brother or sister</h3><span class="code">Not eligible</span></div><p>Only a US citizen can petition for these relatives.</p></div>
+  </div>
+</div>
+<div class="key"><span class="tag ir">Immediate relative</span><span>No annual cap, so no queue for a visa number.</span>
+<span class="tag f">Family preference</span><span>Limited visas each year. Waits change monthly. Check the Visa Bulletin.</span></div>
+</body></html>

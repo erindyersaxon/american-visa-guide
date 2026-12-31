@@ -167,7 +167,7 @@
           heading: 'Stage 2: NVC',
           links: [
             { href: '/tools/checklist-nvc', text: 'NVC document checklist' },
-            { href: '/tools/i864-household', text: 'I-864 household decision tree' },
+            { href: '/tools/i864-household', text: 'I-864 household calculator' },
             { href: '/tools/worksheet-i864', text: 'I-864 Affidavit of Support worksheet' },
             { href: '/tools/worksheet-ds260', text: 'DS-260 preparation worksheet' },
           ],
@@ -181,7 +181,7 @@
         {
           heading: 'Stage 6: Embassy interview',
           links: [
-            { href: '/tools/checklist-binder', text: 'Interview binder layout' },
+            { href: '/tools/checklist-binder', text: 'Interview binder checklist' },
             { href: '/tools/checklist-interview', text: 'Interview day checklist' },
             { href: '/tools/interview-day-sheet', text: 'Interview-day sheet' },
             { href: '/public-charge/statement', text: 'Public charge statement builder' },
@@ -335,11 +335,11 @@
     '/tools/relationship-evidence/example': { title: 'Relationship evidence example', desc: 'A finished evidence pack for a fictional couple.' },
     '/tools/case-data-reader': { title: 'myUSCIS case data reader', desc: 'See which office has your I-130 and what each event code means.' },
     '/tools/checklist-nvc': { title: 'NVC document checklist', desc: 'Everything to upload to CEAC, in order.' },
-    '/tools/i864-household': { title: 'I-864 household decision tree', desc: 'Work out household size and whether you need a joint sponsor.' },
+    '/tools/i864-household': { title: 'I-864 household calculator', desc: 'Work out household size and whether you need a joint sponsor.' },
     '/tools/worksheet-i864': { title: 'I-864 Affidavit of Support worksheet', desc: 'Draft the I-864 answers before you fill in the form.' },
     '/tools/worksheet-ds260': { title: 'DS-260 preparation worksheet', desc: 'Plan your DS-260 answers offline before CEAC times out.' },
     '/tools/checklist-medical': { title: 'Medical day checklist', desc: 'What to bring to VisaMedicals and what happens there.' },
-    '/tools/checklist-binder': { title: 'Interview binder layout', desc: 'What goes in each section of your document folder.' },
+    '/tools/checklist-binder': { title: 'Interview binder checklist', desc: 'What goes in each section of your document folder.' },
     '/tools/checklist-interview': { title: 'Interview day checklist', desc: 'Final checks and what to bring in the last week.' },
     '/tools/interview-day-sheet': { title: 'Interview-day sheet', desc: 'One printable page for the night before.' },
     '/guide/interview/questions#questions': { title: 'Interview question bank', desc: 'Questions members were asked at London, with flashcards.' },

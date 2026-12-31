@@ -32,7 +32,7 @@ Say who a page is for near the top when it isn't everyone.
 | Left sidebar | `<body class="has-snav">`. Readers switch between sibling pages, so the list stays in view. | Tools, data (D1) |
 | Article components | `<main class="… guide-article">`, a breadcrumb, then `<header class="article-header">` holding the H1 and the `page-dates` line. Load `guide-article.css` before `readability.css`. | Every article page |
 | Related tools | Add the page to `RELATED_TOOLS` in `public/js/section-nav.js`. | Every rail page |
-| Tables on a phone | Below 600px wide, `stage.css` shows each row as a block, every cell under its column name. Give each body cell `data-label="<column heading>"`; leave it off a row's first cell when that cell is the row's title, which then reads bold. A short table that fits a phone takes `class="wrap-table"` and stays a table. Never a sideways scroll box. **(test)** | Every page that loads `stage.css` |
+| Tables on a phone | Below 600px wide, `stage.css` shows each row as a block, every cell under its column name. Give each body cell `data-label="<column heading>"`; leave it off a row's first cell when that cell is the row's title, which then reads bold. A short table that fits a phone takes `class="wrap-table"` and stays a table, as does a `fee-table`, which has two columns only. Never a sideways scroll box. **(test)** | Every page that loads `stage.css` |
 | Action list | One list of what to do per stage page, at the foot of the page text (before the Notes or Sources). Near the top, straight after the header, one line counts the tasks and links to it: `<p class="action-jump"><a href="#action-list-title">Your action list</a>: 10 tasks, 5 for the petitioner, 4 for the beneficiary and 1 for either of you.</p>`. Inside the section, one H3 and `<ol class="article-actions">` per role, in this order: Petitioner, Beneficiary, Either of you (CRBA: US citizen parent, Either parent, Other parent). Each item starts with its role tag, then any Domicile or Public charge tag, then the text. Then `<div class="stage-verify">` with an H3 "Before you move on" (`id="before-you-move-on-title"`) and the checks that show the stage is done. A check that only confirms an action is cut. Each action says what to do in about 20 words, plus a link to the section that explains why; a page averages 25 words an item at most. The workbook reads every `<ol>` in the section. **(test)** | Guide stage pages |
 | On this page | The rail builds it from the page's H2s, or from a `div.toc` if the page has one. Below 1,100px wide, where the rail is hidden, `section-nav.js` puts the same list in a box after the action-list line or the header, with a "Contents" button that returns to it. On the pages listed in `scripts/fill-contents.mjs` the box is written into the HTML, so the text doesn't move as the page opens: after changing a heading there, run `npm run build:contents`. **(test)** A left-sidebar page gets the box once it passes 1,000 words (lowered from H3's 1,500 on 20 December 2026, so checklists with 5 to 7 sections get one). A list of more than 8 entries starts folded. A page with fewer than 3 H2s lists its H3s too (outside the action list and notes); with fewer than 2 entries in all it gets no box. Give a long page H2s that name its parts. | Every page |
 
@@ -130,19 +130,21 @@ Every content page shows its dates straight after the H1, in the `article-header
 - **Last updated:** the date the content last changed. A wording change moves it; a fix to a wrong fact also goes in the corrections log.
 - **What changed:** optional. If present, it points at `id="page-history"`. **(test)**
 - **Page history:** one closed `<details class="page-history" id="page-history">` near the foot of the page, with the summary "Page history". Newest entry first, and one `<p>` for each dated entry. `nav.js` opens it when a reader follows "What changed". **(test)**
+- **Problem link:** `nav.js` adds "Something wrong on this page?" under the page history. Its wording is in `PROBLEM_HTML` in that file. Pages don't hold it, and a page with no history and no previous and next links gets none. **(test)**
 - Both dates use `<time datetime>`, and the reviewed date is on or before the updated date. **(test)**
 - The line ends with `<span aria-hidden="true">·</span> General information, not legal advice`. Every page with a page-dates line carries it, so the disclaimer sits under the H1 and adds no notice above it. **(test)**
 
 **When to review** (the editorial policy's triggers, plus a backstop):
 
 - When a rule, form edition or fee changes; when news affects London cases; when a reader flags a problem.
-- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15).
+- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15). `/about/up-to-date` makes this public and lists the ten pages next in line. Every deploy rebuilds it from the stored dates (`scripts/freshness/build.mjs`), so never edit its lists. A new content page needs a "Last reviewed" date, or the build stops. **(test)**
 
 ## 8. Sources
 
 - Link every rule, form, fee and deadline to its official source, with a source badge naming its kind: Official, Organization, Press, Community or My analysis. **(test)**
 - Where an official source and applicants' reports disagree, show both and say so.
 - Guide pages put citations in a "Notes" section of numbered footnotes; article pages may use a "Sources" list.
+- Type a fee once, in `data/facts.json`, and record NVC's dates once, with `npm run nvc:record`. Mark each one on the page. [shared-facts.md](shared-facts.md) says how. **(test)**
 
 ## 9. Before you publish
 

@@ -41,8 +41,8 @@ export const PAGES = [
   // Member page whose tables are written out in full: test/av-charts.test.js checks them too.
   'data/escalations.html',
 ];
-const API = 'https://www.americanvisaguide.com/api/dashboard';
-const METHODS_API = 'https://www.americanvisaguide.com/api/data?methods=1';
+export const API = 'https://www.americanvisaguide.com/api/dashboard';
+export const METHODS_API = 'https://www.americanvisaguide.com/api/data?methods=1';
 const TAG = /(<script type="application\/json" id="av-snapshot"([^>]*)>)([\s\S]*?)(<\/script>)/;
 
 export function idsFor(html) {

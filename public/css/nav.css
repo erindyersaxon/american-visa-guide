@@ -163,7 +163,8 @@ avg-form { white-space: nowrap; }
 }
 
 @media print {
-  .site-banner { display: none; }
+  .site-banner,
+  .page-problem { display: none; }
 }
 
 /* The empty slot nav.js replaces with the header. It has the header's height

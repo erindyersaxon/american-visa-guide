@@ -446,7 +446,7 @@
 .guide-article .hub-stages { margin: 16px 0 0; padding-left: 1.75em; }
 .guide-article .hub-stages > li { padding: 14px 0 16px; border-bottom: 1px solid var(--ga-border); }
 .guide-article .hub-stages > li::marker { font-weight: 700; }
-.guide-article .hub-stages__stage { font-weight: 700; font-size: 1.0625rem; }
+.guide-article .hub-stages__stage.hub-stages__stage { font-weight: 700; font-size: 1.0625rem; text-decoration: underline; text-underline-offset: 2px; }
 .guide-article .hub-stages__desc { display: block; margin-top: 2px; }
 .guide-article .hub-stages__pages { margin: 8px 0 0; padding-left: 1.1em; }
 .guide-article .hub-stages__pages li { margin: 2px 0; }

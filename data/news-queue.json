@@ -1,48 +1,50 @@
 {
-  "lastRun": "2026-12-29T15:20:42.206Z",
+  "lastRun": "2026-12-30T14:38:24.565Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 20,
-      "queued": 0
+      "queued": 2
     },
     "uscis-news": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
       "lastOk": "2026-12-29T15:20:42.206Z",
       "fetched": 0,
-      "queued": 0
+      "queued": 0,
+      "lastError": "HTTP 429",
+      "lastErrorAt": "2026-12-30T14:38:24.565Z"
     },
     "gnews-family": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
-      "fetched": 66,
-      "queued": 1
-    },
-    "docket-clinic-sdny": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
-      "fetched": 30,
+      "lastOk": "2026-12-30T14:38:24.565Z",
+      "fetched": 68,
       "queued": 0
     },
+    "docket-clinic-sdny": {
+      "lastOk": "2026-12-30T14:38:24.565Z",
+      "fetched": 30,
+      "queued": 1
+    },
     "docket-clinic-ca2": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 30,
       "queued": 0
     },
@@ -52,22 +54,72 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-29T15:20:42.206Z",
+      "lastOk": "2026-12-30T14:38:24.565Z",
       "fetched": 30,
       "queued": 0
     }
   },
   "items": [
+    {
+      "id": "2b39dd0097",
+      "status": "pending",
+      "source": "fr-uscis",
+      "sourceName": "Federal Register",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Application for Naturalization",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26543/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
+      "summary": "Notice: The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995. The purpose of this notice is to allow an additional 30 days for public comments.",
+      "matched": [
+        "naturalization",
+        "immigration"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-30T14:38:24.565Z"
+    },
+    {
+      "id": "7fe59161ae",
+      "status": "pending",
+      "source": "fr-uscis",
+      "sourceName": "Federal Register",
+      "type": "official",
+      "date": "2026-12-30",
+      "title": "Agency Information Collection Activities; Extension, Without Change, of a Currently Approved Collection: Request for Hearing on a Decision in Naturalization Proceedings Under Section 336",
+      "url": "https://www.federalregister.gov/documents/2026/12/30/2026-26542/agency-information-collection-activities-extension-without-change-of-a-currently-approved-collection",
+      "summary": "Notice: The Department of Homeland Security (DHS), U.S. Citizenship and Immigration Services (USCIS) will be submitting the following information collection request to the Office of Management and Budget (OMB) for review and clearance in accordance with the Paperwork Reduction Act of 1995. The purpose of this notice is to allow an additional 30 days for public comments.",
+      "matched": [
+        "naturalization",
+        "immigration"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-30T14:38:24.565Z"
+    },
+    {
+      "id": "341d677b41",
+      "status": "pending",
+      "source": "docket-clinic-sdny",
+      "sourceName": "CLINIC v. Rubio (S.D.N.Y.)",
+      "type": "official",
+      "date": "2026-12-28",
+      "title": "CLINIC v. Rubio: LETTER MOTION for Leave to File Excess Pages addressed to Judge Jeannette A. Vargas from Plaintiffs dated 12/28/26. Document filed by…",
+      "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/?order_by=desc#entry-170",
+      "summary": "LETTER MOTION for Leave to File Excess Pages addressed to Judge Jeannette A. Vargas from Plaintiffs dated 12/28/26. Document filed by African Communities Together, Wael Ali, Lina Margarita Angulo Penaranda, Juan David Buitrago Cagua, Catholic Legal Immigration Network, Inc., Angela Duro, Maru Mahmud Hassen, Munthaz Mahmud Hassen, Timolyn Ebony Carneja Holt, Sabah Kalsoom Javaid, Salman Hossain Kha",
+      "matched": [
+        "letter"
+      ],
+      "score": 3,
+      "foundAt": "2026-12-30T14:38:24.565Z"
+    },
     {
       "id": "48cdf61f81",
       "status": "pending",

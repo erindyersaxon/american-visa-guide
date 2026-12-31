@@ -47,14 +47,11 @@
     // 29 February anniversaries fall on 1 March in non-leap years
     return r;
   }
-  function addMonths(d, n) {
-    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, d.getUTCDate()));
-  }
   function addDays(d, n) { return new Date(d.getTime() + n * DAY); }
   function maxDate() { return new Date(Math.max.apply(null, Array.from(arguments).map(Number))); }
   function minDate() { return new Date(Math.min.apply(null, Array.from(arguments).map(Number))); }
   function fmt(d) {
-    return d.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   }
   function daysBetween(a, b) { return Math.round((b - a) / DAY); }
   function ageOn(dob, d) {
@@ -224,8 +221,8 @@
     }
     const fileRef = canFileNow ? now : earliest;
     html += tlItem(false, 'After filing', 'Biometrics appointment', 'If USCIS schedules you, it sends a notice with the date, time and address. Go even if you gave biometrics for your green card: USCIS requires a new photo for the N-400.');
-    html += tlItem(false, 'About ' + fmt(addMonths(fileRef, 6)) + ' to ' + fmt(addMonths(fileRef, 12)),
-      'Interview, with the English and civics tests', 'Estimate: 6 to 12 months after filing (if you file on ' + fmt(fileRef) + '). Times vary a lot by field office, so check ' + link('https://egov.uscis.gov/processing-times/', 'USCIS processing times') + ' for yours.');
+    html += tlItem(false, 'After biometrics',
+      'Interview, with the English and civics tests', 'The wait depends on your field office. Check ' + link('https://egov.uscis.gov/processing-times/', 'USCIS processing times') + ' for yours.');
     html += tlItem(false, 'Same day to a few months after approval', 'Oath ceremony', 'You become a US citizen when you take the Oath of Allegiance, not at the interview.');
     html += '</ol>';
 
@@ -249,25 +246,34 @@
     } else if (conditional && i751 === 'pending') {
       notes.push(['tip', 'Pending I-751', 'You can file the N-400 now. Include a copy of the I-751 receipt notice (Form I-797C). USCIS often decides both at one combined interview, deciding the I-751 first, so bring evidence that your marriage is genuine: joint IRS tax return transcripts, a lease or mortgage, bank statements, and children\'s birth certificates. ' + link('https://www.uscis.gov/i-751', '[USCIS: Form I-751]')]);
     }
-    if (cat.child) {
-      notes.push(['', 'Check you are not already a citizen', 'If you became a permanent resident before age 18, and lived in the legal and physical custody of a US citizen parent while under 18, you may already be a citizen under the Child Citizenship Act. This applies only if that parent is your biological or adoptive parent, not a stepparent. Then you do not need an N-400: use Form N-600 or apply for a US passport. See <a href="/life/citizenship#life-cca">Child Citizenship Act</a>.']);
+    // The Child Citizenship Act covers children who were under 18 on 27 February 2001 or later.
+    if (cat.child || (lpr < age18 && dob > parseDate('1983-02-27'))) {
+      notes.push(['', 'Check you are not already a citizen', 'If you became a permanent resident before age 18, and lived in the legal and physical custody of a US citizen parent while under 18, you may already be a citizen under the Child Citizenship Act. This applies only if that parent is your biological or adoptive parent, not a stepparent. It also applies if the parent became a citizen before you turned 18. Then you do not need an N-400: use Form N-600 or apply for a US passport. See <a href="/life/citizenship#life-cca">Child Citizenship Act</a>.']);
     }
-    if (cat.parent) {
+    // USCIS judges the age and residence exemptions on the day you file, so
+    // once you can file, use today and not the first day you could have.
+    const ageAtFile = ageOn(dob, fileRef);
+    const lprAtFile = yearsOn(lpr, fileRef);
+    const over65 = ageAtFile >= 65 && lprAtFile >= 20;
+    const noEnglish = over65 || (ageAtFile >= 50 && lprAtFile >= 20) || (ageAtFile >= 55 && lprAtFile >= 15);
+    if (cat.parent && !noEnglish) {
       notes.push(['', 'English test for parents (IR5)', 'The English test waivers need 15 to 20 years as a permanent resident, so most IR5 parents take the English test. Parents who cannot learn English because of a medical disability can ask for a waiver with ' + link('https://www.uscis.gov/n-648', 'Form N-648') + '.']);
     }
     if (catKey === 'F2A' && !married) {
       notes.push(['tip', 'If your spouse becomes a citizen', 'If your permanent resident spouse naturalizes, you may qualify for the 3-year rule once they have been a citizen for 3 years and you have been married and living together for 3 years. Rerun this calculator with "Yes" for the marriage question.']);
     }
-    const ageAtFile = ageOn(dob, earliest);
-    const lprAtFile = yearsOn(lpr, earliest);
-    if (ageAtFile >= 65 && lprAtFile >= 20) {
-      notes.push(['tip', '65/20: simpler civics test', 'At your filing date you will be ' + ageAtFile + ' and a permanent resident for ' + lprAtFile + ' years. The English test is waived, and you only study the 20 starred civics questions, in your own language.']);
-    } else if ((ageAtFile >= 50 && lprAtFile >= 20) || (ageAtFile >= 55 && lprAtFile >= 15)) {
-      notes.push(['tip', 'English test waived', 'At your filing date you will be ' + ageAtFile + ' and a permanent resident for ' + lprAtFile + ' years, so the English test is waived. You take the civics test in your language with an interpreter.']);
+    const whenFiling = canFileNow ? 'If you file today, you are ' : 'At your filing date you will be ';
+    const lprYears = canFileNow ? ' and have been a permanent resident for ' : ' and a permanent resident for ';
+    if (over65) {
+      notes.push(['tip', '65/20: simpler civics test', whenFiling + ageAtFile + lprYears + lprAtFile + ' years. The English test is waived, and you only study the 20 starred civics questions, in your own language.']);
+    } else if (noEnglish) {
+      notes.push(['tip', 'English test waived', whenFiling + ageAtFile + lprYears + lprAtFile + ' years, so the English test is waived. You take the civics test in your language with an interpreter.']);
     }
-    // Selective Service: anyone who was a permanent resident at any point between 18 and 26
+    // Selective Service: anyone born in 1960 or later who was a permanent resident at any
+    // point between 18 and 26. Men born from 30 March 1957 to 30 December 1959 are exempt,
+    // and older men are long past the ages USCIS asks about.
     const age26 = addYears(dob, 26);
-    if (lpr < age26 && age18 <= now) {
+    if (lpr < age26 && age18 <= now && dob >= parseDate('1960-01-01')) {
       notes.push(['warning', 'Selective Service (men)', 'You were a permanent resident at some point between ages 18 and 25. Men in that position must be registered. The Selective Service System registers almost all men born on or after 18 December 2000 automatically. Men born earlier had to register themselves. Check your status at ' + link('https://www.sss.gov/verify/', 'sss.gov') + '. If you had to register and did not, get advice before filing: USCIS may ask you to show it was not knowing and willful.']);
     }
     // Never two warnings in a row: the first one costs the reader most
@@ -295,7 +301,8 @@
 
     // Documents
     html += '<h3>Documents</h3>';
-    html += '<p><strong>Send with the application.</strong> USCIS can deny an application that is missing required initial evidence without first sending a request for evidence ' + link('https://www.uscis.gov/policy-manual/updates', '[PA-2026-05]') + '.</p><ul>';
+    html += '<p><strong>Use the new form.</strong> From 19 January 2027, USCIS rejects any N-400 older than the 01/30/26 edition ' + link('https://www.uscis.gov/n-400', '[USCIS: Form N-400]') + '. It asks new questions, such as every email address you have used in the past 10 years. The <a href="/naturalization/checklist">N-400 checklist</a> lists what to gather.</p>';
+    html += '<p><strong>Send with the application.</strong> USCIS can deny an application that is missing required initial evidence without first sending a request for evidence ' + link('https://www.uscis.gov/sites/default/files/document/policy-manual-updates/20260805-EvidentiaryStandards.pdf', '[PA-2026-05]') + '.</p><ul>';
     html += '<li>Copy of your green card, front and back <span class="pill pill-req">Required</span></li>';
     html += '<li>Fee payment, or Form I-912 with its evidence <span class="pill pill-req">Required</span></li>';
     if (path === '3') {
@@ -313,11 +320,11 @@
     html += '<li>A written explanation of any penalty or late payment <span class="pill pill-if">If you paid late or had a penalty</span> <a href="/naturalization/good-moral-character">See Taxes</a></li>';
     html += '<li>The support order and proof you have paid it, such as canceled checks, receipts, court or agency payment records, or wage garnishment records <span class="pill pill-if">If you pay child or spousal support, or have children who do not live with you</span></li>';
     html += '<li>A statement of why you did not register with Selective Service. USCIS also still lists a status information letter ' + link('https://www.uscis.gov/sites/default/files/document/forms/n-400instr.pdf', '[Form N-400 instructions, pages 24 and 25]') + ', but Selective Service stopped issuing it as of 30 June 2026 ' + link('https://www.sss.gov/faq/', '[Selective Service FAQ]') + ' <span class="pill pill-if">If you are a man who had to register and did not</span></li>';
-    html += '<li>A full English translation of every document not in English, with the translator\'s signed statement that it is complete and accurate and that they are competent to translate. Anyone fluent except you can translate ' + link('https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-103/subpart-A/section-103.2', '[8 CFR 103.2(b)(3)]') + ' <span class="pill pill-if">If any document is not in English</span></li>';
+    html += '<li>A full English translation of every document not in English, with the translator\'s signed statement that it is complete and accurate and that they are competent to translate. They must also give their printed name, the date and contact details ' + link('https://www.uscis.gov/sites/default/files/document/forms/n-400instr.pdf#page=4', '[Form N-400 instructions, page 4]') + ' <span class="pill pill-if">If any document is not in English</span></li>';
     html += '</ul>';
     html += '<p><strong>Bring to the interview:</strong> your appointment notice, green card, state-issued ID, every passport and travel document you have used since becoming a resident, and the originals of everything you sent in' + (path === '3' ? ', plus your spouse\'s proof of citizenship and the marriage evidence above' : '') + '.</p>';
     html += '<p>Upload only the documents that apply to you. The N-400 instructions list further evidence for other bases of eligibility not covered here: military service (INA 328 and 329), spouses of US citizens employed abroad (INA 319(b)), and VAWA self-petitioners.</p>';
-    html += '<p class="source">Source: ' + link('https://www.uscis.gov/n-400', 'Form N-400 instructions and Document Checklist (M-477)') + '.</p>';
+    html += '<p class="source">Source: ' + link('https://www.uscis.gov/n-400', 'USCIS: Form N-400, its instructions and checklist of required evidence') + '.</p>';
 
     render(html);
   }

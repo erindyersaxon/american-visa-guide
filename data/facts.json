@@ -1,0 +1,97 @@
+{
+  "fee.i130.online": {
+    "label": "I-130 online fee",
+    "amount": 625,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?form=i-130",
+    "checked": "2026-12-30"
+  },
+  "fee.i130.paper": {
+    "label": "I-130 paper fee",
+    "amount": 675,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?form=i-130",
+    "checked": "2026-12-30"
+  },
+  "fee.nvc.visa": {
+    "label": "NVC visa fee",
+    "amount": 325,
+    "currency": "USD",
+    "source": "https://www.ecfr.gov/current/title-22/section-22.1",
+    "checked": "2026-12-30"
+  },
+  "fee.nvc.support": {
+    "label": "Affidavit of Support fee",
+    "amount": 120,
+    "currency": "USD",
+    "source": "https://www.ecfr.gov/current/title-22/section-22.1",
+    "checked": "2026-12-30"
+  },
+  "fee.uscis.immigrant": {
+    "label": "USCIS Immigrant Fee",
+    "amount": 235,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?topic_id=97241",
+    "checked": "2026-12-30"
+  },
+  "fee.london.total": {
+    "label": "total through London",
+    "sum": [
+      "fee.nvc.visa",
+      "fee.nvc.support",
+      "fee.uscis.immigrant"
+    ]
+  },
+  "fee.n400.online": {
+    "label": "N-400 online fee",
+    "amount": 710,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?form=n-400",
+    "checked": "2026-12-30"
+  },
+  "fee.n400.paper": {
+    "label": "N-400 paper fee",
+    "amount": 760,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?form=n-400",
+    "checked": "2026-12-30"
+  },
+  "fee.n400.reduced": {
+    "label": "N-400 reduced fee",
+    "amount": 380,
+    "currency": "USD",
+    "source": "https://www.uscis.gov/g-1055?form=n-400",
+    "checked": "2026-12-30"
+  },
+  "fee.acro": {
+    "label": "ACRO certificate fee",
+    "amount": 70,
+    "currency": "GBP",
+    "source": "https://www.acro.police.uk/s/acro-services/police-certificates",
+    "checked": "2026-12-30"
+  },
+  "fee.medical.45plus": {
+    "label": "medical fee at 45 and over",
+    "amount": 400,
+    "currency": "GBP",
+    "source": "https://visamedicals.co.uk/united-states/",
+    "checked": "2026-12-30",
+    "effective": "2025-12-01"
+  },
+  "fee.medical.25to44": {
+    "label": "medical fee at 25 to 44",
+    "amount": 430,
+    "currency": "GBP",
+    "source": "https://visamedicals.co.uk/united-states/",
+    "checked": "2026-12-30",
+    "effective": "2025-12-01"
+  },
+  "fee.medical.18to24": {
+    "label": "medical fee at 18 to 24",
+    "amount": 450,
+    "currency": "GBP",
+    "source": "https://visamedicals.co.uk/united-states/",
+    "checked": "2026-12-30",
+    "effective": "2025-12-01"
+  }
+}

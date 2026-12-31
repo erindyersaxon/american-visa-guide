@@ -129,7 +129,9 @@ const SELF_REF = /\bthis (page|guide|section|tool|checklist|article) (covers|exp
 function copyBreak(p) {
   const main = p.main.replace(/<script[\s\S]*?<\/script>|<template[\s\S]*?<\/template>|<style[\s\S]*?<\/style>/g, '')
     .replace(/<div class="template-block"[\s\S]*?<\/div>|<blockquote\b[\s\S]*?<\/blockquote>|<div class="email-mock"[\s\S]*?<\/p>\s*<\/div>|<pre\b[^>]*data-template[\s\S]*?<\/pre>/g, '')
-    .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '');
+    .replace(/<details\b[^>]*(?:class="page-history|id="template-[a-z]+")[\s\S]*?<\/details>/g, '')
+    // A shared-fact mark holds a figure inside a word such as "($675", so it adds no space.
+    .replace(/<(span|time) data-(?:fact(?:-review)?|member)="[^"]*"[^>]*>([^<]*)<\/\1>/g, '$2');
   for (const m of main.matchAll(/<p\b([^>]*)>([\s\S]*?)<\/p>/g)) {
     if (/id="page-history"/.test(m[1])) continue;
     const t = plain(m[2]);
@@ -172,6 +174,13 @@ function unlabelledCell(p) {
 }
 holdsRule('(i) tables on stage pages stack on a phone: every cell has a data-label', content,
   unlabelledCell, []);
+test('(i) fee tables have two columns, because they do not stack on a phone', () => {
+  for (const p of content) {
+    for (const t of p.main.match(/<table[^>]*\bfee-table\b[\s\S]*?<\/thead>/g) || []) {
+      assert.equal((t.match(/<th\b/g) || []).length, 2, p.url || p.file || t.slice(0, 120));
+    }
+  }
+});
 test('(i) the N-400 calculator labels its table cells', () => {
   const js = fs.readFileSync(path.join(PUB, 'js', 'n400-calculator.js'), 'utf8');
   assert.match(js, /data-label="What it is for"/);

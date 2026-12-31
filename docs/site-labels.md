@@ -13,6 +13,8 @@ One name per section, used the same way in the top nav (`public/js/nav.js`), bre
 | Checklists, worksheets, templates | **Tools** | `/tools` | Checklists & Tools, Checklists and tools, Checklists & Templates |
 | The spreadsheet for the whole journey | **Master workbook** | `/tools/workbook` | Moving to the USA Workbook (Nikki's original, named only when thanking her) |
 | The tax and FBAR spreadsheet | **Tax and FBAR planner** | `/tools/tax-planner` | Tax workbook, tax calculator |
+| Household size and joint sponsor tool | **I-864 household calculator** | `/tools/i864-household` | Household decision tree, household tool |
+| Document folder page | **Interview binder checklist** | `/tools/checklist-binder` | Binder layout |
 | After landing | **Life in the USA** | `/life` | Life in the US |
 | Citizenship | **Naturalization** | `/naturalization` | Citizenship guide |
 | Call to action | **Submit your timeline** | Fillout form | Submit Timeline |
