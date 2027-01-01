@@ -74,3 +74,30 @@ export function normalizeFields(row) {
 
 // Escape LIKE wildcards, so "sam_1" can't match "samx1".
 export const escapeLike = value => String(value).replace(/[\\%_]/g, '\\$&')
+
+// The form fields each CHECK constraint on form_responses compares. When a
+// write breaks one (usually a typo, like an interview date before the
+// interview letter), the webhook drops those fields and saves the rest of the
+// submission, so the member's other answers aren't lost.
+export const CONSTRAINT_FIELDS = {
+  form_responses_i130_escalation_is_array: ['i130_escalation'],
+  entry_location_not_json_array: ['entry_location'],
+  form_responses_i130_interview_before_approval: ['i130_interview_date', 'i130_approval'],
+  form_responses_i130_interview_date_needs_yes: ['i130_interview_date', 'i130_interview'],
+  form_responses_il_after_dq: ['interview_letter', 'dq_date'],
+  form_responses_interview_after_il: ['interview', 'interview_letter'],
+  form_responses_interview_change_type_valid: ['interview_change_type'],
+  form_responses_new_interview_after_interview: ['new_interview_at', 'interview'],
+  form_responses_passport_after_interview: ['passport_in_hand', 'interview'],
+}
+
+// Reads a PostgREST error body. For a broken CHECK constraint (code 23514)
+// returns the fields of that constraint this submission sent, else [].
+export function fieldsToDrop(errorText, payload) {
+  let err
+  try { err = JSON.parse(errorText) } catch { return [] }
+  if (err?.code !== '23514') return []
+  const name = /check constraint "([^"]+)"/.exec(err.message || '')?.[1]
+  const fields = CONSTRAINT_FIELDS[name] || []
+  return fields.filter(f => payload[f] !== undefined && payload[f] !== null)
+}

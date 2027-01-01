@@ -1,4 +1,27 @@
-import { escapeLike, normalizeFields, dropFutureMilestones, flattenListAnswers } from './_lib/submit-fields.js'
+import { escapeLike, normalizeFields, dropFutureMilestones, flattenListAnswers, fieldsToDrop, CONSTRAINT_FIELDS } from './_lib/submit-fields.js'
+
+// Writes the row. If a CHECK constraint rejects it, drops the fields that
+// constraint compares and tries again, so a typo in one date doesn't lose the
+// whole submission. Every retry clears one constraint, so one try per
+// constraint plus a last one is always enough. Returns { ok, dropped, error }.
+const MAX_WRITES = Object.keys(CONSTRAINT_FIELDS).length + 1
+
+async function writeRow(url, method, headers, payload) {
+  const body = { ...payload }
+  const dropped = []
+  for (let attempt = 0; attempt < MAX_WRITES; attempt++) {
+    const res = await fetch(url, { method, headers: { ...headers, 'Prefer': 'return=minimal' }, body: JSON.stringify(body) })
+    if (res.ok) {
+      if (dropped.length) console.warn(`submit: saved without ${dropped.join(', ')} (failed a date or format check)`)
+      return { ok: true, dropped }
+    }
+    const error = await res.text()
+    const fields = fieldsToDrop(error, body)
+    if (!fields.length) return { ok: false, dropped, error }
+    for (const f of fields) { delete body[f]; dropped.push(f) }
+  }
+  return { ok: false, dropped, error: 'Too many rejected fields' }
+}
 import { hasValidSecret } from './_lib/submit-auth.js'
 
 export default async function handler(req, res) {
@@ -62,47 +85,17 @@ export default async function handler(req, res) {
         Object.entries(cleaned).filter(([_, v]) => v !== null && v !== undefined)
       )
       updatePayload.submitted_at = new Date().toISOString()
-      const updateRes = await fetch(
-        `${supabaseUrl}/rest/v1/form_responses?id=eq.${existingId}`,
-        {
-          method: 'PATCH',
-          headers: { ...baseHeaders, 'Prefer': 'return=minimal' },
-          body: JSON.stringify(updatePayload)
-        }
-      )
-      if (!updateRes.ok) {
-        const error = await updateRes.text()
-        return res.status(500).json({ error })
-      }
-      return res.status(200).json({ success: true, action: 'updated' })
+      const result = await writeRow(`${supabaseUrl}/rest/v1/form_responses?id=eq.${existingId}`, 'PATCH', baseHeaders, updatePayload)
+      if (!result.ok) return res.status(500).json({ error: result.error })
+      return res.status(200).json({ success: true, action: 'updated', dropped: result.dropped })
     } else {
-      const insertRes = await fetch(
-        `${supabaseUrl}/rest/v1/form_responses`,
-        {
-          method: 'POST',
-          headers: { ...baseHeaders, 'Prefer': 'return=minimal' },
-          body: JSON.stringify(cleaned)
-        }
-      )
-      if (!insertRes.ok) {
-        const error = await insertRes.text()
-        return res.status(500).json({ error })
-      }
-      return res.status(200).json({ success: true, action: 'inserted' })
+      const result = await writeRow(`${supabaseUrl}/rest/v1/form_responses`, 'POST', baseHeaders, cleaned)
+      if (!result.ok) return res.status(500).json({ error: result.error })
+      return res.status(200).json({ success: true, action: 'inserted', dropped: result.dropped })
     }
   } else {
-    const insertRes = await fetch(
-      `${supabaseUrl}/rest/v1/form_responses`,
-      {
-        method: 'POST',
-        headers: { ...baseHeaders, 'Prefer': 'return=minimal' },
-        body: JSON.stringify(cleaned)
-      }
-    )
-    if (!insertRes.ok) {
-      const error = await insertRes.text()
-      return res.status(500).json({ error })
-    }
-    return res.status(200).json({ success: true, action: 'inserted' })
+    const result = await writeRow(`${supabaseUrl}/rest/v1/form_responses`, 'POST', baseHeaders, cleaned)
+    if (!result.ok) return res.status(500).json({ error: result.error })
+    return res.status(200).json({ success: true, action: 'inserted', dropped: result.dropped })
   }
 }
