@@ -156,6 +156,15 @@ export function metadataChanges(current, next) {
     .map(k => ({ field: k, from: before[k], to: next[k] }))
 }
 
+// Record the newest version in metadata.json's text, without reformatting the rest.
+// The citation year comes from the published date, so the two change together.
+export function recordVersion(text, { doi, published }) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(published || '')) throw new Error(`${doi} has no published date (YYYY-MM-DD)`)
+  return text
+    .replace(/"doi":\s*(null|"[^"]*")/, `"doi": "${doi}"`)
+    .replace(/"published":\s*(null|"[^"]*")/, `"published": "${published}"`)
+}
+
 // --- The whole release ------------------------------------------------------------
 
 // files: [{ name, bytes }]. Returns { draft, published, latest }.
