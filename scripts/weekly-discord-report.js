@@ -81,8 +81,15 @@ const mention = (row) => `@${row.username_raw || 'unknown'}`
 const OFF_LIST = /^off-list-\d+$/i
 // An unanswered record stays in the report, and reviewList() flags its username.
 // Before posting, Erin confirms the member is in the London Discord.
-const optedOut = (row) => /^no\b/i.test(String(row.discord_list || '').trim()) ||
-  OFF_LIST.test(String(row.username_raw || '').trim())
+const saidNo = (row) => /^no\b/i.test(String(row.discord_list || '').trim())
+const nameKey = (row) => String(row.username_raw || '').trim().toLowerCase()
+
+// The rows the report may use. A No covers every row with that username, even
+// one that says Yes. Rows with no username are judged one by one.
+const withoutOptOuts = (rows) => {
+  const no = new Set(rows.filter(saidNo).map(nameKey).filter(Boolean))
+  return rows.filter(r => !saidNo(r) && !no.has(nameKey(r)) && !OFF_LIST.test(nameKey(r)))
+}
 
 // Rows whose `field` falls in the window, sorted by date then username, one
 // entry per username (a member can have duplicate rows).
@@ -163,7 +170,7 @@ const buildReport = (rows, runDate) => {
   const { upcoming, previous } = reportWindows(runDate)
   // Apply opt-outs before combining rows for the same case, so dates from an
   // opted-out report cannot be copied into another member's report.
-  const london = onePerCase(rows.filter(r => !optedOut(r)))
+  const london = onePerCase(withoutOptOuts(rows))
     .filter(r => r.embassy === EMBASSY)
     .map(r => ({ ...r, next_interview: nextInterview(r) }))
 

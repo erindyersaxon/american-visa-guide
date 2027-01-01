@@ -56,6 +56,25 @@ test('case deduplication cannot copy dates from an opted-out reporter to an elig
   assert.doesNotMatch(messages[0], /@sample-no/);
 });
 
+test('a No covers every row with that username, whatever the other rows say', () => {
+  const row = (username_raw, discord_list, extra) => ({ username_raw, discord_list, embassy: 'London, United Kingdom', ...extra });
+  const { messages, counts, unanswered } = buildReport([
+    row('sample-a', 'No, leave me off', { submitted_at: '2026-12-31' }),
+    row('sample-a', 'Yes, include me', { submitted_at: '2026-12-01', medical: '2027-01-05' }),
+    row('sample-b', null, { submitted_at: '2026-12-01', interview: '2027-01-06' }),
+    row(' Sample-B ', 'No, leave me off', { submitted_at: '2026-12-31', dq_date: '2027-01-01' }),
+    row('sample-c', 'Yes, include me', { medical: '2027-01-05' }),
+    // Rows with no username are different people, so one No must not cover the rest.
+    row(null, 'No, leave me off', { flight: '2027-01-06' }),
+    row(null, null, { flight: '2027-01-07' }),
+  ], new Date('2027-01-02T00:00:00Z'));
+
+  assert.doesNotMatch(messages.join(''), /sample-[ab]/i);
+  assert.match(messages[0], /@sample-c/);
+  assert.deepEqual(counts, { interviews: 0, medicals: 1, flights: 1, i130s: 0, dqs: 0 });
+  assert.ok(!unanswered.some(u => /sample/i.test(u.username)));
+});
+
 // The private review list: unanswered members whose usernames are in the report.
 const LONDON = 'London, United Kingdom';
 const RUN_DATE = new Date('2027-01-02T00:00:00Z');
