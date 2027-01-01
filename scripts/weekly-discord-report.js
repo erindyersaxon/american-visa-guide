@@ -6,6 +6,8 @@
 //   2. I-130 approvals and DQs for the week that is ending (Mon-Sun, i.e. the
 //      Monday before the Saturday through the Sunday after it).
 // They are separate because Discord caps a message at 2,000 characters.
+// Before them it prints a private review block: the usernames in the messages
+// whose owners have not said Yes to the weekly list. Never post that block.
 //
 // Usage:
 //   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/weekly-discord-report.js
@@ -77,8 +79,8 @@ const mention = (row) => `@${row.username_raw || 'unknown'}`
 // A member who asks to be left off keeps their timeline: replace username_raw
 // with off-list-<row id>. The statistics still count the row; this report skips it.
 const OFF_LIST = /^off-list-\d+$/i
-// An unanswered record stays available for Erin's review. Before posting,
-// include its username only when Erin knows the member is in the London Discord.
+// An unanswered record stays in the report, and reviewList() flags its username.
+// Before posting, Erin confirms the member is in the London Discord.
 const optedOut = (row) => /^no\b/i.test(String(row.discord_list || '').trim()) ||
   OFF_LIST.test(String(row.username_raw || '').trim())
 
@@ -128,6 +130,34 @@ const byName = (entries) => entries.length
 const nextInterview = (r) => r.interview_change_type
   ? (r.new_interview_at ? String(r.new_interview_at).slice(0, 10) : null)
   : r.interview
+
+// Usernames in the messages whose owners have not said Yes, with the messages
+// (1 or 2) each is in. Consent is looked up by the username shown, in the rows as
+// submitted: onePerCase() fills blanks from the other reporter's row, so a merged
+// row can carry someone else's Yes.
+const reviewList = (rows, entriesByMessage) => {
+  const saidYes = new Set(rows
+    .filter(r => r.username_raw && /^yes\b/i.test(String(r.discord_list || '').trim()))
+    .map(mention))
+  const found = new Map()
+  entriesByMessage.forEach((entries, i) => {
+    for (const { who } of entries) {
+      if (!saidYes.has(who)) found.set(who, (found.get(who) || new Set()).add(i + 1))
+    }
+  })
+  return [...found]
+    .map(([who, messages]) => ({ username: who.slice(1), messages: [...messages] }))
+    .sort((a, b) => a.username.localeCompare(b.username))
+}
+
+// No @ before the names, so a pasted line can't mention anyone.
+const formatReview = (unanswered) => [
+  `===== PRIVATE REVIEW, DO NOT POST (${unanswered.length} unanswered) =====`,
+  ...(unanswered.length
+    ? ['No Yes on record for these usernames. Before posting, remove any you cannot confirm is in the London Discord.',
+      ...unanswered.map(u => `${u.username} (${u.messages.length > 1 ? 'messages' : 'message'} ${u.messages.join(' and ')})`)]
+    : ['Nobody to check.']),
+].join('\n')
 
 const buildReport = (rows, runDate) => {
   const { upcoming, previous } = reportWindows(runDate)
@@ -182,6 +212,7 @@ const buildReport = (rows, runDate) => {
     counts: { interviews: interviews.length, medicals: medicals.length,
       flights: flights.length, i130s: i130s.length, dqs: dqs.length },
     messages: [thisWeek, lastWeek],
+    unanswered: reviewList(rows, [[...interviews, ...medicals, ...flights], [...i130s, ...dqs]]),
   }
 }
 
@@ -219,6 +250,8 @@ const main = async () => {
   const rows = args.json ? JSON.parse(fs.readFileSync(args.json, 'utf8')) : await fetchRows()
   const report = buildReport(rows, runDate)
 
+  // First, so it can't trail a message that is copied to the end of the output.
+  console.log(`${formatReview(report.unanswered)}\n`)
   report.messages.forEach((m, i) => {
     console.log(`===== MESSAGE ${i + 1} of ${report.messages.length} (${m.length} chars) =====`)
     console.log(m)
