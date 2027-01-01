@@ -1,50 +1,50 @@
 {
-  "lastRun": "2026-12-31T14:49:48.587Z",
+  "lastRun": "2027-01-01T15:16:02.350Z",
   "sources": {
     "embassy-london": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 10,
       "queued": 0
     },
     "fr-state": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 20,
       "queued": 0
     },
     "fr-uscis": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 20,
       "queued": 0
     },
     "uscis-news": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 250,
       "queued": 0
     },
     "state-press": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 10,
       "queued": 0
     },
     "gnews-embassy": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 0,
       "queued": 0
     },
     "gnews-family": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
-      "fetched": 68,
-      "queued": 0
-    },
-    "docket-clinic-sdny": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
-      "fetched": 30,
+      "lastOk": "2027-01-01T15:16:02.350Z",
+      "fetched": 67,
       "queued": 1
     },
-    "docket-clinic-ca2": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+    "docket-clinic-sdny": {
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 30,
-      "queued": 3
+      "queued": 0
+    },
+    "docket-clinic-ca2": {
+      "lastOk": "2027-01-01T15:16:02.350Z",
+      "fetched": 30,
+      "queued": 0
     },
     "docket-medani": {
       "lastOk": "2026-11-15T19:52:37.554Z",
@@ -52,19 +52,19 @@
       "queued": 6
     },
     "cl-rulings": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 20,
       "queued": 0
     },
     "docket-ny-dhs-sdny": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 30,
       "queued": 0
     },
     "docket-ombudsman-dcd": {
-      "lastOk": "2026-12-31T14:49:48.587Z",
+      "lastOk": "2027-01-01T15:16:02.350Z",
       "fetched": 30,
-      "queued": 1
+      "queued": 0
     }
   },
   "items": [
@@ -165,6 +165,22 @@
       ],
       "score": 3,
       "foundAt": "2026-12-31T14:49:48.587Z"
+    },
+    {
+      "id": "91964348f7",
+      "status": "pending",
+      "source": "gnews-family",
+      "sourceName": "EV Powered",
+      "type": "press",
+      "date": "2026-12-30",
+      "title": "7 best EV charging software for UK Public Charge Point Regulations compliance",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE13XzkwZndqRndDYmZQWDFfQUliODQ5VlVpUjlMc05wOVJZZm44T1N2eTF2dXdwYjItS1BXRWVrZUdjRUtZQTBLckFLblFYUzdlLUNkSFhURHk0YmExQkQ4U2ZCZnVaWTVxRTNDdzlJc3hqM01zZVItRWM4d0U?oc=5",
+      "summary": "7 best EV charging software for UK Public Charge Point Regulations compliance EV Powered",
+      "matched": [
+        "public charge"
+      ],
+      "score": 3,
+      "foundAt": "2027-01-01T15:16:02.350Z"
     },
     {
       "id": "341d677b41",
