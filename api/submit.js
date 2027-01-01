@@ -1,12 +1,15 @@
-import { escapeLike, normalizeFields, dropFutureMilestones, flattenListAnswers, fieldsToDrop } from './_lib/submit-fields.js'
+import { escapeLike, normalizeFields, dropFutureMilestones, flattenListAnswers, fieldsToDrop, CONSTRAINT_FIELDS } from './_lib/submit-fields.js'
 
 // Writes the row. If a CHECK constraint rejects it, drops the fields that
 // constraint compares and tries again, so a typo in one date doesn't lose the
-// whole submission. Returns { ok, dropped, error }.
+// whole submission. Every retry clears one constraint, so one try per
+// constraint plus a last one is always enough. Returns { ok, dropped, error }.
+const MAX_WRITES = Object.keys(CONSTRAINT_FIELDS).length + 1
+
 async function writeRow(url, method, headers, payload) {
   const body = { ...payload }
   const dropped = []
-  for (let attempt = 0; attempt < 4; attempt++) {
+  for (let attempt = 0; attempt < MAX_WRITES; attempt++) {
     const res = await fetch(url, { method, headers: { ...headers, 'Prefer': 'return=minimal' }, body: JSON.stringify(body) })
     if (res.ok) {
       if (dropped.length) console.warn(`submit: saved without ${dropped.join(', ')} (failed a date or format check)`)
