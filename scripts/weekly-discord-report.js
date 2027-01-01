@@ -18,6 +18,7 @@
 // history and out of the repo.
 
 const fs = require('fs')
+const { onePerCase } = require('../api/_lib/phases.js')
 
 const EMBASSY = 'London, United Kingdom'
 const FILLOUT_URL = 'https://forms.fillout.com/t/dTRqnkx9uxus'
@@ -73,15 +74,19 @@ const inWindow = (value, w) => {
 // case-insensitive, so the lower-cased form is still the right handle.
 const mention = (row) => `@${row.username_raw || 'unknown'}`
 
-// Rows whose `field` falls in the window, sorted by date then username, one
-// entry per username (a member can have duplicate rows).
 // A member who asks to be left off keeps their timeline: replace username_raw
 // with off-list-<row id>. The statistics still count the row; this report skips it.
 const OFF_LIST = /^off-list-\d+$/i
+// An unanswered record stays available for Erin's review. Before posting,
+// include its username only when Erin knows the member is in the London Discord.
+const optedOut = (row) => /^no\b/i.test(String(row.discord_list || '').trim()) ||
+  OFF_LIST.test(String(row.username_raw || '').trim())
+
+// Rows whose `field` falls in the window, sorted by date then username, one
+// entry per username (a member can have duplicate rows).
 const pick = (rows, field, w) => {
   const seen = new Set()
   return rows
-    .filter(r => !OFF_LIST.test(String(r.username_raw || '').trim()))
     .filter(r => inWindow(r[field], w))
     .map(r => ({ date: String(r[field]).slice(0, 10), who: mention(r) }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.who.localeCompare(b.who))
@@ -126,7 +131,9 @@ const nextInterview = (r) => r.interview_change_type
 
 const buildReport = (rows, runDate) => {
   const { upcoming, previous } = reportWindows(runDate)
-  const london = rows
+  // Apply opt-outs before combining rows for the same case, so dates from an
+  // opted-out report cannot be copied into another member's report.
+  const london = onePerCase(rows.filter(r => !optedOut(r)))
     .filter(r => r.embassy === EMBASSY)
     .map(r => ({ ...r, next_interview: nextInterview(r) }))
 
@@ -187,7 +194,7 @@ const fetchRows = async () => {
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`)
 
   const select = 'username_raw,case_id,submitted_at,embassy,interview,interview_change_type,new_interview_at,' +
-    'medical,flight,i130_approval,dq_date'
+    'medical,flight,i130_approval,dq_date,discord_list'
   const res = await fetch(
     `${url}/rest/v1/form_responses?embassy=eq.${encodeURIComponent(EMBASSY)}&select=${select}`,
     { headers: { apikey: key, Authorization: `Bearer ${key}` } }
@@ -210,9 +217,7 @@ const main = async () => {
   const args = parseArgs(process.argv.slice(2))
   const runDate = args.date ? parseDate(args.date) : parseDate(iso(new Date()))
   const rows = args.json ? JSON.parse(fs.readFileSync(args.json, 'utf8')) : await fetchRows()
-  // A case two people reported is listed once, as on the site.
-  const { onePerCase } = await import('../api/_lib/phases.js')
-  const report = buildReport(onePerCase(rows), runDate)
+  const report = buildReport(rows, runDate)
 
   report.messages.forEach((m, i) => {
     console.log(`===== MESSAGE ${i + 1} of ${report.messages.length} (${m.length} chars) =====`)
