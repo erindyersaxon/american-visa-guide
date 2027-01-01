@@ -440,7 +440,11 @@
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.171.0.pdf"
         },
         {
-          "label": "CLINIC v. Rubio docket (exhibits 165-9, 165-12 and 165-13 not yet posted)",
+          "label": "State Department declaration (ECF 165-13)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.13.pdf"
+        },
+        {
+          "label": "CLINIC v. Rubio docket (exhibits 165-9 and 165-12 not yet posted)",
           "url": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
         }
       ]
@@ -1004,6 +1008,10 @@
       "note": "No public notice says the CIS Ombudsman has resumed full case assistance, so use a congressional inquiry instead: see [escalating a delayed I-130](/guide/delayed-i130). The lawsuit over its shutdown is still in settlement talks.",
       "sources": [
         {
+          "label": "Joint status report (ECF 92, 30 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.92.0.pdf"
+        },
+        {
           "label": "Joint status report (ECF 87, 31 July 2026)",
           "url": "https://storage.courtlistener.com/recap/gov.uscourts.dcd.279883/gov.uscourts.dcd.279883.87.0.pdf"
         },
@@ -1019,7 +1027,7 @@
         },
         {
           "label": "The latest report",
-          "text": "On 30 November 2026 the parties reported the talks are \"productive\" and said they will report again by 30 December 2026 (ECF 90)."
+          "text": "On 30 December 2026 the parties again called the talks \"productive\" and proposed to report again by 29 January 2027 (ECF 92)."
         }
       ]
     },
