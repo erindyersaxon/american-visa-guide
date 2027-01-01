@@ -6,7 +6,7 @@
 //   npm run zenodo                   upload and leave a draft to review on Zenodo
 //   npm run zenodo -- --publish      upload and publish (cannot be undone)
 //   npm run zenodo -- --sync         after publishing on the Zenodo website:
-//                                    record the new version DOI in metadata.json
+//                                    record its DOI and published date in metadata.json
 //
 // Options:
 //   --dir dist/zenodo/avg-data-2026.12.31   which export (default: the newest)
@@ -20,7 +20,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { client, release, mergeMetadata, metadataChanges, HOSTS } from './zenodo.mjs'
+import { client, release, mergeMetadata, metadataChanges, recordVersion, HOSTS } from './zenodo.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const META_PATH = path.join(ROOT, 'scripts/fair/metadata.json')
@@ -58,10 +58,10 @@ function exportFiles(dir) {
   return [{ name: path.basename(zip), bytes: fs.readFileSync(zip) }]
 }
 
-// Record the newest version DOI without reformatting the rest of the file.
-function writeVersionDoi(doi) {
+// Record the newest version's DOI and published date in metadata.json.
+function writeVersion(version) {
   const text = fs.readFileSync(META_PATH, 'utf8')
-  const next = text.replace(/"doi":\s*(null|"[^"]*")/, `"doi": "${doi}"`)
+  const next = recordVersion(text, version)
   fs.writeFileSync(META_PATH, next)
   return next !== text
 }
@@ -84,10 +84,10 @@ async function main() {
   if (opts.sync) {
     const latest = await api.latest(conceptId)
     if (opts.sandbox) { console.log(`Latest sandbox version: ${latest.doi}`); return }
-    const changed = writeVersionDoi(latest.doi)
+    const changed = writeVersion({ doi: latest.doi, published: latest.metadata.publication_date })
     console.log(changed
-      ? `metadata.json: doi is now ${latest.doi} (version ${latest.metadata.version ?? 'unnamed'}). Commit it.`
-      : `metadata.json already has the latest version DOI, ${latest.doi}.`)
+      ? `metadata.json: doi is now ${latest.doi} (version ${latest.metadata.version ?? 'unnamed'}), published ${latest.metadata.publication_date}. Run npm run build:fair, then commit.`
+      : `metadata.json already has the latest version, ${latest.doi}, published ${latest.metadata.publication_date}.`)
     return
   }
 
@@ -122,8 +122,8 @@ async function main() {
     return
   }
   if (!opts.sandbox) {
-    writeVersionDoi(published.doi)
-    console.log(`metadata.json: doi is now ${published.doi}. Commit it.`)
+    writeVersion({ doi: published.doi, published: generated.publication_date })
+    console.log(`metadata.json: doi is now ${published.doi}, published ${generated.publication_date}. Run npm run build:fair, then commit.`)
   }
   console.log(`Live: ${published.links?.html || published.doi_url || published.doi}`)
 }

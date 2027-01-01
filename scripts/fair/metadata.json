@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi (latest version) and concept_doi (all versions), then run: npm run build:fair. Each official_sources entry has updated: the date its file in data/official-stats was last refreshed from the source. Change it whenever you refresh the file.",
+  "_comment": "Single source of citation metadata for the site and the Zenodo deposit. After Zenodo mints a DOI, set doi and published (the latest version and its publication date) and concept_doi (all versions), then run: npm run build:fair. Each official_sources entry has updated: the date its file in data/official-stats was last refreshed from the source. Change it whenever you refresh the file.",
   "title": "US Embassy London family immigrant visa timelines: community statistics and official figures",
   "short_title": "American Visa Guide data",
   "description": "Aggregate statistics from timelines that families processing US family immigrant visas (CR1, IR1 and related classes) through the US Embassy London report to American Visa Guide, published with official USCIS, State Department and Department of Homeland Security figures for comparison. Member statistics cover NVC processing, interview letter (IL) drops, interview outcomes and passport return. Individual timelines are not included.",
@@ -17,6 +17,7 @@
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
   "doi": "10.5281/zenodo.25795295",
+  "published": "2026-12-30",
   "concept_doi": "10.5281/zenodo.24757256",
   "imported_records": { "count": 148, "london_total": 309, "together": 144, "loaded": "2026-05-13", "as_of": "2026-12-21" },
   "keywords": [
