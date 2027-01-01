@@ -6,6 +6,8 @@
 //   2. I-130 approvals and DQs for the week that is ending (Mon-Sun, i.e. the
 //      Monday before the Saturday through the Sunday after it).
 // They are separate because Discord caps a message at 2,000 characters.
+// Before them it prints a private review block: the usernames in the messages
+// whose owners have not said Yes to the weekly list. Never post that block.
 //
 // Usage:
 //   SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/weekly-discord-report.js
@@ -18,6 +20,7 @@
 // history and out of the repo.
 
 const fs = require('fs')
+const { onePerCase } = require('../api/_lib/phases.js')
 
 const EMBASSY = 'London, United Kingdom'
 const FILLOUT_URL = 'https://forms.fillout.com/t/dTRqnkx9uxus'
@@ -73,15 +76,19 @@ const inWindow = (value, w) => {
 // case-insensitive, so the lower-cased form is still the right handle.
 const mention = (row) => `@${row.username_raw || 'unknown'}`
 
-// Rows whose `field` falls in the window, sorted by date then username, one
-// entry per username (a member can have duplicate rows).
 // A member who asks to be left off keeps their timeline: replace username_raw
 // with off-list-<row id>. The statistics still count the row; this report skips it.
 const OFF_LIST = /^off-list-\d+$/i
+// An unanswered record stays in the report, and reviewList() flags its username.
+// Before posting, Erin confirms the member is in the London Discord.
+const optedOut = (row) => /^no\b/i.test(String(row.discord_list || '').trim()) ||
+  OFF_LIST.test(String(row.username_raw || '').trim())
+
+// Rows whose `field` falls in the window, sorted by date then username, one
+// entry per username (a member can have duplicate rows).
 const pick = (rows, field, w) => {
   const seen = new Set()
   return rows
-    .filter(r => !OFF_LIST.test(String(r.username_raw || '').trim()))
     .filter(r => inWindow(r[field], w))
     .map(r => ({ date: String(r[field]).slice(0, 10), who: mention(r) }))
     .sort((a, b) => a.date.localeCompare(b.date) || a.who.localeCompare(b.who))
@@ -124,9 +131,39 @@ const nextInterview = (r) => r.interview_change_type
   ? (r.new_interview_at ? String(r.new_interview_at).slice(0, 10) : null)
   : r.interview
 
+// Usernames in the messages whose owners have not said Yes, with the messages
+// (1 or 2) each is in. Consent is looked up by the username shown, in the rows as
+// submitted: onePerCase() fills blanks from the other reporter's row, so a merged
+// row can carry someone else's Yes.
+const reviewList = (rows, entriesByMessage) => {
+  const saidYes = new Set(rows
+    .filter(r => r.username_raw && /^yes\b/i.test(String(r.discord_list || '').trim()))
+    .map(mention))
+  const found = new Map()
+  entriesByMessage.forEach((entries, i) => {
+    for (const { who } of entries) {
+      if (!saidYes.has(who)) found.set(who, (found.get(who) || new Set()).add(i + 1))
+    }
+  })
+  return [...found]
+    .map(([who, messages]) => ({ username: who.slice(1), messages: [...messages] }))
+    .sort((a, b) => a.username.localeCompare(b.username))
+}
+
+// No @ before the names, so a pasted line can't mention anyone.
+const formatReview = (unanswered) => [
+  `===== PRIVATE REVIEW, DO NOT POST (${unanswered.length} unanswered) =====`,
+  ...(unanswered.length
+    ? ['No Yes on record for these usernames. Before posting, remove any you cannot confirm is in the London Discord.',
+      ...unanswered.map(u => `${u.username} (${u.messages.length > 1 ? 'messages' : 'message'} ${u.messages.join(' and ')})`)]
+    : ['Nobody to check.']),
+].join('\n')
+
 const buildReport = (rows, runDate) => {
   const { upcoming, previous } = reportWindows(runDate)
-  const london = rows
+  // Apply opt-outs before combining rows for the same case, so dates from an
+  // opted-out report cannot be copied into another member's report.
+  const london = onePerCase(rows.filter(r => !optedOut(r)))
     .filter(r => r.embassy === EMBASSY)
     .map(r => ({ ...r, next_interview: nextInterview(r) }))
 
@@ -175,6 +212,7 @@ const buildReport = (rows, runDate) => {
     counts: { interviews: interviews.length, medicals: medicals.length,
       flights: flights.length, i130s: i130s.length, dqs: dqs.length },
     messages: [thisWeek, lastWeek],
+    unanswered: reviewList(rows, [[...interviews, ...medicals, ...flights], [...i130s, ...dqs]]),
   }
 }
 
@@ -187,7 +225,7 @@ const fetchRows = async () => {
   if (missing.length) throw new Error(`Missing environment variables: ${missing.join(', ')}`)
 
   const select = 'username_raw,case_id,submitted_at,embassy,interview,interview_change_type,new_interview_at,' +
-    'medical,flight,i130_approval,dq_date'
+    'medical,flight,i130_approval,dq_date,discord_list'
   const res = await fetch(
     `${url}/rest/v1/form_responses?embassy=eq.${encodeURIComponent(EMBASSY)}&select=${select}`,
     { headers: { apikey: key, Authorization: `Bearer ${key}` } }
@@ -210,10 +248,10 @@ const main = async () => {
   const args = parseArgs(process.argv.slice(2))
   const runDate = args.date ? parseDate(args.date) : parseDate(iso(new Date()))
   const rows = args.json ? JSON.parse(fs.readFileSync(args.json, 'utf8')) : await fetchRows()
-  // A case two people reported is listed once, as on the site.
-  const { onePerCase } = await import('../api/_lib/phases.js')
-  const report = buildReport(onePerCase(rows), runDate)
+  const report = buildReport(rows, runDate)
 
+  // First, so it can't trail a message that is copied to the end of the output.
+  console.log(`${formatReview(report.unanswered)}\n`)
   report.messages.forEach((m, i) => {
     console.log(`===== MESSAGE ${i + 1} of ${report.messages.length} (${m.length} chars) =====`)
     console.log(m)

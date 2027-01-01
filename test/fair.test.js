@@ -151,6 +151,14 @@ test('the citation follows APA and names the license', async () => {
   assert.equal(META.license.id, 'CC-BY-4.0');
 });
 
+// The year is when the cited dataset was published, not the year the site is built.
+test('the citation year is the year of the latest dataset release', async () => {
+  const { citationText } = await lib();
+  assert.match(META.published || '', /^\d{4}-\d{2}-\d{2}$/, 'metadata.json published date');
+  assert.match(citationText({ ...META, published: '2019-12-30' }), /^Saxon, E\. D\. \(2019\)\. /);
+  assert.throws(() => citationText({ ...META, published: undefined }), /published/);
+});
+
 test('with a DOI, JSON-LD carries identifier and a download', async () => {
   const { jsonLdFor } = await lib();
   const ld = jsonLdFor({ ...META, concept_doi: '10.5281/zenodo.1' }, '/data/wait-times');
