@@ -405,7 +405,9 @@ const doiUrl = (doi) => (doi ? `https://doi.org/${doi}` : null)
 export function citationText(meta, { year, version } = {}) {
   // APA 7 style: Family, G. (Year). Title (Version x) [Data set]. Publisher. URL
   const authors = meta.creators.map(c => `${c.family}, ${c.given.split(/\s+/).map(g => `${g[0]}.`).join(' ')}`).join(', ')
-  const y = year ?? new Date().getUTCFullYear()
+  // The year the cited version was published, never today's year.
+  const y = year ?? meta.published?.slice(0, 4)
+  if (!y) throw new Error('metadata.json needs a published date (YYYY-MM-DD) for the citation year')
   const v = version ? ` (Version ${version})` : ''
   const where = meta.concept_doi || meta.doi
     ? doiUrl(meta.concept_doi || meta.doi)

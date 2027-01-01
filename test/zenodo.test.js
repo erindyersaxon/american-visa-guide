@@ -172,3 +172,11 @@ test('sources new to the dataset join the related works already on Zenodo', asyn
   const next = mergeMetadata(LATEST.metadata, { ...GENERATED, related_identifiers: [site, dhs] });
   assert.deepEqual(next.related_identifiers, [...LATEST.metadata.related_identifiers, dhs]);
 });
+
+test('recording a release saves its DOI and its published date, and nothing else', async () => {
+  const { recordVersion } = await zenodo();
+  const before = '{\n  "doi": "10.5281/zenodo.1",\n  "published": "2026-12-30",\n  "concept_doi": "10.5281/zenodo.0"\n}\n';
+  assert.equal(recordVersion(before, { doi: '10.5281/zenodo.2', published: '2027-01-06' }),
+    '{\n  "doi": "10.5281/zenodo.2",\n  "published": "2027-01-06",\n  "concept_doi": "10.5281/zenodo.0"\n}\n');
+  assert.throws(() => recordVersion(before, { doi: '10.5281/zenodo.2', published: undefined }), /published date/);
+});
