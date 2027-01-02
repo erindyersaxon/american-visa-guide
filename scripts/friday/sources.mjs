@@ -7,6 +7,7 @@
 //
 // It says what it is and asks each site one thing at a time. A site that
 // refuses it is listed as blocked. Never disguise it to get past that.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -51,15 +52,16 @@ export function linksOf(html) {
   return [...new Set([...mainOf(html).matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => outside(m[1])).filter(Boolean))];
 }
 
-// The sentences that hold an amount, a time limit, a form edition or a legal
-// citation. Each needs a claim, or a reason why it isn't one.
-const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+(?:\.\d+)?(?:%| percent\b)|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|sixty|ninety)[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+/gi;
+// The sentences that hold an amount, a time limit, a deadline, a form edition or
+// a legal citation. Each needs a claim, or a reason why it isn't one.
+export const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+(?:\.\d+)?(?:%| percent\b)|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|sixty|ninety)[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b(?! 20\d\d)/gi;
+const CITATION = /^(?:\d+ (?:C|U|F)|INA)/i;
 export function mustAnswer(html, href) {
   let main = mainOf(html);
   // The Wednesday job checks the members' figures.
   if (href.startsWith('/data/')) main = main.replace(/<table[\s\S]*?<\/table>/g, '').replace(/<(\w+)\b[^>]*\sdata-stat=[^>]*>[^<]*<\/\1>/g, '');
   return pageText(`<main>${main.replace(/<\/?main[^>]*>/g, '')}</main>`).split('\n').flatMap((l) => l.split(/(?<=[.!?]) (?=[A-Z])/))
-    .map((text) => ({ text, marks: [...new Set(text.replace(LINK, '').match(MARK) ?? [])] })).filter((s) => s.marks.length);
+    .map((text) => ({ text, marks: [...new Set(text.replace(LINK, '').match(MARK) ?? [])].filter((m) => !(/^Sources?:/.test(text) && CITATION.test(m))) })).filter((s) => s.marks.length);
 }
 
 export function judge({ url, finalUrl, status, text }) {
@@ -77,7 +79,25 @@ async function download(url) {
   return { status: res.status, finalUrl: res.url, type: res.headers.get('content-type') ?? '', body: Buffer.from(await res.arrayBuffer()) };
 }
 
-async function readSource(url, { root, out, today, saved, savedDir, get }) {
+// macOS can read a PDF's words. Elsewhere, or for a scan, this gives null.
+function macText(file) {
+  const script = `ObjC.import('PDFKit'); function run(a) { const d = $.PDFDocument.alloc.initWithURL($.NSURL.fileURLWithPath(a[0])); const out = []; for (let i = 0; i < d.pageCount; i++) out.push('[page ' + (i + 1) + ']\\n' + ObjC.unwrap(d.pageAtIndex(i).string)); return out.join('\\n'); }`;
+  try {
+    return execFileSync('osascript', ['-l', 'JavaScript', '-e', script, resolve(file)], { encoding: 'utf8', maxBuffer: 2 ** 27, timeout: 60_000, stdio: ['ignore', 'pipe', 'ignore'] });
+  } catch {
+    return null;
+  }
+}
+
+async function readSource(url, { root, out, today, saved, savedDir, get, pdfText }) {
+  // The PDF's words, saved as text, or the PDF itself to open with the Read tool
+  const fromPdf = (path, otherwise) => {
+    const text = pdfText(path);
+    if (!text || text.replace(/\[page \d+\]|\s/g, '').length < 200) return otherwise;
+    const file = join('sources', saveAs.replace(/pdf$/, 'txt'));
+    writeFileSync(join(out, file), text);
+    return { state: 'read', file, pdf: otherwise.file };
+  };
   const saveAs = saveName(url);
   if (RECORDED[url]) {
     const from = join(root, RECORDED[url]), file = join('sources', saveAs.replace(/pdf$/, 'csv'));
@@ -95,16 +115,17 @@ async function readSource(url, { root, out, today, saved, savedDir, get }) {
       if (!['read', 'pdf'].includes(verdict.state)) { found = verdict; break; }
       const file = join('sources', pdf ? saveAs : saveAs.replace(/pdf$/, 'txt'));
       writeFileSync(join(out, file), pdf ? body : text);
-      found = { ...verdict, file };
+      found = pdf ? fromPdf(join(out, file), { ...verdict, file }) : { ...verdict, file };
     } catch (e) {
       if (tries) found = { state: 'blocked', why: e.name === 'TimeoutError' ? 'Timed out' : e.cause?.code ?? e.message };
     }
   }
   if (found.state !== 'blocked') return found;
-  return saved.includes(saveAs) ? { state: 'saved', file: join(savedDir, saveAs) } : { ...found, saveAs };
+  const copy = join(savedDir, saveAs);
+  return saved.includes(saveAs) ? fromPdf(copy, { state: 'saved', file: copy }) : { ...found, saveAs };
 }
 
-export async function collect({ root, out, pages, today = localToday(), waiting = {}, saved = [], savedDir = '', get = download, wait = 2000 }) {
+export async function collect({ root, out, pages, today = localToday(), waiting = {}, saved = [], savedDir = '', get = download, pdfText = macText, wait = 2000 }) {
   for (const d of ['pages', 'sources', 'results']) mkdirSync(join(out, d), { recursive: true });
   const read = pages.map(({ href, file, title, date }) => {
     const html = readFileSync(join(root, file), 'utf8');
@@ -119,7 +140,7 @@ export async function collect({ root, out, pages, today = localToday(), waiting 
   await Promise.all([...sites.values()].map(async (queue) => {
     for (const [i, url] of queue.entries()) {
       if (i) await new Promise((done) => setTimeout(done, wait));
-      found.set(url, await readSource(url, { root, out, today, saved, savedDir, get }));
+      found.set(url, await readSource(url, { root, out, today, saved, savedDir, get, pdfText }));
     }
   }));
   const manifest = {
@@ -141,7 +162,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (!out || (!add && args[0].startsWith('--'))) throw new Error('Usage: npm run friday:sources -- <gather.json> --out <folder> [--saved <folder>]');
   if (add) {
     const file = join(out, 'manifest.json'), manifest = JSON.parse(readFileSync(file, 'utf8'));
-    manifest.sources[add] = await readSource(add, { root, out, today: localToday(), saved, savedDir, get: download });
+    manifest.sources[add] = await readSource(add, { root, out, today: localToday(), saved, savedDir, get: download, pdfText: macText });
     writeFileSync(file, JSON.stringify(manifest, null, 2));
     console.log(manifest.sources[add]);
   } else {

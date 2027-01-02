@@ -11,20 +11,38 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localToday } from '../facts/fill.mjs';
 import { REVIEW_EVERY, addDays, saveName } from './pages.mjs';
-import { pageText } from './sources.mjs';
+import { MARK, pageText } from './sources.mjs';
 
 const SITE = 'https://www.americanvisaguide.com';
 const SAVES = 5; // a week, at most
 const SHORTEST = 12; // letters in a quote from a source, so "$675" alone proves nothing
 const UNREAD = new Set(['blocked', 'gone']);
 
-export const even = (s) => s.replace(/ ?\[https?:\/\/[^\]\s]*\]/g, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
+export const even = (s) => s.replace(/ ?\[https?:\/\/[^\]\s]*\]/g, '').replace(/\[page \d+\]/g, ' ').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
   .replace(/\|/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:)])/g, '$1').trim().toLowerCase();
 const has = (text, quote) => even(text).includes(even(quote));
 
+const NUMBERS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, fifteen: 15, twenty: 20, thirty: 30, sixty: 60, ninety: 90 };
+const digits = (s) => even(s).replace(/(\d),(?=\d{3})/g, '$1').replace(/(\d)\.00\b/g, '$1').replace(/\b[a-z]+\b/g, (w) => NUMBERS[w] ?? w);
+
+// The amounts, time limits and dates in the page's words that the source's
+// words do not hold. Legal citations are left out.
+export function figuresMissing(page, says) {
+  const said = digits(says);
+  const holds = (n) => new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d]|\\.\\d)`).test(said);
+  return [...new Set(page.match(MARK) ?? [])].filter((mark) => {
+    if (/^(?:\d+ (?:C|U|F)\b|\d+ C\.?F|\d+ U\.?S|\d+ FAM|INA)/i.test(mark)) return false;
+    const m = digits(mark), number = m.match(/\d+(?:\.\d+)?/)[0];
+    const month = m.match(/^\d{1,2} ([a-z]{3})[a-z]*$/)?.[1];
+    if (/^\d\d\/\d\d\/\d\d$/.test(m)) return !said.includes(m);
+    if (month && !/day|wee|mon|yea/.test(month)) return !holds(number) || !said.includes(month);
+    return !holds(number);
+  });
+}
+
 // read: page(href), source(url, manifest) and site(href) give the saved text.
 export function checkResult(result, manifest, read, today) {
-  const { href, claims = [], changes = [], notClaims = [] } = result;
+  const { href, claims = [], changes = [], notClaims = [], skipped = [] } = result;
   const page = manifest.pages.find((p) => p.href === href);
   if (!page) return [`${href}: not one of this week's pages`];
   const problems = [];
@@ -48,8 +66,11 @@ export function checkResult(result, manifest, read, today) {
 
   for (const c of claims) {
     onPage(c.page);
+    if (c.source === null) continue; // no source found: the date stays
     if (UNREAD.has(manifest.sources[c.source]?.state)) continue; // the page is listed as not checked
     inSource(c);
+    const missing = c.agrees === true && !c.note?.trim() ? figuresMissing(c.page ?? '', claims.filter((o) => o.agrees === true && even(o.page ?? '') === even(c.page ?? '')).map((o) => o.says).join(' ; ')) : [];
+    if (missing.length) bad(`${missing.join(', ')} is on the page but not in the quote: "${c.says}". Quote the words that hold it, or explain in "note"`);
     if (c.agrees !== true && !changes.some((x) => has(x.old ?? '', c.page) || has(c.page, x.old ?? ''))) bad(`no change is proposed for a claim that does not agree: "${c.page}"`);
   }
   for (const x of changes) {
@@ -63,6 +84,8 @@ export function checkResult(result, manifest, read, today) {
     onPage(n.page);
     if (!n.why?.trim()) bad(`give the reason this is not a claim: "${n.page}"`);
   }
+  const cited = new Set([...claims.map((c) => c.source), ...skipped.filter((s) => s.why?.trim()).map((s) => s.source)]);
+  for (const url of page.links) if (UNREAD.has(manifest.sources[url]?.state) && !cited.has(url)) bad(`${url} was not read. Cite it for the claim it backs, or put it in "skipped" with the reason no claim needs it`);
   const quotes = [...claims.map((c) => c.page), ...notClaims.map((n) => n.page), ...changes.map((x) => x.old)].filter(Boolean);
   for (const { text, marks } of page.answer) {
     for (const mark of marks) if (!quotes.some((q) => has(q, mark) && (has(text, q) || has(q, text)))) bad(`"${mark}" is not answered: "${text}"`);
@@ -91,13 +114,15 @@ export function summarize(results, manifest) {
   const title = (href) => linked(manifest.pages.find((p) => p.href === href).title);
   const at = (href) => `${title(href)}: ${SITE}${href}`;
   const unread = (r) => [...new Set(r.claims.map((c) => c.source))].filter((u) => UNREAD.has(manifest.sources[u]?.state));
-  const couldNotCheck = results.filter((r) => unread(r).length).map((r) => ({
+  const noSource = (r) => r.claims.filter((c) => c.source === null);
+  const open = (r) => unread(r).length + noSource(r).length;
+  const couldNotCheck = results.filter(open).map((r) => ({
     href: r.href,
     waiting: unread(r).filter((u) => manifest.sources[u].state === 'blocked'),
-    why: [...new Set(unread(r).map((u) => `${new URL(u).hostname}: ${manifest.sources[u].why}`))],
+    why: [...new Set(unread(r).map((u) => `${new URL(u).hostname}: ${manifest.sources[u].why}`)), ...noSource(r).map((c) => `No source found for "${c.page}"`)],
   }));
-  const change = results.filter((r) => r.changes?.length).map((r) => ({ href: r.href, sha: r.sha, full: !unread(r).length, changes: r.changes }));
-  const matched = results.filter((r) => !r.changes?.length && !unread(r).length);
+  const change = results.filter((r) => r.changes?.length).map((r) => ({ href: r.href, sha: r.sha, full: !open(r), changes: r.changes }));
+  const matched = results.filter((r) => !r.changes?.length && !open(r));
   const save = toSave([...couldNotCheck, ...Object.entries(manifest.waiting ?? {}).filter(([href]) => !results.some((r) => r.href === href)).map(([href, w]) => ({ href, waiting: w.waiting }))], manifest.sources);
 
   const decisions = [];
@@ -108,13 +133,13 @@ export function summarize(results, manifest) {
   const all = change.flatMap((c) => c.changes.map((x) => ({ ...x, href: c.href, full: c.full })));
   if (all.length) {
     decisions.push({ title: `Page checks: ${count(all.length, 'change')} on ${count(change.length, 'page')}.`,
-      text: `Answer by letter if you want only some.\n\n${all.map((x, i) => `${letter(i)}. ${at(x.href)} (${x.kind})\nNow: ${x.old}\nNew: ${x.new}\nWhy: ${x.why}\nSource: ${x.source.startsWith('/') ? SITE + x.source : x.source}${x.full ? '' : '\nThe review date stays, because another source on this page could not be read.'}`).join('\n\n')}` });
+      text: `Answer by letter if you want only some.\n\n${all.map((x, i) => `${letter(i)}. ${at(x.href)} (${x.kind})\nNow: ${x.old}\nNew: ${x.new}\nWhy: ${x.why}\nSource: ${x.source.startsWith('/') ? SITE + x.source : x.source}${x.full ? '' : '\nThe review date stays, because another claim on this page could not be checked.'}`).join('\n\n')}` });
   }
   if (save.length) {
     decisions.push({ title: `Save ${count(save.length, 'source')}, if you have time.`,
       text: `These sites refuse automated reading. Open each link, save it as a PDF under the name shown, and put it in data/private/sources in your AVG folder. If you skip this, the pages keep their old dates.\n\n${save.map((s) => `- ${s.url}\n  Save as ${s.saveAs}. ${count(s.pages.length, 'page needs it', 'pages need it')}.`).join('\n')}` });
   }
-  return { matches: matched.map((r) => r.href), change, couldNotCheck, toSave: save, fees: [...new Set(results.filter((r) => !unread(r).length).flatMap((r) => r.fees ?? []))], decisions };
+  return { matches: matched.map((r) => r.href), change, couldNotCheck, toSave: save, fees: [...new Set(results.filter((r) => !open(r)).flatMap((r) => r.fees ?? []))], decisions };
 }
 const letter = (i) => (i >= 26 ? letter(Math.floor(i / 26) - 1) : '') + String.fromCharCode(97 + (i % 26));
 

@@ -92,10 +92,11 @@ Each week, compare the pages in `pages.check` with their sources. They have the 
 1. **Save the sources,** outside the repository: `npm run friday:sources -- <gather.json> --out <folder> --saved /Users/erinsaxon/AVG/data/private/sources`. It takes a few minutes. Erin puts saved copies of blocked sources in that last folder. Only read from it.
 2. **Read `manifest.json`** in `<folder>`. Each page has its `text`, its `links`, and `answer`: the sentences with an amount, time limit, form edition or legal citation. Each source has a `state`:
    - `read`: its words are in `file`
-   - `pdf` or `saved`: open `file` with the Read tool
+   - `pdf` or `saved`: the script found no words in it, so open `file` with the Read tool
    - `connector`: read it with the CourtListener connector
    - `blocked`: the site refused. Never try to get past that.
    - `gone`: look for the same document on the same official site. If you find it, add it with `npm run friday:sources -- --add <address> --out <folder>`, and propose the new link as a change.
+   Many legal citations have no link. Read those with `--add` too, from eCFR, Cornell's US Code, the Foreign Affairs Manual, GovInfo or the agency's own site.
 3. **Compare one page at a time,** oldest first. Read the whole page, not only the sentences in `answer`. Check every fee, deadline, form edition, legal claim and rule. Find the words in the source that support each one. Ask whether the source says the same thing, for the same people, with the same exceptions. Finding the same number is not enough.
 4. **Write `<folder>/results/<page>.json`** before you start the next page, so an interrupted run loses nothing:
 
@@ -103,10 +104,15 @@ Each week, compare the pages in `pages.check` with their sources. They have the 
          "claims": [{ "page": "words on the page", "source": "https://…", "says": "words in the source", "agrees": true, "where": "page 3" }],
          "changes": [{ "old": "words on the page", "new": "…", "source": "https://…", "says": "…", "kind": "correction", "why": "…" }],
          "notClaims": [{ "page": "words on the page", "why": "an example, not a rule" }],
+         "skipped": [{ "source": "https://…", "why": "it only says where to apply" }],
          "fees": ["fee.acro"] }
 
    - Copy quotes exactly. `where` is for `pdf`, `saved` and `connector` sources only: a page or ECF number.
    - If a claim's source is `blocked` or `gone`, still list the claim with that source, without `says`. The page then counts as not checked, and its date stays.
+   - If you can't find a source for a claim, list it with `"source": null`. The date stays.
+   - When a claim agrees, its quote must hold the page's amounts, limits and dates. If the source gives them another way, such as two fees that add up, explain that in `note`.
+   - Every link that wasn't read must be a claim's source, or be in `skipped` with the reason no claim needs it.
+   - If a change rests on your own reading of a rule, and not on its plain words, say so in `why`.
    - Claims need a primary source. Don't use a blog, a news story or a member's post as `source` for a rule or a fee.
    - A page of this site can back a claim only if the page being checked has no outside source for it, and the other page was reviewed in the last 60 days. Write the address as `/guide/nvc`.
    - `kind` is `correction` if the site was wrong, and `update` if the rule changed.

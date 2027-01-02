@@ -113,7 +113,7 @@ test('each source is fetched once, and a saved copy stands in for a blocked one'
     if (url.includes('blocked')) return { status: 403, finalUrl: url, type: 'text/html', body: Buffer.from('no') };
     return { status: 200, finalUrl: url, type: url.endsWith('.pdf') ? 'application/pdf' : 'text/html', body: Buffer.from(`<body>${LONG}</body>`) };
   };
-  const m = await collect({ root, out, pages: ['a', 'b'].map((n) => ({ href: `/${n}`, title: n, date: '2026-12-10', file: `public/${n}.html` })), saved: [saveName('https://b.gov/blocked')], savedDir: '/copies', get, wait: 0,
+  const m = await collect({ root, out, pages: ['a', 'b'].map((n) => ({ href: `/${n}`, title: n, date: '2026-12-10', file: `public/${n}.html` })), saved: [saveName('https://b.gov/blocked')], savedDir: '/copies', get, wait: 0, pdfText: () => null,
     waiting: { '/old': { tried: '2027-01-08', waiting: ['https://b.gov/blocked', 'https://d.gov/x'] } } });
   assert.deepEqual(m.waiting['/old'].waiting, ['https://d.gov/x'], 'a saved copy is not asked for again');
   assert.equal(asked.filter((u) => u === 'https://a.gov/r').length, 1);
@@ -147,7 +147,7 @@ const resultsLib = () => import('../scripts/friday/results.mjs');
 const FEE = 'https://a.gov/fee', GONE = 'https://a.gov/gone', PDF = 'https://a.gov/form.pdf', SHUT = 'https://b.gov/shut', SHUT2 = 'https://b.gov/shut2';
 const texts = { '/a': 'The fee is $675 [https://a.gov/fee]. Reply within 90 days.', '/guide/nvc': 'Upload each document as a PDF.' };
 const manifest = () => ({
-  pages: [{ href: '/a', title: 'Page A', date: '2026-12-10', sha: 's1', answer: [{ text: 'The fee is $675 [https://a.gov/fee].', marks: ['$675'] }, { text: 'Reply within 90 days.', marks: ['90 days'] }], links: [FEE, GONE, PDF, SHUT] }],
+  pages: [{ href: '/a', title: 'Page A', date: '2026-12-10', sha: 's1', answer: [{ text: 'The fee is $675 [https://a.gov/fee].', marks: ['$675'] }, { text: 'Reply within 90 days.', marks: ['90 days'] }], links: [FEE, PDF] }],
   sources: { [FEE]: { state: 'read', text: 'The paper filing fee is now $675 for each form. You have 90 days to reply to us.' }, [GONE]: { state: 'gone', why: 'HTTP 404' }, [PDF]: { state: 'pdf' }, [SHUT]: { state: 'blocked', why: 'HTTP 403', saveAs: 'shut.pdf' }, [SHUT2]: { state: 'blocked', why: 'HTTP 403', saveAs: 'shut2.pdf' } },
   waiting: {},
 });
@@ -185,7 +185,7 @@ test('every amount and time limit is answered, by a quote that holds it', async 
 
 test('a page of this site can back a claim only while its own review is fresh, and never itself', async () => {
   const m = manifest(); m.pages[0].answer = [];
-  const r = { ...good(), claims: [{ page: 'Reply within 90 days', source: '/guide/nvc', says: 'Upload each document as a PDF', agrees: true }] };
+  const r = { ...good(), claims: [{ page: 'Reply within 90 days', source: '/guide/nvc', says: 'Upload each document as a PDF', agrees: true, note: 'not about the days' }] };
   assert.equal(await problems(r, m), '');
   r.claims[0].source = '/a'; assert.match(await problems(r, m), /itself/);
   const { checkResult } = await resultsLib();
@@ -302,4 +302,54 @@ test('a page that could not be checked keeps its date, and waits', async (t) => 
 test('every page that gets checked has a page history to write in', async () => {
   const { reviewedPages } = await import('../scripts/freshness/build.mjs');
   for (const p of reviewedPages('.')) assert.match(fs.readFileSync(p.file, 'utf8'), /<details class="page-history/, p.href);
+});
+
+test('a deadline with no year must be answered, and an as-of date need not be', async () => {
+  const { mustAnswer } = await sourcesLib();
+  assert.deepEqual(mustAnswer('<main><p>File by 15 October. Checked 3 May 2026.</p></main>', '/x').map((s) => s.marks), [['15 October']]);
+  assert.deepEqual(mustAnswer('<main><p>Sources: INA 320 · 8 CFR 320.1. The fee is $5.</p></main>', '/x').map((s) => s.marks), [['$5']], 'a list of sources is not a claim');
+});
+
+test('a quote that agrees must hold the same figures as the page', async () => {
+  const { figuresMissing } = await resultsLib();
+  const none = (page, says) => assert.deepEqual(figuresMissing(page, says), [], `${page} / ${says}`);
+  assert.deepEqual(figuresMissing('more than $125,000 at any time', 'more than $150,000 at any time'), ['$125,000']);
+  assert.deepEqual(figuresMissing('until 15 November to file', 'October 15 for calendar-year taxpayers'), ['15 November']);
+  assert.deepEqual(figuresMissing('within 90 days', 'within 30 days of signing'), ['90 days']);
+  assert.deepEqual(figuresMissing('earn 125%', 'at least 100 percent'), ['125%']);
+  none('until 15 October to file', 'October 15 for calendar-year taxpayers');
+  none('a 30-day limit', 'within thirty (30) calendar days'); none('wait five years', '5 years of residence');
+  none('pay $1,440', 'the fee is $1,440.00'); none('earn 125%', 'at least 125 percent'); none('See 8 CFR 213a.2', 'the sponsor must');
+  const r = good(); r.claims[0].page = 'The fee is $675'; r.claims[0].says = 'You have 90 days to reply';
+  assert.match(await problems(r), /\$675.*not in the quote/);
+  r.claims[0].note = 'The source gives $600 and $75.'; assert.equal(await problems(r), '');
+  const two = good(); two.claims.push({ page: 'The fee is $675', source: FEE, says: 'for each form. You have', agrees: true });
+  assert.equal(await problems(two), '', 'two quotes can share one sentence of the page');
+  const m = manifest(); m.sources[FEE].text = 'The paper filing\n[page 2]\nfee is now $675 for each form. You have 90 days to reply to us.';
+  assert.equal(await problems(good(), m), '', 'a quote can run over the end of a PDF page');
+});
+
+test('a link that was not read is cited, or skipped with a reason', async () => {
+  const m = manifest(); m.pages[0].links = [FEE, SHUT];
+  assert.match(await problems(good(), m), /b\.gov\/shut.*was not read/);
+  assert.equal(await problems({ ...good(), skipped: [{ source: SHUT, why: 'it only says where to apply' }] }, m), '');
+  assert.match(await problems({ ...good(), skipped: [{ source: SHUT, why: ' ' }] }, m), /was not read/);
+});
+
+test('a claim with no source found stops the date', async () => {
+  const { summarize } = await resultsLib();
+  const r = good(); r.claims[1] = { page: 'Reply within 90 days', source: null };
+  assert.equal(await problems(r), '');
+  const s = summarize([r], manifest());
+  assert.deepEqual(s.matches, []);
+  assert.deepEqual(s.couldNotCheck, [{ href: '/a', waiting: [], why: ['No source found for "Reply within 90 days"'] }]);
+});
+
+test('a PDF becomes text when the computer can read it', async (t) => {
+  const { collect } = await sourcesLib(), { saveName } = await pagesLib();
+  const root = folder(t, { 'public/a.html': '<main><a href="https://a.gov/f.pdf">x</a><a href="https://b.gov/x">x</a></main>' });
+  const get = async (u) => (u.endsWith('.pdf') ? { status: 200, finalUrl: u, type: 'application/pdf', body: Buffer.from('%PDF') } : { status: 403, finalUrl: u, type: '', body: Buffer.from('') });
+  const run = (pdfText) => collect({ root, out: folder(t), pages: [{ href: '/a', title: 'a', date: 'x', file: 'public/a.html' }], saved: [saveName('https://b.gov/x')], savedDir: '/copies', get, wait: 0, pdfText }).then((m) => Object.values(m.sources).map((s) => s.state));
+  assert.deepEqual(await run(() => LONG), ['read', 'read']);
+  assert.deepEqual(await run(() => null), ['pdf', 'saved']);
 });
