@@ -222,7 +222,7 @@ export function update({ read, payload, baseline }) {
     ...(changed.length ? [`Figures changed: ${changed.map(name).join(', ')}.`] : []),
     ...(quiet.length ? [`Dates and day counts only: ${quiet.map(name).join(', ')}.`] : []), '',
     ...(unique.length ? ['## Read these yourself', '', 'A number inside each of these changed, or it is about the last drop. The wording is yours and was not touched.', '', ...unique.map((r) => `- \`${name(r.page)}\`: ${r.text}`), ''] : []),
-    'Not included: escalations and official figures. Nothing is live until you merge.', '',
+    'Not included: escalations and official figures.', '',
   ].join('\n');
   return { files, draft: why.length > 0, title: `Members’ figures to ${longDate(asOf)}: ${what}`, body, asOf };
 }

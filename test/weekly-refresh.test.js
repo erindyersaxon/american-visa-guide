@@ -80,6 +80,7 @@ test('a changed median is filled, recorded and listed to read', async () => {
   assert.doesNotMatch(dash, /no medians|No other figures/);
   assert.match(r.body, new RegExp(`\\| DQ to interview letter \\| ${was} days \\| ${was + 3} days \\|`));
   assert.match(r.body, /Read these yourself[\s\S]*Plan for longer than/);
+  assert.doesNotMatch(r.body, /until you merge/, 'the next step knows whether the job publishes this');
 });
 
 test('changed member counts are said without claiming a median moved', async () => {

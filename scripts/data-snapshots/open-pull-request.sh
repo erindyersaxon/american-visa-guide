@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# The last step of .github/workflows/data-refresh.yml: puts the refreshed
+# A step of .github/workflows/data-refresh.yml: puts the refreshed
 # pages on one branch, and opens a pull request or updates the open one.
+# It tells publish.mjs which one: number, head (the commit) and draft.
 set -euo pipefail
 
 body=$1
@@ -27,6 +28,15 @@ if [ -n "$open" ]; then
   fi
 fi
 
+if [ "$DRAFT" = true ]; then
+  next='Nothing is live until you merge.'
+elif [ "${PUBLISH:-}" = on ]; then
+  next="This is a clean week, so the job publishes it by itself. You don't need to do anything."
+else
+  next='Publishing is switched off, so nothing is live until you merge.'
+fi
+printf '\n%s\n' "$next" >> "$body"
+
 git switch -c "$branch"
 git add public/data/wait-times.html public/data/interview-letters.html public/data/interviews.html public/data/dashboard.html public/sitemap.xml
 git -c user.name=data-bot -c user.email="$bot" commit -m "$TITLE"
@@ -39,5 +49,9 @@ if [ -n "$open" ]; then
 else
   draft=()
   if [ "$DRAFT" = true ]; then draft=(--draft); fi
-  gh pr create --base main --head "$branch" --title "$TITLE" --body-file "$body" ${draft[@]+"${draft[@]}"}
+  url=$(gh pr create --base main --head "$branch" --title "$TITLE" --body-file "$body" ${draft[@]+"${draft[@]}"})
+  echo "$url"
+  open=${url##*/}
 fi
+
+printf 'number=%s\nhead=%s\ndraft=%s\n' "$open" "$(git rev-parse HEAD)" "$DRAFT" >> "$GITHUB_OUTPUT"

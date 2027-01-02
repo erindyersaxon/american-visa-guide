@@ -59,3 +59,64 @@ test('with nothing approved yet, no pages are saved', (t) => {
   assert.equal(r.status, 0, r.stderr);
   assert.deepEqual(fs.readdirSync(out), []);
 });
+
+// Runs the step that opens the pull request. open is the number of one that is
+// already open; others counts commits on it that the job did not make.
+function openPr(t, { env = {}, open = '', others = 0 } = {}) {
+  const w = workspace(t, `case "$1 $2" in
+  "pr list") echo "${open}" ;;
+  "pr view") echo "${others}" ;;
+  "pr create") echo "https://github.com/o/r/pull/9" ;;
+esac`);
+  for (const f of ALL) w.write(f, 'new');
+  const body = path.join(w.dir, 'body.md'), output = path.join(w.dir, 'output');
+  fs.writeFileSync(body, 'The figures.\n');
+  fs.writeFileSync(output, '');
+  const r = w.run('bash', [path.join(SCRIPTS, 'open-pull-request.sh'), body], {
+    TITLE: 'Figures', DRAFT: 'false', TESTS: 'success', PAGES: 'success', RUN: 'https://example.com/run', GITHUB_REPOSITORY: 'o/r', GITHUB_OUTPUT: output, ...env,
+  });
+  const pushed = spawnSync('git', ['rev-parse', '--verify', '-q', 'data/weekly-refresh'], { cwd: path.join(w.dir, 'origin.git'), encoding: 'utf8' }).stdout.trim();
+  const outputs = Object.fromEntries(fs.readFileSync(output, 'utf8').split('\n').filter(Boolean).map((l) => l.split('=')));
+  return { ...r, pushed, outputs, body: fs.readFileSync(body, 'utf8'), log: w.log() };
+}
+
+test('a clean week reports its number, its commit and that it is not a draft', (t) => {
+  const r = openPr(t);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.pushed, /^[0-9a-f]{40}$/);
+  assert.deepEqual(r.outputs, { number: '9', head: r.pushed, draft: 'false' });
+});
+
+test('an open pull request is updated and keeps its number', (t) => {
+  const r = openPr(t, { open: 7 });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(r.outputs, { number: '7', head: r.pushed, draft: 'false' });
+  assert.doesNotMatch(r.log, /pr create/);
+});
+
+test('a failed check is reported as a draft', (t) => {
+  const r = openPr(t, { env: { PAGES: 'failure' } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.outputs.draft, 'true');
+  assert.match(r.log, /pr create .*--title Read first: Figures .*--draft/);
+});
+
+test('a pull request with someone else’s commits is left alone, and nothing is reported', (t) => {
+  const r = openPr(t, { open: 7, others: 1, env: { PUBLISH: 'on' } });
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(r.outputs, {});
+  assert.equal(r.pushed, '');
+  assert.match(r.log, /pr comment 7/);
+  assert.doesNotMatch(r.body, /publishes it by itself/, 'the comment carries this text');
+});
+
+test('the pull request says what happens next', (t) => {
+  const last = (env) => openPr(t, { env }).body;
+  const waits = /\nNothing is live until you merge\.\n/;
+  const itself = /\nThis is a clean week, so the job publishes it by itself\. You don't need to do anything\.\n/;
+  const off = /\nPublishing is switched off, so nothing is live until you merge\.\n/;
+  assert.match(last({ DRAFT: 'true', PUBLISH: 'on' }), waits);
+  assert.match(last({ TESTS: 'failure', PUBLISH: 'on' }), waits);
+  assert.match(last({ PUBLISH: 'on' }), itself);
+  for (const PUBLISH of ['', 'off', 'ON']) assert.match(last({ PUBLISH }), off);
+});
