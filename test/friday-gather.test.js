@@ -42,6 +42,13 @@ test('forks, other branches and pull requests that are not drafts are not held f
   assert.equal(gather({ root: site(t), today: '2027-01-15', pulls: [fork, other, pull({ draft: false })] }).held, null);
 });
 
+test('a refresh a person merged is not listed as published without them', async (t) => {
+  const { gather } = await load();
+  const merged = (number, login) => pull({ number, state: 'closed', draft: false, merged_at: '2027-01-13T13:00:00Z', merged_by: { login } });
+  const g = gather({ root: site(t), today: '2027-01-15', pulls: [merged(1, 'github-actions[bot]'), merged(2, 'someone')] });
+  assert.deepEqual(g.published.map((p) => p.number), [1]);
+});
+
 test('only refreshes merged in the last 7 days are listed as published', async (t) => {
   const { gather } = await load();
   const merged = (number, merged_at) => pull({ number, state: 'closed', draft: false, merged_at });

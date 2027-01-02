@@ -15,6 +15,7 @@ const REPO = 'erindyersaxon/american-visa-guide';
 const REFRESH = 'data/weekly-refresh'; // the Wednesday job's branch
 const REVIEW_EVERY = 60; // days, from docs/style-guide.md
 const AHEAD = 14;
+const BOT = 'github-actions[bot]'; // merges a clean week by itself
 
 const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 
@@ -24,6 +25,8 @@ export function isLastFriday(iso) {
 
 // Anyone can open a pull request from a fork with the same branch name.
 const isRefresh = (p) => p.head.ref === REFRESH && p.base.ref === 'main' && p.head.repo?.full_name === p.base.repo.full_name;
+
+const mergedSince = (p, day) => p.merged_at?.slice(0, 10) >= day;
 
 function oldestPages(root, today) {
   const dates = readdirSync(join(root, 'public'), { recursive: true }).filter((f) => f.endsWith('.html'))
@@ -48,7 +51,7 @@ export function gather({ root, today, pulls }) {
     today,
     lastFriday: isLastFriday(today),
     held: held ? { number: held.number, head: held.head.sha, url: held.html_url, body: held.body } : null,
-    published: refreshes.filter((p) => p.merged_at && p.merged_at.slice(0, 10) >= addDays(today, -7))
+    published: refreshes.filter((p) => mergedSince(p, addDays(today, -7)) && (p.merged_by?.login ?? BOT) === BOT)
       .map((p) => ({ number: p.number, url: p.html_url, mergedAt: p.merged_at })),
     pending: JSON.parse(read('data/news-queue.json')).items.filter((i) => i.status === 'pending'),
     roundupFrom: lastRoundup > earliest ? lastRoundup : earliest,
@@ -59,15 +62,20 @@ export function gather({ root, today, pulls }) {
   };
 }
 
-async function pullRequests() {
+async function pullRequests(today) {
   const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-  try {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls?state=all&sort=updated&direction=desc&per_page=100`, {
+  const get = async (path) => {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls${path}`, {
       headers: { 'User-Agent': 'weekly-job', Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }) },
       signal: AbortSignal.timeout(20_000),
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
+    return res.json();
+  };
+  try {
+    const pulls = await get('?state=all&sort=updated&direction=desc&per_page=100');
+    // Only a pull request's own page says who merged it.
+    return await Promise.all(pulls.map((p) => (isRefresh(p) && mergedSince(p, addDays(today, -7)) ? get(`/${p.number}`) : p)));
   } catch (e) {
     console.error(`GitHub's pull requests could not be read: ${e.message}`);
     return null;
@@ -78,5 +86,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = resolve(fileURLToPath(import.meta.url), '../../..');
   // Erin's date, whatever time zone the machine keeps.
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
-  console.log(JSON.stringify(gather({ root, today, pulls: await pullRequests() }), null, 2));
+  console.log(JSON.stringify(gather({ root, today, pulls: await pullRequests(today) }), null, 2));
 }
