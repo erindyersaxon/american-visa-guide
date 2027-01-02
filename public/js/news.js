@@ -72,7 +72,7 @@
       "date": "2027-01-01",
       "added": "2027-01-02T01:28:11Z",
       "type": "community",
-      "source": "Reddit: r/NationalVisaCenter",
+      "source": "Reddit: r/NationalVisaCenter, r/K1VisaInfo",
       "title": "London this week: 28 December – 1 January. A quiet holiday week with no new letters reported",
       "url": "",
       "note": "Still waiting for a London interview? Nobody in the Reddit threads I read reported a new letter, date or visa over the holiday. Use the quiet to [get your interview file ready](/guide/interview/prepare). These are member reports, not an embassy announcement. The court news comes from official filings.",
@@ -87,7 +87,11 @@
         },
         {
           "label": "Visas",
-          "text": "Nobody reported an immigrant or K-1 visa approved, issued or refused at London."
+          "text": "Nobody reported an immigrant or K-1 visa approved, issued or newly refused at London this week."
+        },
+        {
+          "label": "From the week before: a K-1 refused on public charge",
+          "text": "A K-1 applicant interviewed at London on 18 December 2026 says they were refused on public charge (212(a)(4)). They say they were asked about their partner's health insurance plan and their own work plans, and had prepared neither. This is one applicant's report. Have both ready in writing: see [the evidence to bring](/public-charge/evidence)."
         },
         {
           "label": "Photocopies",
@@ -110,6 +114,10 @@
         {
           "label": "IR1 Interview – Petitioner’s Birth Certificate (London Embassy)",
           "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yt73nv/ir1_interview_petitioners_birth_certificate/"
+        },
+        {
+          "label": "Public Charge Questions",
+          "url": "https://www.reddit.com/r/K1VisaInfo/comments/1yt97wc/public_charge_questions/"
         },
         {
           "label": "Official: plaintiffs' reply (S.D.N.Y. ECF 171, 30 December 2026)",
