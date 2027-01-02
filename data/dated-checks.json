@@ -1,5 +1,15 @@
 [
   {
+    "due": "2027-01-04",
+    "title": "Visa pause: the State Department's next weekly report",
+    "pages": [
+      "/guide/interview/reinterview",
+      "/2026-timeline"
+    ],
+    "check": "Read the new report and any order that moves the next one (ECF 169 set 4 January 2027). Update the counts, and the sentence that says when the next report is due. Then change this entry's date to the next report's, or remove the entry if the reports have ended.",
+    "source": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
+  },
+  {
     "due": "2027-01-29",
     "title": "Ombudsman lawsuit: next status report",
     "pages": [
