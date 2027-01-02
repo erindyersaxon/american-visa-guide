@@ -460,3 +460,8 @@ test('a page listed twice, or changed with no changes, is refused', async (t) =>
   no({ changed: [{ ...a, full: true, entry }] }, /\/a.*no changes/);
   assert.throws(() => summarize([good(), good()], manifest()), /\/a.*two results/);
 });
+
+test('code in a page never counts as its words, however it is written', async () => {
+  const { pageText } = await sourcesLib();
+  assert.equal(pageText('<main><p>One<script>bad()</script >two</p><scr<!-- x -->ipt><p>5 < 6</p><!-- <p>gone</p> --><p>Last</p><!-- never closed <p>hidden</p></main>'), 'One two\nipt>\n5 < 6\nLast');
+});

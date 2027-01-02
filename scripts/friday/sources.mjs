@@ -30,19 +30,27 @@ const mainOf = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html)
   .replace(/<details class="page-history[\s\S]*?<\/details>/g, '').replace(/<p class="page-dates[\s\S]*?<\/p>/g, '');
 const outside = (href) => (/^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?americanvisaguide\.com/.test(href) ? decode(href).split('#')[0] : null);
 
+// Reads the page once, from start to end, and keeps only its words. Comments and
+// code are passed over whole, even when they are never closed.
+const PIECE = /<!--[\s\S]*?(?:-->|$)|<(script|style|noscript|svg|nav)\b[\s\S]*?(?:<\/\1\s*>|$)|<(?=[a-z/!?])\/?([a-z][\w-]*)?[^>]*>|[^<]+|</gi;
+const BLOCK = /^(p|div|li|ul|ol|h[1-6]|tr|table|section|article|header|footer|details|summary|dl|dt|dd|br|main|body|blockquote)$/i;
 function toText(html) {
-  return decode(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg|nav)\b[\s\S]*?<\/\1>/gi, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/<\/?(p|div|li|ul|ol|h[1-6]|tr|table|section|article|header|footer|details|summary|dl|dt|dd|br|main|body|blockquote)\b[^>]*>/gi, '\n')
-    .replace(/<\/t[dh]>/gi, ' | ').replace(/<[^>]*>/g, ''))
-    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+  const words = [];
+  for (const [piece, hidden, tag] of html.matchAll(PIECE)) {
+    if (piece[0] !== '<' || piece === '<') words.push(piece.replace(/\s+/g, ' '));
+    else if (piece.startsWith('<!--') || hidden) words.push(' ');
+    else if (BLOCK.test(tag ?? '')) words.push('\n');
+    else if (/^<\/t[dh]\b/i.test(piece)) words.push(' | ');
+  }
+  return decode(words.join('')).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
 }
 
 const LINK = / ?\[https?:\/\/[^\]\s]*\]/g; // as pageText writes them
 
 // A page of this site, with each outside address after the words that link to it
-export function pageText(html) {
-  return toText(mainOf(html).replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, words) => {
+export const pageText = (html) => textOf(mainOf(html));
+function textOf(main) {
+  return toText(main.replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, words) => {
     const url = outside(href);
     return url ? `${words} [${url.replaceAll('&', '&amp;')}]` : words;
   }));
@@ -60,7 +68,7 @@ export function mustAnswer(html, href) {
   let main = mainOf(html);
   // The Wednesday job checks the members' figures.
   if (href.startsWith('/data/')) main = main.replace(/<table[\s\S]*?<\/table>/g, '').replace(/<(\w+)\b[^>]*\sdata-stat=[^>]*>[^<]*<\/\1>/g, '');
-  return pageText(`<main>${main.replace(/<\/?main[^>]*>/g, '')}</main>`).split('\n').flatMap((l) => l.split(/(?<=[.!?]) (?=[A-Z])/))
+  return textOf(main).split('\n').flatMap((l) => l.split(/(?<=[.!?]) (?=[A-Z])/))
     .map((text) => ({ text, marks: [...new Set(text.replace(LINK, '').match(MARK) ?? [])].filter((m) => !(/^Sources?:/.test(text) && CITATION.test(m))) })).filter((s) => s.marks.length);
 }
 
