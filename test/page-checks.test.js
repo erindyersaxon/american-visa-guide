@@ -69,3 +69,170 @@ test('saved copies count for 60 days', async (t) => {
   assert.deepEqual(savedCopies(path.join(root, 'missing'), '2027-01-15'), []);
   assert.deepEqual(savedCopies(undefined, '2027-01-15'), []);
 });
+
+const sourcesLib = () => import('../scripts/friday/sources.mjs');
+const LONG = 'The fee for this form is $675 if you file on paper. '.repeat(10);
+
+test('a page becomes text with its links beside the words', async () => {
+  const { pageText, linksOf } = await sourcesLib();
+  const html = `<nav><a href="https://x.gov/menu">Menu</a></nav><main><h1>Fees</h1><p>The fee is <a href="https://www.uscis.gov/g-1055?a=1&amp;b=2#top">$675</a>.</p>
+    <p>See <a href="/guide">the guide</a> &amp; ask.</p><script>var x = 1;</script><style>p{}</style>
+    <details class="page-history" id="page-history"><summary>Page history</summary><p>Old <a href="https://old.gov/x">x</a></p></details></main>`;
+  assert.equal(pageText(html), 'Fees\nThe fee is $675 [https://www.uscis.gov/g-1055?a=1&b=2].\nSee the guide & ask.');
+  assert.deepEqual(linksOf(html), ['https://www.uscis.gov/g-1055?a=1&b=2']);
+});
+
+test('a block page does not count as read, and a page that has gone is named', async () => {
+  const { judge } = await sourcesLib();
+  const url = 'https://a.gov/rule';
+  const j = (o) => judge({ url, finalUrl: url, status: 200, text: LONG, ...o }).state;
+  assert.equal(j({}), 'read');
+  assert.equal(j({ status: 403 }), 'blocked');
+  assert.equal(j({ status: 429 }), 'blocked');
+  assert.equal(j({ status: 500 }), 'blocked');
+  assert.equal(j({ text: `Just a moment... ${LONG}` }), 'blocked');
+  assert.equal(j({ finalUrl: 'https://unblock.federalregister.gov/' }), 'blocked');
+  assert.equal(j({ text: `You need to enable cookies ${LONG}` }), 'blocked');
+  assert.equal(j({ text: 'Loading' }), 'blocked', 'a page drawn by a script has no words to read');
+  assert.equal(j({ status: 404 }), 'gone');
+  assert.equal(j({ status: 410 }), 'gone');
+  assert.equal(j({ finalUrl: 'https://a.gov/' }), 'gone');
+});
+
+test('each source is fetched once, and a saved copy stands in for a blocked one', async (t) => {
+  const { collect } = await sourcesLib();
+  const { saveName } = await pagesLib();
+  const main = (...urls) => `<main><p>${urls.map((u) => `<a href="${u}">x</a>`).join(' ')}</p></main>`;
+  const root = folder(t, {
+    'public/a.html': main('https://a.gov/r#one', 'https://b.gov/blocked', 'https://a.gov/doc.pdf'),
+    'public/b.html': main('https://a.gov/r#two', 'https://c.gov/blocked', 'https://www.courtlistener.com/docket/1/x/'),
+  });
+  const out = folder(t), asked = [];
+  const get = async (url) => {
+    asked.push(url);
+    if (url.includes('blocked')) return { status: 403, finalUrl: url, type: 'text/html', body: Buffer.from('no') };
+    return { status: 200, finalUrl: url, type: url.endsWith('.pdf') ? 'application/pdf' : 'text/html', body: Buffer.from(`<body>${LONG}</body>`) };
+  };
+  const m = await collect({ root, out, pages: ['a', 'b'].map((n) => ({ href: `/${n}`, title: n, date: '2026-12-10', file: `public/${n}.html` })), saved: [saveName('https://b.gov/blocked')], savedDir: '/copies', get, wait: 0,
+    waiting: { '/old': { tried: '2027-01-08', waiting: ['https://b.gov/blocked', 'https://d.gov/x'] } } });
+  assert.deepEqual(m.waiting['/old'].waiting, ['https://d.gov/x'], 'a saved copy is not asked for again');
+  assert.equal(asked.filter((u) => u === 'https://a.gov/r').length, 1);
+  assert.ok(!asked.some((u) => u.includes('courtlistener')));
+  const state = Object.fromEntries(Object.entries(m.sources).map(([u, s]) => [u, s.state]));
+  assert.deepEqual(state, { 'https://a.gov/r': 'read', 'https://b.gov/blocked': 'saved', 'https://a.gov/doc.pdf': 'pdf', 'https://c.gov/blocked': 'blocked', 'https://www.courtlistener.com/docket/1/x/': 'connector' });
+  assert.equal(m.sources['https://b.gov/blocked'].file, path.join('/copies', saveName('https://b.gov/blocked')));
+  assert.equal(m.sources['https://c.gov/blocked'].saveAs, saveName('https://c.gov/blocked'));
+  assert.match(fs.readFileSync(path.join(out, m.sources['https://a.gov/r'].file), 'utf8'), /\$675/);
+  assert.match(m.pages[0].sha, /^[0-9a-f]{64}$/);
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(out, 'manifest.json'), 'utf8')), m);
+});
+
+test('a recorded NVC reading stands in for the page Erin has to open', async (t) => {
+  const { collect } = await sourcesLib();
+  const url = 'https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html';
+  const root = folder(t, { 'public/a.html': `<main><a href="${url}">x</a></main>`, 'data/official-stats/nvc_timeframes.csv': 'stage,as_of,date,days\nDocument review,2026-12-28,2026-10-10,79\n' });
+  const run = async (today) => (await collect({ root, out: folder(t), pages: [{ href: '/a', file: 'public/a.html' }], today, wait: 0, get: async () => ({ status: 403, finalUrl: url, type: '', body: Buffer.from('') }) })).sources[url].state;
+  assert.equal(await run('2027-01-15'), 'read');
+  assert.equal(await run('2027-03-15'), 'blocked', 'more than 60 days later');
+});
+
+test('sentences with an amount, time limit, form edition or legal citation must be answered', async () => {
+  const { mustAnswer } = await sourcesLib();
+  const html = `<main><p>It costs $325. Be polite. Reply within 90 days.</p><p>Use the 08/24/26 edition.</p><p>See 8 CFR 213a and INA 212.</p><table><tr><td>52 days</td></tr></table><p>Members waited <span data-stat="x">40 days</span>.</p></main>`;
+  assert.deepEqual(mustAnswer(html, '/data/x').map((s) => s.marks), [['$325'], ['90 days'], ['08/24/26'], ['8 CFR', 'INA 212']]);
+  assert.equal(mustAnswer(html, '/guide/x').length, 6, 'tables and figures count outside the data pages');
+});
+
+const resultsLib = () => import('../scripts/friday/results.mjs');
+const FEE = 'https://a.gov/fee', GONE = 'https://a.gov/gone', PDF = 'https://a.gov/form.pdf', SHUT = 'https://b.gov/shut', SHUT2 = 'https://b.gov/shut2';
+const texts = { '/a': 'The fee is $675 [https://a.gov/fee]. Reply within 90 days.', '/guide/nvc': 'Upload each document as a PDF.' };
+const manifest = () => ({
+  pages: [{ href: '/a', title: 'Page A', date: '2026-12-10', sha: 's1', answer: [{ text: 'The fee is $675 [https://a.gov/fee].', marks: ['$675'] }, { text: 'Reply within 90 days.', marks: ['90 days'] }], links: [FEE, GONE, PDF, SHUT] }],
+  sources: { [FEE]: { state: 'read', text: 'The paper filing fee is now $675 for each form. You have 90 days to reply to us.' }, [GONE]: { state: 'gone', why: 'HTTP 404' }, [PDF]: { state: 'pdf' }, [SHUT]: { state: 'blocked', why: 'HTTP 403', saveAs: 'shut.pdf' }, [SHUT2]: { state: 'blocked', why: 'HTTP 403', saveAs: 'shut2.pdf' } },
+  waiting: {},
+});
+const read = { page: (href) => texts[href], source: (url, m) => m.sources[url].text, site: (href) => (texts[href] ? { text: texts[href], date: '2026-12-20' } : null) };
+const good = () => ({ href: '/a', sha: 's1', claims: [
+  { page: 'The fee is $675', source: FEE, says: 'paper filing fee is now $675', agrees: true },
+  { page: 'Reply within 90 days', source: FEE, says: 'You have 90 days to reply', agrees: true }], changes: [], notClaims: [], fees: [] });
+const problems = async (r, m = manifest()) => (await resultsLib()).checkResult(r, m, read, '2027-01-15').join('\n');
+
+test('a sound result has no problems', async () => {
+  assert.equal(await problems(good()), '');
+  const curly = good(); curly.claims[1].says = 'You  have 90 days to reply'; assert.equal(await problems(curly), '', 'spaces are evened out');
+});
+
+test('a quote must be in the page, and in the source', async () => {
+  const a = good(); a.claims[0].page = 'The fee is $999 today'; assert.match(await problems(a), /not on the page.*\$999/);
+  const b = good(); b.claims[0].says = 'the fee is $675 online only'; assert.match(await problems(b), /not in the source.*online only/);
+  const c = good(); c.claims[0].says = '$675'; assert.match(await problems(c), /too short/);
+  const d = good(); d.claims[0].source = 'https://else.gov/x'; assert.match(await problems(d), /not a source that was collected/);
+  const e = good(); e.sha = 'old'; assert.match(await problems(e), /different copy/);
+});
+
+test('a source the script cannot search needs the place the words are at', async () => {
+  const r = good(); r.claims[1] = { page: 'Reply within 90 days', source: PDF, says: 'You have 90 days to reply', agrees: true };
+  assert.match(await problems(r), /where/);
+  r.claims[1].where = 'page 3'; assert.equal(await problems(r), '');
+});
+
+test('every amount and time limit is answered, by a quote that holds it', async () => {
+  const r = good(); r.claims.pop(); assert.match(await problems(r), /90 days.*not answered/);
+  r.notClaims = [{ page: 'Reply within 90 days', why: 'an example, not a rule' }]; assert.equal(await problems(r), '');
+  r.notClaims = [{ page: 'Reply within 90 days', why: '' }]; assert.match(await problems(r), /reason/);
+  const none = { ...good(), claims: [] }; assert.match(await problems({ ...none, sha: 's1' }, { ...manifest(), pages: [{ ...manifest().pages[0], answer: [] }] }), /nothing was compared/);
+});
+
+test('a page of this site can back a claim only while its own review is fresh, and never itself', async () => {
+  const m = manifest(); m.pages[0].answer = [];
+  const r = { ...good(), claims: [{ page: 'Reply within 90 days', source: '/guide/nvc', says: 'Upload each document as a PDF', agrees: true }] };
+  assert.equal(await problems(r, m), '');
+  r.claims[0].source = '/a'; assert.match(await problems(r, m), /itself/);
+  const { checkResult } = await resultsLib();
+  r.claims[0].source = '/guide/nvc'; assert.match(checkResult(r, m, read, '2027-04-15').join(), /60 days/);
+});
+
+test('a claim that does not agree needs a change, with its kind, its source and words on the page', async () => {
+  const r = good(); r.claims[0].agrees = false; assert.match(await problems(r), /no change/);
+  const change = { old: 'The fee is $675', new: 'The fee is $700', source: FEE, says: 'paper filing fee is now $675', kind: 'correction', why: 'wrong' };
+  r.changes = [change]; assert.equal(await problems(r), '');
+  r.changes = [{ ...change, kind: 'fix' }]; assert.match(await problems(r), /kind/);
+  r.changes = [{ ...change, old: 'The cost is $675' }]; assert.match(await problems(r), /not on the page/);
+  r.changes = [{ ...change, source: SHUT }]; assert.match(await problems(r), /not read/);
+});
+
+test('a page cannot match on a source that was not read', async () => {
+  const { summarize } = await resultsLib();
+  const r = good(); r.claims[1] = { page: 'Reply within 90 days', source: SHUT };
+  assert.equal(await problems(r), '', 'it says so, and that is allowed');
+  const s = summarize([r], manifest());
+  assert.deepEqual(s.matches, []);
+  assert.deepEqual(s.couldNotCheck, [{ href: '/a', waiting: [SHUT], why: ['b.gov: HTTP 403'] }]);
+  const g = good(); g.claims[1] = { page: 'Reply within 90 days', source: GONE };
+  assert.deepEqual(summarize([g], manifest()).couldNotCheck, [{ href: '/a', waiting: [], why: ['a.gov: HTTP 404'] }]);
+});
+
+test('at most 5 sources to save, the ones that free the most pages first', async () => {
+  const { toSave } = await resultsLib();
+  const need = { '/big': ['1', '2', '3', '4', '5', '6'], '/one': ['7'], '/two': ['7', '8'], '/three': ['9', '10', '11'] };
+  const waiting = Object.entries(need).map(([href, urls]) => ({ href, waiting: urls.map((u) => `https://x.gov/${u}`) }));
+  assert.deepEqual(toSave(waiting).map((s) => s.url.split('/').at(-1)), ['7', '8', '9', '10', '11']);
+  assert.equal(toSave([waiting[0]]).length, 5);
+  assert.deepEqual(toSave(waiting)[0].pages, ['/one', '/two']);
+});
+
+test('the decisions read like the design', async () => {
+  const { summarize } = await resultsLib();
+  const m = manifest(); m.pages.push({ ...m.pages[0], href: '/b', title: 'Page B' }, { ...m.pages[0], href: '/c', title: 'Page C' });
+  const b = { ...good(), href: '/b' }; b.claims[0].agrees = false;
+  b.changes = [{ old: 'The fee is $675', new: 'The fee is $700', source: FEE, says: 'x', kind: 'correction', why: 'USCIS raised it' }, { old: 'Reply within 90 days', new: 'Reply within 87 days', source: FEE, says: 'x', kind: 'update', why: 'new rule' }];
+  const c = { ...good(), href: '/c' }; c.claims[1] = { page: 'Reply within 90 days', source: SHUT };
+  const [one, two, three, ...rest] = summarize([good(), b, c], m).decisions;
+  assert.equal(one.title, 'Page checks: 3 checked. 1 matches its sources.');
+  assert.match(one.text, /Page A: https:\/\/www\.americanvisaguide\.com\/a/);
+  assert.equal(two.title, 'Page checks: 2 changes on 1 page.');
+  assert.match(two.text, /a\. Page B.*\(correction\)[\s\S]*Now: The fee is \$675\nNew: The fee is \$700\nWhy: USCIS raised it\nSource: https:\/\/a\.gov\/fee[\s\S]*b\. Page B.*\(update\)/);
+  assert.equal(three.title, 'Save 1 source, if you have time.');
+  assert.match(three.text, /https:\/\/b\.gov\/shut\n.*shut\.pdf/);
+  assert.equal(rest.length, 0);
+});

@@ -4,12 +4,12 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const REVIEW_EVERY = 60; // days, from docs/style-guide.md
+export const REVIEW_EVERY = 60; // days, from docs/style-guide.md
 const WAIT = 28; // days before a page with a blocked source is tried again
 // One has its own monthly review. The other is rebuilt at every deploy.
 const OWN_REVIEW = new Set(['/guide/how-long', '/about/up-to-date']);
 
-const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+export const addDays = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
 
 // The name Erin saves a blocked source under. The last six characters keep two
 // addresses that end the same way apart.

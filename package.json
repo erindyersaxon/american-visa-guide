@@ -11,6 +11,8 @@
     "data:weekly": "node scripts/data-snapshots/weekly.mjs",
     "friday:email": "node scripts/friday/email.mjs",
     "friday:gather": "node scripts/friday/gather.mjs",
+    "friday:sources": "node --max-http-header-size=131072 scripts/friday/sources.mjs",
+    "friday:results": "node scripts/friday/results.mjs",
     "nvc:record": "node scripts/official-stats/record-nvc.mjs",
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",

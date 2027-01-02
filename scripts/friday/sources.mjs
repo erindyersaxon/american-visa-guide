@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+// Saves the pages to check, and every source they cite, as text. Claude then
+// compares them. See "Page checks" in docs/friday-email.md.
+//
+//   npm run friday:sources -- <gather.json> --out <folder> [--saved <folder>]
+//   npm run friday:sources -- --add <address> --out <folder>   one more source
+//
+// It says what it is and asks each site one thing at a time. A site that
+// refuses it is listed as blocked. Never disguise it to get past that.
+import { createHash } from 'node:crypto';
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { localToday } from '../facts/fill.mjs';
+import { suspectRedirect } from '../links/summary.mjs';
+import { REVIEW_EVERY, addDays, saveName, savedCopies } from './pages.mjs';
+
+const AGENT = 'Mozilla/5.0 (compatible; source checker)';
+const CONNECTOR = /(^|\.)courtlistener\.com$/; // Claude reads these with the CourtListener connector
+const BLOCKED = /^\s*(just a moment|attention required|access denied|request access|are you a robot|pardon our interruption|you need to enable cookies)/i;
+
+// Erin reads this page in a browser, and the site keeps each reading.
+const RECORDED = { 'https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html': 'data/official-stats/nvc_timeframes.csv' };
+
+const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', pound: '£', euro: '€', sect: '§', middot: '·', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', frac12: '½', times: '×', rarr: '→', copy: '©', reg: '®' };
+const decode = (s) => s.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (all, dec, hex, name) => (dec ? String.fromCodePoint(dec) : hex ? String.fromCodePoint(parseInt(hex, 16)) : NAMED[name] ?? all));
+
+const mainOf = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html)
+  .replace(/<details class="page-history[\s\S]*?<\/details>/g, '').replace(/<p class="page-dates[\s\S]*?<\/p>/g, '');
+const outside = (href) => (/^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?americanvisaguide\.com/.test(href) ? decode(href).split('#')[0] : null);
+
+function toText(html) {
+  return decode(html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style|noscript|svg|nav)\b[\s\S]*?<\/\1>/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/<\/?(p|div|li|ul|ol|h[1-6]|tr|table|section|article|header|footer|details|summary|dl|dt|dd|br|main|body|blockquote)\b[^>]*>/gi, '\n')
+    .replace(/<\/t[dh]>/gi, ' | ').replace(/<[^>]*>/g, ''))
+    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n');
+}
+
+const LINK = / ?\[https?:\/\/[^\]\s]*\]/g; // as pageText writes them
+
+// A page of this site, with each outside address after the words that link to it
+export function pageText(html) {
+  return toText(mainOf(html).replace(/<a\b[^>]*\bhref="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g, (all, href, words) => {
+    const url = outside(href);
+    return url ? `${words} [${url.replaceAll('&', '&amp;')}]` : words;
+  }));
+}
+
+export function linksOf(html) {
+  return [...new Set([...mainOf(html).matchAll(/<a\b[^>]*\bhref="([^"]*)"/g)].map((m) => outside(m[1])).filter(Boolean))];
+}
+
+// The sentences that hold an amount, a time limit, a form edition or a legal
+// citation. Each needs a claim, or a reason why it isn't one.
+const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+/g;
+export function mustAnswer(html, href) {
+  let main = mainOf(html);
+  // The Wednesday job checks the members' figures.
+  if (href.startsWith('/data/')) main = main.replace(/<table[\s\S]*?<\/table>/g, '').replace(/<(\w+)\b[^>]*\sdata-stat=[^>]*>[^<]*<\/\1>/g, '');
+  return pageText(`<main>${main.replace(/<\/?main[^>]*>/g, '')}</main>`).split('\n').flatMap((l) => l.split(/(?<=[.!?]) (?=[A-Z])/))
+    .map((text) => ({ text, marks: [...new Set(text.replace(LINK, '').match(MARK) ?? [])] })).filter((s) => s.marks.length);
+}
+
+export function judge({ url, finalUrl, status, text }) {
+  if (status === 404 || status === 410) return { state: 'gone', why: `HTTP ${status}` };
+  if (status !== 200) return { state: 'blocked', why: `HTTP ${status}` };
+  if (new URL(finalUrl).hostname === 'unblock.federalregister.gov' || BLOCKED.test(text)) return { state: 'blocked', why: 'The site refused the check' };
+  const moved = suspectRedirect(url, finalUrl);
+  if (moved) return { state: 'gone', why: moved };
+  if (text.length < 200) return { state: 'blocked', why: 'The page shows no words without a browser' };
+  return { state: 'read' };
+}
+
+async function download(url) {
+  const res = await fetch(url, { headers: { 'User-Agent': AGENT }, signal: AbortSignal.timeout(30_000) });
+  return { status: res.status, finalUrl: res.url, type: res.headers.get('content-type') ?? '', body: Buffer.from(await res.arrayBuffer()) };
+}
+
+async function readSource(url, { root, out, today, saved, savedDir, get }) {
+  const saveAs = saveName(url);
+  if (RECORDED[url]) {
+    const from = join(root, RECORDED[url]), file = join('sources', saveAs.replace(/pdf$/, 'csv'));
+    const asOf = readFileSync(from, 'utf8').trim().split(/\r?\n/).at(-1).split(',')[1];
+    if (asOf >= addDays(today, -REVIEW_EVERY)) { cpSync(from, join(out, file)); return { state: 'read', file, why: `Erin's reading, as of ${asOf}` }; }
+  }
+  if (CONNECTOR.test(new URL(url).hostname)) return { state: 'connector', why: 'Read it with the CourtListener connector' };
+  let found;
+  for (let tries = 0; tries < 2 && !found; tries += 1) {
+    try {
+      const { type, body, ...res } = await get(url);
+      const pdf = res.status === 200 && /application\/pdf/.test(type);
+      const text = pdf ? '' : toText(body.toString('utf8'));
+      const verdict = pdf ? { state: 'pdf' } : judge({ url, text, ...res });
+      if (!['read', 'pdf'].includes(verdict.state)) { found = verdict; break; }
+      const file = join('sources', pdf ? saveAs : saveAs.replace(/pdf$/, 'txt'));
+      writeFileSync(join(out, file), pdf ? body : text);
+      found = { ...verdict, file };
+    } catch (e) {
+      if (tries) found = { state: 'blocked', why: e.name === 'TimeoutError' ? 'Timed out' : e.cause?.code ?? e.message };
+    }
+  }
+  if (found.state !== 'blocked') return found;
+  return saved.includes(saveAs) ? { state: 'saved', file: join(savedDir, saveAs) } : { ...found, saveAs };
+}
+
+export async function collect({ root, out, pages, today = localToday(), waiting = {}, saved = [], savedDir = '', get = download, wait = 2000 }) {
+  for (const d of ['pages', 'sources', 'results']) mkdirSync(join(out, d), { recursive: true });
+  const read = pages.map(({ href, file, title, date }) => {
+    const html = readFileSync(join(root, file), 'utf8');
+    const text = join('pages', `${href === '/' ? 'home' : href.slice(1).replaceAll('/', '--')}.txt`);
+    writeFileSync(join(out, text), pageText(html));
+    return { href, title, date, file, sha: createHash('sha256').update(html).digest('hex'), text, links: linksOf(html), answer: mustAnswer(html, href) };
+  });
+  // One queue for each site, so no site gets two requests at once
+  const urls = [...new Set(read.flatMap((p) => p.links))];
+  const sites = Map.groupBy(urls, (u) => new URL(u).hostname);
+  const found = new Map();
+  await Promise.all([...sites.values()].map(async (queue) => {
+    for (const [i, url] of queue.entries()) {
+      if (i) await new Promise((done) => setTimeout(done, wait));
+      found.set(url, await readSource(url, { root, out, today, saved, savedDir, get }));
+    }
+  }));
+  const manifest = {
+    pages: read,
+    sources: Object.fromEntries(urls.map((u) => [u, found.get(u)])),
+    // Pages from earlier weeks that still need a saved copy
+    waiting: Object.fromEntries(Object.entries(waiting).map(([href, w]) => [href, { ...w, waiting: w.waiting.filter((u) => !saved.includes(saveName(u))) }])),
+  };
+  writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  return manifest;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const args = process.argv.slice(2);
+  const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
+  const out = option('--out'), savedDir = option('--saved');
+  const root = resolve(fileURLToPath(import.meta.url), '../../..'), add = option('--add');
+  const saved = savedCopies(savedDir, localToday());
+  if (!out || (!add && args[0].startsWith('--'))) throw new Error('Usage: npm run friday:sources -- <gather.json> --out <folder> [--saved <folder>]');
+  if (add) {
+    const file = join(out, 'manifest.json'), manifest = JSON.parse(readFileSync(file, 'utf8'));
+    manifest.sources[add] = await readSource(add, { root, out, today: localToday(), saved, savedDir, get: download });
+    writeFileSync(file, JSON.stringify(manifest, null, 2));
+    console.log(manifest.sources[add]);
+  } else {
+    const { sources } = await collect({ root, out, savedDir, saved, waiting: JSON.parse(readFileSync(join(root, 'data/page-checks.json'), 'utf8')), pages: JSON.parse(readFileSync(args[0], 'utf8')).pages.check });
+    const counts = Object.entries(Object.groupBy(Object.values(sources), (x) => x.state)).map(([state, all]) => `${state} ${all.length}`);
+    console.log(`${Object.keys(sources).length} sources: ${counts.join(', ')}`);
+  }
+}
