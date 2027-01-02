@@ -62,7 +62,11 @@ test('the phase band matches the forecast page', () => {
   const own = html.replace(/<!-- news list:[\s\S]*?<!-- \/news list -->/, '');
   const dates = [...own.matchAll(/(reviewed|updated) <time datetime="([^"]+)">/gi)];
   assert.equal(dates.length, own.match(/<time datetime=/g).length);
-  for (const [, label, iso] of dates) assert.equal(iso, date(label.toLowerCase()), label);
+  // The page's own "Last updated" can be newer, because a layout change moves it.
+  const [pageUpdated] = own.match(/(?<=Last updated <time datetime=")[^"]+/);
+  assert.ok(pageUpdated >= date('updated'), 'the homepage is at least as new as the forecast');
+  for (const [, label, iso] of dates.filter((m) => m[2] !== pageUpdated)) assert.equal(iso, date(label.toLowerCase()), label);
+  assert.match(own, new RegExp(`class="phase-note">[^<]*<time datetime="${date('updated')}">`));
 });
 
 test('the search box sits under the banner and searches the whole site', () => {
@@ -76,7 +80,10 @@ test('the search box sits under the banner and searches the whole site', () => {
   assert.match(form[1], /<input id="home-q" name="q" type="search"/);
   const quick = [...html.matchAll(/<ul class="home-quick"[^>]*>([\s\S]*?)<\/ul>/g)].map((m) => m[1]).join('');
   for (const [, href] of quick.matchAll(/href="([^"]+)"/g)) {
-    assert.ok(fs.existsSync(path.join(ROOT, 'public', href.slice(1) + '.html')), `${href} exists`);
+    const [url, id] = href.split('#');
+    const file = path.join(ROOT, 'public', url.slice(1) + '.html');
+    assert.ok(fs.existsSync(file), `${href} exists`);
+    if (id) assert.ok(fs.readFileSync(file, 'utf8').includes(`id="${id}"`), `${href} has its section`);
   }
 });
 
@@ -92,4 +99,17 @@ test('the full banner opens the homepage only, and the route has a mark for each
   const others = fs.readdirSync(path.join(ROOT, 'public'), { recursive: true })
     .filter((f) => f.endsWith('.html') && f !== 'index.html');
   for (const f of others) assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'public', f), 'utf8'), /has-masthead/, f);
+});
+
+// The stage list is the smooth path. These four are for when it isn't.
+test('the problems list follows the stages and covers delays, cancellations and refusals', () => {
+  const at = (id) => html.indexOf(`id="${id}"`);
+  assert.ok(at('stages-title') < at('problem-title') && at('problem-title') < at('data-title'));
+  const list = html.slice(at('problem-title')).match(/<ul class="home-quick"[^>]*>([\s\S]*?)<\/ul>/)[1];
+  assert.deepEqual([...list.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), [
+    '/guide/delayed-i130',
+    '/guide/interview-letter#canceled-or-moved',
+    '/guide/after-interview/221g',
+    '/public-charge/refused',
+  ]);
 });
