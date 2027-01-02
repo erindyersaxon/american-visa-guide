@@ -8,6 +8,9 @@
      node scripts/reddit/digest.mjs                 newest out/*-london-*.json
      node scripts/reddit/digest.mjs <file.json>     a specific run
      node scripts/reddit/digest.mjs --dry-run       print, don't write
+     node scripts/reddit/digest.mjs <file.json> --out <draft.json>
+                                                    write a draft for the Friday email,
+                                                    and leave the queue alone
 
    The generated `points` are evidence counts and month tallies, a starting
    point only: whoever reviews the run rewrites `title`, `note` and `points`
@@ -34,6 +37,8 @@ const OUT_DIR = join(HERE, 'out');
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const OUT = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : null;
+if (OUT === undefined) throw new Error('--out needs a file name');
 const file =
   args.find((a) => a.endsWith('.json')) ??
   join(OUT_DIR, readdirSync(OUT_DIR).filter((f) => /-london-.*\.json$/.test(f)).sort().at(-1) ?? '');
@@ -151,6 +156,12 @@ const roundup = {
 
 if (DRY) {
   console.log(JSON.stringify(roundup, null, 2));
+  process.exit(0);
+}
+
+if (OUT) {
+  writeFileSync(OUT, JSON.stringify(roundup, null, 2) + '\n');
+  console.log(`Draft written to ${OUT}. The queue has not changed.`);
   process.exit(0);
 }
 
