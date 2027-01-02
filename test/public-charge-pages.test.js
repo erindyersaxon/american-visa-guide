@@ -63,3 +63,19 @@ test('every topic page uses the public charge sidebar and is in the sitemap', ()
     assert.ok(sitemap.includes(`<loc>https://www.americanvisaguide.com${url}</loc>`), `${url} in sitemap`);
   }
 });
+
+// The list only links to parts that already exist. This catches a renamed
+// heading or a moved page, so nobody has to check the list by hand.
+test('every "Which of these is you?" link opens a real page and section', () => {
+  const hub = read('public-charge.html');
+  const list = hub.match(/<h2 id="situation">[\s\S]*?<\/ul>/);
+  assert.ok(list, 'the list is on the overview');
+  const hrefs = [...list[0].matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length >= 5, 'links parsed');
+  for (const href of hrefs) {
+    const [url, id] = href.split('#');
+    const file = url ? fileFor(url) : 'public-charge.html';
+    assert.ok(fs.existsSync(path.join(PUBLIC, file)), `${href} has no page`);
+    if (id) assert.ok(ids(read(file)).has(id), `${href} has no section`);
+  }
+});
