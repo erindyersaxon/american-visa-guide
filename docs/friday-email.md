@@ -29,6 +29,8 @@ The scheduled task holds only the mailbox address and a line that says to follow
    4. NVC dates
    5. The how-long review, when `lastFriday` is true
    6. Other dated checks
+
+   A decision is something Erin can answer now. Put a date that hasn't come yet under `comingUp`, in one plain line each, unless an edit can already be made. It has its own section in the email and isn't counted as a decision.
 5. **Write the status lines:**
    - `pages`: how many pages are over 60 days since their last review, how many will be within 14 days, and the oldest date, from `pages`
    - `uscis`: `not checked by this job yet`
@@ -58,7 +60,7 @@ For each official, press or court item:
 - Compare with `public/js/news.js`, so nothing goes on twice.
 - Many court PDFs aren't free. The plaintiffs' lawyers summarize major CLINIC v. Rubio filings at https://www.nilc.org/litigation/clinic-v-rubio/. If you can't read a document, say so.
 
-**Court deadlines.** Read recent entries on each docket in `scripts/news/sources.mjs`, with the CourtListener connector. List any deadline set by an order in the past 7 days or the next 14, and whether a filing has answered it, with the ECF number. Describe filings. Don't predict rulings.
+**Court deadlines.** Read recent entries on each docket in `scripts/news/sources.mjs`, with the CourtListener connector. List any deadline set by an order in the past 7 days or the next 14, and whether a filing has answered it, with the ECF number. A deadline still to come goes under `comingUp`. Say which cases you read, and never that there are no others. If a page on the site names the date and `data/dated-checks.json` doesn't have it, propose adding it. Describe filings. Don't predict rulings.
 
 ### The Reddit roundup
 

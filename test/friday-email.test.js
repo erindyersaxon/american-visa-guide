@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 
 const load = () => import('../scripts/friday/email.mjs');
-const ok = { date: '2027-01-15', sessionUrl: 'https://claude.ai/code/session_x', decisions: [], published: [],
+const ok = { date: '2027-01-15', sessionUrl: 'https://claude.ai/code/session_x', decisions: [], comingUp: [], published: [],
   status: { pages: 'p', uscis: 'u', zenodo: 'z' }, couldNotCheck: [] };
 const d = (n) => Array.from({ length: n }, (_, i) => ({ title: `Title ${i + 1}`, text: `Text ${i + 1}` }));
 
@@ -26,6 +26,16 @@ test('an empty week still has every line', async () => {
   const { body } = buildEmail(ok);
   for (const l of ['Published without you: nothing', 'Page checks: p', 'USCIS: u', 'Zenodo: z', 'Could not check: nothing', 'Replying to this email does nothing.'])
     assert.ok(body.includes(l), l);
+});
+test('what is coming up has its own section, and is not counted as a decision', async () => {
+  const { buildEmail } = await load();
+  const { subject, body } = buildEmail({ ...ok, decisions: d(1), comingUp: ['A report is due', 'A brief is due'] });
+  assert.match(subject, /: 1 decision$/);
+  assert.match(body, /^1\. Title 1\nText 1\n\nComing up, nothing to answer:\n- A report is due\n- A brief is due\n\nPublished/m);
+  assert.match(buildEmail({ ...ok, comingUp: ['A report is due'] }).body, /^Coming up, nothing to answer: A report is due$/m);
+  assert.doesNotMatch(buildEmail(ok).body, /Coming up/);
+  assert.throws(() => buildEmail({ ...ok, comingUp: undefined }), /coming up/i);
+  assert.throws(() => buildEmail({ ...ok, comingUp: ['u/someone said'] }));
 });
 test('what could not be checked is named with its reason', async () => {
   const { buildEmail } = await load();
