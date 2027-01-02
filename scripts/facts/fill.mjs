@@ -186,10 +186,11 @@ export async function run({ root, today, values, check = false, rebuild = rebuil
   return { changed: changed(), review };
 }
 
-// AVG_TODAY lets the tests run on another day.
+// The site's dates are Erin's, in Massachusetts. GitHub and cloud machines keep
+// UTC, where an evening there is already the next day. AVG_TODAY lets the tests run on another day.
 export function localToday(now = new Date()) {
   if (process.env.AVG_TODAY) return process.env.AVG_TODAY;
-  return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+  return now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

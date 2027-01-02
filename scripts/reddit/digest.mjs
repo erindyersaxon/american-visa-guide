@@ -8,6 +8,9 @@
      node scripts/reddit/digest.mjs                 newest out/*-london-*.json
      node scripts/reddit/digest.mjs <file.json>     a specific run
      node scripts/reddit/digest.mjs --dry-run       print, don't write
+     node scripts/reddit/digest.mjs <file.json> --out <draft.json>
+                                                    write a draft for the Friday email,
+                                                    and leave the queue alone
 
    The generated `points` are evidence counts and month tallies, a starting
    point only: whoever reviews the run rewrites `title`, `note` and `points`
@@ -21,10 +24,10 @@
    than the shared boundary day; approved or rejected ones are left alone,
    and so is last week's pending roundup if Erin hasn't approved it yet.
 */
-import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { roundupId } from '../news/roundup-id.mjs';
 import { isLondonIV } from './london-filter.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -34,6 +37,8 @@ const OUT_DIR = join(HERE, 'out');
 
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry-run');
+const OUT = args.includes('--out') ? args.splice(args.indexOf('--out'), 2)[1] : null;
+if (OUT === undefined) throw new Error('--out needs a file name');
 const file =
   args.find((a) => a.endsWith('.json')) ??
   join(OUT_DIR, readdirSync(OUT_DIR).filter((f) => /-london-.*\.json$/.test(f)).sort().at(-1) ?? '');
@@ -61,7 +66,6 @@ const MONTHS = 'January|February|March|April|May|June|July|August|September|Octo
 const MONTH_RE = new RegExp(`\\b(${MONTHS})\\b`, 'gi');
 const MONTH_NAMES = MONTHS.split('|');
 
-const hashId = (s) => createHash('sha1').update(s).digest('hex').slice(0, 10);
 const dayMonth = (iso) => {
   const [, m, d] = iso.split('-').map(Number);
   return { d, m: MONTH_NAMES[m - 1] };
@@ -128,7 +132,7 @@ if (!ranked.length) {
 }
 
 const roundup = {
-  id: hashId(`reddit-london-period-${from}_${to}`),
+  id: roundupId(from, to),
   status: 'pending',
   source: 'reddit-london-week',
   sourceName: subs.length <= 2 ? `Reddit: ${subs.join(', ')}` : `Reddit: ${subs.slice(0, 2).join(', ')} and others`,
@@ -152,6 +156,12 @@ const roundup = {
 
 if (DRY) {
   console.log(JSON.stringify(roundup, null, 2));
+  process.exit(0);
+}
+
+if (OUT) {
+  writeFileSync(OUT, JSON.stringify(roundup, null, 2) + '\n');
+  console.log(`Draft written to ${OUT}. The queue has not changed.`);
   process.exit(0);
 }
 
