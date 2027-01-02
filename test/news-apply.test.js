@@ -14,13 +14,14 @@ function copy(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'news-apply-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const at = (f) => path.join(root, f);
-  fs.cpSync('scripts/news', at('scripts/news'), { recursive: true });
+  for (const d of ['news', 'facts']) fs.cpSync(`scripts/${d}`, at(`scripts/${d}`), { recursive: true });
   for (const f of SITE_FILES) fs.cpSync(`public/${f}`, at(`public/${f}`), { recursive: true });
   fs.mkdirSync(at('data'));
   const queue = { lastRun: 'x', items: [queued('a'), queued('b'), queued('c'), queued('done', 'approved')] };
   fs.writeFileSync(at('data/news-queue.json'), JSON.stringify(queue, null, 2) + '\n');
   const read = (f) => fs.readFileSync(at(f), 'utf8');
   return {
+    root,
     read,
     write: (f, text) => fs.writeFileSync(at(f), text),
     run(decisions) {
@@ -81,6 +82,48 @@ test('a roundup that was never in the queue is published and remembered', async 
   assert.notEqual(c.run({ roundup: r }).status, 0, 'the same week cannot go on twice');
 });
 
+test('an item only this morning\'s run found can be decided, from the copy kept with the email', async (t) => {
+  const c = copy(t);
+  const items = [queued('new1'), queued('new2'), queued('new3'), queued('done')];
+  const out = c.run({ approve: [{ ...approveA, id: 'new1' }], reject: ['new2'], items });
+  assert.equal(out.status, 0, out.stderr);
+  assert.equal(c.item('new1').status, 'approved');
+  assert.equal(c.item('new2').status, 'rejected');
+  assert.equal(c.item('new3'), undefined, 'an undecided item is not added');
+  assert.equal((await c.news()).find((i) => i.id === 'new1').title, 'Approved wording');
+  const again = c.run({ approve: [{ ...approveA, id: 'done' }], items });
+  assert.match(again.stderr, /done is not pending/, 'the copy cannot reopen a decided item');
+});
+
+test('a queue with changes that are not committed is refused', (t) => {
+  const c = copy(t);
+  const git = (...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { cwd: c.root });
+  git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'start');
+  const queue = JSON.parse(c.read('data/news-queue.json'));
+  queue.items.push(queued('undecided'));
+  c.write('data/news-queue.json', JSON.stringify(queue));
+  const original = c.all();
+  const out = c.run({ approve: [approveA] });
+  assert.notEqual(out.status, 0);
+  assert.match(out.stderr, /git restore data\/news-queue\.json/);
+  assert.deepEqual(c.all(), original);
+});
+
+test('the news page records what was added, and when', async (t) => {
+  const c = copy(t);
+  const history = (html) => html.match(/<summary>Page history<\/summary>\s*<p[^>]*>([\s\S]*?)<\/p>/)[1];
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  const r = await roundup();
+  const { longDate } = await import('../scripts/facts/values.mjs');
+  c.run({ approve: [approveA, { ...approveA, id: 'b' }], roundup: r });
+  const html = c.read('public/news.html');
+  assert.ok(history(html).endsWith(`${longDate(today)}, update: added 2 news items and the London roundup for ${longDate(r.period.from)} to ${longDate(r.period.to)}.`), history(html));
+  assert.ok(html.includes(`Last updated <time datetime="${today}">`));
+  assert.match(c.read('public/sitemap.xml'), new RegExp(`/news</loc>\\s*<lastmod>${today}<`));
+  c.run({ reject: ['c'] });
+  assert.equal(c.read('public/news.html'), html, 'a rejection changes no page');
+});
+
 test('news.js gets a new version each time, the same on every page', (t) => {
   const c = copy(t);
   const first = c.version('news.html');
@@ -108,6 +151,7 @@ test('if anything is wrong, no file changes', async (t) => {
   const bad = {
     'nothing decided': {},
     'not in the queue': { approve: [{ ...approveA, id: 'nope' }] },
+    'a kept copy with no link': { approve: [{ ...approveA, id: 'x1' }], items: [{ ...queued('x1'), url: '' }] },
     'already decided': { approve: [{ ...approveA, id: 'done' }] },
     'no title': { approve: [{ ...approveA, title: '' }] },
     'no note': { approve: [{ id: 'a', title: 't' }] },

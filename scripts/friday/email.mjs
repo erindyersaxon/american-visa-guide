@@ -48,7 +48,7 @@ export function buildEmail({ date, sessionUrl, decisions, published, status, cou
   if (person) refuse(`a username or private email address is in the text: ${person}`);
   if (/DRAFT:/.test(all)) refuse('a draft is unfinished');
   if (all.includes('\u2014')) refuse('the text has an em dash');
-  if (/Track My Visa(?!\]?\s?\(https:\/\/(www\.)?trackmyvisa\.com)/.test(all)) refuse('a mention of Track My Visa has no link');
+  if (/(?<!\[)Track My Visa|Track My Visa(?!\]\(https:\/\/(www\.)?trackmyvisa\.com)/.test(all)) refuse('a mention of Track My Visa is not written as [Track My Visa](https://trackmyvisa.com)');
 
   const count = n ? `${n} decision${n === 1 ? '' : 's'}` : 'nothing to decide';
   return { subject: `AVG this week, ${longDate(date)}: ${count}`, body };

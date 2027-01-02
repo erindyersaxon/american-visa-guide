@@ -35,11 +35,11 @@ test('a held refresh is found, with the exact commit it was read at', async (t) 
   assert.equal(g.held.head, 'abc');
 });
 
-test('forks, other branches and pull requests that are not drafts are not held figures', async (t) => {
+test('forks and other branches are not figures pull requests', async (t) => {
   const { gather } = await load();
   const fork = pull(); fork.head = { ...fork.head, repo: { full_name: 'x/r' } };
   const other = pull(); other.head = { ...other.head, ref: 'something' };
-  assert.equal(gather({ root: site(t), today: '2027-01-15', pulls: [fork, other, pull({ draft: false })] }).held, null);
+  assert.equal(gather({ root: site(t), today: '2027-01-15', pulls: [fork, other] }).held, null);
 });
 
 test('a refresh a person merged is not listed as published without them', async (t) => {
@@ -47,6 +47,14 @@ test('a refresh a person merged is not listed as published without them', async 
   const merged = (number, login) => pull({ number, state: 'closed', draft: false, merged_at: '2027-01-13T13:00:00Z', merged_by: { login } });
   const g = gather({ root: site(t), today: '2027-01-15', pulls: [merged(1, 'github-actions[bot]'), merged(2, 'someone')] });
   assert.deepEqual(g.published.map((p) => p.number), [1]);
+});
+
+test('an open refresh that is not a draft is still waiting, and says so', async (t) => {
+  const { gather } = await load();
+  const held = (o) => gather({ root: site(t), today: '2027-01-15', pulls: [pull({ number: 9, ...o })] }).held;
+  assert.deepEqual([held({}).draft, held({ draft: false }).draft], [true, false]);
+  assert.equal(held({ draft: false }).number, 9);
+  assert.equal(held({ draft: false, state: 'closed' }), null);
 });
 
 test('only refreshes merged in the last 7 days are listed as published', async (t) => {

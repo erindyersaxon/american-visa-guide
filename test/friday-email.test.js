@@ -35,8 +35,8 @@ test('it refuses names, unfinished drafts, missing lines and bad links', async (
   const { buildEmail } = await load();
   const text = (t) => ({ ...ok, decisions: [{ title: 'T', text: t }] });
   for (const bad of [text('u/someone said'), text('see reddit.com/user/someone'), text('@someone got a letter'), text('write to a@b.com'),
-    text('DRAFT: 3 threads'), text(''), text('Track My Visa says so'), text('a — b'),
+    text('DRAFT: 3 threads'), text(''), text('Track My Visa says so'), text('Track My Visa (https://trackmyvisa.com) says so'), text('a — b'),
     { ...ok, status: { pages: 'p', uscis: 'u' } }, { ...ok, sessionUrl: '' }, { ...ok, sessionUrl: 'https://example.com' }, { ...ok, date: '15 January' }])
     assert.throws(() => buildEmail(bad));
-  assert.doesNotThrow(() => buildEmail(text('Track My Visa (https://trackmyvisa.com) says so, and [Track My Visa](https://trackmyvisa.com) too. See https://www.reddit.com/r/x/comments/1/')));
+  assert.doesNotThrow(() => buildEmail(text('[Track My Visa](https://trackmyvisa.com) says so. See https://www.reddit.com/r/x/comments/1/')));
 });

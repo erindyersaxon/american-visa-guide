@@ -45,14 +45,14 @@ export function gather({ root, today, pulls }) {
   if (!pulls) couldNotCheck.push({ what: 'Held or published member figures', why: 'GitHub did not answer' });
 
   const refreshes = (pulls ?? []).filter(isRefresh);
-  const held = refreshes.find((p) => p.state === 'open' && p.draft);
+  const held = refreshes.find((p) => p.state === 'open');
   const lastRoundup = loadNews(read('public/js/news.js')).items.filter((i) => i.period).map((i) => i.period.to).sort().at(-1);
   const earliest = addDays(today, -30);
 
   return {
     today,
     lastFriday: isLastFriday(today),
-    held: held ? { number: held.number, head: held.head.sha, url: held.html_url, body: held.body } : null,
+    held: held ? { number: held.number, draft: held.draft, head: held.head.sha, url: held.html_url, body: held.body } : null,
     published: refreshes.filter((p) => mergedSince(p, addDays(today, -7)) && (p.merged_by?.login ?? BOT) === BOT)
       .map((p) => ({ number: p.number, url: p.html_url, mergedAt: p.merged_at })),
     pending: JSON.parse(read('data/news-queue.json')).items.filter((i) => i.status === 'pending'),
