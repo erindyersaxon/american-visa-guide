@@ -145,11 +145,15 @@ test('older figures than the pages hold are refused', async () => {
   assert.throws(() => update({ read, payload: payload(() => {}, -1) }), /older/);
 });
 
-test('the Wednesday job cannot merge, and gives only its last step a key', () => {
+test('only the publishing step can merge, and packages never see the key', () => {
   const yml = read('.github/workflows/data-refresh.yml');
   assert.doesNotMatch(yml, /pr merge|secrets\.(?!GITHUB_TOKEN)/);
   assert.match(yml, /cron: '43 12 \* \* 3'/);
   assert.match(yml, /persist-credentials: false/);
-  assert.equal((yml.match(/GH_TOKEN:/g) || []).length, 1);
-  for (const run of ['npm run data:weekly', 'npm test', 'npm run test:pages']) assert.ok(yml.includes(run), run);
+  assert.match(yml, /PUBLISH: \$\{\{ vars\.PUBLISH_CLEAN_FIGURES \}\}/);
+  const steps = yml.split(/\n {6}- /).slice(1);
+  const withKey = steps.filter((s) => s.includes('GH_TOKEN:'));
+  assert.deepEqual(withKey.map((s) => s.match(/(last-approved\.sh|open-pull-request\.sh|publish\.mjs)/)?.[1]), ['last-approved.sh', 'open-pull-request.sh', 'publish.mjs']);
+  for (const s of withKey) assert.doesNotMatch(s, /npm |npx /);
+  for (const run of ['npm run data:weekly', '--baseline', 'npm test', 'npm run test:pages']) assert.ok(yml.includes(run), run);
 });
