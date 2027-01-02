@@ -68,6 +68,60 @@
   // BEGIN NEWS ITEMS
   const ITEMS = [
     {
+      "id": "3120ab3334",
+      "date": "2027-01-01",
+      "added": "2027-01-02T01:28:11Z",
+      "type": "community",
+      "source": "Reddit: r/NationalVisaCenter",
+      "title": "London this week: 28 December – 1 January. A quiet holiday week with no new letters reported",
+      "url": "",
+      "note": "Still waiting for a London interview? Nobody in the Reddit threads I read reported a new letter, date or visa over the holiday. Use the quiet to [get your interview file ready](/guide/interview/prepare). These are member reports, not an embassy announcement. The court news comes from official filings.",
+      "period": {
+        "from": "2026-12-28",
+        "to": "2027-01-01"
+      },
+      "points": [
+        {
+          "label": "Interview letters",
+          "text": "Nobody reported a new letter, booking, reschedule or cancellation. The last letters I saw reported came on 22 December 2026 for [a K-1 case](/news#2b5558c6f6) and 7 December 2026 for [an IR-1 case](/news#9d49d76786)."
+        },
+        {
+          "label": "Visas",
+          "text": "Nobody reported an immigrant or K-1 visa approved, issued or refused at London."
+        },
+        {
+          "label": "Photocopies",
+          "text": "One CR-1 applicant, posting in a thread about London, said the officer did not look at their photocopies. They did not say where or when they were interviewed. Bring yours anyway: see [the interview list](/guide/interview/on-the-day)."
+        },
+        {
+          "label": "In court: the public charge rules",
+          "text": "Families suing the State Department want a judge to pause its new public charge instructions to officers. Their last scheduled brief went in on 30 December 2026 (ECF 171). The judge had not ruled by 1 January 2027, so officers still use the worksheet. Read more: [what the families want paused](/news#8065982780)."
+        },
+        {
+          "label": "In court: cleared once, then refused",
+          "text": "Nine people in those families have been refused visas on public charge, after officers had already cleared them on it. That is what the families' lawyers told the court in the same brief. The government says new information came up at follow-up interviews (ECF 165-13). Read more: [what officers now ask](/public-charge#worksheet) and [the government's side](/news#clinic-ecf165-worksheet-viu)."
+        },
+        {
+          "label": "In court: refused only because of the pause",
+          "text": "The State Department is under a court order to take all reasonable steps to decide these cases again by 19 March 2027. The government has asked an appeals court to block that order. The next progress count, for all embassies together, is due on 4 January 2027. Read more: [the 19 March deadline](/news#clinic-dec9-deadline) and [the last count](/news#05bc569d6c)."
+        }
+      ],
+      "sources": [
+        {
+          "label": "IR1 Interview – Petitioner’s Birth Certificate (London Embassy)",
+          "url": "https://www.reddit.com/r/NationalVisaCenter/comments/1yt73nv/ir1_interview_petitioners_birth_certificate/"
+        },
+        {
+          "label": "Official: plaintiffs' reply (S.D.N.Y. ECF 171, 30 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.171.0.pdf"
+        },
+        {
+          "label": "Official: State Department declaration (S.D.N.Y. ECF 165-13, 17 December 2026)",
+          "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.657161/gov.uscourts.nysd.657161.165.13.pdf"
+        }
+      ]
+    },
+    {
       "id": "guide-2026-roundup",
       "date": "2026-12-31",
       "added": "2026-12-31T13:21:10Z",
