@@ -465,3 +465,8 @@ test('code in a page never counts as its words, however it is written', async ()
   const { pageText } = await sourcesLib();
   assert.equal(pageText('<main><p>One<script>bad()</script >two</p><scr<!-- x -->ipt><p>5 < 6</p><!-- <p>gone</p> --><p>Last</p><!-- never closed <p>hidden</p></main>'), 'One two\nipt>\n5 < 6\nLast');
 });
+
+test('leaving a part out never joins the words on either side of it', async () => {
+  const { mustAnswer } = await sourcesLib();
+  assert.deepEqual(mustAnswer('<main>Pay $1<span data-stat="x">9</span>5 now.</main>', '/data/x').map((s) => s.marks), [['$1']]);
+});

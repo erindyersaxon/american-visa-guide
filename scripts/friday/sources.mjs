@@ -26,8 +26,9 @@ const RECORDED = { 'https://travel.state.gov/content/travel/en/us-visas/immigrat
 const NAMED = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', pound: '£', euro: '€', sect: '§', middot: '·', ndash: '–', mdash: '—', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', hellip: '…', frac12: '½', times: '×', rarr: '→', copy: '©', reg: '®' };
 const decode = (s) => s.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (all, dec, hex, name) => (dec ? String.fromCodePoint(dec) : hex ? String.fromCodePoint(parseInt(hex, 16)) : NAMED[name] ?? all));
 
+// What is left out leaves a gap, so the words on either side never join up.
 const mainOf = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html)
-  .replace(/<details class="page-history[\s\S]*?<\/details>/g, '').replace(/<p class="page-dates[\s\S]*?<\/p>/g, '');
+  .replace(/<details class="page-history[\s\S]*?<\/details>/g, '\n').replace(/<p class="page-dates[\s\S]*?<\/p>/g, '\n');
 const outside = (href) => (/^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?americanvisaguide\.com/.test(href) ? decode(href).split('#')[0] : null);
 
 // Reads the page once, from start to end, and keeps only its words. Comments and
@@ -67,7 +68,7 @@ const CITATION = /^(?:\d+ (?:C|U|F)|INA)/i;
 export function mustAnswer(html, href) {
   let main = mainOf(html);
   // The Wednesday job checks the members' figures.
-  if (href.startsWith('/data/')) main = main.replace(/<table[\s\S]*?<\/table>/g, '').replace(/<(\w+)\b[^>]*\sdata-stat=[^>]*>[^<]*<\/\1>/g, '');
+  if (href.startsWith('/data/')) main = main.replace(/<table[\s\S]*?<\/table>/g, '\n').replace(/<(\w+)\b[^>]*\sdata-stat=[^>]*>[^<]*<\/\1>/g, ' ');
   return textOf(main).split('\n').flatMap((l) => l.split(/(?<=[.!?]) (?=[A-Z])/))
     .map((text) => ({ text, marks: [...new Set(text.replace(LINK, '').match(MARK) ?? [])].filter((m) => !(/^Sources?:/.test(text) && CITATION.test(m))) })).filter((s) => s.marks.length);
 }
