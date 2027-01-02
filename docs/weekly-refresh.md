@@ -17,7 +17,7 @@ Every Wednesday morning a GitHub job, "Weekly data refresh", brings the members'
 
 - **A clean week, publishing on:** nothing to do. The job merges the pull request, then checks that the live pages hold the same figures.
 - **A clean week, publishing off:** the pull request waits for you. The run's summary says "Would have merged".
-- **A held week:** the title starts with "Read first", and it is a draft. Read the reasons at the top, then the sentences it lists. Only you can change the wording. Merge it, or leave it, and the job updates it next Wednesday.
+- **A held week:** the title starts with "Read first", and it is a draft. Read the reasons at the top, then the sentences it lists. Only you can change the wording. Merge it, or leave it, and the job updates it next Wednesday. The Friday email shows you a held week too, and you can answer there instead (see `docs/friday-email.md`).
 - **A comment that says "Not published by the job":** the week was clean, but something else was in the way, such as a change to the site while the checks ran. Merge it yourself, or run the job again.
 
 If you or Claude add a commit to that pull request, the job stops updating it and leaves a comment.
