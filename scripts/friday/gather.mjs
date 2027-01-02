@@ -6,9 +6,11 @@
 // It reads the repository and GitHub's public list of pull requests, and
 // changes nothing. If GitHub can't be read, it says so under couldNotCheck and
 // gives the rest. See docs/friday-email.md.
+import { execFile } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { loadNews } from '../news/fill.mjs';
 
 const REPO = 'erindyersaxon/american-visa-guide';
@@ -62,20 +64,24 @@ export function gather({ root, today, pulls }) {
   };
 }
 
-async function pullRequests(today) {
-  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
-  const get = async (path) => {
-    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls${path}`, {
-      headers: { 'User-Agent': 'weekly-job', Accept: 'application/vnd.github+json', ...(token && { Authorization: `Bearer ${token}` }) },
-      signal: AbortSignal.timeout(20_000),
-    });
+// The gh command is signed in on the cloud machine and on Erin's Mac. Without
+// it, GitHub allows a shared address only a few reads, so that is the fallback.
+async function github(path) {
+  try {
+    const { stdout } = await promisify(execFile)('gh', ['api', `repos/${REPO}/pulls${path}`], { maxBuffer: 2 ** 26, timeout: 20_000 });
+    return JSON.parse(stdout);
+  } catch {
+    const res = await fetch(`https://api.github.com/repos/${REPO}/pulls${path}`, { headers: { 'User-Agent': 'weekly-job' }, signal: AbortSignal.timeout(20_000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
-  };
+  }
+}
+
+async function pullRequests(today) {
   try {
-    const pulls = await get('?state=all&sort=updated&direction=desc&per_page=100');
+    const pulls = await github('?state=all&sort=updated&direction=desc&per_page=100');
     // Only a pull request's own page says who merged it.
-    return await Promise.all(pulls.map((p) => (isRefresh(p) && mergedSince(p, addDays(today, -7)) ? get(`/${p.number}`) : p)));
+    return await Promise.all(pulls.map((p) => (isRefresh(p) && mergedSince(p, addDays(today, -7)) ? github(`/${p.number}`) : p)));
   } catch (e) {
     console.error(`GitHub's pull requests could not be read: ${e.message}`);
     return null;
