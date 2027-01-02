@@ -20,9 +20,8 @@ function refuse(why) {
   throw new Error(`The email was not written: ${why}`);
 }
 
-export function buildEmail({ date, sessionUrl, decisions, comingUp, published, status, couldNotCheck }) {
+export function buildEmail({ date, decisions, comingUp, published, status, couldNotCheck }) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) refuse('the date must be YYYY-MM-DD');
-  if (!/^https:\/\/claude\.ai\/code(\/|$)/.test(sessionUrl)) refuse('the link must be to claude.ai/code');
   for (const d of decisions) if (!d.title?.trim() || !d.text?.trim()) refuse(`a decision has no title or text: ${d.title}`);
   if (!Array.isArray(comingUp)) refuse('the list of what is coming up is missing; use [] when there is nothing');
   for (const key of ['pages', 'uscis', 'zenodo']) if (!status?.[key]) refuse(`the "${key}" line is missing`);
@@ -31,7 +30,7 @@ export function buildEmail({ date, sessionUrl, decisions, comingUp, published, s
   const n = decisions.length;
   const more = decisions.slice(IN_FULL).map((d, i) => `${IN_FULL + i + 1}. ${d.title}`);
   const body = [
-    `Reply here: ${sessionUrl}\nReplying to this email does nothing.`,
+    `Reply in the Claude app, in today's "Friday review" session.\nReplying to this email does nothing.`,
     ...(n ? decisions.slice(0, IN_FULL).map((d, i) => `${i + 1}. ${d.title}\n${d.text}`) : ['Nothing needs a decision this week.']),
     ...(more.length ? [`Also waiting, ask for the details:\n${more.join('\n')}`] : []),
     ...(comingUp.length ? [listed('Coming up, nothing to answer', comingUp)] : []),
