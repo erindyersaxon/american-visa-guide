@@ -236,3 +236,70 @@ test('the decisions read like the design', async () => {
   assert.match(three.text, /https:\/\/b\.gov\/shut\n.*shut\.pdf/);
   assert.equal(rest.length, 0);
 });
+
+test('spelled-out time limits and percentages count too', async () => {
+  const { mustAnswer } = await sourcesLib();
+  assert.deepEqual(mustAnswer('<main><p>You have thirty days. Earn 125% of the line. One of two forms.</p></main>', '/x').map((s) => s.marks), [['thirty days'], ['125%']]);
+});
+
+// What Erin approved, applied to a small site
+const reviewedLib = () => import('../scripts/friday/reviewed.mjs');
+const sha = (s) => require('node:crypto').createHash('sha256').update(s).digest('hex');
+const sitePage = (words) => `<main><h1>A</h1><p class="page-dates">Last reviewed <time datetime="2026-12-10">10 December 2026</time> · Last updated <time datetime="2026-12-23">23 December 2026</time></p><p>${words}</p>
+<details class="page-history" id="page-history">
+  <summary>Page history</summary>
+  <p class="x">23 December 2026, wording: old.</p>
+</details></main>`;
+const url = (p) => `<url><loc>https://www.americanvisaguide.com${p}</loc><lastmod>2026-12-23</lastmod></url>`;
+const FACTS = JSON.stringify({ 'fee.acro': { amount: 70, checked: '2026-12-30' }, 'fee.x': { amount: 5, checked: '2026-12-30' } }, null, 2) + '\n';
+function approvedSite(t, checks = {}) {
+  const before = { 'public/a.html': sitePage('The fee is $675.'), 'public/b.html': sitePage('Other.') };
+  const root = folder(t, { ...before, 'public/sitemap.xml': url('/a') + url('/b'), 'data/facts.json': FACTS, 'data/page-checks.json': JSON.stringify(checks) });
+  const get = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+  return { root, get, base: (f) => before[f], put: (f, s) => fs.writeFileSync(path.join(root, f), s), sha: (f) => sha(before[f]), all: () => ['public/a.html', 'public/b.html', 'public/sitemap.xml', 'data/facts.json', 'data/page-checks.json'].map(get).join('') };
+}
+
+test('a matching page moves both dates, its history and the sitemap, and nothing else', async (t) => {
+  const { reviewed: apply } = await reviewedLib();
+  const s = approvedSite(t, { '/a': { tried: '2027-01-08', waiting: ['https://x.gov/1'] } }), b = s.get('public/b.html');
+  apply({ root: s.root, today: '2027-01-15', base: s.base, approved: { matches: [{ href: '/a', sha: s.sha('public/a.html') }], changed: [], waiting: [], fees: ['fee.acro'] } });
+  const a = s.get('public/a.html');
+  assert.match(a, /Last reviewed <time datetime="2027-01-15">15 January 2027<\/time> · Last updated <time datetime="2027-01-15">15 January 2027</);
+  assert.match(a, /<p class="x">15 January 2027, source review: Claude compared this page with its sources, and I approved the result\. No facts changed\.<\/p>\s*<p class="x">23 December/);
+  assert.match(a, /The fee is \$675\./);
+  assert.equal(s.get('public/b.html'), b);
+  assert.match(s.get('public/sitemap.xml'), /com\/a<\/loc><lastmod>2027-01-15.*com\/b<\/loc><lastmod>2026-12-23/);
+  assert.equal(s.get('data/page-checks.json').trim(), '{}');
+  assert.equal(s.get('data/facts.json'), FACTS.replace('2026-12-30', '2027-01-15'), 'only the checked fee, and not its amount');
+});
+
+test('a page that changed since the check is refused and named, and no file is touched', async (t) => {
+  const { reviewed: apply } = await reviewedLib();
+  const s = approvedSite(t), was = s.all();
+  assert.throws(() => apply({ root: s.root, today: '2027-01-15', base: s.base, approved: { matches: [{ href: '/b', sha: s.sha('public/b.html') }, { href: '/a', sha: 'old' }], changed: [], waiting: [], fees: [] } }), /\/a.*changed since it was checked/);
+  assert.equal(s.all(), was);
+});
+
+test('a changed page needs its new wording in place first', async (t) => {
+  const { reviewed: apply } = await reviewedLib();
+  const s = approvedSite(t);
+  const go = (full) => apply({ root: s.root, today: '2027-01-15', base: s.base, approved: { matches: [], waiting: [], fees: [], changed: [{ href: '/a', sha: s.sha('public/a.html'), full, entry: 'correction: the fee is now $700 (was $675).', changes: [{ old: 'The fee is $675', new: 'The fee is $700' }] }] } });
+  assert.throws(() => go(true), /\/a.*new wording/);
+  s.put('public/a.html', s.get('public/a.html').replace('$675', '$700'));
+  go(false);
+  assert.match(s.get('public/a.html'), /Last reviewed <time datetime="2026-12-10">/, 'not every source was read, so the review date stays');
+  assert.match(s.get('public/a.html'), /Last updated <time datetime="2027-01-15">[\s\S]*15 January 2027, correction: the fee is now \$700 \(was \$675\)\./);
+});
+
+test('a page that could not be checked keeps its date, and waits', async (t) => {
+  const { reviewed: apply } = await reviewedLib();
+  const s = approvedSite(t), a = s.get('public/a.html');
+  apply({ root: s.root, today: '2027-01-15', base: s.base, approved: { matches: [], changed: [], waiting: [{ href: '/a', waiting: ['https://x.gov/1'] }], fees: [] } });
+  assert.equal(s.get('public/a.html'), a);
+  assert.deepEqual(JSON.parse(s.get('data/page-checks.json')), { '/a': { tried: '2027-01-15', waiting: ['https://x.gov/1'] } });
+});
+
+test('every page that gets checked has a page history to write in', async () => {
+  const { reviewedPages } = await import('../scripts/freshness/build.mjs');
+  for (const p of reviewedPages('.')) assert.match(fs.readFileSync(p.file, 'utf8'), /<details class="page-history/, p.href);
+});

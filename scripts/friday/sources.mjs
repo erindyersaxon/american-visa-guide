@@ -53,7 +53,7 @@ export function linksOf(html) {
 
 // The sentences that hold an amount, a time limit, a form edition or a legal
 // citation. Each needs a claim, or a reason why it isn't one.
-const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+/g;
+const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+(?:\.\d+)?(?:%| percent\b)|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|sixty|ninety)[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+/gi;
 export function mustAnswer(html, href) {
   let main = mainOf(html);
   // The Wednesday job checks the members' figures.

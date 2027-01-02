@@ -126,10 +126,10 @@ Every content page shows its dates straight after the H1, in the `article-header
 <p class="page-dates">Last reviewed <time datetime="2026-12-07">7 December 2026</time> <span aria-hidden="true">·</span> Last updated <time datetime="2026-12-07">7 December 2026</time> <span aria-hidden="true">·</span> <a href="#page-history">What changed</a></p>
 ```
 
-- **Last reviewed:** the date you checked the page against its sources. Change it only after that check.
+- **Last reviewed:** the date the page was last checked against its sources. Change it only when every source behind a claim was read. In the Friday review, Claude does the comparing and Erin approves the result (`docs/friday-email.md`, "Page checks").
 - **Last updated:** the date the content last changed. A wording change moves it; a fix to a wrong fact also goes in the corrections log.
 - **What changed:** optional. If present, it points at `id="page-history"`. **(test)**
-- **Page history:** one closed `<details class="page-history" id="page-history">` near the foot of the page, with the summary "Page history". Newest entry first, and one `<p>` for each dated entry. `nav.js` opens it when a reader follows "What changed". **(test)**
+- **Page history:** every page that gets reviewed has one. It is one closed `<details class="page-history" id="page-history">` near the foot of the page, with the summary "Page history". Newest entry first, and one `<p>` for each dated entry. `nav.js` opens it when a reader follows "What changed". **(test)**
 - **Problem link:** `nav.js` adds "Something wrong on this page?" under the page history. Its wording is in `PROBLEM_HTML` in that file. Pages don't hold it, and a page with no history and no previous and next links gets none. **(test)**
 - Both dates use `<time datetime>`, and the reviewed date is on or before the updated date. **(test)**
 - The line ends with `<span aria-hidden="true">·</span> General information, not legal advice`. Every page with a page-dates line carries it, so the disclaimer sits under the H1 and adds no notice above it. **(test)**
@@ -137,7 +137,7 @@ Every content page shows its dates straight after the H1, in the `article-header
 **When to review** (the editorial policy's triggers, plus a backstop):
 
 - When a rule, form edition or fee changes; when news affects London cases; when a reader flags a problem.
-- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15). `/about/up-to-date` makes this public and lists the ten pages next in line. Every deploy rebuilds it from the stored dates (`scripts/freshness/build.mjs`), so never edit its lists. A new content page needs a "Last reviewed" date, or the build stops. **(test)**
+- Any page whose "Last reviewed" is more than 60 days old goes on the review list (T15). The Friday review checks the 15 oldest pages each week, or 20 when that is needed to stay inside 60 days. `/about/up-to-date` makes this public and lists the ten pages next in line. Every deploy rebuilds it from the stored dates (`scripts/freshness/build.mjs`), so never edit its lists. A new content page needs a "Last reviewed" date, or the build stops. **(test)**
 
 ## 8. Sources
 

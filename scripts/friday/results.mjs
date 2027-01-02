@@ -18,7 +18,7 @@ const SAVES = 5; // a week, at most
 const SHORTEST = 12; // letters in a quote from a source, so "$675" alone proves nothing
 const UNREAD = new Set(['blocked', 'gone']);
 
-const even = (s) => s.replace(/ ?\[https?:\/\/[^\]\s]*\]/g, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
+export const even = (s) => s.replace(/ ?\[https?:\/\/[^\]\s]*\]/g, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-')
   .replace(/\|/g, ' ').replace(/\s+/g, ' ').replace(/ ([.,;:)])/g, '$1').trim().toLowerCase();
 const has = (text, quote) => even(text).includes(even(quote));
 
