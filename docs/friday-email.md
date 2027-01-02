@@ -19,8 +19,8 @@ The scheduled task holds only the mailbox address and a line that says to follow
 
 ## Prepare the email
 
-1. **Check it hasn't gone already.** Get today's date in Eastern time. Search Sent mail for a subject that starts `AVG this week, <today>`, with the date written like 15 January 2027. If there is one, stop.
-2. **Collect.** Run `npm ci`, `npm run news:collect`, then `npm run friday:gather`. The first changes `data/news-queue.json` on this machine: never commit that copy. Keep the JSON the last one prints. Every source the collector marks ✗ goes under "Could not check", after one more try. state.gov blocks cloud sessions, so its press releases usually will.
+1. **Check it hasn't gone already.** Get today's date in Eastern time. Search Sent mail for a subject that starts `AVG this week, <today>`, with the date written like 15 January 2027. If there is one, stop. If the search fails, don't send anything: say so in this session and stop, because a second email is worse than a late one.
+2. **Collect.** Run `npm ci`, `npm run news:collect`, then `npm run friday:gather`. Save the JSON the last one prints to a file outside the repository: you need its `pending` entries again after Erin answers. Then run `git restore data/news-queue.json`, so that items nobody has decided are never committed. Every source the collector marks ✗ goes under "Could not check", after one more try. state.gov blocks cloud sessions, so its press releases usually will.
 3. **Carry open items forward.** An unanswered item is still waiting in the files above, so it comes up again by itself. The one exception is the how-long review: if last week's email asked for it and `data/timeline-lines.csv` has no newer row, include it again. Look at last week's email in Sent mail, and say "also asked last week" where that is true.
 4. **Draft the decisions** in this order, and leave out any kind that has nothing:
    1. Held figures
@@ -34,18 +34,21 @@ The scheduled task holds only the mailbox address and a line that says to follow
    - `uscis`: `not checked by this job yet`
    - `zenodo`: `see the Wednesday check`
 6. **Get this session's link.** `CLAUDE_CODE_REMOTE_SESSION_ID` holds its id. The link is `https://claude.ai/code/session_` and then the part of the id after its first underscore. If the variable is empty, use `https://claude.ai/code` and name this session in the first decision.
-7. **Build it.** Write the input file outside the repository and run `npm run friday:email -- <input.json> --out <folder>`. The top of `scripts/friday/email.mjs` and its test show the fields. If it refuses, fix the input, never the script.
-8. **Send it** to the mailbox as plain text, with `subject.txt` and `body.txt` exactly as written. Then put the full numbered list in this session, including the text of decisions 6 and up. Stop and wait for Erin.
+7. **Rehearse the news.** Clone this folder to one outside the repository, and run `npm ci` there. Write the proposed news decisions to a file, run `npm run news:review -- apply <file>` in the clone as if Erin had said yes, then `npm test`. Fix any wording the tests refuse, so that Erin approves text that can go live. Then ignore the clone.
+8. **Build it.** Write the input file outside the repository and run `npm run friday:email -- <input.json> --out <folder>`. The top of `scripts/friday/email.mjs` and its test show the fields. If it refuses, fix the input, never the script.
+9. **Send it** to the mailbox as plain text, with `subject.txt` and `body.txt` exactly as written. Then put the full numbered list in this session, including the text of decisions 6 and up. Stop and wait for Erin.
 
 ### Held figures
 
-From `held`. Give the reasons and the sentences that changed, in plain words, with the pull request's link. Write down its `head` commit: a yes covers that commit only. If its text says the tests failed, don't offer it for a yes. Say what failed.
+From `held`. If `draft` is false, it is a clean week that the job has not published. Ask for a yes to publish it, and say that none of the reasons for holding a week applied. Give the reasons and the sentences that changed, in plain words, with the pull request's link. Write down its `head` commit: a yes covers that commit only. If its text says the tests failed, don't offer it for a yes. Say what failed.
 
 `published` lists the weekly refreshes that merged in the last 7 days. They go under "Published without you".
 
 ### News
 
 From `pending`. Make one decision for all official and court items, and one for the roundup.
+
+The site's tests refuse em dashes, British spelling, paragraphs over 60 words, and any mention of Track My Visa that isn't written as `[Track My Visa](https://trackmyvisa.com)`.
 
 For each official, press or court item:
 
@@ -102,14 +105,14 @@ From `dated`. Read the entry's `source` and say what it shows now. Propose exact
 ## When Erin answers
 
 1. **Match each number to the list.** If an answer isn't clear, ask. If Erin changes the wording, their wording is the approved text.
-2. **Start fresh.** Run `git fetch` and make a new branch from `origin/main`. Don't reuse files from before the answer, because the site may have changed since.
+2. **Start fresh.** Run `git fetch` and make a new branch from `origin/main`. `git status --short` must print nothing. Don't reuse files from before the answer, because the site may have changed since.
 3. **Make the approved changes:**
-   - **News:** write the approved items, the rejections and the roundup to a file outside the repository. Run `npm run news:review -- apply <file>`. Before you commit, read `git diff data/news-queue.json`: only the decided items may differ. If the file says an item is no longer pending, tell Erin.
+   - **News:** write the approved items, the rejections and the roundup to a file outside the repository. Put the saved `pending` entries in it as `items`, because the daily job may not have committed them yet. Run `npm run news:review -- apply <file>`. Before you commit, read `git diff data/news-queue.json`: only the decided items may differ. The command adds a fixed entry to the history of `/news`, such as "15 January 2027, update: added 2 news items.", and Erin's yes covers that too. If the file says an item is no longer pending, tell Erin.
    - **NVC dates:** convert them to YYYY-MM-DD and run `npm run nvc:record -- --as-of … --case-creation … --document-review … --inquiry …`. Use the page's own "As of" date, not today's. If the date hasn't changed, record nothing. Erin's dates are the yes to the figures. If a sentence the command lists now reads wrong, show new wording and wait. Skip the database step, and say so in the pull request.
    - **How-long review and dated checks:** make the approved edits, with an entry in each page's change history. Take a finished entry out of `data/dated-checks.json`.
 4. **Check.** Run `npm test` and `npm run lint`. If a check fails, or the text has to change to pass it, show Erin and ask again.
 5. **Publish.** Push the branch and open one pull request for the week's approved changes. Follow the attribution rules in `CLAUDE.md`. Never put this session's link in it. Wait for its checks, then merge it.
-6. **Held figures** stay in their own pull request. Check that the newest commit on `data/weekly-refresh` is the one in the email. If it isn't, show Erin what changed and ask again. If it is, a cloud session still can't take the pull request out of draft. So close the draft, and open a normal pull request from the same branch. That also runs the full page checks. Wait for them, then merge that exact commit. Keep the branch name: the Wednesday job looks for it to learn which figures Erin approved last.
+6. **Held figures** stay in their own pull request. Check that the newest commit on `data/weekly-refresh` is the one in the email. If it isn't, show Erin what changed and ask again. If it is a normal pull request, wait for its checks and merge that exact commit. If it is a draft, a cloud session can't take the pull request out of draft. So close the draft, open a normal pull request from the same branch, wait for its checks, and merge that exact commit. Keep the branch name: the Wednesday job looks for it to learn which figures Erin approved last. It also needs the merge to be in Erin's name. After the merge, read `merged_by.login` from the pull request, and tell Erin if it isn't the repository's owner.
 7. **Confirm it is live.** Wait about 15 seconds, then check each changed page's title and its new text, not the status code.
 8. **Report** what is live, with links, and what is still waiting.
 
