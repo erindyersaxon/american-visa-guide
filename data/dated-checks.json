@@ -1,0 +1,94 @@
+[
+  {
+    "due": "2027-01-29",
+    "title": "Ombudsman lawsuit: next status report",
+    "pages": [
+      "/guide/delayed-i130"
+    ],
+    "check": "Read the new report. Update the sentence about the settlement talks and its date.",
+    "source": "https://www.courtlistener.com/docket/69938653/kennedy-human-rights-center-v-us-department-of-homeland-security/"
+  },
+  {
+    "due": "2027-01-29",
+    "title": "Public charge rule lawsuit: the government's brief is due",
+    "pages": [
+      "/public-charge/sources"
+    ],
+    "check": "Check that it was filed and that the 12 March 2027 date still stands (ECF 60). Update the lawsuit note.",
+    "source": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/"
+  },
+  {
+    "due": "2027-03-12",
+    "title": "Public charge rule lawsuit: the last brief is due",
+    "pages": [
+      "/public-charge/sources"
+    ],
+    "check": "Check that it was filed. Change the note to say the judge has everything needed to decide, if so.",
+    "source": "https://www.courtlistener.com/docket/74784748/state-of-new-york-v-us-department-of-homeland-security/"
+  },
+  {
+    "due": "2027-03-19",
+    "title": "Visa pause: the court's date for deciding refusals again",
+    "pages": [
+      "/guide/interview/reinterview",
+      "/guide/after-interview/administrative-processing",
+      "/public-charge/sources",
+      "/2026-timeline",
+      "/data/2026-review"
+    ],
+    "check": "Check whether the date still stands (ECF 150), what the last weekly report says, and what the appeals court has done. Update each page that gives the date.",
+    "source": "https://www.courtlistener.com/docket/72218277/catholic-legal-immigration-network-inc-v-rubio/"
+  },
+  {
+    "due": "2027-04-05",
+    "title": "Voluntary National Insurance: last day to pay after applying by 5 April 2026",
+    "pages": [
+      "/guide/before-you-leave"
+    ],
+    "check": "Take out the 5 April 2027 deadline once it passes. Check the new tax year's rates.",
+    "source": "https://www.gov.uk/voluntary-national-insurance-contributions/if-you-live-or-work-abroad"
+  },
+  {
+    "due": "2027-04-15",
+    "title": "US tax returns for 2026 are due",
+    "pages": [
+      "/tools/tax-planner"
+    ],
+    "check": "Check the page's 2026 dates, and plan the change to the next tax year.",
+    "source": "https://www.irs.gov/taxtopics/tc301"
+  },
+  {
+    "due": "2027-06-26",
+    "title": "Delete the reader survey answers",
+    "pages": [
+      "/privacy"
+    ],
+    "check": "The privacy page promises this by 26 June 2027. Erin deletes the answers and email addresses; then the page says it is done.",
+    "source": "https://www.americanvisaguide.com/privacy"
+  },
+  {
+    "due": "2027-06-30",
+    "title": "Review the Friday email and the other scheduled jobs",
+    "pages": [],
+    "check": "The setup was made for January to June 2027. Ask Erin what to keep, change or stop.",
+    "source": "https://github.com/erindyersaxon/american-visa-guide/blob/main/docs/friday-email.md"
+  },
+  {
+    "due": "2027-10-11",
+    "title": "UK share sales start to settle in 1 business day",
+    "pages": [
+      "/guide/before-you-leave"
+    ],
+    "check": "Confirm the change happened, then give only the new time.",
+    "source": "https://www.fca.org.uk/markets/about-t1-settlement"
+  },
+  {
+    "due": "2028-04-06",
+    "title": "UK minimum pension age rises to 57",
+    "pages": [
+      "/guide/before-you-leave"
+    ],
+    "check": "Confirm the change happened, then reword the line.",
+    "source": "https://www.gov.uk/government/publications/increasing-normal-minimum-pension-age/increasing-normal-minimum-pension-age"
+  }
+]

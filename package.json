@@ -9,6 +9,7 @@
     "news:collect": "node --max-http-header-size=131072 scripts/news/collect.mjs",
     "news:review": "node scripts/news/review.mjs",
     "data:weekly": "node scripts/data-snapshots/weekly.mjs",
+    "friday:gather": "node scripts/friday/gather.mjs",
     "nvc:record": "node scripts/official-stats/record-nvc.mjs",
     "lint": "echo \"No lint configured. Add ESLint if needed.\"",
     "test": "node --test \"test/**/*.test.js\"",
