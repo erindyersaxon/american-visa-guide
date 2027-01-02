@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 
 const load = () => import('../scripts/friday/email.mjs');
-const ok = { date: '2027-01-15', sessionUrl: 'https://claude.ai/code/session_x', decisions: [], comingUp: [], published: [],
+const ok = { date: '2027-01-15', decisions: [], comingUp: [], published: [],
   status: { pages: 'p', uscis: 'u', zenodo: 'z' }, couldNotCheck: [] };
 const d = (n) => Array.from({ length: n }, (_, i) => ({ title: `Title ${i + 1}`, text: `Text ${i + 1}` }));
 
@@ -24,7 +24,7 @@ test('five decisions in full, the rest by title, numbered straight through', asy
 test('an empty week still has every line', async () => {
   const { buildEmail } = await load();
   const { body } = buildEmail(ok);
-  for (const l of ['Published without you: nothing', 'Page checks: p', 'USCIS: u', 'Zenodo: z', 'Could not check: nothing', 'Replying to this email does nothing.'])
+  for (const l of ['Published without you: nothing', 'Page checks: p', 'USCIS: u', 'Zenodo: z', 'Could not check: nothing', 'Reply in the Claude app, in today\'s "Friday review" session.', 'Replying to this email does nothing.'])
     assert.ok(body.includes(l), l);
 });
 test('what is coming up has its own section, and is not counted as a decision', async () => {
@@ -41,12 +41,12 @@ test('what could not be checked is named with its reason', async () => {
   const { buildEmail } = await load();
   assert.match(buildEmail({ ...ok, couldNotCheck: [{ what: 'Held figures', why: 'GitHub did not answer' }] }).body, /Could not check: Held figures: GitHub did not answer/);
 });
-test('it refuses names, unfinished drafts, missing lines and bad links', async () => {
+test('it refuses names, unfinished drafts, missing lines and bad dates', async () => {
   const { buildEmail } = await load();
   const text = (t) => ({ ...ok, decisions: [{ title: 'T', text: t }] });
   for (const bad of [text('u/someone said'), text('see reddit.com/user/someone'), text('@someone got a letter'), text('write to a@b.com'),
     text('DRAFT: 3 threads'), text(''), text('Track My Visa says so'), text('Track My Visa (https://trackmyvisa.com) says so'), text('a — b'),
-    { ...ok, status: { pages: 'p', uscis: 'u' } }, { ...ok, sessionUrl: '' }, { ...ok, sessionUrl: 'https://example.com' }, { ...ok, date: '15 January' }])
+    { ...ok, status: { pages: 'p', uscis: 'u' } }, { ...ok, date: '15 January' }])
     assert.throws(() => buildEmail(bad));
   assert.doesNotThrow(() => buildEmail(text('[Track My Visa](https://trackmyvisa.com) says so. See https://www.reddit.com/r/x/comments/1/')));
 });

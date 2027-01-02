@@ -64,7 +64,7 @@ export function gather({ root, today, pulls }) {
   };
 }
 
-// The gh command is signed in on the cloud machine and on Erin's Mac. Without
+// The gh command is signed in on Erin's Mac. Without
 // it, GitHub allows a shared address only a few reads, so that is the fallback.
 async function github(path) {
   try {
