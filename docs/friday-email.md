@@ -23,15 +23,18 @@ The scheduled task is called "Friday review". It holds only the mailbox address,
 ## Prepare the email
 
 1. **Check it hasn't gone already.** Get today's date in Eastern time. Search Sent mail for a subject that starts `AVG this week, <today>`, with the date written like 15 January 2027. If there is one, stop. If the search fails, prepare the list but don't send anything, and say so in this session. A second email is worse than none.
-2. **Collect.** Run `npm ci`, then `npm run friday:gather`, and read `roundupFrom` from the JSON it prints. Start collecting from Reddit in the background now, because it is slow (see "The Reddit roundup"). Then run `npm run news:collect` and `npm run friday:gather` again. Save that JSON to a file outside the repository: you need its `pending` entries again after Erin answers. Then run `git restore data/news-queue.json`, so that items nobody has decided are never committed. Every source the collector marks ✗ goes under "Could not check", after one more try. If the job is running late, `lastFriday` means the Friday it was due.
+2. **Collect.** Run `npm ci`, then `npm run friday:gather -- --saved /Users/erinsaxon/AVG/data/private/sources`, and read `roundupFrom` from the JSON it prints. Start collecting from Reddit in the background now, because it is slow (see "The Reddit roundup"). Then run `npm run news:collect` and the same `friday:gather` command again. Save that JSON to a file outside the repository: you need its `pending` entries again after Erin answers. Then run `git restore data/news-queue.json`, so that items nobody has decided are never committed. Start saving the page checks' sources in the background too (see "Page checks"). Every source the collector marks ✗ goes under "Could not check", after one more try. If the job is running late, `lastFriday` means the Friday it was due.
 3. **Carry open items forward.** An unanswered item is still waiting in the files above, so it comes up again by itself. The one exception is the how-long review: if last week's email asked for it and `data/timeline-lines.csv` has no newer row, include it again. Look at last week's email in Sent mail, and say "also asked last week" where that is true.
 4. **Draft the decisions** in this order, and leave out any kind that has nothing:
    1. Held figures
    2. Dated checks due within 7 days
    3. News
-   4. NVC dates, when `nvc.ask` is true
-   5. The how-long review, when `lastFriday` is true
-   6. Other dated checks
+   4. Page checks
+   5. NVC dates, when `nvc.ask` is true
+   6. The how-long review, when `lastFriday` is true
+   7. Other dated checks
+
+   One exception: a page check that found a wrong fee, deadline or form edition goes first, because it could cost a reader money or their case.
 
    A decision is something Erin can answer now. Put a date that hasn't come yet under `comingUp`, in one plain line each, unless an edit can already be made. It has its own section in the email and isn't counted as a decision.
 5. **Write the status lines:**
@@ -82,6 +85,45 @@ Call groups of interview letters "IL drops", never "batches". A Reddit post neve
 
 If Erin didn't answer last week's roundup, don't offer it again. `roundupFrom` already reaches back to the last one published, so this week's covers both.
 
+### Page checks
+
+Each week, compare the pages in `pages.check` with their sources. They have the oldest "Last reviewed" dates. Three scripts choose the pages, save the sources and check your results. You do the reading.
+
+1. **Save the sources,** outside the repository: `npm run friday:sources -- <gather.json> --out <folder> --saved /Users/erinsaxon/AVG/data/private/sources`. It takes a few minutes. Erin puts saved copies of blocked sources in that last folder. Only read from it.
+2. **Read `manifest.json`** in `<folder>`. Each page has its `text`, its `links`, and `answer`: the sentences with an amount, time limit, form edition or legal citation. Each source has a `state`:
+   - `read`: its words are in `file`
+   - `pdf` or `saved`: the script found no words in it, so open `file` with the Read tool
+   - `connector`: read it with the CourtListener connector
+   - `blocked`: the site refused. Never try to get past that.
+   - `gone`: look for the same document on the same official site. If you find it, add it with `npm run friday:sources -- --add <address> --out <folder> --saved /Users/erinsaxon/AVG/data/private/sources`, and propose the new link as a change. In `old` and `new`, keep the address in square brackets after the words, as `text` shows it.
+   Many legal citations have no link. Read those with `--add` too, from eCFR, Cornell's US Code, the Foreign Affairs Manual, GovInfo or the agency's own site.
+3. **Compare one page at a time,** oldest first. Read the whole page, not only the sentences in `answer`. Check every fee, deadline, form edition, legal claim and rule. Find the words in the source that support each one. Ask whether the source says the same thing, for the same people, with the same exceptions. Finding the same number is not enough.
+4. **Write `<folder>/results/<page>.json`** before you start the next page, so an interrupted run loses nothing:
+
+       { "href": "/life/tax", "sha": "<from the manifest>",
+         "claims": [{ "page": "words on the page", "source": "https://…", "says": "words in the source", "agrees": true, "where": "page 3" }],
+         "changes": [{ "old": "words on the page", "new": "…", "source": "https://…", "says": "…", "kind": "correction", "why": "…" }],
+         "notClaims": [{ "page": "words on the page", "why": "an example, not a rule" }],
+         "skipped": [{ "source": "https://…", "why": "it only says where to apply" }],
+         "fees": ["fee.acro"] }
+
+   - Copy quotes exactly. `where` is for `pdf`, `saved` and `connector` sources only: a page or ECF number.
+   - If a claim's source is `blocked` or `gone`, still list the claim with that source, without `says`. The page then counts as not checked, and its date stays.
+   - If you can't find a source for a claim, list it with `"source": null`. The date stays.
+   - When a claim agrees, its quote must hold the page's amounts, limits and dates. If the source gives them another way, such as two fees that add up, explain that in `note`. Erin sees every note, and every reason in `skipped`.
+   - Every link that wasn't read must be a claim's source, or be in `skipped` with the reason no claim needs it.
+   - If a change rests on your own reading of a rule, and not on its plain words, say so in `why`.
+   - Claims need a primary source. Don't use a blog, a news story or a member's post as `source` for a rule or a fee.
+   - A page of this site can back a claim only if the page being checked has no outside source for it, and the other page was reviewed in the last 60 days. Write the address as `/guide/nvc`.
+   - Erin also sees `old`, `new` and `why`. Don't put an email address in them. Quote a shorter part.
+   - `kind` is `correction` if the site was wrong, and `update` if the rule changed.
+   - `notClaims` is for examples, members' figures, links that only tell readers where to go, and the site's own advice. It is not for claims you couldn't find.
+   - `fees` lists stored fees from `data/facts.json` that you compared with their `source`.
+5. **Stop after two hours,** wherever you are. Pages you didn't reach come first next week.
+6. **Run `npm run friday:results -- <folder>`.** If it refuses a result, read the source again and fix the result, never the script. Then use the `decisions` in `summary.json` as they are. List each page in `couldNotCheck` under "Could not check", with its `why`.
+
+If official sources disagree, keep the strictest reading, unless there is evidence otherwise.
+
 ### NVC dates
 
 Erin reads the page, because it blocks automated reading. A calendar reminder asks Erin to check it on Mondays and send any new dates to a Claude session.
@@ -118,6 +160,13 @@ From `dated`. Read the entry's `source` and say what it shows now. Propose exact
 3. **Make the approved changes:**
    - **News:** write the approved items, the rejections and the roundup to a file outside the repository. Put the saved `pending` entries in it as `items`, because the daily job may not have committed them yet. Run `npm run news:review -- apply <file>`. Before you commit, read `git diff data/news-queue.json`: only the decided items may differ. The command adds a fixed entry to the history of `/news`, such as "15 January 2027, update: added 2 news items.", and Erin's yes covers that too. If the file says an item is no longer pending, tell Erin.
    - **NVC dates:** convert them to YYYY-MM-DD and run `npm run nvc:record -- --as-of … --case-creation … --document-review … --inquiry …`. Use the page's own "As of" date, not today's. If the date hasn't changed, record nothing. Erin's dates are the yes to the figures. If a sentence the command lists now reads wrong, show new wording and wait. Then run the `INSERT` statement the command prints, and nothing else, with the Supabase `execute_sql` tool that can write. Check that it returns three series. If that isn't possible, say so in the pull request.
+   - **Page checks:** Erin may answer by letter, such as "yes to 2a and 2c". Make the approved edits first. The checklists come from `public/js/checklist-data.js`, and stored fees from `data/facts.json` (see `docs/shared-facts.md`), so change those there. Add each correction to the corrections log. Then write a file with the approved pages, outside the repository, and run `npm run friday:reviewed -- <file>`. The top of `scripts/friday/reviewed.mjs` shows its form.
+     - `matches`: the pages Erin approved, copied from `matches` in `summary.json`.
+     - `changed`: pages with approved edits, with `sha`, the history `entry`, and the approved `changes`. Copy `full` from `summary.json`, but use `false` if Erin turned down any change on that page.
+     - `waiting`: from `couldNotCheck`, once Erin has answered any page check item.
+     - `fees`: from `summary.json`, if Erin approved the matching pages.
+     - If it says a page changed since it was checked, compare that page again and ask again.
+     - If Erin skipped an item, leave its pages out. They come up again next week.
    - **How-long review and dated checks:** make the approved edits, with an entry in each page's change history. Take a finished entry out of `data/dated-checks.json`.
 4. **Check.** Run `npm test` and `npm run lint`. If a check fails, or the text has to change to pass it, show Erin and ask again.
 5. **Publish.** Push the branch and open one pull request for the week's approved changes. Follow the attribution rules in `CLAUDE.md`. Never put this session's link in it. Wait for its checks, then merge it.

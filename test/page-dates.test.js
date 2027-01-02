@@ -65,9 +65,9 @@ test('no label sits above an article heading', () => {
 test('every page history is one closed fold', () => {
   for (const f of walk(PUB)) {
     const html = fs.readFileSync(f, 'utf8'), rel = path.relative(PUB, f);
-    const folds = [...html.matchAll(/<details class="page-history[^"]*" id="(?:page|overview|evidence|sponsors|template)-history">\s*<summary[^>]*>Page history<\/summary>/g)];
+    const folds = [...html.matchAll(/<details class="page-history[^"]*" id="(?:page|overview|evidence|sponsors|template|parents|questions)-history">\s*<summary[^>]*>Page history<\/summary>/g)];
     assert.ok(folds.length <= 1, `${rel} has one history`);
-    if (/id="(?:page|overview|evidence|sponsors|template)-history"/.test(html)) assert.equal(folds.length, 1, `${rel} folds its history`);
+    if (/id="(?:page|overview|evidence|sponsors|template|parents|questions)-history"/.test(html)) assert.equal(folds.length, 1, `${rel} folds its history`);
     assert.doesNotMatch(html, /<p\b[^>]*>\s*Page history:/, `${rel} has a history outside the fold`);
   }
 });

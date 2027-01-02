@@ -18,7 +18,9 @@ function site(t, { queue = [], dated = [] } = {}) {
   put('data/official-stats/nvc_timeframes.csv', fs.readFileSync('data/official-stats/nvc_timeframes.csv'));
   put('public/js/news.js', fs.readFileSync('public/js/news.js'));
   for (const [f, d] of [['a', '2026-11-10'], ['b', '2026-11-20'], ['c', '2027-01-10']])
-    put(`public/${f}.html`, `Last reviewed <time datetime="${d}">x</time>`);
+    put(`public/${f}.html`, `<h1>${f}</h1>Last reviewed <time datetime="${d}">x</time>`);
+  put('public/news.html', 'Last reviewed <time datetime="2026-01-01">x</time>');
+  put('data/page-checks.json', '{}');
   return root;
 }
 
@@ -93,7 +95,9 @@ test('the NVC dates are not asked for again in the week they were recorded', asy
 
 test('page ages use the 60-day limit', async (t) => {
   const { gather } = await load();
-  assert.deepEqual(gather({ root: site(t), today: '2027-01-15', pulls: [] }).pages, { over60: 1, within14: 1, oldest: '2026-11-10' });
+  const { check, ...ages } = gather({ root: site(t), today: '2027-01-15', pulls: [] }).pages;
+  assert.deepEqual(ages, { over60: 1, within14: 1, oldest: '2026-11-10' }, 'the news page is left out');
+  assert.deepEqual(check.map((p) => p.href), ['/a', '/b', '/c']);
 });
 
 test('the roundup starts where the last published one ended, and never more than 30 days back', async (t) => {
