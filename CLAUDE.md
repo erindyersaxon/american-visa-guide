@@ -13,7 +13,7 @@ Read docs/style-guide.md before editing site copy. It is the authority on layout
 
 - Give every figure an as-of date. Flag figures based on few cases.
 - When no new data has come out, update only dates and ages, and say so.
-- Put data updates on a branch and open a PR for review.
+- Put data updates on a branch and open a PR for review. The one exception is the Wednesday job, which merges its own PR when every check in docs/weekly-refresh.md passes. Never merge a held one without Erin's yes for that version.
 
 ## Changes
 
