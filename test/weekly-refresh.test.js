@@ -107,6 +107,38 @@ test('changes that need judgment make a draft', async () => {
   draft((d) => { d.key_stats.find((k) => k.metric === 'total_members').value -= 1; }, /member count fell/);
 });
 
+const LETTER = 'DQ to interview letter';
+const approved = (change = () => {}) => { const d = payload().data; change(d); return d; };
+
+test('small moves that add up to more than 10 days since Erin last approved make a draft', async () => {
+  const { update } = await weekly();
+  const now = payload((d) => { phase(d, LETTER).median_days += 3; });
+  const r = update({ read, payload: now, baseline: approved((d) => { phase(d, LETTER).median_days -= 8; }) });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /DQ to interview letter has moved by more than 10 days since you last approved these figures, from \d+ days to \d+ days/);
+});
+
+test('exactly 10 days since the last approval is still clean, and so is a move that came back', async () => {
+  const { update } = await weekly();
+  const now = payload((d) => { phase(d, LETTER).median_days += 3; });
+  assert.equal(update({ read, payload: now, baseline: approved((d) => { phase(d, LETTER).median_days -= 7; }) }).draft, false);
+  assert.equal(update({ read, payload: now, baseline: approved() }).draft, false);
+});
+
+test('a move over 10 days this week is reported once, not twice', async () => {
+  const { update } = await weekly();
+  const r = update({ read, payload: payload((d) => { phase(d, LETTER).median_days += 11; }), baseline: approved() });
+  assert.equal(r.body.match(/- .*DQ to interview letter.*moved by more than 10 days/g).length, 1);
+});
+
+test('no approved version to compare with makes a draft', async () => {
+  const { update, baselineFrom } = await weekly();
+  assert.equal(baselineFrom(path.join(ROOT, 'no-such-folder')), null);
+  const r = update({ read, payload: payload(), baseline: null });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /last figures you approved could not be found/);
+});
+
 test('older figures than the pages hold are refused', async () => {
   const { update } = await weekly();
   assert.throws(() => update({ read, payload: payload(() => {}, -1) }), /older/);
