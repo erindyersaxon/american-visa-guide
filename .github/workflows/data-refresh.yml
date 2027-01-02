@@ -1,7 +1,9 @@
 name: Weekly data refresh
 
-# Opens a pull request with the members' figures brought up to date. It never
-# merges. See docs/weekly-refresh.md.
+# Opens a pull request with the members' figures brought up to date. In a clean
+# week it also merges it and checks the live pages, but only while the
+# repository variable PUBLISH_CLEAN_FIGURES is "on". Any other week waits for
+# Erin. See docs/weekly-refresh.md.
 on:
   schedule:
     - cron: '43 12 * * 3'   # Wednesdays, 12:43 UTC: before the 10am Eastern Zenodo check
@@ -19,7 +21,7 @@ jobs:
   refresh:
     name: Refresh the members' figures
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,9 +33,19 @@ jobs:
           node-version: 22
           cache: npm
 
+      # The checks below describe this commit of main, and no later one.
+      - name: Note the starting commit
+        id: start
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Get the figures Erin last approved
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/data-snapshots/last-approved.sh "$RUNNER_TEMP/approved"
+
       - name: Update the pages
         id: refresh
-        run: npm run data:weekly -- --body "$RUNNER_TEMP/body.md"
+        run: npm run data:weekly -- --body "$RUNNER_TEMP/body.md" --baseline "$RUNNER_TEMP/approved"
 
       # A pull request opened by GitHub's own token does not start the usual
       # checks, so they run here and the pull request says how they went.
@@ -56,6 +68,7 @@ jobs:
         run: npm run test:pages
 
       - name: Open or update the pull request
+        id: pr
         if: steps.refresh.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -63,5 +76,17 @@ jobs:
           DRAFT: ${{ steps.refresh.outputs.draft }}
           TESTS: ${{ steps.tests.outcome }}
           PAGES: ${{ steps.pages.outcome }}
+          PUBLISH: ${{ vars.PUBLISH_CLEAN_FIGURES }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: bash scripts/data-snapshots/open-pull-request.sh "$RUNNER_TEMP/body.md"
+
+      - name: Publish a clean week
+        if: steps.pr.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ steps.pr.outputs.number }}
+          HEAD_SHA: ${{ steps.pr.outputs.head }}
+          DRAFT: ${{ steps.pr.outputs.draft }}
+          BASE_SHA: ${{ steps.start.outputs.sha }}
+          PUBLISH: ${{ vars.PUBLISH_CLEAN_FIGURES }}
+        run: node scripts/data-snapshots/publish.mjs

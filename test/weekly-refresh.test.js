@@ -80,6 +80,7 @@ test('a changed median is filled, recorded and listed to read', async () => {
   assert.doesNotMatch(dash, /no medians|No other figures/);
   assert.match(r.body, new RegExp(`\\| DQ to interview letter \\| ${was} days \\| ${was + 3} days \\|`));
   assert.match(r.body, /Read these yourself[\s\S]*Plan for longer than/);
+  assert.doesNotMatch(r.body, /until you merge/, 'the next step knows whether the job publishes this');
 });
 
 test('changed member counts are said without claiming a median moved', async () => {
@@ -107,16 +108,62 @@ test('changes that need judgment make a draft', async () => {
   draft((d) => { d.key_stats.find((k) => k.metric === 'total_members').value -= 1; }, /member count fell/);
 });
 
+const LETTER = 'DQ to interview letter';
+const approved = (change = () => {}) => { const d = payload().data; change(d); return d; };
+
+test('small moves that add up to more than 10 days since Erin last approved make a draft', async () => {
+  const { update } = await weekly();
+  const now = payload((d) => { phase(d, LETTER).median_days += 3; });
+  const r = update({ read, payload: now, baseline: approved((d) => { phase(d, LETTER).median_days -= 8; }) });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /DQ to interview letter has moved by more than 10 days since you last approved these figures, from \d+ days to \d+ days/);
+});
+
+test('exactly 10 days since the last approval is still clean, and so is a move that came back', async () => {
+  const { update } = await weekly();
+  const now = payload((d) => { phase(d, LETTER).median_days += 3; });
+  assert.equal(update({ read, payload: now, baseline: approved((d) => { phase(d, LETTER).median_days -= 7; }) }).draft, false);
+  assert.equal(update({ read, payload: now, baseline: approved() }).draft, false);
+});
+
+test('a move over 10 days this week is reported once, not twice', async () => {
+  const { update } = await weekly();
+  const r = update({ read, payload: payload((d) => { phase(d, LETTER).median_days += 11; }), baseline: approved() });
+  assert.equal(r.body.match(/- .*DQ to interview letter.*moved by more than 10 days/g).length, 1);
+});
+
+test('a median Erin has never approved is held as soon as it changes', async () => {
+  const { update } = await weekly();
+  const newest = (d) => d.dq_quarters.filter((q) => q.complete && q.median_days != null).at(-1);
+  const never = approved((d) => { newest(d).median_days = null; });
+  assert.equal(update({ read, payload: payload(), baseline: never }).draft, false, 'its first appearance was clean, and it has not changed');
+  const r = update({ read, payload: payload((d) => { newest(d).median_days += 9; }), baseline: never });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /The median for Wait to letter, DQ’d .* has changed since it first appeared, and you have not approved a figure for it\. It was \d+ days and is now \d+ days\./);
+});
+
+test('no approved version to compare with makes a draft', async () => {
+  const { update, baselineFrom } = await weekly();
+  assert.equal(baselineFrom(path.join(ROOT, 'no-such-folder')), null);
+  const r = update({ read, payload: payload(), baseline: null });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /last figures you approved could not be found/);
+});
+
 test('older figures than the pages hold are refused', async () => {
   const { update } = await weekly();
   assert.throws(() => update({ read, payload: payload(() => {}, -1) }), /older/);
 });
 
-test('the Wednesday job cannot merge, and gives only its last step a key', () => {
+test('only the publishing step can merge, and packages never see the key', () => {
   const yml = read('.github/workflows/data-refresh.yml');
   assert.doesNotMatch(yml, /pr merge|secrets\.(?!GITHUB_TOKEN)/);
   assert.match(yml, /cron: '43 12 \* \* 3'/);
   assert.match(yml, /persist-credentials: false/);
-  assert.equal((yml.match(/GH_TOKEN:/g) || []).length, 1);
-  for (const run of ['npm run data:weekly', 'npm test', 'npm run test:pages']) assert.ok(yml.includes(run), run);
+  assert.match(yml, /PUBLISH: \$\{\{ vars\.PUBLISH_CLEAN_FIGURES \}\}/);
+  const steps = yml.split(/\n {6}- /).slice(1);
+  const withKey = steps.filter((s) => s.includes('GH_TOKEN:'));
+  assert.deepEqual(withKey.map((s) => s.match(/(last-approved\.sh|open-pull-request\.sh|publish\.mjs)/)?.[1]), ['last-approved.sh', 'open-pull-request.sh', 'publish.mjs']);
+  for (const s of withKey) assert.doesNotMatch(s, /npm |npx /);
+  for (const run of ['npm run data:weekly', '--baseline', 'npm test', 'npm run test:pages']) assert.ok(yml.includes(run), run);
 });

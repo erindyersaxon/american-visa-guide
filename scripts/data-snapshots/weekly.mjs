@@ -8,7 +8,9 @@
 //   npm run data:weekly                 update the pages, and say what changed
 //   npm run data:weekly -- --check      say what would change, and write nothing
 //   npm run data:weekly -- --body f.md  also save the pull request's text
-import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
+//   npm run data:weekly -- --baseline d also compare with the pages in folder d,
+//                                       the last ones Erin approved
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { recordChange, touchSitemap } from '../facts/fill.mjs';
@@ -99,7 +101,33 @@ const snapshotOf = (html, where) => {
 // The figures without the ones that move because a day has passed.
 const still = (data) => JSON.stringify(data, (k, v) => (k === 'days_since' ? undefined : v));
 
-function whyRead({ before, after, moved, missing }) {
+// The figures on a saved copy of the pages, or null if the copy is not whole.
+export function baselineFrom(dir) {
+  const files = [...SNAPSHOT_PAGES].reverse();
+  if (!files.every((f) => existsSync(join(dir, f)))) return null;
+  return Object.assign({}, ...files.map((f) => snapshotOf(readFileSync(join(dir, f), 'utf8'), f).data));
+}
+
+const bigMove = (m) => m.from != null && m.to != null && Math.abs(m.to - m.from) > BIG_MOVE;
+
+// Medians that moved a little each week, and a lot since Erin last approved.
+// One Erin has never approved has nothing to be measured from, so it is held as
+// soon as it changes.
+function whyDrifted({ baseline, after, moved }) {
+  if (baseline === undefined) return [];
+  if (baseline === null) return ['The last figures you approved could not be found, so slow changes were not checked.'];
+  const said = new Set(moved.filter(bigMove).map((m) => m.label));
+  const since = movedMedians(baseline, after);
+  const never = new Set(since.filter((m) => m.from == null).map((m) => m.label));
+  return [
+    ...since.filter((m) => bigMove(m) && !said.has(m.label))
+      .map((m) => `The median for ${m.label} has moved by more than ${BIG_MOVE} days since you last approved these figures, from ${asDays(m.from)} to ${asDays(m.to)}.`),
+    ...moved.filter((m) => never.has(m.label) && m.from != null && m.to != null && !said.has(m.label))
+      .map((m) => `The median for ${m.label} has changed since it first appeared, and you have not approved a figure for it. It was ${asDays(m.from)} and is now ${asDays(m.to)}.`),
+  ];
+}
+
+function whyRead({ before, after, moved, missing, baseline }) {
   const why = [];
   const last = (d) => d.il_since?.[0]?.last_drop;
   const known = new Set((before.il_drops || []).map((d) => d.drop_date));
@@ -113,8 +141,9 @@ function whyRead({ before, after, moved, missing }) {
     if (m.from == null && m.label.startsWith('Wait ')) continue;
     if (m.from == null) why.push(`${m.label} has a median for the first time: ${asDays(m.to)}.`);
     else if (m.to == null) why.push(`The median for ${m.label} disappeared. It was ${asDays(m.from)}.`);
-    else if (Math.abs(m.to - m.from) > BIG_MOVE) why.push(`The median for ${m.label} moved by more than ${BIG_MOVE} days, from ${asDays(m.from)} to ${asDays(m.to)}.`);
+    else if (bigMove(m)) why.push(`The median for ${m.label} moved by more than ${BIG_MOVE} days, from ${asDays(m.from)} to ${asDays(m.to)}.`);
   }
+  why.push(...whyDrifted({ baseline, after, moved }));
   const total = (d) => d.key_stats?.find((k) => k.metric === 'total_members')?.value;
   if (total(after) < total(before)) why.push(`The member count fell from ${total(before)} to ${total(after)}.`);
   if (missing.length) why.push(`These marked numbers have no figure now, so they were left as they were: ${[...new Set(missing)].join(', ')}.`);
@@ -141,7 +170,9 @@ const blocks = (html) => [...html.slice(0, html.indexOf('id="page-history"')).ma
 const DATES = new Set(['asof', 'waiting.days']);
 
 // Works everything out and writes nothing. read(file) gives a file's text.
-export function update({ read, payload }) {
+// baseline is the figures Erin last approved: null if they could not be found,
+// and left out when a run on a computer does not check for slow changes.
+export function update({ read, payload, baseline }) {
   const asOf = String(payload.generated_at).slice(0, 10);
   const files = new Map(), pages = new Map();
   const before = {}, after = payload.data;
@@ -181,7 +212,7 @@ export function update({ read, payload }) {
   if (!files.size) return { files, draft: false, title: '', body: '', asOf };
 
   const moved = movedMedians(before, after);
-  const { why, newDrop } = whyRead({ before, after, moved, missing });
+  const { why, newDrop } = whyRead({ before, after, moved, missing, baseline });
   if (newDrop) {
     for (const f of PAGES) toRead.push(...blocks(read(f)).filter((b) => /^<\w+\b[^>]*\sdata-member-review="drop"/.test(b)).map((b) => ({ page: f, text: words(b) })));
   }
@@ -199,7 +230,7 @@ export function update({ read, payload }) {
     ...(changed.length ? [`Figures changed: ${changed.map(name).join(', ')}.`] : []),
     ...(quiet.length ? [`Dates and day counts only: ${quiet.map(name).join(', ')}.`] : []), '',
     ...(unique.length ? ['## Read these yourself', '', 'A number inside each of these changed, or it is about the last drop. The wording is yours and was not touched.', '', ...unique.map((r) => `- \`${name(r.page)}\`: ${r.text}`), ''] : []),
-    'Not included: escalations and official figures. Nothing is live until you merge.', '',
+    'Not included: escalations and official figures.', '',
   ].join('\n');
   return { files, draft: why.length > 0, title: `Members’ figures to ${longDate(asOf)}: ${what}`, body, asOf };
 }
@@ -212,7 +243,8 @@ async function main() {
   const from = option('--from'), methods = option('--methods');
   if (!from !== !methods) throw new Error('give --from and --methods together');
   const payload = withMethods(await load(from, API), await load(methods, METHODS_API));
-  const r = update({ read: (f) => readFileSync(join(root, f), 'utf8'), payload });
+  const approved = option('--baseline');
+  const r = update({ read: (f) => readFileSync(join(root, f), 'utf8'), payload, baseline: approved ? baselineFrom(approved) : undefined });
   if (!args.includes('--check')) for (const [f, text] of r.files) writeFileSync(join(root, f), text);
   if (option('--body')) writeFileSync(option('--body'), r.body);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `changed=${r.files.size > 0}\ndraft=${r.draft}\ntitle=${r.title}\n`);
