@@ -60,6 +60,7 @@ test('only the decided items change, and the queue does not keep the new wording
   const a = (await c.news()).find((i) => i.id === 'a');
   assert.equal(a.title, 'Approved wording');
   assert.equal(a.note, 'Nothing changes for you.');
+  assert.match(a.added, /^\d{4}-\d{2}-\d{2}T[\d:]+Z$/);
   assert.equal(a.url, 'https://www.uscis.gov/a');
   for (const f of ['news.html', 'news.xml', 'news/2026-12.html']) assert.match(c.read(`public/${f}`), /Approved wording/, f);
 });

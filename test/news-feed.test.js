@@ -77,6 +77,6 @@ test('pages point feed readers at the feed, and /news links to it', () => {
   assert.match(read('public/news.html'), /<a href="\/news\.xml"/);
 });
 
-test('approving or adding a story stamps the time', () => {
-  assert.equal(read('scripts/news/review.mjs').match(/added: stamp\(\)/g)?.length, 2);
+test('every way a story goes on the site stamps the time', () => {
+  assert.equal(read('scripts/news/review.mjs').match(/added: stamp\(\)/g)?.length, 4); // approve, add, and apply's stories and roundup
 });
