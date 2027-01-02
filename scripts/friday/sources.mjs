@@ -3,7 +3,7 @@
 // compares them. See "Page checks" in docs/friday-email.md.
 //
 //   npm run friday:sources -- <gather.json> --out <folder> [--saved <folder>]
-//   npm run friday:sources -- --add <address> --out <folder>   one more source
+//   npm run friday:sources -- --add <address> --out <folder> [--saved <folder>]   one more source
 //
 // It says what it is and asks each site one thing at a time. A site that
 // refuses it is listed as blocked. Never disguise it to get past that.
@@ -54,7 +54,7 @@ export function linksOf(html) {
 
 // The sentences that hold an amount, a time limit, a deadline, a form edition or
 // a legal citation. Each needs a claim, or a reason why it isn't one.
-export const MARK = /[$£]\d[\d,.]*\d|[$£]\d|\b\d+(?:\.\d+)?(?:%| percent\b)|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|sixty|ninety)[- ](?:(?:calendar|business|working)[- ])?(?:day|week|month|year)s?\b|\b\d{2}\/\d{2}\/\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b(?! 20\d\d)/gi;
+export const MARK = /[$£]\d(?:[\d,.]*\d)?(?: (?:thousand|million|billion)\b)?|\b\d+(?:\.\d+)?(?:%| percent\b)|\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|eighteen|twenty|thirty|sixty|ninety)[- ](?:(?:calendar|business|working)[- ])?(?:hour|day|week|month|year)s?\b|\b\d{2}\/\d{2}\/(?:20)?\d{2}\b|\b\d+ (?:C\.?F\.?R|U\.?S\.?C|FAM)\b|\bINA (?:§ ?)?\d+|\b\d{1,2} (?:January|February|March|April|May|June|July|August|September|October|November|December)\b(?! 20\d\d)|\b(?:January|February|March|April|May|June|July|August|September|October|November|December) \d{1,2}\b(?!,? 20\d\d)/gi;
 const CITATION = /^(?:\d+ (?:C|U|F)|INA)/i;
 export function mustAnswer(html, href) {
   let main = mainOf(html);
@@ -153,20 +153,24 @@ export async function collect({ root, out, pages, today = localToday(), waiting 
   return manifest;
 }
 
+// Reads one more source into a folder that collect wrote.
+export async function addSource(url, { root, out, savedDir = '', today = localToday(), get = download, pdfText = macText }) {
+  const file = join(out, 'manifest.json'), manifest = JSON.parse(readFileSync(file, 'utf8'));
+  manifest.sources[url] = await readSource(url, { root, out, today, saved: savedCopies(savedDir, today), savedDir, get, pdfText });
+  writeFileSync(file, JSON.stringify(manifest, null, 2));
+  return manifest.sources[url];
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
   const option = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
-  const out = option('--out'), savedDir = option('--saved');
+  const out = option('--out'), savedDir = option('--saved') ?? '';
   const root = resolve(fileURLToPath(import.meta.url), '../../..'), add = option('--add');
-  const saved = savedCopies(savedDir, localToday());
   if (!out || (!add && args[0].startsWith('--'))) throw new Error('Usage: npm run friday:sources -- <gather.json> --out <folder> [--saved <folder>]');
   if (add) {
-    const file = join(out, 'manifest.json'), manifest = JSON.parse(readFileSync(file, 'utf8'));
-    manifest.sources[add] = await readSource(add, { root, out, today: localToday(), saved, savedDir, get: download, pdfText: macText });
-    writeFileSync(file, JSON.stringify(manifest, null, 2));
-    console.log(manifest.sources[add]);
+    console.log(await addSource(add, { root, out, savedDir }));
   } else {
-    const { sources } = await collect({ root, out, savedDir, saved, waiting: JSON.parse(readFileSync(join(root, 'data/page-checks.json'), 'utf8')), pages: JSON.parse(readFileSync(args[0], 'utf8')).pages.check });
+    const { sources } = await collect({ root, out, savedDir, saved: savedCopies(savedDir, localToday()), waiting: JSON.parse(readFileSync(join(root, 'data/page-checks.json'), 'utf8')), pages: JSON.parse(readFileSync(args[0], 'utf8')).pages.check });
     const counts = Object.entries(Object.groupBy(Object.values(sources), (x) => x.state)).map(([state, all]) => `${state} ${all.length}`);
     console.log(`${Object.keys(sources).length} sources: ${counts.join(', ')}`);
   }

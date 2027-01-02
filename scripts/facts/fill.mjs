@@ -47,7 +47,7 @@ export function fillMarks(source, values, where) {
 export function recordChange(html, sentence, today, where) {
   const date = longDate(today);
   const updated = /(Last updated )<time datetime="[^"]*">[^<]*<\/time>/;
-  const history = /(<details class="page-history[^>]*>\s*<summary>[\s\S]*?<\/summary>)(\s*)(<p[^>]*>)([^<]*)/;
+  const history = /(<details class="page-history[^>]*>\s*<summary[^>]*>[\s\S]*?<\/summary>)(\s*)(<p[^>]*>)([^<]*)/;
   if (!history.test(html)) throw new Error(`${where}: no page history to add the change to`);
   if (!updated.test(html)) throw new Error(`${where}: no "Last updated" date`);
   return html

@@ -95,7 +95,7 @@ Each week, compare the pages in `pages.check` with their sources. They have the 
    - `pdf` or `saved`: the script found no words in it, so open `file` with the Read tool
    - `connector`: read it with the CourtListener connector
    - `blocked`: the site refused. Never try to get past that.
-   - `gone`: look for the same document on the same official site. If you find it, add it with `npm run friday:sources -- --add <address> --out <folder>`, and propose the new link as a change.
+   - `gone`: look for the same document on the same official site. If you find it, add it with `npm run friday:sources -- --add <address> --out <folder> --saved /Users/erinsaxon/AVG/data/private/sources`, and propose the new link as a change. In `old` and `new`, keep the address in square brackets after the words, as `text` shows it.
    Many legal citations have no link. Read those with `--add` too, from eCFR, Cornell's US Code, the Foreign Affairs Manual, GovInfo or the agency's own site.
 3. **Compare one page at a time,** oldest first. Read the whole page, not only the sentences in `answer`. Check every fee, deadline, form edition, legal claim and rule. Find the words in the source that support each one. Ask whether the source says the same thing, for the same people, with the same exceptions. Finding the same number is not enough.
 4. **Write `<folder>/results/<page>.json`** before you start the next page, so an interrupted run loses nothing:
@@ -110,11 +110,12 @@ Each week, compare the pages in `pages.check` with their sources. They have the 
    - Copy quotes exactly. `where` is for `pdf`, `saved` and `connector` sources only: a page or ECF number.
    - If a claim's source is `blocked` or `gone`, still list the claim with that source, without `says`. The page then counts as not checked, and its date stays.
    - If you can't find a source for a claim, list it with `"source": null`. The date stays.
-   - When a claim agrees, its quote must hold the page's amounts, limits and dates. If the source gives them another way, such as two fees that add up, explain that in `note`.
+   - When a claim agrees, its quote must hold the page's amounts, limits and dates. If the source gives them another way, such as two fees that add up, explain that in `note`. Erin sees every note, and every reason in `skipped`.
    - Every link that wasn't read must be a claim's source, or be in `skipped` with the reason no claim needs it.
    - If a change rests on your own reading of a rule, and not on its plain words, say so in `why`.
    - Claims need a primary source. Don't use a blog, a news story or a member's post as `source` for a rule or a fee.
    - A page of this site can back a claim only if the page being checked has no outside source for it, and the other page was reviewed in the last 60 days. Write the address as `/guide/nvc`.
+   - Erin also sees `old`, `new` and `why`. Don't put an email address in them. Quote a shorter part.
    - `kind` is `correction` if the site was wrong, and `update` if the rule changed.
    - `notClaims` is for examples, members' figures, links that only tell readers where to go, and the site's own advice. It is not for claims you couldn't find.
    - `fees` lists stored fees from `data/facts.json` that you compared with their `source`.
@@ -160,7 +161,7 @@ From `dated`. Read the entry's `source` and say what it shows now. Propose exact
    - **News:** write the approved items, the rejections and the roundup to a file outside the repository. Put the saved `pending` entries in it as `items`, because the daily job may not have committed them yet. Run `npm run news:review -- apply <file>`. Before you commit, read `git diff data/news-queue.json`: only the decided items may differ. The command adds a fixed entry to the history of `/news`, such as "15 January 2027, update: added 2 news items.", and Erin's yes covers that too. If the file says an item is no longer pending, tell Erin.
    - **NVC dates:** convert them to YYYY-MM-DD and run `npm run nvc:record -- --as-of … --case-creation … --document-review … --inquiry …`. Use the page's own "As of" date, not today's. If the date hasn't changed, record nothing. Erin's dates are the yes to the figures. If a sentence the command lists now reads wrong, show new wording and wait. Then run the `INSERT` statement the command prints, and nothing else, with the Supabase `execute_sql` tool that can write. Check that it returns three series. If that isn't possible, say so in the pull request.
    - **Page checks:** Erin may answer by letter, such as "yes to 2a and 2c". Make the approved edits first. The checklists come from `public/js/checklist-data.js`, and stored fees from `data/facts.json` (see `docs/shared-facts.md`), so change those there. Add each correction to the corrections log. Then write a file with the approved pages, outside the repository, and run `npm run friday:reviewed -- <file>`. The top of `scripts/friday/reviewed.mjs` shows its form.
-     - `matches`: pages Erin approved as matching, with their `sha`.
+     - `matches`: the pages Erin approved, copied from `matches` in `summary.json`.
      - `changed`: pages with approved edits, with `sha`, the history `entry`, and the approved `changes`. Copy `full` from `summary.json`, but use `false` if Erin turned down any change on that page.
      - `waiting`: from `couldNotCheck`, once Erin has answered any page check item.
      - `fees`: from `summary.json`, if Erin approved the matching pages.

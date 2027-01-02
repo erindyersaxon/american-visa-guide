@@ -40,7 +40,7 @@ export function pickPages({ pages, tried, saved, today }) {
   const ready = pages.filter((p) => {
     if (OWN_REVIEW.has(p.href)) return false;
     const last = tried[p.href];
-    return !last || addDays(last.tried, WAIT) <= today || last.waiting.every((url) => saved.includes(saveName(url)));
+    return !last || addDays(last.tried, WAIT) <= today || (last.waiting.length > 0 && last.waiting.every((url) => saved.includes(saveName(url))));
   }).sort((a, b) => a.date.localeCompare(b.date) || a.href.localeCompare(b.href));
   return ready.slice(0, weeklyCount(ready.map((p) => p.date), today));
 }

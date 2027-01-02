@@ -5,10 +5,10 @@
 //
 //   npm run friday:reviewed -- <approved.json>
 //
-// The file: { matches: [{ href, sha }],
+// The file: { matches: [{ href, sha, claims }],
 //   changed: [{ href, sha, full, entry, changes: [{ old, new }] }],
 //   waiting: [{ href, waiting: [address] }], fees: [name] }
-// "sha" and "full" come from the folder friday:results wrote. Everything is
+// "sha", "claims" and "full" come from the folder friday:results wrote. Everything is
 // checked before any file is written.
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -17,10 +17,11 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localToday, recordChange, touchSitemap } from '../facts/fill.mjs';
 import { longDate } from '../facts/values.mjs';
-import { even } from './results.mjs';
+import { even, flat } from './results.mjs';
 import { pageText } from './sources.mjs';
 
 const MATCHES = 'source review: Claude compared this page with its sources, and I approved the result. No facts changed.';
+const NOTHING = 'source review: Claude read this page and found no claims to compare with a source, and I approved the result. No facts changed.';
 const PRINTED = new Set(['/naturalization/checklist', '/naturalization/test', '/naturalization/english-test']);
 
 export function reviewed({ root, today, approved, base }) {
@@ -31,16 +32,25 @@ export function reviewed({ root, today, approved, base }) {
     return file;
   };
   const { matches = [], changed = [], waiting = [], fees = [] } = approved;
+  const once = new Set();
+  for (const { href } of [...matches, ...changed, ...waiting.filter((w) => !changed.some((c) => c.href === w.href && !c.full))]) {
+    if (once.has(href)) throw new Error(`${href}: listed twice. A page either matches, changes or waits.`);
+    once.add(href);
+  }
   const write = new Map();
-  for (const p of [...matches.map((m) => ({ ...m, entry: MATCHES, full: true })), ...changed]) {
+  for (const p of [...matches.map((m) => ({ ...m, entry: m.claims === 0 ? NOTHING : MATCHES, full: true, matches: true })), ...changed]) {
     const file = fileOf(p.href);
     if (createHash('sha256').update(base(file)).digest('hex') !== p.sha) throw new Error(`${p.href}: the page changed since it was checked. Compare it again before its date moves.`);
     if (!p.entry?.trim()) throw new Error(`${p.href}: no page history entry`);
+    if (!p.matches && !p.changes?.length) throw new Error(`${p.href}: no changes are listed`);
     let html = read(file);
-    const words = even(pageText(html));
+    const text = pageText(html);
+    // Words that carry a link are compared with the address
+    const norm = (s) => (/\[https?:/.test(s) ? flat : even);
     for (const c of p.changes ?? []) {
-      if (!words.includes(even(c.new))) throw new Error(`${p.href}: the new wording is not on the page yet: "${c.new}"`);
-      if (!even(c.new).includes(even(c.old)) && words.includes(even(c.old))) throw new Error(`${p.href}: the old wording is still on the page, so the new wording is not everywhere: "${c.old}"`);
+      const as = norm(c.new), was = norm(c.old);
+      if (!as(text).includes(as(c.new))) throw new Error(`${p.href}: the new wording is not on the page yet: "${c.new}"`);
+      if (!was(c.new).includes(was(c.old)) && was(text).includes(was(c.old))) throw new Error(`${p.href}: the old wording is still on the page, so the new wording is not everywhere: "${c.old}"`);
     }
     html = recordChange(html, p.entry, today, p.href);
     if (p.full) html = html.replace(/(Last reviewed )<time datetime="[^"]*">[^<]*<\/time>/, `$1<time datetime="${today}">${longDate(today)}</time>`);
