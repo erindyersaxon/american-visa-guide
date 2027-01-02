@@ -79,3 +79,13 @@ test('every "Which of these is you?" link opens a real page and section', () => 
     if (id) assert.ok(ids(read(file)).has(id), `${href} has no section`);
   }
 });
+
+// These pages assume a spouse, so each points parents and children elsewhere.
+test('the main money and interview pages link to the children and parents page', () => {
+  const url = '/public-charge/children-and-parents';
+  assert.ok(fs.existsSync(path.join(PUBLIC, fileFor(url))), url);
+  for (const page of ['guide/nvc/financial', 'guide/waiting', 'guide/interview', 'guide/interview/prepare']) {
+    const body = read(`${page}.html`).split('id="page-history"')[0];
+    assert.ok(body.includes(`href="${url}"`), page);
+  }
+});
