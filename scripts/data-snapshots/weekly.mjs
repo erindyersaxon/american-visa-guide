@@ -111,12 +111,20 @@ export function baselineFrom(dir) {
 const bigMove = (m) => m.from != null && m.to != null && Math.abs(m.to - m.from) > BIG_MOVE;
 
 // Medians that moved a little each week, and a lot since Erin last approved.
+// One Erin has never approved has nothing to be measured from, so it is held as
+// soon as it changes.
 function whyDrifted({ baseline, after, moved }) {
   if (baseline === undefined) return [];
   if (baseline === null) return ['The last figures you approved could not be found, so slow changes were not checked.'];
   const said = new Set(moved.filter(bigMove).map((m) => m.label));
-  return movedMedians(baseline, after).filter((m) => bigMove(m) && !said.has(m.label))
-    .map((m) => `The median for ${m.label} has moved by more than ${BIG_MOVE} days since you last approved these figures, from ${asDays(m.from)} to ${asDays(m.to)}.`);
+  const since = movedMedians(baseline, after);
+  const never = new Set(since.filter((m) => m.from == null).map((m) => m.label));
+  return [
+    ...since.filter((m) => bigMove(m) && !said.has(m.label))
+      .map((m) => `The median for ${m.label} has moved by more than ${BIG_MOVE} days since you last approved these figures, from ${asDays(m.from)} to ${asDays(m.to)}.`),
+    ...moved.filter((m) => never.has(m.label) && m.from != null && m.to != null && !said.has(m.label))
+      .map((m) => `The median for ${m.label} has changed since it first appeared, and you have not approved a figure for it. It was ${asDays(m.from)} and is now ${asDays(m.to)}.`),
+  ];
 }
 
 function whyRead({ before, after, moved, missing, baseline }) {

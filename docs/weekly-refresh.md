@@ -9,6 +9,7 @@ Every Wednesday morning a GitHub job, "Weekly data refresh", brings the members'
 - There is a new IL drop, or the earliest DQ month still waiting has changed.
 - A median moved by more than 10 days since last week.
 - A median moved by more than 10 days in total since the last weekly refresh you merged yourself. Small moves can add up. If no such refresh can be found, the week is held.
+- A median changed that you have never approved, because it first appeared in a week the job published.
 - A median appeared or disappeared. A first median for a finished quarter or a new drop doesn't count.
 - The member count fell, or a marked number has no figure.
 
@@ -28,6 +29,7 @@ On GitHub: Settings, Secrets and variables, Actions, Variables. Set `PUBLISH_CLE
 ## If something goes wrong
 
 - **The run fails with "these pages do not show the new figures":** the pull request was merged, but the site didn't change within 15 minutes. Check the deploy on Vercel.
+- **The run fails with "the site changed at the same moment":** the figures are live, but another change was merged in the same few seconds. Check that the pages it touched look right.
 - **The run fails with "could not be merged":** nothing was published. Open the pull request to see why.
 - **A published figure is wrong:** turn publishing off, then open the merged pull request on GitHub and choose "Revert". Merge the pull request that makes. If the page stated something wrong, add it to the corrections log.
 

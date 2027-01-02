@@ -16,7 +16,8 @@ fi
 printf '\nChecks: `npm test` %s, `npm run test:pages` %s ([log](%s)).\n' "$TESTS" "$PAGES" "$RUN" >> "$body"
 if [ "$DRAFT" = true ]; then TITLE="Read first: $TITLE"; fi
 
-open=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
+# Anyone can open a pull request from a fork with this branch name. Skip those.
+open=$(gh pr list --head "$branch" --base main --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository | not)) | .[0].number // empty')
 
 # Someone else's commits on the open pull request are never overwritten.
 if [ -n "$open" ]; then

@@ -61,47 +61,56 @@ function say(text) {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n`);
 }
 
-async function merge(number, head, wait) {
-  for (let i = 1; ; i += 1) {
-    try {
-      // Refuses if anything was added after the commit that was checked.
-      run('gh', 'pr', 'merge', number, '--squash', '--match-head-commit', head);
-      return;
-    } catch (e) {
-      if (i === 5) throw new Error(`Pull request ${number} could not be merged, so nothing was published.`);
-      await sleepFor(wait); // GitHub may still be working out if it can merge
-    }
-  }
+// What has changed on main since the commit the checks ran on.
+function changesSince(base) {
+  run('git', 'fetch', '--quiet', 'origin', 'main');
+  return lines(run('git', 'diff', '--name-only', base, 'FETCH_HEAD'));
 }
 
 async function main() {
   const { NUMBER, HEAD_SHA, BASE_SHA, DRAFT, PUBLISH, PUBLISH_RETRY_MS, PUBLISH_SITE = 'https://www.americanvisaguide.com' } = process.env;
   for (const [name, v] of Object.entries({ NUMBER, HEAD_SHA, BASE_SHA })) if (!v) throw new Error(`${name} is missing`);
   const wait = (usual) => Number(PUBLISH_RETRY_MS ?? usual);
-
-  const pr = JSON.parse(run('gh', 'pr', 'view', NUMBER, '--json', 'files,commits'));
-  run('git', 'fetch', '--quiet', 'origin', 'main');
   const draft = DRAFT !== 'false';
-  const why = blockers({
-    draft,
-    files: pr.files.map((f) => f.path),
-    dirty: lines(run('git', 'status', '--porcelain', '--untracked-files=no')).map((l) => l.slice(3)),
-    emails: pr.commits.flatMap((c) => c.authors.map((a) => a.email)),
-    mainChanges: lines(run('git', 'diff', '--name-only', BASE_SHA, 'FETCH_HEAD')),
-  });
-  if (why.length) {
+
+  // Looks again every time, because main can change between two tries.
+  const mayMerge = () => {
+    const pr = JSON.parse(run('gh', 'pr', 'view', NUMBER, '--json', 'files,commits'));
+    const why = blockers({
+      draft,
+      files: pr.files.map((f) => f.path),
+      dirty: lines(run('git', 'status', '--porcelain', '--untracked-files=no')).map((l) => l.slice(3)),
+      emails: pr.commits.flatMap((c) => c.authors.map((a) => a.email)),
+      mainChanges: changesSince(BASE_SHA),
+    });
+    if (!why.length) return true;
     const text = ['Not published by the job:', '', ...why.map((w) => `- ${w}`)].join('\n');
     say(text);
     // A draft already gives its reasons at the top.
     if (!draft) run('gh', 'pr', 'comment', NUMBER, '--body', text);
-    return;
-  }
+    return false;
+  };
+
+  if (!mayMerge()) return;
   if (PUBLISH !== 'on') {
     say(`Would have merged pull request ${NUMBER}. Publishing is switched off.`);
     return;
   }
+  for (let i = 1; ; i += 1) {
+    try {
+      // Refuses if anything was added after the commit that was checked.
+      run('gh', 'pr', 'merge', NUMBER, '--squash', '--match-head-commit', HEAD_SHA);
+      break;
+    } catch {
+      if (i === 5) throw new Error(`Pull request ${NUMBER} could not be merged, so nothing was published.`);
+      await sleepFor(wait(10_000)); // GitHub may still be working out if it can merge
+      if (!mayMerge()) return;
+    }
+  }
+  // GitHub cannot be told which main to merge onto, so a change in the last
+  // second can slip in. It is too late to stop, but not to say so.
+  const slipped = changesSince(BASE_SHA).filter((f) => f !== QUEUE && !ALLOWED.includes(f));
 
-  await merge(NUMBER, HEAD_SHA, wait(10_000));
   const late = await waitUntilLive({
     pages: PAGES,
     read: (f) => readFileSync(f, 'utf8'),
@@ -109,6 +118,7 @@ async function main() {
     sleep: () => sleepFor(wait(30_000)),
   });
   if (late.length) throw new Error(`Merged, but these pages do not show the new figures after 15 minutes: ${late.map(address).join(', ')}`);
+  if (slipped.length) throw new Error(`Merged, but the site changed at the same moment, so the checks did not cover it: ${slipped.join(', ')}`);
   say('Published, and checked on the live site.');
 }
 

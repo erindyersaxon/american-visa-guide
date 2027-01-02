@@ -132,6 +132,16 @@ test('a move over 10 days this week is reported once, not twice', async () => {
   assert.equal(r.body.match(/- .*DQ to interview letter.*moved by more than 10 days/g).length, 1);
 });
 
+test('a median Erin has never approved is held as soon as it changes', async () => {
+  const { update } = await weekly();
+  const newest = (d) => d.dq_quarters.filter((q) => q.complete && q.median_days != null).at(-1);
+  const never = approved((d) => { newest(d).median_days = null; });
+  assert.equal(update({ read, payload: payload(), baseline: never }).draft, false, 'its first appearance was clean, and it has not changed');
+  const r = update({ read, payload: payload((d) => { newest(d).median_days += 9; }), baseline: never });
+  assert.equal(r.draft, true);
+  assert.match(r.body, /The median for Wait to letter, DQ’d .* has changed since it first appeared, and you have not approved a figure for it\. It was \d+ days and is now \d+ days\./);
+});
+
 test('no approved version to compare with makes a draft', async () => {
   const { update, baselineFrom } = await weekly();
   assert.equal(baselineFrom(path.join(ROOT, 'no-such-folder')), null);

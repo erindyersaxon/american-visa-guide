@@ -32,24 +32,28 @@ function workspace(t, gh) {
   git('push', '-q', 'origin', 'main');
   const ghLog = path.join(dir, 'gh.log');
   fs.writeFileSync(ghLog, '');
-  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/bash\necho "$*" >> "${ghLog}"\n${gh}\n`, { mode: 0o755 });
+  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/bash\necho "$*" >> "${ghLog}"\nfor a; do [ "$last" = --jq ] && filter=$a; last=$a; done\nanswer() { if [ -n "$filter" ]; then jq -r "$filter"; else cat; fi; }\n${gh}\n`, { mode: 0o755 });
   const run = (command, args, env = {}) => spawnSync(command, args, { cwd: repo, encoding: 'utf8', env: { PATH: `${bin}:${process.env.PATH}`, HOME: dir, ...env } });
   return { dir, repo, git, write, commit, run, log: () => fs.readFileSync(ghLog, 'utf8') };
 }
 
 test('the last approved pages are saved without cutting off the local history', (t) => {
-  const w = workspace(t, 'cat "$SHA_FILE"');
+  const w = workspace(t, 'answer < "$LIST"');
   for (const f of ALL) w.write(f, 'approved');
   const sha = w.commit('approved figures');
   for (const f of ALL) w.write(f, 'newer');
-  w.commit('newer figures');
+  const newer = w.commit('newer figures');
   w.git('push', '-q', 'origin', 'main');
-  const shaFile = path.join(w.dir, 'sha'), out = path.join(w.dir, 'approved');
-  fs.writeFileSync(shaFile, sha);
-  const r = w.run('bash', [path.join(SCRIPTS, 'last-approved.sh'), out], { SHA_FILE: shaFile, GITHUB_REPOSITORY: 'o/r', GITHUB_REPOSITORY_OWNER: 'o' });
+  const list = path.join(w.dir, 'list.json'), out = path.join(w.dir, 'approved');
+  const pr = (mergedAt, login, oid, isCrossRepository = false) => ({ mergedAt, mergedBy: { login }, mergeCommit: { oid }, isCrossRepository });
+  fs.writeFileSync(list, JSON.stringify([
+    pr('2027-01-20', 'o', newer, true), // from someone's fork
+    pr('2027-01-13', 'app/github-actions', newer), // merged by the job
+    pr('2027-01-06', 'o', sha),
+  ]));
+  const r = w.run('bash', [path.join(SCRIPTS, 'last-approved.sh'), out], { LIST: list, GITHUB_REPOSITORY: 'o/r', GITHUB_REPOSITORY_OWNER: 'o' });
   assert.equal(r.status, 0, r.stderr);
   for (const f of PAGES.slice(0, 3)) assert.equal(fs.readFileSync(path.join(out, f), 'utf8'), 'approved');
-  assert.match(w.log(), /mergedBy\.login == "o"/);
   assert.equal(w.git('rev-parse', '--is-shallow-repository'), 'false');
 });
 
@@ -63,9 +67,9 @@ test('with nothing approved yet, no pages are saved', (t) => {
 
 // Runs the step that opens the pull request. open is the number of one that is
 // already open; others counts commits on it that the job did not make.
-function openPr(t, { env = {}, open = '', others = 0 } = {}) {
+function openPr(t, { env = {}, open, others = 0, fork = false } = {}) {
   const w = workspace(t, `case "$1 $2" in
-  "pr list") echo "${open}" ;;
+  "pr list") echo '${JSON.stringify([...(fork ? [{ number: 5, isCrossRepository: true }] : []), ...(open ? [{ number: open, isCrossRepository: false }] : [])])}' | answer ;;
   "pr view") echo "${others}" ;;
   "pr create") echo "https://github.com/o/r/pull/9" ;;
 esac`);
@@ -109,6 +113,13 @@ test('a pull request with someone else’s commits is left alone, and nothing is
   assert.equal(r.pushed, '');
   assert.match(r.log, /pr comment 7/);
   assert.doesNotMatch(r.body, /publishes it by itself/, 'the comment carries this text');
+});
+
+test('a pull request from a fork with the same branch name is ignored', (t) => {
+  const r = openPr(t, { fork: true, others: 1 });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.outputs.number, '9');
+  assert.doesNotMatch(r.log, /pr comment/);
 });
 
 test('the pull request says what happens next', (t) => {
@@ -233,4 +244,22 @@ test('if the live pages never change, the job fails and names them', async (t) =
   const r = await publishRun(t, { env: { PUBLISH: 'on' }, live: (u) => (u.includes('interviews') ? page('2027-01-06', 1) : published(u)) });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /Merged, but these pages do not show the new figures after 15 minutes: \/data\/interviews\n/);
+});
+
+test('if the site changes between two tries to merge, it stops', async (t) => {
+  // The first try is refused because something else was merged just before it.
+  const merge = `if [ ! -e moved ]; then touch moved; git worktree add -q ../other origin/main && cd ../other && echo x > public/index.html && git add -A && git -c user.name=e -c user.email=e@example.com commit -qm other && git push -q origin HEAD:main; exit 1; fi`;
+  const r = await publishRun(t, { env: { PUBLISH: 'on' }, merge, live: published });
+  assert.equal(r.status, 0, r.stderr);
+  assert.equal(r.log.match(/pr merge/g).length, 1);
+  assert.match(r.log, /pr comment 9/);
+  assert.match(r.summary, /site changed while the checks ran.*public\/index\.html/);
+  assert.doesNotMatch(r.summary, /Published, and/);
+});
+
+test('if the site changes at the moment of the merge, the job fails and says so', async (t) => {
+  const merge = `git worktree add -q ../other origin/main && cd ../other && echo x > public/index.html && git add -A && git -c user.name=e -c user.email=e@example.com commit -qm other && git push -q origin HEAD:main; exit 0`;
+  const r = await publishRun(t, { env: { PUBLISH: 'on' }, merge, live: published });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /Merged, but the site changed at the same moment, so the checks did not cover it: public\/index\.html/);
 });

@@ -2,7 +2,7 @@
 # Saves the member pages from the last weekly refresh that Erin merged, so
 # weekly.mjs can tell when small changes have added up. A refresh the job
 # merged by itself does not count. Finding none leaves the folder empty, and
-# weekly.mjs then holds the week.
+# weekly.mjs then holds the week. Pull requests from forks do not count.
 #   bash scripts/data-snapshots/last-approved.sh <folder>
 set -euo pipefail
 
@@ -10,8 +10,8 @@ dir=$1
 mkdir -p "$dir"
 
 sha=$(gh pr list --repo "$GITHUB_REPOSITORY" --state merged --base main --head data/weekly-refresh --limit 100 \
-  --json mergedAt,mergedBy,mergeCommit \
-  --jq "[.[] | select(.mergedBy.login == \"$GITHUB_REPOSITORY_OWNER\")] | sort_by(.mergedAt) | last | .mergeCommit.oid // empty")
+  --json mergedAt,mergedBy,mergeCommit,isCrossRepository \
+  --jq "[.[] | select((.isCrossRepository | not) and .mergedBy.login == \"$GITHUB_REPOSITORY_OWNER\")] | sort_by(.mergedAt) | last | .mergeCommit.oid // empty")
 if [ -z "$sha" ]; then
   echo 'No weekly refresh merged by the repository owner was found.'
   exit 0
