@@ -78,6 +78,19 @@ test('dated checks show from 14 days before, and stay until they are removed', a
   assert.deepEqual(gather({ root: site(t, { dated }), today: '2027-01-15', pulls: [] }).dated.map((d) => d.due), ['2027-01-01', '2027-01-29']);
 });
 
+test('the NVC dates are not asked for again in the week they were recorded', async (t) => {
+  const { gather } = await load();
+  const root = site(t);
+  const ask = (asOf, today) => {
+    fs.writeFileSync(path.join(root, 'data/official-stats/nvc_timeframes.csv'), `stage,as_of,date,days\nCase creation,${asOf},2026-12-20,15\n`);
+    return gather({ root, today, pulls: [] }).nvc;
+  };
+  assert.deepEqual(ask('2027-01-04', '2027-01-08'), { asOf: '2027-01-04', ask: false }, 'sent on Monday');
+  assert.equal(ask('2027-01-04', '2027-01-10').ask, false, 'the Friday job ran late, on Sunday');
+  assert.equal(ask('2026-12-28', '2027-01-08').ask, true, 'nothing new since last week');
+  assert.equal(ask('2027-01-04', '2027-01-15').ask, true, 'the next Friday');
+});
+
 test('page ages use the 60-day limit', async (t) => {
   const { gather } = await load();
   assert.deepEqual(gather({ root: site(t), today: '2027-01-15', pulls: [] }).pages, { over60: 1, within14: 1, oldest: '2026-11-10' });
