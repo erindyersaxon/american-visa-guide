@@ -26,6 +26,7 @@ Read docs/style-guide.md before editing site copy. It is the authority on layout
 ## Git and deploy
 
 - Pushing to main deploys to production. Work on a branch, and ask before you push, merge or open a PR.
+- In the Friday session, Erin's yes to a numbered item covers the branch, push, pull request and merge for the text shown, once its checks pass. Ask again if the text changes. Emails are never a yes. See docs/friday-email.md.
 
 ## Attribution
 

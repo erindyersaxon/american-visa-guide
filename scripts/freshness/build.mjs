@@ -47,6 +47,21 @@ ${rows.map((r) => `      <tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).jo
   </table></div>`;
 const later = (iso, days) => new Date(Date.parse(iso) + days * 864e5).toISOString().slice(0, 10);
 
+// Every page that has to be checked against its sources, oldest first. The
+// Friday review uses this list too, so the two always agree.
+export function reviewedPages(root) {
+  return readdirSync(join(root, 'public'), { recursive: true }).map((f) => f.replaceAll('\\', '/'))
+    .filter((f) => f.endsWith('.html') && !SKIP.test(f)).sort().map((f) => {
+      const html = readFileSync(join(root, 'public', f), 'utf8');
+      const date = html.match(/Last reviewed <time datetime="(\d{4}-\d{2}-\d{2})"/);
+      if (!date) throw new Error(`public/${f}: no "Last reviewed" date under the title`);
+      const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+      const title = f === 'index.html' ? 'Homepage' : h1[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+      const first = f.split('/')[0].replace('.html', '');
+      return { title, date: date[1], file: `public/${f}`, href: `/${f.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')}`, section: SECTIONS.some(([s]) => s === first) ? first : '' };
+    }).sort((a, b) => a.date.localeCompare(b.date));
+}
+
 export function build(root) {
   const read = (f) => readFileSync(join(root, f), 'utf8');
 
@@ -66,16 +81,7 @@ export function build(root) {
     return { name, page, date: asOf[1] };
   });
 
-  const pages = readdirSync(join(root, 'public'), { recursive: true }).map((f) => f.replaceAll('\\', '/'))
-    .filter((f) => f.endsWith('.html') && !SKIP.test(f)).sort().map((f) => {
-      const html = read(`public/${f}`);
-      const date = html.match(/Last reviewed <time datetime="(\d{4}-\d{2}-\d{2})"/);
-      if (!date) throw new Error(`public/${f}: no "Last reviewed" date under the title`);
-      const h1 = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
-      const title = f === 'index.html' ? 'Homepage' : h1[1].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      const first = f.split('/')[0].replace('.html', '');
-      return { title, date: date[1], href: `/${f.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '')}`, section: SECTIONS.some(([s]) => s === first) ? first : '' };
-    }).sort((a, b) => a.date.localeCompare(b.date));
+  const pages = reviewedPages(root);
   const sections = SECTIONS.map(([key, name]) => ({ name, all: pages.filter((p) => p.section === key) })).filter((s) => s.all.length);
 
   const body = `

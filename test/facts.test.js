@@ -539,3 +539,14 @@ test('if an NVC update fails partway, every file goes back', () => {
     assert.deepEqual(s.all(), before);
   } finally { s.done(); }
 });
+
+test('today is the date in Massachusetts, whatever time zone the machine keeps', async (t) => {
+  const { localToday } = await import('../scripts/facts/fill.mjs');
+  const { TZ, AVG_TODAY } = process.env;
+  t.after(() => { for (const [k, v] of Object.entries({ TZ, AVG_TODAY })) if (v === undefined) delete process.env[k]; else process.env[k] = v; });
+  delete process.env.AVG_TODAY;
+  for (const zone of ['UTC', 'Europe/London', 'America/New_York']) {
+    process.env.TZ = zone;
+    assert.equal(localToday(new Date('2027-01-16T02:00:00Z')), '2027-01-15', zone);
+  }
+});
