@@ -49,6 +49,7 @@ export function gather({ root, today, pulls }) {
   const lastRoundup = loadNews(read('public/js/news.js')).items.filter((i) => i.period).map((i) => i.period.to).sort().at(-1);
   const earliest = addDays(today, -30);
 
+  const nvcAsOf = read('data/official-stats/nvc_timeframes.csv').trim().split(/\r?\n/).at(-1).split(',')[1];
   return {
     today,
     lastFriday: isLastFriday(today),
@@ -57,7 +58,8 @@ export function gather({ root, today, pulls }) {
       .map((p) => ({ number: p.number, url: p.html_url, mergedAt: p.merged_at })),
     pending: JSON.parse(read('data/news-queue.json')).items.filter((i) => i.status === 'pending'),
     roundupFrom: lastRoundup > earliest ? lastRoundup : earliest,
-    nvc: { asOf: read('data/official-stats/nvc_timeframes.csv').trim().split(/\r?\n/).at(-1).split(',')[1] },
+    // Erin usually sends NVC's dates on a Monday, and needn't be asked again that week.
+    nvc: { asOf: nvcAsOf, ask: nvcAsOf <= addDays(today, -7) },
     dated: JSON.parse(read('data/dated-checks.json')).filter((d) => d.due <= addDays(today, AHEAD)).sort((a, b) => a.due.localeCompare(b.due)),
     pages: oldestPages(root, today),
     couldNotCheck,

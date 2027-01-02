@@ -29,7 +29,7 @@ The scheduled task is called "Friday review". It holds only the mailbox address,
    1. Held figures
    2. Dated checks due within 7 days
    3. News
-   4. NVC dates
+   4. NVC dates, when `nvc.ask` is true
    5. The how-long review, when `lastFriday` is true
    6. Other dated checks
 
@@ -84,7 +84,9 @@ If Erin didn't answer last week's roundup, don't offer it again. `roundupFrom` a
 
 ### NVC dates
 
-Erin reads the page, because it blocks automated reading. Each week, give:
+Erin reads the page, because it blocks automated reading. A calendar reminder asks Erin to check it on Mondays and send any new dates to a Claude session.
+
+Leave this decision out when `nvc.ask` is false, because this week's dates are already on the site. Also leave it out if an open pull request already records them: offer that pull request for a yes instead. Otherwise give:
 
 - the link: https://travel.state.gov/content/travel/en/us-visas/immigrate/nvc-timeframes.html
 - the "As of" date last recorded, from `nvc.asOf`
